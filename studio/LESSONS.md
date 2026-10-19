@@ -56,3 +56,4 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - A contradiction list goes stale fast; check the newest decision record before treating an item as open. (2026-10-19, open-questions memo)
 - Read the decision log before proposing work, not only the status page. (2026-10-19, open-questions memo)
 - Before working in a shared master folder, list files changed since the last seal; another session may be mid-change under the same checkpoint number. (2026-10-19, pilot hip/torso)
+- Ship engine changes from the cloud as anchor-checked patch scripts with dry runs, not edited copies of PC-owned files that sync would overwrite. (2026-10-19, pilot perf patch 1)
