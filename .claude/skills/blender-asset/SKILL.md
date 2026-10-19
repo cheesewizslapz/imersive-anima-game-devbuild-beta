@@ -1,0 +1,13 @@
+---
+name: blender-asset
+description: Create or change 3D models, materials and generators in Blender 5.2 and export them to Godot as GLB.
+---
+
+# Blender asset pipeline
+1. Start from a reference board: silhouette, scale (metres), palette, material. Record references used.
+2. Prefer a Python generator script for procedural assets; keep the script and the `.blend` as the editable source next to the export.
+3. Run Blender headless: `blender -b <file.blend> --python <script.py>`. The script must print a final `DONE` line; check for it and read stderr, because Blender can exit successfully after a Python error.
+4. Use separate random seeds/streams per feature so changing one look does not move other geometry.
+5. Before export: apply transforms, real-world scale, clean names, check normals, check triangle count against budget.
+6. Export GLB to the matching `game/assets/` folder. Keep LOD versions and check the far version is actually used in the live scene.
+7. Judge in Godot at far, mid and close distance (lookdev-review). Log outside assets in studio/ASSET-LICENCES.md.
