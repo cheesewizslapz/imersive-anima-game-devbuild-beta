@@ -34,6 +34,8 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 ## Animation and props
 - Use the real prop dimensions in both fitting and testing.
 - Keep opposing-thumb movement distinct from finger flexion.
+- Close a grip by fitting the handle to natural joint proportions; closing each joint until contact stops on the fingertip and makes a claw. (2026-10-19, pilot grip)
+- Measure skeleton-modifier results inside the modifier; the engine restores modifier output after the frame. (2026-10-19, pilot grip)
 
 ## Process
 - Match the camera before and after a repair, or a removal can look like a viewpoint change.
@@ -41,6 +43,7 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - Specify what a simulation must affect before choosing an expensive solver.
 - Keep the editable source next to the runtime data.
 - Keep failure evidence alongside attractive captures.
+- Freeze review cameras and test positions in a file before changing code; tests may regenerate the files they came from. (2026-10-19, pilot grip)
 - Small samples lie: one good run is not a trend.
 - A contradiction list goes stale fast; check the newest decision record before treating an item as open. (2026-10-19, open-questions memo)
 - Read the decision log before proposing work, not only the status page. (2026-10-19, open-questions memo)

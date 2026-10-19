@@ -8,3 +8,8 @@ __pycache__/
 .env
 *.key
 userdata/
+
+# Personal Claude Code permissions
+.claude/settings.local.json
+.claude/task-progress.json
+.claude/activity.json
