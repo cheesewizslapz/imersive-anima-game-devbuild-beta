@@ -5,8 +5,8 @@ This repo is the shared, up-to-date record for every agent and tool working on t
 Update it after big changes, new research or new decisions.
 
 ## Layout
-- `game/`  — main game, v4.3 (canonical). Heavy assets and world data are not here yet (Phase 2).
-- `pilot/` — woodland visual pilot (separate project, checkpoint 26). Models, evidence and .blend files not included.
+- `game/`  — main game, v4.3 (canonical). Includes assets and world data.
+- `pilot/` — woodland visual pilot (separate project, checkpoint 26). Models included; .blend files, evidence and audio not included.
 - `sim/`   — Living World sim (current build: herds-wip) plus its research packet.
 - `docs/`  — game design chapters (`docs/review/full-game-design/00-START-HERE.md` first), hub, handoffs, research, workflows.
 - `docs-archive/` — older mirror of the hub and research.

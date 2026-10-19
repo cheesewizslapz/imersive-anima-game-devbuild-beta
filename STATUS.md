@@ -9,7 +9,8 @@
 - design (`docs/review/full-game-design/`): chapters 00–60, 1,145 items, 968 recipes, 20 main and 93 side quests, 16 dungeons. Paper only.
 
 ## Not in this repo yet (Phase 2)
-Heavy assets (~535 MB), world data (~550 MB), pilot models/evidence/.blend files. Large-file storage decision pending.
+Pilot .blend source files, pilot screenshot evidence and pilot audio (licence check pending). Game assets, world data and pilot models are now included.
 
 ## Log
 - 2026-10-19: repo created; Phase 1 upload (code, data, design docs, sim).
+- 2026-10-19: Phase 2 upload (game assets, world data, pilot models).

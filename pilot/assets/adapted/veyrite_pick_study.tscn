@@ -1,0 +1,149 @@
+[gd_scene format=4]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1wk2l"]
+albedo_color = Color(0.2, 0.25, 0.14, 1)
+roughness = 0.83
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ugx0u"]
+top_radius = 0.035
+bottom_radius = 0.047
+height = 1.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_or7po"]
+albedo_color = Color(0.085, 0.13, 0.11, 1)
+roughness = 0.92
+
+[sub_resource type="TorusMesh" id="TorusMesh_jcqfw"]
+inner_radius = 0.039
+outer_radius = 0.051
+rings = 12
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_fxwg6"]
+inner_radius = 0.039
+outer_radius = 0.051
+rings = 12
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_t0r3n"]
+inner_radius = 0.039
+outer_radius = 0.051
+rings = 12
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_ska17"]
+inner_radius = 0.039
+outer_radius = 0.051
+rings = 12
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_wl5q7"]
+inner_radius = 0.039
+outer_radius = 0.051
+rings = 12
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_q1xpk"]
+inner_radius = 0.039
+outer_radius = 0.051
+rings = 12
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_dbaqt"]
+inner_radius = 0.039
+outer_radius = 0.051
+rings = 12
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_ofy1d"]
+inner_radius = 0.039
+outer_radius = 0.051
+rings = 12
+ring_segments = 6
+
+[sub_resource type="TorusMesh" id="TorusMesh_yyg5l"]
+inner_radius = 0.039
+outer_radius = 0.051
+rings = 12
+ring_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o7drs"]
+albedo_color = Color(0.26, 0.4, 0.35, 1)
+metallic = 0.55
+roughness = 0.43
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_asex3"]
+top_radius = 0.068
+bottom_radius = 0.055
+height = 0.19
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_2i5sv"]
+_surfaces = [{
+"aabb": AABB(-0.055, 1.28, -0.42, 0.11, 0.17000008, 0.93999994),
+"format": 34359738375,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 72,
+"vertex_data": PackedByteArray("rkdhvc3MrD8K16M9WDm0vJDCtT/sUTi+WDm0vLgepT89Cte+rkdhvc3MrD8K16M9WDm0vJqZuT+4HgU+WDm0vJDCtT/sUTi+rkdhvc3MrD8K16M9WDm0vHA9qj+4HgU/WDm0vJqZuT+4HgU+rkdhvc3MrD8K16M9WDm0vML1qD+amRk+WDm0vHA9qj+4HgU/rkdhvc3MrD8K16M9WDm0vArXoz/NzMy9WDm0vML1qD+amRk+rkdhvc3MrD8K16M9WDm0vLgepT89Cte+WDm0vArXoz/NzMy9rkdhPc3MrD8K16M9WDm0PLgepT89Cte+WDm0PJDCtT/sUTi+rkdhPc3MrD8K16M9WDm0PJDCtT/sUTi+WDm0PJqZuT+4HgU+rkdhPc3MrD8K16M9WDm0PJqZuT+4HgU+WDm0PHA9qj+4HgU/rkdhPc3MrD8K16M9WDm0PHA9qj+4HgU/WDm0PML1qD+amRk+rkdhPc3MrD8K16M9WDm0PML1qD+amRk+WDm0PArXoz/NzMy9rkdhPc3MrD8K16M9WDm0PArXoz/NzMy9WDm0PLgepT89Cte+WDm0vLgepT89Cte+WDm0PLgepT89Cte+WDm0PJDCtT/sUTi+WDm0vLgepT89Cte+WDm0PJDCtT/sUTi+WDm0vJDCtT/sUTi+WDm0vJDCtT/sUTi+WDm0PJDCtT/sUTi+WDm0PJqZuT+4HgU+WDm0vJDCtT/sUTi+WDm0PJqZuT+4HgU+WDm0vJqZuT+4HgU+WDm0vJqZuT+4HgU+WDm0PJqZuT+4HgU+WDm0PHA9qj+4HgU/WDm0vJqZuT+4HgU+WDm0PHA9qj+4HgU/WDm0vHA9qj+4HgU/WDm0vHA9qj+4HgU/WDm0PHA9qj+4HgU/WDm0PML1qD+amRk+WDm0vHA9qj+4HgU/WDm0PML1qD+amRk+WDm0vML1qD+amRk+WDm0vML1qD+amRk+WDm0PML1qD+amRk+WDm0PArXoz/NzMy9WDm0vML1qD+amRk+WDm0PArXoz/NzMy9WDm0vArXoz/NzMy9WDm0vArXoz/NzMy9WDm0PArXoz/NzMy9WDm0PLgepT89Cte+WDm0vArXoz/NzMy9WDm0PLgepT89Cte+WDm0vLgepT89Cte+FuxuldB96ck8wU/No0tH2Bfe278wk+DPFuxuldB96clltH+/bUvq0TzBT82jS0fYFuxuldB96cnD1E1hz2m6sGW0f79tS+rRFuxuldB96cmSuDBBE0tWqsPUTWHPabqwFuxuldB96ckcu2g7qU7QqpK4MEETS1aqFuxuldB96ckX3tu/MJPgzxy7aDupTtCq6BNuleN6S7bDIp5L8GJCzaQ46s98P6in6BNuleN6S7akOOrPfD+op1JH3cUgTf+q6BNuleN6S7ZSR93FIE3/qupDUrGYbduo6BNuleN6S7bqQ1KxmG3bqFRFYT7zUBHW6BNuleN6S7ZURWE+81AR1pxH+T6/T6nW6BNuleN6S7acR/k+v0+p1sMinkvwYkLNF97bvzCT4M/DIp5L8GJCzaQ46s98P6inF97bvzCT4M+kOOrPfD+opzzBT82jS0fYPMFPzaNLR9ikOOrPfD+op1JH3cUgTf+qPMFPzaNLR9hSR93FIE3/qmW0f79tS+rRZbR/v21L6tFSR93FIE3/qupDUrGYbduoZbR/v21L6tHqQ1KxmG3bqMPUTWHPabqww9RNYc9purDqQ1KxmG3bqFRFYT7zUBHWw9RNYc9purBURWE+81AR1pK4MEETS1aqkrgwQRNLVqpURWE+81AR1pxH+T6/T6nWkrgwQRNLVqqcR/k+v0+p1hy7aDupTtCqHLtoO6lO0KqcR/k+v0+p1sMinkvwYkLNHLtoO6lO0KrDIp5L8GJCzRfe278wk+DP")
+}]
+
+[node name="Veyrite_PICK" type="Node3D" unique_id=1317170051]
+
+[node name="@MeshInstance3D@15" type="MeshInstance3D" parent="." unique_id=555258146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+material_override = SubResource("StandardMaterial3D_1wk2l")
+mesh = SubResource("CylinderMesh_ugx0u")
+
+[node name="@MeshInstance3D@16" type="MeshInstance3D" parent="." unique_id=1874733451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+material_override = SubResource("StandardMaterial3D_or7po")
+mesh = SubResource("TorusMesh_jcqfw")
+
+[node name="@MeshInstance3D@17" type="MeshInstance3D" parent="." unique_id=356491118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.155, 0)
+material_override = SubResource("StandardMaterial3D_or7po")
+mesh = SubResource("TorusMesh_fxwg6")
+
+[node name="@MeshInstance3D@18" type="MeshInstance3D" parent="." unique_id=1778706717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+material_override = SubResource("StandardMaterial3D_or7po")
+mesh = SubResource("TorusMesh_t0r3n")
+
+[node name="@MeshInstance3D@19" type="MeshInstance3D" parent="." unique_id=955775702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045, 0)
+material_override = SubResource("StandardMaterial3D_or7po")
+mesh = SubResource("TorusMesh_ska17")
+
+[node name="@MeshInstance3D@20" type="MeshInstance3D" parent="." unique_id=2000380380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+material_override = SubResource("StandardMaterial3D_or7po")
+mesh = SubResource("TorusMesh_wl5q7")
+
+[node name="@MeshInstance3D@21" type="MeshInstance3D" parent="." unique_id=865622152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0)
+material_override = SubResource("StandardMaterial3D_or7po")
+mesh = SubResource("TorusMesh_q1xpk")
+
+[node name="@MeshInstance3D@22" type="MeshInstance3D" parent="." unique_id=258716048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+material_override = SubResource("StandardMaterial3D_or7po")
+mesh = SubResource("TorusMesh_dbaqt")
+
+[node name="@MeshInstance3D@23" type="MeshInstance3D" parent="." unique_id=1111371877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+material_override = SubResource("StandardMaterial3D_or7po")
+mesh = SubResource("TorusMesh_ofy1d")
+
+[node name="@MeshInstance3D@24" type="MeshInstance3D" parent="." unique_id=92152838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+material_override = SubResource("StandardMaterial3D_or7po")
+mesh = SubResource("TorusMesh_yyg5l")
+
+[node name="@MeshInstance3D@25" type="MeshInstance3D" parent="." unique_id=692637463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0)
+material_override = SubResource("StandardMaterial3D_o7drs")
+mesh = SubResource("CylinderMesh_asex3")
+
+[node name="@MeshInstance3D@26" type="MeshInstance3D" parent="." unique_id=1072213382]
+material_override = SubResource("StandardMaterial3D_o7drs")
+mesh = SubResource("ArrayMesh_2i5sv")
