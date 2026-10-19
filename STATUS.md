@@ -16,3 +16,4 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 - 2026-10-19: Phase 2 upload (game assets, world data, pilot models).
 - 2026-10-19: studio setup on branch studio/agent-v1 (AGENTS.md, game-designer agent, playbook, lessons, shared journal).
 - 2026-10-19: Sim work parked; a separate sim agent will own sim/ later.
+- 2026-10-19: Decision memo for open questions 1–11 (docs/decisions/2026-10-19-open-questions-1-to-11.md); 8 need only confirmation, 3 are real choices. Awaiting Tyler.
