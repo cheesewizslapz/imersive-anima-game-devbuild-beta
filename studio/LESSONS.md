@@ -20,6 +20,7 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 ## Performance
 - Count separate meshes × render passes (depth, colour, each shadow cascade), not just triangles, when hunting GPU cost. (2026-10-19, pilot GPU plan)
 - Creating a material inside a per-object helper silently defeats batching; cache materials by variant. (2026-10-19, pilot GPU plan)
+- Check the tessellation of code-generated meshes against their on-screen size; procedural grids drift far above need. (2026-10-19, pilot GPU plan)
 
 ## Art and look development
 - Judge silhouette, branching and surface transitions together; a convincing texture cannot hide a rigid outline.
