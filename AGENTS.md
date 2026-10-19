@@ -11,6 +11,12 @@ Hardware target: RTX 4060 8 GB VRAM, 16 GB RAM, Windows.
 3. `studio/LESSONS.md` — mistakes already paid for. Do not repeat them.
 4. The files for your task (design entry point: `docs/review/full-game-design/00-START-HERE.md`).
 
+## Canon (what the plan is)
+- **Canon = `docs/review/full-game-design/`**: chapters 00–60 plus its `sources/` decision files dated 2026-10-16 or later. Tyler and ChatGPT laid out the whole game there; it is the plan.
+- Inside canon, the newest dated Tyler decision wins (chapter 59 and the 2026-10-16+ decision records are the latest).
+- Everything else is **history**, not a competing option: `docs/claude-ai-docs/`, `docs/anima-hub/`, `docs-archive/`, handoffs before 2026-10-16, and older proposals (Proposal B/C, the 2026-10-13 draft lock, Avatar V1). Never raise a conflict between canon and history; canon wins automatically.
+- Only report contradictions **inside canon**, or gaps canon does not cover.
+
 ## Hard rules
 1. Work on a branch `agent/<topic>` (or `<tool>/<topic>`) and open a pull request. Never push to `main`.
 2. Never write secrets, API keys, tokens, usernames, server addresses or personal paths into any file. Use `%USERPROFILE%`, `%LOCALAPPDATA%` or repo-relative paths.

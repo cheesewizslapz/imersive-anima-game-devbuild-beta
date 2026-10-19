@@ -11,9 +11,12 @@ Owner and creative director: Tyler. He decides design, art, spend and anything p
 - `sim/` — Living World sim. PARKED: not being built now; it will get its own sim agent later. Game agents do not work on `sim/` unless Tyler asks.
 - `docs/review/full-game-design/` — paper design chapters 00–60 (items, recipes, quests, dungeons). On hold for building; the pilot is the allowed exception.
 
+## Canon
+The plan is `docs/review/full-game-design/` (chapters 00–60 + Oct 16+ decision files). Older docs are history only. See AGENTS.md > Canon.
+
 ## Settled vs open
 - Settled: v4.3 is the current game; old checkpoints are history; agents work through branches and pull requests.
-- Open: 11 design contradictions in OPEN-QUESTIONS.md (classes, skill count, level cap, companions, gems, investigation gate, peace length, ending, avatar, loot baseline, dragon/demon sources). Do not build on these until decided.
+- Open: only the items in OPEN-QUESTIONS.md (gaps or conflicts inside canon).
 
 ## Where to look (open only what the task needs)
 | Need | File |
