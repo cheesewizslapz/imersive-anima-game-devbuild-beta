@@ -7,3 +7,4 @@ One line per decision: date, decision, who decided, why, where it is recorded. N
 - 2026-10-19 — Sim is parked; game agents leave sim/ alone; a dedicated sim agent comes later. — Tyler.
 - 2026-10-19 — PC is the master copy; GitHub is synced from it with Sync-To-GitHub.cmd. — Tyler.
 - 2026-10-19 — Canon is docs/review/full-game-design (chapters 00–60 + Oct 16+ decisions); older docs are history and lose automatically. Earlier 11 open questions closed by this rule. — Tyler.
+- 2026-10-19 — Level cap is 100 for Arc One's region; Arc Two raises it. Store XP/levels in 64-bit numbers so the later raise needs no save migration. — Tyler.
