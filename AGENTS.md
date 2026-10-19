@@ -6,7 +6,7 @@ Solo 3D anime-style game. Godot 4.7.2 (Forward+, Jolt physics), Blender 5.2.2, T
 Hardware target: RTX 4060 8 GB VRAM, 16 GB RAM, Windows.
 
 ## Read before any task (in this order)
-1. `STATUS.md` — what is done, what is not, what is next.
+1. `studio/QUICK-CONTEXT.md` — one-page summary and the reading rules. Then `STATUS.md` — what is done, what is not, what is next.
 2. `OPEN-QUESTIONS.md` — design contradictions. Never resolve one silently.
 3. `studio/LESSONS.md` — mistakes already paid for. Do not repeat them.
 4. The files for your task (design entry point: `docs/review/full-game-design/00-START-HERE.md`).
