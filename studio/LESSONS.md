@@ -1,0 +1,44 @@
+# Lessons already paid for
+Curated from `game/journal/` (Oct 15–18) and the shared project journal. One line each, general wording. Add new ones at the bottom of the right section with the date and source.
+
+## Proof and honesty
+- A failed close-up or failed contact test outranks an optimistic status message.
+- Shape keys, clips and successful imports are parts of the work, not proof of finished quality.
+- Keep design requirements separate from implementation claims.
+- Representative samples are not full coverage; say which one you have.
+- Treat researched guides as procedures awaiting proof in our own engine.
+
+## Testing
+- Test the player's complete route, not only isolated ground hits.
+- Use the game's real physics rate in timed tests; time simulation tests in ticks, not wall-clock time.
+- Compare saved code and assets before blaming interpolation; separate a changed pose from a broken animation loop.
+- Require a generator's own completion marker and inspect stderr: Blender can exit successfully after a Python error.
+- Use isolated save folders and disabled autosave in tests; never touch player saves.
+
+## Art and look development
+- Judge silhouette, branching and surface transitions together; a convincing texture cannot hide a rigid outline.
+- Check the whole asset at several scales; a change at one distance can expose hidden defects at another.
+- Reduce structural and material discontinuities before adding more detail; more leaves did not fix angular cores.
+- Let the texture alpha define a plant's silhouette; one shared pointed mesh made every leaf look like a spear.
+- Judge placement, form, material response and motion separately, then together.
+- Inspect every reference view before reconstruction and check geometry from several angles before materials hide defects.
+- Inspect body alignment in profile, not only from a front three-quarter view.
+
+## World building
+- Measure the actual terrain in the live scene before placing large props or setting altitude guarantees; coarse grids miss peaks.
+- Plant on the final deformed surface, including secondary ledges, not the starting primitive.
+- Validate attachment along the plant's growth direction and exclude other bodies from the check.
+- Moving a floating landmass also moves its plants, collision, routes and water; update them together.
+- Freeze the owner's approved layout and record derived choices separately.
+
+## Animation and props
+- Use the real prop dimensions in both fitting and testing.
+- Keep opposing-thumb movement distinct from finger flexion.
+
+## Process
+- Match the camera before and after a repair, or a removal can look like a viewpoint change.
+- Keep independent random streams so unrelated geometry does not move accidentally.
+- Specify what a simulation must affect before choosing an expensive solver.
+- Keep the editable source next to the runtime data.
+- Keep failure evidence alongside attractive captures.
+- Small samples lie: one good run is not a trend.
