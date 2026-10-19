@@ -11,3 +11,5 @@ One line per decision: date, decision, who decided, why, where it is recorded. N
 - 2026-10-19 — Pilot grip/arcs: cheap route (code only; no new Blender clips; source animation library untouched), extended to reshape axe and pick arcs in code (separate wind-up height, wrist cock, wrist snap per tool). — Tyler.
 - 2026-10-19 — The pilot seal script writes to `C:\LocalStudio\Docs\review\full-game-design` and `C:\LocalStudio\Assets\original` remain approved. — Tyler.
 - 2026-10-19 — Pilot grip tuning on the grey reference body is accepted as possibly temporary; open question 5 (representative character) stays open. — Tyler.
+- 2026-10-19 — Pilot hip/torso weight approved now (carries over to any final character); code only, no new clips, checkpoint-27 body switchable (`body_mode`, `-- --body-legacy`). — Tyler.
+- 2026-10-19 — Checkpoint-28 body work held in an isolated copy and not sealed, because another session was editing the master pilot under the same checkpoint number; seal order is for Tyler to decide. — Claude (pending Tyler).

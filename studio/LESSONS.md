@@ -14,6 +14,8 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - Compare saved code and assets before blaming interpolation; separate a changed pose from a broken animation loop.
 - Require a generator's own completion marker and inspect stderr: Blender can exit successfully after a Python error.
 - Use isolated save folders and disabled autosave in tests; never touch player saves.
+- Make test runners resolve their root from their own location; a fixed path silently tests a different copy. (2026-10-19, pilot hip/torso)
+- Label frame-time numbers by what they measure (GPU timer or frame delta, vsync, resolution, GPU model); a frame delta is not GPU time. (2026-10-19, pilot hip/torso)
 
 ## Art and look development
 - Judge silhouette, branching and surface transitions together; a convincing texture cannot hide a rigid outline.
@@ -36,6 +38,7 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - Keep opposing-thumb movement distinct from finger flexion.
 - Close a grip by fitting the handle to natural joint proportions; closing each joint until contact stops on the fingertip and makes a claw. (2026-10-19, pilot grip)
 - Measure skeleton-modifier results inside the modifier; the engine restores modifier output after the frame. (2026-10-19, pilot grip)
+- Let the torso share an overhead wind-up (open, extend, lift the clavicle) rather than raising the arm further; the shoulder mesh stops crushing. (2026-10-19, pilot hip/torso)
 
 ## Process
 - Match the camera before and after a repair, or a removal can look like a viewpoint change.
@@ -47,3 +50,4 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - Small samples lie: one good run is not a trend.
 - A contradiction list goes stale fast; check the newest decision record before treating an item as open. (2026-10-19, open-questions memo)
 - Read the decision log before proposing work, not only the status page. (2026-10-19, open-questions memo)
+- Before working in a shared master folder, list files changed since the last seal; another session may be mid-change under the same checkpoint number. (2026-10-19, pilot hip/torso)
