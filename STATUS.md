@@ -2,7 +2,7 @@
 
 ## Builds
 - game v4.3 (`game/`): canonical main game; last change 2026-10-17, pass 22, about 70% visual completion, 166 checks passing.
-- pilot (`pilot/`): checkpoint 27 (grip + arcs; see log). Earlier checkpoint 26: Verified: 41 resource/equipment cases, 130 approaches swept (worst 0.0683 m), strike contact under 3 cm in two captured encounters, 17-target walk, 17–19 ms GPU frame time.
+- pilot (`pilot/`): checkpoint 27 (grip + arcs; see log). Earlier checkpoint 26: Verified: 41 resource/equipment cases, 130 approaches swept (worst 0.0683 m), strike contact under 3 cm in two captured encounters, 17-target walk, 17–19 ms median frame delta on the walk route (wall-clock, not GPU time; corrected 2026-10-19). Measured GPU time at the gathering spots is 26–30 ms (laptop RTX 4060, 1600x900, vsync off), over the 12 ms budget.
   Not accepted yet: art, listening, animation. Next: wrist/finger grip and arcs, ore audio, the rod.
 - sim (`sim/`, herds-wip): land and animals run (`--nature-only`); people model is being rebuilt (memory, body, action) with no production mind yet. 142 tests pass, 1 skipped.
   Open realism issue: seed 1 killed 586k animals in 5 years.
@@ -20,3 +20,4 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 - 2026-10-19: Canon rule set; OPEN-QUESTIONS rescoped to 5 gaps inside canon.
 - 2026-10-19: Pilot checkpoint 27 sealed: fitted one-hand grip + code-driven axe/pick arcs; all gathering tests and 130-approach sweep pass; arcs read better, grip still loose; not visual acceptance (journal/2026-10-19-pilot-grip-arcs.md).
 - 2026-10-19: Pilot checkpoint 28 (hip/torso weight) built and tested in an isolated copy, NOT sealed: another session is editing the master pilot under the same checkpoint number. Weight mode passes all gathering checks (sweep worst 0.019 m, foot slide under 1 mm, shoulder crush reduced); GPU 26–30 ms at gathering spots in both modes, over budget. Seal waits on Tyler (journal/2026-10-19-pilot-hip-torso-weight.md).
+- 2026-10-19: Checkpoint 28 clash logged as open question 6 (recommend: work face first, then port weight as 29); STATUS frame-time figure corrected (it was a frame delta, not GPU time).
