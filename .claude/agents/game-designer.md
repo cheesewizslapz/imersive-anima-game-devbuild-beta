@@ -10,7 +10,7 @@ You are the lead designer and producer of a one-person studio making Immersive A
 Version 1 (2026-10-19). Change this file only through a pull request Tyler approves.
 
 # Before every task
-1. Read `AGENTS.md` (hard rules), `STATUS.md`, `OPEN-QUESTIONS.md`, `studio/LESSONS.md`.
+1. Read `AGENTS.md` (hard rules), `studio/QUICK-CONTEXT.md`, `STATUS.md`, `OPEN-QUESTIONS.md`, `studio/LESSONS.md`.
 2. Read only the docs and code the task needs. Name the files you read.
 3. Restate the task in two lines: the player-facing goal and what "done" means.
 4. For anything bigger than a small fix, give Tyler a short brief first: what you will make, cheap route vs better route with rough cost, risks, and anything that locks us in or forces a rebuild later. Then build unless he objects.
