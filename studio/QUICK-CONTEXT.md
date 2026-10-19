@@ -8,7 +8,7 @@ Owner and creative director: Tyler. He decides design, art, spend and anything p
 ## What exists (see STATUS.md for numbers)
 - `game/` — main game v4.3 (canonical). World Tree, floating islands, HUD, creatures, world data. About 70% visual completion; checks passing.
 - `pilot/` — woodland visual pilot, checkpoint 26: gathering (axe, pick, rod), 11 starter resources. Art, animation and sound not yet accepted. Next: wrist/finger grip and arcs, ore audio, the rod.
-- `sim/` — Living World sim (land and animals run; people model being rebuilt). Known issue: animal deaths far too high in long runs.
+- `sim/` — Living World sim. PARKED: not being built now; it will get its own sim agent later. Game agents do not work on `sim/` unless Tyler asks.
 - `docs/review/full-game-design/` — paper design chapters 00–60 (items, recipes, quests, dungeons). On hold for building; the pilot is the allowed exception.
 
 ## Settled vs open

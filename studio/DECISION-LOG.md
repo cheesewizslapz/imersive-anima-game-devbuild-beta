@@ -4,3 +4,4 @@ One line per decision: date, decision, who decided, why, where it is recorded. N
 - 2026-10-19 — New private repo is the shared record for all agents; the older garage repo is retired from use. — Tyler.
 - 2026-10-19 — The current game is v4.3; older checkpoints are history and moved out. — Tyler.
 - 2026-10-19 — Agents work on branches and pull requests; `main` changes only by Tyler's approval. — Tyler.
+- 2026-10-19 — Sim is parked; game agents leave sim/ alone; a dedicated sim agent comes later. — Tyler.
