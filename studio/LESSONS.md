@@ -17,6 +17,10 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - Make test runners resolve their root from their own location; a fixed path silently tests a different copy. (2026-10-19, pilot hip/torso)
 - Label frame-time numbers by what they measure (GPU timer or frame delta, vsync, resolution, GPU model); a frame delta is not GPU time. (2026-10-19, pilot hip/torso)
 
+## Performance
+- Count separate meshes × render passes (depth, colour, each shadow cascade), not just triangles, when hunting GPU cost. (2026-10-19, pilot GPU plan)
+- Creating a material inside a per-object helper silently defeats batching; cache materials by variant. (2026-10-19, pilot GPU plan)
+
 ## Art and look development
 - Judge silhouette, branching and surface transitions together; a convincing texture cannot hide a rigid outline.
 - Check the whole asset at several scales; a change at one distance can expose hidden defects at another.
