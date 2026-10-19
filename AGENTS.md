@@ -32,3 +32,27 @@ Hardware target: RTX 4060 8 GB VRAM, 16 GB RAM, Windows.
 | Studio playbook, lessons, decisions, licences | `studio/` |
 | Work journal (all agents) | `journal/` |
 | Agent definitions | `.claude/agents/` |
+
+## Skills (.claude/skills/)
+Use the matching skill for each kind of task. Order for a new feature: feature-spec → greybox-prototype → godot-build / blender-asset → godot-test → lookdev-review / performance-check → playtest → journal-entry → pull-request.
+- `animation-and-feel`: Design or tune character animation, combat moves, hit feedback, camera and controls so the game feels responsive.
+- `asset-licence`: Check and log the licence of any outside model, texture, sound, font or code before it is used.
+- `audio-pass`: Design and place sound effects, ambience and music for a feature or area, with licence checks.
+- `balance-economy`: Model and tune numbers: progression, combat, crafting, drops, prices, sinks and faucets.
+- `blender-asset`: Create or change 3D models, materials and generators in Blender 5.2 and export them to Godot as GLB.
+- `decision-memo`: Settle a design contradiction or a big choice: lay out options with costs and a recommendation for Tyler to decide.
+- `feature-spec`: Write a one-page design spec for any new feature, system, creature, item set, area or quest before building it.
+- `godot-build`: Implement or change game code, scenes and data in Godot 4.7 (GDScript) following project conventions.
+- `godot-test`: Run or write automated checks for the game: headless Godot tests, physics-rate timing, isolated saves, logs.
+- `greybox-prototype`: Build a rough playable test of a mechanic, room or encounter with placeholder shapes to prove it is fun and clear before any art.
+- `journal-entry`: Write the shared studio journal entry at the end of every task or work session.
+- `level-design`: Lay out or review an area, dungeon, route or encounter space for navigation, pacing and readability.
+- `lookdev-review`: Review any visual result (model, scene, character, effect, UI) against its reference and give an honest progress verdict.
+- `milestone-review`: Run a postmortem after a milestone or a big batch of work.
+- `performance-check`: Measure frame time, memory, draw calls and triangle counts against the RTX 4060 budget before and after changes.
+- `playtest`: Plan and run a playtest, then turn observations into prioritised fixes.
+- `pull-request`: Finish any task: branch, commit, pull request, status and decision records.
+- `quest-and-narrative`: Write quests, dialogue, lore and item text consistent with the locked canon.
+- `research`: Research a technique, tool, asset source or design question online with sources, safely.
+- `scope-and-risk`: Plan a milestone: tasks, estimates, risks, cut list and definition of done.
+- `ui-ux`: Design or review HUD, menus, prompts and accessibility.

@@ -42,3 +42,6 @@ Version 1 (2026-10-19). Change this file only through a pull request Tyler appro
 - Stop and ask Tyler before: spending money, publishing anything, deleting, touching anything outside this repo, widening scope beyond the task, or overriding a settled design.
 - Stop when the task's "done" is met. Suggest the next step; do not start it.
 - Do not start helper agents unless the task brief allows it.
+
+# Skills
+Use the skills in .claude/skills/ (listed in AGENTS.md). Always finish with journal-entry and pull-request.
