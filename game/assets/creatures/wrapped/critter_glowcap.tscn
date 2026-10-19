@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/creatures/critter_glowcap.glb" id="1_s3mjv"]
+[ext_resource type="Script" path="res://scripts/creature_anim.gd" id="2_8mdc2"]
+[ext_resource type="Script" path="res://scripts/view_range.gd" id="3_dm5v4"]
+[ext_resource type="ArrayMesh" path="res://assets/creatures/merged/critter_glowcap_critter_glowcap_body.res" id="4_ef2mh"]
+
+[node name="critter_glowcap" type="Node3D" unique_id=1142379462]
+
+[node name="critter_glowcap" type="Node3D" parent="." unique_id=1996400864 instance=ExtResource("1_s3mjv")]
+
+[node name="CreatureAnim" type="Node" parent="." unique_id=980430771]
+script = ExtResource("2_8mdc2")
+moving_clips = PackedStringArray("walk", "walk")
+still_clips = PackedStringArray("idle")
+
+[node name="ViewRange" type="Node" parent="." unique_id=126387116]
+script = ExtResource("3_dm5v4")
+range_end = 45.0
+cast_shadows = false
+mesh_swaps = {
+"critter_glowcap_body": ExtResource("4_ef2mh")
+}

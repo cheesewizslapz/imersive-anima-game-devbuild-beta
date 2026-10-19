@@ -1,0 +1,77 @@
+{
+ "id": "korvax_card",
+ "name": "Korvax",
+ "title": "",
+ "card": "",
+ "height_m": 2.049,
+ "width_m": 2.413,
+ "hips_height_m": 0.898,
+ "bones": 65,
+ "bones_added": [],
+ "materials": [
+  "korvax_toon"
+ ],
+ "tris": 45000,
+ "hands": {
+  "right": "right_weapon",
+  "left": "left_weapon"
+ },
+ "meshes": [
+  "korvax_body"
+ ],
+ "source_mesh": "/home/claude/w/batch/glb/hy_korvax_s101.glb",
+ "source_views": {
+  "front": "/home/claude/w/char_hy/views/korvax_front.png",
+  "side": "/home/claude/w/char_hy/views/korvax_side.png",
+  "back": "/home/claude/w/char_hy/views/korvax_back.png"
+ },
+ "palette": [
+  [
+   "#2a2529",
+   0.234
+  ],
+  [
+   "#43444e",
+   0.156
+  ],
+  [
+   "#866f5e",
+   0.143
+  ],
+  [
+   "#663431",
+   0.122
+  ],
+  [
+   "#993c35",
+   0.108
+  ],
+  [
+   "#d15c2d",
+   0.105
+  ],
+  [
+   "#c09769",
+   0.088
+  ],
+  [
+   "#d7c2a2",
+   0.045
+  ]
+ ],
+ "glow_share": 0.0,
+ "fit": {
+  "orientation": {
+   "note": "fixed by --facing z,-y"
+  },
+  "side_camera": "+X",
+  "silhouette_iou": {
+   "front": 0.869,
+   "side": 0.812,
+   "back": 0.859
+  },
+  "arms": "down",
+  "arm_hang_deg": 71.3
+ },
+ "notes": "Made by hy_fit from an image-to-3D mesh: oriented by silhouette match, cleaned and decimated, painted by projecting the reference views (front > side > back, face-on wins), on the shared UAL/UBC skeleton (names, hierarchy, rolls and T rest pose kept; joints moved to the mesh), weights copied from the base body (nearest face, interpolated, 4 per vertex). One toon material with the painted texture. Front faces Blender -Y."
+}

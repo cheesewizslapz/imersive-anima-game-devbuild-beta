@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/water_ribbon.gdshader" id="1_2ecud"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2ecud")
+shader_parameter/shallow = Color(0.36, 0.72, 0.82, 0.55)
+shader_parameter/deep = Color(0.1, 0.34, 0.62, 0.86)
+shader_parameter/foam = Color(0.92, 0.97, 1, 1)
+shader_parameter/flow_speed = 1.6
+shader_parameter/ripple_scale = 0.35
+shader_parameter/foam_amount = 0.35

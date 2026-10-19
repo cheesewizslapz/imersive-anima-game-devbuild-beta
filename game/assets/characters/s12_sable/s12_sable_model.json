@@ -1,0 +1,75 @@
+{
+ "id": "s12_sable",
+ "name": "S12 Sable",
+ "title": "",
+ "card": "",
+ "height_m": 1.8,
+ "width_m": 2.601,
+ "hips_height_m": 0.812,
+ "bones": 65,
+ "bones_added": [],
+ "materials": [
+  "s12_sable_toon"
+ ],
+ "tris": 45000,
+ "hands": {
+  "right": "right_weapon",
+  "left": ""
+ },
+ "meshes": [
+  "s12_sable_body"
+ ],
+ "source_mesh": "/home/claude/w/batch/glb/hy_sable_s101.glb",
+ "source_views": {
+  "front": "/home/claude/w/char_hy/views/s12_sable_front.png",
+  "back": "/home/claude/w/char_hy/views/s12_sable_back.png"
+ },
+ "palette": [
+  [
+   "#363634",
+   0.2
+  ],
+  [
+   "#75512f",
+   0.158
+  ],
+  [
+   "#cb9442",
+   0.154
+  ],
+  [
+   "#3c5d74",
+   0.151
+  ],
+  [
+   "#080606",
+   0.099
+  ],
+  [
+   "#847365",
+   0.09
+  ],
+  [
+   "#aea395",
+   0.089
+  ],
+  [
+   "#d9d2c8",
+   0.06
+  ]
+ ],
+ "glow_share": 0.0,
+ "fit": {
+  "orientation": {
+   "note": "fixed by --facing z,-y"
+  },
+  "side_camera": "+X",
+  "silhouette_iou": {
+   "front": 0.659,
+   "back": 0.532
+  },
+  "arms": "down",
+  "arm_hang_deg": 72.7
+ },
+ "notes": "Made by hy_fit from an image-to-3D mesh: oriented by silhouette match, cleaned and decimated, painted by projecting the reference views (front > side > back, face-on wins), on the shared UAL/UBC skeleton (names, hierarchy, rolls and T rest pose kept; joints moved to the mesh), weights copied from the base body (nearest face, interpolated, 4 per vertex). One toon material with the painted texture. Front faces Blender -Y."
+}

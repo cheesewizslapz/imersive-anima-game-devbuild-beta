@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/polish/waterfall_mist.gdshader" id="1_bragj"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bragj")
+shader_parameter/mist_color = null
+shader_parameter/mist_shade_color = null
+shader_parameter/mist_night_color = null
+shader_parameter/rise = null
+shader_parameter/opacity = null
+shader_parameter/fade_distance = null

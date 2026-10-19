@@ -1,0 +1,33 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/polish/flora_foliage_tint.gdshader" id="1_4n5ig"]
+[ext_resource type="Texture2D" path="res://assets/flora/tree_fan_palm_b_leaf_palm_fan.png" id="2_cy6ej"]
+
+[resource]
+resource_name = "leaf_palm_fan_foliage"
+render_priority = 0
+shader = ExtResource("1_4n5ig")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_edge_width = null
+shader_parameter/toon_shadow_floor = null
+shader_parameter/toon_shadow_tint = null
+shader_parameter/toon_rim_amount = null
+shader_parameter/toon_rim_width = null
+shader_parameter/toon_spec_amount = null
+shader_parameter/toon_spec_size = null
+shader_parameter/tint_amount = null
+shader_parameter/tint_seed = null
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("2_cy6ej")
+shader_parameter/tip_tint = null
+shader_parameter/alpha_cut = null
+shader_parameter/sway_amount = null
+shader_parameter/sway_speed = null
+shader_parameter/plant_base = 11.134355
+shader_parameter/plant_height = 6.7046824
+shader_parameter/sway_hang = false
+shader_parameter/use_vertex_color_mask = null
+shader_parameter/push_radius = null
+shader_parameter/push_amount = null
+shader_parameter/normal_up_blend = null

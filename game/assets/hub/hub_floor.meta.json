@@ -1,0 +1,60 @@
+{
+ "pit_centre": [
+  0.0,
+  -1.0
+ ],
+ "lip_r": 5.2,
+ "step1": [
+  4.4,
+  5.2,
+  -0.3
+ ],
+ "step2": [
+  3.6,
+  4.4,
+  -0.6
+ ],
+ "pit_floor": [
+  3.6,
+  -0.9
+ ],
+ "drains": [
+  [
+   -2.4,
+   -10.8,
+   0
+  ],
+  [
+   2.4,
+   -10.8,
+   0
+  ],
+  [
+   0.0,
+   5.6,
+   0
+  ],
+  [
+   12.45,
+   0.5,
+   90
+  ],
+  [
+   -12.45,
+   -11.9,
+   90
+  ],
+  [
+   -6.6,
+   5.6,
+   0
+  ]
+ ],
+ "clear_zone": [
+  3.0,
+  13.0,
+  -12.0,
+  -3.0
+ ],
+ "note": "clear-zone outline is clipped where it would cross the pit (its corner (3,-3) lies inside the pit lip)"
+}

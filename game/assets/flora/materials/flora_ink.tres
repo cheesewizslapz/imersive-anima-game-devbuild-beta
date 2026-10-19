@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://assets/flora/materials/flora_ink_outline.tres" id="1_8egfy"]
+[ext_resource type="Shader" path="res://look/anima_toon/toon.gdshader" id="2_a1qy6"]
+
+[resource]
+render_priority = 0
+next_pass = ExtResource("1_8egfy")
+shader = ExtResource("2_a1qy6")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_edge_width = null
+shader_parameter/toon_shadow_floor = null
+shader_parameter/toon_shadow_tint = null
+shader_parameter/toon_rim_amount = null
+shader_parameter/toon_rim_width = null
+shader_parameter/toon_spec_amount = null
+shader_parameter/toon_spec_size = null
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/use_vertex_color = true
+shader_parameter/emission = null
+shader_parameter/emission_energy = null

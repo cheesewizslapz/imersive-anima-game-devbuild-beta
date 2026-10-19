@@ -1,0 +1,1180 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-4_-4.res" id="1_1gtio"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-3_-4.res" id="2_c26bx"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-2_-4.res" id="3_v3lls"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-1_-4.res" id="4_dvnpr"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_0_-4.res" id="5_ywq2h"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_1_-4.res" id="6_er3lm"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_2_-4.res" id="7_h3eaa"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-4_-3.res" id="8_f5kh1"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-3_-3.res" id="9_5y8vo"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-2_-3.res" id="10_c0fqg"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-1_-3.res" id="11_mwgpg"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_0_-3.res" id="12_1nfpc"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_1_-3.res" id="13_53xwd"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_2_-3.res" id="14_fipfq"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-4_-2.res" id="15_kk38a"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-3_-2.res" id="16_8jk23"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-2_-2.res" id="17_aqa27"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-1_-2.res" id="18_mm234"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_0_-2.res" id="19_ebmof"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_1_-2.res" id="20_nol76"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_2_-2.res" id="21_65w3s"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_3_-2.res" id="22_at8ec"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-4_-1.res" id="23_huagq"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-3_-1.res" id="24_iqiff"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-2_-1.res" id="25_kx71o"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-1_-1.res" id="26_2jiam"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_0_-1.res" id="27_h0u5l"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_1_-1.res" id="28_fa1yc"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_2_-1.res" id="29_storu"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_3_-1.res" id="30_0v0fl"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-4_0.res" id="31_307sj"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-3_0.res" id="32_rc8he"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-2_0.res" id="33_8ky80"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-1_0.res" id="34_csr1e"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_0_0.res" id="35_5oss3"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_1_0.res" id="36_s4prk"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_2_0.res" id="37_8xyky"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_3_0.res" id="38_lfwww"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-4_1.res" id="39_um5x2"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-3_1.res" id="40_fipbt"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-2_1.res" id="41_anf4f"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-1_1.res" id="42_327bq"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_0_1.res" id="43_7h2fl"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_1_1.res" id="44_it2hu"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_2_1.res" id="45_orwdv"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_3_1.res" id="46_8pyo4"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-4_2.res" id="47_64vw7"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-3_2.res" id="48_kdmts"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-2_2.res" id="49_vohf2"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-1_2.res" id="50_4lr2v"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_0_2.res" id="51_tplta"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_1_2.res" id="52_tj6i0"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_2_2.res" id="53_7vqk4"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_3_2.res" id="54_3xgsj"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-4_3.res" id="55_vcrwp"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-3_3.res" id="56_7080u"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-2_3.res" id="57_qa3lx"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_-1_3.res" id="58_ykqms"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_0_3.res" id="59_kfb0n"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_1_3.res" id="60_35jst"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_2_3.res" id="61_74ni6"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/lake_3_3.res" id="62_c5yry"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-4_-4.res" id="63_j8fup"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-4_-3.res" id="64_rxf27"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-4_-2.res" id="65_3pkxk"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-4_-1.res" id="66_cj3pe"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-4_0.res" id="67_7nyob"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-4_1.res" id="68_vcqkr"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-4_2.res" id="69_mwx6e"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-4_3.res" id="70_vi2df"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-3_-4.res" id="71_e2vq5"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-3_-3.res" id="72_x5fet"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-3_-2.res" id="73_t5svf"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-3_-1.res" id="74_s7qog"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-3_0.res" id="75_wecdy"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-3_1.res" id="76_rfgm2"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-3_2.res" id="77_tb0u8"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-3_3.res" id="78_wvsiu"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-2_-4.res" id="79_lq8wd"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-2_-3.res" id="80_d33g7"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-2_-2.res" id="81_whilb"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-2_0.res" id="82_po0x0"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-2_1.res" id="83_omr85"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-2_2.res" id="84_gq7px"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-2_3.res" id="85_losv0"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-1_-4.res" id="86_v5mtd"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-1_-3.res" id="87_5k17w"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-1_-2.res" id="88_sgk5j"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-1_-1.res" id="89_3ohni"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-1_0.res" id="90_7oura"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-1_1.res" id="91_qdyfk"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-1_2.res" id="92_nqwwd"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_-1_3.res" id="93_teunq"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_0_-4.res" id="94_4x6ub"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_0_-3.res" id="95_gtouq"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_0_-2.res" id="96_vylrg"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_0_-1.res" id="97_gkydg"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_0_0.res" id="98_bs842"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_0_1.res" id="99_83j7y"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_0_2.res" id="100_eprc6"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_0_3.res" id="101_mb35a"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_1_-4.res" id="102_nc83h"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_1_-3.res" id="103_p1w52"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_1_-2.res" id="104_wuqy5"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_1_-1.res" id="105_0qefg"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_1_0.res" id="106_5qs6m"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_1_1.res" id="107_jbxg6"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_1_2.res" id="108_dqj5g"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_1_3.res" id="109_vx8nw"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_2_-4.res" id="110_t8ku6"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_2_-3.res" id="111_tq1h5"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_2_-2.res" id="112_w3er1"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_2_-1.res" id="113_bodai"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_2_0.res" id="114_75yuc"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_2_1.res" id="115_mt6y1"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_2_2.res" id="116_imcfl"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_2_3.res" id="117_2o1el"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_3_-4.res" id="118_sc127"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_3_-3.res" id="119_idpvp"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_3_-2.res" id="120_aeyaa"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_3_-1.res" id="121_65d0o"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_3_0.res" id="122_2d0v8"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_3_1.res" id="123_mjn1y"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_3_2.res" id="124_gt4ah"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_creek_3_3.res" id="125_t4oxt"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-4_-4.res" id="126_ropxy"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-4_-3.res" id="127_nwe5k"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-4_-2.res" id="128_ncelc"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-4_-1.res" id="129_4w1oi"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-4_0.res" id="130_06mfg"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-4_1.res" id="131_52ewo"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-4_2.res" id="132_jnp4h"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-4_3.res" id="133_41gok"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-3_-3.res" id="134_5kktw"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-3_-1.res" id="135_gae5u"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-3_0.res" id="136_bxifl"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-3_1.res" id="137_lnrfl"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-2_-4.res" id="138_etfmu"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-2_-3.res" id="139_cum88"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-2_0.res" id="140_wfhv8"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-2_1.res" id="141_ehn8s"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-2_2.res" id="142_s7yu6"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-1_-3.res" id="143_448eu"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-1_-2.res" id="144_1by8r"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-1_-1.res" id="145_c0j6x"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-1_0.res" id="146_8j30i"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-1_1.res" id="147_yeei7"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_-1_2.res" id="148_n0crs"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_0_-4.res" id="149_fqjvk"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_0_-3.res" id="150_us7np"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_0_-2.res" id="151_fqvff"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_0_-1.res" id="152_6w21m"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_0_0.res" id="153_h1go2"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_0_1.res" id="154_noosl"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_0_2.res" id="155_eb4le"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_1_-4.res" id="156_61fmg"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_1_-3.res" id="157_o8ii8"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_1_-2.res" id="158_153u3"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_1_-1.res" id="159_5u72f"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_1_0.res" id="160_kippr"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_1_1.res" id="161_87to0"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_1_2.res" id="162_ro020"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_2_0.res" id="163_wwg32"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_2_1.res" id="164_ssfh0"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_2_2.res" id="165_os54m"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_3_-1.res" id="166_silkl"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_3_0.res" id="167_2dak2"]
+[ext_resource type="ArrayMesh" path="res://assets/generated/water8k_v10/rib_river_3_2.res" id="168_xe3cr"]
+
+[node name="Water8kV10" type="Node3D" unique_id=2137426160]
+
+[node name="lake_-4_-4" type="MeshInstance3D" parent="." unique_id=298372754]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("1_1gtio")
+
+[node name="lake_-3_-4" type="MeshInstance3D" parent="." unique_id=840710880]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("2_c26bx")
+
+[node name="lake_-2_-4" type="MeshInstance3D" parent="." unique_id=2059401627]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("3_v3lls")
+
+[node name="lake_-1_-4" type="MeshInstance3D" parent="." unique_id=1956477977]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("4_dvnpr")
+
+[node name="lake_0_-4" type="MeshInstance3D" parent="." unique_id=108716807]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("5_ywq2h")
+
+[node name="lake_1_-4" type="MeshInstance3D" parent="." unique_id=661794473]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("6_er3lm")
+
+[node name="lake_2_-4" type="MeshInstance3D" parent="." unique_id=2068508249]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("7_h3eaa")
+
+[node name="lake_-4_-3" type="MeshInstance3D" parent="." unique_id=1803949434]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("8_f5kh1")
+
+[node name="lake_-3_-3" type="MeshInstance3D" parent="." unique_id=493981119]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("9_5y8vo")
+
+[node name="lake_-2_-3" type="MeshInstance3D" parent="." unique_id=2138823823]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("10_c0fqg")
+
+[node name="lake_-1_-3" type="MeshInstance3D" parent="." unique_id=1526508761]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("11_mwgpg")
+
+[node name="lake_0_-3" type="MeshInstance3D" parent="." unique_id=675909955]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("12_1nfpc")
+
+[node name="lake_1_-3" type="MeshInstance3D" parent="." unique_id=975126771]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("13_53xwd")
+
+[node name="lake_2_-3" type="MeshInstance3D" parent="." unique_id=1170196023]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("14_fipfq")
+
+[node name="lake_-4_-2" type="MeshInstance3D" parent="." unique_id=1774699246]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("15_kk38a")
+
+[node name="lake_-3_-2" type="MeshInstance3D" parent="." unique_id=1398830051]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("16_8jk23")
+
+[node name="lake_-2_-2" type="MeshInstance3D" parent="." unique_id=543690623]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("17_aqa27")
+
+[node name="lake_-1_-2" type="MeshInstance3D" parent="." unique_id=279365205]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("18_mm234")
+
+[node name="lake_0_-2" type="MeshInstance3D" parent="." unique_id=2016438061]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("19_ebmof")
+
+[node name="lake_1_-2" type="MeshInstance3D" parent="." unique_id=1510042462]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("20_nol76")
+
+[node name="lake_2_-2" type="MeshInstance3D" parent="." unique_id=535964829]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("21_65w3s")
+
+[node name="lake_3_-2" type="MeshInstance3D" parent="." unique_id=1082093215]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("22_at8ec")
+
+[node name="lake_-4_-1" type="MeshInstance3D" parent="." unique_id=1083034170]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("23_huagq")
+
+[node name="lake_-3_-1" type="MeshInstance3D" parent="." unique_id=2133398473]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("24_iqiff")
+
+[node name="lake_-2_-1" type="MeshInstance3D" parent="." unique_id=857069736]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("25_kx71o")
+
+[node name="lake_-1_-1" type="MeshInstance3D" parent="." unique_id=1675654873]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("26_2jiam")
+
+[node name="lake_0_-1" type="MeshInstance3D" parent="." unique_id=803546331]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("27_h0u5l")
+
+[node name="lake_1_-1" type="MeshInstance3D" parent="." unique_id=221586757]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("28_fa1yc")
+
+[node name="lake_2_-1" type="MeshInstance3D" parent="." unique_id=334473649]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("29_storu")
+
+[node name="lake_3_-1" type="MeshInstance3D" parent="." unique_id=2053882255]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("30_0v0fl")
+
+[node name="lake_-4_0" type="MeshInstance3D" parent="." unique_id=659975797]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("31_307sj")
+
+[node name="lake_-3_0" type="MeshInstance3D" parent="." unique_id=2136319597]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("32_rc8he")
+
+[node name="lake_-2_0" type="MeshInstance3D" parent="." unique_id=1905303332]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("33_8ky80")
+
+[node name="lake_-1_0" type="MeshInstance3D" parent="." unique_id=1760211952]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("34_csr1e")
+
+[node name="lake_0_0" type="MeshInstance3D" parent="." unique_id=63668064]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("35_5oss3")
+
+[node name="lake_1_0" type="MeshInstance3D" parent="." unique_id=1348324224]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("36_s4prk")
+
+[node name="lake_2_0" type="MeshInstance3D" parent="." unique_id=827072222]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("37_8xyky")
+
+[node name="lake_3_0" type="MeshInstance3D" parent="." unique_id=1760941565]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("38_lfwww")
+
+[node name="lake_-4_1" type="MeshInstance3D" parent="." unique_id=1910706078]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("39_um5x2")
+
+[node name="lake_-3_1" type="MeshInstance3D" parent="." unique_id=1521447005]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("40_fipbt")
+
+[node name="lake_-2_1" type="MeshInstance3D" parent="." unique_id=1757629022]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("41_anf4f")
+
+[node name="lake_-1_1" type="MeshInstance3D" parent="." unique_id=1734740483]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("42_327bq")
+
+[node name="lake_0_1" type="MeshInstance3D" parent="." unique_id=1172828255]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("43_7h2fl")
+
+[node name="lake_1_1" type="MeshInstance3D" parent="." unique_id=2133863316]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("44_it2hu")
+
+[node name="lake_2_1" type="MeshInstance3D" parent="." unique_id=1537827718]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("45_orwdv")
+
+[node name="lake_3_1" type="MeshInstance3D" parent="." unique_id=109134417]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("46_8pyo4")
+
+[node name="lake_-4_2" type="MeshInstance3D" parent="." unique_id=392610813]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("47_64vw7")
+
+[node name="lake_-3_2" type="MeshInstance3D" parent="." unique_id=1751276136]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("48_kdmts")
+
+[node name="lake_-2_2" type="MeshInstance3D" parent="." unique_id=1729101592]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("49_vohf2")
+
+[node name="lake_-1_2" type="MeshInstance3D" parent="." unique_id=2045326168]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("50_4lr2v")
+
+[node name="lake_0_2" type="MeshInstance3D" parent="." unique_id=1226081491]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("51_tplta")
+
+[node name="lake_1_2" type="MeshInstance3D" parent="." unique_id=918337176]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("52_tj6i0")
+
+[node name="lake_2_2" type="MeshInstance3D" parent="." unique_id=112708386]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("53_7vqk4")
+
+[node name="lake_3_2" type="MeshInstance3D" parent="." unique_id=1719969434]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("54_3xgsj")
+
+[node name="lake_-4_3" type="MeshInstance3D" parent="." unique_id=1153567392]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("55_vcrwp")
+
+[node name="lake_-3_3" type="MeshInstance3D" parent="." unique_id=193594881]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("56_7080u")
+
+[node name="lake_-2_3" type="MeshInstance3D" parent="." unique_id=807294245]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("57_qa3lx")
+
+[node name="lake_-1_3" type="MeshInstance3D" parent="." unique_id=142167056]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("58_ykqms")
+
+[node name="lake_0_3" type="MeshInstance3D" parent="." unique_id=1595269964]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("59_kfb0n")
+
+[node name="lake_1_3" type="MeshInstance3D" parent="." unique_id=1861223379]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("60_35jst")
+
+[node name="lake_2_3" type="MeshInstance3D" parent="." unique_id=1829127089]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("61_74ni6")
+
+[node name="lake_3_3" type="MeshInstance3D" parent="." unique_id=1954171729]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("62_c5yry")
+
+[node name="rib_creek_-4_-4" type="MeshInstance3D" parent="." unique_id=609228408]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("63_j8fup")
+
+[node name="rib_creek_-4_-3" type="MeshInstance3D" parent="." unique_id=1299377395]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("64_rxf27")
+
+[node name="rib_creek_-4_-2" type="MeshInstance3D" parent="." unique_id=2059803541]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("65_3pkxk")
+
+[node name="rib_creek_-4_-1" type="MeshInstance3D" parent="." unique_id=715002308]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("66_cj3pe")
+
+[node name="rib_creek_-4_0" type="MeshInstance3D" parent="." unique_id=212260926]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("67_7nyob")
+
+[node name="rib_creek_-4_1" type="MeshInstance3D" parent="." unique_id=1796687912]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("68_vcqkr")
+
+[node name="rib_creek_-4_2" type="MeshInstance3D" parent="." unique_id=541619561]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("69_mwx6e")
+
+[node name="rib_creek_-4_3" type="MeshInstance3D" parent="." unique_id=1605009682]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("70_vi2df")
+
+[node name="rib_creek_-3_-4" type="MeshInstance3D" parent="." unique_id=770109088]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("71_e2vq5")
+
+[node name="rib_creek_-3_-3" type="MeshInstance3D" parent="." unique_id=1205312761]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("72_x5fet")
+
+[node name="rib_creek_-3_-2" type="MeshInstance3D" parent="." unique_id=1019856962]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("73_t5svf")
+
+[node name="rib_creek_-3_-1" type="MeshInstance3D" parent="." unique_id=1262146355]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("74_s7qog")
+
+[node name="rib_creek_-3_0" type="MeshInstance3D" parent="." unique_id=861526223]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("75_wecdy")
+
+[node name="rib_creek_-3_1" type="MeshInstance3D" parent="." unique_id=1412334920]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("76_rfgm2")
+
+[node name="rib_creek_-3_2" type="MeshInstance3D" parent="." unique_id=1810991011]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("77_tb0u8")
+
+[node name="rib_creek_-3_3" type="MeshInstance3D" parent="." unique_id=421624577]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("78_wvsiu")
+
+[node name="rib_creek_-2_-4" type="MeshInstance3D" parent="." unique_id=186894011]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("79_lq8wd")
+
+[node name="rib_creek_-2_-3" type="MeshInstance3D" parent="." unique_id=470232544]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("80_d33g7")
+
+[node name="rib_creek_-2_-2" type="MeshInstance3D" parent="." unique_id=463483162]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("81_whilb")
+
+[node name="rib_creek_-2_0" type="MeshInstance3D" parent="." unique_id=132464310]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("82_po0x0")
+
+[node name="rib_creek_-2_1" type="MeshInstance3D" parent="." unique_id=280096784]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("83_omr85")
+
+[node name="rib_creek_-2_2" type="MeshInstance3D" parent="." unique_id=1439968443]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("84_gq7px")
+
+[node name="rib_creek_-2_3" type="MeshInstance3D" parent="." unique_id=775293270]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("85_losv0")
+
+[node name="rib_creek_-1_-4" type="MeshInstance3D" parent="." unique_id=2105711773]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("86_v5mtd")
+
+[node name="rib_creek_-1_-3" type="MeshInstance3D" parent="." unique_id=121438592]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("87_5k17w")
+
+[node name="rib_creek_-1_-2" type="MeshInstance3D" parent="." unique_id=1737381036]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("88_sgk5j")
+
+[node name="rib_creek_-1_-1" type="MeshInstance3D" parent="." unique_id=1922372158]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("89_3ohni")
+
+[node name="rib_creek_-1_0" type="MeshInstance3D" parent="." unique_id=1459342445]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("90_7oura")
+
+[node name="rib_creek_-1_1" type="MeshInstance3D" parent="." unique_id=1399700547]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("91_qdyfk")
+
+[node name="rib_creek_-1_2" type="MeshInstance3D" parent="." unique_id=695725431]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("92_nqwwd")
+
+[node name="rib_creek_-1_3" type="MeshInstance3D" parent="." unique_id=964071133]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("93_teunq")
+
+[node name="rib_creek_0_-4" type="MeshInstance3D" parent="." unique_id=518480246]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("94_4x6ub")
+
+[node name="rib_creek_0_-3" type="MeshInstance3D" parent="." unique_id=1019136883]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("95_gtouq")
+
+[node name="rib_creek_0_-2" type="MeshInstance3D" parent="." unique_id=1938657541]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("96_vylrg")
+
+[node name="rib_creek_0_-1" type="MeshInstance3D" parent="." unique_id=2137151053]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("97_gkydg")
+
+[node name="rib_creek_0_0" type="MeshInstance3D" parent="." unique_id=1018600969]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("98_bs842")
+
+[node name="rib_creek_0_1" type="MeshInstance3D" parent="." unique_id=1274027340]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("99_83j7y")
+
+[node name="rib_creek_0_2" type="MeshInstance3D" parent="." unique_id=44758201]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("100_eprc6")
+
+[node name="rib_creek_0_3" type="MeshInstance3D" parent="." unique_id=1700369221]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("101_mb35a")
+
+[node name="rib_creek_1_-4" type="MeshInstance3D" parent="." unique_id=370070340]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("102_nc83h")
+
+[node name="rib_creek_1_-3" type="MeshInstance3D" parent="." unique_id=1272885591]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("103_p1w52")
+
+[node name="rib_creek_1_-2" type="MeshInstance3D" parent="." unique_id=1769384565]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("104_wuqy5")
+
+[node name="rib_creek_1_-1" type="MeshInstance3D" parent="." unique_id=1613250532]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("105_0qefg")
+
+[node name="rib_creek_1_0" type="MeshInstance3D" parent="." unique_id=1469870364]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("106_5qs6m")
+
+[node name="rib_creek_1_1" type="MeshInstance3D" parent="." unique_id=102378928]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("107_jbxg6")
+
+[node name="rib_creek_1_2" type="MeshInstance3D" parent="." unique_id=1436219264]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("108_dqj5g")
+
+[node name="rib_creek_1_3" type="MeshInstance3D" parent="." unique_id=1054425227]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("109_vx8nw")
+
+[node name="rib_creek_2_-4" type="MeshInstance3D" parent="." unique_id=1223849630]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("110_t8ku6")
+
+[node name="rib_creek_2_-3" type="MeshInstance3D" parent="." unique_id=395236957]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("111_tq1h5")
+
+[node name="rib_creek_2_-2" type="MeshInstance3D" parent="." unique_id=485283913]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("112_w3er1")
+
+[node name="rib_creek_2_-1" type="MeshInstance3D" parent="." unique_id=836473568]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("113_bodai")
+
+[node name="rib_creek_2_0" type="MeshInstance3D" parent="." unique_id=2109495567]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("114_75yuc")
+
+[node name="rib_creek_2_1" type="MeshInstance3D" parent="." unique_id=2008579739]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("115_mt6y1")
+
+[node name="rib_creek_2_2" type="MeshInstance3D" parent="." unique_id=781968053]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("116_imcfl")
+
+[node name="rib_creek_2_3" type="MeshInstance3D" parent="." unique_id=1392138978]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("117_2o1el")
+
+[node name="rib_creek_3_-4" type="MeshInstance3D" parent="." unique_id=300102442]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("118_sc127")
+
+[node name="rib_creek_3_-3" type="MeshInstance3D" parent="." unique_id=679435881]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("119_idpvp")
+
+[node name="rib_creek_3_-2" type="MeshInstance3D" parent="." unique_id=1938321737]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("120_aeyaa")
+
+[node name="rib_creek_3_-1" type="MeshInstance3D" parent="." unique_id=606757704]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("121_65d0o")
+
+[node name="rib_creek_3_0" type="MeshInstance3D" parent="." unique_id=139912352]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("122_2d0v8")
+
+[node name="rib_creek_3_1" type="MeshInstance3D" parent="." unique_id=256956038]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("123_mjn1y")
+
+[node name="rib_creek_3_2" type="MeshInstance3D" parent="." unique_id=45528065]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("124_gt4ah")
+
+[node name="rib_creek_3_3" type="MeshInstance3D" parent="." unique_id=806777727]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("125_t4oxt")
+
+[node name="rib_river_-4_-4" type="MeshInstance3D" parent="." unique_id=485986868]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("126_ropxy")
+
+[node name="rib_river_-4_-3" type="MeshInstance3D" parent="." unique_id=529578138]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("127_nwe5k")
+
+[node name="rib_river_-4_-2" type="MeshInstance3D" parent="." unique_id=1846410645]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("128_ncelc")
+
+[node name="rib_river_-4_-1" type="MeshInstance3D" parent="." unique_id=930998028]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("129_4w1oi")
+
+[node name="rib_river_-4_0" type="MeshInstance3D" parent="." unique_id=449846471]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("130_06mfg")
+
+[node name="rib_river_-4_1" type="MeshInstance3D" parent="." unique_id=180567091]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("131_52ewo")
+
+[node name="rib_river_-4_2" type="MeshInstance3D" parent="." unique_id=1329604123]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("132_jnp4h")
+
+[node name="rib_river_-4_3" type="MeshInstance3D" parent="." unique_id=809855796]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("133_41gok")
+
+[node name="rib_river_-3_-3" type="MeshInstance3D" parent="." unique_id=208845435]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("134_5kktw")
+
+[node name="rib_river_-3_-1" type="MeshInstance3D" parent="." unique_id=1454838905]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("135_gae5u")
+
+[node name="rib_river_-3_0" type="MeshInstance3D" parent="." unique_id=784342944]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("136_bxifl")
+
+[node name="rib_river_-3_1" type="MeshInstance3D" parent="." unique_id=1920097172]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("137_lnrfl")
+
+[node name="rib_river_-2_-4" type="MeshInstance3D" parent="." unique_id=772036481]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("138_etfmu")
+
+[node name="rib_river_-2_-3" type="MeshInstance3D" parent="." unique_id=1270475165]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("139_cum88")
+
+[node name="rib_river_-2_0" type="MeshInstance3D" parent="." unique_id=1572414563]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("140_wfhv8")
+
+[node name="rib_river_-2_1" type="MeshInstance3D" parent="." unique_id=922546827]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("141_ehn8s")
+
+[node name="rib_river_-2_2" type="MeshInstance3D" parent="." unique_id=1291424688]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("142_s7yu6")
+
+[node name="rib_river_-1_-3" type="MeshInstance3D" parent="." unique_id=916470569]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("143_448eu")
+
+[node name="rib_river_-1_-2" type="MeshInstance3D" parent="." unique_id=740559210]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("144_1by8r")
+
+[node name="rib_river_-1_-1" type="MeshInstance3D" parent="." unique_id=782458667]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("145_c0j6x")
+
+[node name="rib_river_-1_0" type="MeshInstance3D" parent="." unique_id=858888011]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("146_8j30i")
+
+[node name="rib_river_-1_1" type="MeshInstance3D" parent="." unique_id=333349966]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("147_yeei7")
+
+[node name="rib_river_-1_2" type="MeshInstance3D" parent="." unique_id=2050652340]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("148_n0crs")
+
+[node name="rib_river_0_-4" type="MeshInstance3D" parent="." unique_id=1296971708]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("149_fqjvk")
+
+[node name="rib_river_0_-3" type="MeshInstance3D" parent="." unique_id=1963727230]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("150_us7np")
+
+[node name="rib_river_0_-2" type="MeshInstance3D" parent="." unique_id=1041910385]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("151_fqvff")
+
+[node name="rib_river_0_-1" type="MeshInstance3D" parent="." unique_id=1294391754]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("152_6w21m")
+
+[node name="rib_river_0_0" type="MeshInstance3D" parent="." unique_id=71736889]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("153_h1go2")
+
+[node name="rib_river_0_1" type="MeshInstance3D" parent="." unique_id=2053610321]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("154_noosl")
+
+[node name="rib_river_0_2" type="MeshInstance3D" parent="." unique_id=1123466853]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("155_eb4le")
+
+[node name="rib_river_1_-4" type="MeshInstance3D" parent="." unique_id=1173410531]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("156_61fmg")
+
+[node name="rib_river_1_-3" type="MeshInstance3D" parent="." unique_id=2037470377]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("157_o8ii8")
+
+[node name="rib_river_1_-2" type="MeshInstance3D" parent="." unique_id=1173435424]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("158_153u3")
+
+[node name="rib_river_1_-1" type="MeshInstance3D" parent="." unique_id=202415452]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("159_5u72f")
+
+[node name="rib_river_1_0" type="MeshInstance3D" parent="." unique_id=1324406062]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("160_kippr")
+
+[node name="rib_river_1_1" type="MeshInstance3D" parent="." unique_id=1010227431]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("161_87to0")
+
+[node name="rib_river_1_2" type="MeshInstance3D" parent="." unique_id=1802045552]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("162_ro020")
+
+[node name="rib_river_2_0" type="MeshInstance3D" parent="." unique_id=1379504757]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("163_wwg32")
+
+[node name="rib_river_2_1" type="MeshInstance3D" parent="." unique_id=1177922403]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("164_ssfh0")
+
+[node name="rib_river_2_2" type="MeshInstance3D" parent="." unique_id=900788608]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("165_os54m")
+
+[node name="rib_river_3_-1" type="MeshInstance3D" parent="." unique_id=821768520]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("166_silkl")
+
+[node name="rib_river_3_0" type="MeshInstance3D" parent="." unique_id=1786746948]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("167_2dak2")
+
+[node name="rib_river_3_2" type="MeshInstance3D" parent="." unique_id=1188212990]
+layers = 16
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("168_xe3cr")

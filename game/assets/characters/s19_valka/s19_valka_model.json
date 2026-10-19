@@ -1,0 +1,77 @@
+{
+ "id": "s19_valka",
+ "name": "S19 Valka",
+ "title": "",
+ "card": "",
+ "height_m": 1.9,
+ "width_m": 2.299,
+ "hips_height_m": 0.851,
+ "bones": 65,
+ "bones_added": [],
+ "materials": [
+  "s19_valka_toon"
+ ],
+ "tris": 45000,
+ "hands": {
+  "right": "",
+  "left": ""
+ },
+ "meshes": [
+  "s19_valka_body"
+ ],
+ "source_mesh": "/home/claude/w/batch/glb/hy_valka_s101.glb",
+ "source_views": {
+  "front": "/home/claude/w/char_hy/views/s19_valka_front.png",
+  "side": "/home/claude/w/char_hy/views/s19_valka_side.png",
+  "back": "/home/claude/w/char_hy/views/s19_valka_back.png"
+ },
+ "palette": [
+  [
+   "#343335",
+   0.174
+  ],
+  [
+   "#524358",
+   0.154
+  ],
+  [
+   "#cbbaaa",
+   0.149
+  ],
+  [
+   "#a6978c",
+   0.134
+  ],
+  [
+   "#16161b",
+   0.12
+  ],
+  [
+   "#79706e",
+   0.112
+  ],
+  [
+   "#e7d9ce",
+   0.085
+  ],
+  [
+   "#a1562c",
+   0.072
+  ]
+ ],
+ "glow_share": 0.0011,
+ "fit": {
+  "orientation": {
+   "note": "fixed by --facing z,-y"
+  },
+  "side_camera": "+X",
+  "silhouette_iou": {
+   "front": 0.903,
+   "side": 0.765,
+   "back": 0.802
+  },
+  "arms": "down",
+  "arm_hang_deg": 67.4
+ },
+ "notes": "Made by hy_fit from an image-to-3D mesh: oriented by silhouette match, cleaned and decimated, painted by projecting the reference views (front > side > back, face-on wins), on the shared UAL/UBC skeleton (names, hierarchy, rolls and T rest pose kept; joints moved to the mesh), weights copied from the base body (nearest face, interpolated, 4 per vertex). One toon material with the painted texture and a glow mask. Front faces Blender -Y."
+}

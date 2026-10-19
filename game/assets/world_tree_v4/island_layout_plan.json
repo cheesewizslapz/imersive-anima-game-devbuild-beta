@@ -1,0 +1,641 @@
+{
+  "connections": [
+    {
+      "from": "ISLAND_00",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_11"
+    },
+    {
+      "from": "ISLAND_11",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_25"
+    },
+    {
+      "from": "ISLAND_25",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_30"
+    },
+    {
+      "from": "ISLAND_30",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_14"
+    },
+    {
+      "from": "ISLAND_14",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_24"
+    },
+    {
+      "from": "ISLAND_24",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_01"
+    },
+    {
+      "from": "ISLAND_01",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_23"
+    },
+    {
+      "from": "ISLAND_23",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_28"
+    },
+    {
+      "from": "ISLAND_23",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_02"
+    },
+    {
+      "from": "ISLAND_24",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_29"
+    },
+    {
+      "from": "ISLAND_14",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_18"
+    },
+    {
+      "from": "ISLAND_01",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_06"
+    },
+    {
+      "from": "ISLAND_00",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_26"
+    },
+    {
+      "from": "ISLAND_26",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_03"
+    },
+    {
+      "from": "ISLAND_03",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_12"
+    },
+    {
+      "from": "ISLAND_26",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_16"
+    },
+    {
+      "from": "ISLAND_16",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_20"
+    },
+    {
+      "from": "ISLAND_01",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_17"
+    },
+    {
+      "from": "ISLAND_17",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_13"
+    },
+    {
+      "from": "ISLAND_13",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_15"
+    },
+    {
+      "from": "ISLAND_15",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_19"
+    },
+    {
+      "from": "ISLAND_19",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_10"
+    },
+    {
+      "from": "ISLAND_06",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_27"
+    },
+    {
+      "from": "ISLAND_27",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_07"
+    },
+    {
+      "from": "ISLAND_11",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_09"
+    },
+    {
+      "from": "ISLAND_09",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_05"
+    },
+    {
+      "from": "ISLAND_05",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_04"
+    },
+    {
+      "from": "ISLAND_05",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_08"
+    },
+    {
+      "from": "ISLAND_07",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_21"
+    },
+    {
+      "from": "ISLAND_05",
+      "kind": "natural_and_anima",
+      "to": "ISLAND_22"
+    }
+  ],
+  "islands": [
+    {
+      "conservative_rock_bottom": 1537.2,
+      "fall": null,
+      "ground_below": -39.0480461120605,
+      "id": "ISLAND_00",
+      "note": "",
+      "x": 1584.2,
+      "y": 2044.2,
+      "z": 2231.2
+    },
+    {
+      "conservative_rock_bottom": 1579.7,
+      "fall": {
+        "downhill_xz": [
+          0.70710676908493,
+          0.70710676908493
+        ],
+        "drop_over_160m": 158.503723144531,
+        "label": "island_01_anima_highland",
+        "reason": "local high ground with downhill relief",
+        "x": 2812.9,
+        "y": 692.996313476562,
+        "z": -1403.1
+      },
+      "ground_below": 591.548522949219,
+      "id": "ISLAND_01",
+      "note": "",
+      "x": 2712.9,
+      "y": 2229.8,
+      "z": -1203.1
+    },
+    {
+      "conservative_rock_bottom": 1500.9,
+      "fall": {
+        "downhill_xz": [
+          -0.923879504203796,
+          0.382683426141739
+        ],
+        "drop_over_160m": 29.9696006774902,
+        "label": "island_02_anima_head",
+        "reason": "existing mapped rock_spring",
+        "x": 3258.0,
+        "y": 64.1993774414063,
+        "z": 1826.0
+      },
+      "ground_below": 65.4541931152344,
+      "id": "ISLAND_02",
+      "note": "",
+      "x": 3269.8,
+      "y": 2258.0,
+      "z": 2201.2
+    },
+    {
+      "conservative_rock_bottom": 1561.0,
+      "fall": null,
+      "ground_below": 118.753120422363,
+      "id": "ISLAND_03",
+      "note": "",
+      "x": 3415.5,
+      "y": 2083.2,
+      "z": -102.5
+    },
+    {
+      "conservative_rock_bottom": 1563.8,
+      "fall": {
+        "downhill_xz": [
+          0.0,
+          0.0
+        ],
+        "drop_over_160m": 0.0,
+        "label": "island_04_anima_head",
+        "reason": "existing mapped spring_pond",
+        "x": 3630.0,
+        "y": 59.3577903747559,
+        "z": 474.0
+      },
+      "ground_below": 84.2869720458984,
+      "id": "ISLAND_04",
+      "note": "",
+      "x": 3686.4,
+      "y": 1829.8,
+      "z": 499.3
+    },
+    {
+      "conservative_rock_bottom": 1577.2,
+      "fall": null,
+      "ground_below": 103.229598999023,
+      "id": "ISLAND_05",
+      "note": "",
+      "x": 3656.9,
+      "y": 1816.9,
+      "z": 1567.0
+    },
+    {
+      "conservative_rock_bottom": 1569.5,
+      "fall": {
+        "downhill_xz": [
+          -0.382683426141739,
+          -0.923879504203796
+        ],
+        "drop_over_160m": 192.560089111328,
+        "label": "island_06_anima_highland",
+        "reason": "local high ground with downhill relief",
+        "x": -453.9,
+        "y": 479.207830810547,
+        "z": -3518.9
+      },
+      "ground_below": 382.843200683594,
+      "id": "ISLAND_06",
+      "note": "",
+      "x": -553.9,
+      "y": 1900.8,
+      "z": -3618.9
+    },
+    {
+      "conservative_rock_bottom": 1607.0,
+      "fall": null,
+      "ground_below": 106.652770996094,
+      "id": "ISLAND_07",
+      "note": "",
+      "x": 2221.9,
+      "y": 1871.1,
+      "z": 3000.6
+    },
+    {
+      "conservative_rock_bottom": 1584.8,
+      "fall": null,
+      "ground_below": -40.7310562133789,
+      "id": "ISLAND_08",
+      "note": "",
+      "x": 2692.2,
+      "y": 1864.7,
+      "z": 293.3
+    },
+    {
+      "conservative_rock_bottom": 1608.4,
+      "fall": null,
+      "ground_below": -8.67760467529297,
+      "id": "ISLAND_09",
+      "note": "",
+      "x": -95.9,
+      "y": 2064.3,
+      "z": -199.2
+    },
+    {
+      "conservative_rock_bottom": 1636.7,
+      "fall": {
+        "downhill_xz": [
+          -0.382683426141739,
+          0.923879504203796
+        ],
+        "drop_over_160m": 134.648376464844,
+        "label": "island_10_anima_highland",
+        "reason": "local high ground with downhill relief",
+        "x": 2930.1,
+        "y": 838.069860839844,
+        "z": -2345.5
+      },
+      "ground_below": 813.036865234375,
+      "id": "ISLAND_10",
+      "note": "",
+      "x": 3030.1,
+      "y": 1921.5,
+      "z": -2245.5
+    },
+    {
+      "conservative_rock_bottom": 1603.6,
+      "fall": {
+        "downhill_xz": [
+          -0.923879504203796,
+          -0.382683426141739
+        ],
+        "drop_over_160m": 21.1847627162933,
+        "label": "island_11_anima_head",
+        "reason": "existing mapped spring_pond",
+        "x": 674.0,
+        "y": -2.49864373207092,
+        "z": 2302.0
+      },
+      "ground_below": 75.6059646606445,
+      "id": "ISLAND_11",
+      "note": "",
+      "x": 663.5,
+      "y": 1852.6,
+      "z": 2499.2
+    },
+    {
+      "conservative_rock_bottom": 1485.3,
+      "fall": null,
+      "ground_below": -19.1851062774658,
+      "id": "ISLAND_12",
+      "note": "",
+      "x": 471.2,
+      "y": 1596.7,
+      "z": -598.2
+    },
+    {
+      "conservative_rock_bottom": 1553.5,
+      "fall": null,
+      "ground_below": -12.4009809494019,
+      "id": "ISLAND_13",
+      "note": "",
+      "x": 1798.8,
+      "y": 1641.9,
+      "z": 22.5
+    },
+    {
+      "conservative_rock_bottom": 1552.4,
+      "fall": null,
+      "ground_below": -29.3684501647949,
+      "id": "ISLAND_14",
+      "note": "",
+      "x": -230.6,
+      "y": 1625.4,
+      "z": 2480.2
+    },
+    {
+      "conservative_rock_bottom": 1528.4,
+      "fall": {
+        "downhill_xz": [
+          0.0000000000000000612303176911189,
+          1.0
+        ],
+        "drop_over_160m": 7.01622486114502,
+        "label": "island_15_anima_head",
+        "reason": "existing mapped spring_pond",
+        "x": 1054.0,
+        "y": -7.17120132446289,
+        "z": 218.0
+      },
+      "ground_below": 8.03971481323242,
+      "id": "ISLAND_15",
+      "note": "",
+      "x": 938.1,
+      "y": 1729.9,
+      "z": 216.9
+    },
+    {
+      "conservative_rock_bottom": 1613.3,
+      "fall": {
+        "downhill_xz": [
+          -0.70710676908493,
+          0.70710676908493
+        ],
+        "drop_over_160m": 42.5734310150146,
+        "label": "island_16_anima_head",
+        "reason": "existing mapped spring_pond",
+        "x": 2806.0,
+        "y": 59.2421287536621,
+        "z": -374.0
+      },
+      "ground_below": 200.740921020508,
+      "id": "ISLAND_16",
+      "note": "",
+      "x": 2752.5,
+      "y": 1829.6,
+      "z": -520.1
+    },
+    {
+      "conservative_rock_bottom": 1581.6,
+      "fall": null,
+      "ground_below": -17.1851444244385,
+      "id": "ISLAND_17",
+      "note": "",
+      "x": 1426.3,
+      "y": 1797.2,
+      "z": 1144.5
+    },
+    {
+      "conservative_rock_bottom": 1535.2,
+      "fall": {
+        "downhill_xz": [
+          -1.0,
+          0.000000000000000122460635382238
+        ],
+        "drop_over_160m": 14.5877532958984,
+        "label": "island_18_anima_head",
+        "reason": "existing mapped rock_spring",
+        "x": -1382.0,
+        "y": 203.636358642578,
+        "z": 3514.0
+      },
+      "ground_below": 271.300415039063,
+      "id": "ISLAND_18",
+      "note": "",
+      "x": -1282.0,
+      "y": 1768.7,
+      "z": 3479.7
+    },
+    {
+      "conservative_rock_bottom": 1521.3,
+      "fall": null,
+      "ground_below": 26.872501373291,
+      "id": "ISLAND_19",
+      "note": "",
+      "x": 1582.0,
+      "y": 1704.1,
+      "z": -639.6
+    },
+    {
+      "conservative_rock_bottom": 1658.6,
+      "fall": {
+        "downhill_xz": [
+          -0.923879504203796,
+          0.382683426141739
+        ],
+        "drop_over_160m": 184.131652832031,
+        "label": "island_20_anima_highland",
+        "reason": "local high ground with downhill relief",
+        "x": 2735.6,
+        "y": 716.139440917969,
+        "z": -2218.7
+      },
+      "ground_below": 550.3623046875,
+      "id": "ISLAND_20",
+      "note": "",
+      "x": 2535.6,
+      "y": 1859.8,
+      "z": -2218.7
+    },
+    {
+      "conservative_rock_bottom": 1530.3,
+      "fall": {
+        "downhill_xz": [
+          0.382683426141739,
+          -0.923879504203796
+        ],
+        "drop_over_160m": 23.9382781982422,
+        "label": "island_21_anima_head",
+        "reason": "existing mapped spring_pond",
+        "x": 1142.0,
+        "y": 139.474066162109,
+        "z": 3378.0
+      },
+      "ground_below": 145.222839355469,
+      "id": "ISLAND_21",
+      "note": "",
+      "x": 1062.8,
+      "y": 1734.4,
+      "z": 3285.6
+    },
+    {
+      "conservative_rock_bottom": 1628.7,
+      "fall": null,
+      "ground_below": -45.6034088134766,
+      "id": "ISLAND_22",
+      "note": "",
+      "x": 2350.2,
+      "y": 1751.8,
+      "z": 1765.9
+    },
+    {
+      "conservative_rock_bottom": 1721.1,
+      "fall": null,
+      "ground_below": 931.627563476563,
+      "id": "ISLAND_23",
+      "note": "",
+      "x": 3526.3,
+      "y": 1896.2,
+      "z": -3729.4
+    },
+    {
+      "conservative_rock_bottom": 1602.1,
+      "fall": null,
+      "ground_below": -72.1849060058594,
+      "id": "ISLAND_24",
+      "note": "",
+      "x": 1697.9,
+      "y": 1708.6,
+      "z": 1653.7
+    },
+    {
+      "conservative_rock_bottom": 1529.5,
+      "fall": {
+        "downhill_xz": [
+          -0.382683426141739,
+          -0.923879504203796
+        ],
+        "drop_over_160m": 113.282241821289,
+        "label": "island_25_anima_highland",
+        "reason": "local high ground with downhill relief",
+        "x": -27.1,
+        "y": 348.153021240234,
+        "z": 3661.0
+      },
+      "ground_below": 254.951721191406,
+      "id": "ISLAND_25",
+      "note": "",
+      "x": -127.1,
+      "y": 1754.0,
+      "z": 3561.0
+    },
+    {
+      "conservative_rock_bottom": 1552.3,
+      "fall": null,
+      "ground_below": 244.411956787109,
+      "id": "ISLAND_26",
+      "note": "",
+      "x": 1766.6,
+      "y": 1707.1,
+      "z": -2475.0
+    },
+    {
+      "conservative_rock_bottom": 1751.2,
+      "fall": null,
+      "ground_below": 933.184143066406,
+      "id": "ISLAND_27",
+      "note": "",
+      "x": 3717.8,
+      "y": 1918.9,
+      "z": -2369.9
+    },
+    {
+      "conservative_rock_bottom": 1673.1,
+      "fall": {
+        "downhill_xz": [
+          0.923879504203796,
+          0.382683426141739
+        ],
+        "drop_over_160m": 12.0748901367188,
+        "label": "island_28_anima_head",
+        "reason": "existing mapped tarn",
+        "x": 1186.0,
+        "y": 567.818640136719,
+        "z": -3502.0
+      },
+      "ground_below": 581.209228515625,
+      "id": "ISLAND_28",
+      "note": "",
+      "x": 1084.5,
+      "y": 2123.1,
+      "z": -3432.1
+    },
+    {
+      "conservative_rock_bottom": 1549.8,
+      "fall": {
+        "downhill_xz": [
+          0.923879504203796,
+          0.382683426141739
+        ],
+        "drop_over_160m": 7.11149597167969,
+        "label": "island_29_anima_head",
+        "reason": "existing mapped spring_pond",
+        "x": -178.0,
+        "y": -24.9012008666992,
+        "z": 1534.0
+      },
+      "ground_below": -18.5628261566162,
+      "id": "ISLAND_29",
+      "note": "",
+      "x": -226.4,
+      "y": 2053.8,
+      "z": 1639.4
+    },
+    {
+      "conservative_rock_bottom": 1496.1,
+      "fall": {
+        "downhill_xz": [
+          0.382683426141739,
+          0.923879504203796
+        ],
+        "drop_over_160m": 17.9604530334473,
+        "label": "island_30_anima_head",
+        "reason": "existing mapped spring_pond",
+        "x": -2594.0,
+        "y": -52.7459007263184,
+        "z": 2226.0
+      },
+      "ground_below": -71.820671081543,
+      "id": "ISLAND_30",
+      "note": "",
+      "x": -2505.7,
+      "y": 2900.1,
+      "z": 2362.5
+    }
+  ],
+  "peak_y": 1265.55029296875,
+  "rock_clearance": 220.0,
+  "source_snapshot": "2026-10-16T18:38:11",
+  "tree": {
+    "x": -1859.0,
+    "y": 293.239990234375,
+    "yaw_degrees": 76.799999405079,
+    "z": -1220.0
+  },
+  "version": 1.0
+}

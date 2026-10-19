@@ -1,0 +1,77 @@
+{
+ "id": "gorran_card",
+ "name": "Gorran",
+ "title": "",
+ "card": "",
+ "height_m": 7.999,
+ "width_m": 14.565,
+ "hips_height_m": 3.685,
+ "bones": 65,
+ "bones_added": [],
+ "materials": [
+  "gorran_toon"
+ ],
+ "tris": 45000,
+ "hands": {
+  "right": "right_weapon",
+  "left": ""
+ },
+ "meshes": [
+  "gorran_body"
+ ],
+ "source_mesh": "/home/claude/w/batch/glb/hy_gorran_s101.glb",
+ "source_views": {
+  "front": "/home/claude/w/char_hy/views/gorran_front.png",
+  "side": "/home/claude/w/char_hy/views/gorran_side.png",
+  "back": "/home/claude/w/char_hy/views/gorran_back.png"
+ },
+ "palette": [
+  [
+   "#464556",
+   0.161
+  ],
+  [
+   "#874048",
+   0.14
+  ],
+  [
+   "#5b6279",
+   0.139
+  ],
+  [
+   "#2d3040",
+   0.133
+  ],
+  [
+   "#342321",
+   0.122
+  ],
+  [
+   "#bebbb8",
+   0.117
+  ],
+  [
+   "#bd7c4d",
+   0.096
+  ],
+  [
+   "#7e889b",
+   0.091
+  ]
+ ],
+ "glow_share": 0.0,
+ "fit": {
+  "orientation": {
+   "note": "fixed by --facing z,-y"
+  },
+  "side_camera": "+X",
+  "silhouette_iou": {
+   "front": 0.757,
+   "side": 0.87,
+   "back": 0.831
+  },
+  "arms": "down",
+  "arm_hang_deg": 69.2
+ },
+ "notes": "Made by hy_fit from an image-to-3D mesh: oriented by silhouette match, cleaned and decimated, painted by projecting the reference views (front > side > back, face-on wins), on the shared UAL/UBC skeleton (names, hierarchy, rolls and T rest pose kept; joints moved to the mesh), weights copied from the base body (nearest face, interpolated, 4 per vertex). One toon material with the painted texture. Front faces Blender -Y."
+}

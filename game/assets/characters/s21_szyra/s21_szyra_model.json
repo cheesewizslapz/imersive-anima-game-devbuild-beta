@@ -1,0 +1,77 @@
+{
+ "id": "s21_szyra",
+ "name": "S21 Szyra",
+ "title": "",
+ "card": "",
+ "height_m": 1.899,
+ "width_m": 1.692,
+ "hips_height_m": 0.858,
+ "bones": 65,
+ "bones_added": [],
+ "materials": [
+  "s21_szyra_toon"
+ ],
+ "tris": 45000,
+ "hands": {
+  "right": "",
+  "left": ""
+ },
+ "meshes": [
+  "s21_szyra_body"
+ ],
+ "source_mesh": "/home/claude/w/batch/glb/hy_szyra_s101.glb",
+ "source_views": {
+  "front": "/home/claude/w/char_hy/views/s21_szyra_front.png",
+  "side": "/home/claude/w/char_hy/views/s21_szyra_side.png",
+  "back": "/home/claude/w/char_hy/views/s21_szyra_back.png"
+ },
+ "palette": [
+  [
+   "#313757",
+   0.225
+  ],
+  [
+   "#1b192f",
+   0.172
+  ],
+  [
+   "#734156",
+   0.154
+  ],
+  [
+   "#369299",
+   0.141
+  ],
+  [
+   "#bd387a",
+   0.085
+  ],
+  [
+   "#dd755d",
+   0.082
+  ],
+  [
+   "#998f85",
+   0.081
+  ],
+  [
+   "#d9ceb6",
+   0.059
+  ]
+ ],
+ "glow_share": 0.0013,
+ "fit": {
+  "orientation": {
+   "note": "fixed by --facing z,-y"
+  },
+  "side_camera": "+X",
+  "silhouette_iou": {
+   "front": 0.839,
+   "side": 0.697,
+   "back": 0.682
+  },
+  "arms": "down",
+  "arm_hang_deg": 56.0
+ },
+ "notes": "Made by hy_fit from an image-to-3D mesh: oriented by silhouette match, cleaned and decimated, painted by projecting the reference views (front > side > back, face-on wins), on the shared UAL/UBC skeleton (names, hierarchy, rolls and T rest pose kept; joints moved to the mesh), weights copied from the base body (nearest face, interpolated, 4 per vertex). One toon material with the painted texture and a glow mask. Front faces Blender -Y."
+}

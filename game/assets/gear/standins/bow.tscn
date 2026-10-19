@@ -1,0 +1,174 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://look/anima_toon/toon_outline_default.tres" id="1_uoixj"]
+[ext_resource type="Shader" path="res://look/anima_toon/toon.gdshader" id="2_sqmt4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0c0lj"]
+render_priority = 0
+next_pass = ExtResource("1_uoixj")
+shader = ExtResource("2_sqmt4")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_edge_width = null
+shader_parameter/toon_shadow_floor = null
+shader_parameter/toon_shadow_tint = null
+shader_parameter/toon_rim_amount = null
+shader_parameter/toon_rim_width = null
+shader_parameter/toon_spec_amount = null
+shader_parameter/toon_spec_size = null
+shader_parameter/albedo = Color(0.2, 0.15, 0.13, 1)
+shader_parameter/use_vertex_color = null
+shader_parameter/emission = null
+shader_parameter/emission_energy = null
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_a6h8d"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.15
+radial_segments = 12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i6sa6"]
+render_priority = 0
+next_pass = ExtResource("1_uoixj")
+shader = ExtResource("2_sqmt4")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_edge_width = null
+shader_parameter/toon_shadow_floor = null
+shader_parameter/toon_shadow_tint = null
+shader_parameter/toon_rim_amount = null
+shader_parameter/toon_rim_width = null
+shader_parameter/toon_spec_amount = null
+shader_parameter/toon_spec_size = null
+shader_parameter/albedo = Color(0.46, 0.3, 0.17, 1)
+shader_parameter/use_vertex_color = null
+shader_parameter/emission = null
+shader_parameter/emission_energy = null
+
+[sub_resource type="BoxMesh" id="BoxMesh_2eb4j"]
+size = Vector3(0.032, 0.56, 0.04)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_odwlk"]
+render_priority = 0
+next_pass = ExtResource("1_uoixj")
+shader = ExtResource("2_sqmt4")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_edge_width = null
+shader_parameter/toon_shadow_floor = null
+shader_parameter/toon_shadow_tint = null
+shader_parameter/toon_rim_amount = null
+shader_parameter/toon_rim_width = null
+shader_parameter/toon_spec_amount = null
+shader_parameter/toon_spec_size = null
+shader_parameter/albedo = Color(0.46, 0.3, 0.17, 1)
+shader_parameter/use_vertex_color = null
+shader_parameter/emission = null
+shader_parameter/emission_energy = null
+
+[sub_resource type="BoxMesh" id="BoxMesh_umnow"]
+size = Vector3(0.032, 0.56, 0.04)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oeqnw"]
+render_priority = 0
+next_pass = ExtResource("1_uoixj")
+shader = ExtResource("2_sqmt4")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_edge_width = null
+shader_parameter/toon_shadow_floor = null
+shader_parameter/toon_shadow_tint = null
+shader_parameter/toon_rim_amount = null
+shader_parameter/toon_rim_width = null
+shader_parameter/toon_spec_amount = null
+shader_parameter/toon_spec_size = null
+shader_parameter/albedo = Color(0.86, 0.66, 0.26, 1)
+shader_parameter/use_vertex_color = null
+shader_parameter/emission = null
+shader_parameter/emission_energy = null
+
+[sub_resource type="SphereMesh" id="SphereMesh_86wrm"]
+radius = 0.022
+height = 0.044
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cxfmp"]
+render_priority = 0
+next_pass = ExtResource("1_uoixj")
+shader = ExtResource("2_sqmt4")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_edge_width = null
+shader_parameter/toon_shadow_floor = null
+shader_parameter/toon_shadow_tint = null
+shader_parameter/toon_rim_amount = null
+shader_parameter/toon_rim_width = null
+shader_parameter/toon_spec_amount = null
+shader_parameter/toon_spec_size = null
+shader_parameter/albedo = Color(0.86, 0.66, 0.26, 1)
+shader_parameter/use_vertex_color = null
+shader_parameter/emission = null
+shader_parameter/emission_energy = null
+
+[sub_resource type="SphereMesh" id="SphereMesh_xbm8t"]
+radius = 0.022
+height = 0.044
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg8hu"]
+render_priority = 0
+next_pass = ExtResource("1_uoixj")
+shader = ExtResource("2_sqmt4")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_edge_width = null
+shader_parameter/toon_shadow_floor = null
+shader_parameter/toon_shadow_tint = null
+shader_parameter/toon_rim_amount = null
+shader_parameter/toon_rim_width = null
+shader_parameter/toon_spec_amount = null
+shader_parameter/toon_spec_size = null
+shader_parameter/albedo = Color(0.86, 0.89, 0.92, 1)
+shader_parameter/use_vertex_color = null
+shader_parameter/emission = null
+shader_parameter/emission_energy = null
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5ago5"]
+top_radius = 0.004
+bottom_radius = 0.004
+height = 1.14
+radial_segments = 12
+
+[node name="standin_bow" type="Node3D" unique_id=912759745]
+metadata/standin_kind = "bow"
+
+[node name="grip" type="MeshInstance3D" parent="." unique_id=889781588]
+material_override = SubResource("ShaderMaterial_0c0lj")
+mesh = SubResource("CylinderMesh_a6h8d")
+
+[node name="limb_upper" type="MeshInstance3D" parent="." unique_id=1884069561]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0, 0.3, -0.045)
+material_override = SubResource("ShaderMaterial_i6sa6")
+mesh = SubResource("BoxMesh_2eb4j")
+
+[node name="limb_lower" type="MeshInstance3D" parent="." unique_id=332160961]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, -0.2419219, 0, 0.2419219, 0.9702957, 0, -0.3, -0.045)
+material_override = SubResource("ShaderMaterial_odwlk")
+mesh = SubResource("BoxMesh_umnow")
+
+[node name="tip_upper" type="MeshInstance3D" parent="." unique_id=1021489787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, -0.112)
+material_override = SubResource("ShaderMaterial_oeqnw")
+mesh = SubResource("SphereMesh_86wrm")
+
+[node name="tip_lower" type="MeshInstance3D" parent="." unique_id=234802915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.57, -0.112)
+material_override = SubResource("ShaderMaterial_cxfmp")
+mesh = SubResource("SphereMesh_xbm8t")
+
+[node name="string" type="MeshInstance3D" parent="." unique_id=15170892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.112)
+material_override = SubResource("ShaderMaterial_bg8hu")
+mesh = SubResource("CylinderMesh_5ago5")

@@ -1,0 +1,77 @@
+{
+ "id": "gorran",
+ "name": "Gorran Skycrusher",
+ "title": "Giant / Raid Colossus",
+ "card": 25,
+ "height_m": 8.0,
+ "width_m": 10.28,
+ "width_note": "width_m is the T-pose span (fingertip to fingertip); in the card pose he is about half as wide",
+ "scale_vs_adventurer": 3.878,
+ "hips_m": 3.257,
+ "bones_added": [
+  "cloth_front_01",
+  "cloth_front_02",
+  "cloth_front_03",
+  "cloth_back_01",
+  "cloth_back_02",
+  "cloth_back_03"
+ ],
+ "materials": [
+  "gorran_painted"
+ ],
+ "tris": 25126,
+ "tris_by_mesh": {
+  "gorran_body": 11396,
+  "gorran_armour": 11132,
+  "gorran_extra": 1838,
+  "gorran_cloth": 760
+ },
+ "meshes": [
+  "gorran_body",
+  "gorran_armour",
+  "gorran_extra",
+  "gorran_cloth"
+ ],
+ "hands": {
+  "right": "gorran_maul",
+  "left": ""
+ },
+ "notes": "Shared UAL skeleton (65 standard bones, names, hierarchy and rolls kept), built at adventurer scale then scaled so he stands 8.0 m (about 4x) and applied; plus 6 cloth_ bones (cloth_front_01..03, cloth_back_01..03, children of pelvis) for the loincloth. Two-handed maul: right hand holds, left hand supports. Rest fingers kept straight like the base so retargeting stays exact; the sword moves close the hands. Hip height is 3.26 m: retarget with position tracks normalised by hip height (Godot's motion scale), or the hips snap down to human size. Test GLB adds Card_Pose (the card's stance). Painted (Oct 12): colours, patterns and armour lines are projected from the card views onto one 2048 texture (+ emission mask); skeleton, weights, spring chains and tags unchanged.",
+ "texture_source": "card projection",
+ "materials_before": [
+  "gorran_skin",
+  "gorran_skin_crack",
+  "gorran_plate_indigo",
+  "gorran_trim_orange",
+  "gorran_trim_gold",
+  "gorran_leather",
+  "gorran_cloth_magenta",
+  "gorran_cloth_magenta_dark",
+  "gorran_ivory",
+  "gorran_eye_glow"
+ ],
+ "textures": {
+  "albedo": "gorran_albedo.png",
+  "emission": "gorran_emission.png",
+  "size": 2048
+ },
+ "painting": {
+  "pose": "Card_Pose",
+  "views": {
+   "front": "/tmp/claude-0/-home-claude-anima-hub/34fa1130-0b7f-5ff9-884a-94a70e995f3e/scratchpad/hunyuan/inputs/gorran_front.png",
+   "side": "/tmp/claude-0/-home-claude-anima-hub/34fa1130-0b7f-5ff9-884a-94a70e995f3e/scratchpad/hunyuan/inputs/gorran_side.png",
+   "back": "/tmp/claude-0/-home-claude-anima-hub/34fa1130-0b7f-5ff9-884a-94a70e995f3e/scratchpad/hunyuan/inputs/gorran_back.png"
+  },
+  "silhouette_iou": {
+   "front": 0.697,
+   "side": 0.712,
+   "back": 0.68
+  },
+  "notes": {
+   "front": "clipped right at column 827: completed by mirroring about the model's centre line (column 607)"
+  },
+  "warp": "on",
+  "share_painted_from_cards": 0.286,
+  "made_by": "paint_existing/src/paint_rigged.py, Oct 12, 2026"
+ }
+}

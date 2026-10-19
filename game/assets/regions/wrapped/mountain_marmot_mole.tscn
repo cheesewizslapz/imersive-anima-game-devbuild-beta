@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/regions/biomes/mountain_marmot_mole.glb" id="1_hnclp"]
+[ext_resource type="Script" path="res://scripts/creature_anim.gd" id="2_7hr1r"]
+[ext_resource type="Script" path="res://scripts/view_range.gd" id="3_4hrc0"]
+[ext_resource type="ArrayMesh" path="res://assets/regions/merged/mountain_marmot_mole_mountain_marmot_mole_body.res" id="4_oo1gb"]
+
+[node name="mountain_marmot_mole" type="Node3D" unique_id=1121894010]
+
+[node name="mountain_marmot_mole" type="Node3D" parent="." unique_id=1488615466 instance=ExtResource("1_hnclp")]
+
+[node name="CreatureAnim" type="Node" parent="." unique_id=1536311741]
+script = ExtResource("2_7hr1r")
+moving_clips = PackedStringArray("walk", "walk")
+still_clips = PackedStringArray("idle")
+
+[node name="ViewRange" type="Node" parent="." unique_id=1239831174]
+script = ExtResource("3_4hrc0")
+range_end = 60.0
+cast_shadows = false
+mesh_swaps = {
+"mountain_marmot_mole_body": ExtResource("4_oo1gb")
+}

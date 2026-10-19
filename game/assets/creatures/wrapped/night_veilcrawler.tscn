@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/creatures/night_veilcrawler.glb" id="1_6e5dq"]
+[ext_resource type="Script" path="res://scripts/creature_anim.gd" id="2_lhn4q"]
+[ext_resource type="Script" path="res://scripts/view_range.gd" id="3_op8w7"]
+[ext_resource type="ArrayMesh" path="res://assets/creatures/merged/night_veilcrawler_night_veilcrawler_body.res" id="4_ktldw"]
+
+[node name="night_veilcrawler" type="Node3D" unique_id=660311764]
+
+[node name="night_veilcrawler" type="Node3D" parent="." unique_id=1090756721 instance=ExtResource("1_6e5dq")]
+
+[node name="CreatureAnim" type="Node" parent="." unique_id=109203201]
+script = ExtResource("2_lhn4q")
+moving_clips = PackedStringArray("walk")
+still_clips = PackedStringArray("walk", "idle")
+
+[node name="ViewRange" type="Node" parent="." unique_id=778886931]
+script = ExtResource("3_op8w7")
+range_end = 40.0
+cast_shadows = false
+mesh_swaps = {
+"night_veilcrawler_body": ExtResource("4_ktldw")
+}

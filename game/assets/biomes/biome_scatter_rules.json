@@ -1,0 +1,1656 @@
+{
+ "about": "Scatter rules for the five alien biome sets (desert, savanna, taiga + tundra, coast + shallows, high mountains). Biomes agent, Claude, Oct 11 2026.",
+ "coordinates": "Assets are Blender Z-up with pivot at base centre, front -Y; in Godot (Y-up) the GLB root is the base centre. rot_z = rotation about the up axis in degrees.",
+ "how_to_use": [
+  "Pick the rule block by the planet biome id under each point (world_data/out/planet/biome_*.png; ids in biome_ids).",
+  "Within a biome, classify each point into a zone (zone tests are given in plain words and as numbers: slope, altitude, distance to water, a noise mask).",
+  "density_per_100m2 = expected count per 100 m2 in that zone. Use Poisson-disc sampling with min_spacing_m (scaled by the instance scale for big pieces).",
+  "Reject a point if its slope (degrees) is outside slope_deg or its altitude (metres above planet sea level, world_data height encoding) is outside altitude_m.",
+  "scale is uniform [min, max]; pick with a bias toward the middle (e.g. triangular). align_to_slope = tilt the up axis halfway toward the ground normal (rocks, mats).",
+  "sink_m: push the pivot this far below the ground surface (hides bases on slopes; negative = float).",
+  "cluster: place a parent point, then 'count' children within 'radius_m' (overrides spacing inside the cluster).",
+  "Cut-out cards (ground_cover) belong in a MultiMesh patch (the AnimaPlantPatch helper in look/anima_toon/plant_patch.gd): one draw call for thousands.",
+  "Glowing pieces (emit > 1) read best near trails and clearings; keep their density lower deep in the biome so night scenes have contrast."
+ ],
+ "density_note": "Densities assume a 1 m-per-pixel walkable region like world_data/out/region_hub. Far terrain (beyond ~400 m) should keep only trees, rocks and landmarks; drop ground cover and flowers past their view_distance.",
+ "biomes": {
+  "desert": {
+   "biome_ids": [
+    13
+   ],
+   "alien_name": "Coral Salt Dunes",
+   "earth_analogue": "Hot desert (Sahara, Arabia, Australian outback)",
+   "ground_colours": {
+    "light": "#ffc8c4",
+    "mid": "#f7a1a6",
+    "dark": "#d97a8c"
+   },
+   "borrow_into": {
+    "14 Ashrose Stonewaste (cold desert)": "mesa_chunk, hoodoo_rocks and saltgrass_tuft at 0.5x the densities; no palms or cacti.",
+    "12 Sagebloom Coast": "starbloom and saltgrass along chalk slopes, low density."
+   },
+   "zones": {
+    "dune_crest": "slope < 20 deg and local height above the 50 m-radius mean > 4 m: bare sand, rare grass",
+    "dune_flank": "slope 10-32 deg: sparse grass and succulents in the lee (downwind) side",
+    "interdune_flat": "slope < 8 deg between dunes: the main flora zone",
+    "spire_field": "noise mask (frequency 1/400 m, threshold 0.55, about 12% of the biome): crystal spires dense, starblooms around them",
+    "oasis": "within 60 m of lake/river water (water_type 2 or 3) or a noise pocket: lantern palms, flowers, grass dense",
+    "mesa_country": "slope > 30 deg or local relief > 25 m in 200 m: mesa chunks as cliff dressing, hoodoos at their feet"
+   },
+   "assets": {
+    "desert/desert_crystal_spires.glb": {
+     "where": [
+      "spire_field",
+      "interdune_flat"
+     ],
+     "density_per_100m2": {
+      "spire_field": 1.2,
+      "interdune_flat": 0.02
+     },
+     "min_spacing_m": 6.0,
+     "scale": [
+      0.5,
+      1.6
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      18
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.2,
+     "altitude_m": [
+      -150,
+      3500
+     ],
+     "cluster": {
+      "count": [
+       5,
+       20
+      ],
+      "radius_m": 30
+     },
+     "notes": "Signature; fields of 5-20, tallest in the middle."
+    },
+    "desert/desert_lantern_palm.glb": {
+     "where": [
+      "oasis",
+      "interdune_flat"
+     ],
+     "density_per_100m2": {
+      "oasis": 0.8,
+      "interdune_flat": 0.005
+     },
+     "min_spacing_m": 5.0,
+     "scale": [
+      0.7,
+      1.25
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      15
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.15,
+     "altitude_m": [
+      -150,
+      2000
+     ],
+     "cluster": {
+      "count": [
+       3,
+       9
+      ],
+      "radius_m": 18
+     },
+     "notes": "Oasis groves; lone palms between dunes are a rare treat."
+    },
+    "desert/desert_rose_cactus.glb": {
+     "where": [
+      "interdune_flat",
+      "oasis",
+      "mesa_country"
+     ],
+     "density_per_100m2": {
+      "interdune_flat": 0.05,
+      "oasis": 0.1,
+      "mesa_country": 0.04
+     },
+     "min_spacing_m": 4.0,
+     "scale": [
+      0.6,
+      1.4
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      25
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.1,
+     "altitude_m": [
+      -150,
+      2500
+     ],
+     "notes": "'Rare rose-cacti': keep sparse."
+    },
+    "desert/desert_saltcup_succulent.glb": {
+     "where": [
+      "interdune_flat",
+      "dune_flank",
+      "spire_field"
+     ],
+     "density_per_100m2": {
+      "interdune_flat": 0.6,
+      "dune_flank": 0.25,
+      "spire_field": 0.5
+     },
+     "min_spacing_m": 1.2,
+     "scale": [
+      0.6,
+      2.2
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      30
+     ],
+     "align_to_slope": true,
+     "sink_m": 0.03,
+     "altitude_m": [
+      -150,
+      3000
+     ],
+     "cluster": {
+      "count": [
+       2,
+       6
+      ],
+      "radius_m": 2.5
+     }
+    },
+    "desert/desert_starbloom.glb": {
+     "where": [
+      "oasis",
+      "spire_field",
+      "interdune_flat"
+     ],
+     "density_per_100m2": {
+      "oasis": 2.0,
+      "spire_field": 0.6,
+      "interdune_flat": 0.15
+     },
+     "min_spacing_m": 0.8,
+     "scale": [
+      0.7,
+      1.6
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      25
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.02,
+     "altitude_m": [
+      -150,
+      3000
+     ],
+     "cluster": {
+      "count": [
+       3,
+       8
+      ],
+      "radius_m": 2.0
+     }
+    },
+    "desert/desert_saltgrass_tuft.glb": {
+     "where": [
+      "interdune_flat",
+      "dune_flank",
+      "oasis",
+      "dune_crest"
+     ],
+     "density_per_100m2": {
+      "interdune_flat": 4.0,
+      "dune_flank": 2.0,
+      "oasis": 10.0,
+      "dune_crest": 0.3
+     },
+     "min_spacing_m": 0.6,
+     "scale": [
+      0.6,
+      1.4
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      34
+     ],
+     "align_to_slope": true,
+     "sink_m": 0.02,
+     "altitude_m": [
+      -150,
+      3500
+     ],
+     "notes": "MultiMesh ground cover."
+    },
+    "desert/desert_mesa_chunk.glb": {
+     "where": [
+      "mesa_country"
+     ],
+     "density_per_100m2": {
+      "mesa_country": 0.12
+     },
+     "min_spacing_m": 7.0,
+     "scale": [
+      0.7,
+      4.0
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      20,
+      80
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.4,
+     "altitude_m": [
+      -150,
+      3500
+     ],
+     "notes": "Cliff dressing: snap to steep faces, rotate the long side along the contour; non-uniform height scale 0.8-1.6 allowed."
+    },
+    "desert/desert_hoodoo_rocks.glb": {
+     "where": [
+      "mesa_country",
+      "interdune_flat"
+     ],
+     "density_per_100m2": {
+      "mesa_country": 0.15,
+      "interdune_flat": 0.01
+     },
+     "min_spacing_m": 5.0,
+     "scale": [
+      0.6,
+      2.0
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      20
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.15,
+     "altitude_m": [
+      -150,
+      3500
+     ]
+    }
+   },
+   "creatures": {
+    "desert/desert_dune_strider.glb": {
+     "where": [
+      "interdune_flat",
+      "spire_field",
+      "oasis"
+     ],
+     "groups_per_km2": 3,
+     "group_size": [
+      2,
+      6
+     ],
+     "active": "day (rests at noon in spire shade)"
+    },
+    "desert/desert_salt_finworm.glb": {
+     "where": [
+      "interdune_flat",
+      "dune_flank"
+     ],
+     "groups_per_km2": 4,
+     "group_size": [
+      1,
+      3
+     ],
+     "active": "dawn and dusk",
+     "notes": "Sink 0.1-0.2 m into the sand while swimming; surface and play idle near the player."
+    }
+   },
+   "landmark": {
+    "file": "desert/desert_landmark_ribcage.glb",
+    "count": "1 per ~40,000 km2 of dunes (a handful on the planet), always in a wide interdune flat",
+    "clearance_m": 40,
+    "sink_m": 0.5,
+    "suggested_sites_latlon": [
+     [
+      23.0,
+      12.0
+     ],
+     [
+      21.5,
+      49.0
+     ],
+     [
+      -25.5,
+      125.0
+     ]
+    ],
+    "notes": "Lay it along the prevailing wind (dunes pile against its flank). Pair with a spire field within 300 m. Sites: central Sahara, Rub' al Khali, near the Starwell Eye crater rim."
+   }
+  },
+  "savanna": {
+   "biome_ids": [
+    15
+   ],
+   "alien_name": "Amberstalk Savanna",
+   "earth_analogue": "Savanna (Serengeti, Sahel edge, Cerrado, northern Australia)",
+   "ground_colours": {
+    "light": "#ffd070",
+    "mid": "#f0aa45",
+    "dark": "#c88234"
+   },
+   "borrow_into": {
+    "11 Saffron Whisper Steppe": "amberstalk_grass (dense), puffbush and kopje_rocks; no umbrella trees.",
+    "16 Rustfrond Thornwood": "puffbush and bottle_tree at 2x density.",
+    "24 Skyshoal Drift": "the floating kopje landmark fits the floating-island theme there too."
+   },
+   "zones": {
+    "open_plain": "slope < 10 deg, away from water: grass seas, lone umbrella trees",
+    "woodland_patch": "noise mask (1/250 m, threshold 0.6): umbrella tree groves, puffbushes",
+    "waterside": "within 80 m of rivers/lakes: bottle trees, flame lilies, greener grass",
+    "kopje_country": "local relief > 8 m in 60 m or noise mask (1/600 m, 0.7): boulder piles and mica mounds"
+   },
+   "assets": {
+    "savanna/savanna_umbrella_tree_a.glb": {
+     "where": [
+      "open_plain",
+      "woodland_patch",
+      "waterside"
+     ],
+     "density_per_100m2": {
+      "open_plain": 0.006,
+      "woodland_patch": 0.08,
+      "waterside": 0.04
+     },
+     "min_spacing_m": 14.0,
+     "scale": [
+      0.8,
+      1.25
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      15
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.2,
+     "altitude_m": [
+      -50,
+      2500
+     ],
+     "notes": "Signature silhouette; lone trees on the plain are the iconic shot."
+    },
+    "savanna/savanna_umbrella_tree_b.glb": {
+     "where": [
+      "open_plain",
+      "woodland_patch",
+      "kopje_country"
+     ],
+     "density_per_100m2": {
+      "open_plain": 0.006,
+      "woodland_patch": 0.06,
+      "kopje_country": 0.02
+     },
+     "min_spacing_m": 11.0,
+     "scale": [
+      0.8,
+      1.3
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      18
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.2,
+     "altitude_m": [
+      -50,
+      2500
+     ]
+    },
+    "savanna/savanna_bottle_tree.glb": {
+     "where": [
+      "waterside",
+      "kopje_country",
+      "open_plain"
+     ],
+     "density_per_100m2": {
+      "waterside": 0.03,
+      "kopje_country": 0.02,
+      "open_plain": 0.002
+     },
+     "min_spacing_m": 16.0,
+     "scale": [
+      0.8,
+      1.4
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      15
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.3,
+     "altitude_m": [
+      -50,
+      2000
+     ]
+    },
+    "savanna/savanna_amberstalk_grass.glb": {
+     "where": [
+      "open_plain",
+      "woodland_patch",
+      "waterside",
+      "kopje_country"
+     ],
+     "density_per_100m2": {
+      "open_plain": 14.0,
+      "woodland_patch": 8.0,
+      "waterside": 10.0,
+      "kopje_country": 3.0
+     },
+     "min_spacing_m": 0.5,
+     "scale": [
+      0.7,
+      1.5
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      30
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.02,
+     "altitude_m": [
+      -50,
+      3000
+     ],
+     "notes": "MultiMesh; this is the grass sea."
+    },
+    "savanna/savanna_puffbush.glb": {
+     "where": [
+      "woodland_patch",
+      "open_plain",
+      "kopje_country"
+     ],
+     "density_per_100m2": {
+      "woodland_patch": 0.4,
+      "open_plain": 0.05,
+      "kopje_country": 0.2
+     },
+     "min_spacing_m": 2.5,
+     "scale": [
+      0.6,
+      1.6
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      25
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.05,
+     "altitude_m": [
+      -50,
+      2500
+     ],
+     "cluster": {
+      "count": [
+       2,
+       5
+      ],
+      "radius_m": 5
+     }
+    },
+    "savanna/savanna_flamelily.glb": {
+     "where": [
+      "waterside",
+      "kopje_country",
+      "open_plain"
+     ],
+     "density_per_100m2": {
+      "waterside": 1.0,
+      "kopje_country": 0.4,
+      "open_plain": 0.08
+     },
+     "min_spacing_m": 1.0,
+     "scale": [
+      0.7,
+      1.4
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      25
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.02,
+     "altitude_m": [
+      -50,
+      2500
+     ],
+     "cluster": {
+      "count": [
+       2,
+       6
+      ],
+      "radius_m": 2.5
+     }
+    },
+    "savanna/savanna_mica_mound.glb": {
+     "where": [
+      "open_plain",
+      "woodland_patch"
+     ],
+     "density_per_100m2": {
+      "open_plain": 0.015,
+      "woodland_patch": 0.03
+     },
+     "min_spacing_m": 12.0,
+     "scale": [
+      0.6,
+      1.8
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      15
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.2,
+     "altitude_m": [
+      -50,
+      2000
+     ]
+    },
+    "savanna/savanna_kopje_rocks.glb": {
+     "where": [
+      "kopje_country",
+      "open_plain"
+     ],
+     "density_per_100m2": {
+      "kopje_country": 0.25,
+      "open_plain": 0.002
+     },
+     "min_spacing_m": 8.0,
+     "scale": [
+      0.5,
+      3.0
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      35
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.4,
+     "altitude_m": [
+      -50,
+      3000
+     ],
+     "cluster": {
+      "count": [
+       2,
+       5
+      ],
+      "radius_m": 15
+     }
+    }
+   },
+   "creatures": {
+    "savanna/savanna_stripe_grazer.glb": {
+     "where": [
+      "open_plain",
+      "waterside",
+      "woodland_patch"
+     ],
+     "groups_per_km2": 2,
+     "group_size": [
+      6,
+      30
+     ],
+     "active": "day",
+     "notes": "Herds drift toward water at dusk."
+    },
+    "savanna/savanna_crest_cat.glb": {
+     "where": [
+      "open_plain",
+      "kopje_country"
+     ],
+     "groups_per_km2": 0.4,
+     "group_size": [
+      3,
+      6
+     ],
+     "active": "dawn, dusk and night",
+     "notes": "Rests on kopjes by day; hunts near grazer herds."
+    }
+   },
+   "landmark": {
+    "file": "savanna/savanna_landmark_floating_kopje.glb",
+    "count": "a few per continent's savanna belt",
+    "clearance_m": 60,
+    "sink_m": 0.0,
+    "suggested_sites_latlon": [
+     [
+      -2.3,
+      34.8
+     ],
+     [
+      -18.5,
+      26.0
+     ],
+     [
+      -15.0,
+      132.0
+     ]
+    ],
+    "notes": "Pivot is the ground point under the island (the island floats 14-29 m up). Add a slow 0.5 m / 20 s bob in script. Put a waterside zone (pool) under the falls' mist. Sites: Serengeti plains, near the Victoria Falls wonder, northern Australia."
+   }
+  },
+  "taiga_tundra": {
+   "biome_ids": [
+    8,
+    7
+   ],
+   "alien_name": "Blue Needle Forest (8) + Mint Lichen Plains (7)",
+   "earth_analogue": "Boreal forest and arctic tundra",
+   "ground_colours": {
+    "taiga": {
+     "light": "#5590dc",
+     "mid": "#3768b6",
+     "dark": "#244a8a"
+    },
+    "tundra": {
+     "light": "#cdf6df",
+     "mid": "#a6e6c4",
+     "dark": "#7cc6a2"
+    }
+   },
+   "borrow_into": {
+    "5 Lilac Floe / 6 Lavender Dome": "tundra_frost_crystals (and mountain_glacier_chunk) on the ice; nothing else.",
+    "20 Slatebloom Highlands": "taiga_boulder_snowcap and tundra_lichen_mat above the treeline."
+   },
+   "zones": {
+    "taiga_deep": "biome 8 more than 150 m from its edge: closed needle-pine forest",
+    "taiga_edge": "biome 8 within 150 m of another biome, or of water: birches, logs, boulders, open glades",
+    "tundra_open": "biome 7: rolling lichen plains",
+    "tundra_frost": "biome 7 with a noise mask (1/300 m, 0.6) or altitude above 600 m: frost crystals and chime shrubs dense",
+    "streamside": "within 30 m of rivers/lakes in either biome"
+   },
+   "assets": {
+    "taiga_tundra/taiga_needle_pine_a.glb": {
+     "where": [
+      "taiga_deep",
+      "taiga_edge"
+     ],
+     "density_per_100m2": {
+      "taiga_deep": 1.6,
+      "taiga_edge": 0.5
+     },
+     "min_spacing_m": 4.5,
+     "scale": [
+      0.75,
+      1.3
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      35
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.2,
+     "altitude_m": [
+      -50,
+      2400
+     ],
+     "notes": "Main canopy (closed forest = about 1 tree per 60 m2)."
+    },
+    "taiga_tundra/taiga_needle_pine_b.glb": {
+     "where": [
+      "taiga_deep",
+      "taiga_edge",
+      "tundra_open"
+     ],
+     "density_per_100m2": {
+      "taiga_deep": 0.6,
+      "taiga_edge": 0.5,
+      "tundra_open": 0.01
+     },
+     "min_spacing_m": 5.0,
+     "scale": [
+      0.7,
+      1.3
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      35
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.2,
+     "altitude_m": [
+      -50,
+      2600
+     ],
+     "notes": "Broad, leaning: forest edges and lone trees on the tundra (the forest-tundra fringe)."
+    },
+    "taiga_tundra/taiga_silverbark_birch.glb": {
+     "where": [
+      "taiga_edge",
+      "streamside"
+     ],
+     "density_per_100m2": {
+      "taiga_edge": 0.25,
+      "streamside": 0.4
+     },
+     "min_spacing_m": 4.0,
+     "scale": [
+      0.7,
+      1.2
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      25
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.15,
+     "altitude_m": [
+      -50,
+      1800
+     ],
+     "cluster": {
+      "count": [
+       2,
+       5
+      ],
+      "radius_m": 8
+     }
+    },
+    "taiga_tundra/taiga_glowcap_log.glb": {
+     "where": [
+      "taiga_deep",
+      "taiga_edge"
+     ],
+     "density_per_100m2": {
+      "taiga_deep": 0.3,
+      "taiga_edge": 0.15
+     },
+     "min_spacing_m": 6.0,
+     "scale": [
+      0.8,
+      1.3
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      20
+     ],
+     "align_to_slope": true,
+     "sink_m": 0.1,
+     "altitude_m": [
+      -50,
+      2400
+     ]
+    },
+    "taiga_tundra/taiga_boulder_snowcap.glb": {
+     "where": [
+      "taiga_edge",
+      "tundra_open",
+      "tundra_frost",
+      "taiga_deep"
+     ],
+     "density_per_100m2": {
+      "taiga_edge": 0.1,
+      "tundra_open": 0.06,
+      "tundra_frost": 0.12,
+      "taiga_deep": 0.05
+     },
+     "min_spacing_m": 5.0,
+     "scale": [
+      0.3,
+      3.0
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      40
+     ],
+     "align_to_slope": true,
+     "sink_m": 0.25,
+     "altitude_m": [
+      -50,
+      4000
+     ]
+    },
+    "taiga_tundra/tundra_lichen_tuft.glb": {
+     "where": [
+      "tundra_open",
+      "tundra_frost",
+      "taiga_deep",
+      "taiga_edge"
+     ],
+     "density_per_100m2": {
+      "tundra_open": 18.0,
+      "tundra_frost": 8.0,
+      "taiga_deep": 2.0,
+      "taiga_edge": 5.0
+     },
+     "min_spacing_m": 0.35,
+     "scale": [
+      0.7,
+      1.5
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      35
+     ],
+     "align_to_slope": true,
+     "sink_m": 0.01,
+     "altitude_m": [
+      -50,
+      3500
+     ],
+     "notes": "MultiMesh ground cover."
+    },
+    "taiga_tundra/tundra_lichen_mat.glb": {
+     "where": [
+      "tundra_open",
+      "tundra_frost",
+      "taiga_edge"
+     ],
+     "density_per_100m2": {
+      "tundra_open": 0.9,
+      "tundra_frost": 0.5,
+      "taiga_edge": 0.2
+     },
+     "min_spacing_m": 1.5,
+     "scale": [
+      0.5,
+      2.5
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      30
+     ],
+     "align_to_slope": true,
+     "sink_m": 0.02,
+     "altitude_m": [
+      -50,
+      3500
+     ]
+    },
+    "taiga_tundra/tundra_puffball_moss.glb": {
+     "where": [
+      "tundra_open",
+      "streamside"
+     ],
+     "density_per_100m2": {
+      "tundra_open": 0.3,
+      "streamside": 0.6
+     },
+     "min_spacing_m": 1.2,
+     "scale": [
+      0.6,
+      1.8
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      25
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.03,
+     "altitude_m": [
+      -50,
+      3000
+     ],
+     "cluster": {
+      "count": [
+       3,
+       10
+      ],
+      "radius_m": 3
+     }
+    },
+    "taiga_tundra/tundra_chime_shrub.glb": {
+     "where": [
+      "tundra_frost",
+      "tundra_open",
+      "taiga_edge"
+     ],
+     "density_per_100m2": {
+      "tundra_frost": 0.6,
+      "tundra_open": 0.12,
+      "taiga_edge": 0.05
+     },
+     "min_spacing_m": 1.8,
+     "scale": [
+      0.7,
+      1.5
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      25
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.03,
+     "altitude_m": [
+      -50,
+      3200
+     ],
+     "cluster": {
+      "count": [
+       2,
+       6
+      ],
+      "radius_m": 4
+     }
+    },
+    "taiga_tundra/tundra_frost_crystals.glb": {
+     "where": [
+      "tundra_frost",
+      "tundra_open"
+     ],
+     "density_per_100m2": {
+      "tundra_frost": 0.5,
+      "tundra_open": 0.04
+     },
+     "min_spacing_m": 2.0,
+     "scale": [
+      0.4,
+      2.5
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      35
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.05,
+     "altitude_m": [
+      -50,
+      4500
+     ],
+     "notes": "Rows along frost cracks look great: place along a noise isoline."
+    }
+   },
+   "creatures": {
+    "taiga_tundra/tundra_woolly_grazer.glb": {
+     "where": [
+      "tundra_open",
+      "taiga_edge"
+     ],
+     "groups_per_km2": 1.5,
+     "group_size": [
+      4,
+      20
+     ],
+     "active": "day"
+    },
+    "taiga_tundra/tundra_frost_fox.glb": {
+     "where": [
+      "tundra_open",
+      "tundra_frost",
+      "taiga_edge"
+     ],
+     "groups_per_km2": 1.0,
+     "group_size": [
+      1,
+      3
+     ],
+     "active": "dusk and night (ears glow)"
+    }
+   },
+   "landmark": {
+    "file": "taiga_tundra/taiga_landmark_elder_pine.glb",
+    "count": "1 per ~50,000 km2 of taiga, at a glade or lake shore",
+    "clearance_m": 30,
+    "sink_m": 0.5,
+    "suggested_sites_latlon": [
+     [
+      61.0,
+      100.0
+     ],
+     [
+      56.0,
+      -98.0
+     ],
+     [
+      64.0,
+      28.0
+     ]
+    ],
+    "notes": "Clear a 25 m glade around it (no pines) so the silhouette reads; ring the glade with birches and glowcap logs. Hollow faces -Y. Sites: central Siberian plateau, the North American boreal belt, Fennoscandia."
+   }
+  },
+  "coast": {
+   "biome_ids": [
+    19,
+    3,
+    2,
+    4,
+    27
+   ],
+   "alien_name": "Stiltroot Tangle (19), Candyreef Shallows (3), Glasswater Shelf (2), Prism Reef (4), Halo Atoll (27)",
+   "earth_analogue": "Mangrove coasts, tropical coral shallows, continental shelf kelp, barrier reefs, atolls",
+   "ground_colours": {
+    "mangrove": {
+     "light": "#55b29a",
+     "mid": "#2f8778",
+     "dark": "#1e5f5c"
+    },
+    "coral_shallows": {
+     "light": "#7af2e2",
+     "mid": "#41d8d0",
+     "dark": "#2cb4c0"
+    },
+    "shelf": {
+     "light": "#3cb4cc",
+     "mid": "#2796b4",
+     "dark": "#1f7898"
+    },
+    "beach_sand_suggested": {
+     "light": "#ffe6d8",
+     "mid": "#f6cdb8",
+     "dark": "#e0a8a0"
+    }
+   },
+   "borrow_into": {
+    "18 Glimmer Marsh": "mangle_tree at 0.3x, seagrass on the marsh edges.",
+    "any rocky coast": "basalt_columns as sea cliffs and stacks (also the Ha Long Bay wonder: pillars rising from emerald water)."
+   },
+   "zones": {
+    "beach": "land within 40 m of the ocean, altitude 0-4 m, slope < 12 deg: sand, shells, seagrass at the waterline",
+    "mangrove_shore": "biome 19 (and muddy estuaries), altitude -1.5..2 m: mangle stands on stilt roots",
+    "rocky_shore": "coast with slope > 25 deg or noise mask: basalt columns, anemones in pools",
+    "lagoon_reef": "water depth 0.3-8 m in biomes 3/4/27: corals, anemones, fans, sea-grass",
+    "kelp_shelf": "water depth 2-18 m in biome 2: kelp forests and fans"
+   },
+   "depth_note": "Underwater rules use depth below the water surface (altitude_m negative = below sea level).",
+   "assets": {
+    "coast/coast_mangle_tree.glb": {
+     "where": [
+      "mangrove_shore"
+     ],
+     "density_per_100m2": {
+      "mangrove_shore": 0.9
+     },
+     "min_spacing_m": 4.5,
+     "scale": [
+      0.7,
+      1.3
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      15
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.3,
+     "altitude_m": [
+      -1.5,
+      2.0
+     ],
+     "notes": "Dense tangles; roots overlap is fine. Keep a few water channels open for the player."
+    },
+    "coast/coast_candy_coral.glb": {
+     "where": [
+      "lagoon_reef"
+     ],
+     "density_per_100m2": {
+      "lagoon_reef": 1.2
+     },
+     "min_spacing_m": 1.2,
+     "scale": [
+      0.5,
+      2.5
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      40
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.05,
+     "altitude_m": [
+      -8,
+      -0.3
+     ],
+     "cluster": {
+      "count": [
+       3,
+       9
+      ],
+      "radius_m": 3
+     }
+    },
+    "coast/coast_glow_anemone.glb": {
+     "where": [
+      "lagoon_reef",
+      "rocky_shore"
+     ],
+     "density_per_100m2": {
+      "lagoon_reef": 0.6,
+      "rocky_shore": 0.3
+     },
+     "min_spacing_m": 1.5,
+     "scale": [
+      0.6,
+      2.0
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      45
+     ],
+     "align_to_slope": true,
+     "sink_m": 0.03,
+     "altitude_m": [
+      -10,
+      0.5
+     ]
+    },
+    "coast/coast_sea_fan.glb": {
+     "where": [
+      "lagoon_reef",
+      "kelp_shelf"
+     ],
+     "density_per_100m2": {
+      "lagoon_reef": 0.5,
+      "kelp_shelf": 0.3
+     },
+     "min_spacing_m": 1.4,
+     "scale": [
+      0.7,
+      2.2
+     ],
+     "rot_z": "face the current (perpendicular to the shore) +-30",
+     "slope_deg": [
+      0,
+      60
+     ],
+     "align_to_slope": true,
+     "sink_m": 0.05,
+     "altitude_m": [
+      -18,
+      -0.5
+     ]
+    },
+    "coast/coast_ribbon_kelp.glb": {
+     "where": [
+      "kelp_shelf",
+      "lagoon_reef"
+     ],
+     "density_per_100m2": {
+      "kelp_shelf": 2.5,
+      "lagoon_reef": 0.1
+     },
+     "min_spacing_m": 1.6,
+     "scale": [
+      0.7,
+      1.6
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      35
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.05,
+     "altitude_m": [
+      -18,
+      -2
+     ],
+     "notes": "Kelp forest: tall ribbons reach toward the surface; scale with depth (depth/5)."
+    },
+    "coast/coast_seagrass_pink.glb": {
+     "where": [
+      "lagoon_reef",
+      "beach",
+      "mangrove_shore"
+     ],
+     "density_per_100m2": {
+      "lagoon_reef": 8.0,
+      "beach": 1.5,
+      "mangrove_shore": 3.0
+     },
+     "min_spacing_m": 0.4,
+     "scale": [
+      0.7,
+      1.4
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      25
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.02,
+     "altitude_m": [
+      -6,
+      1.0
+     ],
+     "notes": "MultiMesh; beach only at the waterline (altitude < 0.5)."
+    },
+    "coast/coast_basalt_columns.glb": {
+     "where": [
+      "rocky_shore",
+      "beach"
+     ],
+     "density_per_100m2": {
+      "rocky_shore": 0.3,
+      "beach": 0.01
+     },
+     "min_spacing_m": 6.0,
+     "scale": [
+      0.6,
+      3.0
+     ],
+     "rot_z": "low side toward the sea (-Y to the water)",
+     "slope_deg": [
+      0,
+      60
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.4,
+     "altitude_m": [
+      -3,
+      60
+     ]
+    },
+    "coast/coast_spiral_shell.glb": {
+     "where": [
+      "beach"
+     ],
+     "density_per_100m2": {
+      "beach": 0.03
+     },
+     "min_spacing_m": 10.0,
+     "scale": [
+      0.5,
+      1.6
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      12
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.15,
+     "altitude_m": [
+      0,
+      4
+     ]
+    }
+   },
+   "creatures": {
+    "coast/coast_reef_star.glb": {
+     "where": [
+      "lagoon_reef",
+      "rocky_shore",
+      "beach"
+     ],
+     "groups_per_km2": 6,
+     "group_size": [
+      1,
+      4
+     ],
+     "active": "any (glows at night)",
+     "notes": "Slow; tide pools and reef floor."
+    },
+    "coast/coast_parrot_reef_fish.glb": {
+     "where": [
+      "lagoon_reef",
+      "kelp_shelf"
+     ],
+     "groups_per_km2": 12,
+     "group_size": [
+      3,
+      12
+     ],
+     "active": "day",
+     "notes": "Swims 0.5-4 m above the floor; origin is 0.45 m under the body."
+    }
+   },
+   "landmark": {
+    "file": "coast/coast_landmark_coral_arch.glb",
+    "count": "one per major reef system",
+    "clearance_m": 40,
+    "sink_m": 0.5,
+    "water_depth_m": [
+     0.5,
+     3.0
+    ],
+    "suggested_sites_latlon": [
+     [
+      -16.8,
+      146.5
+     ],
+     [
+      18.3,
+      -64.8
+     ],
+     [
+      20.0,
+      38.5
+     ],
+     [
+      2.5,
+      -155.4
+     ]
+    ],
+    "notes": "Feet in shallow water, span parallel to the shore so the open sea frames through it. Sites: the Great Barrier (Prism) Reef wonder, the Antilles prism reef, the Red Sea prism reef, the Halo Atoll rim."
+   }
+  },
+  "mountain": {
+   "biome_ids": [
+    20,
+    21
+   ],
+   "alien_name": "Slatebloom Highlands (20) + Pearl Spire Peaks (21)",
+   "earth_analogue": "Himalaya, Andes, Alps, Rockies",
+   "ground_colours": {
+    "highland": {
+     "light": "#b8acd8",
+     "mid": "#9084b8",
+     "dark": "#675d94"
+    },
+    "peaks": {
+     "light": "#ffffff",
+     "mid": "#efe9ff",
+     "dark": "#c9bff0"
+    }
+   },
+   "borrow_into": {
+    "6 Lavender Dome / 5 Lilac Floe": "glacier_chunk as seracs and pressure ridges.",
+    "14 Ashrose Stonewaste": "scree_boulders and crag at 0.5x."
+   },
+   "zones": {
+    "alpine_meadow": "biome 20, slope < 25 deg: grass, cushion blooms, edelweiss near rocks",
+    "treeline": "biome 20 at the lower edge of its altitude band or slope 15-40 deg: stone-pines on ledges",
+    "crag_slope": "slope > 35 deg in biome 20/21: crags, scree below them",
+    "scree": "slope 25-38 deg below crags: boulders",
+    "snowfield_glacier": "biome 21: snow, glacier chunks, frost crystals, edelweiss near the snow edge"
+   },
+   "assets": {
+    "mountain/mountain_stone_pine.glb": {
+     "where": [
+      "treeline",
+      "alpine_meadow"
+     ],
+     "density_per_100m2": {
+      "treeline": 0.12,
+      "alpine_meadow": 0.01
+     },
+     "min_spacing_m": 7.0,
+     "scale": [
+      0.7,
+      1.3
+     ],
+     "rot_z": "lean (+X) downwind: prevailing wind direction +-25",
+     "slope_deg": [
+      0,
+      45
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.3,
+     "altitude_m": [
+      1200,
+      4600
+     ],
+     "notes": "Singles and loose groups on ledges; the snowy rock base hides the slope."
+    },
+    "mountain/mountain_cushion_bloom.glb": {
+     "where": [
+      "alpine_meadow",
+      "scree"
+     ],
+     "density_per_100m2": {
+      "alpine_meadow": 1.0,
+      "scree": 0.2
+     },
+     "min_spacing_m": 1.0,
+     "scale": [
+      0.4,
+      2.0
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      35
+     ],
+     "align_to_slope": true,
+     "sink_m": 0.03,
+     "altitude_m": [
+      1500,
+      5200
+     ],
+     "cluster": {
+      "count": [
+       3,
+       10
+      ],
+      "radius_m": 4
+     }
+    },
+    "mountain/mountain_crystal_edelweiss.glb": {
+     "where": [
+      "alpine_meadow",
+      "snowfield_glacier",
+      "crag_slope"
+     ],
+     "density_per_100m2": {
+      "alpine_meadow": 0.08,
+      "snowfield_glacier": 0.05,
+      "crag_slope": 0.06
+     },
+     "min_spacing_m": 3.0,
+     "scale": [
+      0.8,
+      2.0
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      50
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.01,
+     "altitude_m": [
+      2500,
+      6200
+     ],
+     "cluster": {
+      "count": [
+       1,
+       3
+      ],
+      "radius_m": 1.0
+     },
+     "notes": "Rare collectible; has react=edelweiss_pick."
+    },
+    "mountain/mountain_alpine_grass.glb": {
+     "where": [
+      "alpine_meadow",
+      "treeline",
+      "scree"
+     ],
+     "density_per_100m2": {
+      "alpine_meadow": 12.0,
+      "treeline": 5.0,
+      "scree": 1.0
+     },
+     "min_spacing_m": 0.4,
+     "scale": [
+      0.7,
+      1.4
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      38
+     ],
+     "align_to_slope": true,
+     "sink_m": 0.01,
+     "altitude_m": [
+      800,
+      5200
+     ],
+     "notes": "MultiMesh; thin out toward the snow line."
+    },
+    "mountain/mountain_crag.glb": {
+     "where": [
+      "crag_slope",
+      "snowfield_glacier"
+     ],
+     "density_per_100m2": {
+      "crag_slope": 0.08,
+      "snowfield_glacier": 0.02
+     },
+     "min_spacing_m": 8.0,
+     "scale": [
+      0.5,
+      6.0
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      25,
+      90
+     ],
+     "align_to_slope": false,
+     "sink_m": 1.0,
+     "altitude_m": [
+      800,
+      9300
+     ],
+     "notes": "Big scales (3-6x) build ridgelines and summits."
+    },
+    "mountain/mountain_scree_boulders.glb": {
+     "where": [
+      "scree",
+      "crag_slope",
+      "alpine_meadow"
+     ],
+     "density_per_100m2": {
+      "scree": 0.5,
+      "crag_slope": 0.15,
+      "alpine_meadow": 0.03
+     },
+     "min_spacing_m": 3.0,
+     "scale": [
+      0.4,
+      3.0
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      10,
+      40
+     ],
+     "align_to_slope": true,
+     "sink_m": 0.15,
+     "altitude_m": [
+      800,
+      7000
+     ]
+    },
+    "mountain/mountain_glacier_chunk.glb": {
+     "where": [
+      "snowfield_glacier"
+     ],
+     "density_per_100m2": {
+      "snowfield_glacier": 0.06
+     },
+     "min_spacing_m": 9.0,
+     "scale": [
+      0.5,
+      4.0
+     ],
+     "rot_z": "random 0-360",
+     "slope_deg": [
+      0,
+      35
+     ],
+     "align_to_slope": false,
+     "sink_m": 0.5,
+     "altitude_m": [
+      3500,
+      9300
+     ],
+     "notes": "Seracs along glacier tongues; also tundra_frost_crystals at 0.3/100 m2."
+    }
+   },
+   "creatures": {
+    "mountain/mountain_spiral_climber.glb": {
+     "where": [
+      "alpine_meadow",
+      "crag_slope",
+      "scree"
+     ],
+     "groups_per_km2": 0.8,
+     "group_size": [
+      3,
+      12
+     ],
+     "active": "day",
+     "altitude_m": [
+      1500,
+      5500
+     ]
+    },
+    "mountain/mountain_marmot_mole.glb": {
+     "where": [
+      "alpine_meadow",
+      "scree"
+     ],
+     "groups_per_km2": 5,
+     "group_size": [
+      2,
+      8
+     ],
+     "active": "day",
+     "altitude_m": [
+      1200,
+      4800
+     ],
+     "notes": "Colonies; idle = sentinel on a rock."
+    }
+   },
+   "landmark": {
+    "file": "mountain/mountain_landmark_ice_spire.glb",
+    "count": "a few: summits and glacier saddles",
+    "clearance_m": 30,
+    "sink_m": 1.0,
+    "suggested_sites_latlon": [
+     [
+      27.95,
+      86.95
+     ],
+     [
+      -3.07,
+      37.35
+     ],
+     [
+      -32.65,
+      -70.0
+     ]
+    ],
+    "notes": "A smaller cousin of the Skyspine's pearl needle (Everest wonder). Its floating shard halo echoes the Kilimanjaro halo wonder. Reads from many km: keep 6 km view distance."
+   }
+  }
+ }
+}

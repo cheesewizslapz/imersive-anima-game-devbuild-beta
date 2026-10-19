@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://look/anima_toon/toon_outline.gdshader" id="1_m17vv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_m17vv")
+shader_parameter/outline_color = null
+shader_parameter/outline_px = 3.0
+shader_parameter/fade_start = null
+shader_parameter/fade_end = null
+shader_parameter/normal_source = 2

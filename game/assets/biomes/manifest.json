@@ -1,0 +1,2357 @@
+{
+ "about": "Alien biome content for the Alien Earth planet of Immersive Anima: desert, savanna, taiga + tundra, coast + shallows, high mountains. Biomes agent (Claude), Oct 11 2026.",
+ "conventions": {
+  "units": "metres",
+  "up": "Blender Z (Godot Y)",
+  "front": "Blender -Y (Godot +Z)",
+  "pivot": "base_centre for everything (no fixed hub placements): the point where the piece meets the ground",
+  "tris": "drawn triangles (collision-only meshes excluded); tris_in_file also counts the collision stand-ins",
+  "tags": "glTF extras read by the anima_import_rules add-on: look=toon|foliage, outline, shadow=off on glows, sway=hang on hanging cards, group, view_distance, react+radius",
+  "materials": "flat colours (one per material); glows use emission 2.5-5 with outline 0; leaf_ materials carry PIL-painted cut-out PNGs embedded in the GLB",
+  "collision": "Godot name endings: *-convcolonly (convex) or *-colonly (trimesh, on the landmarks)",
+  "creature_animations": "GLB clip names end in -loop (idle-loop, walk-loop, ...); Godot drops the suffix and loops them. One skinned mesh per creature.",
+  "scatter_rules": "biome_scatter_rules.json"
+ },
+ "biomes": {
+  "desert": {
+   "files": 11,
+   "tris_one_of_each": 38299,
+   "creatures": 2,
+   "landmarks": 1,
+   "flora_and_rocks": 8
+  },
+  "savanna": {
+   "files": 11,
+   "tris_one_of_each": 39678,
+   "creatures": 2,
+   "landmarks": 1,
+   "flora_and_rocks": 8
+  },
+  "taiga_tundra": {
+   "files": 13,
+   "tris_one_of_each": 38978,
+   "creatures": 2,
+   "landmarks": 1,
+   "flora_and_rocks": 10
+  },
+  "coast": {
+   "files": 11,
+   "tris_one_of_each": 36728,
+   "creatures": 2,
+   "landmarks": 1,
+   "flora_and_rocks": 8
+  },
+  "mountain": {
+   "files": 10,
+   "tris_one_of_each": 21696,
+   "creatures": 2,
+   "landmarks": 1,
+   "flora_and_rocks": 7
+  }
+ },
+ "assets": [
+  {
+   "file": "desert/desert_landmark_ribcage.glb",
+   "biome": "desert",
+   "kind": "landmark",
+   "what": "The Sleeper's Ribcage: the 48 m skeleton of an ancient beast half-sunk in coral dunes. Ten pairs of ribs form a walk-through arch up to 9 m high; a horned skull with glowing crystal eyes lies nose-down in the sand; pearl, lilac and rose crystals grow from the bones, a few glowing cyan and violet.",
+   "size_m": [
+    26.59,
+    47.89,
+    12.31
+   ],
+   "tris": 22603,
+   "pivot": "base_centre",
+   "tags": {
+    "ribcage_bones": {
+     "group": "landmark, desert, outdoor",
+     "view_distance": 2500,
+     "react": "landmark_ribcage",
+     "radius": 14.0,
+     "look": "toon",
+     "outline": 4
+    },
+    "ribcage_sockets": {
+     "group": "landmark, desert, outdoor",
+     "view_distance": 2500,
+     "react": "landmark_ribcage",
+     "radius": 14.0,
+     "look": "toon",
+     "outline": 0
+    },
+    "ribcage_crystals": {
+     "group": "landmark, desert, outdoor",
+     "view_distance": 2500,
+     "react": "landmark_ribcage",
+     "radius": 14.0,
+     "look": "toon",
+     "outline": 3
+    },
+    "ribcage_glow": {
+     "group": "landmark, desert, outdoor",
+     "view_distance": 2500,
+     "react": "landmark_ribcage",
+     "radius": 14.0,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "ribcage_sand": {
+     "group": "landmark, desert, outdoor",
+     "view_distance": 2500,
+     "react": "landmark_ribcage",
+     "radius": 14.0,
+     "look": "toon",
+     "outline": 0
+    },
+    "ribcage_collision-colonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Pivot = base centre of the whole piece; the head points +Y (Godot -Z). Sink 0.3-0.8 m into a dune. Collision is a low-poly trimesh (-colonly) of spine, ribs and skull, so the player can walk under the arch. The react bubble (r 14 m) is for a discovery cue.",
+   "tris_in_file": 23803
+  },
+  {
+   "file": "desert/desert_lantern_palm.glb",
+   "biome": "desert",
+   "kind": "tree",
+   "what": "Lantern palm: an 8 m curving trunk of stacked lilac bulges, a crown of spiky teal fronds (cut-out cards) round a rose bud heart, and seven glowing cyan and pink lantern fruits.",
+   "size_m": [
+    8.14,
+    8.23,
+    8.37
+   ],
+   "tris": 2154,
+   "pivot": "base_centre",
+   "tags": {
+    "palm_trunk": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 300,
+     "look": "toon"
+    },
+    "palm_heart": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 300,
+     "look": "toon"
+    },
+    "palm_fronds": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 300,
+     "look": "foliage"
+    },
+    "palm_stalks": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 300,
+     "look": "toon",
+     "outline": 0
+    },
+    "palm_lanterns": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 300,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "palm_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Oasis and dune-valley tree. Fronds are leaf_ cards (sway). Lanterns glow at night.",
+   "tris_in_file": 2182
+  },
+  {
+   "file": "desert/desert_rose_cactus.glb",
+   "biome": "desert",
+   "kind": "flora_medium",
+   "what": "Rose cactus: a 2.7 m ribbed rose-pink candelabra with gold spine tufts and cream blooms with glowing pink hearts.",
+   "size_m": [
+    2.18,
+    0.9,
+    2.99
+   ],
+   "tris": 2348,
+   "pivot": "base_centre",
+   "tags": {
+    "cactus_body": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 150,
+     "look": "toon"
+    },
+    "cactus_spines": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 150,
+     "look": "toon",
+     "outline": 0
+    },
+    "cactus_bloom": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 150,
+     "look": "toon",
+     "outline": 2
+    },
+    "cactus_glow": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 150,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "cactus_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Rare accent (the legend's 'rare rose-cacti'). Has a convex collider.",
+   "tris_in_file": 2376
+  },
+  {
+   "file": "desert/desert_saltcup_succulent.glb",
+   "biome": "desert",
+   "kind": "flora_small",
+   "what": "Salt-cup succulent: a fat rosette of teal and mint cupped leaves with rose tips, holding a cup of salt crystals and a glowing pink pearl.",
+   "size_m": [
+    0.59,
+    0.62,
+    0.27
+   ],
+   "tris": 1604,
+   "pivot": "base_centre",
+   "tags": {
+    "succulent_leaves": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 60,
+     "look": "toon",
+     "outline": 2
+    },
+    "succulent_glow": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 60,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    }
+   },
+   "notes": "0.8 m across. Scale 0.6-2.0 (big ones read as desert boulders of flesh). React-free.",
+   "tris_in_file": 1604
+  },
+  {
+   "file": "desert/desert_crystal_spires.glb",
+   "biome": "desert",
+   "kind": "flora_rock",
+   "what": "Crystal spire cluster: nine pearl, lilac and rose hexagonal spires up to 6.2 m from a salt-crust mound; two spires carry glowing cyan cores.",
+   "size_m": [
+    4.39,
+    3.74,
+    6.5
+   ],
+   "tris": 1196,
+   "pivot": "base_centre",
+   "tags": {
+    "spires_base": {
+     "group": "rocks, desert, outdoor",
+     "view_distance": 400,
+     "look": "toon"
+    },
+    "spires_crystal": {
+     "group": "rocks, desert, outdoor",
+     "view_distance": 400,
+     "look": "toon",
+     "outline": 3
+    },
+    "spires_glow": {
+     "group": "rocks, desert, outdoor",
+     "view_distance": 400,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "spires_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Signature piece of the dunes. Has a convex trunk collider (r 1.1 m). Scale 0.5-1.6; scatter in fields of 5-20.",
+   "tris_in_file": 1224
+  },
+  {
+   "file": "desert/desert_starbloom.glb",
+   "biome": "desert",
+   "kind": "flower",
+   "what": "Star bloom: a low teal rosette with five stalks of cream star flowers, rose-tipped, with glowing violet hearts (0.6 m).",
+   "size_m": [
+    0.47,
+    0.58,
+    0.59
+   ],
+   "tris": 1649,
+   "pivot": "base_centre",
+   "tags": {
+    "starbloom_leaves": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 50,
+     "look": "toon",
+     "outline": 2
+    },
+    "starbloom_stems": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 50,
+     "look": "toon",
+     "outline": 0
+    },
+    "starbloom_petals": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 50,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "starbloom_glow": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 50,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    }
+   },
+   "notes": "Grows in the lee of dunes and around spire fields. Scale 0.7-1.6.",
+   "tris_in_file": 1649
+  },
+  {
+   "file": "desert/desert_saltgrass_tuft.glb",
+   "biome": "desert",
+   "kind": "ground_cover",
+   "what": "Salt grass tuft: wispy cream and lilac grass with pink tips and pearl seed beads (4 crossed cut-out cards, 0.75 m).",
+   "size_m": [
+    0.95,
+    0.95,
+    0.75
+   ],
+   "tris": 16,
+   "pivot": "base_centre",
+   "tags": {
+    "saltgrass_cards": {
+     "group": "flora, desert, outdoor",
+     "view_distance": 45,
+     "look": "foliage"
+    }
+   },
+   "notes": "Use through a MultiMesh patch (AnimaPlantPatch) for thousands. Scale 0.6-1.4.",
+   "tris_in_file": 16
+  },
+  {
+   "file": "desert/desert_mesa_chunk.glb",
+   "biome": "desert",
+   "kind": "rock_cliff",
+   "what": "Mesa chunk: an 8.8 m long, 8 m tall stepped cliff wall with ledges in plum, coral, rose and cream bands, notched by vertical gullies, a salt-crusted top with pearl crystals and fallen blocks at its foot.",
+   "size_m": [
+    8.82,
+    5.12,
+    8.3
+   ],
+   "tris": 1222,
+   "pivot": "base_centre",
+   "tags": {
+    "mesa_rock": {
+     "group": "rocks, desert, outdoor",
+     "view_distance": 600,
+     "look": "toon"
+    },
+    "mesa_crust": {
+     "group": "rocks, desert, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline": 2
+    },
+    "mesa_crystals": {
+     "group": "rocks, desert, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline": 2
+    },
+    "mesa_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Cliff piece: cluster, rotate and scale (0.7-4x, also non-uniform in height) to build mesas and canyon walls. Box collider.",
+   "tris_in_file": 1234
+  },
+  {
+   "file": "desert/desert_hoodoo_rocks.glb",
+   "biome": "desert",
+   "kind": "rock",
+   "what": "Hoodoo rocks: three wind-carved mushroom rocks (1.2-3 m) with banded necks, wide rose caps and lilac salt crystals.",
+   "size_m": [
+    3.76,
+    2.18,
+    3.06
+   ],
+   "tris": 511,
+   "pivot": "base_centre",
+   "tags": {
+    "hoodoo_rock": {
+     "group": "rocks, desert, outdoor",
+     "view_distance": 250,
+     "look": "toon"
+    },
+    "hoodoo_crystals": {
+     "group": "rocks, desert, outdoor",
+     "view_distance": 250,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "hoodoo_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Groups of 1-3. Scale 0.6-2.0. Collider on the tallest neck only.",
+   "tris_in_file": 539
+  },
+  {
+   "file": "desert/desert_dune_strider.glb",
+   "biome": "desert",
+   "kind": "creature",
+   "what": "Dune strider: a pearl-lilac grazer carried 2.3 m high on four long plum stilt legs with teal sand pads; coral-striped back, a scalloped coral sail, three eyes (a big cyan-iris centre eye), a hooked snout with a glowing tip and a whip tail with a glowing bulb.",
+   "size_m": [
+    3.32,
+    3.26,
+    3.84
+   ],
+   "tris": 3144,
+   "pivot": "base_centre",
+   "animations": [
+    "idle-loop",
+    "walk-loop"
+   ],
+   "godot_animation_names": [
+    "idle",
+    "walk"
+   ],
+   "walk_speed_mps": 0.9,
+   "habitat": "Coral Salt Dunes: open dunes and spire fields, often near lantern palms",
+   "group_size": "2-6",
+   "tags": {
+    "desert_dune_strider_body": {
+     "look": "toon",
+     "gi": "off",
+     "outline": 3
+    }
+   },
+   "notes": "Procedural rig (root, body, head, tail1-2, four 2-bone legs). Walks with a diagonal trot; the legs splay wide, so give it 3.4 m of clearance. Glows (snout tip, tail bulb) read at night.",
+   "materials": 13,
+   "tris_in_file": 3144
+  },
+  {
+   "file": "desert/desert_salt_finworm.glb",
+   "biome": "desert",
+   "kind": "creature",
+   "what": "Salt fin-worm: a 2.7 m rose-coral sand-swimmer with plum segment grooves, a cream belly, a shovel snout with a pale fringe, four glowing cyan eyes, a row of teal and pink dorsal sails and a split tail fluke.",
+   "size_m": [
+    1.03,
+    3.38,
+    0.87
+   ],
+   "tris": 1852,
+   "pivot": "base_centre",
+   "animations": [
+    "idle-loop",
+    "walk-loop"
+   ],
+   "godot_animation_names": [
+    "idle",
+    "walk"
+   ],
+   "walk_speed_mps": 0.9,
+   "habitat": "Coral Salt Dunes: open sand between dunes; surfaces near spire fields",
+   "group_size": "1-3",
+   "tags": {
+    "desert_salt_finworm_body": {
+     "look": "toon",
+     "gi": "off",
+     "outline": 2.5
+    }
+   },
+   "notes": "Procedural 8-bone spine. walk-loop is a sideways swimming wave (it slides along the sand; sink it 0.1-0.2 m into dunes so it looks half-submerged). idle-loop rears the head up and looks around.",
+   "materials": 8,
+   "tris_in_file": 1852
+  },
+  {
+   "file": "savanna/savanna_landmark_floating_kopje.glb",
+   "biome": "savanna",
+   "kind": "landmark",
+   "what": "The Drifting Kopje: a 20 m wide island of pink granite floating 15 m above the grass, with a grassy amber top, boulders and a teal umbrella tree, hanging roots and glowing cyan crystals underneath, six smaller rock shards drifting around it, and three waterfalls pouring off the rim that dissolve into mist clouds before they reach the ground.",
+   "size_m": [
+    28.12,
+    27.86,
+    21.8
+   ],
+   "tris": 9439,
+   "pivot": "base_centre",
+   "tags": {
+    "island_rock": {
+     "group": "landmark, savanna, outdoor",
+     "view_distance": 4000,
+     "gi": "off",
+     "react": "landmark_kopje",
+     "radius": 16.0,
+     "look": "toon",
+     "outline": 4
+    },
+    "island_grass": {
+     "group": "landmark, savanna, outdoor",
+     "view_distance": 4000,
+     "gi": "off",
+     "react": "landmark_kopje",
+     "radius": 16.0,
+     "look": "toon",
+     "outline": 3
+    },
+    "island_tree_wood": {
+     "group": "landmark, savanna, outdoor",
+     "view_distance": 4000,
+     "gi": "off",
+     "react": "landmark_kopje",
+     "radius": 16.0,
+     "look": "toon"
+    },
+    "island_tree_canopy": {
+     "group": "landmark, savanna, outdoor",
+     "view_distance": 4000,
+     "gi": "off",
+     "react": "landmark_kopje",
+     "radius": 16.0,
+     "look": "toon",
+     "outline": 3
+    },
+    "island_roots": {
+     "group": "landmark, savanna, outdoor",
+     "view_distance": 4000,
+     "gi": "off",
+     "react": "landmark_kopje",
+     "radius": 16.0,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "island_crystals": {
+     "group": "landmark, savanna, outdoor",
+     "view_distance": 4000,
+     "gi": "off",
+     "react": "landmark_kopje",
+     "radius": 16.0,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "island_waterfalls": {
+     "group": "landmark, savanna, outdoor",
+     "view_distance": 4000,
+     "gi": "off",
+     "react": "landmark_kopje",
+     "radius": 16.0,
+     "look": "toon",
+     "outline": 2,
+     "shadow": "off"
+    },
+    "island_mist": {
+     "group": "landmark, savanna, outdoor",
+     "view_distance": 4000,
+     "gi": "off",
+     "react": "landmark_kopje",
+     "radius": 16.0,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "island_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Pivot = ground centre below the island (the island floats from z 14 to 29). Ideal for a slow bob script (0.5 m, 20 s period) on the whole node; gi=off for that reason. Convex collider on the island top so it can be landed on. The waterfalls are solid flat-colour ribbons (no transparency) for the toon look.",
+   "tris_in_file": 9531
+  },
+  {
+   "file": "savanna/savanna_bottle_tree.glb",
+   "biome": "savanna",
+   "kind": "tree",
+   "what": "Bottle-trunk tree: an 8 m swollen lilac trunk with spiral grooves, a crown of stubby limbs topped with pink and coral puffball blooms, and long dangling seed pods with glowing violet tips.",
+   "size_m": [
+    4.8,
+    4.7,
+    8.03
+   ],
+   "tris": 2722,
+   "pivot": "base_centre",
+   "tags": {
+    "bottle_wood": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 700,
+     "look": "toon"
+    },
+    "bottle_blooms": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 700,
+     "look": "toon",
+     "outline": 2
+    },
+    "bottle_pods": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 700,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "bottle_glow": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 700,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "bottle_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "A landmark-ish tree: one per 1-4 hectares, near water or kopjes.",
+   "tris_in_file": 2758
+  },
+  {
+   "file": "savanna/savanna_umbrella_tree_a.glb",
+   "biome": "savanna",
+   "kind": "tree",
+   "what": "Teal umbrella tree, 9 m: a leaning grooved plum trunk forking into four limbs under one wide flat-topped teal canopy plate with lower tier plates, a fringe of feathery cut-out leaf sprays and glowing amber seed lanterns.",
+   "size_m": [
+    13.25,
+    12.16,
+    10.56
+   ],
+   "tris": 4557,
+   "pivot": "base_centre",
+   "tags": {
+    "savanna_umbrella_tree_a_wood": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 900,
+     "look": "toon"
+    },
+    "savanna_umbrella_tree_a_canopy": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 900,
+     "look": "toon",
+     "outline": 3
+    },
+    "savanna_umbrella_tree_a_leaves": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 900,
+     "look": "foliage"
+    },
+    "savanna_umbrella_tree_a_stalks": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 900,
+     "look": "toon",
+     "outline": 0
+    },
+    "savanna_umbrella_tree_a_seeds": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 900,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "savanna_umbrella_tree_a_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "The savanna's signature silhouette (reads from 500 m+). Scatter sparsely (one per 400-2500 m2), alone or in pairs.",
+   "tris_in_file": 4585
+  },
+  {
+   "file": "savanna/savanna_umbrella_tree_b.glb",
+   "biome": "savanna",
+   "kind": "tree",
+   "what": "Teal umbrella tree, 6 m: a leaning grooved plum trunk forking into four limbs under one wide flat-topped teal canopy plate with lower tier plates, a fringe of feathery cut-out leaf sprays and glowing amber seed lanterns.",
+   "size_m": [
+    9.69,
+    9.8,
+    7.44
+   ],
+   "tris": 4557,
+   "pivot": "base_centre",
+   "tags": {
+    "savanna_umbrella_tree_b_wood": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 900,
+     "look": "toon"
+    },
+    "savanna_umbrella_tree_b_canopy": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 900,
+     "look": "toon",
+     "outline": 3
+    },
+    "savanna_umbrella_tree_b_leaves": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 900,
+     "look": "foliage"
+    },
+    "savanna_umbrella_tree_b_stalks": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 900,
+     "look": "toon",
+     "outline": 0
+    },
+    "savanna_umbrella_tree_b_seeds": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 900,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "savanna_umbrella_tree_b_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "The savanna's signature silhouette (reads from 500 m+). Scatter sparsely (one per 400-2500 m2), alone or in pairs.",
+   "tris_in_file": 4585
+  },
+  {
+   "file": "savanna/savanna_puffbush.glb",
+   "biome": "savanna",
+   "kind": "shrub",
+   "what": "Puffbush: a 1.8 m rounded shrub of lime and teal puffs bristling with coral thorns and a few glowing cyan seeds.",
+   "size_m": [
+    2.96,
+    2.18,
+    1.89
+   ],
+   "tris": 1804,
+   "pivot": "base_centre",
+   "tags": {
+    "puff_bush": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 150,
+     "look": "toon",
+     "outline": 2.5
+    },
+    "puff_thorns": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 150,
+     "look": "toon",
+     "outline": 0
+    },
+    "puff_stems": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 150,
+     "look": "toon",
+     "outline": 0
+    },
+    "puff_glow": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 150,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    }
+   },
+   "notes": "Shrub layer between grass and trees; scatter in loose clumps of 2-5. Scale 0.6-1.6.",
+   "tris_in_file": 1804
+  },
+  {
+   "file": "savanna/savanna_flamelily.glb",
+   "biome": "savanna",
+   "kind": "flower",
+   "what": "Flame lily: a clump of strap leaves with four nodding stalks of coral and red bell flowers hanging glowing gold stamens (1.1 m).",
+   "size_m": [
+    0.91,
+    0.9,
+    1.13
+   ],
+   "tris": 1780,
+   "pivot": "base_centre",
+   "tags": {
+    "lily_leaves": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 60,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "lily_stems": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 60,
+     "look": "toon",
+     "outline": 0
+    },
+    "lily_petals": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 60,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "lily_stamens": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 60,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    }
+   },
+   "notes": "Accent flowers in the grass, around kopjes and water. Scale 0.7-1.4.",
+   "tris_in_file": 1780
+  },
+  {
+   "file": "savanna/savanna_amberstalk_grass.glb",
+   "biome": "savanna",
+   "kind": "ground_cover",
+   "what": "Amberstalk grass clump: tall amber and gold blades with rust seed heads (5 cut-out cards, 1.25 m).",
+   "size_m": [
+    1.39,
+    1.55,
+    1.4
+   ],
+   "tris": 20,
+   "pivot": "base_centre",
+   "tags": {
+    "amberstalk_cards": {
+     "group": "flora, savanna, outdoor",
+     "view_distance": 60,
+     "look": "foliage"
+    }
+   },
+   "notes": "The savanna's main cover: dense (8-20 per 100 m2) through a MultiMesh patch. Scale 0.7-1.5.",
+   "tris_in_file": 20
+  },
+  {
+   "file": "savanna/savanna_kopje_rocks.glb",
+   "biome": "savanna",
+   "kind": "rock_cliff",
+   "what": "Kopje: a 5.5 m pile of rounded pink granite boulders with teal lichen patches and amber grass at its foot.",
+   "size_m": [
+    6.62,
+    6.15,
+    5.52
+   ],
+   "tris": 2912,
+   "pivot": "base_centre",
+   "tags": {
+    "kopje_rock": {
+     "group": "rocks, savanna, outdoor",
+     "view_distance": 800,
+     "look": "toon"
+    },
+    "kopje_lichen": {
+     "group": "rocks, savanna, outdoor",
+     "view_distance": 800,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "amberstalk_cards": {
+     "group": "rocks, savanna, outdoor",
+     "view_distance": 800,
+     "look": "foliage"
+    },
+    "kopje_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Rock outcrop / cliff piece for the plains; cluster 2-5 and scale 0.5-3x to make bigger hills.",
+   "tris_in_file": 2924
+  },
+  {
+   "file": "savanna/savanna_mica_mound.glb",
+   "biome": "savanna",
+   "kind": "rock",
+   "what": "Mica mound: a 4.2 m termite-cathedral of fused ochre spires with fluted streaks, dark vent holes and glittering mica flecks that catch the light.",
+   "size_m": [
+    3.26,
+    2.89,
+    5.07
+   ],
+   "tris": 2715,
+   "pivot": "base_centre",
+   "tags": {
+    "mound_body": {
+     "group": "rocks, savanna, outdoor",
+     "view_distance": 500,
+     "look": "toon"
+    },
+    "mound_holes": {
+     "group": "rocks, savanna, outdoor",
+     "view_distance": 500,
+     "look": "toon",
+     "outline": 0
+    },
+    "mound_mica": {
+     "group": "rocks, savanna, outdoor",
+     "view_distance": 500,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "mound_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Built by the 'towering mound-builders'. Scatter 1-3 per hectare, scale 0.6-1.8.",
+   "tris_in_file": 2743
+  },
+  {
+   "file": "savanna/savanna_crest_cat.glb",
+   "biome": "savanna",
+   "kind": "creature",
+   "what": "Crest-cat: a 1.15 m tall amber pack hunter with teal stripes, a tall teal and magenta crest fan, a finned back ridge and tail fan, glowing gold flank spots and a second pair of gold-iris eyes.",
+   "size_m": [
+    0.46,
+    2.54,
+    1.38
+   ],
+   "tris": 4294,
+   "pivot": "base_centre",
+   "animations": [
+    "idle-loop",
+    "pounce",
+    "run-loop",
+    "walk-loop"
+   ],
+   "godot_animation_names": [
+    "idle",
+    "pounce",
+    "run",
+    "walk"
+   ],
+   "walk_speed_mps": 1.08,
+   "habitat": "Amberstalk Savanna: tall grass near grazer herds, resting on kopjes",
+   "group_size": "3-6 (packs)",
+   "tags": {
+    "savanna_crest_cat_body": {
+     "look": "toon",
+     "gi": "off",
+     "outline": 2.5
+    }
+   },
+   "notes": "Kit base: Quaternius Ultimate Animated Animals Wolf (CC0), recoloured flat and alienized. Clips: idle-loop, walk-loop, run-loop, pounce (one-shot attack).",
+   "materials": 11,
+   "tris_in_file": 4294
+  },
+  {
+   "file": "savanna/savanna_stripe_grazer.glb",
+   "biome": "savanna",
+   "kind": "creature",
+   "what": "Stripe-grazer: a 2.5 m tall teal grazer with gold stripes, a magenta mane, a coral and gold crest fan on its crown, two long antennae horns with glowing amber tips, a second pair of cyan-iris eyes, glowing spine dots and a finned tail plume.",
+   "size_m": [
+    0.76,
+    3.37,
+    2.87
+   ],
+   "tris": 4878,
+   "pivot": "base_centre",
+   "animations": [
+    "eat-loop",
+    "idle-loop",
+    "run-loop",
+    "walk-loop"
+   ],
+   "godot_animation_names": [
+    "eat",
+    "idle",
+    "run",
+    "walk"
+   ],
+   "walk_speed_mps": 1.32,
+   "habitat": "Amberstalk Savanna: open grass, around umbrella trees and water",
+   "group_size": "6-30 (herds)",
+   "tags": {
+    "savanna_stripe_grazer_body": {
+     "look": "toon",
+     "gi": "off",
+     "outline": 3
+    }
+   },
+   "notes": "Kit base: Quaternius Ultimate Animated Animals Horse (CC0), recoloured flat and alienized. Clips: idle-loop, walk-loop, run-loop, eat-loop.",
+   "materials": 17,
+   "tris_in_file": 4878
+  },
+  {
+   "file": "taiga_tundra/taiga_landmark_elder_pine.glb",
+   "biome": "taiga_tundra",
+   "kind": "landmark",
+   "what": "The Elder Hollow Pine: a 36 m colossal cobalt needle-pine with a massive bare lower trunk and broken limb stubs, twelve frost-tipped tiers, five giant root arches you can walk under, curtains of hanging beard lichen, a glowing violet crystal heart in a hollow at the foot of its trunk, and a ring of glow-cap mushrooms.",
+   "size_m": [
+    18.41,
+    17.55,
+    36.42
+   ],
+   "tris": 9328,
+   "pivot": "base_centre",
+   "tags": {
+    "elder_wood": {
+     "group": "landmark, taiga, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_elder",
+     "radius": 10.0,
+     "look": "toon",
+     "outline": 4
+    },
+    "elder_tiers": {
+     "group": "landmark, taiga, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_elder",
+     "radius": 10.0,
+     "look": "toon",
+     "outline": 4
+    },
+    "elder_needles": {
+     "group": "landmark, taiga, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_elder",
+     "radius": 10.0,
+     "look": "foliage"
+    },
+    "elder_lichen": {
+     "group": "landmark, taiga, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_elder",
+     "radius": 10.0,
+     "look": "foliage",
+     "sway": "hang"
+    },
+    "elder_hollow": {
+     "group": "landmark, taiga, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_elder",
+     "radius": 10.0,
+     "look": "toon",
+     "outline": 0
+    },
+    "elder_heart": {
+     "group": "landmark, taiga, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_elder",
+     "radius": 10.0,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "elder_moss": {
+     "group": "landmark, taiga, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_elder",
+     "radius": 10.0,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "elder_stalks": {
+     "group": "landmark, taiga, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_elder",
+     "radius": 10.0,
+     "look": "toon",
+     "outline": 0
+    },
+    "elder_caps": {
+     "group": "landmark, taiga, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_elder",
+     "radius": 10.0,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "elder_collision-colonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Pivot = trunk base centre; the hollow faces -Y (Godot +Z). Collision: trimesh of trunk and root arches (-colonly). The lichen curtains carry sway=hang. React bubble (r 10 m) for a discovery cue.",
+   "tris_in_file": 9473
+  },
+  {
+   "file": "taiga_tundra/taiga_needle_pine_a.glb",
+   "biome": "taiga_tundra",
+   "kind": "tree",
+   "what": "Cobalt needle-pine, 16 m: a slim silver-violet trunk under ten drooping cobalt tiers with jagged, frost-tipped rims, a fringe of needle-spray cards and glowing cyan cones.",
+   "size_m": [
+    8.19,
+    8.22,
+    17.2
+   ],
+   "tris": 3047,
+   "pivot": "base_centre",
+   "tags": {
+    "taiga_needle_pine_a_wood": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 600,
+     "look": "toon"
+    },
+    "taiga_needle_pine_a_tiers": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline": 3
+    },
+    "taiga_needle_pine_a_needles": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 600,
+     "look": "foliage"
+    },
+    "taiga_needle_pine_a_cones": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "taiga_needle_pine_a_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Blue Needle Forest canopy tree. Dense stands (spacing 4-7 m); mix a/b and scale 0.7-1.3. Glowing cones read at night.",
+   "tris_in_file": 3075
+  },
+  {
+   "file": "taiga_tundra/taiga_needle_pine_b.glb",
+   "biome": "taiga_tundra",
+   "kind": "tree",
+   "what": "Cobalt needle-pine, 11 m (broad, leaning): seven wide drooping tiers with frosted tips, needle-spray cards and glowing cyan cones.",
+   "size_m": [
+    7.15,
+    7.26,
+    11.84
+   ],
+   "tris": 2379,
+   "pivot": "base_centre",
+   "tags": {
+    "taiga_needle_pine_b_wood": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 600,
+     "look": "toon"
+    },
+    "taiga_needle_pine_b_tiers": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline": 3
+    },
+    "taiga_needle_pine_b_needles": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 600,
+     "look": "foliage"
+    },
+    "taiga_needle_pine_b_cones": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "taiga_needle_pine_b_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Blue Needle Forest canopy tree. Dense stands (spacing 4-7 m); mix a/b and scale 0.7-1.3. Glowing cones read at night.",
+   "tris_in_file": 2407
+  },
+  {
+   "file": "taiga_tundra/taiga_silverbark_birch.glb",
+   "biome": "taiga_tundra",
+   "kind": "tree",
+   "what": "Silverbark birch, 11 m: three slender white trunks with dark violet eye-marks (a few glow), crowned with small round lilac and mint leaf clumps and fringe leaf cards.",
+   "size_m": [
+    7.39,
+    5.76,
+    11.54
+   ],
+   "tris": 4332,
+   "pivot": "base_centre",
+   "tags": {
+    "birch_wood": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 500,
+     "look": "toon"
+    },
+    "birch_canopy": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 500,
+     "look": "toon",
+     "outline": 2.5
+    },
+    "birch_leaves": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 500,
+     "look": "foliage"
+    },
+    "birch_eyes": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 500,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "birch_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Forest edges, clearings and stream banks; groups of 2-5. The glowing 'eyes' are a classic eerie-forest beat at night.",
+   "tris_in_file": 4360
+  },
+  {
+   "file": "taiga_tundra/tundra_chime_shrub.glb",
+   "biome": "taiga_tundra",
+   "kind": "shrub",
+   "what": "Chime-crystal shrub (1.4 m): twisting violet twigs with mint leaf buds, hung with pale cyan and lilac crystal chimes on fine threads (the cyan ones glow).",
+   "size_m": [
+    1.32,
+    1.4,
+    1.38
+   ],
+   "tris": 2152,
+   "pivot": "base_centre",
+   "tags": {
+    "chime_wood": {
+     "group": "flora, tundra, outdoor",
+     "view_distance": 120,
+     "react": "chime",
+     "radius": 2.5,
+     "look": "toon",
+     "outline": 2
+    },
+    "chime_leaves": {
+     "group": "flora, tundra, outdoor",
+     "view_distance": 120,
+     "react": "chime",
+     "radius": 2.5,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "chime_threads": {
+     "group": "flora, tundra, outdoor",
+     "view_distance": 120,
+     "react": "chime",
+     "radius": 2.5,
+     "look": "toon",
+     "outline": 0
+    },
+    "chime_crystals": {
+     "group": "flora, tundra, outdoor",
+     "view_distance": 120,
+     "react": "chime",
+     "radius": 2.5,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    }
+   },
+   "notes": "The 'chime-crystal shrubs' that ring in the wind; the react bubble is for a chime sound. Groups of 2-6 on the lichen plains.",
+   "tris_in_file": 2152
+  },
+  {
+   "file": "taiga_tundra/tundra_puffball_moss.glb",
+   "biome": "taiga_tundra",
+   "kind": "flora_small",
+   "what": "Puffball moss: a mint moss cushion sprouting a cluster of fuzzy white, mint and pink puffballs with pink speckles; three glow faintly at the top.",
+   "size_m": [
+    1.12,
+    1.08,
+    0.75
+   ],
+   "tris": 1820,
+   "pivot": "base_centre",
+   "tags": {
+    "puff_base": {
+     "group": "flora, tundra, outdoor",
+     "view_distance": 60,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "puff_balls": {
+     "group": "flora, tundra, outdoor",
+     "view_distance": 60,
+     "look": "toon",
+     "outline": 2
+    },
+    "puff_specks": {
+     "group": "flora, tundra, outdoor",
+     "view_distance": 60,
+     "look": "toon",
+     "outline": 0
+    },
+    "puff_glow": {
+     "group": "flora, tundra, outdoor",
+     "view_distance": 60,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    }
+   },
+   "notes": "0.6 m tall. Clusters of 3-10 between lichen mats. Scale 0.6-1.8.",
+   "tris_in_file": 1820
+  },
+  {
+   "file": "taiga_tundra/tundra_frost_crystals.glb",
+   "biome": "taiga_tundra",
+   "kind": "flora_rock",
+   "what": "Frost crystals: a 1.6 m cluster of flat hexagonal frost plates in lavender, ice blue and white with needle shards, two glowing cyan cores.",
+   "size_m": [
+    1.76,
+    2.13,
+    1.47
+   ],
+   "tris": 708,
+   "pivot": "base_centre",
+   "tags": {
+    "frost_crystals": {
+     "group": "flora, tundra, outdoor",
+     "view_distance": 150,
+     "look": "toon",
+     "outline": 2
+    },
+    "frost_glow": {
+     "group": "flora, tundra, outdoor",
+     "view_distance": 150,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    }
+   },
+   "notes": "The frost crystals that 'chime in the wind'; scatter singly or in rows along frost cracks. Scale 0.4-2.5.",
+   "tris_in_file": 708
+  },
+  {
+   "file": "taiga_tundra/tundra_lichen_mat.glb",
+   "biome": "taiga_tundra",
+   "kind": "ground_cover",
+   "what": "Lichen mat: a 2.3 m low cushion of mint, teal and pale lichen with tiny pink cup-stalks.",
+   "size_m": [
+    2.61,
+    1.71,
+    0.22
+   ],
+   "tris": 1212,
+   "pivot": "base_centre",
+   "tags": {
+    "lichenmat_body": {
+     "group": "flora, tundra, outdoor",
+     "view_distance": 80,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "lichenmat_cups": {
+     "group": "flora, tundra, outdoor",
+     "view_distance": 80,
+     "look": "toon",
+     "outline": 0
+    }
+   },
+   "notes": "Solid ground cover patch for the Mint Lichen Plains; overlap several, scale 0.5-2.5, rotate freely.",
+   "tris_in_file": 1212
+  },
+  {
+   "file": "taiga_tundra/tundra_lichen_tuft.glb",
+   "biome": "taiga_tundra",
+   "kind": "ground_cover",
+   "what": "Mint lichen tuft: branching mint-to-white reindeer lichen (3 crossed cut-out cards, 0.42 m).",
+   "size_m": [
+    0.59,
+    0.48,
+    0.44
+   ],
+   "tris": 12,
+   "pivot": "base_centre",
+   "tags": {
+    "lichen_mint_cards": {
+     "group": "flora, tundra, outdoor",
+     "view_distance": 35,
+     "look": "foliage"
+    }
+   },
+   "notes": "Tundra ground cover; dense (10-25 per 100 m2) through a MultiMesh patch. Also scatter lightly on the taiga floor.",
+   "tris_in_file": 12
+  },
+  {
+   "file": "taiga_tundra/taiga_glowcap_log.glb",
+   "biome": "taiga_tundra",
+   "kind": "prop_nature",
+   "what": "Fallen silver log (4.2 m) with pale broken ends, mint moss cushions and clusters of glowing cyan glow-cap mushrooms.",
+   "size_m": [
+    4.56,
+    2.07,
+    1.78
+   ],
+   "tris": 4336,
+   "pivot": "base_centre",
+   "tags": {
+    "log_wood": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 150,
+     "react": "glow_caps",
+     "radius": 2.0,
+     "look": "toon"
+    },
+    "log_moss": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 150,
+     "react": "glow_caps",
+     "radius": 2.0,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "log_stalks": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 150,
+     "react": "glow_caps",
+     "radius": 2.0,
+     "look": "toon",
+     "outline": 0
+    },
+    "log_caps": {
+     "group": "flora, taiga, outdoor",
+     "view_distance": 150,
+     "react": "glow_caps",
+     "radius": 2.0,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "log_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Forest floor clutter; 1 per 200-400 m2. react bubble for a 'caps brighten as you pass' effect.",
+   "tris_in_file": 4348
+  },
+  {
+   "file": "taiga_tundra/taiga_boulder_snowcap.glb",
+   "biome": "taiga_tundra",
+   "kind": "rock",
+   "what": "Snow-capped boulder: a 2.6 m blue-grey granite boulder and a small companion, with thick snow caps and mint lichen patches.",
+   "size_m": [
+    3.45,
+    2.53,
+    1.94
+   ],
+   "tris": 836,
+   "pivot": "base_centre",
+   "tags": {
+    "snowrock_stone": {
+     "group": "rocks, taiga, tundra, outdoor",
+     "view_distance": 300,
+     "look": "toon"
+    },
+    "snowrock_snow": {
+     "group": "rocks, taiga, tundra, outdoor",
+     "view_distance": 300,
+     "look": "toon",
+     "outline": 2
+    },
+    "snowrock_lichen": {
+     "group": "rocks, taiga, tundra, outdoor",
+     "view_distance": 300,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "snowrock_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "For both forest and plains; scale 0.3-3 (big ones become rock knolls).",
+   "tris_in_file": 864
+  },
+  {
+   "file": "taiga_tundra/tundra_frost_fox.glb",
+   "biome": "taiga_tundra",
+   "kind": "creature",
+   "what": "Frost fox: a 1 m tall lavender-blue fox with a white-mint belly, darker back stripes, glowing cyan crystal ear tips, a lavender and ice-blue crystal mane, a crown of glowing frost crystals on its tail and a second pair of teal-iris eyes.",
+   "size_m": [
+    0.29,
+    1.16,
+    1.03
+   ],
+   "tris": 2948,
+   "pivot": "base_centre",
+   "animations": [
+    "idle-loop",
+    "run-loop",
+    "sniff-loop",
+    "walk-loop"
+   ],
+   "godot_animation_names": [
+    "idle",
+    "run",
+    "sniff",
+    "walk"
+   ],
+   "walk_speed_mps": 0.55,
+   "habitat": "Mint Lichen Plains and taiga edges; most active at dusk (the ears glow)",
+   "group_size": "1-3",
+   "tags": {
+    "tundra_frost_fox_body": {
+     "look": "toon",
+     "gi": "off",
+     "outline": 2.5
+    }
+   },
+   "notes": "Kit base: Quaternius Ultimate Animated Animals Husky (CC0), recoloured flat and alienized. Clips: idle-loop, walk-loop, run-loop, sniff-loop (head low).",
+   "materials": 12,
+   "tris_in_file": 2948
+  },
+  {
+   "file": "taiga_tundra/tundra_woolly_grazer.glb",
+   "biome": "taiga_tundra",
+   "kind": "creature",
+   "what": "Woolly six-legged grazer: a 1.8 m high, 3 m long mound of white and mint fleece on six stubby slate legs (tripod gait), with a long slate face, four glowing cyan eyes, curled ivory tusks, a pink nose and a pom-pom tail.",
+   "size_m": [
+    1.34,
+    2.9,
+    1.88
+   ],
+   "tris": 5868,
+   "pivot": "base_centre",
+   "animations": [
+    "idle-loop",
+    "walk-loop"
+   ],
+   "godot_animation_names": [
+    "idle",
+    "walk"
+   ],
+   "walk_speed_mps": 0.65,
+   "habitat": "Mint Lichen Plains and open taiga edges",
+   "group_size": "4-20 (herds)",
+   "tags": {
+    "tundra_woolly_grazer_body": {
+     "look": "toon",
+     "gi": "off",
+     "outline": 3
+    }
+   },
+   "notes": "Procedural rig: root, body, neck, head, tail and six 2-bone legs. idle-loop grazes (head down to the lichen and back up, chewing); walk-loop is a tripod walk (three legs down at a time).",
+   "materials": 8,
+   "tris_in_file": 5868
+  },
+  {
+   "file": "coast/coast_landmark_coral_arch.glb",
+   "biome": "coast",
+   "kind": "landmark",
+   "what": "The Candyreef Arch: a 28 m wide natural arch, 17 m to the keystone (23 m with its crystals), of living coral rising from the shallows, with brain-coral grooves, candy-stripe branches with glowing tips, violet anemone crowns, hanging salt vines, sea fans at its feet and a cluster of glowing cyan and pink prism crystals on its keystone.",
+   "size_m": [
+    28.28,
+    7.16,
+    22.64
+   ],
+   "tris": 17632,
+   "pivot": "base_centre",
+   "tags": {
+    "arch_body": {
+     "group": "landmark, coast, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_arch",
+     "radius": 12.0,
+     "look": "toon",
+     "outline": 4
+    },
+    "arch_candy": {
+     "group": "landmark, coast, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_arch",
+     "radius": 12.0,
+     "look": "toon",
+     "outline": 2
+    },
+    "arch_tentacles": {
+     "group": "landmark, coast, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_arch",
+     "radius": 12.0,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "arch_prism": {
+     "group": "landmark, coast, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_arch",
+     "radius": 12.0,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "arch_glow": {
+     "group": "landmark, coast, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_arch",
+     "radius": 12.0,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "arch_vines": {
+     "group": "landmark, coast, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_arch",
+     "radius": 12.0,
+     "look": "foliage",
+     "sway": "hang"
+    },
+    "arch_fans": {
+     "group": "landmark, coast, outdoor",
+     "view_distance": 4000,
+     "react": "landmark_arch",
+     "radius": 12.0,
+     "look": "foliage"
+    },
+    "arch_collision-colonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Pivot = ground centre between the feet; the arch spans X (-13..13). Set it in 0.5-3 m of water so boats/swimmers pass under (clearance ~12 m). Trimesh collision (-colonly).",
+   "tris_in_file": 17762
+  },
+  {
+   "file": "coast/coast_mangle_tree.glb",
+   "biome": "coast",
+   "kind": "tree",
+   "what": "Arch-root mangle, 9 m: a plum trunk lifted 2.6 m above the mud on a cage of ten arching stilt roots (teal moss at the waterline), drooping dark-teal canopy domes with leaf-cluster fringe, and salt-weeping vines that hang pearl drops which glow at night.",
+   "size_m": [
+    7.87,
+    8.25,
+    8.78
+   ],
+   "tris": 4969,
+   "pivot": "base_centre",
+   "tags": {
+    "mangle_wood": {
+     "group": "flora, coast, outdoor",
+     "view_distance": 500,
+     "look": "toon"
+    },
+    "mangle_canopy": {
+     "group": "flora, coast, outdoor",
+     "view_distance": 500,
+     "look": "toon",
+     "outline": 3
+    },
+    "mangle_leaves": {
+     "group": "flora, coast, outdoor",
+     "view_distance": 500,
+     "look": "foliage"
+    },
+    "mangle_vines": {
+     "group": "flora, coast, outdoor",
+     "view_distance": 500,
+     "look": "foliage",
+     "sway": "hang"
+    },
+    "mangle_pearls": {
+     "group": "flora, coast, outdoor",
+     "view_distance": 500,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "mangle_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Stiltroot Tangle: dense stands along muddy shores and in shallow water (roots reach 3.2 m out). The hanging vines carry sway=hang.",
+   "tris_in_file": 4997
+  },
+  {
+   "file": "coast/coast_candy_coral.glb",
+   "biome": "coast",
+   "kind": "flora_coral",
+   "what": "Candy-stripe coral (1.6 m): branching antler coral with spiral magenta and white stripes and glowing cyan tips.",
+   "size_m": [
+    0.55,
+    1.01,
+    1.49
+   ],
+   "tris": 1120,
+   "pivot": "base_centre",
+   "tags": {
+    "candy_coral": {
+     "group": "flora, reef, coast, underwater",
+     "view_distance": 120,
+     "look": "toon",
+     "outline": 2
+    },
+    "candy_tips": {
+     "group": "flora, reef, coast, underwater",
+     "view_distance": 120,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    }
+   },
+   "notes": "Candyreef Shallows: clumps on the lagoon floor (0.5-6 m deep) and on the coral arch. Scale 0.5-2.5.",
+   "tris_in_file": 1120
+  },
+  {
+   "file": "coast/coast_glow_anemone.glb",
+   "biome": "coast",
+   "kind": "flora_coral",
+   "what": "Glow-anemone garden: four coral-orange anemone columns with gold discs and crowns of violet tentacles tipped with glowing mint.",
+   "size_m": [
+    2.0,
+    1.71,
+    0.8
+   ],
+   "tris": 3143,
+   "pivot": "base_centre",
+   "tags": {
+    "anem_body": {
+     "group": "flora, reef, coast, underwater",
+     "view_distance": 80,
+     "react": "anemone_close",
+     "radius": 1.5,
+     "look": "toon",
+     "outline": 2
+    },
+    "anem_tentacles": {
+     "group": "flora, reef, coast, underwater",
+     "view_distance": 80,
+     "react": "anemone_close",
+     "radius": 1.5,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "anem_glow": {
+     "group": "flora, reef, coast, underwater",
+     "view_distance": 80,
+     "react": "anemone_close",
+     "radius": 1.5,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    }
+   },
+   "notes": "Reef floor and tide pools; the react bubble is for tentacles closing as the player passes. Scale 0.6-2.",
+   "tris_in_file": 3143
+  },
+  {
+   "file": "coast/coast_ribbon_kelp.glb",
+   "biome": "coast",
+   "kind": "flora_coral",
+   "what": "Ribbon kelp: six wavy 4-7 m stalks with gold ribs, each hung with alternating violet-magenta ribbon blades, rising from a plum holdfast with gold float bulbs.",
+   "size_m": [
+    3.15,
+    3.1,
+    7.13
+   ],
+   "tris": 1004,
+   "pivot": "base_centre",
+   "tags": {
+    "kelp_holdfast": {
+     "group": "flora, reef, coast, underwater",
+     "view_distance": 150,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "kelp_blades": {
+     "group": "flora, reef, coast, underwater",
+     "view_distance": 150,
+     "look": "foliage"
+    },
+    "kelp_floats": {
+     "group": "flora, reef, coast, underwater",
+     "view_distance": 150,
+     "look": "toon",
+     "outline": 1.5
+    }
+   },
+   "notes": "Glasswater Shelf kelp forests (2-15 m deep): dense groves, spacing 1.5-3 m. Stalks and blades are all leaf_ cards (one mesh), so the whole plant sways together.",
+   "tris_in_file": 1004
+  },
+  {
+   "file": "coast/coast_sea_fan.glb",
+   "biome": "coast",
+   "kind": "flora_coral",
+   "what": "Sea fans: three violet lattice fans with pink polyp knots (cut-out cards, up to 1.45 m) on a slate rock.",
+   "size_m": [
+    1.37,
+    0.9,
+    1.45
+   ],
+   "tris": 104,
+   "pivot": "base_centre",
+   "tags": {
+    "fan_rock": {
+     "group": "flora, reef, coast, underwater",
+     "view_distance": 80,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "fan_cards": {
+     "group": "flora, reef, coast, underwater",
+     "view_distance": 80,
+     "look": "foliage"
+    }
+   },
+   "notes": "Reef slopes and current-swept rock; they sway with the foliage shader (underwater current).",
+   "tris_in_file": 104
+  },
+  {
+   "file": "coast/coast_seagrass_pink.glb",
+   "biome": "coast",
+   "kind": "ground_cover",
+   "what": "Sea-grass with pink tips: teal blades tipped pink (4 cut-out cards, 0.75 m).",
+   "size_m": [
+    0.94,
+    0.98,
+    0.86
+   ],
+   "tris": 16,
+   "pivot": "base_centre",
+   "tags": {
+    "seagrass_pink_cards": {
+     "group": "flora, reef, coast, underwater",
+     "view_distance": 45,
+     "look": "foliage"
+    }
+   },
+   "notes": "Lagoon meadows and the beach waterline; dense through a MultiMesh patch.",
+   "tris_in_file": 16
+  },
+  {
+   "file": "coast/coast_spiral_shell.glb",
+   "biome": "coast",
+   "kind": "prop_nature",
+   "what": "Giant spiral shell (1.8 m long): a high-spired cream whorl with rose bands and ridges lying on its side, a flared pearly lip and a glowing pink mouth.",
+   "size_m": [
+    1.75,
+    1.08,
+    1.51
+   ],
+   "tris": 2112,
+   "pivot": "base_centre",
+   "tags": {
+    "shell_body": {
+     "group": "flora, coast, outdoor",
+     "view_distance": 150,
+     "react": "shell_listen",
+     "radius": 2.0,
+     "look": "toon"
+    },
+    "shell_mouth": {
+     "group": "flora, coast, outdoor",
+     "view_distance": 150,
+     "react": "shell_listen",
+     "radius": 2.0,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "shell_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Beach accent (the empty home of a shell-backed grazer). React bubble: hold it to your ear for the sea sound.",
+   "tris_in_file": 2140
+  },
+  {
+   "file": "coast/coast_basalt_columns.glb",
+   "biome": "coast",
+   "kind": "rock_cliff",
+   "what": "Basalt column tide rocks: a 5.5 m cluster of slate-blue hexagonal columns stepping down toward the sea, crusted with barnacles at the base, an orange six-armed sea star and a glowing tide pool.",
+   "size_m": [
+    5.42,
+    3.66,
+    4.11
+   ],
+   "tris": 2322,
+   "pivot": "base_centre",
+   "tags": {
+    "basalt_columns": {
+     "group": "rocks, coast, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline_normals": "centre"
+    },
+    "basalt_barnacles": {
+     "group": "rocks, coast, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline": 0
+    },
+    "basalt_star": {
+     "group": "rocks, coast, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "basalt_pool": {
+     "group": "rocks, coast, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "basalt_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Cliff and headland piece; the low side faces -Y (the sea). Combine 2-6 and scale 0.6-3x for sea cliffs and stacks. Box collider.",
+   "tris_in_file": 2334
+  },
+  {
+   "file": "coast/coast_reef_star.glb",
+   "biome": "coast",
+   "kind": "creature",
+   "what": "Six-armed reef star: a 1.6 m wide orange star with magenta-banded arms, cream warts, a ring of six glowing gold eyes on its disc and glowing cyan arm tips.",
+   "size_m": [
+    1.47,
+    1.69,
+    0.22
+   ],
+   "tris": 3204,
+   "pivot": "base_centre",
+   "animations": [
+    "idle-loop",
+    "walk-loop"
+   ],
+   "godot_animation_names": [
+    "idle",
+    "walk"
+   ],
+   "walk_speed_mps": 0.25,
+   "habitat": "Candyreef Shallows floor, tide pools, basalt columns at low tide",
+   "group_size": "1-4",
+   "tags": {
+    "coast_reef_star_body": {
+     "look": "toon",
+     "gi": "off",
+     "outline": 2
+    }
+   },
+   "notes": "Procedural rig: body plus six 3-bone arm chains. walk-loop is a rippling crawl (arms lift in a wave around the body; it glides, so move it slowly); idle-loop breathes and curls one arm tip at a time.",
+   "materials": 6,
+   "tris_in_file": 3204
+  },
+  {
+   "file": "coast/coast_parrot_reef_fish.glb",
+   "biome": "coast",
+   "kind": "creature_swimmer",
+   "what": "Parrot-beaked reef fish: a 1.5 m cyan reef fish with magenta stripes, a gold belly, a cream parrot beak, big eyes, violet and pink fins and a glowing lure dangling from its brow.",
+   "size_m": [
+    0.6,
+    1.53,
+    0.92
+   ],
+   "tris": 1102,
+   "pivot": "base_centre",
+   "animations": [
+    "idle-loop",
+    "walk-loop"
+   ],
+   "godot_animation_names": [
+    "idle",
+    "walk"
+   ],
+   "walk_speed_mps": 0.8,
+   "habitat": "Candyreef Shallows and the coral arch (underwater)",
+   "group_size": "3-12 (schools)",
+   "tags": {
+    "coast_parrot_reef_fish_body": {
+     "look": "toon",
+     "gi": "off",
+     "outline": 2
+    }
+   },
+   "notes": "Procedural rig: body-mid-tail1-tail2 chain plus pectoral fins. walk-loop = swim (tail beats), idle-loop = hover (fins flutter). Origin sits 0.45 m below the body centre: set the swim height in script.",
+   "materials": 9,
+   "tris_in_file": 1102
+  },
+  {
+   "file": "mountain/mountain_landmark_ice_spire.glb",
+   "biome": "mountain",
+   "kind": "landmark",
+   "what": "The Pearl Spire: a 34 m spire of nine twisted pearl and ice-blue ice blades spiralling around a glowing cyan core that shines out through the gaps, with glowing veins winding up its faces, a halo of floating ice shards and a base of snowy crags and an ice-crystal skirt.",
+   "size_m": [
+    18.05,
+    17.63,
+    34.31
+   ],
+   "tris": 3740,
+   "pivot": "base_centre",
+   "tags": {
+    "spire_ice": {
+     "group": "landmark, mountain, outdoor",
+     "view_distance": 6000,
+     "react": "landmark_spire",
+     "radius": 12.0,
+     "look": "toon",
+     "outline": 4
+    },
+    "spire_core": {
+     "group": "landmark, mountain, outdoor",
+     "view_distance": 6000,
+     "react": "landmark_spire",
+     "radius": 12.0,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "spire_veins": {
+     "group": "landmark, mountain, outdoor",
+     "view_distance": 6000,
+     "react": "landmark_spire",
+     "radius": 12.0,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "spire_rocks": {
+     "group": "landmark, mountain, outdoor",
+     "view_distance": 6000,
+     "react": "landmark_spire",
+     "radius": 12.0,
+     "look": "toon",
+     "outline": 4
+    },
+    "spire_snow": {
+     "group": "landmark, mountain, outdoor",
+     "view_distance": 6000,
+     "react": "landmark_spire",
+     "radius": 12.0,
+     "look": "toon",
+     "outline": 2
+    },
+    "spire_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Pivot = base centre. Put it on a summit or a glacier saddle; reads from many kilometres (view_distance 6 km). Convex collider. The core is pure emission, so it glows day and night; the floating shards are one mesh (animate a slow spin in Godot if wanted).",
+   "tris_in_file": 3786
+  },
+  {
+   "file": "mountain/mountain_stone_pine.glb",
+   "biome": "mountain",
+   "kind": "tree",
+   "what": "Wind-bent stone-pine, 5 m: a gnarled kinked trunk leaning with the wind over a snowy rock, holding five flat teal cloud-pads with needle fringe and lilac cones.",
+   "size_m": [
+    8.74,
+    6.68,
+    5.49
+   ],
+   "tris": 4094,
+   "pivot": "base_centre",
+   "tags": {
+    "stonepine_wood": {
+     "group": "flora, mountain, outdoor",
+     "view_distance": 400,
+     "look": "toon"
+    },
+    "stonepine_pads": {
+     "group": "flora, mountain, outdoor",
+     "view_distance": 400,
+     "look": "toon",
+     "outline": 3
+    },
+    "stonepine_needles": {
+     "group": "flora, mountain, outdoor",
+     "view_distance": 400,
+     "look": "foliage"
+    },
+    "stonepine_cones": {
+     "group": "flora, mountain, outdoor",
+     "view_distance": 400,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "stonepine_rock": {
+     "group": "flora, mountain, outdoor",
+     "view_distance": 400,
+     "look": "toon"
+    },
+    "stonepine_snow": {
+     "group": "flora, mountain, outdoor",
+     "view_distance": 400,
+     "look": "toon",
+     "outline": 2
+    },
+    "stonepine_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Slatebloom Highlands treeline (2500-4500 m equivalent): singly or in sparse groups on ledges and crags. Rotate so the lean (+X) points downwind.",
+   "tris_in_file": 4122
+  },
+  {
+   "file": "mountain/mountain_crystal_edelweiss.glb",
+   "biome": "mountain",
+   "kind": "flower",
+   "what": "Crystal edelweiss: a felted lilac-grey rosette with four stalks of white woolly star flowers whose petals are glowing pale-cyan crystals (0.35 m).",
+   "size_m": [
+    0.32,
+    0.33,
+    0.39
+   ],
+   "tris": 1792,
+   "pivot": "base_centre",
+   "tags": {
+    "edel_leaves": {
+     "group": "flora, mountain, outdoor",
+     "view_distance": 40,
+     "react": "edelweiss_pick",
+     "radius": 1.0,
+     "look": "toon",
+     "outline": 1
+    },
+    "edel_stems": {
+     "group": "flora, mountain, outdoor",
+     "view_distance": 40,
+     "react": "edelweiss_pick",
+     "radius": 1.0,
+     "look": "toon",
+     "outline": 0
+    },
+    "edel_bracts": {
+     "group": "flora, mountain, outdoor",
+     "view_distance": 40,
+     "react": "edelweiss_pick",
+     "radius": 1.0,
+     "look": "toon",
+     "outline": 1
+    },
+    "edel_crystals": {
+     "group": "flora, mountain, outdoor",
+     "view_distance": 40,
+     "react": "edelweiss_pick",
+     "radius": 1.0,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    }
+   },
+   "notes": "Rare and precious: high ledges near snow, alone or in threes. React bubble for a pick-up/collect interaction. Scale 0.8-2.0.",
+   "tris_in_file": 1792
+  },
+  {
+   "file": "mountain/mountain_cushion_bloom.glb",
+   "biome": "mountain",
+   "kind": "flower",
+   "what": "Magenta cushion bloom: a 1.2 m wide, 0.4 m tall grey-green moss dome starred with dozens of magenta and pink flowers with gold eyes.",
+   "size_m": [
+    1.22,
+    1.2,
+    0.32
+   ],
+   "tris": 1608,
+   "pivot": "base_centre",
+   "tags": {
+    "cushion_dome": {
+     "group": "flora, mountain, outdoor",
+     "view_distance": 120,
+     "look": "toon",
+     "outline": 2
+    },
+    "cushion_blooms": {
+     "group": "flora, mountain, outdoor",
+     "view_distance": 120,
+     "look": "toon",
+     "outline": 0
+    }
+   },
+   "notes": "Alpine meadows and rock ledges, in drifts. Scale 0.4-2.0.",
+   "tris_in_file": 1608
+  },
+  {
+   "file": "mountain/mountain_alpine_grass.glb",
+   "biome": "mountain",
+   "kind": "ground_cover",
+   "what": "Alpine grass tuft: lilac-grey and blue-grey blades with tiny white star flowers and magenta buds (4 cut-out cards, 0.6 m).",
+   "size_m": [
+    0.77,
+    0.87,
+    0.67
+   ],
+   "tris": 16,
+   "pivot": "base_centre",
+   "tags": {
+    "alpine_grass_cards": {
+     "group": "flora, mountain, outdoor",
+     "view_distance": 40,
+     "look": "foliage"
+    }
+   },
+   "notes": "Highland meadows; dense through a MultiMesh patch, thinning out toward the snow line.",
+   "tris_in_file": 16
+  },
+  {
+   "file": "mountain/mountain_crag.glb",
+   "biome": "mountain",
+   "kind": "rock_cliff",
+   "what": "Crag: a 9 m cluster of sharp lilac-grey rock fangs with faint strata, snow on every ledge and tufts of faintly glowing ice-crystal lichen on the shaded faces.",
+   "size_m": [
+    7.54,
+    4.44,
+    8.51
+   ],
+   "tris": 1986,
+   "pivot": "base_centre",
+   "tags": {
+    "crag_rock": {
+     "group": "rocks, mountain, outdoor",
+     "view_distance": 1200,
+     "look": "toon",
+     "outline": 3
+    },
+    "crag_snow": {
+     "group": "rocks, mountain, outdoor",
+     "view_distance": 1200,
+     "look": "toon",
+     "outline": 2
+    },
+    "crag_icelichen": {
+     "group": "rocks, mountain, outdoor",
+     "view_distance": 1200,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "crag_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Cliff piece for ridges, peaks and canyon walls: combine, rotate and scale 0.5-6x. Box collider (rough).",
+   "tris_in_file": 1998
+  },
+  {
+   "file": "mountain/mountain_scree_boulders.glb",
+   "biome": "mountain",
+   "kind": "rock",
+   "what": "Scree boulders: seven angular lilac-grey blocks (0.5-1.6 m) lightly dusted with snow.",
+   "size_m": [
+    2.7,
+    2.26,
+    1.1
+   ],
+   "tris": 306,
+   "pivot": "base_centre",
+   "tags": {
+    "scree_rock": {
+     "group": "rocks, mountain, outdoor",
+     "view_distance": 300,
+     "look": "toon"
+    },
+    "scree_snow": {
+     "group": "rocks, mountain, outdoor",
+     "view_distance": 300,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "scree_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Slopes below crags and along glacier edges. Scale 0.4-3.",
+   "tris_in_file": 334
+  },
+  {
+   "file": "mountain/mountain_glacier_chunk.glb",
+   "biome": "mountain",
+   "kind": "rock_ice",
+   "what": "Glacier ice chunk: a 5.5 m jumble of faceted serac blocks of pearl-lavender and ice-blue ice with a deep-blue underside, snow on top, icicles and glowing cyan crevasse lines.",
+   "size_m": [
+    5.87,
+    4.76,
+    3.12
+   ],
+   "tris": 850,
+   "pivot": "base_centre",
+   "tags": {
+    "glacier_ice": {
+     "group": "rocks, mountain, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline": 3
+    },
+    "glacier_icicles": {
+     "group": "rocks, mountain, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline": 1.5
+    },
+    "glacier_snow": {
+     "group": "rocks, mountain, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline": 2
+    },
+    "glacier_cracks": {
+     "group": "rocks, mountain, outdoor",
+     "view_distance": 600,
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off"
+    },
+    "glacier_collider-convcolonly": {
+     "collision": "convex collision only (Godot name ending)"
+    }
+   },
+   "notes": "Glacier tongues, seracs and ice fields (Pearl Spire Peaks). Stack and scale 0.5-4x.",
+   "tris_in_file": 862
+  },
+  {
+   "file": "mountain/mountain_marmot_mole.glb",
+   "biome": "mountain",
+   "kind": "creature",
+   "what": "Rock marmot-mole: a 0.7 m long lilac-grey burrower with a white belly, a pink star nose, glowing whisker tips, three gold-iris eyes, a crystal on its crown and big ivory digging claws.",
+   "size_m": [
+    0.34,
+    0.71,
+    0.36
+   ],
+   "tris": 2648,
+   "pivot": "base_centre",
+   "animations": [
+    "idle-loop",
+    "walk-loop"
+   ],
+   "godot_animation_names": [
+    "idle",
+    "walk"
+   ],
+   "walk_speed_mps": 0.35,
+   "habitat": "Slatebloom Highlands: meadows, scree slopes and around cushion blooms (lives in burrows)",
+   "group_size": "2-8 (colonies)",
+   "tags": {
+    "mountain_marmot_mole_body": {
+     "look": "toon",
+     "gi": "off",
+     "outline": 2
+    }
+   },
+   "notes": "Procedural rig (hips, chest, head, tail, four 2-bone legs). idle-loop rears up into a sentinel pose and looks around; walk-loop is a quick waddle.",
+   "materials": 10,
+   "tris_in_file": 2648
+  },
+  {
+   "file": "mountain/mountain_spiral_climber.glb",
+   "biome": "mountain",
+   "kind": "creature",
+   "what": "Spiral-horned climber: a 2 m shaggy lilac highland grazer with a snowy white mantle, hanging dark locks on its flanks, two great banded spiral horns, a glowing cyan brow crystal and a second pair of magenta-iris eyes.",
+   "size_m": [
+    1.42,
+    3.52,
+    2.25
+   ],
+   "tris": 4656,
+   "pivot": "base_centre",
+   "animations": [
+    "eat-loop",
+    "idle-loop",
+    "run-loop",
+    "walk-loop"
+   ],
+   "godot_animation_names": [
+    "eat",
+    "idle",
+    "run",
+    "walk"
+   ],
+   "walk_speed_mps": 1.13,
+   "habitat": "Slatebloom Highlands: alpine meadows, ledges and scree up to the snow line",
+   "group_size": "3-12",
+   "tags": {
+    "mountain_spiral_climber_body": {
+     "look": "toon",
+     "gi": "off",
+     "outline": 3
+    }
+   },
+   "notes": "Kit base: Quaternius Ultimate Animated Animals Bull (CC0); kit horns removed, recoloured flat and alienized. Clips: idle-loop, walk-loop, run-loop, eat-loop.",
+   "materials": 14,
+   "tris_in_file": 4656
+  }
+ ]
+}

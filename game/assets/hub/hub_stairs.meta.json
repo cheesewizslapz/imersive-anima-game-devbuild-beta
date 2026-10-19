@@ -1,0 +1,43 @@
+{
+ "centre": [
+  -11.0,
+  4.5
+ ],
+ "radius": 1.4,
+ "treads": 19,
+ "rise": 0.2,
+ "deg_per_tread": 22.5,
+ "first_tread_centre_deg": 22.5,
+ "landing": [
+  [
+   -10.972687721252441,
+   4.637310028076172
+  ],
+  [
+   -10.726873397827148,
+   5.873099327087402
+  ],
+  [
+   -10.1,
+   5.95
+  ],
+  [
+   -10.1,
+   6.5
+  ],
+  [
+   -11.9,
+   6.5
+  ],
+  [
+   -11.9,
+   4.6
+  ],
+  [
+   -11.16,
+   4.59
+  ]
+ ],
+ "entry": "from the room side, walking +Y at about x -10.3, y 4.0",
+ "exit": "landing at z 4.0 opens onto the loft between x -11.9 and -10.1"
+}

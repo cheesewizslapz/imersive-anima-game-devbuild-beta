@@ -1,0 +1,75 @@
+{
+ "id": "s11_orra",
+ "name": "S11 Orra",
+ "title": "",
+ "card": "",
+ "height_m": 2.2,
+ "width_m": 2.44,
+ "hips_height_m": 1.122,
+ "bones": 65,
+ "bones_added": [],
+ "materials": [
+  "s11_orra_toon"
+ ],
+ "tris": 45000,
+ "hands": {
+  "right": "right_weapon",
+  "left": ""
+ },
+ "meshes": [
+  "s11_orra_body"
+ ],
+ "source_mesh": "/home/claude/w/batch/glb/hy_orra_s101.glb",
+ "source_views": {
+  "front": "/home/claude/w/char_hy/views/s11_orra_front.png",
+  "back": "/home/claude/w/char_hy/views/s11_orra_back.png"
+ },
+ "palette": [
+  [
+   "#423b44",
+   0.262
+  ],
+  [
+   "#221d24",
+   0.166
+  ],
+  [
+   "#6f6e3f",
+   0.135
+  ],
+  [
+   "#665476",
+   0.114
+  ],
+  [
+   "#a49386",
+   0.105
+  ],
+  [
+   "#c4a53c",
+   0.087
+  ],
+  [
+   "#dbceba",
+   0.085
+  ],
+  [
+   "#20bbcb",
+   0.045
+  ]
+ ],
+ "glow_share": 0.014,
+ "fit": {
+  "orientation": {
+   "note": "fixed by --facing z,-y"
+  },
+  "side_camera": "+X",
+  "silhouette_iou": {
+   "front": 0.758,
+   "back": 0.739
+  },
+  "arms": "out",
+  "arm_hang_deg": 78.4
+ },
+ "notes": "Made by hy_fit from an image-to-3D mesh: oriented by silhouette match, cleaned and decimated, painted by projecting the reference views (front > side > back, face-on wins), on the shared UAL/UBC skeleton (names, hierarchy, rolls and T rest pose kept; joints moved to the mesh), weights copied from the base body (nearest face, interpolated, 4 per vertex). One toon material with the painted texture and a glow mask. Front faces Blender -Y."
+}

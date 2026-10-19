@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/nile/creatures/nile_orbroller.glb" id="1_xuf7e"]
+[ext_resource type="Script" path="res://scripts/creature_anim.gd" id="2_n6q45"]
+[ext_resource type="Script" path="res://scripts/view_range.gd" id="3_yo0tv"]
+[ext_resource type="ArrayMesh" path="res://assets/nile/generated/creatures/nile_orbroller_nile_orbroller_body.res" id="4_ovqk3"]
+
+[node name="nile_orbroller" type="Node3D" unique_id=2021250608]
+
+[node name="nile_orbroller" type="Node3D" parent="." unique_id=699752888 instance=ExtResource("1_xuf7e")]
+
+[node name="CreatureAnim" type="Node" parent="." unique_id=1420846337]
+script = ExtResource("2_n6q45")
+moving_clips = PackedStringArray("walk")
+still_clips = PackedStringArray("walk")
+
+[node name="ViewRange" type="Node" parent="." unique_id=1439958549]
+script = ExtResource("3_yo0tv")
+range_end = 80.0
+cast_shadows = false
+mesh_swaps = {
+"nile_orbroller_body": ExtResource("4_ovqk3")
+}

@@ -1,0 +1,75 @@
+{
+ "id": "s11_vex",
+ "name": "S11 Vex",
+ "title": "",
+ "card": "",
+ "height_m": 1.85,
+ "width_m": 2.895,
+ "hips_height_m": 0.834,
+ "bones": 65,
+ "bones_added": [],
+ "materials": [
+  "s11_vex_toon"
+ ],
+ "tris": 45000,
+ "hands": {
+  "right": "right_weapon",
+  "left": "left_weapon"
+ },
+ "meshes": [
+  "s11_vex_body"
+ ],
+ "source_mesh": "/home/claude/w/batch/glb/hy_vex_s101.glb",
+ "source_views": {
+  "front": "/home/claude/w/char_hy/views/s11_vex_front.png",
+  "back": "/home/claude/w/char_hy/views/s11_vex_back.png"
+ },
+ "palette": [
+  [
+   "#463f47",
+   0.266
+  ],
+  [
+   "#1e191e",
+   0.137
+  ],
+  [
+   "#8f4134",
+   0.136
+  ],
+  [
+   "#a28b83",
+   0.112
+  ],
+  [
+   "#e2b6c4",
+   0.102
+  ],
+  [
+   "#3e6f7d",
+   0.091
+  ],
+  [
+   "#ce555a",
+   0.081
+  ],
+  [
+   "#d96b2e",
+   0.075
+  ]
+ ],
+ "glow_share": 0.0003,
+ "fit": {
+  "orientation": {
+   "note": "fixed by --facing z,-y"
+  },
+  "side_camera": "+X",
+  "silhouette_iou": {
+   "front": 0.779,
+   "back": 0.685
+  },
+  "arms": "down",
+  "arm_hang_deg": 85.8
+ },
+ "notes": "Made by hy_fit from an image-to-3D mesh: oriented by silhouette match, cleaned and decimated, painted by projecting the reference views (front > side > back, face-on wins), on the shared UAL/UBC skeleton (names, hierarchy, rolls and T rest pose kept; joints moved to the mesh), weights copied from the base body (nearest face, interpolated, 4 per vertex). One toon material with the painted texture and a glow mask. Front faces Blender -Y."
+}

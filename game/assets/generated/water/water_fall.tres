@@ -1,0 +1,47 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://look/anima_world/toon_water.gdshader" id="1_fw6lj"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_fw6lj")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_band_edge = null
+shader_parameter/toon_shadow_floor = 0.62
+shader_parameter/toon_shadow_tint = Color(0.62, 0.68, 0.98, 1)
+shader_parameter/shallow_color = Color(0.4, 0.96, 0.88, 1)
+shader_parameter/mid_color = Color(0.1, 0.72, 0.86, 1)
+shader_parameter/deep_color = Color(0.16, 0.42, 0.78, 1)
+shader_parameter/shallow_depth = 0.3
+shader_parameter/deep_depth = 0.75
+shader_parameter/band_wobble = 0.5
+shader_parameter/shallow_alpha = 0.92
+shader_parameter/clear_depth = 0.2
+shader_parameter/reflect_color = null
+shader_parameter/reflect_night_color = null
+shader_parameter/reflect_amount = 0.25
+shader_parameter/foam_color = null
+shader_parameter/foam_width = 0.0
+shader_parameter/foam_wave_reach = 1.0
+shader_parameter/foam_wave_speed = 0.8
+shader_parameter/foam_line_width = 0.0
+shader_parameter/foam_break = 0.5
+shader_parameter/foam_min_slope = null
+shader_parameter/foam_max_depth = 0.0
+shader_parameter/wave_height = 0.0
+shader_parameter/wave_length = 4.0
+shader_parameter/wave_speed = 1.5
+shader_parameter/highlight_color = Color(0.94, 1, 1, 1)
+shader_parameter/highlight_mid_color = Color(0.58, 0.95, 0.98, 1)
+shader_parameter/highlight_scale = 0.45
+shader_parameter/highlight_amount = 0.45
+shader_parameter/highlight_dashes = 0.5
+shader_parameter/streak_stretch = 6.0
+shader_parameter/highlight_fade_distance = 90.0
+shader_parameter/flow_direction = null
+shader_parameter/flow_speed = 6.0
+shader_parameter/flow_along_uv = true
+shader_parameter/ripple_strength = 0.3
+shader_parameter/glint_amount = 1.0
+shader_parameter/glint_size = 0.25

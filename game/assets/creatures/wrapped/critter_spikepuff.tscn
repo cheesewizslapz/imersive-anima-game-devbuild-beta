@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/creatures/critter_spikepuff.glb" id="1_1ic8d"]
+[ext_resource type="Script" path="res://scripts/creature_anim.gd" id="2_sx32q"]
+[ext_resource type="Script" path="res://scripts/view_range.gd" id="3_plbco"]
+[ext_resource type="ArrayMesh" path="res://assets/creatures/merged/critter_spikepuff_critter_spikepuff_body.res" id="4_xsbtj"]
+
+[node name="critter_spikepuff" type="Node3D" unique_id=1443424518]
+
+[node name="critter_spikepuff" type="Node3D" parent="." unique_id=1190791999 instance=ExtResource("1_1ic8d")]
+
+[node name="CreatureAnim" type="Node" parent="." unique_id=1228831288]
+script = ExtResource("2_sx32q")
+moving_clips = PackedStringArray("walk", "walk")
+still_clips = PackedStringArray("idle")
+
+[node name="ViewRange" type="Node" parent="." unique_id=1279018577]
+script = ExtResource("3_plbco")
+range_end = 45.0
+cast_shadows = false
+mesh_swaps = {
+"critter_spikepuff_body": ExtResource("4_xsbtj")
+}

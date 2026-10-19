@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/creatures/night_lanternmite.glb" id="1_c7sag"]
+[ext_resource type="Script" path="res://scripts/creature_anim.gd" id="2_cqqf8"]
+[ext_resource type="Script" path="res://scripts/view_range.gd" id="3_46l84"]
+[ext_resource type="ArrayMesh" path="res://assets/creatures/merged/night_lanternmite_night_lanternmite_body.res" id="4_2fsae"]
+
+[node name="night_lanternmite" type="Node3D" unique_id=1457336383]
+
+[node name="night_lanternmite" type="Node3D" parent="." unique_id=1965803826 instance=ExtResource("1_c7sag")]
+
+[node name="CreatureAnim" type="Node" parent="." unique_id=1800436458]
+script = ExtResource("2_cqqf8")
+moving_clips = PackedStringArray("walk")
+still_clips = PackedStringArray("walk", "idle")
+
+[node name="ViewRange" type="Node" parent="." unique_id=1041653408]
+script = ExtResource("3_46l84")
+range_end = 40.0
+cast_shadows = false
+mesh_swaps = {
+"night_lanternmite_body": ExtResource("4_2fsae")
+}

@@ -1,0 +1,93 @@
+{
+ "id": "korvax",
+ "name": "Korvax Sunfang",
+ "title": "Lizard Warrior / Axe Berserker",
+ "card": "card_20_korvax_sunfang.png",
+ "height_m": 2.248,
+ "width_m": 2.797,
+ "bones_added": [
+  "jaw",
+  "tail_01",
+  "tail_02",
+  "tail_03",
+  "tail_04",
+  "tail_05",
+  "tail_06",
+  "tail_07",
+  "tail_08",
+  "cloth_front_01",
+  "cloth_front_02",
+  "cloth_front_03",
+  "cloth_front_04",
+  "cloth_backl_01",
+  "cloth_backl_02",
+  "cloth_backl_03",
+  "cloth_backr_01",
+  "cloth_backr_02",
+  "cloth_backr_03",
+  "cloth_skirtl1_01",
+  "cloth_skirtl1_02",
+  "cloth_skirtl2_01",
+  "cloth_skirtl2_02",
+  "cloth_skirtl3_01",
+  "cloth_skirtl3_02",
+  "cloth_skirtr1_01",
+  "cloth_skirtr1_02",
+  "cloth_skirtr2_01",
+  "cloth_skirtr2_02",
+  "cloth_skirtr3_01",
+  "cloth_skirtr3_02",
+  "cloth_sash_01",
+  "cloth_sash_02",
+  "cloth_sash_03"
+ ],
+ "materials": [
+  "korvax_painted"
+ ],
+ "tris": 54176,
+ "hands": {
+  "right": "korvax_axe_large",
+  "left": "korvax_axe_medium"
+ },
+ "meshes": [
+  "korvax_body",
+  "korvax_armour",
+  "korvax_cloth",
+  "korvax_extra"
+ ],
+ "notes": "Built on the UBC base armature (UAL bone names, rest pose, facing and bone orientations kept; joints moved and lengths scaled). Width is the T-pose span; height_m is the highest point (crest and pauldron spikes), the head top is about 2.1 m. Front faces Blender -Y. Tail chain tail_01..08 from pelvis rests toward the ground; cloth chains (all from pelvis, for SpringBoneSimulator3D): cloth_front, cloth_backl, cloth_backr, cloth_skirtl1, cloth_skirtl2, cloth_skirtl3, cloth_skirtr1, cloth_skirtr2, cloth_skirtr3, cloth_sash. jaw is a child of Head (closed at rest). Pauldrons ride the clavicles so their spikes stay upright when the arms hang. Painted (Oct 12): colours, patterns and armour lines are projected from the card views onto one 2048 texture (+ emission mask); skeleton, weights, spring chains and tags unchanged.",
+ "texture_source": "card projection",
+ "materials_before": [
+  "korvax_skin",
+  "korvax_skin_dark",
+  "korvax_bone",
+  "korvax_armour_teal",
+  "korvax_gold",
+  "korvax_metal_navy",
+  "korvax_cloth_magenta",
+  "korvax_crest_violet",
+  "korvax_energy_cyan"
+ ],
+ "textures": {
+  "albedo": "korvax_albedo.png",
+  "emission": "korvax_emission.png",
+  "size": 2048
+ },
+ "painting": {
+  "pose": "Idle_Loop",
+  "views": {
+   "front": "/tmp/claude-0/-home-claude-anima-hub/34fa1130-0b7f-5ff9-884a-94a70e995f3e/scratchpad/hunyuan/inputs/korvax_front.png",
+   "side": "/tmp/claude-0/-home-claude-anima-hub/34fa1130-0b7f-5ff9-884a-94a70e995f3e/scratchpad/hunyuan/inputs/korvax_side.png",
+   "back": "/tmp/claude-0/-home-claude-anima-hub/34fa1130-0b7f-5ff9-884a-94a70e995f3e/scratchpad/hunyuan/inputs/korvax_back.png"
+  },
+  "silhouette_iou": {
+   "front": 0.682,
+   "side": 0.648,
+   "back": 0.65
+  },
+  "notes": {},
+  "warp": "on",
+  "share_painted_from_cards": 0.354,
+  "made_by": "paint_existing/src/paint_rigged.py, Oct 12, 2026"
+ }
+}

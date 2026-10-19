@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/creatures/critter_beetlecrab.glb" id="1_0jot3"]
+[ext_resource type="Script" path="res://scripts/creature_anim.gd" id="2_3uah2"]
+[ext_resource type="Script" path="res://scripts/view_range.gd" id="3_xrg53"]
+[ext_resource type="ArrayMesh" path="res://assets/creatures/merged/critter_beetlecrab_critter_beetlecrab_body.res" id="4_hv6ix"]
+
+[node name="critter_beetlecrab" type="Node3D" unique_id=408330545]
+
+[node name="critter_beetlecrab" type="Node3D" parent="." unique_id=1412679966 instance=ExtResource("1_0jot3")]
+
+[node name="CreatureAnim" type="Node" parent="." unique_id=560809180]
+script = ExtResource("2_3uah2")
+moving_clips = PackedStringArray("walk", "walk")
+still_clips = PackedStringArray("idle")
+
+[node name="ViewRange" type="Node" parent="." unique_id=654545134]
+script = ExtResource("3_xrg53")
+range_end = 45.0
+cast_shadows = false
+mesh_swaps = {
+"critter_beetlecrab_body": ExtResource("4_hv6ix")
+}

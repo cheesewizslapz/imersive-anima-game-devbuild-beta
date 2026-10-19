@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/creatures/night_skitterling.glb" id="1_raf13"]
+[ext_resource type="Script" path="res://scripts/creature_anim.gd" id="2_yyet5"]
+[ext_resource type="Script" path="res://scripts/view_range.gd" id="3_dggd8"]
+[ext_resource type="ArrayMesh" path="res://assets/creatures/merged/night_skitterling_night_skitterling_body.res" id="4_7k3cf"]
+
+[node name="night_skitterling" type="Node3D" unique_id=1872267337]
+
+[node name="night_skitterling" type="Node3D" parent="." unique_id=58184658 instance=ExtResource("1_raf13")]
+
+[node name="CreatureAnim" type="Node" parent="." unique_id=1326093242]
+script = ExtResource("2_yyet5")
+moving_clips = PackedStringArray("walk")
+still_clips = PackedStringArray("walk", "idle")
+
+[node name="ViewRange" type="Node" parent="." unique_id=268911505]
+script = ExtResource("3_dggd8")
+range_end = 40.0
+cast_shadows = false
+mesh_swaps = {
+"night_skitterling_body": ExtResource("4_7k3cf")
+}
