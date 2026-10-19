@@ -1,0 +1,12 @@
+[gd_resource type="Terrain3DMaterial" format=3]
+
+[ext_resource type="Shader" path="res://look/anima_world/terrain3d_toon.gdshader" id="1_rmawb"]
+[ext_resource type="Texture2D" path="res://assets/world_tree_v4/ground/forest_floor_diff_2k.jpg" id="2_forest"]
+
+[resource]
+_shader_parameters = {
+&"tree_forest_floor": ExtResource("2_forest")
+}
+world_background = 0
+shader_override_enabled = true
+shader_override = ExtResource("1_rmawb")

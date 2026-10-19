@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world_data_hollowmaw/toon_waterfall.gdshader" id="1_h624p"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_h624p")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_band_edge = null
+shader_parameter/toon_shadow_floor = null
+shader_parameter/toon_shadow_tint = null
+shader_parameter/water_color = null
+shader_parameter/deep_color = null
+shader_parameter/streak_color = null
+shader_parameter/foam_color = null
+shader_parameter/fall_width = 14.0
+shader_parameter/fall_height = 57.78
+shader_parameter/fall_speed = null
+shader_parameter/streak_density = null
+shader_parameter/streak_amount = null
+shader_parameter/lip_band = null
+shader_parameter/foam_height = null
+shader_parameter/edge_fade = null
+shader_parameter/glow_night = null

@@ -1,0 +1,10 @@
+[gd_resource type="Terrain3DAssets" format=3]
+
+[ext_resource type="Texture2D" path="res://world_data_hollowmaw/toon_placeholder_tex.res" id="1_4r7uy"]
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_ghth7"]
+name = "toon_placeholder"
+albedo_texture = ExtResource("1_4r7uy")
+
+[resource]
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_ghth7")])

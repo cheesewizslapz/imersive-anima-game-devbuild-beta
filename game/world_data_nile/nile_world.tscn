@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Environment" path="res://world_data_nile/nile_environment.tres" id="1_mmbv7"]
+[ext_resource type="Script" path="res://look/anima_toon/shader_globals_driver.gd" id="2_2ojma"]
+[ext_resource type="Script" path="res://look/anima_world/world_mood.gd" id="3_lsibo"]
+[ext_resource type="PackedScene" path="res://world_data_nile/region_nile.tscn" id="4_e6hdo"]
+
+[node name="NileWorld" type="Node3D" unique_id=2094526875]
+metadata/region_id = "nile"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=597152296]
+environment = ExtResource("1_mmbv7")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=218907878]
+transform = Transform3D(-0.9396926, 0.21056868, -0.2695156, 0, 0.7880108, 0.6156615, 0.3420202, 0.5785326, -0.74048793, 0, 0, 0)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.25
+shadow_enabled = true
+directional_shadow_max_distance = 600.0
+
+[node name="ShaderGlobals" type="Node" parent="." unique_id=385949695]
+script = ExtResource("2_2ojma")
+
+[node name="WorldMood" type="Node" parent="." unique_id=1074304767 node_paths=PackedStringArray("sun")]
+script = ExtResource("3_lsibo")
+sun = NodePath("../Sun")
+
+[node name="NileRegion" type="Node3D" parent="." unique_id=1906199352 instance=ExtResource("4_e6hdo")]
+metadata/region_id = "nile"
+metadata/about = "Alien Nile at Sefarrun: 4096 m x 4096 m; world origin = settlement centre; water y = -8"

@@ -1,0 +1,150 @@
+{
+ "about": "Height checks for import_region_hollowmaw.gd (world y in metres; the river surface is y = 0)",
+ "tolerance_m": 0.06,
+ "points": [
+  {
+   "name": "arrival_pad",
+   "region_x": 40.0,
+   "region_z": 872.0,
+   "world": [
+    40.0,
+    0.0,
+    872.0
+   ],
+   "expected_y": 731.07,
+   "abs_m": 2128.07
+  },
+  {
+   "name": "pad_edge",
+   "region_x": 48.0,
+   "region_z": 872.0,
+   "world": [
+    48.0,
+    0.0,
+    872.0
+   ],
+   "expected_y": 731.07,
+   "abs_m": 2128.07
+  },
+  {
+   "name": "river_centre",
+   "region_x": 0.0,
+   "region_z": 0.0,
+   "world": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "expected_y": -4.66,
+   "abs_m": 1392.34
+  },
+  {
+   "name": "river_beach",
+   "region_x": 51.14,
+   "region_z": 53.94,
+   "world": [
+    51.14,
+    0.0,
+    53.94
+   ],
+   "expected_y": 1.21,
+   "abs_m": 1398.21
+  },
+  {
+   "name": "north_rim",
+   "region_x": 40.0,
+   "region_z": -1308.0,
+   "world": [
+    40.0,
+    0.0,
+    -1308.0
+   ],
+   "expected_y": 797.35,
+   "abs_m": 2194.35
+  },
+  {
+   "name": "tealshale_overlook",
+   "region_x": 103.67,
+   "region_z": 271.36,
+   "world": [
+    103.67,
+    0.0,
+    271.36
+   ],
+   "expected_y": 214.94,
+   "abs_m": 1611.94
+  },
+  {
+   "name": "plunge_pool",
+   "region_x": 286.98,
+   "region_z": -128.86,
+   "world": [
+    286.98,
+    0.0,
+    -128.86
+   ],
+   "expected_y": 11.19,
+   "abs_m": 1408.19
+  },
+  {
+   "name": "travertine_terraces",
+   "region_x": 306.02,
+   "region_z": -255.52,
+   "world": [
+    306.02,
+    0.0,
+    -255.52
+   ],
+   "expected_y": 77.81,
+   "abs_m": 1474.81
+  },
+  {
+   "name": "lantern_butte_top",
+   "region_x": 953.0,
+   "region_z": 488.0,
+   "world": [
+    953.0,
+    0.0,
+    488.0
+   ],
+   "expected_y": 561.94,
+   "abs_m": 1958.94
+  },
+  {
+   "name": "south_plateau",
+   "region_x": 0.0,
+   "region_z": 1800.0,
+   "world": [
+    0.0,
+    0.0,
+    1800.0
+   ],
+   "expected_y": 708.53,
+   "abs_m": 2105.53
+  },
+  {
+   "name": "north_plateau",
+   "region_x": 0.0,
+   "region_z": -1850.0,
+   "world": [
+    0.0,
+    0.0,
+    -1850.0
+   ],
+   "expected_y": 816.34,
+   "abs_m": 2213.34
+  },
+  {
+   "name": "east_rim_edge",
+   "region_x": 1300.0,
+   "region_z": 972.0,
+   "world": [
+    1300.0,
+    0.0,
+    972.0
+   ],
+   "expected_y": 728.81,
+   "abs_m": 2125.81
+  }
+ ]
+}

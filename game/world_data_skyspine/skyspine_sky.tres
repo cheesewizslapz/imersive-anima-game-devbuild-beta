@@ -1,0 +1,82 @@
+[gd_resource type="Sky" format=3]
+
+[ext_resource type="Shader" path="res://look/anima_world/alien_sky.gdshader" id="1_48060"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i2yii"]
+shader = ExtResource("1_48060")
+shader_parameter/day_zenith = Color(0.02, 0.2, 0.7, 1)
+shader_parameter/day_mid = Color(0.1, 0.45, 0.95, 1)
+shader_parameter/day_horizon = Color(0.8, 0.91, 1, 1)
+shader_parameter/day_below = Color(0.9, 0.93, 1, 1)
+shader_parameter/horizon_reach = 0.16
+shader_parameter/zenith_curve = 0.85
+shader_parameter/night_zenith = null
+shader_parameter/night_mid = null
+shader_parameter/night_horizon = null
+shader_parameter/night_below = Color(0.17, 0.14, 0.33, 1)
+shader_parameter/sun_color = null
+shader_parameter/sun_size_deg = null
+shader_parameter/sun_energy = null
+shader_parameter/sun_halo = null
+shader_parameter/sun_halo_size_deg = null
+shader_parameter/cloud_coverage = 0.48
+shader_parameter/cloud_size = null
+shader_parameter/cloud_tower = 0.9
+shader_parameter/cloud_drift = null
+shader_parameter/cloud_seed = null
+shader_parameter/cloud_high_coverage = 0.22
+shader_parameter/cloud_lit = null
+shader_parameter/cloud_mid = null
+shader_parameter/cloud_shadow = null
+shader_parameter/cloud_night_lit = null
+shader_parameter/cloud_night_mid = null
+shader_parameter/cloud_night_rim = null
+shader_parameter/cloud_night_shadow = null
+shader_parameter/cloud_band_lit = null
+shader_parameter/cloud_band_shadow = null
+shader_parameter/cloud_base_shade = null
+shader_parameter/cloud_puff_shade = null
+shader_parameter/cloud_haze = 0.55
+shader_parameter/planet_direction = null
+shader_parameter/planet_size_deg = null
+shader_parameter/planet_color_a = null
+shader_parameter/planet_color_b = null
+shader_parameter/planet_color_c = null
+shader_parameter/planet_dark_color = null
+shader_parameter/planet_band_freq = null
+shader_parameter/planet_light_angle_deg = null
+shader_parameter/planet_phase = null
+shader_parameter/planet_day_fade = null
+shader_parameter/planet_day_dark_fade = null
+shader_parameter/planet_night_glow = null
+shader_parameter/planet_halo_color = null
+shader_parameter/planet_halo = null
+shader_parameter/ring_color_a = null
+shader_parameter/ring_color_b = null
+shader_parameter/ring_inner = null
+shader_parameter/ring_outer = null
+shader_parameter/ring_open_deg = null
+shader_parameter/ring_roll_deg = null
+shader_parameter/moon1_direction = null
+shader_parameter/moon1_size_deg = null
+shader_parameter/moon1_color = null
+shader_parameter/moon2_direction = null
+shader_parameter/moon2_size_deg = null
+shader_parameter/moon2_color = null
+shader_parameter/moon_dark_color = null
+shader_parameter/star_density = 1.3
+shader_parameter/star_brightness = 2.6
+shader_parameter/star_twinkle_speed = null
+shader_parameter/star_tint_a = null
+shader_parameter/star_tint_b = null
+shader_parameter/aurora_color_low = null
+shader_parameter/aurora_color_high = null
+shader_parameter/aurora_strength = null
+shader_parameter/aurora_azimuth_deg = null
+shader_parameter/aurora_span_deg = null
+shader_parameter/aurora_elevation_deg = null
+shader_parameter/aurora_height_deg = null
+
+[resource]
+sky_material = SubResource("ShaderMaterial_i2yii")
+radiance_size = 0

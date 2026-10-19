@@ -1,0 +1,150 @@
+{
+ "about": "Height checks for import_region_nile.gd (world y in metres, settlement centre = 0)",
+ "tolerance_m": 0.06,
+ "points": [
+  {
+   "name": "settlement_centre",
+   "region_x": 0.0,
+   "region_z": 0.0,
+   "world": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "expected_y": 0.0,
+   "abs_m": 112.0
+  },
+  {
+   "name": "plaza_east_edge",
+   "region_x": 30.0,
+   "region_z": 0.0,
+   "world": [
+    30.0,
+    0.0,
+    0.0
+   ],
+   "expected_y": 0.0,
+   "abs_m": 112.0
+  },
+  {
+   "name": "plateau_centre",
+   "region_x": -1150.0,
+   "region_z": -170.0,
+   "world": [
+    -1150.0,
+    0.0,
+    -170.0
+   ],
+   "expected_y": 38.0,
+   "abs_m": 150.0
+  },
+  {
+   "name": "plateau_east_rim_view",
+   "region_x": -949.0,
+   "region_z": -145.0,
+   "world": [
+    -949.0,
+    0.0,
+    -145.0
+   ],
+   "expected_y": 38.0,
+   "abs_m": 150.0
+  },
+  {
+   "name": "arrival_pad",
+   "region_x": -575.0,
+   "region_z": -48.0,
+   "world": [
+    -575.0,
+    0.0,
+    -48.0
+   ],
+   "expected_y": 14.0,
+   "abs_m": 126.0
+  },
+  {
+   "name": "citadel",
+   "region_x": -285.72,
+   "region_z": 36.2,
+   "world": [
+    -285.72,
+    0.0,
+    36.2
+   ],
+   "expected_y": 10.0,
+   "abs_m": 122.0
+  },
+  {
+   "name": "quay_front",
+   "region_x": 212.92,
+   "region_z": -26.69,
+   "world": [
+    212.92,
+    0.0,
+    -26.69
+   ],
+   "expected_y": -5.0,
+   "abs_m": 107.0
+  },
+  {
+   "name": "harbour_basin",
+   "region_x": 150.26,
+   "region_z": 97.33,
+   "world": [
+    150.26,
+    0.0,
+    97.33
+   ],
+   "expected_y": -12.0,
+   "abs_m": 100.0
+  },
+  {
+   "name": "river_channel_at_city",
+   "region_x": 377.03,
+   "region_z": -47.38,
+   "world": [
+    377.03,
+    0.0,
+    -47.38
+   ],
+   "expected_y": -15.1,
+   "abs_m": 96.9
+  },
+  {
+   "name": "escarpment_rim",
+   "region_x": 1741.88,
+   "region_z": -120.0,
+   "world": [
+    1741.88,
+    0.0,
+    -120.0
+   ],
+   "expected_y": 55.54,
+   "abs_m": 167.54
+  },
+  {
+   "name": "dune_crest_southwest",
+   "region_x": -1140.0,
+   "region_z": 906.0,
+   "world": [
+    -1140.0,
+    0.0,
+    906.0
+   ],
+   "expected_y": 22.8,
+   "abs_m": 134.8
+  },
+  {
+   "name": "island_centre",
+   "region_x": 627.22,
+   "region_z": -1203.15,
+   "world": [
+    627.22,
+    0.0,
+    -1203.15
+   ],
+   "expected_y": -5.17,
+   "abs_m": 106.83
+  }
+ ]
+}

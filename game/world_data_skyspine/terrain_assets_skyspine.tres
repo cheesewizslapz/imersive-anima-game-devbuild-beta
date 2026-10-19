@@ -1,0 +1,10 @@
+[gd_resource type="Terrain3DAssets" format=3]
+
+[ext_resource type="Texture2D" path="res://world_data_skyspine/toon_placeholder_tex.res" id="1_u1466"]
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_jq2ok"]
+name = "toon_placeholder"
+albedo_texture = ExtResource("1_u1466")
+
+[resource]
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_jq2ok")])

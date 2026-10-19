@@ -1,0 +1,162 @@
+[gd_scene format=3]
+
+[ext_resource type="Terrain3DMaterial" path="res://world_data_skyspine/terrain_material_skyspine.tres" id="1_ueism"]
+[ext_resource type="Terrain3DAssets" path="res://world_data_skyspine/terrain_assets_skyspine.tres" id="2_pk3qn"]
+[ext_resource type="Material" path="res://world_data_skyspine/lake_ice_skyspine.tres" id="3_rtx4i"]
+[ext_resource type="ArrayMesh" path="res://world_data_skyspine/lake_ice_mesh.res" id="4_shm3y"]
+[ext_resource type="Shape3D" path="res://world_data_skyspine/lake_ice_shape.res" id="5_wxwbu"]
+[ext_resource type="Material" path="res://world_data_skyspine/water_glacier_pool.tres" id="6_sxjhs"]
+[ext_resource type="ArrayMesh" path="res://world_data_skyspine/glacier_pool_mesh.res" id="7_3dss1"]
+[ext_resource type="Material" path="res://world_data_skyspine/water_meltwater.tres" id="8_72wrk"]
+[ext_resource type="ArrayMesh" path="res://world_data_skyspine/streams_mesh.res" id="9_1n0fa"]
+[ext_resource type="Material" path="res://world_data_skyspine/frozen_waterfall_ice.tres" id="10_vs1m1"]
+[ext_resource type="ArrayMesh" path="res://world_data_skyspine/frozen_waterfall_mesh.res" id="11_ca08h"]
+[ext_resource type="Material" path="res://world_data_skyspine/pearl_crystal.tres" id="12_ys6p4"]
+[ext_resource type="ArrayMesh" path="res://world_data_skyspine/crystal_spires_mesh.res" id="13_k1uef"]
+
+[node name="SkyspineRegion" type="Node3D" unique_id=47931705]
+metadata/region_id = "skyspine"
+metadata/about = "The Skyspine (alien Everest): 4096 m x 4096 m; world origin = frozen lake centre; lake ice y = 0"
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1655791094]
+data_directory = "res://world_data_skyspine/region_data"
+material = ExtResource("1_ueism")
+assets = ExtResource("2_pk3qn")
+mesh_size = 84
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="Water" type="Node3D" parent="." unique_id=1048863592]
+
+[node name="LakeIce" type="MeshInstance3D" parent="Water" unique_id=2052655024]
+material_override = ExtResource("3_rtx4i")
+cast_shadow = 0
+mesh = ExtResource("4_shm3y")
+
+[node name="LakeIceBody" type="StaticBody3D" parent="Water/LakeIce" unique_id=1941915740]
+
+[node name="IceShape" type="CollisionShape3D" parent="Water/LakeIce/LakeIceBody" unique_id=770205466]
+shape = ExtResource("5_wxwbu")
+
+[node name="GlacierPool" type="MeshInstance3D" parent="Water" unique_id=932301034]
+material_override = ExtResource("6_sxjhs")
+cast_shadow = 0
+mesh = ExtResource("7_3dss1")
+
+[node name="Meltwater" type="MeshInstance3D" parent="Water" unique_id=1672473767]
+material_override = ExtResource("8_72wrk")
+cast_shadow = 0
+mesh = ExtResource("9_1n0fa")
+
+[node name="Landmarks" type="Node3D" parent="." unique_id=1950194752]
+
+[node name="FrozenWaterfall" type="MeshInstance3D" parent="Landmarks" unique_id=2119008275]
+material_override = ExtResource("10_vs1m1")
+mesh = ExtResource("11_ca08h")
+metadata/note = "ice curtain down the alcove cliff under the hanging valley's lip"
+
+[node name="CrystalSpires" type="MeshInstance3D" parent="Landmarks" unique_id=513416028]
+material_override = ExtResource("12_ys6p4")
+mesh = ExtResource("13_k1uef")
+metadata/note = "pearl-crystal summit crown and smaller crystal clusters (horns, buttress toe, moraine, village crag)"
+
+[node name="Markers" type="Node3D" parent="." unique_id=166550070]
+
+[node name="ArrivalPoint" type="Marker3D" parent="Markers" unique_id=1579615220]
+transform = Transform3D(0.95371693, 0, -0.3007058, 0, 1, 0, 0.3007058, 0, 0.95371693, -540, 200, 900)
+metadata/note = "spawn here: position = pad surface, rotation.y faces the Skyspine summit"
+
+[node name="Summit" type="Marker3D" parent="Markers" unique_id=427948470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 260, 1625.32, -1640)
+metadata/note = "rock summit of the Skyspine; the pearl-crystal crown rises to about 1750 m above the lake"
+
+[node name="LakeCentre" type="Marker3D" parent="Markers" unique_id=1493094697]
+metadata/note = "the frozen lake's ice surface (walkable), region centre"
+
+[node name="GlacierSnout" type="Marker3D" parent="Markers" unique_id=267314628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.88, 42.8, -356.39)
+metadata/note = "ice cliff where the glacier meets the lake"
+
+[node name="Icefall" type="Marker3D" parent="Markers" unique_id=1005368951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103.2, 224.76, -660.42)
+metadata/note = "middle of the icefall"
+
+[node name="GlacierHead" type="Marker3D" parent="Markers" unique_id=127424475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.58, 342.6, -791.81)
+metadata/note = "top of the visible glacier, where the summit face drops into the icefall"
+
+[node name="FrozenWaterfallTop" type="Marker3D" parent="Markers" unique_id=376705011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 662, 204.4, -92)
+metadata/note = "lip of the hanging valley"
+
+[node name="FrozenWaterfallBase" type="Marker3D" parent="Markers" unique_id=1519031839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 616.23, 50.04, -87.4)
+metadata/note = "ice cone at the foot of the frozen waterfall"
+
+[node name="LakeOutlet" type="Marker3D" parent="Markers" unique_id=872878475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.99, -1.2, 309.36)
+metadata/note = "outflow notch through the moraine dam"
+
+[node name="GorgeHead" type="Marker3D" parent="Markers" unique_id=2118298140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -135.77, -61.2, 1416.21)
+metadata/note = "the outflow drops into the slot gorge"
+
+[node name="VillageTemple" type="Marker3D" parent="Markers" unique_id=1013690237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -748, 224, 899)
+metadata/note = "upper (temple) terrace of the monastery-village"
+
+[node name="VillageSquare" type="Marker3D" parent="Markers" unique_id=1964686312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -673, 214, 899)
+metadata/note = "main village terrace"
+
+[node name="VillageLowerCourt" type="Marker3D" parent="Markers" unique_id=2003552397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -600, 206, 901)
+metadata/note = "lower court behind the landing"
+
+[node name="Terraces" type="Node3D" parent="Markers" unique_id=292646406]
+
+[node name="Landing" type="Marker3D" parent="Markers/Terraces" unique_id=1091410905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -540, 200, 900)
+metadata/note = "monastery terrace, flat at y 200.0"
+
+[node name="LowerCourt" type="Marker3D" parent="Markers/Terraces" unique_id=188635855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -600, 206, 901)
+metadata/note = "monastery terrace, flat at y 206.0"
+
+[node name="Village" type="Marker3D" parent="Markers/Terraces" unique_id=1269086523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -673, 214, 899)
+metadata/note = "monastery terrace, flat at y 214.0"
+
+[node name="Temple" type="Marker3D" parent="Markers/Terraces" unique_id=431610088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -748, 224, 899)
+metadata/note = "monastery terrace, flat at y 224.0"
+
+[node name="Viewpoints" type="Node3D" parent="Markers" unique_id=411437814]
+
+[node name="PadOverlook" type="Marker3D" parent="Markers/Viewpoints" unique_id=287198862]
+transform = Transform3D(0.95497566, 0, -0.29668415, 0, 1, 0, 0.29668415, 0, 0.95497566, -526, 201.7, 890)
+metadata/note = "edge of the landing: the Skyspine, the glacier and the frozen lake"
+
+[node name="WestRidgeKnife" type="Marker3D" parent="Markers/Viewpoints" unique_id=358370109]
+transform = Transform3D(0.5972267, 0, -0.8020725, 0, 1, 0, 0.8020725, 0, 0.5972267, -1130, 713.1, -605)
+metadata/note = "on the west knife ridge, looking up its crest to the summit"
+
+[node name="LakeSouthShore" type="Marker3D" parent="Markers/Viewpoints" unique_id=446598245]
+transform = Transform3D(0.99488604, 0, -0.10100366, 0, 1, 0, 0.10100366, 0, 0.99488604, -40, 3.82, 285)
+metadata/note = "south shore of the frozen lake: ice, ice cliff, icefall and summit"
+
+[node name="MoraineCrest" type="Marker3D" parent="Markers/Viewpoints" unique_id=1756283113]
+transform = Transform3D(0.8260217, 0, -0.5636383, 0, 1, 0, 0.5636383, 0, 0.8260217, -238, 15.1, -250)
+metadata/note = "west lateral moraine above the snout, facing the icefall"
+
+[node name="FallsAlcove" type="Marker3D" parent="Markers/Viewpoints" unique_id=20724579]
+transform = Transform3D(0.24700367, 0, -0.9690145, 0, 1, 0, 0.9690145, 0, 0.24700367, 560, 45.78, -66)
+metadata/note = "inside the alcove, under the frozen waterfall"
+
+[node name="GorgeRim" type="Marker3D" parent="Markers/Viewpoints" unique_id=501121940]
+transform = Transform3D(-0.9639926, 0, 0.26592907, 0, 1, 0, -0.26592907, 0, -0.9639926, -40, -54.42, 1420)
+metadata/note = "rim of the slot gorge, looking down into the cloud sea"
+
+[node name="HangingValley" type="Marker3D" parent="Markers/Viewpoints" unique_id=590302274]
+transform = Transform3D(-0.048277006, 0, 0.998834, 0, 1, 0, -0.998834, 0, -0.048277006, 900, 268.54, -98)
+metadata/note = "hanging valley floor above the frozen waterfall, view over the lake"

@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Terrain3DMaterial" path="res://world_data_nile/terrain_material_nile.tres" id="1_qhp5c"]
+[ext_resource type="Terrain3DAssets" path="res://world_data_nile/terrain_assets_nile.tres" id="2_f1ma7"]
+[ext_resource type="Material" path="res://world_data_nile/water_nile_river.tres" id="3_w6ngc"]
+[ext_resource type="ArrayMesh" path="res://world_data_nile/water_river_mesh.res" id="4_ss4ty"]
+[ext_resource type="Material" path="res://world_data_nile/water_nile_still.tres" id="5_ptdlo"]
+[ext_resource type="ArrayMesh" path="res://world_data_nile/water_still_mesh.res" id="6_xnsle"]
+
+[node name="NileRegion" type="Node3D" unique_id=1906199352]
+metadata/region_id = "nile"
+metadata/about = "Alien Nile at Sefarrun: 4096 m x 4096 m; world origin = settlement centre; water y = -8"
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1841038552]
+data_directory = "res://world_data_nile/region_data"
+material = ExtResource("1_qhp5c")
+assets = ExtResource("2_f1ma7")
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="Water" type="Node3D" parent="." unique_id=1171776755]
+
+[node name="RiverWater" type="MeshInstance3D" parent="Water" unique_id=156148963]
+material_override = ExtResource("3_w6ngc")
+cast_shadow = 0
+mesh = ExtResource("4_ss4ty")
+
+[node name="HarbourCanalWater" type="MeshInstance3D" parent="Water" unique_id=99285633]
+material_override = ExtResource("5_ptdlo")
+cast_shadow = 0
+mesh = ExtResource("6_xnsle")
+
+[node name="Markers" type="Node3D" parent="." unique_id=1798510740]
+
+[node name="SettlementCentre" type="Marker3D" parent="Markers" unique_id=1262187396]
+
+[node name="LandmarkPlateau" type="Marker3D" parent="Markers" unique_id=358529400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1150, 38, -170)
+
+[node name="ArrivalPoint" type="Marker3D" parent="Markers" unique_id=1991338104]
+transform = Transform3D(0.20791166, 0, 0.9781476, 0, 1, 0, -0.9781476, 0, 0.20791166, -575, 14, -48)
+metadata/note = "spawn here: position = pad surface, rotation.y faces the plateau"
+
+[node name="HarbourCentre" type="Marker3D" parent="Markers" unique_id=809910363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150.26, -8, 97.33)
+
+[node name="HarbourMoleHead" type="Marker3D" parent="Markers" unique_id=1334179624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 217.7, -5, 50.02)
+
+[node name="QuayFront" type="Marker3D" parent="Markers" unique_id=1392530145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 212.92, -5, -26.69)
+
+[node name="Citadel" type="Marker3D" parent="Markers" unique_id=985314065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -285.72, 10, 36.2)
+
+[node name="RiverAtCity" type="Marker3D" parent="Markers" unique_id=1134948246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 377.03, -8, -47.38)
+
+[node name="Viewpoints" type="Node3D" parent="Markers" unique_id=835634701]
+
+[node name="PlateauEastRim" type="Marker3D" parent="Markers/Viewpoints" unique_id=972797448]
+transform = Transform3D(-0.15103959, 0, -0.9885277, 0, 1, 0, 0.9885277, 0, -0.15103959, -949, 39.7, -145)
+metadata/note = "from the pyramid plateau over the causeway, the stepped city and the river"
+
+[node name="EscarpmentRim" type="Marker3D" parent="Markers/Viewpoints" unique_id=292511068]
+transform = Transform3D(-0.008539735, 0, 0.9999635, 0, 1, 0, -0.9999635, 0, -0.008539735, 1741.9, 57.24, -120)
+metadata/note = "east cliff top: sunset view west across the river to the city and the plateau"
+
+[node name="IslandSouthBeach" type="Marker3D" parent="Markers/Viewpoints" unique_id=1579545524]
+transform = Transform3D(-0.8579914, 0, 0.51366407, 0, 1, 0, -0.51366407, 0, -0.8579914, 545.1, -4.94, -910.5)
+metadata/note = "sand tip of the river island, looking up-river at the city"
+
+[node name="IslandNorthTip" type="Marker3D" parent="Markers/Viewpoints" unique_id=1942479177]
+transform = Transform3D(0.98017323, 0, -0.19814254, 0, 1, 0, 0.19814254, 0, 0.98017323, 712, -4.58, -1470)
+metadata/note = "toward the delta (north, beyond the region)"
+
+[node name="DuneCrestSouthwest" type="Marker3D" parent="Markers/Viewpoints" unique_id=2114511663]
+transform = Transform3D(0.99995685, 0, 0.009293279, 0, 1, 0, -0.009293279, 0, 0.99995685, -1140, 24.5, 906)
+metadata/note = "highest dune crest of the south-west dune field, looking at the plateau"
+
+[node name="HarbourMoleHead" type="Marker3D" parent="Markers/Viewpoints" unique_id=1959211870]
+transform = Transform3D(0.073085606, 0, -0.99732566, 0, 1, 0, 0.99732566, 0, 0.073085606, 217.7, -3.3, 50)
+metadata/note = "end of the harbour mole, across the river"
+
+[node name="CitadelTerrace" type="Marker3D" parent="Markers/Viewpoints" unique_id=137734676]
+transform = Transform3D(-0.13878149, 0, -0.990323, 0, 1, 0, 0.990323, 0, -0.13878149, -285.7, 11.7, 36.2)
+metadata/note = "top city terrace looking down over the harbour"

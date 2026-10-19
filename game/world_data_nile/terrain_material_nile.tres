@@ -1,0 +1,62 @@
+[gd_resource type="Terrain3DMaterial" format=3]
+
+[ext_resource type="Shader" path="res://look/anima_world/terrain3d_toon.gdshader" id="1_xb0re"]
+
+[resource]
+_shader_parameters = {
+&"biome_map": null,
+&"biome_map_mode": 0,
+&"biome_map_origin": null,
+&"biome_map_size": null,
+&"biome_map_strength": null,
+&"cliff_rim": 0.04,
+&"color_map_strength": 1.0,
+&"colours": null,
+&"edge_wobble": 0.6,
+&"grass_color": Color(0.96, 0.96, 0.96, 1),
+&"grass_dark_color": Color(0.87, 0.85, 0.9, 1),
+&"grass_light_color": Color(1, 1, 1, 1),
+&"heights": null,
+&"high_color": null,
+&"high_height": 999.0,
+&"moss_a_amount": 0.0,
+&"moss_a_color": null,
+&"moss_b_amount": 0.0,
+&"moss_b_color": null,
+&"moss_scale": null,
+&"patch_dark": 0.36,
+&"patch_light": 0.66,
+&"patch_scale": 0.035,
+&"patches": null,
+&"planet_center": null,
+&"planet_radius": null,
+&"rock": null,
+&"rock_color": Color(0.93, 0.9, 0.94, 1),
+&"rock_dark_color": Color(0.78, 0.72, 0.84, 1),
+&"rock_light_color": Color(1, 0.98, 0.98, 1),
+&"rock_plate_scale": 0.12,
+&"rock_slope": 0.42,
+&"rock_texture": null,
+&"rock_texture_scale": null,
+&"round_world": null,
+&"sand_color": Color(1, 0.97, 0.95, 1),
+&"sand_height": 0.6,
+&"snow_color": null,
+&"snow_height": 999.0,
+&"snow_max_slope": null,
+&"spherical_world": false,
+&"strata_spacing": 3.2,
+&"terrain3d": null,
+&"toon_band_edge": 0.02,
+&"toon_band_offset": -0.14,
+&"toon_bands": 2,
+&"toon_shadow_floor": 0.6,
+&"toon_shadow_tint": Color(0.7, 0.62, 0.95, 1),
+&"underwater_color": Color(0.82, 0.96, 0.95, 1),
+&"water_level": -8.0,
+&"wet_sand_color": Color(0.88, 0.84, 0.86, 1),
+&"wet_sand_height": 0.15
+}
+world_background = 0
+shader_override_enabled = true
+shader_override = ExtResource("1_xb0re")

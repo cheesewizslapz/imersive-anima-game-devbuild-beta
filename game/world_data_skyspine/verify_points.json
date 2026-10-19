@@ -1,0 +1,136 @@
+{
+ "about": "Height checks for import_region_skyspine.gd (world y in metres, frozen lake surface = 0)",
+ "tolerance_m": 0.06,
+ "points": [
+  {
+   "name": "lake_centre_bed",
+   "world": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "expected_y": -17.28,
+   "class": 0
+  },
+  {
+   "name": "pad_centre",
+   "world": [
+    -540.0,
+    0.0,
+    900.0
+   ],
+   "expected_y": 200.0,
+   "class": 16
+  },
+  {
+   "name": "pad_edge",
+   "world": [
+    -528.0,
+    0.0,
+    900.0
+   ],
+   "expected_y": 200.0,
+   "class": 16
+  },
+  {
+   "name": "village_square",
+   "world": [
+    -673.0,
+    0.0,
+    899.0
+   ],
+   "expected_y": 214.0,
+   "class": 15
+  },
+  {
+   "name": "temple_terrace",
+   "world": [
+    -748.0,
+    0.0,
+    899.0
+   ],
+   "expected_y": 224.0,
+   "class": 15
+  },
+  {
+   "name": "summit",
+   "world": [
+    260.0,
+    0.0,
+    -1640.0
+   ],
+   "expected_y": 1625.32,
+   "class": 14
+  },
+  {
+   "name": "glacier_head",
+   "world": [
+    130.0,
+    0.0,
+    -792.0
+   ],
+   "expected_y": 342.6,
+   "class": 13
+  },
+  {
+   "name": "waterfall_lip",
+   "world": [
+    660.0,
+    0.0,
+    -92.0
+   ],
+   "expected_y": 202.32,
+   "class": 18
+  },
+  {
+   "name": "west_ridge_knife",
+   "world": [
+    -1130.0,
+    0.0,
+    -605.0
+   ],
+   "expected_y": 711.4,
+   "class": 9
+  },
+  {
+   "name": "lake_south_shore",
+   "world": [
+    -40.0,
+    0.0,
+    285.0
+   ],
+   "expected_y": 2.12,
+   "class": 4
+  },
+  {
+   "name": "gorge_head",
+   "world": [
+    -136.0,
+    0.0,
+    1416.0
+   ],
+   "expected_y": -61.2,
+   "class": 1
+  },
+  {
+   "name": "outwash_plain",
+   "world": [
+    -150.0,
+    0.0,
+    760.0
+   ],
+   "expected_y": -13.08,
+   "class": 19
+  },
+  {
+   "name": "east_ridge",
+   "world": [
+    1450.0,
+    0.0,
+    -150.0
+   ],
+   "expected_y": 922.64,
+   "class": 11
+  }
+ ]
+}
