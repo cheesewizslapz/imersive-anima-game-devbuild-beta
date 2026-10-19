@@ -42,3 +42,5 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - Keep the editable source next to the runtime data.
 - Keep failure evidence alongside attractive captures.
 - Small samples lie: one good run is not a trend.
+- A contradiction list goes stale fast; check the newest decision record before treating an item as open. (2026-10-19, open-questions memo)
+- Read the decision log before proposing work, not only the status page. (2026-10-19, open-questions memo)
