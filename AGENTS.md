@@ -56,3 +56,9 @@ Use the matching skill for each kind of task. Order for a new feature: feature-s
 - `research`: Research a technique, tool, asset source or design question online with sources, safely.
 - `scope-and-risk`: Plan a milestone: tasks, estimates, risks, cut list and definition of done.
 - `ui-ux`: Design or review HUD, menus, prompts and accessibility.
+
+## Sync model (PC is the master copy)
+- Tyler's PC is the master. `C:\LocalStudio\Tools\Sync-To-GitHub.cmd` pulls GitHub down, copies PC folders up (never deletes), scans, and pushes.
+- PC-owned (overwritten from the PC on sync): `game/`, `pilot/`, `sim/`, `docs/` design folders.
+- Agent-owned (never overwritten by sync): `journal/`, `studio/`, `STATUS.md`, `OPEN-QUESTIONS.md`, `docs/decisions/`, `docs/specs/`.
+- Cloud agents should put new work in agent-owned folders. A change to a PC-owned file must be copied to the PC (or rebuilt there in Claude Code) before the next sync, or it may be overwritten.
