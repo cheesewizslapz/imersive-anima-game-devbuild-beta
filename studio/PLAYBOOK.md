@@ -1,0 +1,96 @@
+# Studio Playbook — how a professional designer works on this game
+Version 1 (2026-10-19). Methods, checklists and budgets. Lessons from our own work live in `LESSONS.md`.
+
+## 1. Vision and pillars
+- **Pillars**: 3–5 short statements every feature must serve (for example "the world is alive without you"). A feature that serves no pillar gets cut or parked.
+- **Player fantasy**: one sentence on who the player gets to be.
+- **Core loop**: the 30-second loop (move, gather, fight), the 5-minute loop (finish an errand, craft, level a skill) and the session loop (reach a place, beat a boss, unlock a region). Every system must feed at least one loop.
+- **Experience goals**: what the player should feel at each beat. Write these before mechanics.
+
+## 2. Design documents
+- **One-pager** per feature: goal, player-facing description, which pillar and loop it serves, rules, numbers, open questions, what is cut.
+- **Spec**: states, inputs, outputs, edge cases, failure cases, UI and feedback, save data, tests.
+- Paper design is cheap; code is expensive. Answer "is this fun and clear?" on paper or in greybox first.
+- Name the source of truth for each topic. When two docs disagree, log it in `OPEN-QUESTIONS.md`.
+
+## 3. Prototype → vertical slice → production
+1. **Greybox**: plain shapes, placeholder numbers, real controls and camera. Test the feel.
+2. **Vertical slice**: one small area at final quality across every discipline (art, audio, UI, combat, performance). It proves the pipeline and gives the true cost per area.
+3. **Production**: repeat the proven recipe. Do not invent new pipelines mid-production.
+Gate each step with a playtest and a performance check.
+
+## 4. Systems and balance
+- Keep all tunable numbers in data files or sheets, never hard-coded.
+- **Economy**: list every faucet (where things come from) and every sink (where they go). Watch time-to-earn against time-to-spend.
+- **Progression curves**: model XP, damage and costs in a sheet first; check level 1, mid and max for broken ratios.
+- **Combat numbers**: time-to-kill, damage per second, stagger windows and recovery frames per weapon class.
+- Change one variable at a time when tuning; record before and after.
+
+## 5. Combat and game feel
+- **Attack phases**: anticipation (wind-up), action (active frames), recovery. Readable wind-ups make enemies fair.
+- **Feedback stack** on a hit: hit-stop (a few frames of freeze), camera shake, flash, particles, sound, controller rumble. Small amounts layered beat one big effect.
+- **Forgiveness**: input buffering, coyote time (a short jump grace after leaving a ledge), generous hit-boxes for the player, tight ones for enemies.
+- **Animation priorities**: responsiveness over realism for player moves; realism for idle, gather and ambient life.
+- **Camera**: never let it fight the player; collision pull-in, lock-on framing, readable during big attacks.
+
+## 6. Level and world design
+- **Landmarks** visible from far away for orientation; paths lead toward them.
+- **Weenies and breadcrumbs**: a big attractive object pulls the player; small rewards lead the way.
+- **Gating**: soft gates (difficulty, darkness) before hard gates (keys, abilities). Every gate should hint at its key.
+- **Pacing**: tension then release; combat, exploration and rest alternate.
+- **Readability**: climbable, breakable and interactable things share one consistent visual language.
+- Measure the live terrain before placing large props; plan on the final surface, not the starting shape.
+
+## 7. Narrative
+- Lore stays in one locked canon file; every quest checks against it.
+- Show through the world (ruins, creature behaviour, item text) before cutscenes.
+- Quests: clear goal, a reason to care, a choice or twist, a reward that ties into a loop.
+- Each main character gets a want, a fear and a change.
+
+## 8. Art direction and assets
+- Reference boards per area: shape language, palette, lighting, materials. Judge new work next to them.
+- Judge silhouette first, then values (light and dark), then colour, then detail. Detail cannot fix a weak silhouette.
+- Check at three distances (far, mid, close) in the live engine, not only in Blender renders.
+- **Blender → Godot**: apply transforms, metres as units, Z-up to Y-up handled by the GLB exporter, sensible names, export GLB, keep the `.blend` and generator as the editable source.
+- Log every outside asset (source, licence, link, date) in `ASSET-LICENCES.md` before use.
+
+## 9. Performance budgets (RTX 4060, 1080p target)
+| Item | Budget (starting point, tune with real measurements) |
+|---|---|
+| Frame time | 16.6 ms (60 fps); GPU under 12 ms in busy scenes |
+| VRAM | under 6 GB, leaving headroom |
+| Draw calls | a few thousand at most; batch with MultiMesh and shared materials |
+| Hero character | about 30–60k triangles |
+| Large landmark | use LOD; far versions must actually be selected in the live scene |
+Tools: Godot profiler and monitors, visibility ranges (LOD), occlusion culling, MultiMesh for foliage, baked lighting where possible. Measure warmed frames over a fixed camera path, and state that it is a local observation.
+
+## 10. Audio
+- Every action has a sound; layered sounds (impact + material + tail) beat one sample.
+- Mix buses: music, ambience, effects, UI, voice. Duck music under important sounds.
+- Respect licences: raw licensed libraries stay off the repo.
+
+## 11. UI and UX
+- The player always knows: where am I, what can I do, what just happened, what next.
+- Fewer HUD elements; show them only when relevant.
+- Accessibility: remappable controls, subtitles, colour-blind-safe signals, adjustable camera shake and text size.
+
+## 12. Playtesting
+- Write the question first ("can a new player find the tree entrance without help?").
+- Watch, don't explain. Record where the player gets stuck, bored or confused.
+- Separate observation (what happened) from interpretation (why) from fix.
+- Re-test the same route after a fix.
+
+## 13. Scope and production
+- **Definition of done**: works in the live engine, tested at the real physics rate, meets performance budget, journal entry written, untested parts listed.
+- **Cut list**: keep a list of features moved out of scope; cutting is a design skill.
+- **Risk list**: top risks with likelihood, impact and the cheapest test that would reduce each.
+- **Estimates**: give a range and say what drives it; compare with past entries in `journal/`.
+- Small, reviewable pull requests; one topic per branch.
+
+## 14. Postmortem (after each milestone)
+What went right, what went wrong, what to keep doing, what to stop, what to try. Promote lasting lessons to `LESSONS.md`.
+
+## 15. Tools and tricks (add to this)
+- Godot: MultiMesh with spatial chunks for foliage; visibility ranges for LOD; isolated save paths and disabled autosave in tests; time tests by simulation ticks, not wall-clock time.
+- Blender: run generators headless and require a final `DONE` marker; inspect stderr because Blender can exit with success after a Python error; keep separate random streams so changing one look does not move unrelated geometry.
+- Reviews: same camera before and after a repair; keep a close-up of each problem and re-check it in the live engine.

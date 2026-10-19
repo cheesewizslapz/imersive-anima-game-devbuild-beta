@@ -1,0 +1,6 @@
+# Decision log
+One line per decision: date, decision, who decided, why, where it is recorded. Newest at the bottom.
+
+- 2026-10-19 — New private repo is the shared record for all agents; the older garage repo is retired from use. — Tyler.
+- 2026-10-19 — The current game is v4.3; older checkpoints are history and moved out. — Tyler.
+- 2026-10-19 — Agents work on branches and pull requests; `main` changes only by Tyler's approval. — Tyler.

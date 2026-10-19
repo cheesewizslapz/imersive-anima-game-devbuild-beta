@@ -14,3 +14,4 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 ## Log
 - 2026-10-19: repo created; Phase 1 upload (code, data, design docs, sim).
 - 2026-10-19: Phase 2 upload (game assets, world data, pilot models).
+- 2026-10-19: studio setup on branch studio/agent-v1 (AGENTS.md, game-designer agent, playbook, lessons, shared journal).
