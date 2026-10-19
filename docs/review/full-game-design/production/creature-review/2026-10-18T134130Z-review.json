@@ -1,0 +1,20 @@
+{
+  "checked_at_utc": "2026-10-18T13:41:30.526Z",
+  "thread_id": "01a14239-75f4-7710-bc13-6beb42ed6259",
+  "host": "local",
+  "cursor": "5760fcf9-e4dd-4aa6-b32c-9c32a4606835:5",
+  "observed_status": "active inProgress; maker correcting washed-out Godot materials and distant review camera",
+  "scope": "two creatures only; no adventure authorization",
+  "evidence_root": "C:\\LocalStudio\\GameEngine\\_terrain_work\\boss_finish_review\\evidence",
+  "independently_read": ["engine_checks.json", "cyan_bone_dragon_fly.png", "horned_hollow_horn_beam.png"],
+  "additional_log_read": "C:\\LocalStudio\\GameEngine\\_terrain_work\\reference_builds\\boss-review-gpu-errors.log",
+  "runtime_evidence": "Builder executed isolated Godot capture run, reported exit 0 and thirteen captures on NVIDIA RTX 4060 Laptop GPU. Engine report lists dragon 27 bones, 15 clips, 14 meshes, 131802 triangles; demon 95 bones, 13 clips, 18 meshes, 141873 triangles; both missing arrays empty. Reviewer inspected report and two capture files, not an independent live replay.",
+  "independent_visual_findings": [
+    "Both viewed Godot captures have strongly washed-out body colors and a distant camera; appearance cannot be accepted from these captures.",
+    "Demon horn-beam capture contains visible red beam and surrounding geometry; this establishes an effect appears in one paused frame, not its timing, attachment accuracy, complete motion or reference fidelity.",
+    "Overlays show 1 and 3 FPS during paused captures; these are not representative steady-state performance measurements and neither performance failure nor acceptance can be inferred from them alone."
+  ],
+  "outstanding": "Current material/camera repairs, complete motion and transitions, remaining effects, representative performance, gameplay-camera comparison and Tyler acceptance. Local deformation flags remain maker-owned corrections; no existing result reset.",
+  "action": "No message sent: maker already identified the same material/camera issues and is actively correcting them. No edits or competing runtime launched.",
+  "next_checkpoint": "Review corrected isolated Godot captures and motion/effect evidence tied to delivered exports. Do not treat import completeness or static effects as final creature acceptance."
+}

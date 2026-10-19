@@ -1,0 +1,53 @@
+{
+ "note": "What scrap is good for (economy helper, Oct 13, 2026): burn = fuel seconds for a fire or lantern, grind = pigment, feed = companion mood. Nothing visible yet: Economy.use_scrap(item, use) takes one item and returns the result for whichever system asks.",
+ "burn": {
+  "default": {
+   "fuel_s": 20
+  },
+  "junk_slime_rag": {
+   "fuel_s": 35
+  },
+  "junk_singed_ribbon": {
+   "fuel_s": 15
+  },
+  "junk_void_lint": {
+   "fuel_s": 60
+  }
+ },
+ "grind": {
+  "junk_cracked_mirror": {
+   "gives": "pigment_silver",
+   "n": 2
+  },
+  "junk_glass_dust": {
+   "gives": "pigment_silver",
+   "n": 1
+  },
+  "junk_wilted_husk": {
+   "gives": "pigment_moss",
+   "n": 1
+  },
+  "junk_gnawed_cog": {
+   "gives": "pigment_umber",
+   "n": 1
+  },
+  "junk_void_lint": {
+   "gives": "pigment_violet",
+   "n": 1
+  }
+ },
+ "feed": {
+  "default": {
+   "mood": 1
+  },
+  "junk_wobbly_tooth": {
+   "mood": 2
+  },
+  "junk_giggle_bone": {
+   "mood": 2
+  },
+  "junk_void_lint": {
+   "mood": 1
+  }
+ }
+}

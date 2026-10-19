@@ -1,0 +1,122 @@
+[
+  {
+    "id": "TARGET_TEST_select_no_attack",
+    "scenario": "Left-click a hostile while idle.",
+    "expected": "Its frame appears; health is unchanged and auto-attack remains off.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_tab_enemy_only",
+    "scenario": "Put an enemy, friend, gather node and corpse within the same forward view.",
+    "expected": "Tab/Shift+Tab cycle only eligible enemies.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_reverse_cycle",
+    "scenario": "Press Tab three times then Shift+Tab within the stable cycle.",
+    "expected": "Return to the previous valid entry without sorting jitter.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_blocked",
+    "scenario": "Move a selected unit behind solid cover.",
+    "expected": "Keep selection; display obstruction and reject illegal hits.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_camera",
+    "scenario": "Rotate the camera away and drag across another enemy.",
+    "expected": "Same selected actor; no new attack on drag release.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_empty_click",
+    "scenario": "Right-click empty ground beside an enemy.",
+    "expected": "No proximity fallback selects or attacks that enemy.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_right_attack",
+    "scenario": "Deliberately right-click an attackable hostile then move out of reach.",
+    "expected": "Auto-attack starts only when valid, visibly waits out of range and never auto-walks.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_death",
+    "scenario": "Kill the selected enemy near another pack.",
+    "expected": "Auto-attack stops; corpse can be looted, no fresh pull.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_neutral",
+    "scenario": "Left-click an unengaged attackable neutral.",
+    "expected": "Inspection alone does not aggro it; an explicit attack may.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_ui",
+    "scenario": "Click an action icon, scroll list or type Tab in a text field.",
+    "expected": "UI processes it once; no world ray pick or hostile cycle.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_heal",
+    "scenario": "Select a friendly party frame then heal; select enemy then use a self-eligible heal.",
+    "expected": "First heals the ally; second follows the explicit self fallback; an ally-only action fails without one.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_focus",
+    "scenario": "Set focus A, select B and cast a normal attack.",
+    "expected": "Attack B; only an explicit focus binding addresses A.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_ground",
+    "scenario": "Preview a ground spell then cancel with Escape.",
+    "expected": "Placement cancels without consuming cost or changing selected enemy.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_cast",
+    "scenario": "Commit Tide Bolt at A then Tab to B.",
+    "expected": "Committed bolt remains assigned to A; no retargeted impact or extra resource spend.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_swap_before_commit",
+    "scenario": "Begin a unit-target cast at A and deliberately select B before commitment.",
+    "expected": "Initial cast cancels before cost commitment; next input explicitly casts at B.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_pvp",
+    "scenario": "Select a non-participating protected player and press attack.",
+    "expected": "Selection may inspect permitted information; no illegal damage.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_range3d",
+    "scenario": "Select an aquatic actor above/below the player or across a wall.",
+    "expected": "Full 3D range, sight and effect footprint validate; no horizontal-distance-only bypass.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_rebind",
+    "scenario": "Apply WoW preset while F already means interact.",
+    "expected": "Show conflict and move/unbind the old action; one input never performs both.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_combo",
+    "scenario": "Prime Aftershock, select a unit, commit Earthbreaker then Tab.",
+    "expected": "Cone stays geometric; exactly one follow-up pulse at the committed footprint, no homing pulse.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  },
+  {
+    "id": "TARGET_TEST_stale_actor",
+    "scenario": "Despawn selected actor and reuse a network entity slot.",
+    "expected": "Generation-safe handle rejects reuse; no hit on the unrelated replacement.",
+    "status": "specified for implementation; no live game targeting test claimed"
+  }
+]

@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "GEM_01_HEART",
+    "type": "gem",
+    "effect": "maximum health",
+    "value": 12,
+    "unit": "flat",
+    "unique_name": "Heart",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_01_EDGE",
+    "type": "gem",
+    "effect": "attack rating",
+    "value": 2,
+    "unit": "flat",
+    "unique_name": "Edge",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_01_VEIL",
+    "type": "gem",
+    "effect": "armor",
+    "value": 5,
+    "unit": "flat",
+    "unique_name": "Veil",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_01_LENS",
+    "type": "gem",
+    "effect": "critical chance",
+    "value": 0.2,
+    "unit": "percentage points",
+    "unique_name": "Lens",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_01_TIDE",
+    "type": "rune",
+    "effect": "On a direct hit, apply a two-second 10% slow, once per eight seconds.",
+    "value": 1,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Tide",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_01_CINDER",
+    "type": "rune",
+    "effect": "Convert 10% of direct damage to fire; no additional damage multiplier.",
+    "value": 1,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Cinder",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_01_ROOT",
+    "type": "rune",
+    "effect": "Blocking grants a shield equal to 1% maximum health, once per eight seconds.",
+    "value": 1,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Root",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_01_STORM",
+    "type": "rune",
+    "effect": "An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",
+    "value": 1,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Storm",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_01_TRAIL_BELL",
+    "type": "decoration",
+    "effect": "Mark a recent gathering node on your local map; no automated collection.",
+    "value": 1,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Trail Bell",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_01_RESCUE_CORD",
+    "type": "decoration",
+    "effect": "Assisting a downed ally creates a 3% maximum-health shield for both.",
+    "value": 1,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Rescue Cord",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_01_SURVEY_WING",
+    "type": "decoration",
+    "effect": "Display approximate distance to a player-selected waypoint.",
+    "value": 1,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Survey Wing",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_01_STEADY_GRIP",
+    "type": "decoration",
+    "effect": "Reduces incoming knockback distance by 5%, capped at 20% across gear.",
+    "value": 1,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Steady Grip",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_02_HEART",
+    "type": "gem",
+    "effect": "maximum health",
+    "value": 24,
+    "unit": "flat",
+    "unique_name": "Heart",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_02_EDGE",
+    "type": "gem",
+    "effect": "attack rating",
+    "value": 4,
+    "unit": "flat",
+    "unique_name": "Edge",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_02_VEIL",
+    "type": "gem",
+    "effect": "armor",
+    "value": 10,
+    "unit": "flat",
+    "unique_name": "Veil",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_02_LENS",
+    "type": "gem",
+    "effect": "critical chance",
+    "value": 0.4,
+    "unit": "percentage points",
+    "unique_name": "Lens",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_02_TIDE",
+    "type": "rune",
+    "effect": "On a direct hit, apply a two-second 10% slow, once per eight seconds.",
+    "value": 2,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Tide",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_02_CINDER",
+    "type": "rune",
+    "effect": "Convert 10% of direct damage to fire; no additional damage multiplier.",
+    "value": 2,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Cinder",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_02_ROOT",
+    "type": "rune",
+    "effect": "Blocking grants a shield equal to 1% maximum health, once per eight seconds.",
+    "value": 2,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Root",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_02_STORM",
+    "type": "rune",
+    "effect": "An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",
+    "value": 2,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Storm",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_02_TRAIL_BELL",
+    "type": "decoration",
+    "effect": "Mark a recent gathering node on your local map; no automated collection.",
+    "value": 2,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Trail Bell",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_02_RESCUE_CORD",
+    "type": "decoration",
+    "effect": "Assisting a downed ally creates a 3% maximum-health shield for both.",
+    "value": 2,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Rescue Cord",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_02_SURVEY_WING",
+    "type": "decoration",
+    "effect": "Display approximate distance to a player-selected waypoint.",
+    "value": 2,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Survey Wing",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_02_STEADY_GRIP",
+    "type": "decoration",
+    "effect": "Reduces incoming knockback distance by 5%, capped at 20% across gear.",
+    "value": 2,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Steady Grip",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_03_HEART",
+    "type": "gem",
+    "effect": "maximum health",
+    "value": 36,
+    "unit": "flat",
+    "unique_name": "Heart",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_03_EDGE",
+    "type": "gem",
+    "effect": "attack rating",
+    "value": 6,
+    "unit": "flat",
+    "unique_name": "Edge",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_03_VEIL",
+    "type": "gem",
+    "effect": "armor",
+    "value": 15,
+    "unit": "flat",
+    "unique_name": "Veil",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_03_LENS",
+    "type": "gem",
+    "effect": "critical chance",
+    "value": 0.6,
+    "unit": "percentage points",
+    "unique_name": "Lens",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_03_TIDE",
+    "type": "rune",
+    "effect": "On a direct hit, apply a two-second 10% slow, once per eight seconds.",
+    "value": 3,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Tide",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_03_CINDER",
+    "type": "rune",
+    "effect": "Convert 10% of direct damage to fire; no additional damage multiplier.",
+    "value": 3,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Cinder",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_03_ROOT",
+    "type": "rune",
+    "effect": "Blocking grants a shield equal to 1% maximum health, once per eight seconds.",
+    "value": 3,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Root",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_03_STORM",
+    "type": "rune",
+    "effect": "An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",
+    "value": 3,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Storm",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_03_TRAIL_BELL",
+    "type": "decoration",
+    "effect": "Mark a recent gathering node on your local map; no automated collection.",
+    "value": 3,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Trail Bell",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_03_RESCUE_CORD",
+    "type": "decoration",
+    "effect": "Assisting a downed ally creates a 3% maximum-health shield for both.",
+    "value": 3,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Rescue Cord",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_03_SURVEY_WING",
+    "type": "decoration",
+    "effect": "Display approximate distance to a player-selected waypoint.",
+    "value": 3,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Survey Wing",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_03_STEADY_GRIP",
+    "type": "decoration",
+    "effect": "Reduces incoming knockback distance by 5%, capped at 20% across gear.",
+    "value": 3,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Steady Grip",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_04_HEART",
+    "type": "gem",
+    "effect": "maximum health",
+    "value": 48,
+    "unit": "flat",
+    "unique_name": "Heart",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_04_EDGE",
+    "type": "gem",
+    "effect": "attack rating",
+    "value": 8,
+    "unit": "flat",
+    "unique_name": "Edge",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_04_VEIL",
+    "type": "gem",
+    "effect": "armor",
+    "value": 20,
+    "unit": "flat",
+    "unique_name": "Veil",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_04_LENS",
+    "type": "gem",
+    "effect": "critical chance",
+    "value": 0.8,
+    "unit": "percentage points",
+    "unique_name": "Lens",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_04_TIDE",
+    "type": "rune",
+    "effect": "On a direct hit, apply a two-second 10% slow, once per eight seconds.",
+    "value": 4,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Tide",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_04_CINDER",
+    "type": "rune",
+    "effect": "Convert 10% of direct damage to fire; no additional damage multiplier.",
+    "value": 4,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Cinder",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_04_ROOT",
+    "type": "rune",
+    "effect": "Blocking grants a shield equal to 1% maximum health, once per eight seconds.",
+    "value": 4,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Root",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_04_STORM",
+    "type": "rune",
+    "effect": "An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",
+    "value": 4,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Storm",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_04_TRAIL_BELL",
+    "type": "decoration",
+    "effect": "Mark a recent gathering node on your local map; no automated collection.",
+    "value": 4,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Trail Bell",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_04_RESCUE_CORD",
+    "type": "decoration",
+    "effect": "Assisting a downed ally creates a 3% maximum-health shield for both.",
+    "value": 4,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Rescue Cord",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_04_SURVEY_WING",
+    "type": "decoration",
+    "effect": "Display approximate distance to a player-selected waypoint.",
+    "value": 4,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Survey Wing",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_04_STEADY_GRIP",
+    "type": "decoration",
+    "effect": "Reduces incoming knockback distance by 5%, capped at 20% across gear.",
+    "value": 4,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Steady Grip",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_05_HEART",
+    "type": "gem",
+    "effect": "maximum health",
+    "value": 60,
+    "unit": "flat",
+    "unique_name": "Heart",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_05_EDGE",
+    "type": "gem",
+    "effect": "attack rating",
+    "value": 10,
+    "unit": "flat",
+    "unique_name": "Edge",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_05_VEIL",
+    "type": "gem",
+    "effect": "armor",
+    "value": 25,
+    "unit": "flat",
+    "unique_name": "Veil",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_05_LENS",
+    "type": "gem",
+    "effect": "critical chance",
+    "value": 1.0,
+    "unit": "percentage points",
+    "unique_name": "Lens",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_05_TIDE",
+    "type": "rune",
+    "effect": "On a direct hit, apply a two-second 10% slow, once per eight seconds.",
+    "value": 5,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Tide",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_05_CINDER",
+    "type": "rune",
+    "effect": "Convert 10% of direct damage to fire; no additional damage multiplier.",
+    "value": 5,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Cinder",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_05_ROOT",
+    "type": "rune",
+    "effect": "Blocking grants a shield equal to 1% maximum health, once per eight seconds.",
+    "value": 5,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Root",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_05_STORM",
+    "type": "rune",
+    "effect": "An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",
+    "value": 5,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Storm",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_05_TRAIL_BELL",
+    "type": "decoration",
+    "effect": "Mark a recent gathering node on your local map; no automated collection.",
+    "value": 5,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Trail Bell",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_05_RESCUE_CORD",
+    "type": "decoration",
+    "effect": "Assisting a downed ally creates a 3% maximum-health shield for both.",
+    "value": 5,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Rescue Cord",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_05_SURVEY_WING",
+    "type": "decoration",
+    "effect": "Display approximate distance to a player-selected waypoint.",
+    "value": 5,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Survey Wing",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_05_STEADY_GRIP",
+    "type": "decoration",
+    "effect": "Reduces incoming knockback distance by 5%, capped at 20% across gear.",
+    "value": 5,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Steady Grip",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_06_HEART",
+    "type": "gem",
+    "effect": "maximum health",
+    "value": 72,
+    "unit": "flat",
+    "unique_name": "Heart",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_06_EDGE",
+    "type": "gem",
+    "effect": "attack rating",
+    "value": 12,
+    "unit": "flat",
+    "unique_name": "Edge",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_06_VEIL",
+    "type": "gem",
+    "effect": "armor",
+    "value": 30,
+    "unit": "flat",
+    "unique_name": "Veil",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_06_LENS",
+    "type": "gem",
+    "effect": "critical chance",
+    "value": 1.2,
+    "unit": "percentage points",
+    "unique_name": "Lens",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_06_TIDE",
+    "type": "rune",
+    "effect": "On a direct hit, apply a two-second 10% slow, once per eight seconds.",
+    "value": 6,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Tide",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_06_CINDER",
+    "type": "rune",
+    "effect": "Convert 10% of direct damage to fire; no additional damage multiplier.",
+    "value": 6,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Cinder",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_06_ROOT",
+    "type": "rune",
+    "effect": "Blocking grants a shield equal to 1% maximum health, once per eight seconds.",
+    "value": 6,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Root",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_06_STORM",
+    "type": "rune",
+    "effect": "An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",
+    "value": 6,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Storm",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_06_TRAIL_BELL",
+    "type": "decoration",
+    "effect": "Mark a recent gathering node on your local map; no automated collection.",
+    "value": 6,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Trail Bell",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_06_RESCUE_CORD",
+    "type": "decoration",
+    "effect": "Assisting a downed ally creates a 3% maximum-health shield for both.",
+    "value": 6,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Rescue Cord",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_06_SURVEY_WING",
+    "type": "decoration",
+    "effect": "Display approximate distance to a player-selected waypoint.",
+    "value": 6,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Survey Wing",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_06_STEADY_GRIP",
+    "type": "decoration",
+    "effect": "Reduces incoming knockback distance by 5%, capped at 20% across gear.",
+    "value": 6,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Steady Grip",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_07_HEART",
+    "type": "gem",
+    "effect": "maximum health",
+    "value": 84,
+    "unit": "flat",
+    "unique_name": "Heart",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_07_EDGE",
+    "type": "gem",
+    "effect": "attack rating",
+    "value": 14,
+    "unit": "flat",
+    "unique_name": "Edge",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_07_VEIL",
+    "type": "gem",
+    "effect": "armor",
+    "value": 35,
+    "unit": "flat",
+    "unique_name": "Veil",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_07_LENS",
+    "type": "gem",
+    "effect": "critical chance",
+    "value": 1.4,
+    "unit": "percentage points",
+    "unique_name": "Lens",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_07_TIDE",
+    "type": "rune",
+    "effect": "On a direct hit, apply a two-second 10% slow, once per eight seconds.",
+    "value": 7,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Tide",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_07_CINDER",
+    "type": "rune",
+    "effect": "Convert 10% of direct damage to fire; no additional damage multiplier.",
+    "value": 7,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Cinder",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_07_ROOT",
+    "type": "rune",
+    "effect": "Blocking grants a shield equal to 1% maximum health, once per eight seconds.",
+    "value": 7,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Root",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_07_STORM",
+    "type": "rune",
+    "effect": "An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",
+    "value": 7,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Storm",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_07_TRAIL_BELL",
+    "type": "decoration",
+    "effect": "Mark a recent gathering node on your local map; no automated collection.",
+    "value": 7,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Trail Bell",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_07_RESCUE_CORD",
+    "type": "decoration",
+    "effect": "Assisting a downed ally creates a 3% maximum-health shield for both.",
+    "value": 7,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Rescue Cord",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_07_SURVEY_WING",
+    "type": "decoration",
+    "effect": "Display approximate distance to a player-selected waypoint.",
+    "value": 7,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Survey Wing",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_07_STEADY_GRIP",
+    "type": "decoration",
+    "effect": "Reduces incoming knockback distance by 5%, capped at 20% across gear.",
+    "value": 7,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Steady Grip",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_08_HEART",
+    "type": "gem",
+    "effect": "maximum health",
+    "value": 96,
+    "unit": "flat",
+    "unique_name": "Heart",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_08_EDGE",
+    "type": "gem",
+    "effect": "attack rating",
+    "value": 16,
+    "unit": "flat",
+    "unique_name": "Edge",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_08_VEIL",
+    "type": "gem",
+    "effect": "armor",
+    "value": 40,
+    "unit": "flat",
+    "unique_name": "Veil",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_08_LENS",
+    "type": "gem",
+    "effect": "critical chance",
+    "value": 1.6,
+    "unit": "percentage points",
+    "unique_name": "Lens",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_08_TIDE",
+    "type": "rune",
+    "effect": "On a direct hit, apply a two-second 10% slow, once per eight seconds.",
+    "value": 8,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Tide",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_08_CINDER",
+    "type": "rune",
+    "effect": "Convert 10% of direct damage to fire; no additional damage multiplier.",
+    "value": 8,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Cinder",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_08_ROOT",
+    "type": "rune",
+    "effect": "Blocking grants a shield equal to 1% maximum health, once per eight seconds.",
+    "value": 8,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Root",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_08_STORM",
+    "type": "rune",
+    "effect": "An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",
+    "value": 8,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Storm",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_08_TRAIL_BELL",
+    "type": "decoration",
+    "effect": "Mark a recent gathering node on your local map; no automated collection.",
+    "value": 8,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Trail Bell",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_08_RESCUE_CORD",
+    "type": "decoration",
+    "effect": "Assisting a downed ally creates a 3% maximum-health shield for both.",
+    "value": 8,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Rescue Cord",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_08_SURVEY_WING",
+    "type": "decoration",
+    "effect": "Display approximate distance to a player-selected waypoint.",
+    "value": 8,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Survey Wing",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_08_STEADY_GRIP",
+    "type": "decoration",
+    "effect": "Reduces incoming knockback distance by 5%, capped at 20% across gear.",
+    "value": 8,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Steady Grip",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_09_HEART",
+    "type": "gem",
+    "effect": "maximum health",
+    "value": 108,
+    "unit": "flat",
+    "unique_name": "Heart",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_09_EDGE",
+    "type": "gem",
+    "effect": "attack rating",
+    "value": 18,
+    "unit": "flat",
+    "unique_name": "Edge",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_09_VEIL",
+    "type": "gem",
+    "effect": "armor",
+    "value": 45,
+    "unit": "flat",
+    "unique_name": "Veil",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_09_LENS",
+    "type": "gem",
+    "effect": "critical chance",
+    "value": 1.8,
+    "unit": "percentage points",
+    "unique_name": "Lens",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_09_TIDE",
+    "type": "rune",
+    "effect": "On a direct hit, apply a two-second 10% slow, once per eight seconds.",
+    "value": 9,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Tide",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_09_CINDER",
+    "type": "rune",
+    "effect": "Convert 10% of direct damage to fire; no additional damage multiplier.",
+    "value": 9,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Cinder",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_09_ROOT",
+    "type": "rune",
+    "effect": "Blocking grants a shield equal to 1% maximum health, once per eight seconds.",
+    "value": 9,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Root",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_09_STORM",
+    "type": "rune",
+    "effect": "An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",
+    "value": 9,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Storm",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_09_TRAIL_BELL",
+    "type": "decoration",
+    "effect": "Mark a recent gathering node on your local map; no automated collection.",
+    "value": 9,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Trail Bell",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_09_RESCUE_CORD",
+    "type": "decoration",
+    "effect": "Assisting a downed ally creates a 3% maximum-health shield for both.",
+    "value": 9,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Rescue Cord",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_09_SURVEY_WING",
+    "type": "decoration",
+    "effect": "Display approximate distance to a player-selected waypoint.",
+    "value": 9,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Survey Wing",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_09_STEADY_GRIP",
+    "type": "decoration",
+    "effect": "Reduces incoming knockback distance by 5%, capped at 20% across gear.",
+    "value": 9,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Steady Grip",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_10_HEART",
+    "type": "gem",
+    "effect": "maximum health",
+    "value": 120,
+    "unit": "flat",
+    "unique_name": "Heart",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_10_EDGE",
+    "type": "gem",
+    "effect": "attack rating",
+    "value": 20,
+    "unit": "flat",
+    "unique_name": "Edge",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_10_VEIL",
+    "type": "gem",
+    "effect": "armor",
+    "value": 50,
+    "unit": "flat",
+    "unique_name": "Veil",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "GEM_10_LENS",
+    "type": "gem",
+    "effect": "critical chance",
+    "value": 2.0,
+    "unit": "percentage points",
+    "unique_name": "Lens",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_10_TIDE",
+    "type": "rune",
+    "effect": "On a direct hit, apply a two-second 10% slow, once per eight seconds.",
+    "value": 10,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Tide",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_10_CINDER",
+    "type": "rune",
+    "effect": "Convert 10% of direct damage to fire; no additional damage multiplier.",
+    "value": 10,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Cinder",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_10_ROOT",
+    "type": "rune",
+    "effect": "Blocking grants a shield equal to 1% maximum health, once per eight seconds.",
+    "value": 10,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Root",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "RUNE_10_STORM",
+    "type": "rune",
+    "effect": "An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",
+    "value": 10,
+    "unit": "band increases proc shield/damage magnitude by 0.2 percentage points only",
+    "unique_name": "Storm",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_10_TRAIL_BELL",
+    "type": "decoration",
+    "effect": "Mark a recent gathering node on your local map; no automated collection.",
+    "value": 10,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Trail Bell",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_10_RESCUE_CORD",
+    "type": "decoration",
+    "effect": "Assisting a downed ally creates a 3% maximum-health shield for both.",
+    "value": 10,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Rescue Cord",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_10_SURVEY_WING",
+    "type": "decoration",
+    "effect": "Display approximate distance to a player-selected waypoint.",
+    "value": 10,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Survey Wing",
+    "swappable": true,
+    "consumed_on_swap": false
+  },
+  {
+    "id": "DECO_10_STEADY_GRIP",
+    "type": "decoration",
+    "effect": "Reduces incoming knockback distance by 5%, capped at 20% across gear.",
+    "value": 10,
+    "unit": "visual material grade; utility does not stack by repeated copies",
+    "unique_name": "Steady Grip",
+    "swappable": true,
+    "consumed_on_swap": false
+  }
+]

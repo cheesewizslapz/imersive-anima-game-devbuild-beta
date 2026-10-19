@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/boss_fx/zone_weight_test.gd" id="1"]
+
+[node name="ZoneWeightTest" type="Node"]
+script = ExtResource("1")

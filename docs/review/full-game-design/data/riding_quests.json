@@ -1,0 +1,73 @@
+[
+  {
+    "id": "QRIDE01",
+    "name": "A Road Shared",
+    "level": 20,
+    "actor": "NPC322",
+    "region": "R01",
+    "prerequisites": [],
+    "main_gate": false,
+    "skill_gate": null,
+    "purpose": "Qualify for a first ground mount through care, controlled handling and a short practical delivery.",
+    "reward_flag": "ground_qualified",
+    "purchase_rule": "MOUNT_ACQUIRE_FIRST"
+  },
+  {
+    "id": "QRIDE02",
+    "name": "Steady at Speed",
+    "level": 45,
+    "actor": "NPC322",
+    "region": "R01",
+    "prerequisites": [
+      "QRIDE01"
+    ],
+    "main_gate": false,
+    "skill_gate": null,
+    "purpose": "Teach faster ground handling with a safe braking and turning route.",
+    "reward_flag": "advanced_handling_qualified",
+    "purchase_rule": "LICENSE_ADVANCED"
+  },
+  {
+    "id": "QFLY01",
+    "name": "Where the Canopy Ends",
+    "level": 65,
+    "actor": "NPC_FLIGHT01",
+    "region": "R05",
+    "prerequisites": [],
+    "main_gate": false,
+    "skill_gate": null,
+    "purpose": "Meet the people living on the islands and reach training without already owning a flyer.",
+    "reward_flag": "aerie_introduction_complete",
+    "purchase_rule": null
+  },
+  {
+    "id": "QFLY02",
+    "name": "A Willing Pair of Wings",
+    "level": 65,
+    "actor": "NPC_FLIGHT01",
+    "region": "R05",
+    "prerequisites": [
+      "QFLY01"
+    ],
+    "main_gate": false,
+    "skill_gate": null,
+    "purpose": "Learn takeoff, controlled travel, approach and safe landing on a supervised loaned mount.",
+    "reward_flag": "flight_basics_complete",
+    "purchase_rule": null
+  },
+  {
+    "id": "QFLY03",
+    "name": "Between Living Shores",
+    "level": 65,
+    "actor": "NPC_FLIGHT02",
+    "region": "R05",
+    "prerequisites": [
+      "QFLY02"
+    ],
+    "main_gate": false,
+    "skill_gate": null,
+    "purpose": "Deliver household supplies between inhabited island landings and earn first-flight purchase eligibility.",
+    "reward_flag": "flight_qualified",
+    "purchase_rule": "MOUNT_ACQUIRE_FIRST_FLIGHT"
+  }
+]

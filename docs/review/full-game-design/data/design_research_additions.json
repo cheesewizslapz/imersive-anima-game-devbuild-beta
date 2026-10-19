@@ -1,0 +1,62 @@
+[
+  {
+    "id": "REF_DESIGN_DIABLO",
+    "game": "Diablo IV",
+    "url": "https://news.blizzard.com/en-us/article/24267729/prepare-for-the-reckoning-lord-of-hatred-draws-near",
+    "checked": "2026-10-17",
+    "source_kind": "Blizzard official current feature article",
+    "lesson": "Build choices interact through skill modifiers, tags and gear; choice is more than assigning every attack a larger number.",
+    "application": "Optional class tree investments, freely changeable gear additions, explicit buff categories and three comparison builds per class.",
+    "limit": "Our level cap, class roster, names, points, auras and numbers are our design; no exact Diablo rotation, lore or seasonal rules are adopted."
+  },
+  {
+    "id": "REF_DESIGN_DRAGONWILDS",
+    "game": "RuneScape Dragonwilds",
+    "url": "https://runescapedragonwilds.help.jagex.com/hc/en-gb/articles/33785973124497-Using-Magic",
+    "checked": "2026-10-17",
+    "source_kind": "Jagex official help",
+    "lesson": "The spellbook exposes locked/unlocked spells, casting information and cooldowns; skill progression shows spell unlock levels.",
+    "application": "The skill book links every level to actions, ingredients, cooldowns, class resource costs and recipes instead of hiding the next useful milestone.",
+    "limit": "Do not add their extra combat skill tracks, rune types or exact spells to our approved roster."
+  },
+  {
+    "id": "REF_DESIGN_DRAGONWILDS_PROGRESSION",
+    "game": "RuneScape Dragonwilds",
+    "url": "https://dragonwilds.runescape.com/news/kuldras-saga-the-roadmap-update",
+    "checked": "2026-10-17",
+    "source_kind": "Jagex official May 2026 roadmap; design intent rather than proof every promised feature shipped",
+    "lesson": "Skill progression can include active work abilities and traversal challenges rather than only statistical increments.",
+    "application": "Fifty-one original general-skill field techniques provide finite, readable interactions while basic manual actions remain valid.",
+    "limit": "The roadmap is not a current implementation inventory; its Prayer system and Earth-derived material names are not adopted."
+  },
+  {
+    "id": "REF_DESIGN_WOW",
+    "game": "World of Warcraft",
+    "url": "https://worldofwarcraft.blizzard.com/en-us/news/21366970/developer-watercooler-battle-for-azeroth-class-design-overview",
+    "checked": "2026-10-17",
+    "source_kind": "Blizzard official historical class-design discussion",
+    "lesson": "Class identity includes useful tools outside core damage/healing/mitigation.",
+    "application": "Distinct auras, debuffs, movement, interrupts, recovery and work-support roles with solo benefit.",
+    "limit": "Historical philosophy is a reference, not a claim about current expansion balance or loot rates."
+  },
+  {
+    "id": "REF_DESIGN_WOW_UI",
+    "game": "World of Warcraft",
+    "url": "https://worldofwarcraft.blizzard.com/en-us/news/24235745/developer-insight-combat-for-everyone-in-midnight",
+    "checked": "2026-10-17",
+    "source_kind": "Blizzard official combat-interface discussion",
+    "lesson": "Important triggers and effects need visible understandable information; excessive subtle buffs can obscure intentional play.",
+    "application": "Explicit status source, magnitude, timer, charges and stacking caps; one selected class aura rather than many compulsory maintenance recasts.",
+    "limit": "Accessibility principles do not prove our interfaces or build choices are already fun."
+  },
+  {
+    "id": "REF_DESIGN_RUNESCAPE",
+    "game": "RuneScape",
+    "url": "https://www.runescape.com/game-guide/skills",
+    "checked": "2026-10-17",
+    "source_kind": "Jagex official skill guide",
+    "lesson": "Training associated actions earns separate skill XP and unlocks capability.",
+    "application": "Seventeen universal tracks with every level and action XP connected to materials and recipes, separate from overall class level.",
+    "limit": "The reference does not justify duplicating combat tiles, importing their exact skill roster or Earth species names."
+  }
+]

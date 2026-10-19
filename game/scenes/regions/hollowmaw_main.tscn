@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/regions/region_shell.tscn" id="1_shell"]
+[ext_resource type="Environment" path="res://world_data_hollowmaw/hollowmaw_environment.tres" id="2_env"]
+[ext_resource type="PackedScene" path="res://world_data_hollowmaw/region_hollowmaw.tscn" id="3_region"]
+[ext_resource type="PackedScene" path="res://scenes/regions/hollowmaw_content.tscn" id="4_content"]
+[ext_resource type="PackedScene" path="res://world_backdrop/backdrop_hollowmaw.tscn" id="5_backdrop"]
+
+[node name="HollowmawMain" instance=ExtResource("1_shell")]
+region_id = "hollowmaw"
+sun_yaw_offset_deg = -33.0
+metadata/region_id = "hollowmaw"
+metadata/about = "regions_assembly (Oct 11, 2026): region 4, the Hollowmaw (alien Grand Canyon), on the travel helper's region shell. World = the region's terrain and water (world_data_hollowmaw/region_hollowmaw.tscn) + its plants, creatures, travel beacon, lookout railing, natural arches and drifting rock shards (hollowmaw_content.tscn, made by tools/build_regions.gd) + the far horizon (world_backdrop/backdrop_hollowmaw.tscn). Sun from the west-south-west at 22 degrees like hollowmaw_world.tscn."
+
+[node name="WorldEnvironment" parent="Sky"]
+environment = ExtResource("2_env")
+
+[node name="Sun" parent="Sky/SunPivot"]
+light_color = Color(1, 0.93, 0.84, 1)
+directional_shadow_max_distance = 800.0
+
+[node name="DayNight" parent="Sky"]
+day_sun_color = Color(1, 0.93, 0.84, 1)
+day_sun_pitch = -22.0
+
+[node name="WorldMood" parent="Sky"]
+day_fog = Color(0.74, 0.8, 1, 1)
+day_sun_color = Color(1, 0.93, 0.84, 1)
+day_sun_energy = 1.3
+
+[node name="HollowmawRegion" parent="World" instance=ExtResource("3_region")]
+
+[node name="HollowmawContent" parent="World" instance=ExtResource("4_content")]
+
+[node name="WorldBackdrop_hollowmaw" parent="World" instance=ExtResource("5_backdrop")]

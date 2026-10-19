@@ -1,0 +1,120 @@
+[
+  {
+    "id": "GAP01",
+    "problem": "First and second underwater cities were on the wrong candidate sites",
+    "status": "closed_design",
+    "resolution": "Screenshot-selected northern lake and southern lake below western hold; stages and site bindings now point to the revised hubs.",
+    "reference": "47-Fishfolk-Hidden-Lake-Cities.md",
+    "owner_role": "ROLE_REVIEW",
+    "evidence_status": "Design inspected; gameplay not executed"
+  },
+  {
+    "id": "GAP02",
+    "problem": "Tiny ring template across all towns",
+    "status": "closed_design",
+    "resolution": "Twelve distinct street/district plans replace the template. Exact ridge, shore and terrain fit remains a measured blockout task. Chapter 50 further replaces the western lake-side hold with the screenshot-selected mountain homeland; safe housing and public bypasses exclude the dragon reserve.",
+    "reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+    "owner_role": "ROLE_LEAD",
+    "evidence_status": "Design inspected; gameplay not executed"
+  },
+  {
+    "id": "GAP03",
+    "problem": "Underwater city secret, knowledge and return route not explicit",
+    "status": "closed_design",
+    "resolution": "Personal discovery flags, invitation/skip/retry rules, public dry access, regional knowledge gates and postwar return specified.",
+    "reference": "47-Fishfolk-Hidden-Lake-Cities.md",
+    "owner_role": "ROLE_REVIEW",
+    "evidence_status": "Design inspected; gameplay not executed"
+  },
+  {
+    "id": "GAP04",
+    "problem": "Opening inn used an old local position",
+    "status": "closed_design",
+    "resolution": "Opening inn root is derived from the revised Dena service-building record rather than the superseded ring offset.",
+    "reference": "44-Opening-Adventure-Build-Handoff.md",
+    "owner_role": "ROLE_LEAD",
+    "evidence_status": "Design inspected; gameplay not executed"
+  },
+  {
+    "id": "GAP05",
+    "problem": "Concurrent makers could overwrite shared files or duplicate current dragon work",
+    "status": "closed_design",
+    "resolution": "Role ownership, isolated staging, reservation and single integration writer specified; current asset owner retains work until intake.",
+    "reference": "48-Build-Orchestration-and-Asset-Management.md",
+    "owner_role": "ROLE_ASSETS",
+    "evidence_status": "Design inspected; gameplay not executed"
+  },
+  {
+    "id": "GAP06",
+    "problem": "Existing HUD data execution, real inventory definitions and quest saves",
+    "status": "implementation_gate",
+    "resolution": "Explicit source-inspected adapters and opening acceptance cases already exist; execute and prove them in the first playable.",
+    "reference": "44-Opening-Adventure-Build-Handoff.md",
+    "owner_role": "ROLE_LEAD",
+    "evidence_status": "Design inspected; gameplay not executed",
+    "opening_design_status": "closed; chapter 55 supplies actionable contracts",
+    "opening_runtime_status": "unrun; implementation/production/terrain checks remain"
+  },
+  {
+    "id": "GAP07",
+    "problem": "Every rare dialogue/party interruption is not fully scripted",
+    "status": "closed_design",
+    "resolution": "All 113 quests have explicit seven-state recovery and presentation contracts. Existing spoken lines remain; neutral topic menus handle incidental unvoiced states. Bespoke performance/localization is production polish.",
+    "reference": "57-Consolidated-World-and-Production-Design.md",
+    "owner_role": "ROLE_REVIEW",
+    "evidence_status": "Design inspected; gameplay not executed",
+    "opening_design_status": "closed; chapter 55 supplies actionable contracts",
+    "opening_runtime_status": "unrun; implementation/production/terrain checks remain"
+  },
+  {
+    "id": "GAP08",
+    "problem": "Exact attack, camera, spawn and animation staging",
+    "status": "blockout_gate",
+    "resolution": "Use existing attack timelines and scene contracts; prove each encounter at gameplay camera distance before choreography polish.",
+    "reference": "30-Cinematic-Blocking-and-Playable-Scenes.md",
+    "owner_role": "ROLE_LEAD",
+    "evidence_status": "Design inspected; gameplay not executed",
+    "opening_design_status": "closed; chapter 55 supplies actionable contracts",
+    "opening_runtime_status": "unrun; implementation/production/terrain checks remain"
+  },
+  {
+    "id": "GAP09",
+    "problem": "Models, animation, materials, sound and visual approval",
+    "status": "production_gate",
+    "resolution": "Requirements are cataloged but not accepted source assets. Prove representative deliveries before batches; track every file and runtime evidence.",
+    "reference": "48-Build-Orchestration-and-Asset-Management.md",
+    "owner_role": "ROLE_ASSETS",
+    "evidence_status": "Design inspected; gameplay not executed",
+    "opening_design_status": "closed; chapter 55 supplies actionable contracts",
+    "opening_runtime_status": "unrun; implementation/production/terrain checks remain"
+  },
+  {
+    "id": "GAP10",
+    "problem": "Solo balance, economy pace, class viability and hardware performance",
+    "status": "playtest_gate",
+    "resolution": "Numbers remain starting values. Record clear times, deaths, resource use, income/spend, FPS/frame-time and regression evidence; adjust in one revision queue.",
+    "reference": "12-Engineering-and-Playtest-Acceptance.md",
+    "owner_role": "ROLE_QA",
+    "evidence_status": "Design inspected; gameplay not executed"
+  },
+  {
+    "id": "GAP11",
+    "problem": "Terrain coverage mistaken for finished world placement",
+    "status": "blockout_gate",
+    "resolution": "Every planning cell has a role, but final paths, doors, water/depth and sightlines need actual survey. Empty breathing space is intentional where habitat/travel warrants it.",
+    "reference": "05-World-and-Map-Placement.md",
+    "owner_role": "ROLE_LEAD",
+    "evidence_status": "Design inspected; gameplay not executed",
+    "opening_design_status": "closed; chapter 55 supplies actionable contracts",
+    "opening_runtime_status": "unrun; implementation/production/terrain checks remain"
+  },
+  {
+    "id": "GAP12",
+    "problem": "Scope and completion claims drifted",
+    "status": "closed_design",
+    "resolution": "Design-reviewed, source-delivered, integrated, runtime-tested and player-accepted are separate states. Never promote a generated catalog to a beta claim.",
+    "reference": "49-Design-Readiness-and-Gap-Ledger.md",
+    "owner_role": "ROLE_REVIEW",
+    "evidence_status": "Design inspected; gameplay not executed"
+  }
+]

@@ -1,0 +1,1247 @@
+[
+ {
+  "file": "pet_scalepup.glb",
+  "kind": "creature",
+  "role": "pet",
+  "what": "Little lizard-dog: jade scales, pink frill collar, coral back spines, amber reptile eyes, two small glowing forehead eyes, glowing flank spots.",
+  "size_m": [
+   0.26,
+   0.67,
+   0.51
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 4918,
+  "animations": [
+   "idle-loop",
+   "run-loop",
+   "sleep-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "run",
+   "sleep",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 3.333,
+   "run-loop": 0.567,
+   "sleep-loop": 3,
+   "walk-loop": 1.067
+  },
+  "walk_speed": 0.3,
+  "run_speed": 1.0,
+  "habitat": "hub_interior",
+  "group_size": [
+   1,
+   1
+  ],
+  "pivot": "base_centre",
+  "place": [
+   {
+    "at": [
+     8.0,
+     8.5,
+     0.0
+    ],
+    "rot_z": 200,
+    "note": "suggested: dozes by the workbench under the loft"
+   }
+  ],
+  "tags": {
+   "pet_scalepup_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2
+   }
+  },
+  "joints": 48,
+  "materials": 11,
+  "notes": "Base: Quaternius Ultimate Animated Animals ShibaInu (CC0). sleep-loop = lying on its side, eyes shut (lid bones), slow breathing; idle-loop has a blink."
+ },
+ {
+  "file": "pet_mossmuff.glb",
+  "kind": "creature",
+  "role": "pet",
+  "what": "Round fluffy six-legged puffball: lilac fur locks, cream face, big pink eyes plus two small glowing eyes, glowing teal antennae, puff tail.",
+  "size_m": [
+   0.47,
+   0.55,
+   0.57
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 6332,
+  "animations": [
+   "idle-loop",
+   "sleep-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "sleep",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 3,
+   "sleep-loop": 4,
+   "walk-loop": 0.8
+  },
+  "walk_speed": 0.41,
+  "run_speed": null,
+  "habitat": "hub_interior",
+  "group_size": [
+   1,
+   1
+  ],
+  "pivot": "base_centre",
+  "place": [
+   {
+    "at": [
+     -9.0,
+     10.5,
+     4.0
+    ],
+    "rot_z": 160,
+    "note": "suggested: sleeps on the loft lounge rug"
+   }
+  ],
+  "tags": {
+   "pet_mossmuff_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2
+   }
+  },
+  "joints": 15,
+  "materials": 10,
+  "notes": "Fully procedural rig (6 legs, 2-bone antennae, tail, eyelids). Tripod gait. sleep-loop = flopped down, legs tucked, eyes shut."
+ },
+ {
+  "file": "pet_finnub.glb",
+  "kind": "creature",
+  "role": "pet",
+  "what": "Small floating finned blob-cat: coral teardrop body, cat ears, big blue eyes and a glowing third eye, cyan fins, long tail with fan fin, glowing freckles.",
+  "size_m": [
+   0.53,
+   0.81,
+   0.69
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 4210,
+  "animations": [
+   "idle-loop",
+   "sleep-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "sleep",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 3,
+   "sleep-loop": 4,
+   "walk-loop": 1
+  },
+  "walk_speed": 0.6,
+  "run_speed": null,
+  "habitat": "hub_interior",
+  "group_size": [
+   1,
+   1
+  ],
+  "pivot": "base_centre",
+  "place": [
+   {
+    "at": [
+     -2.5,
+     2.5,
+     0.0
+    ],
+    "rot_z": 30,
+    "note": "suggested: hovers near the pit and terminal"
+   }
+  ],
+  "tags": {
+   "pet_finnub_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2
+   }
+  },
+  "joints": 13,
+  "materials": 11,
+  "notes": "Procedural. Hovers: body bottom ~0.32 m above its origin (origin = floor point under it). walk-loop = swimming through the air; sleep-loop settles on the floor with the tail curled."
+ },
+ {
+  "file": "bot_sweeper.glb",
+  "kind": "creature",
+  "role": "bot",
+  "what": "Small round floor sweeper: worn teal-grey dome, rust-orange bumper, dark visor with two glowing teal eyes, violet antenna light, spinning side brush.",
+  "size_m": [
+   0.55,
+   0.56,
+   0.48
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 4152,
+  "animations": [
+   "happy-loop",
+   "idle-loop",
+   "move-loop"
+  ],
+  "godot_animation_names": [
+   "happy",
+   "idle",
+   "move"
+  ],
+  "anim_lengths_s": {
+   "happy-loop": 1.333,
+   "idle-loop": 3,
+   "move-loop": 1
+  },
+  "walk_speed": 0.4,
+  "run_speed": null,
+  "habitat": "hub_interior",
+  "group_size": [
+   1,
+   2
+  ],
+  "pivot": "base_centre",
+  "place": [
+   {
+    "at": [
+     -9.0,
+     10.0,
+     0.0
+    ],
+    "rot_z": 180,
+    "note": "suggested: cleaner-bot dock (x -10..-6 under the loft)"
+   }
+  ],
+  "tags": {
+   "brush": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 0
+   },
+   "bot_sweeper_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2
+   }
+  },
+  "joints": 6,
+  "materials": 10,
+  "notes": "Rigged. The side brush is a separate child object named `brush` (on bone brush_spin): spin it in Godot with brush.rotate_object_local(Vector3.UP, speed*delta) when not playing move-loop (move-loop already spins it). happy-loop = little hop-and-wiggle."
+ },
+ {
+  "file": "bot_mopper.glb",
+  "kind": "creature",
+  "role": "bot",
+  "what": "Tall gangly mop robot: unicycle ball wheel, bucket body with glowing water window, telescopic spine, big round head with ONE big expressive eye and a brow plate, long thin arms holding a string mop.",
+  "size_m": [
+   0.56,
+   0.79,
+   1.64
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 7354,
+  "animations": [
+   "idle-loop",
+   "move-loop",
+   "wave-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "move",
+   "wave"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 4,
+   "move-loop": 1.333,
+   "wave-loop": 2
+  },
+  "walk_speed": 0.52,
+  "run_speed": null,
+  "habitat": "hub_interior",
+  "group_size": [
+   1,
+   1
+  ],
+  "pivot": "base_centre",
+  "place": [
+   {
+    "at": [
+     -7.0,
+     10.5,
+     0.0
+    ],
+    "rot_z": 180,
+    "note": "suggested: cleaner-bot dock"
+   }
+  ],
+  "tags": {
+   "bot_mopper_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2
+   }
+  },
+  "joints": 18,
+  "materials": 13,
+  "notes": "Rigged (18 bones). move-loop = mopping while rolling; the wheel turns once per loop, matching 0.52 m/s. Hands follow the mop handle (IK baked). wave-loop = waves with the free hand. idle-loop blinks and looks around (pupil bone)."
+ },
+ {
+  "file": "night_skitterling.glb",
+  "kind": "creature",
+  "role": "night_critter",
+  "what": "Cross-dimension spider-thing: dark indigo body, violet glowing rune spots, eight long legs with glowing tips, a cluster of eight glowing teal eyes, pale fangs.",
+  "size_m": [
+   0.43,
+   0.43,
+   0.19
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 4116,
+  "animations": [
+   "idle-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 3,
+   "walk-loop": 0.8
+  },
+  "walk_speed": 0.5,
+  "run_speed": null,
+  "habitat": "night_only",
+  "group_size": [
+   3,
+   8
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "night_skitterling_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 1.5
+   }
+  },
+  "joints": 19,
+  "materials": 6,
+  "notes": "Procedural. Background creature: scuttles along the clearing edge / jungle floor at night. Glows read in the dark."
+ },
+ {
+  "file": "night_lanternmite.glb",
+  "kind": "creature",
+  "role": "night_critter",
+  "what": "Tick-like crawler with a big glowing violet lantern abdomen, two glowing teal eyes on stalks plus four small eyes, six legs.",
+  "size_m": [
+   0.31,
+   0.33,
+   0.2
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 3324,
+  "animations": [
+   "idle-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 3,
+   "walk-loop": 0.8
+  },
+  "walk_speed": 0.31,
+  "run_speed": null,
+  "habitat": "night_only",
+  "group_size": [
+   2,
+   6
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "night_lanternmite_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 1.5
+   }
+  },
+  "joints": 17,
+  "materials": 7,
+  "notes": "Procedural. Lantern pulses (bone scale) in idle-loop."
+ },
+ {
+  "file": "night_veilcrawler.glb",
+  "kind": "creature",
+  "role": "night_critter",
+  "what": "Centipede-like veil crawler: nine dark segments with glowing teal back dots and violet side spots, 16 legs, six violet eyes, long antennae and glowing tail cerci.",
+  "size_m": [
+   0.26,
+   0.81,
+   0.09
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 6032,
+  "animations": [
+   "idle-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 3,
+   "walk-loop": 1
+  },
+  "walk_speed": 0.16,
+  "run_speed": null,
+  "habitat": "night_only",
+  "group_size": [
+   1,
+   4
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "night_veilcrawler_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 1.5
+   }
+  },
+  "joints": 46,
+  "materials": 6,
+  "notes": "Procedural, 46 bones (segment chain + 16 two-bone legs). Body ripples in walk-loop."
+ },
+ {
+  "file": "critter_beetlecrab.glb",
+  "kind": "creature",
+  "role": "critter",
+  "what": "Beetle-crab: domed teal shell with coral rim, a curved beetle horn, lime glow spots, coral pincers, eye stalks.",
+  "size_m": [
+   0.37,
+   0.42,
+   0.23
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 3892,
+  "animations": [
+   "idle-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 2.4,
+   "walk-loop": 0.8
+  },
+  "walk_speed": 0.27,
+  "run_speed": null,
+  "habitat": "clearing",
+  "group_size": [
+   2,
+   5
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "critter_beetlecrab_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2
+   }
+  },
+  "joints": 22,
+  "materials": 10,
+  "notes": "Procedural. idle-loop snaps the claws."
+ },
+ {
+  "file": "critter_glowcap.glb",
+  "kind": "creature",
+  "role": "critter",
+  "what": "Hopping mushroom critter: hot-pink cap with glowing cyan spots and two glowing sprouts, cream stem body, sleepy eyes.",
+  "size_m": [
+   0.35,
+   0.35,
+   0.49
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 2296,
+  "animations": [
+   "dance-loop",
+   "idle-loop",
+   "jump",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "dance",
+   "idle",
+   "jump",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "dance-loop": 0.667,
+   "idle-loop": 2,
+   "jump": 0.433,
+   "walk-loop": 0.433
+  },
+  "walk_speed": 0.55,
+  "run_speed": null,
+  "habitat": "jungle",
+  "group_size": [
+   3,
+   7
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "critter_glowcap_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2
+   }
+  },
+  "joints": 4,
+  "materials": 6,
+  "notes": "Base: Quaternius Ultimate Monsters Blob Mushnub (CC0), atlas converted to flat colours. walk-loop is a hop. Extras: dance-loop, jump (one-shot)."
+ },
+ {
+  "file": "critter_spikepuff.glb",
+  "kind": "creature",
+  "role": "critter",
+  "what": "Hopping violet puffball covered in glowing cyan quills, lilac belly, big eyes and a small glowing third eye.",
+  "size_m": [
+   0.3,
+   0.36,
+   0.36
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 5088,
+  "animations": [
+   "dance-loop",
+   "idle-loop",
+   "jump",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "dance",
+   "idle",
+   "jump",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "dance-loop": 0.667,
+   "idle-loop": 2,
+   "jump": 0.433,
+   "walk-loop": 0.433
+  },
+  "walk_speed": 0.5,
+  "run_speed": null,
+  "habitat": "clearing",
+  "group_size": [
+   2,
+   4
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "critter_spikepuff_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2
+   }
+  },
+  "joints": 4,
+  "materials": 6,
+  "notes": "Base: Quaternius Ultimate Monsters Blob GreenSpikyBlob (CC0). walk-loop is a hop. Extras: dance-loop, jump."
+ },
+ {
+  "file": "beast_twintail.glb",
+  "kind": "creature",
+  "role": "beast",
+  "what": "Sky-blue twin-tailed fox-like beast with indigo stripes and socks, glowing magenta ear and tail tips, a glowing third eye.",
+  "size_m": [
+   0.48,
+   1.28,
+   0.62
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 3172,
+  "animations": [
+   "idle-loop",
+   "run-loop",
+   "sniff-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "run",
+   "sniff",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 3.333,
+   "run-loop": 0.567,
+   "sniff-loop": 4,
+   "walk-loop": 1.067
+  },
+  "walk_speed": 0.59,
+  "run_speed": 2.0,
+  "habitat": "jungle",
+  "group_size": [
+   1,
+   3
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "beast_twintail_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2
+   }
+  },
+  "joints": 51,
+  "materials": 6,
+  "notes": "Base: Quaternius Ultimate Animated Animals Fox (CC0). Second tail copied from the first. Extra: sniff-loop."
+ },
+ {
+  "file": "beast_lumadeer.glb",
+  "kind": "creature",
+  "role": "beast",
+  "what": "Alien grazer: violet coat with rows of glowing fawn spots, glowing cyan crystal antlers, gold-ringed eyes plus a second small glowing pair, pink tail plume.",
+  "size_m": [
+   0.53,
+   1.7,
+   1.81
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 5186,
+  "animations": [
+   "eat-loop",
+   "idle-loop",
+   "run-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "eat",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "eat-loop": 6,
+   "idle-loop": 3.333,
+   "run-loop": 0.533,
+   "walk-loop": 1.167
+  },
+  "walk_speed": 0.9,
+  "run_speed": 4.5,
+  "habitat": "clearing",
+  "group_size": [
+   3,
+   8
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "beast_lumadeer_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 48,
+  "materials": 12,
+  "notes": "Base: Quaternius Ultimate Animated Animals Deer (CC0). eat-loop = grazing. Blinks in idle-loop."
+ },
+ {
+  "file": "beast_stiltneck.glb",
+  "kind": "creature",
+  "role": "beast",
+  "what": "Tall long-necked grazer: coral wool with magenta tiger stripes, a mane of teal and dark fronds, glowing yellow neck dots, whisker antennae with glowing bulbs, three eyes per side, leaf-frond tail.",
+  "size_m": [
+   0.7,
+   2.38,
+   2.59
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 6356,
+  "animations": [
+   "eat-loop",
+   "idle-loop",
+   "run-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "eat",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "eat-loop": 7.5,
+   "idle-loop": 4.133,
+   "run-loop": 0.667,
+   "walk-loop": 1.433
+  },
+  "walk_speed": 0.94,
+  "run_speed": 5.0,
+  "habitat": "clearing",
+  "group_size": [
+   2,
+   5
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "beast_stiltneck_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 46,
+  "materials": 12,
+  "notes": "Base: Quaternius Ultimate Animated Animals Alpaca (CC0). eat-loop = grazing."
+ },
+ {
+  "file": "beast_frillrunner.glb",
+  "kind": "creature",
+  "role": "beast",
+  "what": "Lizard-like jungle runner: teal skin, lime belly, a big magenta neck frill with violet ribs, yellow head crests, four eyes, glowing back stripes, tail plume.",
+  "size_m": [
+   0.65,
+   3.0,
+   1.44
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 3582,
+  "animations": [
+   "idle-loop",
+   "run-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "run",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 2.5,
+   "run-loop": 0.542,
+   "walk-loop": 2.417
+  },
+  "walk_speed": 1.5,
+  "run_speed": 4.0,
+  "habitat": "jungle",
+  "group_size": [
+   2,
+   4
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "beast_frillrunner_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 37,
+  "materials": 10,
+  "notes": "Base: Quaternius Animated Dinosaurs Velociraptor (CC0), animations resampled to quaternion keys."
+ },
+ {
+  "file": "beast_crystalhorn.glb",
+  "kind": "creature",
+  "role": "beast",
+  "what": "Heavy horned grazer: slate-blue hide with pale stripes, glowing pink crystal clusters along the back, crystal-tipped horns, four eyes, glowing lime frill spots.",
+  "size_m": [
+   1.3,
+   4.88,
+   2.3
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 5348,
+  "animations": [
+   "idle-loop",
+   "run-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "run",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 2.542,
+   "run-loop": 0.792,
+   "walk-loop": 2.917
+  },
+  "walk_speed": 0.79,
+  "run_speed": 3.5,
+  "habitat": "clearing",
+  "group_size": [
+   2,
+   5
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "beast_crystalhorn_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 39,
+  "materials": 10,
+  "notes": "Base: Quaternius Animated Dinosaurs Triceratops (CC0)."
+ },
+ {
+  "file": "giant_mossback.glb",
+  "kind": "creature",
+  "role": "giant",
+  "what": "Gentle giant: long-necked periwinkle beast whose back is a moss garden with glowing mushrooms, ferns, moss tufts and three small trees; moss strands hang from its belly; four eyes; glowing neck dots.",
+  "size_m": [
+   5.0,
+   16.65,
+   7.71
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 9836,
+  "animations": [
+   "idle-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 4.25,
+   "walk-loop": 5.208
+  },
+  "walk_speed": 1.19,
+  "run_speed": null,
+  "habitat": "jungle",
+  "group_size": [
+   1,
+   1
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "giant_mossback_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 4
+   }
+  },
+  "joints": 39,
+  "materials": 16,
+  "notes": "Base: Quaternius Animated Dinosaurs Apatosaurus (CC0); the neck is raised in every animation (rest pose keeps it level), ~7.7 m tall walking. Roams the jungle ring outside the clearing; ~19.5 m nose to tail at rest, so keep it on wide paths or beyond the trees."
+ },
+ {
+  "file": "flyer_driftjelly.glb",
+  "kind": "creature",
+  "role": "flyer",
+  "what": "Floating sky jellyfish: pink scalloped bell with glowing cyan rim dots and bulbs, violet glowing core, eight long glowing cyan tentacles, four frilly oral arms.",
+  "size_m": [
+   1.24,
+   1.27,
+   2.05
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 6080,
+  "animations": [
+   "idle-loop",
+   "swim-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "swim"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 4,
+   "swim-loop": 2
+  },
+  "walk_speed": 0.5,
+  "run_speed": null,
+  "habitat": "sky",
+  "group_size": [
+   3,
+   10
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "flyer_driftjelly_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2
+   }
+  },
+  "joints": 46,
+  "materials": 6,
+  "notes": "Procedural (46 bones). swim-loop = bell pulse (it bobs up), idle-loop = slow drift. Origin = lowest tentacle tip at rest; bell centre ~1.8 m above it."
+ },
+ {
+  "file": "flyer_skyray.glb",
+  "kind": "creature",
+  "role": "flyer",
+  "what": "Manta-like sky ray, 3 m wingspan: bright blue back with arcs of glowing dots, pale belly, magenta wing tips and head lobes, four yellow eyes, long tail with a glowing diamond tip.",
+  "size_m": [
+   2.99,
+   2.83,
+   0.32
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 4410,
+  "animations": [
+   "idle-loop",
+   "swim-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "swim"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 4,
+   "swim-loop": 1.6
+  },
+  "walk_speed": 3.0,
+  "run_speed": null,
+  "habitat": "sky",
+  "group_size": [
+   1,
+   3
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "flyer_skyray_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 12,
+  "materials": 7,
+  "notes": "Procedural. swim-loop = flapping flight, idle-loop = gliding with gentle wing ripples."
+ },
+ {
+  "file": "flyer_quillwing.glb",
+  "kind": "creature",
+  "role": "flyer",
+  "what": "Four-winged bird-like glider: magenta body, cyan/violet scalloped wings with white tip feathers, glowing crest quills, two long streamers with glowing tips.",
+  "size_m": [
+   1.87,
+   1.51,
+   0.42
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 3092,
+  "animations": [
+   "idle-loop",
+   "swim-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "swim"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 3,
+   "swim-loop": 1
+  },
+  "walk_speed": 5.0,
+  "run_speed": null,
+  "habitat": "sky",
+  "group_size": [
+   3,
+   8
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "flyer_quillwing_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2
+   }
+  },
+  "joints": 14,
+  "materials": 10,
+  "notes": "Procedural. swim-loop = flapping flight, idle-loop = gliding."
+ },
+ {
+  "file": "npc_veyla.glb",
+  "kind": "creature",
+  "role": "npc",
+  "what": "Tall alien scholar (~2.15 m): pale-blue skin, long swept-back head with three eyes and violet ear frills, glowing teal head markings; violet long coat with gold cuffs, dark mantle, gold sash, satchel.",
+  "size_m": [
+   0.81,
+   0.77,
+   2.13
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 8362,
+  "animations": [
+   "idle-loop",
+   "sit-loop",
+   "talk-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "sit",
+   "talk",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 2.5,
+   "sit-loop": 1.667,
+   "talk-loop": 2.933,
+   "walk-loop": 1.333
+  },
+  "walk_speed": 1.1,
+  "run_speed": null,
+  "habitat": "settlement",
+  "group_size": [
+   1,
+   1
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "npc_veyla_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 65,
+  "materials": 12,
+  "notes": "Body: Quaternius Universal Animation Library mannequin (CC0), decimated; clothes are inflated copies of body regions (they bend with the body). Could visit the hub. sit-loop also included."
+ },
+ {
+  "file": "npc_kesh.glb",
+  "kind": "creature",
+  "role": "npc",
+  "what": "Scout/explorer (~1.9 m with crest): jade spotted skin, red fin crest, gill frills, four eyes, goggles; orange vest, yellow scarf, belt with pouches, boots, big backpack with a glowing antenna, short finned tail.",
+  "size_m": [
+   0.71,
+   0.83,
+   1.83
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 8362,
+  "animations": [
+   "idle-loop",
+   "sit-loop",
+   "talk-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "sit",
+   "talk",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 2.5,
+   "sit-loop": 1.667,
+   "talk-loop": 2.933,
+   "walk-loop": 1.333
+  },
+  "walk_speed": 0.92,
+  "run_speed": null,
+  "habitat": "settlement",
+  "group_size": [
+   1,
+   1
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "npc_kesh_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 65,
+  "materials": 17,
+  "notes": "UAL mannequin body. sit-loop also included."
+ },
+ {
+  "file": "npc_ommo.glb",
+  "kind": "creature",
+  "role": "npc",
+  "what": "Travelling trader (~1.85 m): magenta skin, wide hammer head with eyes at the ends and a small crown eye; teal tunic, yellow sash, plum flared trousers, arm wraps, tall backpack frame loaded with crates, a rug, pots and a glowing violet lantern.",
+  "size_m": [
+   0.74,
+   0.89,
+   1.86
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 8681,
+  "animations": [
+   "idle-loop",
+   "sit-loop",
+   "talk-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "sit",
+   "talk",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 2.5,
+   "sit-loop": 1.667,
+   "talk-loop": 2.933,
+   "walk-loop": 1.333
+  },
+  "walk_speed": 0.97,
+  "run_speed": null,
+  "habitat": "settlement",
+  "group_size": [
+   1,
+   1
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "npc_ommo_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 65,
+  "materials": 15,
+  "notes": "UAL mannequin body. sit-loop also included. A good hub visitor (trader)."
+ },
+ {
+  "file": "npc_mossel_elder.glb",
+  "kind": "creature",
+  "role": "npc",
+  "what": "Mushroom elder (~1.35 m): lavender skin, big teal cap with glowing spots, moss beard and moss shawl, carries a mushroom mallet, glowing lantern on the belt.",
+  "size_m": [
+   1.3,
+   0.8,
+   1.33
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 8956,
+  "animations": [
+   "idle-loop",
+   "run-loop",
+   "talk-loop",
+   "walk-loop",
+   "wave-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "run",
+   "talk",
+   "walk",
+   "wave"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 1,
+   "run-loop": 0.567,
+   "talk-loop": 1.667,
+   "walk-loop": 1,
+   "wave-loop": 1.667
+  },
+  "walk_speed": 0.9,
+  "run_speed": 2.5,
+  "habitat": "settlement",
+  "group_size": [
+   1,
+   1
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "npc_mossel_elder_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 43,
+  "materials": 9,
+  "notes": "Base: Quaternius Ultimate Monsters Big MushroomKing (CC0), atlas converted to flat colours. talk-loop = nodding (kit 'Yes'). wave-loop waves the mallet hand."
+ },
+ {
+  "file": "npc_pipwa.glb",
+  "kind": "creature",
+  "role": "npc",
+  "what": "Frog-folk gardener (~1.3 m with hat): lime skin with cream belly and spots, broad leaf hat, two small glowing brow eyes, glowing back spots, satchel with seedlings.",
+  "size_m": [
+   1.49,
+   0.78,
+   1.26
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top, measured in the first frame of idle-loop",
+  "tris": 7082,
+  "animations": [
+   "idle-loop",
+   "run-loop",
+   "talk-loop",
+   "walk-loop",
+   "wave-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "run",
+   "talk",
+   "walk",
+   "wave"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 1,
+   "run-loop": 0.567,
+   "talk-loop": 1.667,
+   "walk-loop": 1,
+   "wave-loop": 1.667
+  },
+  "walk_speed": 1.07,
+  "run_speed": 2.5,
+  "habitat": "settlement",
+  "group_size": [
+   1,
+   1
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "npc_pipwa_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 43,
+  "materials": 12,
+  "notes": "Base: Quaternius Ultimate Monsters Big Frog (CC0). talk-loop = nodding. Could visit the hub (brings plants)."
+ }
+]

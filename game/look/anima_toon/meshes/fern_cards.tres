@@ -1,0 +1,12 @@
+[gd_resource type="ArrayMesh" format=4]
+
+[resource]
+_surfaces = [{
+"aabb": AABB(-0.45, 0, -0.45, 0.9, 1.2, 0.9),
+"attribute_data": PackedByteArray("AAAAAAAAgD8AAIA/AACAPwAAgD8AAAAAAAAAAAAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAgD8AAAAAAAAAAAAAgD8AAIA/AAAAAAAAAAAAAAAA"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("ZmbmvgAAAIAAAACAZmbmPgAAAAAAAAAAZmbmPpqZmT8AAAAAZmbmvgAAAIAAAACAZmbmPpqZmT8AAAAAZmbmvpqZmT8AAAAAWiX+owAAAIBmZua+WiX+IwAAAABmZuY+WiX+I5qZmT9mZuY+WiX+owAAAIBmZua+WiX+I5qZmT9mZuY+WiX+o5qZmT9mZua+/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCAAAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/")
+}]

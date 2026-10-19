@@ -1,0 +1,3769 @@
+{
+  "created_utc": "2026-10-18T21:24:11.661574+00:00",
+  "design_revision": "2026-10-18-consolidated-v1",
+  "terrain_revision": "terrain-fit-installed-2026-10-18-v1",
+  "catalogue_items": 16732,
+  "scope": "Complete saved design/documentation, current review viewers, scripts, canonical data and saved evidence. Asset binaries, game project and player saves remain in their original local paths.",
+  "exclusions": "Regenerable installed geometry raw dumps and numpy caches, historical zip archives, Python/import caches and this handoff output directory. The installed terrain export manifest is included so a later local run can verify/regenerate the dump.",
+  "files": [
+    {
+      "path": "00-START-HERE.md",
+      "bytes": 6117,
+      "sha256": "fb14f3a504af6f503c72658c07eeac4affd78f954cb1931633c3a1f60ab332b9"
+    },
+    {
+      "path": "01-Game-Rules.md",
+      "bytes": 26599,
+      "sha256": "79b81ca2b1d444c65cb7ebd46bd1a56e7186ec3779d13fce898debe4e6b723db"
+    },
+    {
+      "path": "02-Skills-and-Progression.md",
+      "bytes": 3641,
+      "sha256": "0145807b5a57bd9e2b7c7082e541cc0c954d3d82fee9835fd0d1a6a026d55da5"
+    },
+    {
+      "path": "03-Items-Crafting-and-Economy.md",
+      "bytes": 5671,
+      "sha256": "02fd4a12c2783f859f1f808ac5dc1ff9585778489e73c8a3e26acec81b63cda1"
+    },
+    {
+      "path": "04-Classes-and-Abilities.md",
+      "bytes": 35830,
+      "sha256": "ece8dff6d165b598442eec9cbfd36698ae6e0a8ebcc64b9b0df5ce0ee6c6b033"
+    },
+    {
+      "path": "05-World-and-Map-Placement.md",
+      "bytes": 6101,
+      "sha256": "2527aafc74312a198eb2f878ffa88b7fcbef5993fa02200a9d134e1ad7be45ed"
+    },
+    {
+      "path": "06-Peoples-NPCs-and-Dialogue.md",
+      "bytes": 29820,
+      "sha256": "8d8f25cf7dc4b34389d10256677f5bee6e0fdb669439c8d406e1c9f9602ea1a7"
+    },
+    {
+      "path": "07-Creatures-and-Companions.md",
+      "bytes": 7219,
+      "sha256": "a698fdc1d0e7ec51dbcb72521cfc53080288b356ebbe914a4204934b24fdf335"
+    },
+    {
+      "path": "08-Campaign-and-Side-Quests.md",
+      "bytes": 34368,
+      "sha256": "aeed7a926e5214cc98b4d8fa3fa2180e82c8aa256af3ae59003b7e0b6ccc4d53"
+    },
+    {
+      "path": "09-Encounters-and-Loot.md",
+      "bytes": 10761,
+      "sha256": "5575f5d3a34d268538aaf48bae0180d2ec61b19a9517ec8304220f4275fe9178"
+    },
+    {
+      "path": "10-Research-and-Design-Choices.md",
+      "bytes": 8732,
+      "sha256": "0624a0a0b4646c3958d7b8e2943042d244932d7814cf4482579ef99fa3659dc7"
+    },
+    {
+      "path": "11-Interface-Art-Audio-and-Cinematics.md",
+      "bytes": 19979,
+      "sha256": "28dfe2ccb8cef0911118777edbb146db121456fc4e9ce82d88bb8b8e3e8f50ec"
+    },
+    {
+      "path": "12-Engineering-and-Playtest-Acceptance.md",
+      "bytes": 7668,
+      "sha256": "5efee2e592a55e22addbaa5f8e46abbd569569233831ff59f30d7ab39041b8a7"
+    },
+    {
+      "path": "13-Remaining-Systems-and-Content-Rules.md",
+      "bytes": 15994,
+      "sha256": "bc65529aaf15a8bfb9609a8d2d17dd6bd0fb682f11a5940e3ccbcfdaaed0e400"
+    },
+    {
+      "path": "14-Vendors-Factions-and-Services.md",
+      "bytes": 5193,
+      "sha256": "0e5d9b506360a7fb983bd0d004c3cea9204621928f58cddbde048ecfc613a1df"
+    },
+    {
+      "path": "15-Quest-Conversations-and-Ambient-Life.md",
+      "bytes": 46196,
+      "sha256": "38c2e8731fc90031a52fdac444c3c5423f4e84fc50281a88e06eca7eac122d1b"
+    },
+    {
+      "path": "16-Lore-Continuity-and-Knowledge.md",
+      "bytes": 12424,
+      "sha256": "fc0a5da770fa445c4d63c1a1dd7c70b7d56cf7cd460002d45cebce1d838dd7e9"
+    },
+    {
+      "path": "17-Launch-Scope-and-Implementation-Order.md",
+      "bytes": 7367,
+      "sha256": "13bf1d2562d3180a235bafb02a230005a38bc913f371929a9f909c9319403a07"
+    },
+    {
+      "path": "18-Dungeon-Rooms-and-Attack-Timelines.md",
+      "bytes": 12222,
+      "sha256": "46f074e8a65b8c944375efc265938c12bfc3ea176299d2b4576f96e07bbc87fd"
+    },
+    {
+      "path": "19-Mother-Sentinel-and-Living-Items.md",
+      "bytes": 9263,
+      "sha256": "e3a785a9b77d09545018d9db2aba22098cd0613bf743f3aa345eff04a80650e1"
+    },
+    {
+      "path": "20-World-Activities-and-Pacing.md",
+      "bytes": 13704,
+      "sha256": "5f0a9548c6d692769c4b85cb41c7c0e4c1584dcfd8be5c8f5b2eb691560f120e"
+    },
+    {
+      "path": "21-Resource-and-Habitat-Placement.md",
+      "bytes": 5705,
+      "sha256": "58e16132def31ab1ca273e023fd23da73ec1ea4802fec91bd7bfcd8421b17017"
+    },
+    {
+      "path": "22-Material-Uses-and-Service-Economy.md",
+      "bytes": 2492,
+      "sha256": "a71384a4c7ce3b2a7bf0a29f05aadd74be01e92c1d768c9853d0f6bdff5d5cfd"
+    },
+    {
+      "path": "23-Reveals-and-Finale-Script.md",
+      "bytes": 13814,
+      "sha256": "d067c4d1351b6dab1b04a1571ddadd66bb83a0fa36ae59aae1a09bd092f08118"
+    },
+    {
+      "path": "24-Conversation-State-and-Care.md",
+      "bytes": 9572,
+      "sha256": "c0757986e6906482be0b12060cce4a8e0ae33fecbce2e44bcce9e5ae855c3155"
+    },
+    {
+      "path": "25-Equipment-and-Companion-Details.md",
+      "bytes": 8045,
+      "sha256": "c3ce09695247fbb2b3d309287028182650108d7850964df00124ee9292d9a4f1"
+    },
+    {
+      "path": "26-Travel-Services-and-Ownership.md",
+      "bytes": 3906,
+      "sha256": "66ceb4ccbd187e10401358585985434edc698f47eb64e56d45e15e02cd11bb29"
+    },
+    {
+      "path": "27-Tree-Island-Circulation-and-Feeder-Proposal.md",
+      "bytes": 4428,
+      "sha256": "a1004a67e7f35fd6a8287e3d5c10907f3ef8dfc5bb3fbb32821aae0feef17d4a"
+    },
+    {
+      "path": "28-Settlements-and-Service-Blockouts.md",
+      "bytes": 6555,
+      "sha256": "e6ce5bd3c05950272a0b772c24fca5e175889d7dfdf516147ef7cb29d635821d"
+    },
+    {
+      "path": "29-Shops-and-Player-Trade.md",
+      "bytes": 6285,
+      "sha256": "1f1f1d448a3e376c94ad5814c2b976759e88fe869a30f04b3e5fed701c95a48e"
+    },
+    {
+      "path": "30-Cinematic-Blocking-and-Playable-Scenes.md",
+      "bytes": 13244,
+      "sha256": "c834a61fd8faf010a6d12cae6002578d1d7d086e829abe618510563c9865161b"
+    },
+    {
+      "path": "31-Approved-Forest-Visual-Blend.md",
+      "bytes": 5973,
+      "sha256": "d806f8cb6316005ced211c3ba6bdbc58e370374df1fc52e96e8ac2970745ae67"
+    },
+    {
+      "path": "32-Opening-Campaign-Continuity.md",
+      "bytes": 40328,
+      "sha256": "437f3ffd781fb563d537ed6e2d0da6bcb9ed60d9868fa03f9e74182f296d15a3"
+    },
+    {
+      "path": "33-Native-Names-and-Materials.md",
+      "bytes": 5346,
+      "sha256": "fad6116193c21cca120eb17cbd5209081b163359c5ab612335965cf611ed3a46"
+    },
+    {
+      "path": "34-Skills-Classes-and-Crafting-to-One-Hundred.md",
+      "bytes": 3819,
+      "sha256": "561c666bd7ec4be62a96357d0701ef0711c55a75c988019b3f161052e746912d"
+    },
+    {
+      "path": "35-Class-Builds-Buffs-and-Auras.md",
+      "bytes": 16453,
+      "sha256": "e976f1f0c8529d5b892a09e74b41d9584f90daf948f627d10404abf3156efd2f"
+    },
+    {
+      "path": "36-Whole-Design-Review.md",
+      "bytes": 12171,
+      "sha256": "06d49ac7d2d0cc8a859479c831ca17e55449cfacac51107b3e066562d276bff2"
+    },
+    {
+      "path": "37-General-Skill-Field-Techniques.md",
+      "bytes": 12636,
+      "sha256": "5535b0576f7482c0fc25d06325aef2acf0665801d878603fb8df4d06108ea606"
+    },
+    {
+      "path": "38-HUD-Menus-and-Interaction-Design.md",
+      "bytes": 26311,
+      "sha256": "088e058ab1f5d4c320d11d0ca9d0b02493cfc3b55cff55468b467c88694325f1"
+    },
+    {
+      "path": "39-WoW-Style-Targeting.md",
+      "bytes": 13872,
+      "sha256": "cece02fc6ccf35cc443b51a029c352d4dbb8736f361eea9a33ed0d836aa83b56"
+    },
+    {
+      "path": "40-Existing-HUD-Data-Bindings.md",
+      "bytes": 24060,
+      "sha256": "68258018140637f57faac64ac9359e746e9239b860fb8d3c714d37254d35f8eb"
+    },
+    {
+      "path": "41-Combat-Challenge-and-Monster-Hunts.md",
+      "bytes": 8852,
+      "sha256": "13c8fd1990d681b7e45bd5eca77f5622f9acf276268f26ac0340010cd5c9631b"
+    },
+    {
+      "path": "42-Riding-and-First-Flight.md",
+      "bytes": 5779,
+      "sha256": "8258502d6961e5eecb167759a554a396ad301e7e8577fc275ce48c10403b981a"
+    },
+    {
+      "path": "43-Defeat-and-World-Progression.md",
+      "bytes": 6462,
+      "sha256": "243d3a7678afc9525ef852afa6355e99d4a4c62a308fd15d0eab0539ded7d771"
+    },
+    {
+      "path": "44-Opening-Adventure-Build-Handoff.md",
+      "bytes": 26190,
+      "sha256": "a45dea5e034a4c65594a1bff4ba2f578768141808016683f49e305c2df45a9df"
+    },
+    {
+      "path": "45-First-Playable-Build-Queue.md",
+      "bytes": 5060,
+      "sha256": "b16cc8e8b132b06df60acf85d08ac5e59967725d23f643b9fbcc970daeaae29d"
+    },
+    {
+      "path": "46-Settlement-Scale-and-Asgard-Revision.md",
+      "bytes": 10003,
+      "sha256": "335b0f7ad7d0d8dfe208e34fc25b7ff1cb6b943e14ad4d05907e773762340f01"
+    },
+    {
+      "path": "47-Fishfolk-Hidden-Lake-Cities.md",
+      "bytes": 4497,
+      "sha256": "8b008304570f045c1503743e85a08bee9eaf314c810a51642cb5f77d3dbcba41"
+    },
+    {
+      "path": "48-Build-Orchestration-and-Asset-Management.md",
+      "bytes": 13152,
+      "sha256": "74a5627b8cd3e12acfe204f996a132fd9cd605c7dab98dd6deffd455620bddbc"
+    },
+    {
+      "path": "49-Design-Readiness-and-Gap-Ledger.md",
+      "bytes": 5469,
+      "sha256": "a1944cc7b57d13e7212be3c50ed4f9a2b1988db3b310de1e898e6e2cfb2926b3"
+    },
+    {
+      "path": "50-Dragonite-Ridge-Homeland.md",
+      "bytes": 4908,
+      "sha256": "6a1cce0b7fa10dbc6b9f4e86db68d9bc3948a8685d1dd8b694af1aa5ed261c87"
+    },
+    {
+      "path": "51-Dragonite-Valyrian-Architecture-References.md",
+      "bytes": 12390,
+      "sha256": "94e47d66c49efe12487c5077ff04fd5b4b38740ff9f86d9ccbb8dca313df223d"
+    },
+    {
+      "path": "52-Mountain-Interior-Production-Journal.md",
+      "bytes": 5118,
+      "sha256": "739eb18d06b57a29e154faa482281bd793c1fc2f0ddbc944b5bf417410e52f81"
+    },
+    {
+      "path": "53-Dwarven-Kingdom-Architecture-References.md",
+      "bytes": 6938,
+      "sha256": "74134e825936986bafbcb5469199219dff5bf1ee62ea5f20fa18116d21fe136a"
+    },
+    {
+      "path": "54-Beta-Readiness-and-Divine-Power.md",
+      "bytes": 11588,
+      "sha256": "d87002f2dec53438244724a6d4636dad7bd68cf456d1a857da27fcc57c7bcfd9"
+    },
+    {
+      "path": "55-First-Playable-Design-Completion.md",
+      "bytes": 24006,
+      "sha256": "d4162d70365b068240de8b0f44e4386f4c52d3cf4d4c1fb027c93d81a9452685"
+    },
+    {
+      "path": "56-First-Playable-Ready-to-Build.md",
+      "bytes": 5020,
+      "sha256": "c38f9dab2ded27980f97b9425f82d980a0c6dda08a167e88f5bfff3a736eb114"
+    },
+    {
+      "path": "57-Consolidated-World-and-Production-Design.md",
+      "bytes": 5445,
+      "sha256": "3bf472cdb7f16ddae7ee5a53ae5a88e6dfadacffeb602870f283838bd4103eb7"
+    },
+    {
+      "path": "58-Installed-Terrain-Fitting.md",
+      "bytes": 7615,
+      "sha256": "17629bdb19f95a2afe56757f0cb284c4826668878ae917e1f39991d7be1a0ebb"
+    },
+    {
+      "path": "59-Claude-Continuation-and-Visual-Pilot.md",
+      "bytes": 18137,
+      "sha256": "f92a7fd1edb4f2764f185bc5cffb4ca07a789a0fe3bd453da32a19a93616e669"
+    },
+    {
+      "path": "Asgard-and-Western-Fishfolk-Review.png",
+      "bytes": 1173331,
+      "sha256": "ed2d2e407b45a4d380c41febe85b55751cf03e14d6199df23957243ab269e379"
+    },
+    {
+      "path": "beta-validation-last-run.txt",
+      "bytes": 5649,
+      "sha256": "341656a93e02f8ecdb6aa5d3fba69c353f337b7ceb5d11375ddc5191f37d9774"
+    },
+    {
+      "path": "build_asset_plan.py",
+      "bytes": 14302,
+      "sha256": "d2061d16dc1edb04c2deb81993eddaaeb4c2e0369b35484ea75bc9d24beea490"
+    },
+    {
+      "path": "build_atlas.py",
+      "bytes": 19872,
+      "sha256": "20599715809840af4835a4d49096f1850cb0c26f02c53b9bb3c7e3ac18a768fa"
+    },
+    {
+      "path": "build_atlas_details.py",
+      "bytes": 7593,
+      "sha256": "2a31848136a7b3794c152ebb3af25893996110f961f85f6153c236f1cdc25a57"
+    },
+    {
+      "path": "build_beta_readiness.py",
+      "bytes": 15852,
+      "sha256": "089e66e7c75de5c2187730721b06159829466fc6368e4d27b06ad820f7ec9598"
+    },
+    {
+      "path": "build_campaign.py",
+      "bytes": 32395,
+      "sha256": "04067ae0113719eb128219a4e9263f21a8556353e295ca9dd3de46b5410d5347"
+    },
+    {
+      "path": "build_catalogs.py",
+      "bytes": 21841,
+      "sha256": "f03a7755a01a556d1e37eaf67a0ced6b47b83c8c3bbe9ac1bb3462e7e075cfce"
+    },
+    {
+      "path": "build_city_discovery_and_workflow.py",
+      "bytes": 44572,
+      "sha256": "efccfcd197f868b5721e363f54e2b7a0fc48e6329c050037847f49f0f882de32"
+    },
+    {
+      "path": "build_class_interactions.py",
+      "bytes": 8579,
+      "sha256": "08b3f4c3b64dd8db797f029970aa25ecab6247d4ddcdf5b7387da8895fd70ae4"
+    },
+    {
+      "path": "build_class_support.py",
+      "bytes": 19597,
+      "sha256": "477143a2eecc9bd7e08df172b6f44870501bd6451bb2e3c02a7d0ed19eaf8803"
+    },
+    {
+      "path": "build_combat.py",
+      "bytes": 21046,
+      "sha256": "33f43b12584ca49ebaa9a40bc7922ca840bd4a8d9c4a919940a85957be240ef4"
+    },
+    {
+      "path": "build_crafting_world_review.py",
+      "bytes": 55143,
+      "sha256": "43e39d18db42869faeb67d8db6bcf1cd91a8ea0a8c6e48f537be8315fa932d3b"
+    },
+    {
+      "path": "build_design_audit.py",
+      "bytes": 19274,
+      "sha256": "ff5462df650cf20abb761b82566df010ea4dc5804b79d2b9252bd1900d35a72d"
+    },
+    {
+      "path": "build_dialogue.py",
+      "bytes": 32844,
+      "sha256": "c43e97a74b6b451fffac8ca56b1621f516ce07e54144d3850350457f5cb7b3e7"
+    },
+    {
+      "path": "build_dragonite_architecture_reference.py",
+      "bytes": 26853,
+      "sha256": "da272dbd0c360eb5cce527c918892bf6e9e575bed81dfc00572c1d0ac5592d97"
+    },
+    {
+      "path": "build_dragonite_ridge_revision.py",
+      "bytes": 13351,
+      "sha256": "92fed2dfc2d1fb31d1a3893057006f028161ebe3956fb825387eea6692a2897c"
+    },
+    {
+      "path": "build_dwarven_architecture_reference.py",
+      "bytes": 10174,
+      "sha256": "3206994b8a055498c4c03d99d6a84472478da0cb8bcde8c9bdbc99ba49116d60"
+    },
+    {
+      "path": "build_encounters.py",
+      "bytes": 14142,
+      "sha256": "e60217fb407e4689858b4be0313059033b453987c7e4f02d9e333de7a93959c6"
+    },
+    {
+      "path": "build_existing_hud_mapping.py",
+      "bytes": 17759,
+      "sha256": "a6dd4d569b23beaabc367e159f9f0c8189dcfbc7cca73ce3ae9c7846eeecbaf9"
+    },
+    {
+      "path": "build_feeder_proposal.py",
+      "bytes": 6893,
+      "sha256": "825a58274f0b524eac3337284d6f054e8eee823b9902209f692c7e2f65f9a231"
+    },
+    {
+      "path": "build_interface_design.py",
+      "bytes": 72543,
+      "sha256": "d9c53c60e51ac371261060fbb71079414ef7e2d4ce3bc1675b2497837069c94d"
+    },
+    {
+      "path": "build_material_details.py",
+      "bytes": 10471,
+      "sha256": "276a2da9192b4abe0febfda01519e385bcf012f8410c7b0344e717a2daa33960"
+    },
+    {
+      "path": "build_native_naming.py",
+      "bytes": 18485,
+      "sha256": "ff6188462269728c99f398096cba402296f753c7c22f4fd87394413141e4e393"
+    },
+    {
+      "path": "build_opening_continuity.py",
+      "bytes": 33278,
+      "sha256": "efc1a0ff847c2b6c53d5fea306ea4149178c34e721856460ac4c6b2cae279e9a"
+    },
+    {
+      "path": "build_opening_handoff.py",
+      "bytes": 57816,
+      "sha256": "a0ec22f5f2b80e0c2d7af2440e1d7ae998e999061135c8e51f157dc3cc08f023"
+    },
+    {
+      "path": "build_people.py",
+      "bytes": 37220,
+      "sha256": "b9f332ee6030d4319ce2eb67dacc712fba7ebc35bec23cc3e2a8011097f4e351"
+    },
+    {
+      "path": "build_resource_plan.py",
+      "bytes": 4878,
+      "sha256": "f9ec85b70e31834e2bfa671a642ea35aebba5246018e4626e0d8098441fc44fd"
+    },
+    {
+      "path": "build_review_resolutions.py",
+      "bytes": 40832,
+      "sha256": "87e70001ee1106e3f7905d64bda9427252819cf14a55cf4ad50021722074119f"
+    },
+    {
+      "path": "build_scene_blocking.py",
+      "bytes": 14520,
+      "sha256": "6551b086e6f1900fbab2e6fdf27f84b4f742292636292e6e6ce623af14eb20b8"
+    },
+    {
+      "path": "build_services.py",
+      "bytes": 16908,
+      "sha256": "14334160941f1135cff3e5128ba5de1be87be8d326d9240b5775a79caa6b8a74"
+    },
+    {
+      "path": "build_settlements.py",
+      "bytes": 8416,
+      "sha256": "166178675ac69969eedaf3842cab350698513ea7e9a186e7ffba5723e0b52faf"
+    },
+    {
+      "path": "build_skill_book.py",
+      "bytes": 18698,
+      "sha256": "992779803938b588184266f7425b78d7626006d08a34e634f22ae977c1999ab4"
+    },
+    {
+      "path": "build_skill_utility.py",
+      "bytes": 13114,
+      "sha256": "1e7d0320484c40fc3fc40049701399442a5c7a16e4cdc5874cb945f801a6132a"
+    },
+    {
+      "path": "build_spaces.py",
+      "bytes": 15619,
+      "sha256": "145ffb0b20185a7998faa3c1766121d3a7fd9f83a1223e87c83be05b63c98a1a"
+    },
+    {
+      "path": "build_special_content.py",
+      "bytes": 10069,
+      "sha256": "94e9cab2d444dd6b90d7963d6880b516171b2ffdd2a21ff34505d5651b623ab3"
+    },
+    {
+      "path": "build_targeting_design.py",
+      "bytes": 22052,
+      "sha256": "15a3cf45c54b50af79dd72c9ac89eb17528ad9f752af2560712955aed1e760e8"
+    },
+    {
+      "path": "build_vendor_experience.py",
+      "bytes": 12847,
+      "sha256": "86ed37865d7258e47c46c1fecc2f6eb53b73da992b86f927a75018e3e25a0f58"
+    },
+    {
+      "path": "build_visual_world_atlas.py",
+      "bytes": 86365,
+      "sha256": "13b5dd4ad0937666f6b29372a1d8de48218b434d09a19081d7befea478fe2152"
+    },
+    {
+      "path": "check_consolidated_review.cjs",
+      "bytes": 4591,
+      "sha256": "ee35c5699cc0a9e7ee57e0e57bb91f8980596ae3defc1133f58011846a2b18e7"
+    },
+    {
+      "path": "check_crafting_world_review.py",
+      "bytes": 3642,
+      "sha256": "5df269853746dad4aabaed69c7c652824860977a64e3c058a8d26e8c40863ad5"
+    },
+    {
+      "path": "check_skill_book.cjs",
+      "bytes": 14432,
+      "sha256": "562a09dbc44061e290376f0f36a218ae80597512697bb8e1a550e9a0eba4bc1e"
+    },
+    {
+      "path": "check_terrain_review.cjs",
+      "bytes": 3433,
+      "sha256": "9c46119e53a4a50e3ad43bdec004b51d38c4a8fcf13e67fe7408ae03e7425b4a"
+    },
+    {
+      "path": "check_visual_world_atlas.cjs",
+      "bytes": 11637,
+      "sha256": "c9e3aec0a17fd7a9ac6b5eb29f1dd85771fc6bfeb9f527326c08a35ab1e4ad84"
+    },
+    {
+      "path": "complete_services.py",
+      "bytes": 13704,
+      "sha256": "d5ba4ea4e539154492706d1e9f234e264c53072634285cc40e732ca507b95dea"
+    },
+    {
+      "path": "complete_world_contracts.py",
+      "bytes": 20996,
+      "sha256": "4ff377d55b53e7b39d6201910d39cc9bd01335bf567a9ce90c0f8ee3a0d6e2db"
+    },
+    {
+      "path": "COMPLETION-AUDIT.md",
+      "bytes": 2150,
+      "sha256": "43713ca860d6c0e605088b7bc0793e5aef7b9f85f5f6e1339355864cee825f7f"
+    },
+    {
+      "path": "consolidate_design.py",
+      "bytes": 29932,
+      "sha256": "6aa7c12d0110352c9e0ff9cae7d6374d8f6855075490e2411cc26e34d1dda78d"
+    },
+    {
+      "path": "Crafting-World-Plan.html",
+      "bytes": 5861788,
+      "sha256": "b605a20e8addcb77d36a7d9eb2cdb98f992090f1988c3e3dcb07ce1138bac91e"
+    },
+    {
+      "path": "data/ability_execution_contracts.csv",
+      "bytes": 226082,
+      "sha256": "58231e2ee4d9981074f372b80e0b33ffe284be4cfb1ce0ae3482fc4b83d78b5c"
+    },
+    {
+      "path": "data/ability_execution_contracts.json",
+      "bytes": 281477,
+      "sha256": "bbd6a5773c6ce983b99889245a1933e9d02ddd5e2b2e9ffcfa7da16aa6425cf3"
+    },
+    {
+      "path": "data/ability_targeting.csv",
+      "bytes": 58478,
+      "sha256": "5f32a0050def2184a4e380a735c895e2612f7aae2b369148786366b4a2e6db2c"
+    },
+    {
+      "path": "data/ability_targeting.json",
+      "bytes": 95501,
+      "sha256": "a429abb4539fcb878e627eefdedec6afb677343700b28f737d2be8decfa10ad2"
+    },
+    {
+      "path": "data/account_scope.csv",
+      "bytes": 622,
+      "sha256": "0428e75c1f71010cf859bf0d5286019c76b8d641ce3a7e4af63ab50b9aba4090"
+    },
+    {
+      "path": "data/account_scope.json",
+      "bytes": 838,
+      "sha256": "7d09a7968dc327c97297f86f1d743e94074db9bda7fbb7d46487412020341ff5"
+    },
+    {
+      "path": "data/agility_routes.csv",
+      "bytes": 3204,
+      "sha256": "b5ab950d3235d18f753e4a0b01029af6e6d333049a9e31c180f44d8688a6dd55"
+    },
+    {
+      "path": "data/agility_routes.json",
+      "bytes": 6441,
+      "sha256": "1b8e35df0682d58ed263948a875092dc61793f7e80322be8b45d85612f249a32"
+    },
+    {
+      "path": "data/ambient_exchanges.csv",
+      "bytes": 2960,
+      "sha256": "03c07be22722fc1ec785cd373b71a454e13305de74caf880ecd3ed59a4eb74d6"
+    },
+    {
+      "path": "data/ambient_exchanges.json",
+      "bytes": 4967,
+      "sha256": "96d5f9af7a72e79d970bae72677a6914a017ee37f6bf8b114ceee185d612eb55"
+    },
+    {
+      "path": "data/asset_lifecycle.csv",
+      "bytes": 1959,
+      "sha256": "95ed0cef624226d08204b8a23c051d581153a7f55aa54e95efefba918259f6ba"
+    },
+    {
+      "path": "data/asset_lifecycle.json",
+      "bytes": 3376,
+      "sha256": "16ab94c1108427b22274e8fbc88eca01130848433424331a6f569f2c44c0f430"
+    },
+    {
+      "path": "data/asset_requirements.csv",
+      "bytes": 936666,
+      "sha256": "dd946824b6fd632a79ede9293dc4dee8eb927ed1739b42f0eac6db21cc1c93a3"
+    },
+    {
+      "path": "data/asset_requirements.json",
+      "bytes": 1238871,
+      "sha256": "005da47fde1ab62ac73003a10b1a0f773ddd1a1a0679200e8cb44c1ff10ed9ca"
+    },
+    {
+      "path": "data/basic_supply_counters.csv",
+      "bytes": 1610,
+      "sha256": "8bf1deb6cae2d437b674cbde9075c0af6242950585c8becd3a8cd7677b47af0e"
+    },
+    {
+      "path": "data/basic_supply_counters.json",
+      "bytes": 2412,
+      "sha256": "95c4e6170db5eba06a7ab551e9cb834a100cc410e5695c605a33a7c57ef8dc9b"
+    },
+    {
+      "path": "data/beta_blockers.csv",
+      "bytes": 4726,
+      "sha256": "19ebcea122d0eff6503c14f5e7e12f94a95c9804a3dd9f8786c3878aa57a9453"
+    },
+    {
+      "path": "data/beta_blockers.json",
+      "bytes": 6905,
+      "sha256": "c4ee7d92e35930a0de59f7e49d7ff943ae8c2be4d1665a26858a075e606b43c1"
+    },
+    {
+      "path": "data/beta_model_intake.csv",
+      "bytes": 891,
+      "sha256": "fa491e60722eb0d14ae7b93f9032108b4d103b88c828825e60126009011e4991"
+    },
+    {
+      "path": "data/beta_model_intake.json",
+      "bytes": 1236,
+      "sha256": "cbe8b8cd62b33e16ab30192e73cfb87af2dc7d36a1574cb0e0102a6eb5bba1b2"
+    },
+    {
+      "path": "data/beta_readiness_snapshot.json",
+      "bytes": 1497,
+      "sha256": "e7c86447e3d715375e780474aadf4be24c5297b29aac6b27d9c886a0505b0146"
+    },
+    {
+      "path": "data/beta_source_audit.csv",
+      "bytes": 5646,
+      "sha256": "3bdea5c53f2482baa20767152807c066a9524deebdb81a749cbed8484db23fc3"
+    },
+    {
+      "path": "data/beta_source_audit.json",
+      "bytes": 7887,
+      "sha256": "b36fef7619390223d8d082fb1ba8c2a6a80ede52269d3566a70dba957a599641"
+    },
+    {
+      "path": "data/build_readiness_gates.csv",
+      "bytes": 1204,
+      "sha256": "7a0b32ed77f6cb46d8ae226bdf1ee71925de4d5776d1e8d9c428a02bf084067e"
+    },
+    {
+      "path": "data/build_readiness_gates.json",
+      "bytes": 1701,
+      "sha256": "908ea70c04265121582feb78ebdea7c1afd90034ebdf118217a6201602d0e886"
+    },
+    {
+      "path": "data/build_workflow_roles.csv",
+      "bytes": 1535,
+      "sha256": "ad5d9bd714c020b530c2e373ea99f44955668cabe6c891b757143c8f5f17aa46"
+    },
+    {
+      "path": "data/build_workflow_roles.json",
+      "bytes": 2232,
+      "sha256": "0fe1477fbff4d4f81c42c1c45342eeacdf3268f953bb91e2550fa20d2a016745"
+    },
+    {
+      "path": "data/campaign_routes.csv",
+      "bytes": 1854,
+      "sha256": "aa8b5c2710ff713cb5b61f3903b9ba1e0311c241dcdb16ac00e3430d1e85de26"
+    },
+    {
+      "path": "data/campaign_routes.json",
+      "bytes": 4453,
+      "sha256": "e10969d00d91b1f903f8afa2cc93c219ae931da490ca86daaa800dd6d0acabf0"
+    },
+    {
+      "path": "data/care_jobs.csv",
+      "bytes": 627,
+      "sha256": "bf3b7c5786c8da4dec8ddb6cf1e05737d57690ab997703b2c3498e95fbec7ac3"
+    },
+    {
+      "path": "data/care_jobs.json",
+      "bytes": 962,
+      "sha256": "4404843695e0cb7436b5da59e7e46e59df2f3eaed38888e2d31c1528a21d92e2"
+    },
+    {
+      "path": "data/cinematic_scenes.csv",
+      "bytes": 10947,
+      "sha256": "d0e836bd70e4db0610af779aeaf7f2dd0e93824174e5ca65e4bee89de2557644"
+    },
+    {
+      "path": "data/cinematic_scenes.json",
+      "bytes": 14337,
+      "sha256": "8f83214786a1127b99cfcc3d94ee3d6d5eb6cd61952e62fe13ef529ec6404233"
+    },
+    {
+      "path": "data/cinematic_shots.csv",
+      "bytes": 20765,
+      "sha256": "8c2ea6bf972ccb1fa0599a2d2440734094b0600c1b7b39ee1b9b2b46ea5b9b93"
+    },
+    {
+      "path": "data/cinematic_shots.json",
+      "bytes": 31604,
+      "sha256": "1cef4c0e1ffaacb598cc593940d9304e64a4e2b355354cef379623a3c61e5311"
+    },
+    {
+      "path": "data/city_location_references.csv",
+      "bytes": 702,
+      "sha256": "7b884308201f2cc8c5527fd06dcaece110f8e56a0e52658a1e6dbbabf3169c72"
+    },
+    {
+      "path": "data/city_location_references.json",
+      "bytes": 957,
+      "sha256": "7868dbf17242c74ae37d837e8394b3219b9a93d37a27fa1cc2ee716e0b6925e7"
+    },
+    {
+      "path": "data/class_abilities.csv",
+      "bytes": 197398,
+      "sha256": "3f6fe051e6f4aad12abe1155373522303c06fb95671b6fad645fab1e96296c0d"
+    },
+    {
+      "path": "data/class_abilities.json",
+      "bytes": 284458,
+      "sha256": "3f3818df413162c5d96db1968a25e0350f1ebfcecb61befcfd033679b964a0a0"
+    },
+    {
+      "path": "data/class_build_examples.csv",
+      "bytes": 16806,
+      "sha256": "a588d068408395b9916fdd875a4bd45865987e180dd8436d5792109639989e02"
+    },
+    {
+      "path": "data/class_build_examples.json",
+      "bytes": 28938,
+      "sha256": "548ec60f48053e7c82118b8fce9875f0128a2b013909f896790ee1f193f6bb47"
+    },
+    {
+      "path": "data/class_equipment_index.csv",
+      "bytes": 67650,
+      "sha256": "5d10567b4d9cbf4a7af3a11bd45d192e5cd3f2ce6813df7a8ebc19a3aea66be4"
+    },
+    {
+      "path": "data/class_equipment_index.json",
+      "bytes": 149470,
+      "sha256": "93aa95955169f0c339867d2e2ff3bc5950041c779fc4b9b88acf95472d02e6bc"
+    },
+    {
+      "path": "data/class_interaction_contracts.csv",
+      "bytes": 10924,
+      "sha256": "de21e826f8a74b67f0693f1244a9e38adea7308ece5fc23fb485b512e9496640"
+    },
+    {
+      "path": "data/class_interaction_contracts.json",
+      "bytes": 13900,
+      "sha256": "1f7d3b7849d063cd07c14ff78cc3297e44514c5336a3436e62b179baa5fe5b96"
+    },
+    {
+      "path": "data/class_level_book.csv",
+      "bytes": 150915,
+      "sha256": "244d3dae4fa9541e0bb43ebe0ae76810c83e3deb9711774272ee0884ba101efc"
+    },
+    {
+      "path": "data/class_level_book.json",
+      "bytes": 396732,
+      "sha256": "0f64850b37f917ec865b511ab0cd9548133824e27ad68eda6dd32174ff38f074"
+    },
+    {
+      "path": "data/class_point_progression.csv",
+      "bytes": 900,
+      "sha256": "b48d5a59b1114ffc274d99d3d91c51cdf36b504909eda9674bdf13d0354058f8"
+    },
+    {
+      "path": "data/class_point_progression.json",
+      "bytes": 6776,
+      "sha256": "e57b8273088e5190c666f52196b63b7441e3a9a251d7d97f243e09b7b3f55d44"
+    },
+    {
+      "path": "data/class_trainers.csv",
+      "bytes": 599,
+      "sha256": "128420227de8619a00bd460c3f10b3345bc2962aafa93ef83cf0f269313936df"
+    },
+    {
+      "path": "data/class_trainers.json",
+      "bytes": 1675,
+      "sha256": "725a93ef3fb46770d92cee8b8d98e78c559d282494689c340fced2c53fd27903"
+    },
+    {
+      "path": "data/class_tree_nodes.csv",
+      "bytes": 25807,
+      "sha256": "f7049d1854f7ef5a52547f9ae2bc8c6e5f42fdf260a6eefd27f9b1a9ab4a5a7c"
+    },
+    {
+      "path": "data/class_tree_nodes.json",
+      "bytes": 56451,
+      "sha256": "67080b6fa69f0ea4e2851ed59ad817dacca439bd23ccfc83c67a5a99cc6f5724"
+    },
+    {
+      "path": "data/classes.csv",
+      "bytes": 1694,
+      "sha256": "16ddcdd64abc5a5e60512c9b05cfedaa3e062794fc959b87cbc85aa48f7be47d"
+    },
+    {
+      "path": "data/classes.json",
+      "bytes": 3174,
+      "sha256": "f97eea56adff0f63f8d5ffc32ceb9d36cde24399f7985f6daebd1b5b59474dc7"
+    },
+    {
+      "path": "data/commerce_research.csv",
+      "bytes": 837,
+      "sha256": "66c4c129664407869e021fa1ae47cdb75a2143c0e2e959497ec16e6a035b1336"
+    },
+    {
+      "path": "data/commerce_research.json",
+      "bytes": 1019,
+      "sha256": "acd08822d9e076ac26dbabff436a082791ae2fdb77cb6359c4d850f68f91bc24"
+    },
+    {
+      "path": "data/commerce_rules.csv",
+      "bytes": 2839,
+      "sha256": "75d8787733f0b68f1ded8518d45fd6340b7461b71298491e1d4bfe05c6ab0c13"
+    },
+    {
+      "path": "data/commerce_rules.json",
+      "bytes": 3471,
+      "sha256": "311f225e14ce0749899f5346008ef9cf791dc0fcaf23adfe6f93f86aa7528c4b"
+    },
+    {
+      "path": "data/companion_acquisition_rules.csv",
+      "bytes": 456,
+      "sha256": "76bcef22ab479893121ec4d90e91cf4ff84f46d9f06fc9244db6cb268c761fa6"
+    },
+    {
+      "path": "data/companion_acquisition_rules.json",
+      "bytes": 647,
+      "sha256": "d1bdd69d7d904e8542ead7426a3db85a49c1c32697ee7ec3b7d19f1fa1fe49a1"
+    },
+    {
+      "path": "data/companions.csv",
+      "bytes": 4382,
+      "sha256": "6064cfcd2be0dd153a12ab0d58c6bb90abbe7e5631af00eb798083933c7f1861"
+    },
+    {
+      "path": "data/companions.json",
+      "bytes": 7221,
+      "sha256": "11cd0975c0fa41aeacea5460429e56cb03d6e6d02ddd2db5c7e912bc6020f7c4"
+    },
+    {
+      "path": "data/consolidation_asset_requirements.csv",
+      "bytes": 2636,
+      "sha256": "95e6d780f379d12ed23a41be7b9e51fa7016d603b7015276d20419f4b436563e"
+    },
+    {
+      "path": "data/consolidation_asset_requirements.json",
+      "bytes": 3690,
+      "sha256": "9597b9373af8e805ec062fcb99a2a3659bf1fe0fe2a1cc85975acf1828ae0985"
+    },
+    {
+      "path": "data/consolidation_revision.json",
+      "bytes": 455,
+      "sha256": "536b4e645d26d1cbbfeea110fbb9df73065bf2485fa0a87be6487a3b6a36e4ec"
+    },
+    {
+      "path": "data/consumable_contracts.csv",
+      "bytes": 26083,
+      "sha256": "fd17866c45c77ec2bea6b822c12e7f0dc1be85f9483f7ff77500edaec1f45e0c"
+    },
+    {
+      "path": "data/consumable_contracts.json",
+      "bytes": 44717,
+      "sha256": "d93295530c32b263cc99a922b39846d4305870aec9df6b0bbd1a5ac2dd3f9ae4"
+    },
+    {
+      "path": "data/craft_transaction_contract.csv",
+      "bytes": 1344,
+      "sha256": "e4c88325a107ab4fad880d629e1db405ca81f3d141961653ca598b0381f3c14b"
+    },
+    {
+      "path": "data/craft_transaction_contract.json",
+      "bytes": 1507,
+      "sha256": "f0bd2696d9ce4f6d2ccc246e1af27724cb079224f5db1b55a29448597d61a7d8"
+    },
+    {
+      "path": "data/crafting_paths.csv",
+      "bytes": 962225,
+      "sha256": "cf5e798c4b22b7653c7588dd29c7168437199ddf7c973120457d5a2a4362017d"
+    },
+    {
+      "path": "data/crafting_paths.json",
+      "bytes": 1491764,
+      "sha256": "a493b8a749e810b1899b1281585839cc829c3270a3f46ca3a072bd61fb6881b4"
+    },
+    {
+      "path": "data/crafting_world_audit.json",
+      "bytes": 5571,
+      "sha256": "a076d2f727db2ae808054f4af1fb67b5c348ce1c7de8eca6e1ea28ccc04aeaca"
+    },
+    {
+      "path": "data/crafting_world_plan.json",
+      "bytes": 89189,
+      "sha256": "4bbeef64adeb3f9fbef0904d01c13ccb6b8363a695ed16a992be96ff378bc81d"
+    },
+    {
+      "path": "data/crafting_world_plan_checks.json",
+      "bytes": 326,
+      "sha256": "391eda88ff5a1b9ea0725f5af9958104e2f46fe5c9e9c3f9c66ade58d208dc75"
+    },
+    {
+      "path": "data/crafting_world_review_checks.json",
+      "bytes": 4497,
+      "sha256": "c0c7efd422c4f7a48960adbc240d1fc1003327f455e91bcd94d5c6a6efbaa8bd"
+    },
+    {
+      "path": "data/creature_attacks.csv",
+      "bytes": 31664,
+      "sha256": "7d47847597c7a06f96460a8418bf18917fa9f8e6c81c823de28041540cbeb7ba"
+    },
+    {
+      "path": "data/creature_attacks.json",
+      "bytes": 51140,
+      "sha256": "3f3e1d6b21174ac6a3159acd57017afb0a06461ad55c606b922383aba837d1f4"
+    },
+    {
+      "path": "data/creatures.csv",
+      "bytes": 14866,
+      "sha256": "8e5da9970af0863f6edeeadfe3a4fdff08ac6e709f2a6845faffec837f40f185"
+    },
+    {
+      "path": "data/creatures.json",
+      "bytes": 23957,
+      "sha256": "1b3c6a23192e74ae6b76ae2c76df18d1ebb70d1300631247d1bd05281f3be0ba"
+    },
+    {
+      "path": "data/death_recovery_rules.csv",
+      "bytes": 2325,
+      "sha256": "d580b7871dfe8e622896fa423efe1416e1a8a193cb41320fe12fddddb0f98aa1"
+    },
+    {
+      "path": "data/death_recovery_rules.json",
+      "bytes": 2523,
+      "sha256": "bd078334be5076697b8eb8fe004f441164300a29543b091b3fd04c5b23aee484"
+    },
+    {
+      "path": "data/design_gap_ledger.csv",
+      "bytes": 4612,
+      "sha256": "93802ae257b242fa754f1a054a6f72a3f4d1775cd7283e0b5477fd777d48b93a"
+    },
+    {
+      "path": "data/design_gap_ledger.json",
+      "bytes": 6625,
+      "sha256": "e6a10cc5c404f5cb64dc300cf576085d0825c0139931a844a6c3c909247d1bbc"
+    },
+    {
+      "path": "data/design_research_additions.csv",
+      "bytes": 3282,
+      "sha256": "d2e07a841382aa3b2fac4578400416e6f02a01d9a3e929ef78d79037a009cd26"
+    },
+    {
+      "path": "data/design_research_additions.json",
+      "bytes": 4124,
+      "sha256": "492c330d2310b70d48465f1528679349794583202bab407e1473ec02d8156b3c"
+    },
+    {
+      "path": "data/dialogue_lines.csv",
+      "bytes": 26958,
+      "sha256": "0fa2e23fa1ad354571c9cf123158239296882e29b923bc2e20ccc211eb45b348"
+    },
+    {
+      "path": "data/dialogue_lines.json",
+      "bytes": 57451,
+      "sha256": "2e6f8da22d4674007d05253c507f5c7ca1c78ec3835591c99de7baceb9661aef"
+    },
+    {
+      "path": "data/divine_power_acceptance.csv",
+      "bytes": 2066,
+      "sha256": "370dd22ba5fe1926ab5e286981682a2be6e534e71bb77f532a3aac3317dfa95c"
+    },
+    {
+      "path": "data/divine_power_acceptance.json",
+      "bytes": 3094,
+      "sha256": "5e22ef5aeb2a14f7a298b697bec30ac855f699ded5fcf11b12bb0d5ec3ab52b7"
+    },
+    {
+      "path": "data/dragonite_architecture_approval.csv",
+      "bytes": 541,
+      "sha256": "fb0e34f01545f7502f3150306aa77b8c1aa849eee37875ffdc0277691a4fb59a"
+    },
+    {
+      "path": "data/dragonite_architecture_approval.json",
+      "bytes": 620,
+      "sha256": "2985d75fd0d319143b227e1bd44e3ae6254e40694d3f1e0c0291f7fae32ef041"
+    },
+    {
+      "path": "data/dragonite_architecture_brief.csv",
+      "bytes": 4377,
+      "sha256": "fd7e564ba97c6a8b4f80df66cdf710e5f453a0277636a3448fb92fb71b71eeed"
+    },
+    {
+      "path": "data/dragonite_architecture_brief.json",
+      "bytes": 5511,
+      "sha256": "beed4022bcca768db318cef26be32e511b9fa6f9e1a88943d0c482ed59d9e6d0"
+    },
+    {
+      "path": "data/dragonite_architecture_references.csv",
+      "bytes": 7195,
+      "sha256": "909c3ed3ab3f4441287a3e1d8c850d6381c514ed11894c0adf1038c4cc9b8f91"
+    },
+    {
+      "path": "data/dragonite_architecture_references.json",
+      "bytes": 9125,
+      "sha256": "b1bdb7a8c6eb1039576485176c34a85c4453cfa516f2897eb4ea127b8ed8b90c"
+    },
+    {
+      "path": "data/dragonite_homeland.csv",
+      "bytes": 2345,
+      "sha256": "e98bd8c3b127a3557cef40a8ba5792e51105c68fe4557d3385888a8421bc91e5"
+    },
+    {
+      "path": "data/dragonite_homeland.json",
+      "bytes": 2988,
+      "sha256": "6a2583e6800a130d826a0d9479e6015b80073a887bff41ef2e2a5211508818e6"
+    },
+    {
+      "path": "data/dragonite_reference_images.csv",
+      "bytes": 1480,
+      "sha256": "6fc8c9ed397d2f0a30f147c526af49148ae65bc9bac8c1f852a317e0ab480215"
+    },
+    {
+      "path": "data/dragonite_reference_images.json",
+      "bytes": 1835,
+      "sha256": "88aed44c543bb1a02a9867e26acc2b4af0185dad41357492df05b65cd6c3faeb"
+    },
+    {
+      "path": "data/dragonite_ridge_acceptance.csv",
+      "bytes": 1129,
+      "sha256": "764f70b5b5817a38ac73926b9e72810f69628167426aba52aa5289a8617ab432"
+    },
+    {
+      "path": "data/dragonite_ridge_acceptance.json",
+      "bytes": 1726,
+      "sha256": "7c582f3cdce9ed4d4be399b8bbadbce191a3c90bd982cf06b3d530ceb7abaaf2"
+    },
+    {
+      "path": "data/dungeon_room_connections.csv",
+      "bytes": 8134,
+      "sha256": "1a7b2ab6641a513e2e92ed3794aede2f30db26b418b75ec0c1eee84c25a79e77"
+    },
+    {
+      "path": "data/dungeon_room_connections.json",
+      "bytes": 15245,
+      "sha256": "73310fd8896734973d04ab3ab6b4d8defa0b3c512c0a70fd62ee485f17440924"
+    },
+    {
+      "path": "data/dungeon_rooms.csv",
+      "bytes": 37855,
+      "sha256": "a1e44ce6f94cc97a81ea5eb68ee570b5445d3558a4dd2c8b26e53ba0a157b355"
+    },
+    {
+      "path": "data/dungeon_rooms.json",
+      "bytes": 61639,
+      "sha256": "7ee7f10ac9d5277dfc81dabce33ad224be51ef2d7defd766e62d399264d5dd78"
+    },
+    {
+      "path": "data/dungeons.csv",
+      "bytes": 21428,
+      "sha256": "5d1c73c9fe6517e19d51534feb14f733b0e30bf77bd327dd8e2ca9b8707e8ebc"
+    },
+    {
+      "path": "data/dungeons.json",
+      "bytes": 29752,
+      "sha256": "3518f9d78a26d122ac90a8da23dc7fe95891329b4f4ed444d0ac81c1503254dd"
+    },
+    {
+      "path": "data/dwarven_architecture_approval.csv",
+      "bytes": 627,
+      "sha256": "204c948c3981d571413ccfd23f3d51141c223ebc1c5e8c2109d553a463c0cfe9"
+    },
+    {
+      "path": "data/dwarven_architecture_approval.json",
+      "bytes": 704,
+      "sha256": "b1cd38fa353a40d953caa7192e4d83ffce8255da881f1a70bcc301c5fbd6eb49"
+    },
+    {
+      "path": "data/dwarven_architecture_brief.csv",
+      "bytes": 3081,
+      "sha256": "a829b8a2e6307c9ed63c8f2382d3896605b2ab5bf135f15c57d11c086981ee46"
+    },
+    {
+      "path": "data/dwarven_architecture_brief.json",
+      "bytes": 4085,
+      "sha256": "5c748676242e2cc0637c9006a1afcc3424b92458ebcbcee721facea018df4e7b"
+    },
+    {
+      "path": "data/dwarven_architecture_references.csv",
+      "bytes": 1697,
+      "sha256": "b10d39981b5ad04c8722a761008904b45355f11b20c3399f8581820ddc0b6d2a"
+    },
+    {
+      "path": "data/dwarven_architecture_references.json",
+      "bytes": 2032,
+      "sha256": "d6a039435a52d41ae921ae35747fd9005c5ca61f79c55ea131f035cf5ab037ee"
+    },
+    {
+      "path": "data/dwarven_reference_images.csv",
+      "bytes": 766,
+      "sha256": "bcc464ed3c8411fd9396ab1f13a5e5d9475c636c1085e17840962f385cc02642"
+    },
+    {
+      "path": "data/dwarven_reference_images.json",
+      "bytes": 954,
+      "sha256": "f525b467b2ab35598a432c94839f734e1b12560f8d8b6d782a8caf2397643803"
+    },
+    {
+      "path": "data/enhancements.csv",
+      "bytes": 17614,
+      "sha256": "466eaa9c476497f19a24c9602a1c4148003a6415a649f9a5ce0e21d9f5fb0477"
+    },
+    {
+      "path": "data/enhancements.json",
+      "bytes": 36188,
+      "sha256": "c6d4215b8e28667c40158166783dca80a85843415af4615d929739f1b3434a1b"
+    },
+    {
+      "path": "data/equipment_affixes.csv",
+      "bytes": 526,
+      "sha256": "95fd9f4e427eb991e4ea9a8ed4994e4ac47d880b61280ed0342f2d7443139e31"
+    },
+    {
+      "path": "data/equipment_affixes.json",
+      "bytes": 1039,
+      "sha256": "d5024e869663110bbac531c4867fd39e79bb80579d527b0ec2f487e076cfd188"
+    },
+    {
+      "path": "data/existing_hud_modules.csv",
+      "bytes": 7227,
+      "sha256": "03c1394accea850a30c5e68a51c68b6f39774192d5460b3fc76913a9f4d6900b"
+    },
+    {
+      "path": "data/existing_hud_modules.json",
+      "bytes": 11667,
+      "sha256": "de12246bc8f5434ca5229e88dfeb4c97eb833fd4ae1ad0c70dc2aca119da56a1"
+    },
+    {
+      "path": "data/existing_hud_sources.csv",
+      "bytes": 3386,
+      "sha256": "5be659844ae5f7a29508f3574181d0c883eb696c318f706a3e0a1196ce72cb8f"
+    },
+    {
+      "path": "data/existing_hud_sources.json",
+      "bytes": 4599,
+      "sha256": "986c8a9aea881da83667a87e90b36ef4d5a93079c5509908d83072055e7bde16"
+    },
+    {
+      "path": "data/existing_hud_tabs.csv",
+      "bytes": 27160,
+      "sha256": "7abef8d45967783b9a53f414d4de8a8faa7faca712d52a86298cb719565db62e"
+    },
+    {
+      "path": "data/existing_hud_tabs.json",
+      "bytes": 41209,
+      "sha256": "8e069378b78af28da8edfa29b9087c7caebd424310f6372df6809c0873a68d1d"
+    },
+    {
+      "path": "data/existing_roads.csv",
+      "bytes": 110671,
+      "sha256": "7c2dd9f7d3431859d0a1b053854f2db874276a5a79717b00d758fe9d190ca007"
+    },
+    {
+      "path": "data/existing_roads.json",
+      "bytes": 279461,
+      "sha256": "fc919043a44530581e0802f3769826e633d7485beb078d6aceab4fd4f606a725"
+    },
+    {
+      "path": "data/faction_rewards.csv",
+      "bytes": 5719,
+      "sha256": "a9f35ce054463c4546b99845b246991b2d5d0a7a2de7ba29d616b497ba998a16"
+    },
+    {
+      "path": "data/faction_rewards.json",
+      "bytes": 9789,
+      "sha256": "0c1eea2d3db2eea6274543e1af59ebabd820906fe6db22db3494d64d515d6f94"
+    },
+    {
+      "path": "data/factions.csv",
+      "bytes": 967,
+      "sha256": "f3fae86ea78eb9ab31d4210ba0f3bcf33e1a50639772466ffce69c3fe87fda5c"
+    },
+    {
+      "path": "data/factions.json",
+      "bytes": 1842,
+      "sha256": "4ee156208b3b557697ead4c07348ffa691a3e36a085a00d1aed1b9f70f695970"
+    },
+    {
+      "path": "data/feeder_source_manifest.csv",
+      "bytes": 306,
+      "sha256": "bb2a54501dbb578575d971e7361cf3f43ccd9924eecc10902cfffea2687129fe"
+    },
+    {
+      "path": "data/feeder_source_manifest.json",
+      "bytes": 393,
+      "sha256": "b8a7bf3cad9e3eef0d1e3d5d11c39d2b4ac6eac6c52059cf8d6f758eb1f5823a"
+    },
+    {
+      "path": "data/flight_training_landings.csv",
+      "bytes": 1567,
+      "sha256": "618ffcf9c8906ff4adea48d4b3467724021510288dc8a8268612542c3e0cce08"
+    },
+    {
+      "path": "data/flight_training_landings.json",
+      "bytes": 2134,
+      "sha256": "cdd29c701ab79ee6b2ceb6bd25286ca5012e297df1c79faff4e0ccc6f0db94f9"
+    },
+    {
+      "path": "data/flight_training_routes.csv",
+      "bytes": 1179,
+      "sha256": "2a28289cac6a71e220daf8a358d28749267bea655cb9ca51e2687896de9e117f"
+    },
+    {
+      "path": "data/flight_training_routes.json",
+      "bytes": 1719,
+      "sha256": "d51c5cf5585228e5fb541bc5b3ca293bc325cddfb616eab98bdbeb3a3ef32c28"
+    },
+    {
+      "path": "data/geography_resolution.csv",
+      "bytes": 792,
+      "sha256": "72ed6f3f6ff5ef8e8b99d4d8a403cba7aec13c91e33e2683d222ce43b53c2cba"
+    },
+    {
+      "path": "data/geography_resolution.json",
+      "bytes": 910,
+      "sha256": "237d40fda721eb282259332458990b6cae348d4b61333d1591869bd88498d794"
+    },
+    {
+      "path": "data/gravesite_candidates.csv",
+      "bytes": 14025,
+      "sha256": "0e2aff266dfebf9724c272dd6bc86749afb5aab975637c5c96b1185b41882588"
+    },
+    {
+      "path": "data/gravesite_candidates.json",
+      "bytes": 21103,
+      "sha256": "58f112e58ebcbf1871a8bce8280719485300459fb42a6f9bbe5057bf933396c1"
+    },
+    {
+      "path": "data/habitat_plan.csv",
+      "bytes": 49533,
+      "sha256": "2840790674e105ec5b5c3c386791c8caff433cf873bb37f567f15b626e707820"
+    },
+    {
+      "path": "data/habitat_plan.json",
+      "bytes": 79737,
+      "sha256": "9f31912effc50320b277a3565d879e6b17befa7206594366a321f06a6aa6b36c"
+    },
+    {
+      "path": "data/hud_aura_projection.csv",
+      "bytes": 51463,
+      "sha256": "32c1f328b41be92f791b0254092d9496748323661e33fc884e4ef71016461dc3"
+    },
+    {
+      "path": "data/hud_aura_projection.json",
+      "bytes": 59777,
+      "sha256": "b2c0d98155690665969416ba17c9afc25b6272e6a8fbc26d4aa58a67303c1156"
+    },
+    {
+      "path": "data/hud_item_projection.csv",
+      "bytes": 780205,
+      "sha256": "b3e78c0de384eac0c86f694fe6b6673cdfdf00794ccb7e64ae2f5fddd4c06ead"
+    },
+    {
+      "path": "data/hud_item_projection.json",
+      "bytes": 1104501,
+      "sha256": "aabc2fb524c89d0b4327345bd23cb1164a1c2f3903bc6c11c1f863ecd5664f33"
+    },
+    {
+      "path": "data/hud_spell_projection.csv",
+      "bytes": 159516,
+      "sha256": "0da24b6a0daf27c6573e4891c10db8c261f16d675e8f9e614f4c7d9bcba8ec3d"
+    },
+    {
+      "path": "data/hud_spell_projection.json",
+      "bytes": 222372,
+      "sha256": "6a495cf4ebefd2f209b67ee8bbc4a9742377c09633d7db88a7a5a526ebdf1670"
+    },
+    {
+      "path": "data/island_connections.csv",
+      "bytes": 1187,
+      "sha256": "c86dd89cfbc7778dfc1035452abf36e9fbaa75eee43e5e255350f44d0cf0b1cf"
+    },
+    {
+      "path": "data/island_connections.json",
+      "bytes": 2823,
+      "sha256": "51d272c790ea5331d0878596105421aa5ce0cb31203532cf611d56e74725f7df"
+    },
+    {
+      "path": "data/islands.csv",
+      "bytes": 18413,
+      "sha256": "a569cba05ea52f95081c7d1590ad61a2f1f5de6bdbbbe2e485d89b244c6abf5d"
+    },
+    {
+      "path": "data/islands.json",
+      "bytes": 30415,
+      "sha256": "8d11b498855e3216178fc1b5a916d27438077544f87c23d426056796823d9884"
+    },
+    {
+      "path": "data/items.csv",
+      "bytes": 272010,
+      "sha256": "687c984084fab4e7a16e5be5377a69a091a8742ccd2ce63d47c594e184f5733c"
+    },
+    {
+      "path": "data/items.json",
+      "bytes": 562472,
+      "sha256": "d9dea40cb66e5193bcec0d5d806a2beeef35aee6635632dd522c494a7c110c4e"
+    },
+    {
+      "path": "data/lake_city_acceptance.csv",
+      "bytes": 1345,
+      "sha256": "149f159226da529d0a60299586e0fc98e19e84948ed83fd139369ea9f18060d5"
+    },
+    {
+      "path": "data/lake_city_acceptance.json",
+      "bytes": 2096,
+      "sha256": "6d9983ff6518ca1a3d152b1f2990dfeca6f43b8e1c77b571a0533b9a3289b70f"
+    },
+    {
+      "path": "data/lake_city_dialogue.csv",
+      "bytes": 1898,
+      "sha256": "c3a87bbc650197f7069f85e625563a17cc0d395c749c951f594152c1cd52eb64"
+    },
+    {
+      "path": "data/lake_city_dialogue.json",
+      "bytes": 2626,
+      "sha256": "20c7b8a7f47e42a8f149cc7d77de933cdb4e512bb25199d38d9f084e2db47e9f"
+    },
+    {
+      "path": "data/lake_city_missions.csv",
+      "bytes": 6394,
+      "sha256": "762fb69eb1a21848dfaa39d59a8fa447501c307d32ede125e706cd6e013e11d4"
+    },
+    {
+      "path": "data/lake_city_missions.json",
+      "bytes": 7623,
+      "sha256": "16951a5acf3b8aa762771463d63d31ea287893b18d8f1be299bbee816b43ec0f"
+    },
+    {
+      "path": "data/licenses.csv",
+      "bytes": 1182,
+      "sha256": "250cf428443347e507d91d045f83c3d7e5683527f7efe7fc1c1186f86d5fd70b"
+    },
+    {
+      "path": "data/licenses.json",
+      "bytes": 1640,
+      "sha256": "d795f577a5befddb78b8071afe131c8cf346c74a3e9f81a8a7e16f25a2af2a3d"
+    },
+    {
+      "path": "data/living_world_location_coverage.json",
+      "bytes": 95571,
+      "sha256": "3739f66f6da4da2a84b4beb743798e8559084d58066fe7f660eb9b76d96f4036"
+    },
+    {
+      "path": "data/living_world_profiles.json",
+      "bytes": 26716,
+      "sha256": "76fea6f996827dec3a43d33b4727059fce9b4d6f99dffda2f2d6a7a81fec292f"
+    },
+    {
+      "path": "data/local_contracts.csv",
+      "bytes": 4286,
+      "sha256": "abc5d395a8a534477f880a99a78de1e93abd7e46a25ae05336f34779e6fe42e4"
+    },
+    {
+      "path": "data/local_contracts.json",
+      "bytes": 6462,
+      "sha256": "34f763e559ad4a91ff09471050db521426793906fc69316fcdedd7374c3906f9"
+    },
+    {
+      "path": "data/loot_tables.csv",
+      "bytes": 13455,
+      "sha256": "e17cbcbc44709acbbf5e31ab2a441474c3f395bd36c134d3c6bf1f80c8fe5b2a"
+    },
+    {
+      "path": "data/loot_tables.json",
+      "bytes": 21063,
+      "sha256": "a1f7d867ed1a946b4e73be8f2125d3947f362f7eefc8f7378e98730770393eb0"
+    },
+    {
+      "path": "data/main_conversations.csv",
+      "bytes": 12719,
+      "sha256": "f7d72989c6e95e435a8cc7d84900cc8021f309f51704614261c9bf9dc497a048"
+    },
+    {
+      "path": "data/main_conversations.json",
+      "bytes": 17004,
+      "sha256": "bd2df9d277ba309ef9c91690225f00ed402d3d5b96bfc3bcb9dc17d35bbe3e46"
+    },
+    {
+      "path": "data/main_quest_stages.csv",
+      "bytes": 67062,
+      "sha256": "42f80916fc877eb44143819b169f536a1f6cf21968857d637debb1775bf3817c"
+    },
+    {
+      "path": "data/main_quest_stages.json",
+      "bytes": 94081,
+      "sha256": "13824b33ef463c72ec75dd40c9a30dadb9f961453cf9a8ae3e673d3e4d02a901"
+    },
+    {
+      "path": "data/main_quests.csv",
+      "bytes": 9569,
+      "sha256": "fb09fc2acb3ba194f2b7a5ace5cdd15b05b42d571b8d8f2500d0a11132219c1e"
+    },
+    {
+      "path": "data/main_quests.json",
+      "bytes": 17226,
+      "sha256": "61d885d196cc309bc14c37e90923231e2400e4d03d8d73a4087300e99d9fc9aa"
+    },
+    {
+      "path": "data/main_scene_lines.csv",
+      "bytes": 4069,
+      "sha256": "3a6b57596ab4c2e0a053da39e322c37a626bd30914e02108df7e9d001f62ff60"
+    },
+    {
+      "path": "data/main_scene_lines.json",
+      "bytes": 6130,
+      "sha256": "1237131fc86cb540c15ea703c693929ee253523b4505ddae64b13d187e644287"
+    },
+    {
+      "path": "data/map_source_manifest.csv",
+      "bytes": 892,
+      "sha256": "2cd4eba622418548cf00c4e93487a531d1c6052cc4d18d5b243bdf682f162516"
+    },
+    {
+      "path": "data/map_source_manifest.json",
+      "bytes": 1173,
+      "sha256": "8307a1fa80bdf51eae3396e569d0b066fbece28a5b14e8c6ef535c55457dcf9a"
+    },
+    {
+      "path": "data/material_acquisition.csv",
+      "bytes": 82120,
+      "sha256": "a9d6ec39ab8e1a8bc888a7ba41575d78c24cb1208b70e630e84f9521f21eef6a"
+    },
+    {
+      "path": "data/material_acquisition.json",
+      "bytes": 131668,
+      "sha256": "6895b346b6962412464b6cb1ff2f728350d8fcdcbd7f121ef2440ca1fd369bbb"
+    },
+    {
+      "path": "data/mechanics_coverage.csv",
+      "bytes": 29727,
+      "sha256": "0a02b2b845abcce5b3d46723c1af4862391586795751476dd35b0bef46e4d58a"
+    },
+    {
+      "path": "data/mechanics_coverage.json",
+      "bytes": 40301,
+      "sha256": "45015c83f099cb62362cd13bc63509c8f9f048f326c0b4834a0074930debde1d"
+    },
+    {
+      "path": "data/mount_acquisition_rules.csv",
+      "bytes": 1481,
+      "sha256": "0436f59ed31f3e7bc7b0e59777366d6c45ce1d94ef8dabe5881b4b1b56966e58"
+    },
+    {
+      "path": "data/mount_acquisition_rules.json",
+      "bytes": 1916,
+      "sha256": "b5010a43eb5c54849908ee3fbfe2d97f9ab7a79aa4db4ad45c00970eac55dca4"
+    },
+    {
+      "path": "data/mountain_interior_pilots.csv",
+      "bytes": 1737,
+      "sha256": "43a5608c332d96afd55ebce43e1318821f69a3555cfb9f532b6db92aeb8736dd"
+    },
+    {
+      "path": "data/mountain_interior_pilots.json",
+      "bytes": 2358,
+      "sha256": "e03d5c49b64abebf44b7bb63b95c02f2768f567773dfad4f5ebf674371bfdb93"
+    },
+    {
+      "path": "data/mountain_interior_production_notes.csv",
+      "bytes": 2999,
+      "sha256": "8aecca56f385f99d7acff13931c250d429fb9345be6545faac7e786a830aac5f"
+    },
+    {
+      "path": "data/mountain_interior_production_notes.json",
+      "bytes": 4130,
+      "sha256": "30e8cc71a13fc8f401379498a83de4fd857bb5fc5d6e147e11bac87506dc94ef"
+    },
+    {
+      "path": "data/mounts.csv",
+      "bytes": 1233,
+      "sha256": "2354764df5be0e71bc58874d1f16460968de9f31b7ac467f3d1367bcd5412fc2"
+    },
+    {
+      "path": "data/mounts.json",
+      "bytes": 2688,
+      "sha256": "0a9bd79b33759e8ac31fdbc9457bfe70b224732bfee3bb2455846a08d4d01368"
+    },
+    {
+      "path": "data/native_creature_names.csv",
+      "bytes": 4622,
+      "sha256": "5b18f5cc4f6777e44a9e22c4c91750140621384c31182c8e672b04e7fcc35f43"
+    },
+    {
+      "path": "data/native_creature_names.json",
+      "bytes": 8104,
+      "sha256": "9e573319d0510173467ad605a702da55f8b5ae474df77a500ad80e9f0002e6da"
+    },
+    {
+      "path": "data/native_mount_names.csv",
+      "bytes": 1200,
+      "sha256": "81b8c6d1449ee2fb5c2dd2d5d6e1f2174dceb74bd521e1f99942c86e0cffc368"
+    },
+    {
+      "path": "data/native_mount_names.json",
+      "bytes": 2077,
+      "sha256": "43fbddc87911b0a2c93a5877caa0213b664b5481f789f1e1a48660373867c325"
+    },
+    {
+      "path": "data/native_naming_rules.csv",
+      "bytes": 1035,
+      "sha256": "0b296d1cdec2f519d27671760bec6d98f213be62eb0bc36dbb56b5255646de49"
+    },
+    {
+      "path": "data/native_naming_rules.json",
+      "bytes": 1250,
+      "sha256": "62fde327a2012c6477746342f2fd8b41861ae7e45f948839af4853d3be301446"
+    },
+    {
+      "path": "data/native_resource_names.csv",
+      "bytes": 70426,
+      "sha256": "0121da2ccb48b3fb2e18a7b5a08f763a8fe00b70aaaade38893e13751717160c"
+    },
+    {
+      "path": "data/native_resource_names.json",
+      "bytes": 117350,
+      "sha256": "fe86ccc3f15c892e33740abc46eaa1cf089a21d84d4a2dfe9cab30f07d3b8879"
+    },
+    {
+      "path": "data/natural_wilderness_layout.json",
+      "bytes": 604404,
+      "sha256": "7c260807d261041e116f63db0d60883ae96d984d1f046793c0603b1e795cce0b"
+    },
+    {
+      "path": "data/natural_wilderness_layout_checks.json",
+      "bytes": 2790,
+      "sha256": "00cb45b49ce7eb6e5a89e5b9e0eae40bcf1a8723cb70e7c30ad722ab5b52099f"
+    },
+    {
+      "path": "data/npcs.csv",
+      "bytes": 53707,
+      "sha256": "a426aafc84896515b274290c6cd7ca07751d6221c6b8ec3d401e58242c10b804"
+    },
+    {
+      "path": "data/npcs.json",
+      "bytes": 76542,
+      "sha256": "2668d1be0d86e83e941f772bb10ff52d385018e0b32f4baef93f0cc58016c627"
+    },
+    {
+      "path": "data/opening_asset_deliveries.csv",
+      "bytes": 5879,
+      "sha256": "204029d8f5bf2ac32ae6c0bd7ddcd98491871f83e1f5ac3b1aefe511b4b9b80b"
+    },
+    {
+      "path": "data/opening_asset_deliveries.json",
+      "bytes": 7011,
+      "sha256": "a5ad0ccb69aae1423187b7fb2dc67c528495b29d489f40aff853e43ce58133a3"
+    },
+    {
+      "path": "data/opening_build_acceptance.csv",
+      "bytes": 5458,
+      "sha256": "16d1edd8b483e5a9dd50da95ab921659028ece5316f32ccdbdfb1772f514ac4d"
+    },
+    {
+      "path": "data/opening_build_acceptance.json",
+      "bytes": 8718,
+      "sha256": "d4aa16648e64e289db80dc79d00edc85c18098362616d5a9f2b0538e9107e462"
+    },
+    {
+      "path": "data/opening_build_assets.csv",
+      "bytes": 3459,
+      "sha256": "4b515b6105a12d2d2af4d4fae11a5800f9e3bb6275a9f7b0800dfd6fc2b2f0ef"
+    },
+    {
+      "path": "data/opening_build_assets.json",
+      "bytes": 5835,
+      "sha256": "918e3aea2a921663a345d849acc4e156333b7fca4cda0ed0f30e001764553cb4"
+    },
+    {
+      "path": "data/opening_build_beats.csv",
+      "bytes": 19135,
+      "sha256": "ffe625bc1a7e4bd6205a061a85769efce387f50c34299fac815f41ad22213415"
+    },
+    {
+      "path": "data/opening_build_beats.json",
+      "bytes": 25098,
+      "sha256": "561d5ef1ae246ae16862eedd5dd8fad5ca02c481847d75148a3d3401ef10a2b4"
+    },
+    {
+      "path": "data/opening_build_dialogue.csv",
+      "bytes": 15100,
+      "sha256": "41e115eb26c42102eb3249aeb89a483577c12d7f61537b299997fef5430dde97"
+    },
+    {
+      "path": "data/opening_build_dialogue.json",
+      "bytes": 20761,
+      "sha256": "e55138505c20ddf0d6c9dc9fe8376f7c8568730aa1ea470ee9029075668c26e1"
+    },
+    {
+      "path": "data/opening_build_encounters.csv",
+      "bytes": 3465,
+      "sha256": "c9963eea2d1ca99c6323db9645cf8a5d0c09b1a1a66b1231aa4e32ea690d1dd3"
+    },
+    {
+      "path": "data/opening_build_encounters.json",
+      "bytes": 3986,
+      "sha256": "6f075695c2abb08951c5bcdf35b5c8764144ae30f20bcacab5a2ce30edb41f93"
+    },
+    {
+      "path": "data/opening_build_loadouts.csv",
+      "bytes": 6580,
+      "sha256": "c24f0d2a8e83cdd1ea03dea2113465c404ec4755252d90fdc8eaf616361f6ec2"
+    },
+    {
+      "path": "data/opening_build_loadouts.json",
+      "bytes": 8992,
+      "sha256": "6f31350982a8692c81209facfe162ffd948813a4f049ee12b960be56492ae997"
+    },
+    {
+      "path": "data/opening_build_objects.csv",
+      "bytes": 2722,
+      "sha256": "8eb42e34b600b330e985eeedb221a23a3ebd479ea1988b235d2698ce763151ab"
+    },
+    {
+      "path": "data/opening_build_objects.json",
+      "bytes": 4385,
+      "sha256": "8de0fc24ecd8be76661e6ac2e82db460783e27b2fa1cc98e0af787743a493e6a"
+    },
+    {
+      "path": "data/opening_build_rewards.csv",
+      "bytes": 3942,
+      "sha256": "8da41b9b726570e5a30bcf0c41008d52525edb8c80b77557e030eac44299c26c"
+    },
+    {
+      "path": "data/opening_build_rewards.json",
+      "bytes": 6891,
+      "sha256": "2adad31cf98ba52188200fd7cdea5e82f9cfbaab63c82ac501ea8041f2884bd6"
+    },
+    {
+      "path": "data/opening_build_sites.csv",
+      "bytes": 3885,
+      "sha256": "720b5782b576d52dcfda360b4cfcb68377eef218e3ed952cbea0de7c03bffe3c"
+    },
+    {
+      "path": "data/opening_build_sites.json",
+      "bytes": 5656,
+      "sha256": "49894addcac1e92c7568966097712bacd2d6fd7b32590946bacf0b59f0c60dcb"
+    },
+    {
+      "path": "data/opening_build_sources.csv",
+      "bytes": 3865,
+      "sha256": "b37c9a0b5e7060e0b47dbf45dcd0824982702dc182f344e991d0d1a053cbab87"
+    },
+    {
+      "path": "data/opening_build_sources.json",
+      "bytes": 4961,
+      "sha256": "af8f891bb9b5ed6a80239615aa38c7bede548c6c88a7589ba2e0d99a620bf1e6"
+    },
+    {
+      "path": "data/opening_build_tasks.csv",
+      "bytes": 6917,
+      "sha256": "42cd643c8cfc1968f6cd2562fed3107a411080dbec170a3141b77a5ac055da20"
+    },
+    {
+      "path": "data/opening_build_tasks.json",
+      "bytes": 9197,
+      "sha256": "d47694b785c8602d591213d7714c24c8bb441e766f469637f9f6ac578f7be2cc"
+    },
+    {
+      "path": "data/opening_clash_timeline.csv",
+      "bytes": 1170,
+      "sha256": "ad61a64678f35d0865554c0ab16f839aab6962150e8cd543d129bf3b4f2026ff"
+    },
+    {
+      "path": "data/opening_clash_timeline.json",
+      "bytes": 2099,
+      "sha256": "2f1fa167e2c92a3a12e4c4380eed8ec6f983ce7fa91f8cbac892edc1fccd6461"
+    },
+    {
+      "path": "data/opening_closure_acceptance.csv",
+      "bytes": 3633,
+      "sha256": "4bfc73e14bea282c7e0591ed351972ff7a2a2097101144c62d9ccc99d3108b13"
+    },
+    {
+      "path": "data/opening_closure_acceptance.json",
+      "bytes": 5759,
+      "sha256": "698902ea68bae44d5f506ab09840f38d593bece8b7ca9f0093716bab3b19cdd3"
+    },
+    {
+      "path": "data/opening_content_subset.csv",
+      "bytes": 2220,
+      "sha256": "489a9d6b8cc84535f9e5be8b62f5954194962aa22c764b165a89d3c75a42d35a"
+    },
+    {
+      "path": "data/opening_content_subset.json",
+      "bytes": 2816,
+      "sha256": "418ea132caac7521f04151613a31ed51ebe178da5d5fcd0c0c38ba2dba806b30"
+    },
+    {
+      "path": "data/opening_continuity_rules.csv",
+      "bytes": 2638,
+      "sha256": "5e0c582621832d2aa881259e29c3ba990937ceeb0e0792e597af493007ad6b57"
+    },
+    {
+      "path": "data/opening_continuity_rules.json",
+      "bytes": 4059,
+      "sha256": "040892f8cbf4054a6ed1ae504ec5713ce50955f05583d84dfc2dc5d49b19683a"
+    },
+    {
+      "path": "data/opening_crafting_access.csv",
+      "bytes": 575,
+      "sha256": "2e7348611434db70120331a38027ea439f4ed6013ca8f89e0c3c272dc832bd92"
+    },
+    {
+      "path": "data/opening_crafting_access.json",
+      "bytes": 718,
+      "sha256": "0b8831b371dd22117cb086143cab5ca8fc605ac8eeb81fd7782d68b980111c6d"
+    },
+    {
+      "path": "data/opening_delivery_gates.csv",
+      "bytes": 1348,
+      "sha256": "9203120b994505a48c464477a6448492d333491ef989219b45d8bc0f0519bb23"
+    },
+    {
+      "path": "data/opening_delivery_gates.json",
+      "bytes": 1719,
+      "sha256": "28056275f822597d5fc77271d6383b3959d0da219406b02b57017286cba27bf7"
+    },
+    {
+      "path": "data/opening_design_closures.csv",
+      "bytes": 7152,
+      "sha256": "06315bf35a8f692b26de8007e1edd53ca48808c36ce1dfc2401f79e95b7b9517"
+    },
+    {
+      "path": "data/opening_design_closures.json",
+      "bytes": 8993,
+      "sha256": "20c7d1a5e8468bcdfe23c22c97dca4c829cc9c14914b9a4d4187fd25eba123c4"
+    },
+    {
+      "path": "data/opening_dialogue_states.csv",
+      "bytes": 35076,
+      "sha256": "83379e7282264138e540683f93a722826b0ae93b539247b184a9fa97b27c5f84"
+    },
+    {
+      "path": "data/opening_dialogue_states.json",
+      "bytes": 50133,
+      "sha256": "53ac70c02f425cdfc99c400b4da36a59f89c290f0598ef4395ee4772f5734a35"
+    },
+    {
+      "path": "data/opening_event_contracts.csv",
+      "bytes": 9628,
+      "sha256": "404884861bc4c9214734c57846b95012586acff9c60a0bec2a8c4c1d8f86435c"
+    },
+    {
+      "path": "data/opening_event_contracts.json",
+      "bytes": 13302,
+      "sha256": "45302eba7c3d30d131624cf5700b69050ebfc47497ffc1f11bbb3d05474fc1fe"
+    },
+    {
+      "path": "data/opening_family_cast.csv",
+      "bytes": 4712,
+      "sha256": "f068aa0985ac851efc083cad1ae2c0fa3f9ffdb2ddef0793a5524f4e6b872878"
+    },
+    {
+      "path": "data/opening_family_cast.json",
+      "bytes": 8266,
+      "sha256": "13e25a45b1604779dca078fc4ae2447b0b49ff1a20a2f504cb472b107010ca74"
+    },
+    {
+      "path": "data/opening_family_roles.csv",
+      "bytes": 1419,
+      "sha256": "da45064112f4601b2a3177d771970fe60df305353abb71036114d1e5ca9433dc"
+    },
+    {
+      "path": "data/opening_family_roles.json",
+      "bytes": 1935,
+      "sha256": "80f76521c6ce50393361c688b81010e47277b2f1138f738770c1493135e04e01"
+    },
+    {
+      "path": "data/opening_grave_candidates.csv",
+      "bytes": 539,
+      "sha256": "c8b675d02d38f762ceef5b97505f97a38c29539a250b1b76d7051a4ed5fece1b"
+    },
+    {
+      "path": "data/opening_grave_candidates.json",
+      "bytes": 987,
+      "sha256": "fd9663b1fbf90f4aae956a08d2e9e6f180eaefe8db1805313bf3bf3e8e9f8af1"
+    },
+    {
+      "path": "data/opening_handoff_manifest.csv",
+      "bytes": 4566,
+      "sha256": "7ac9d787c5ca789ca9cc53d10597d7eba8c5abcd62132aec5b2ca0e0d16e5f92"
+    },
+    {
+      "path": "data/opening_handoff_manifest.json",
+      "bytes": 7845,
+      "sha256": "16c5e61b00cd8f7a57417195366eb050a47e92da66b7bce9c71d34508b33f914"
+    },
+    {
+      "path": "data/opening_local_blocking.csv",
+      "bytes": 7360,
+      "sha256": "4bbf7e4a4553cc54d24b29683efe4cece49b4b48921749862accb343f7d5808c"
+    },
+    {
+      "path": "data/opening_local_blocking.json",
+      "bytes": 11572,
+      "sha256": "b22754274958f834da7065a7b3bc46a1b57e25ebd37d2fa80b9412517638b220"
+    },
+    {
+      "path": "data/opening_objects.csv",
+      "bytes": 3139,
+      "sha256": "979b9e8c6c1173576ec47c98d75cfc8742c6fd6de899f8e1197c21a61a488c7c"
+    },
+    {
+      "path": "data/opening_objects.json",
+      "bytes": 4947,
+      "sha256": "1ea9f127f7ab12312cebdd63cea6320fee4cf047554a0810625b260f842a91f7"
+    },
+    {
+      "path": "data/opening_release_contract.json",
+      "bytes": 2033,
+      "sha256": "e9b35ad24d14ad697395e439ade129964b73c0d65cd951dcf704aa273cc09a00"
+    },
+    {
+      "path": "data/opening_reward_pools.csv",
+      "bytes": 5592,
+      "sha256": "57571f4c126574f4c53296b9b2bfa3fe5e4df7ccf07add34a174807d03130c2d"
+    },
+    {
+      "path": "data/opening_reward_pools.json",
+      "bytes": 8201,
+      "sha256": "9fb8e1e82940518b8824a929cdabad74bc80677623dd93e500af9ea78bfab526"
+    },
+    {
+      "path": "data/opening_scenes.csv",
+      "bytes": 10800,
+      "sha256": "be108cc8fab1c3b3b789a65c967b927efd53c59970f61e0f87f6166d9d01b5b9"
+    },
+    {
+      "path": "data/opening_scenes.json",
+      "bytes": 16426,
+      "sha256": "c0bd604188fa32168fe1bf6dc0d021da6a8de5344c58a4a654bd2a3344906757"
+    },
+    {
+      "path": "data/opening_side_details.csv",
+      "bytes": 20217,
+      "sha256": "414bff05ec481ff9fd54789e85ece01c330fc0ce82bb7ae41355cdbad8fabcfb"
+    },
+    {
+      "path": "data/opening_side_details.json",
+      "bytes": 28684,
+      "sha256": "21d42d1fbeb8f343b223b91264bcd6d01f04fcd2e969cac82d24a68e3c4fc66e"
+    },
+    {
+      "path": "data/opening_system_contracts.csv",
+      "bytes": 5989,
+      "sha256": "6069d6d9799aa2d2579cce0400a78de082ecb70b4da8ec4e9dcb93a8b8d44ad1"
+    },
+    {
+      "path": "data/opening_system_contracts.json",
+      "bytes": 6859,
+      "sha256": "fb447fe16d4cfb125237b6643e06592eafef24d824f2cdad39601364fae933b7"
+    },
+    {
+      "path": "data/opening_warrior_action_contracts.csv",
+      "bytes": 8232,
+      "sha256": "3dd70c900f4808056b4759e03efcc0a832fa7dd485a71aa5d344fdc6bcebd58d"
+    },
+    {
+      "path": "data/opening_warrior_action_contracts.json",
+      "bytes": 9833,
+      "sha256": "7b4cea002f38997df3e83a9b044f3b495c6d3e6893aab9343ca30ab588d5243e"
+    },
+    {
+      "path": "data/origins.csv",
+      "bytes": 3147,
+      "sha256": "a137d9266b467db27e7aae02e4909f47798a19bb9afedcc7338593784f45e32e"
+    },
+    {
+      "path": "data/origins.json",
+      "bytes": 4751,
+      "sha256": "cf91cad9e0c205e0ee5fcf67bb681aa7d8482ed3f8c18b34475039166c708978"
+    },
+    {
+      "path": "data/peoples.csv",
+      "bytes": 1884,
+      "sha256": "95de7ddd4d4e222798e2184762c5b7223b8acb239bdb9ab313f4737fc26020e9"
+    },
+    {
+      "path": "data/peoples.json",
+      "bytes": 2833,
+      "sha256": "ee4b5c5d540c90118070c6aa7f86998054a07b3952cf3b5fc07876d4c3da2b0c"
+    },
+    {
+      "path": "data/placements.csv",
+      "bytes": 9871,
+      "sha256": "178fccdea1d27ac41e6aabe2b11d10f49c7fde23b2715a4caa52fa0d70084a9c"
+    },
+    {
+      "path": "data/placements.json",
+      "bytes": 20834,
+      "sha256": "39cb9d6450204f72c861a11af3316c86d4eb3ae1a2f621a893e8fc03318756f2"
+    },
+    {
+      "path": "data/production_asset_register.csv",
+      "bytes": 481796,
+      "sha256": "cfdd0e2bf95b0685f884b2b204f14c53f01ab75de1a73ba2c70cedff2ee0746a"
+    },
+    {
+      "path": "data/production_asset_register.json",
+      "bytes": 1094472,
+      "sha256": "4eaea74592263676c1d65cdc0599a5a1eee4c26685bde89f748e6a80ef68fa1a"
+    },
+    {
+      "path": "data/production_budgets.csv",
+      "bytes": 916,
+      "sha256": "02d4dcaeb641fdea2f2d9602581ace17f83c84f0b1b070ad26f149061db17360"
+    },
+    {
+      "path": "data/production_budgets.json",
+      "bytes": 1195,
+      "sha256": "c82f0677bd6244e44b7cf2da07741edb797bd89c0f4347b96d6e8a385eeaa6c6"
+    },
+    {
+      "path": "data/production_build_jobs.csv",
+      "bytes": 12894,
+      "sha256": "020c5a77dfa75d5166c8a242d32ce90608b7c25a873c1e3eb7c672dcff084e91"
+    },
+    {
+      "path": "data/production_build_jobs.json",
+      "bytes": 18179,
+      "sha256": "8377d81c2774fe2678f303408216f7f9c24d7eb8b514079ddb708c5fa00489ec"
+    },
+    {
+      "path": "data/proposed_tree_feeders.csv",
+      "bytes": 4405,
+      "sha256": "93065567697a945ad23a8ada5574d8a7466a073cf73c796b5f3f039df52ca1b6"
+    },
+    {
+      "path": "data/proposed_tree_feeders.json",
+      "bytes": 8779,
+      "sha256": "c95d8154737403123f213844f3b7709b918df8793d3bd5e14189f8b381296147"
+    },
+    {
+      "path": "data/protected_design_zones.csv",
+      "bytes": 743,
+      "sha256": "3a607cfc8977ebfbe229092bc7af02ab3c798eb2588a14d8947c1bdb74931445"
+    },
+    {
+      "path": "data/protected_design_zones.json",
+      "bytes": 1334,
+      "sha256": "bab1780bd00873ee9e50a3cb0df8c330d64fbd473be4de1a1f772210e5a01054"
+    },
+    {
+      "path": "data/quest_branches.csv",
+      "bytes": 1405,
+      "sha256": "d94c8e32c0d1db53aa022e096599d84f50471a0fd864cd4f43b046b15e67f15b"
+    },
+    {
+      "path": "data/quest_branches.json",
+      "bytes": 2108,
+      "sha256": "9ccef3d95346bdf007c703c44689d235ad8605479a78de25b390d138b1df7501"
+    },
+    {
+      "path": "data/quest_interactables.csv",
+      "bytes": 14331,
+      "sha256": "eff601de403c19ea5236bab1f06a3704aa9c4f89354ee858117a746ee5b7f0a2"
+    },
+    {
+      "path": "data/quest_interactables.json",
+      "bytes": 22768,
+      "sha256": "5b2339e3c9de118ff637ac5071fcc5bd7c708515d031fcd2df1805cf03006b2a"
+    },
+    {
+      "path": "data/quest_placement_bindings.csv",
+      "bytes": 34864,
+      "sha256": "38e832e716974383fd6b48c20100ece50d1f02366f21a31e2082e57e14eb5238"
+    },
+    {
+      "path": "data/quest_placement_bindings.json",
+      "bytes": 60011,
+      "sha256": "eacb62b7622c7b94c6df5b2ed8826155acaa8c43509c6a071f994d5b70f7e572"
+    },
+    {
+      "path": "data/quest_recovery_contracts.csv",
+      "bytes": 339710,
+      "sha256": "a25796434eb79f0a31d64da52d5af980c47ed57c010efd0d6b988e921aaf3765"
+    },
+    {
+      "path": "data/quest_recovery_contracts.json",
+      "bytes": 490189,
+      "sha256": "a930b661b745129fbad4ed5b561fb130cc113c766153ea5f9d24cf1535302bf1"
+    },
+    {
+      "path": "data/race_city_visual_review_queue.csv",
+      "bytes": 4305,
+      "sha256": "23fab4ee82cf124111ebfed689e62f344ce29b042e550495341e5b4e4de40c18"
+    },
+    {
+      "path": "data/race_city_visual_review_queue.json",
+      "bytes": 8314,
+      "sha256": "557c127c1722ef5c62be0a45a67e5f2b2a933c129dff088b16e3e445ce459c89"
+    },
+    {
+      "path": "data/rarity_rules.csv",
+      "bytes": 156,
+      "sha256": "145a8edaef304ef81b4560921e7647ca6f1246c4db54f0bc44e2f4a834385570"
+    },
+    {
+      "path": "data/rarity_rules.json",
+      "bytes": 766,
+      "sha256": "3f2101ff8e978d7f5e5a430306805dbb26e4b853db3fe15a1ef0e1ac31469427"
+    },
+    {
+      "path": "data/recipes.csv",
+      "bytes": 279630,
+      "sha256": "b0e1dcc7d8a52b64b10983d6ba593a4a041f338943b10ae4dcc9b4a1e22cf323"
+    },
+    {
+      "path": "data/recipes.json",
+      "bytes": 616073,
+      "sha256": "7df67284f1582fe5ec817aecfb6b55d0fa18fae6aac45a306a0ad31d3a1aec72"
+    },
+    {
+      "path": "data/regional_content_contracts.csv",
+      "bytes": 18312,
+      "sha256": "aed6dd80e66bddc55b26d62cf5ede7e618f80102073b405dd2b2c709689faba7"
+    },
+    {
+      "path": "data/regional_content_contracts.json",
+      "bytes": 24767,
+      "sha256": "dc463d2f71be9451c2412d93ffb39eabae6f2e9839e8a7c3baea8aa718561d2f"
+    },
+    {
+      "path": "data/regional_event_contracts.csv",
+      "bytes": 15593,
+      "sha256": "cdcc7c68e1afd245ec1a871536aa7ea4d517947ac7e463d61806b2c004252c99"
+    },
+    {
+      "path": "data/regional_event_contracts.json",
+      "bytes": 19405,
+      "sha256": "5bd8b8f6701f251a5eeaa8160f6bbc426ce84cd31c65bb266e853ec46c39e213"
+    },
+    {
+      "path": "data/regional_resource_tiers.csv",
+      "bytes": 13906,
+      "sha256": "36e453f0192b21a801bb90a4ce4e4430b986e02e29dca7bd17f209c387d64f5f"
+    },
+    {
+      "path": "data/regional_resource_tiers.json",
+      "bytes": 21680,
+      "sha256": "cc80c98d031275122619d873997b2f9c328975935c55543e9bba7f71be8ca9dc"
+    },
+    {
+      "path": "data/regions.csv",
+      "bytes": 1662,
+      "sha256": "57afefb4ffe2fbd0ca63fad37d2c9650a359d547cad56c9a06c52852c4c43924"
+    },
+    {
+      "path": "data/regions.json",
+      "bytes": 3793,
+      "sha256": "1aa32128fdb4adaa5644182dfc45b977db4db99f8a16b9965af802f772d970ff"
+    },
+    {
+      "path": "data/resource_node_contracts.csv",
+      "bytes": 480164,
+      "sha256": "11760dfded4ed28275a85717d83d1957abc5169a8eeb3855e9ff60fb7ad111e3"
+    },
+    {
+      "path": "data/resource_node_contracts.json",
+      "bytes": 835825,
+      "sha256": "f3eeea7f10d2be0f93bffbcabde2c2d5bfe87b80e73031d5ecf3f1c3d90e9cde"
+    },
+    {
+      "path": "data/resource_patches.csv",
+      "bytes": 539037,
+      "sha256": "e97b8f640d66d63031f45eef125cfbdeb38b4ac457e4aac95ed10f1fd1ed81ff"
+    },
+    {
+      "path": "data/resource_patches.json",
+      "bytes": 884918,
+      "sha256": "1be1373f3633c33f3c0361e5e52164363f3240e807399c9bd19367d683c8aaa9"
+    },
+    {
+      "path": "data/resource_retirements.csv",
+      "bytes": 1985,
+      "sha256": "18895c3ee18e131b548717173fdeabef4dff9f1d81a89009c06afcf21629b856"
+    },
+    {
+      "path": "data/resource_retirements.json",
+      "bytes": 2669,
+      "sha256": "93c5957ec9aae99c091ff6bde0fc99ff5f0d6726213d932be49acec1284db00b"
+    },
+    {
+      "path": "data/review_resolution_acceptance.csv",
+      "bytes": 4079,
+      "sha256": "767d945d286727981151f744f0b49192817d7a18b8aedf79dda8b2abb3f184e1"
+    },
+    {
+      "path": "data/review_resolution_acceptance.json",
+      "bytes": 5571,
+      "sha256": "006f27eb6051a32eddebaec3013e748e8fc5cb71a55ea32695e39843af6afa57"
+    },
+    {
+      "path": "data/review_runtime_contracts.csv",
+      "bytes": 2691,
+      "sha256": "1335449f22c5a88dd2b68cc3810f41b37374f6600b5682e52bb1fe50871891df"
+    },
+    {
+      "path": "data/review_runtime_contracts.json",
+      "bytes": 3311,
+      "sha256": "d5b962c9cdfe16dac2c30102d80dfe6865f59718d50995a88db60bdbd123bd5d"
+    },
+    {
+      "path": "data/riding_quest_stages.csv",
+      "bytes": 12226,
+      "sha256": "6dbf23043f056161aa5d22414aeaae04bd6abf0f95ade21729f7340d63d90ebf"
+    },
+    {
+      "path": "data/riding_quest_stages.json",
+      "bytes": 16598,
+      "sha256": "acaf34cfaf8107aeb0aedeb16b0bbcb415a7ac8cdcfb685d352cae6bda2ff08d"
+    },
+    {
+      "path": "data/riding_quests.csv",
+      "bytes": 1049,
+      "sha256": "f3df7a117d95efc67748bdc349584cfe538d9d9a623a01553da9b93f554945c7"
+    },
+    {
+      "path": "data/riding_quests.json",
+      "bytes": 2092,
+      "sha256": "a40da3582b45e2bafdbd17c43d6bf15889c2e9675697bd2dbb90b9cc41ce954a"
+    },
+    {
+      "path": "data/settlement_blocks.csv",
+      "bytes": 81516,
+      "sha256": "befaf597349420485233fedb9faf35de4356b1ae78767d3a0f8e0bce2cc5d340"
+    },
+    {
+      "path": "data/settlement_blocks.json",
+      "bytes": 121258,
+      "sha256": "1339c0ce528eda85c9eb7c4c04a20d41989298250a3c86797aefc8e70ce0b08d"
+    },
+    {
+      "path": "data/settlement_districts.csv",
+      "bytes": 25347,
+      "sha256": "c362ec4f11cdb56c115722bee31b594736a7a5a54eeef37d338d2a6de8588289"
+    },
+    {
+      "path": "data/settlement_districts.json",
+      "bytes": 45337,
+      "sha256": "85c453d0bb5291d6e423614e2f79944e21830c4483d5c1608957635e29601c4a"
+    },
+    {
+      "path": "data/settlement_extents.csv",
+      "bytes": 8368,
+      "sha256": "6fe0d48622ebb14f0b4aba5ae2530e627542191c76cd2a9a81c4aa1601178456"
+    },
+    {
+      "path": "data/settlement_extents.json",
+      "bytes": 15577,
+      "sha256": "7afbc844f383adcaaab2cafb0e9330108ba62d424f085ec4fcca477423eeca64"
+    },
+    {
+      "path": "data/settlement_revision_rules.csv",
+      "bytes": 1735,
+      "sha256": "2bc96a756c694500cfbf1a9ab648fca51ba08a6aa4f94f42d0164a5ff76e2640"
+    },
+    {
+      "path": "data/settlement_revision_rules.json",
+      "bytes": 2028,
+      "sha256": "e74172dc43024b02856f7fa9e09536254a6620e53faf9fac41c4ba8cf9751007"
+    },
+    {
+      "path": "data/settlement_streets.csv",
+      "bytes": 8843,
+      "sha256": "55b7cd597320b7900fd87224faaabdf84194312b960865266888d7c672b21b6f"
+    },
+    {
+      "path": "data/settlement_streets.json",
+      "bytes": 18533,
+      "sha256": "3454ea2a90633eaec1f6776235e878c2a9c054e1cdbfa0992a0786cbd2cd5b6a"
+    },
+    {
+      "path": "data/settlements.csv",
+      "bytes": 6933,
+      "sha256": "704fa4ba98a30ff651e6ff49138b306685430dc448cf4348deb6f5faedb5fab5"
+    },
+    {
+      "path": "data/settlements.json",
+      "bytes": 9583,
+      "sha256": "d2aa05fc02872ceaaa93671520a81d7359427c41d611a4bd4c0445c4e7949491"
+    },
+    {
+      "path": "data/shop_experiences.csv",
+      "bytes": 24626,
+      "sha256": "c9315a481774c9461eeb5bae87e020ab93ab75ef7539d078371bf66eca1f3fc9"
+    },
+    {
+      "path": "data/shop_experiences.json",
+      "bytes": 33270,
+      "sha256": "2d1299f3af6380be552c1b31af143d58f7242f1def6e8d1fbfa14f3d06382e81"
+    },
+    {
+      "path": "data/side_conversations.csv",
+      "bytes": 63709,
+      "sha256": "c7753e642a6d247d10574bbb353d92338c409c6f584b5b294cb7992d92c6c96c"
+    },
+    {
+      "path": "data/side_conversations.json",
+      "bytes": 89320,
+      "sha256": "d0c6720adec032c48f17ad8974cb65628721d4faee6357d42e4a00d409b2780f"
+    },
+    {
+      "path": "data/side_quests.csv",
+      "bytes": 90046,
+      "sha256": "be3e4a769712a496695d57f5ef16c5bfb2d255c90a4bde42bc8675343e71029b"
+    },
+    {
+      "path": "data/side_quests.json",
+      "bytes": 121795,
+      "sha256": "08996432133278bf72110f5207b9e83c370fc2811480cf4cf8a0b257a5544e3a"
+    },
+    {
+      "path": "data/skill_activity_specs.csv",
+      "bytes": 14972,
+      "sha256": "94957c0fa2b8a4c1fa2798fc8b9567e39f44ecc57b8723108c875b1c8ddcb17e"
+    },
+    {
+      "path": "data/skill_activity_specs.json",
+      "bytes": 19657,
+      "sha256": "c70bbbe3ca40dece874265a8a12f4646e270868e9d1c74948c07ffb7d92585e5"
+    },
+    {
+      "path": "data/skill_band_contracts.csv",
+      "bytes": 173558,
+      "sha256": "315ae5565b00d3a919298375b9aada2d0f8378af52870fc707e143fed80dcea1"
+    },
+    {
+      "path": "data/skill_band_contracts.json",
+      "bytes": 241385,
+      "sha256": "bbef910fd65905c4318f102a2b348597b8a7987582a43333f1dcddb16edafd0f"
+    },
+    {
+      "path": "data/skill_level_book.csv",
+      "bytes": 365265,
+      "sha256": "eb51429633f5c2a1a01f8036a3ec12de8bc33febc10a9a2929a7731ef53720af"
+    },
+    {
+      "path": "data/skill_level_book.json",
+      "bytes": 1005291,
+      "sha256": "affd98a3a49ee44d11010f2b8c6544576c7b0f3c9830b95c467b5d7f368f5736"
+    },
+    {
+      "path": "data/skill_mastery_rewards.csv",
+      "bytes": 2718,
+      "sha256": "cfa99ba9f0e93ce8d73350993104c33671dae1f6c4113fb52746ed3b841988b6"
+    },
+    {
+      "path": "data/skill_mastery_rewards.json",
+      "bytes": 4984,
+      "sha256": "77e37e3a1c8adf2d73b9426467df2a9131078d471d3bf6f81743b343ae43762d"
+    },
+    {
+      "path": "data/skill_unlocks.csv",
+      "bytes": 275371,
+      "sha256": "9098a70755167dd3aaa8c07fa6c3170eaa08fab51865c91ea09a551effebf41e"
+    },
+    {
+      "path": "data/skill_unlocks.json",
+      "bytes": 539771,
+      "sha256": "378aeb166cc330e1e6da92e1e0861d61fe10b6f97955a4c5b34d9e17bbb02052"
+    },
+    {
+      "path": "data/skill_utility_actions.csv",
+      "bytes": 50068,
+      "sha256": "7564351baf181629215d414ad965c2a7f5bceae52956061b71f197c97ca1400a"
+    },
+    {
+      "path": "data/skill_utility_actions.json",
+      "bytes": 63369,
+      "sha256": "60a6ade13be42e8af87f7565874ee17279124f2d686113c1b478b1fea0f9a878"
+    },
+    {
+      "path": "data/skills.csv",
+      "bytes": 3396,
+      "sha256": "985c0151fdd1db6cbfc49b637a08a0ba95e1e8d189e8eff741876be2211e3eae"
+    },
+    {
+      "path": "data/skills.json",
+      "bytes": 5946,
+      "sha256": "bda7a998ec7a6669bcb49d6fb7bd99d36b02260002cf3adcf34ef87c5ac61207"
+    },
+    {
+      "path": "data/source_manifest.csv",
+      "bytes": 4919,
+      "sha256": "adb274218d3d1bc786f07b8433d721d0397684463650b37366683ec25beb4bbc"
+    },
+    {
+      "path": "data/source_manifest.json",
+      "bytes": 7008,
+      "sha256": "d95e498d3e51a30cdb848ae968e7ba579e911169e98bbfde9797cbb7ddec3670"
+    },
+    {
+      "path": "data/special_discoveries.csv",
+      "bytes": 1233,
+      "sha256": "285386cb6c4fece13409eecb9cafa2bb25113bf188153a7a102af1004e3c0cdf"
+    },
+    {
+      "path": "data/special_discoveries.json",
+      "bytes": 1655,
+      "sha256": "44eddbeab7756467dc6536112eeeeaa0ff9e0dcc65b567907e8174a9b228e3a5"
+    },
+    {
+      "path": "data/special_encounter_actors.csv",
+      "bytes": 1328,
+      "sha256": "1a3fa26e01642e68ba90b529a0268ec09dfb258d6b2b4ea14afda7b5f69492dc"
+    },
+    {
+      "path": "data/special_encounter_actors.json",
+      "bytes": 1772,
+      "sha256": "9c8b16afb1184f1c151e98065623e8a479b568be60bfad0070b69d089674675b"
+    },
+    {
+      "path": "data/station_contracts.csv",
+      "bytes": 6553,
+      "sha256": "998dd778a80303c3ff61eca742ceb7d33a99d488bee86001d78a2da0c7f58f7a"
+    },
+    {
+      "path": "data/station_contracts.json",
+      "bytes": 9418,
+      "sha256": "b582e82293675ed68683c63a667209575ed1923f443a56b750e13e7ca29db110"
+    },
+    {
+      "path": "data/status_effects.csv",
+      "bytes": 30208,
+      "sha256": "ecea4bd446205f04ab0146e90e5d0e7b31183010a4cb0e0bd3885de9f6c51d2d"
+    },
+    {
+      "path": "data/status_effects.json",
+      "bytes": 45634,
+      "sha256": "2c09913da0a5b12e26f92e05c7c51f2ea555ad5bc93df087cf6abeed1a2df3eb"
+    },
+    {
+      "path": "data/status_rules.csv",
+      "bytes": 2406,
+      "sha256": "e4f9ea84e0f74107d662346ea3ced76cee6bed6226b615967e79d4999895b10c"
+    },
+    {
+      "path": "data/status_rules.json",
+      "bytes": 2837,
+      "sha256": "aeae80e2ebd60fa142b888f5ed022c7b26ff4ac5e38a58b978edf99c18effb73"
+    },
+    {
+      "path": "data/surface_coverage.csv",
+      "bytes": 37410,
+      "sha256": "1d81c5d5cce2aa217412f3035904a5ccaf8ef6498523211d964bdad1376b0086"
+    },
+    {
+      "path": "data/surface_coverage.json",
+      "bytes": 71230,
+      "sha256": "3bc7b2b0c283dcc4b5e0dfd0e31cb4a5bbb1116c31999700c1df90a7fae48b12"
+    },
+    {
+      "path": "data/targeting_acceptance.csv",
+      "bytes": 4310,
+      "sha256": "cf42e5c251a698c117eba0da3c9065658b950bb1bb69edc19080a725865248cd"
+    },
+    {
+      "path": "data/targeting_acceptance.json",
+      "bytes": 5885,
+      "sha256": "562d775f37dd6cf955a9e72c8034717c811c3cc75214f647a222ed210755c6d9"
+    },
+    {
+      "path": "data/targeting_bindings.csv",
+      "bytes": 3840,
+      "sha256": "3988c603cda1781ff6ad75a8ee9f6aefa9af1e2fe51a697bbc48f9f5820e4267"
+    },
+    {
+      "path": "data/targeting_bindings.json",
+      "bytes": 5002,
+      "sha256": "72f391ab3a44ffe669df37e1b488ee42d9ca5388ad333b034c287138deefdc6b"
+    },
+    {
+      "path": "data/targeting_references.csv",
+      "bytes": 1055,
+      "sha256": "9c1c39e0ce397148c579270a09ca41195fd63246d094b994d410dd49a48213ff"
+    },
+    {
+      "path": "data/targeting_references.json",
+      "bytes": 1300,
+      "sha256": "0d3d72b7e5381357285c2e8fcc9f1068703d264c8353972e27daada45c4ac7f5"
+    },
+    {
+      "path": "data/targeting_rules.csv",
+      "bytes": 8579,
+      "sha256": "549c4afc20e4d38404e969eac7fe145774a48d0aa13b26d655e890d4e556e423"
+    },
+    {
+      "path": "data/targeting_rules.json",
+      "bytes": 9970,
+      "sha256": "bcc34d3219691844787312f5c74653b4ff316e864e68a3c03b564d7303d8845f"
+    },
+    {
+      "path": "data/terrain_fit.json",
+      "bytes": 1379508,
+      "sha256": "3412452c513c79ca75a4fed7891febc9a782643585ed70c4ce8e20ff748d973b"
+    },
+    {
+      "path": "data/ui_acceptance_cases.csv",
+      "bytes": 17566,
+      "sha256": "4507bcdc55123fabc246a5d4e6a0da84ffc4768a99fe81b238cc96b4463f6988"
+    },
+    {
+      "path": "data/ui_acceptance_cases.json",
+      "bytes": 24150,
+      "sha256": "5f8c7d1988b56a0f23a8dca8ee353824620b658ef4de8b876b41941b645cf666"
+    },
+    {
+      "path": "data/ui_command_payloads.csv",
+      "bytes": 19817,
+      "sha256": "e4a41463a9dbddb8f97f07632d1ed30be5544cde511866738ca4509d5673b5ad"
+    },
+    {
+      "path": "data/ui_command_payloads.json",
+      "bytes": 29733,
+      "sha256": "e0f7faaf1502e306eb228c0d32c9fe1f565cb0c9f2975b6817833c2f289102ee"
+    },
+    {
+      "path": "data/ui_commands.csv",
+      "bytes": 24143,
+      "sha256": "22e27eed5a7b18c8a6c856b8ae9ab077c2926398d3b6ec9f7dbd5200fff7b70c"
+    },
+    {
+      "path": "data/ui_commands.json",
+      "bytes": 32810,
+      "sha256": "2b197aec4bd6959034cf904eb1567528e3c6375f20ffc57b150d625b5edd5e2e"
+    },
+    {
+      "path": "data/ui_feature_routes.csv",
+      "bytes": 46739,
+      "sha256": "24b39ca40119c597194dcf7aebe446c6f1dca7c646cacc5aa8f766a85771eace"
+    },
+    {
+      "path": "data/ui_feature_routes.json",
+      "bytes": 68974,
+      "sha256": "3847bf9dce6c9bca56b17ebe28862f0f10fd57a294ef7484605ee66e0cd9e6ca"
+    },
+    {
+      "path": "data/ui_models.csv",
+      "bytes": 17905,
+      "sha256": "8b7e78c264dae7834ff04ac6b66f0942ef5e9defaa5633229f6b6b076d772efa"
+    },
+    {
+      "path": "data/ui_models.json",
+      "bytes": 25955,
+      "sha256": "6937ac5993c3cbd91f1f557dc26a37be583b5b59f9bac2998c9ba04fadab2c75"
+    },
+    {
+      "path": "data/ui_screens.csv",
+      "bytes": 29772,
+      "sha256": "0b92b37391001414492cea8f49ce4a1f2905dd765db34bceddcac26317cb9502"
+    },
+    {
+      "path": "data/ui_screens.json",
+      "bytes": 42021,
+      "sha256": "86bf40022578a73406558ebe6fb07905838140753117f1c5c13768e7dc0b25ac"
+    },
+    {
+      "path": "data/ui_value_types.csv",
+      "bytes": 9595,
+      "sha256": "b4510fadc9456a0e8759011a31b2ba91202feb9f2a360483aedda10815694184"
+    },
+    {
+      "path": "data/ui_value_types.json",
+      "bytes": 14228,
+      "sha256": "8c7937483f27387340edcd7ce6ecb368e41af2fa5f06f029a6e806cda2a320de"
+    },
+    {
+      "path": "data/underwater_cities.csv",
+      "bytes": 2804,
+      "sha256": "9c87c2d8ed9d51b98d340546364908be010d730c6b3bd72aead099b35a6b7189"
+    },
+    {
+      "path": "data/underwater_cities.json",
+      "bytes": 3461,
+      "sha256": "8415c783d577366288fa9ca271083a06c4411403ef5d1e5bc2d3a76ac586dfbe"
+    },
+    {
+      "path": "data/upgrade_recipes.csv",
+      "bytes": 3871,
+      "sha256": "7376d0cd31ff44556c88d40e96df07d149250614eccaef16890f2e4f3beb530a"
+    },
+    {
+      "path": "data/upgrade_recipes.json",
+      "bytes": 5696,
+      "sha256": "cba30a9d7cc446328435b464f2a644857b63f678c5137ee2a25663608da25146"
+    },
+    {
+      "path": "data/vendor_stock.csv",
+      "bytes": 208385,
+      "sha256": "1f936d06010805cab7c499ad99f28396fc4254ace07a0c80760f999862a50d86"
+    },
+    {
+      "path": "data/vendor_stock.json",
+      "bytes": 422949,
+      "sha256": "6495fcdd1494fd7d6013a5b4af0a67616dd4da2d1680b36c4e7823c17b875a74"
+    },
+    {
+      "path": "data/vendors.csv",
+      "bytes": 19170,
+      "sha256": "0b096ac1d561dbfbd2ee6337c16032fa7757d4efd2e1a5b0dafa687743e6c7bf"
+    },
+    {
+      "path": "data/vendors.json",
+      "bytes": 30049,
+      "sha256": "9ff69e03a088679413f6cfaa06adcb3687d1fcb673edf31792b515013f25331c"
+    },
+    {
+      "path": "data/visual_authority_updates.csv",
+      "bytes": 1127,
+      "sha256": "9316b9990478c36d40f05b3c47b9cdecc05a60d7fce64edba33672b125307902"
+    },
+    {
+      "path": "data/visual_authority_updates.json",
+      "bytes": 1380,
+      "sha256": "75df7cf3b9b736e224ed703839b675ccea5ebe52607d1121b278c5d9dca55e5b"
+    },
+    {
+      "path": "data/visual_quality_benchmark.json",
+      "bytes": 8590,
+      "sha256": "7cdc5b8be9ac9231a8707617f2152bfd7c9f8b21f0204a703042b24f334f23b4"
+    },
+    {
+      "path": "data/weapon_profiles.csv",
+      "bytes": 909,
+      "sha256": "02e2b1092c69afc82e8cff8e7525822f6edf4ac1148ff704b8ff5fc0a2be43c1"
+    },
+    {
+      "path": "data/weapon_profiles.json",
+      "bytes": 3139,
+      "sha256": "abbcafa35ac08a6d530b9f4ce77aea6d68ef690d1f9a1e5a9114566c094d5628"
+    },
+    {
+      "path": "data/whole_design_review.csv",
+      "bytes": 10828,
+      "sha256": "c83e441df53103f47839cf2d611bdd0bb5a94d18123fa2df625a9cc3a49511f8"
+    },
+    {
+      "path": "data/whole_design_review.json",
+      "bytes": 13862,
+      "sha256": "a1e77d3b12f47ccd9c55be442ddb293df1eb735c6c0b5187e8252312ee60ea5e"
+    },
+    {
+      "path": "data/wilderness_bosses.csv",
+      "bytes": 3827,
+      "sha256": "b63b8759e5b20c7ab0ac767c0fa126ac7dcc9ac5e0fc088c9b5cce9327ebd909"
+    },
+    {
+      "path": "data/wilderness_bosses.json",
+      "bytes": 5711,
+      "sha256": "0071709474ada9cb2d817c383fc3aa1aeaac420019fe3578a27e1c7a12aa736a"
+    },
+    {
+      "path": "data/world_level_policy.csv",
+      "bytes": 10346,
+      "sha256": "00fb29602224fa601647b1bc173de6d7b21fdb71d532a78a01999afea963320f"
+    },
+    {
+      "path": "data/world_level_policy.json",
+      "bytes": 12587,
+      "sha256": "cdeb4ed306874353897c2e081720f44dc617b7603d3a3f6c734af12071c03e84"
+    },
+    {
+      "path": "data/world_visual_atlas.json",
+      "bytes": 8853253,
+      "sha256": "69fa25aada7ee856a282c448e11c318d45b59b1b233b834147c115d89ef7b9b1"
+    },
+    {
+      "path": "data/world_visual_atlas_browser_checks.json",
+      "bytes": 8736,
+      "sha256": "c6b81e7ac632006ca15b8ea717e4135ae4f5e7fc223b659bc437e9fc2a5aa520"
+    },
+    {
+      "path": "data/world_visual_atlas_checks.json",
+      "bytes": 9297,
+      "sha256": "f57fbb199bb2bb47f2ca97d1de1941f2a97027895b44b36b13e3bfe44a8284c4"
+    },
+    {
+      "path": "data/world_visual_gap_review.json",
+      "bytes": 11888,
+      "sha256": "c2bfac1d1bb9a66d71167417af62b8448c27cc0dd849eee95273372dd3c8a1bd"
+    },
+    {
+      "path": "data/xp_curves.csv",
+      "bytes": 4546,
+      "sha256": "dbb56ab7b9e7bb093e5afdf53b8b1928c8b50798650d76f495655ae467b13d1f"
+    },
+    {
+      "path": "data/xp_curves.json",
+      "bytes": 20711,
+      "sha256": "df8960b923521d610f7b6bc6ba41b1c9e7afa007596e002539dff2a217e626b2"
+    },
+    {
+      "path": "data/zone_content_additions.csv",
+      "bytes": 5215,
+      "sha256": "291e9ac8f464a967634764cbe452a50f5483372ffcb7120e6ba6ee9e9a85b15a"
+    },
+    {
+      "path": "data/zone_content_additions.json",
+      "bytes": 6386,
+      "sha256": "9cd679eeaa6194b082581fb29c937af59884914c83741acdb6d2e8e296bdda71"
+    },
+    {
+      "path": "Design-Review.html",
+      "bytes": 5861788,
+      "sha256": "b605a20e8addcb77d36a7d9eb2cdb98f992090f1988c3e3dcb07ce1138bac91e"
+    },
+    {
+      "path": "Dragonite-Reference-Review.html",
+      "bytes": 12697,
+      "sha256": "f9736f3fb3afa355fb2152353c3e870b35d65de1e5407a2bca1eab828b038706"
+    },
+    {
+      "path": "Dragonite-Ridge-and-Valley-Review.png",
+      "bytes": 839917,
+      "sha256": "727a9f963124522f1ff732130ef3c5e02cd189b5e31a1666ca2bfc7367e55b45"
+    },
+    {
+      "path": "finalize_design.py",
+      "bytes": 21184,
+      "sha256": "207612c251ff2a10f817bcda50734cbad5351a2acbd372bcc30f28e4abc30f14"
+    },
+    {
+      "path": "finish_opening_design.py",
+      "bytes": 50188,
+      "sha256": "90db4de03ca2caa15f4c27d2d8ba2f21f2eec9b159738ca790bed2aaccde2ca4"
+    },
+    {
+      "path": "First-Playable-Message-for-Build-Chat.txt",
+      "bytes": 3945,
+      "sha256": "0860bd8684637e41b532878d584f7a074724dfcfb6880c92429fbb6f01ee5a51"
+    },
+    {
+      "path": "first-playable-queue-last-run.txt",
+      "bytes": 8165,
+      "sha256": "985c3d48c8fb76c33c4e553857870b6012ac86e41d15bfc3414a7fccb9d89c9d"
+    },
+    {
+      "path": "fit_world_terrain.py",
+      "bytes": 30613,
+      "sha256": "95129a537c29f4f26a2faf44621236851f4d228316c412dc54199b67a1a6fa3d"
+    },
+    {
+      "path": "INTERFACE-QA.json",
+      "bytes": 300,
+      "sha256": "9eac12bfc2e04511b6c6f8fe2de2a34f9a67f5b053a788c19dfefc433cde3d0f"
+    },
+    {
+      "path": "Interface-Review.html",
+      "bytes": 198437,
+      "sha256": "be53bb22c9de4ac77c486f39344bc9d471d27da21ea9043b97ee51f9e6bc769c"
+    },
+    {
+      "path": "Map-Design-Atlas.html",
+      "bytes": 203926,
+      "sha256": "cc66f60d48df664820c59486fa58701e1057d2aa4a7cfe63b2c97b4c66cde33b"
+    },
+    {
+      "path": "Map-Design-Overview.png",
+      "bytes": 3801494,
+      "sha256": "b161ed410f3c1c396dcf38053eaafdd3cbb96c00e07dd4e7b2cb8961eae52e1e"
+    },
+    {
+      "path": "MAP-WORKFLOW-QA.json",
+      "bytes": 368,
+      "sha256": "724ca8daa3693ee7c6d8b609ba42c330456dc360dce9f7c68c5302bf36be46de"
+    },
+    {
+      "path": "mount-update-last-run.txt",
+      "bytes": 7095,
+      "sha256": "f7da608cb0654395918a5ff4ad913cb0accc3f7ce83f3f414b4394de7f201d23"
+    },
+    {
+      "path": "natural_wilderness_layout.py",
+      "bytes": 12000,
+      "sha256": "f855888d2fd0dbe7b86474ac0e29ceb216108b8e19ac9cf6e00bcdafe7fd4c1c"
+    },
+    {
+      "path": "opening-final-validation.txt",
+      "bytes": 6055,
+      "sha256": "6ca316ccac7e6002233b9fb9e2bc0e077a0166fbc4a62b787944da67797d3a61"
+    },
+    {
+      "path": "opening-handoff-last-run.txt",
+      "bytes": 8095,
+      "sha256": "c05b4f558b18b6f75896c35233cb3a85a240f7eccafb65a59d7627a35e65da15"
+    },
+    {
+      "path": "PACKAGE.json",
+      "bytes": 323,
+      "sha256": "84d0f1b8866890af21776d613df5f5746f37646058cdf59193ccc9d7b058d1fc"
+    },
+    {
+      "path": "production/briefs/ASSET_HERO_DRAGON.json",
+      "bytes": 1484,
+      "sha256": "325b5d40fa4f232b721566a39301ab3930b846635dd566616014166d676ebbbc"
+    },
+    {
+      "path": "production/briefs/ASSET_OPEN_AUDIO.json",
+      "bytes": 1420,
+      "sha256": "aec0d472d2ac15f9cdea1e767eee2204dc29c04149035d00b65096bfe98fd967"
+    },
+    {
+      "path": "production/briefs/ASSET_OPEN_CAST.json",
+      "bytes": 1431,
+      "sha256": "6c8464e7f305ec272266d3361d717dfa1190ea184ec92c41a997e92a986316b1"
+    },
+    {
+      "path": "production/briefs/ASSET_OPEN_ENV.json",
+      "bytes": 1421,
+      "sha256": "61ccf208297e4c90bdbc35d87fd2be40fe882cd598ccba8ef90d56d73eaa1231"
+    },
+    {
+      "path": "production/briefs/ASSET_OPEN_FX.json",
+      "bytes": 1416,
+      "sha256": "dbc08d88f11dab34904537f15b6963366c02fb4c25a53f892d034d1b86a2be2f"
+    },
+    {
+      "path": "production/briefs/ASSET_OPEN_MOB.json",
+      "bytes": 1361,
+      "sha256": "0c36630024966cfa6b4fbd4cb7594abaa76e92105acf9142f5ff91c3727155ef"
+    },
+    {
+      "path": "production/briefs/BUILD_CONTRACT.json",
+      "bytes": 1410,
+      "sha256": "10310cf93fa5995c8680c89ea70b420d1c9222ebdb62aaefb8e895d132024655"
+    },
+    {
+      "path": "production/briefs/BUILD_OPEN_GAME.json",
+      "bytes": 1471,
+      "sha256": "11e03e5767d58bdaaa6cfd2bf4e2130f7cb0274eacdc339c83061a09291c95e8"
+    },
+    {
+      "path": "production/briefs/MAP_CITY_BLOCKOUT.json",
+      "bytes": 1490,
+      "sha256": "02f51a4d2464fa3db33b4c7504f11c3243581a19708e09c9d6505b32018141a3"
+    },
+    {
+      "path": "production/briefs/MASS_ASSET_BATCHES.json",
+      "bytes": 1579,
+      "sha256": "9e06c8ee3289708fa29e4abc7d728669d4c30943dbc997fae994da0d9d0b0682"
+    },
+    {
+      "path": "production/briefs/PLAY_OPEN.json",
+      "bytes": 1371,
+      "sha256": "8366c917736857a8641d8cd002b0f6cfbc0b7ebe9cfb443d3d9d06c895ae3977"
+    },
+    {
+      "path": "production/briefs/REVIEW_OPEN.json",
+      "bytes": 1494,
+      "sha256": "3730d5cdf03cd7ea61b971de4e5bde6bbcbfbb28dc8abe111404d62cdcfb64e3"
+    },
+    {
+      "path": "production/crafting-world-review/2026-10-18-resource-skills-world-audit.json",
+      "bytes": 4497,
+      "sha256": "c0c7efd422c4f7a48960adbc240d1fc1003327f455e91bcd94d5c6a6efbaa8bd"
+    },
+    {
+      "path": "production/creature-review/2026-10-18T125629Z-review.json",
+      "bytes": 1967,
+      "sha256": "70b2a22645ee0228b8c08294b260c79fb8f07f953719e3db01a864d9b3a474be"
+    },
+    {
+      "path": "production/creature-review/2026-10-18T131130Z-review.json",
+      "bytes": 2762,
+      "sha256": "eefc3f97c4ff6c0a61068b22b55bf76423b6ee1eda3313fff807e0e51fbaf02b"
+    },
+    {
+      "path": "production/creature-review/2026-10-18T132630Z-review.json",
+      "bytes": 1934,
+      "sha256": "738d688aa7d27117bb55e0e2c2fa9a933d9eea64a8a541b8f14fb076a609d627"
+    },
+    {
+      "path": "production/creature-review/2026-10-18T134130Z-review.json",
+      "bytes": 2278,
+      "sha256": "b9fafcdcdcaaf66a2da4f948f68033712293dce1ca7a73bc948ca77416980820"
+    },
+    {
+      "path": "production/creature-review/2026-10-18T135630Z-review.json",
+      "bytes": 2133,
+      "sha256": "bea03b5604c879eb2991ebf1e87d3c9279bbc9e09e3180ca72f90c5ff0046dcf"
+    },
+    {
+      "path": "production/creature-review/2026-10-18T141130Z-review.json",
+      "bytes": 2129,
+      "sha256": "5c0b747ad8b4eaa35b3faedd414bd855f5195da6b149f15e4e1c71f7f9313e68"
+    },
+    {
+      "path": "production/creature-review/2026-10-18T142630Z-review.json",
+      "bytes": 1429,
+      "sha256": "f2f2a05ab5e34212f20ad2e73a683516fb510ba0c185201dd293ce2fc4fdf7b6"
+    },
+    {
+      "path": "production/creature-review/2026-10-18T144130Z-review.json",
+      "bytes": 1915,
+      "sha256": "f5e48fa4e54ba4f231ca0aba8910eaac158273729bb98a4741c1badabe8b1a38"
+    },
+    {
+      "path": "production/creature-review/2026-10-18T145631Z-review.json",
+      "bytes": 1268,
+      "sha256": "5fda134f52699f03146bb0a58574de5d2b3e672002cd710aa7358bbe1bb57d43"
+    },
+    {
+      "path": "production/creature-review/2026-10-18T151131Z-review.json",
+      "bytes": 1883,
+      "sha256": "097b8fb84594650f2e79a7bdcf0afaac13d9a300d84bf03b1738ff976d9bdace"
+    },
+    {
+      "path": "production/creature-review/2026-10-18T153031Z-review.json",
+      "bytes": 1854,
+      "sha256": "d82dff3a2aca839dbc703ed0329901ae5ad540165631a4dd4ff609c77dcd31b4"
+    },
+    {
+      "path": "production/design-consolidation/atlas-desktop.png",
+      "bytes": 868748,
+      "sha256": "555959795db63b7d17b491298f37aecfc18abf438d20c9c2358afd49355e548e"
+    },
+    {
+      "path": "production/design-consolidation/browser-review.json",
+      "bytes": 4811,
+      "sha256": "24cfc2be384cfe5c7b89fbc4f1f6c6067f99d4af53d66c27d344f7356b316083"
+    },
+    {
+      "path": "production/design-consolidation/catalog-mobile.png",
+      "bytes": 31868,
+      "sha256": "3d5eeb5cadac286a3fd60ff1959a29aa077cc6c4909b002e2a24e6d88bc06210"
+    },
+    {
+      "path": "production/design-consolidation/final-rebuild.log",
+      "bytes": 7723,
+      "sha256": "589400cd637e1534fea3e4c9675a666c07ce83a983e3c08b800c699603fec19a"
+    },
+    {
+      "path": "production/design-consolidation/latest-review.json",
+      "bytes": 872042,
+      "sha256": "73e82567b2e04517eb687413e89aa61c438e7407d4fac6aad477c84a3bf1a9f3"
+    },
+    {
+      "path": "production/design-consolidation/legacy-validation.log",
+      "bytes": 6641,
+      "sha256": "3f9108dc304671765da2f5283a810ba548109ded55ab815caa72a279e217e063"
+    },
+    {
+      "path": "production/design-consolidation/revision-manifest.json",
+      "bytes": 143622,
+      "sha256": "7ae1b898a1411c4b3685b570e35c0e1b659ecb02300786976c6316baf1d81b8b"
+    },
+    {
+      "path": "production/first-playable-review/2026-10-18T0015Z-review.json",
+      "bytes": 2802,
+      "sha256": "7e2aebf71de613fb5c4a372ba28d22cc268aa5c46e06f6c8ab8c41744225f668"
+    },
+    {
+      "path": "production/first-playable-review/coordination.json",
+      "bytes": 2154,
+      "sha256": "27101e19d45ec808f50282d427fdcbf9e56dfa7021846c1340246bc9edfb110c"
+    },
+    {
+      "path": "production/terrain-fit/atlas-inn.png",
+      "bytes": 816197,
+      "sha256": "941aa0b8bb438774eed4e635d6cd9527bdf5c198ed0802ad455921b1a25ab579"
+    },
+    {
+      "path": "production/terrain-fit/browser-review.json",
+      "bytes": 1029,
+      "sha256": "973c5bc576b634dc2fdd52c206c0aa7f1b89bc00e6a06a0425fc234cfa5cc5a5"
+    },
+    {
+      "path": "production/terrain-fit/cache-key.txt",
+      "bytes": 64,
+      "sha256": "1bca8c373616679b5b810d42ddac1c1eec1163204c8451d207f04a91c3d567c0"
+    },
+    {
+      "path": "production/terrain-fit/delivery-manifest.json",
+      "bytes": 1251,
+      "sha256": "d44791115023dbd64289a1e80b5511a9767d9c75206199c76f243ee2d2a0d348"
+    },
+    {
+      "path": "production/terrain-fit/installed/manifest.json",
+      "bytes": 50498,
+      "sha256": "c4aa22923eb5f64d8efaa21b2155ea62adcebec9712e3de39ea61ce826d29371"
+    },
+    {
+      "path": "production/terrain-fit/opening-survey.png",
+      "bytes": 453866,
+      "sha256": "de0c2b4771b25adf0b47372de31255a259155a97b5d1f5b182833159061f2aec"
+    },
+    {
+      "path": "production/terrain-fit/review-mobile.png",
+      "bytes": 31223,
+      "sha256": "24001641bfd7f16b740d37d659e6292dfb5fa8e666693253e62dd968cd873f8b"
+    },
+    {
+      "path": "production/terrain-fit/summary.json",
+      "bytes": 75856,
+      "sha256": "d8c296117a2cc8a3262cf0f6a2dc69f5ae78f5f28c7e4b05506dd668f562c89b"
+    },
+    {
+      "path": "production/terrain-fit/validation.json",
+      "bytes": 534,
+      "sha256": "aa54d5497106f233f204fb733b396bb1918678e7d974c353bd5e3535aecf13e4"
+    },
+    {
+      "path": "production/visual-atlas-review/2026-10-18-natural-world-layout-correction.json",
+      "bytes": 2263,
+      "sha256": "ef811883c0f1de15e2f637df5b8c3f6e62821e0d85ce175f6ef2ecb61ab8dc96"
+    },
+    {
+      "path": "production/visual-atlas-review/2026-10-18-whole-world-visual-atlas.json",
+      "bytes": 1100,
+      "sha256": "3127c1f3a4bcf06df63f814f5af9b1713019147b86928d4daccfb70b161fafd9"
+    },
+    {
+      "path": "Production-Board.html",
+      "bytes": 974052,
+      "sha256": "8ca119b638989bc14340fac9e28553119d6225e0af04b03332db3ac5416a93c6"
+    },
+    {
+      "path": "publish_consolidated.py",
+      "bytes": 22933,
+      "sha256": "719e88c2ae7a6f7905bf9eaf6129f36ba2500a7a1304273b8a20731f36f80fc8"
+    },
+    {
+      "path": "publish_review.py",
+      "bytes": 46242,
+      "sha256": "1471c17d78fc64b3cf2f5d74699baca56636636fd1acacc7c8eb01ac6b0705a2"
+    },
+    {
+      "path": "publish_terrain_fit.py",
+      "bytes": 2378,
+      "sha256": "c99dd3f054cddf4fedaebebd671e1b4670f8ee0662d99107c964c09f545fa451"
+    },
+    {
+      "path": "rebuild-latest.log",
+      "bytes": 9723,
+      "sha256": "2d24321b395ab2bda9c8fc375a8c17cccaa385eb58cd6dc774a182c1b5962d08"
+    },
+    {
+      "path": "rebuild_package.py",
+      "bytes": 583,
+      "sha256": "5d458eb547d56fe35d9fc3b4f73034b31b29fd6d0ce31a113103cf27d146b2e5"
+    },
+    {
+      "path": "REFERENCE-PREVIEW-QA.json",
+      "bytes": 719,
+      "sha256": "f0a922da92e7dec70b419da118233f88c12b67b0d2dc740c66ff1a82569bffa8"
+    },
+    {
+      "path": "references/aion2-quality-user-reference-01.jpg",
+      "bytes": 88911,
+      "sha256": "b842dcde5ecec5e9a3eefbec5dcc7ce25ace6ad77f7cce98a9dcd0abedffded5"
+    },
+    {
+      "path": "references/aion2-quality-user-reference-02.jpg",
+      "bytes": 66894,
+      "sha256": "6d331458f757888e8b225872a856feb72938741eb890f0be08d19bbfa4f10d7b"
+    },
+    {
+      "path": "references/crafting-world-plan-desktop.png",
+      "bytes": 86191,
+      "sha256": "2957262cfa98876096fe6cb9f93176ae4e30e2a0ab3ac9e56589608da7d01663"
+    },
+    {
+      "path": "references/dragonite-mountain-user-selection.png",
+      "bytes": 47312,
+      "sha256": "f4d03ba1a34fea242b202039f800a74749f5003ec5810baeab27d2578f320f64"
+    },
+    {
+      "path": "references/dragonite-ridge-location-check.png",
+      "bytes": 185429,
+      "sha256": "cc0fe42063753cf73bc2ba14d9c83591c39f5e00d429041c5f1a866e59c7b85f"
+    },
+    {
+      "path": "references/dragonite-ridge-match.json",
+      "bytes": 207,
+      "sha256": "897ff88fde76ca1572c17007c814ef1d1d678e8f937110fb91c1e4a03dd09992"
+    },
+    {
+      "path": "references/existing-hud-capture.png",
+      "bytes": 1771306,
+      "sha256": "593165181fe6ca3d3f82a734c6911f3fa308f17b43a410b39b29cd0559809ccb"
+    },
+    {
+      "path": "references/existing-world-terrain.jpg",
+      "bytes": 1784276,
+      "sha256": "30eec0037f6d1b1af63e715eecbbc811ac10a3efb0d0149598d52c96a2970365"
+    },
+    {
+      "path": "references/forest-cinematic-user-reference.jpg",
+      "bytes": 43202,
+      "sha256": "566694ce16bea9d51eec0b41a1a89875a36c0f5be0bac4915568c4b2c4611326"
+    },
+    {
+      "path": "references/forest-painterly-user-reference.jpg",
+      "bytes": 37721,
+      "sha256": "e6da5eb02d2f9cb94b0c4190dbc317eaacce3fccbadb4daf1a24501678791300"
+    },
+    {
+      "path": "references/forest-visual-target-v01.json",
+      "bytes": 2542,
+      "sha256": "3b7ab332a7dd4024b2c1346fda284b9e44f17d7001d6516c944d6787bb3c6b4b"
+    },
+    {
+      "path": "references/forest-visual-target-v01.png",
+      "bytes": 3384643,
+      "sha256": "7b4ba5a3eabbc1a9ffdf60f6422f2647b0b441ceb071638e4a0635859c73f171"
+    },
+    {
+      "path": "references/forest-visual-target-v02.json",
+      "bytes": 1709,
+      "sha256": "ccf4e7c3e2fb8f97096fc91581388640be69bf155b562a3b537cb977f9232197"
+    },
+    {
+      "path": "references/forest-visual-target-v02.png",
+      "bytes": 3181095,
+      "sha256": "d42b470ca1e4bd2ab2913f1c82b239c0c018f02967e7a1716b093e958789f861"
+    },
+    {
+      "path": "references/interface-desktop-review.png",
+      "bytes": 152877,
+      "sha256": "3160ccfceac2b96586752616df9fdc64d2a2ed5986e6ad904303f6104d3fb182"
+    },
+    {
+      "path": "references/interface-mobile-review.png",
+      "bytes": 87296,
+      "sha256": "54101fd1e1524a131216aa810d0b7a3131d57151bbc7cda51f41d1c244f724f9"
+    },
+    {
+      "path": "references/north-water-placement-check.png",
+      "bytes": 445772,
+      "sha256": "71c4659b7607371f468d06d31d684b9bc9ac6b748927d71882ec74d9b8f1960c"
+    },
+    {
+      "path": "references/northern-lake-user-selection.png",
+      "bytes": 111962,
+      "sha256": "272c7a3f77e463d6d92ddf13f8885efe18f2db2ea517601ac602b35da733ad33"
+    },
+    {
+      "path": "references/northwest-terrain-check.png",
+      "bytes": 1228297,
+      "sha256": "7aea4fdbc2295ee06e940d4b85bceabab3e902929c1476ba037b6d7e92e1f6ec"
+    },
+    {
+      "path": "references/skill-book-desktop-review.png",
+      "bytes": 215717,
+      "sha256": "742a9534384fd8c3554d997f6b9f31d73e281d41925d6293483c23ec839b1bf8"
+    },
+    {
+      "path": "references/skill-book-mobile-review.png",
+      "bytes": 164997,
+      "sha256": "831cfc9a65cc4a345c1882844748142b033e4c13f7069c694d4665401463c167"
+    },
+    {
+      "path": "references/south-water-placement-check.png",
+      "bytes": 376507,
+      "sha256": "d3db1db2f7a143ee5be5bb0f03b28153b19f5f51109938d2c77ac61187ea4600"
+    },
+    {
+      "path": "references/southern-lake-option-a.png",
+      "bytes": 18155,
+      "sha256": "a044541b107bfafa2e9283e5e4d20ff83f59c1f5295f6f54bbee4d40cc480487"
+    },
+    {
+      "path": "references/southern-lake-option-b.png",
+      "bytes": 20600,
+      "sha256": "7b812c6d47ca7f96f16dd4d2875d4ed3cc2d124475dc883520e0c50ba0b1db1f"
+    },
+    {
+      "path": "references/world-natural-layout-overview.png",
+      "bytes": 988441,
+      "sha256": "1a44f8acdbd3969deee0d8028e594c6a7530553902edc8209ce5609e15de7038"
+    },
+    {
+      "path": "references/world-visual-atlas-desktop.png",
+      "bytes": 988441,
+      "sha256": "1a44f8acdbd3969deee0d8028e594c6a7530553902edc8209ce5609e15de7038"
+    },
+    {
+      "path": "references/world-visual-atlas-mobile.png",
+      "bytes": 396072,
+      "sha256": "87ee96e3995c2999425a14c8fc8f15294f1109cbf7884cfbf58c5d4b6a9fd54d"
+    },
+    {
+      "path": "review-resolutions-last-run.txt",
+      "bytes": 7503,
+      "sha256": "5892d3bf9f454efde0a575b73064712b07c6ab60e96817613510b726fea0f36a"
+    },
+    {
+      "path": "review-resolutions-validation.txt",
+      "bytes": 4046,
+      "sha256": "cd8ca5a312a6791a5fe74fd2022a4a5e38efe56abe5282db6af707c05ea75ef7"
+    },
+    {
+      "path": "review_consolidated_design.py",
+      "bytes": 9929,
+      "sha256": "6afaca294dcf9cc9f644decf552aebf59c436011ca2c66c906913887708f0f0e"
+    },
+    {
+      "path": "review_terrain_fit.py",
+      "bytes": 10141,
+      "sha256": "b3f32778eda10f7fbc642b19063c575c7f1351709fb666f80e9c88e56e6b1849"
+    },
+    {
+      "path": "revise_settlement_layouts.py",
+      "bytes": 36943,
+      "sha256": "57047769c5486326a6d71a004da6fabb03e5192f28c9d16a94318daf821d5504"
+    },
+    {
+      "path": "save_claude_handoff.py",
+      "bytes": 4485,
+      "sha256": "7769ead76bf40fd64d4820c504a4a468f6f373a262275b2243ae8b6c9e2645ba"
+    },
+    {
+      "path": "settlement-revision-last-run.txt",
+      "bytes": 8471,
+      "sha256": "c47b3ea940a51071782f58a913d20df57b17e941d959ddf4f168c32513f0744c"
+    },
+    {
+      "path": "SKILL-BOOK-QA.json",
+      "bytes": 369,
+      "sha256": "ce7f8afcbc4a8cd9f94879bb06b9ab56871f4c90aa679d9215254226a94f4b1c"
+    },
+    {
+      "path": "Skill-Book.html",
+      "bytes": 3903196,
+      "sha256": "7d18fa376f3534c297cf59c95266233c138c7333202ba3f642d22abbbcc66c09"
+    },
+    {
+      "path": "skill_book_template.html",
+      "bytes": 16174,
+      "sha256": "8d9592035f0b3b8b64da2c2135390d1979989793ed7eda96a9366361f24a550f"
+    },
+    {
+      "path": "sources/2026-10-16-Anima-Visual-Production-Method.md",
+      "bytes": 12927,
+      "sha256": "f873d4ee10d373de21b4e001002ce1f13b22f2a88c4b3db2c51bfbd79b9bb8cb"
+    },
+    {
+      "path": "sources/2026-10-16-Anime-3D-Art-Production-Research.md",
+      "bytes": 36645,
+      "sha256": "63b765c5cc4368e474ccc5204b19bf162c6d13c09cd4bb4a69fcaedae87d7444"
+    },
+    {
+      "path": "sources/2026-10-16-Arc-One-Story-Recommendation.md",
+      "bytes": 32638,
+      "sha256": "4e49e2b1158d4bcecb6379408bb479306e069647d5e5e69edd42a57855dcb1fd"
+    },
+    {
+      "path": "sources/2026-10-16-Campaign-Player-Review-and-Interview.md",
+      "bytes": 16183,
+      "sha256": "01a1b509002283b87f7f40931eb87d3063179597044eafc5a4f32d2de92eab9f"
+    },
+    {
+      "path": "sources/2026-10-16-Class-and-Skills-Base-Lock.md",
+      "bytes": 8552,
+      "sha256": "aae3c8bbf75a2f648c87dba67d0ce505430f69ef70b8319c56b30ffcae95c78e"
+    },
+    {
+      "path": "sources/2026-10-16-Combat-and-Interaction-Story-Pass.md",
+      "bytes": 5544,
+      "sha256": "e4a26d616814be43bdc18c0a6db79b8333978f9433e9be9e5aaceecce71fcdf5"
+    },
+    {
+      "path": "sources/2026-10-16-Dungeons-Bosses-and-Local-Work.md",
+      "bytes": 16028,
+      "sha256": "b0a0867741d2118cfe20761714390fcb5086d4dac6677b4b2e09ecdeb6e58573"
+    },
+    {
+      "path": "sources/2026-10-16-Final-Chapter-Eighty-to-One-Hundred.md",
+      "bytes": 16331,
+      "sha256": "bc4cf587fe6ce5e80cb39f0ebf519d61148285ce68d9f5fb21f0de6ec773a94e"
+    },
+    {
+      "path": "sources/2026-10-16-First-City-and-Guild-Investigation.md",
+      "bytes": 8928,
+      "sha256": "d8a7826fc9923ce86dd5eb11d5c509f988b7bcb2ec47455f61894aa574acc7c8"
+    },
+    {
+      "path": "sources/2026-10-16-Four-Ending-Options.md",
+      "bytes": 8479,
+      "sha256": "87884151a6b9d5b447bf54cc1d41cc885b41a66d67c2795ef27b7178108f5cdf"
+    },
+    {
+      "path": "sources/2026-10-16-History-Draft-Timeline-and-Review-Notes.md",
+      "bytes": 20147,
+      "sha256": "856989c591697ebf273587350520aa7b1674ee6358842623a4a1fe88e9b555f2"
+    },
+    {
+      "path": "sources/2026-10-16-Immersive-Anima-Narrative-Recommendations.md",
+      "bytes": 20369,
+      "sha256": "7541e7b302dda8393c58f01287015101ab77a8ce463d6f1a27e4f01faf77307a"
+    },
+    {
+      "path": "sources/2026-10-16-Mechanics-and-Features-Inventory.md",
+      "bytes": 48681,
+      "sha256": "8e340cc55c86eb0aa49fc5151609b4b11e3e5ccf9bc1e474f5941733c40cf91d"
+    },
+    {
+      "path": "sources/2026-10-16-Mechanics-Review-Decisions.md",
+      "bytes": 12092,
+      "sha256": "3751a4d3d2c7d8020f90057c656c6a0ab695ddf6115e33929f1442196ccb057d"
+    },
+    {
+      "path": "sources/2026-10-16-MMORPG-Storytelling-and-Lore-Research.md",
+      "bytes": 66816,
+      "sha256": "8b5526761d28157b8d2a9cdb918be7289833ee905f7d3ec3ba896dd179b4f533"
+    },
+    {
+      "path": "sources/2026-10-16-Mother-Sentinel-Continuity-Review.md",
+      "bytes": 12410,
+      "sha256": "5312471eb42eecc3ee7670362a3f88e3f668b86bf6249dfbcee288a53b2ad054"
+    },
+    {
+      "path": "sources/2026-10-16-Narrative-Research-Review-and-Next-Steps.md",
+      "bytes": 13364,
+      "sha256": "4c5d781edb108e36775a5d19f3af66da470396767cdc8c087b949b4c4b3a7e03"
+    },
+    {
+      "path": "sources/2026-10-16-Opening-Quest-Order-and-Side-Stories.md",
+      "bytes": 27952,
+      "sha256": "6d640c06509c2764118b7fbbf36147649831dda9141736afbc0b1fe2e4a7ee15"
+    },
+    {
+      "path": "sources/2026-10-16-Opening-Story-Levels-One-to-Forty.md",
+      "bytes": 43367,
+      "sha256": "d38aad56923582b76c999ede185315458d31b971cfdabf0d67e184a361aec55b"
+    },
+    {
+      "path": "sources/2026-10-16-Production-Ready-3D-Asset-Build-Guide.md",
+      "bytes": 21075,
+      "sha256": "075742616bfac6d4cd3f4558f6c26e489f5a6c1580952286ec374c55938989c7"
+    },
+    {
+      "path": "sources/2026-10-16-Quest-Design-Research-and-Application.md",
+      "bytes": 9763,
+      "sha256": "58cb3cb0619377a0e2cd0fd7aa8bcd713f28088311723441811e55de0996c5ed"
+    },
+    {
+      "path": "sources/2026-10-16-Quest-Order-Forty-to-Eighty.md",
+      "bytes": 20641,
+      "sha256": "c3f5fda919c99c45f400eec26f2ed1813d6a95eb06437f16f2b2583b7b594f76"
+    },
+    {
+      "path": "sources/2026-10-16-Quest-Sweep-Review.md",
+      "bytes": 4551,
+      "sha256": "ea8e30a06617b23dc3e0bfefef2bb45fc12987a31f2084a61c3539e864e57ed1"
+    },
+    {
+      "path": "sources/2026-10-16-Salarn-Returns-and-Ashkarath-Falls.md",
+      "bytes": 9230,
+      "sha256": "a2cd25a09d07b277547935fa4aedaa3cd68a82bc60d28f22c0485b6999fe3bed"
+    },
+    {
+      "path": "sources/2026-10-16-Side-Quest-Refinement-Audit.md",
+      "bytes": 11665,
+      "sha256": "f6db4a040605637d0f73c645b17f781e97e2548f5074f562fa86671ac6dbccbb"
+    },
+    {
+      "path": "sources/2026-10-16-Story-Continuity-Audit.md",
+      "bytes": 23713,
+      "sha256": "642efd97c99ed3a4541f8e9b616cf9bc4a2ebf596ecf575d5af2d20937845ef1"
+    },
+    {
+      "path": "sources/2026-10-16-Story-Continuity-Review.md",
+      "bytes": 11126,
+      "sha256": "d48b83f080b96bec4814ae9f559cf54062e05ec8fb06b21a4da33d38688e93b0"
+    },
+    {
+      "path": "sources/2026-10-16-Story-Draft-Locks.md",
+      "bytes": 47774,
+      "sha256": "0e0f017c484fdede4f7dfca63ea3027ae7e937233ec965a37263a55fd4f48f53"
+    },
+    {
+      "path": "sources/2026-10-16-Story-Levels-Forty-to-Eighty.md",
+      "bytes": 49878,
+      "sha256": "c23c6f6eb5c84a446a2764079ad52cf1c08dcd438c0e4dbd2e812e43fbc89aca"
+    },
+    {
+      "path": "sources/2026-10-16-Story-Working-Lock-Through-Eighty.md",
+      "bytes": 3652,
+      "sha256": "8dc1f0918e13876739ed4a0407bc792d67d8da2b1118c2d41e8c2989e8e49215"
+    },
+    {
+      "path": "sources/2026-10-16-Whole-Campaign-Quest-Refinement.md",
+      "bytes": 27415,
+      "sha256": "e9075e206e315e1b60ae69cb40b5b82bfc9fd1450d1a4550f12d55441c510ee3"
+    },
+    {
+      "path": "sources/2026-10-16-World-History-to-Game-Opening.md",
+      "bytes": 72804,
+      "sha256": "84b4416a557bb12cdeed0d777ab02fa87f508e14ac640fe051044624f2d05d51"
+    },
+    {
+      "path": "sources/2026-10-16-World-Timeline.md",
+      "bytes": 14547,
+      "sha256": "b07d9fd333ede06e98101cce96c975664cfe944007de7f89223322c00ae29220"
+    },
+    {
+      "path": "sources/2026-10-16-WoW-Loot-Reference-and-Adaptation.md",
+      "bytes": 5625,
+      "sha256": "0104d1f10d59d422ff5c15ac1ef2d0c6bd6f746580069513655fb86c9ab6aa76"
+    },
+    {
+      "path": "Stillwater-Lake-Review.png",
+      "bytes": 808281,
+      "sha256": "b58f999d4997a6e91b0c7658b58f29ff29bf6bd2d86e0b1378a70b0542f9fbaa"
+    },
+    {
+      "path": "Terrain-Fit-Review.html",
+      "bytes": 959492,
+      "sha256": "689734f496f0b6b20846a151fcc0ae88fae36a113b94c7f256a056cc182f6e30"
+    },
+    {
+      "path": "terrain_export_readonly.gd",
+      "bytes": 2378,
+      "sha256": "9047cddba067cd6e7d7ace3ab08889935d1daf7efbbc3f46f00f8864f88c2f09"
+    },
+    {
+      "path": "validate_design.py",
+      "bytes": 46944,
+      "sha256": "7de53edacf038c5391f9ec001f6769b9f1f3e60e4626c5e828cc7035452cebf4"
+    },
+    {
+      "path": "VALIDATION-CHECKS.json",
+      "bytes": 1010483,
+      "sha256": "234d35e0619bec02f309bc67b2b30dcc7d59511d86457f5ebf075df4ea449cf9"
+    },
+    {
+      "path": "validation-last-run.txt",
+      "bytes": 3711,
+      "sha256": "a04faa9c23b7b2e3053c0a5f58c864e18c753e09526bc13f02626eecb2de6fdb"
+    },
+    {
+      "path": "validation-latest.log",
+      "bytes": 5327,
+      "sha256": "5ac873d04865ddfdca0e77c2912c79767685beeda93a513eede276741468d3d9"
+    },
+    {
+      "path": "VALIDATION.json",
+      "bytes": 6639,
+      "sha256": "2446316e46ef4a9eb45b074809b8f50334d250b02ec7c0bbceef93fd0cc3bead"
+    },
+    {
+      "path": "WORK-STATUS.md",
+      "bytes": 1195,
+      "sha256": "f8fccb6378eaa566a93da9dcfa63ce9ecd22bc34f43eccd0232466631b9b4bed"
+    },
+    {
+      "path": "World-Settlement-Review.png",
+      "bytes": 3801494,
+      "sha256": "b161ed410f3c1c396dcf38053eaafdd3cbb96c00e07dd4e7b2cb8961eae52e1e"
+    },
+    {
+      "path": "World-Visual-Atlas.html",
+      "bytes": 12684527,
+      "sha256": "7f2631ef2b7f4bb2fd00c92a74bdb6bbbf6860830dfd2b76b8a34a68108f51d4"
+    },
+    {
+      "path": "World-Visual-Catalogue.html",
+      "bytes": 6220644,
+      "sha256": "aeba2c3001534ae3fe6f73f6ea93015bc85738bdcdf405563dcd0540aa8bd7c8"
+    },
+    {
+      "path": "world_visual_atlas_template.html",
+      "bytes": 46286,
+      "sha256": "d34ade21aedee7a17b01180d469ccd59eadad575d5620e25253e0c9b40c76364"
+    }
+  ],
+  "catalogue": {
+    "path": "Catalogue-Inventory.jsonl",
+    "bytes": 29109401,
+    "sha256": "363418ff97583984d1419fac3527eff1ed3f3f90ae276d4b5518e8bac59e70e0",
+    "source": "C:\\LocalStudio\\Catalogue\\data\\catalogue.db",
+    "access": "read-only snapshot; live database not changed"
+  },
+  "checks": {
+    "terrain": {
+      "checks": 5561,
+      "failed": 0,
+      "failures": [],
+      "evidence": "Installed geometry-resource survey and data invariants. No game navigation, physics, art or player acceptance.",
+      "record_counts": {
+        "surface_fit": 920,
+        "engineered_floor_fit": 44,
+        "layered_structure": 10,
+        "water_fit": 60,
+        "consolidated_source": 20,
+        "authored_floor": 6,
+        "preserved_landmark": 38
+      },
+      "route_counts": {
+        "heightfield_corridor": 37,
+        "requires_engineering": 55,
+        "layered_structure": 17
+      }
+    },
+    "browser": {
+      "passed": 23,
+      "checks": [
+        "All surveyed records loaded",
+        "Corrected dry inn position visible",
+        "Twenty rejected patch replacements inspectable",
+        "All engineered floors inspectable",
+        "Opening survey image loads",
+        "Terrain review fits phone width",
+        "SITE_OPEN_INN survey panel",
+        "SITE_OPEN_INN map uses fitted position",
+        "SET01_BLOCK03 survey panel",
+        "SET01_BLOCK03 map uses fitted position",
+        "OPEN_WAGON_BAY_B survey panel",
+        "OPEN_WAGON_BAY_B map uses fitted position",
+        "SET04_BLOCK06 survey panel",
+        "SET04_BLOCK06 map uses fitted position",
+        "SET12_BLOCK01 survey panel",
+        "SET12_BLOCK01 map uses fitted position",
+        "SET12_BLOCK05 survey panel",
+        "SET12_BLOCK05 map uses fitted position",
+        "D12 survey panel",
+        "D12 map uses fitted position",
+        "All terrain connections on atlas",
+        "Consolidated patches have no duplicate physical markers",
+        "No browser script errors"
+      ],
+      "errors": [],
+      "evidence": "Documentation browser checks only"
+    }
+  },
+  "excluded_paths": [
+    "__pycache__\\build_catalogs.cpython-312.pyc",
+    "__pycache__\\consolidate_design.cpython-312.pyc",
+    "__pycache__\\natural_wilderness_layout.cpython-312.pyc",
+    "production\\design-consolidation\\pre-consolidation-2026-10-18.zip",
+    "production\\terrain-fit\\height.npy",
+    "production\\terrain-fit\\holes.npy",
+    "production\\terrain-fit\\installed\\lake_-1_-1_water.raw",
+    "production\\terrain-fit\\installed\\lake_-1_-2_water.raw",
+    "production\\terrain-fit\\installed\\lake_-1_-3_water.raw",
+    "production\\terrain-fit\\installed\\lake_-1_-4_water.raw",
+    "production\\terrain-fit\\installed\\lake_-1_0_water.raw",
+    "production\\terrain-fit\\installed\\lake_-1_1_water.raw",
+    "production\\terrain-fit\\installed\\lake_-1_2_water.raw",
+    "production\\terrain-fit\\installed\\lake_-1_3_water.raw",
+    "production\\terrain-fit\\installed\\lake_-2_-1_water.raw",
+    "production\\terrain-fit\\installed\\lake_-2_-2_water.raw",
+    "production\\terrain-fit\\installed\\lake_-2_-3_water.raw",
+    "production\\terrain-fit\\installed\\lake_-2_-4_water.raw",
+    "production\\terrain-fit\\installed\\lake_-2_0_water.raw",
+    "production\\terrain-fit\\installed\\lake_-2_1_water.raw",
+    "production\\terrain-fit\\installed\\lake_-2_2_water.raw",
+    "production\\terrain-fit\\installed\\lake_-2_3_water.raw",
+    "production\\terrain-fit\\installed\\lake_-3_-1_water.raw",
+    "production\\terrain-fit\\installed\\lake_-3_-2_water.raw",
+    "production\\terrain-fit\\installed\\lake_-3_-3_water.raw",
+    "production\\terrain-fit\\installed\\lake_-3_-4_water.raw",
+    "production\\terrain-fit\\installed\\lake_-3_0_water.raw",
+    "production\\terrain-fit\\installed\\lake_-3_1_water.raw",
+    "production\\terrain-fit\\installed\\lake_-3_2_water.raw",
+    "production\\terrain-fit\\installed\\lake_-3_3_water.raw",
+    "production\\terrain-fit\\installed\\lake_-4_-1_water.raw",
+    "production\\terrain-fit\\installed\\lake_-4_-2_water.raw",
+    "production\\terrain-fit\\installed\\lake_-4_-3_water.raw",
+    "production\\terrain-fit\\installed\\lake_-4_-4_water.raw",
+    "production\\terrain-fit\\installed\\lake_-4_0_water.raw",
+    "production\\terrain-fit\\installed\\lake_-4_1_water.raw",
+    "production\\terrain-fit\\installed\\lake_-4_2_water.raw",
+    "production\\terrain-fit\\installed\\lake_-4_3_water.raw",
+    "production\\terrain-fit\\installed\\lake_0_-1_water.raw",
+    "production\\terrain-fit\\installed\\lake_0_-2_water.raw",
+    "production\\terrain-fit\\installed\\lake_0_-3_water.raw",
+    "production\\terrain-fit\\installed\\lake_0_-4_water.raw",
+    "production\\terrain-fit\\installed\\lake_0_0_water.raw",
+    "production\\terrain-fit\\installed\\lake_0_1_water.raw",
+    "production\\terrain-fit\\installed\\lake_0_2_water.raw",
+    "production\\terrain-fit\\installed\\lake_0_3_water.raw",
+    "production\\terrain-fit\\installed\\lake_1_-1_water.raw",
+    "production\\terrain-fit\\installed\\lake_1_-2_water.raw",
+    "production\\terrain-fit\\installed\\lake_1_-3_water.raw",
+    "production\\terrain-fit\\installed\\lake_1_-4_water.raw",
+    "production\\terrain-fit\\installed\\lake_1_0_water.raw",
+    "production\\terrain-fit\\installed\\lake_1_1_water.raw",
+    "production\\terrain-fit\\installed\\lake_1_2_water.raw",
+    "production\\terrain-fit\\installed\\lake_1_3_water.raw",
+    "production\\terrain-fit\\installed\\lake_2_-1_water.raw",
+    "production\\terrain-fit\\installed\\lake_2_-2_water.raw",
+    "production\\terrain-fit\\installed\\lake_2_-3_water.raw",
+    "production\\terrain-fit\\installed\\lake_2_-4_water.raw",
+    "production\\terrain-fit\\installed\\lake_2_0_water.raw",
+    "production\\terrain-fit\\installed\\lake_2_1_water.raw",
+    "production\\terrain-fit\\installed\\lake_2_2_water.raw",
+    "production\\terrain-fit\\installed\\lake_2_3_water.raw",
+    "production\\terrain-fit\\installed\\lake_3_-1_water.raw",
+    "production\\terrain-fit\\installed\\lake_3_-2_water.raw",
+    "production\\terrain-fit\\installed\\lake_3_0_water.raw",
+    "production\\terrain-fit\\installed\\lake_3_1_water.raw",
+    "production\\terrain-fit\\installed\\lake_3_2_water.raw",
+    "production\\terrain-fit\\installed\\lake_3_3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-1_-1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-1_-2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-1_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-1_-4_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-1_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-1_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-1_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-1_3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-2_-2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-2_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-2_-4_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-2_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-2_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-2_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-2_3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-3_-1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-3_-2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-3_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-3_-4_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-3_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-3_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-3_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-3_3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-4_-1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-4_-2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-4_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-4_-4_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-4_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-4_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-4_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_-4_3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_0_-1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_0_-2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_0_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_0_-4_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_0_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_0_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_0_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_0_3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_1_-1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_1_-2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_1_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_1_-4_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_1_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_1_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_1_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_1_3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_2_-1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_2_-2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_2_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_2_-4_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_2_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_2_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_2_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_2_3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_3_-1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_3_-2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_3_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_3_-4_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_3_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_3_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_3_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_creek_3_3_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-1_-1_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-1_-2_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-1_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-1_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-1_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-1_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-2_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-2_-4_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-2_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-2_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-2_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-3_-1_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-3_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-3_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-3_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-4_-1_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-4_-2_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-4_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-4_-4_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-4_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-4_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-4_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_-4_3_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_0_-1_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_0_-2_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_0_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_0_-4_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_0_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_0_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_0_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_1_-1_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_1_-2_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_1_-3_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_1_-4_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_1_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_1_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_1_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_2_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_2_1_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_2_2_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_3_-1_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_3_0_water.raw",
+    "production\\terrain-fit\\installed\\rib_river_3_2_water.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01-01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01-01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01-02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01-02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01-03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01-03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01-04_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01-04_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01_00_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01_00_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01_01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01_01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01_02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01_02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01_03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-01_03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02-01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02-01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02-02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02-02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02-03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02-03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02-04_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02-04_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02_00_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02_00_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02_01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02_01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02_02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02_02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02_03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-02_03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03-01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03-01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03-02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03-02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03-03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03-03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03-04_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03-04_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03_00_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03_00_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03_01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03_01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03_02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03_02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03_03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-03_03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04-01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04-01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04-02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04-02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04-03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04-03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04-04_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04-04_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04_00_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04_00_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04_01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04_01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04_02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04_02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04_03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d-04_03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00-01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00-01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00-02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00-02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00-03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00-03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00-04_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00-04_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00_00_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00_00_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00_01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00_01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00_02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00_02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00_03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_00_03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01-01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01-01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01-02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01-02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01-03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01-03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01-04_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01-04_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01_00_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01_00_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01_01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01_01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01_02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01_02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01_03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_01_03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02-01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02-01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02-02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02-02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02-03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02-03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02-04_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02-04_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02_00_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02_00_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02_01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02_01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02_02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02_02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02_03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_02_03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03-01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03-01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03-02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03-02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03-03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03-03_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03-04_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03-04_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03_00_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03_00_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03_01_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03_01_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03_02_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03_02_height.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03_03_control.raw",
+    "production\\terrain-fit\\installed\\terrain3d_03_03_height.raw",
+    "production\\terrain-fit\\water.npy"
+  ]
+}

@@ -1,0 +1,330 @@
+{
+ "note": "Cosmetic loot for the Bag and the drops (charscreen, Oct 12, 2026): pictures and a shape, no names or stats. stack = how many share one bag card. category: materials or keepsakes. colour and shape are the pickup's toon look. Skills helper (Oct 12): gathered items (logs, fish, gold_ore, crystal, herbs, petals), monster drops (scale, feather) and keepsakes use Tyler's item pictures (assets/ui/icons/items); framed_picture is also the frame drawn around game photos in the Bag.",
+ "items": [
+  {
+   "id": "crystal_shard_teal",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/inventory/pictures/crystal_shard_teal.png",
+   "shape": "crystal",
+   "colour": [
+    0.251,
+    0.902,
+    0.824
+   ]
+  },
+  {
+   "id": "crystal_shard_violet",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/inventory/pictures/crystal_shard_violet.png",
+   "shape": "crystal",
+   "colour": [
+    0.667,
+    0.392,
+    1.0
+   ]
+  },
+  {
+   "id": "crystal_shard_amber",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/inventory/pictures/crystal_shard_amber.png",
+   "shape": "crystal",
+   "colour": [
+    1.0,
+    0.706,
+    0.235
+   ]
+  },
+  {
+   "id": "scale_glimmer",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/inventory/pictures/scale_glimmer.png",
+   "shape": "scale",
+   "colour": [
+    0.353,
+    0.784,
+    0.471
+   ]
+  },
+  {
+   "id": "scale_ember",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/inventory/pictures/scale_ember.png",
+   "shape": "scale",
+   "colour": [
+    0.902,
+    0.353,
+    0.235
+   ]
+  },
+  {
+   "id": "feather_sky",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/inventory/pictures/feather_sky.png",
+   "shape": "feather",
+   "colour": [
+    0.431,
+    0.667,
+    1.0
+   ]
+  },
+  {
+   "id": "feather_dusk",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/inventory/pictures/feather_dusk.png",
+   "shape": "feather",
+   "colour": [
+    0.784,
+    0.471,
+    0.784
+   ]
+  },
+  {
+   "id": "trinket_shell",
+   "category": "keepsakes",
+   "stack": 99,
+   "picture": "res://assets/inventory/pictures/trinket_shell.png",
+   "shape": "trinket",
+   "colour": [
+    0.98,
+    0.863,
+    0.745
+   ]
+  },
+  {
+   "id": "trinket_bead",
+   "category": "keepsakes",
+   "stack": 99,
+   "picture": "res://assets/inventory/pictures/trinket_bead.png",
+   "shape": "trinket",
+   "colour": [
+    1.0,
+    0.471,
+    0.588
+   ]
+  },
+  {
+   "id": "trinket_cog",
+   "category": "keepsakes",
+   "stack": 99,
+   "picture": "res://assets/inventory/pictures/trinket_cog.png",
+   "shape": "trinket",
+   "colour": [
+    0.784,
+    0.745,
+    0.588
+   ]
+  },
+  {
+   "id": "keepsake_photo",
+   "category": "keepsakes",
+   "stack": 1,
+   "picture": "",
+   "shape": "photo",
+   "colour": [
+    1,
+    1,
+    1
+   ],
+   "note": "a Game Photos picture; state.photo holds its file name in the library's photos folder"
+  },
+  {
+   "id": "logs",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/ui/icons/items/logs.png",
+   "shape": "log",
+   "colour": [
+    0.55,
+    0.36,
+    0.2
+   ]
+  },
+  {
+   "id": "fish",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/ui/icons/items/fish.png",
+   "shape": "fish",
+   "colour": [
+    0.45,
+    0.7,
+    0.9
+   ]
+  },
+  {
+   "id": "gold_ore",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/ui/icons/items/gold_ore.png",
+   "shape": "ore",
+   "colour": [
+    0.95,
+    0.75,
+    0.25
+   ]
+  },
+  {
+   "id": "crystal",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/ui/icons/items/crystal.png",
+   "shape": "crystal",
+   "colour": [
+    0.5,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "id": "herbs",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/ui/icons/items/herbs.png",
+   "shape": "leaf",
+   "colour": [
+    0.35,
+    0.75,
+    0.3
+   ]
+  },
+  {
+   "id": "petals",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/ui/icons/items/petals.png",
+   "shape": "leaf",
+   "colour": [
+    1.0,
+    0.6,
+    0.75
+   ]
+  },
+  {
+   "id": "scale",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/ui/icons/items/scale.png",
+   "shape": "scale",
+   "colour": [
+    0.4,
+    0.75,
+    0.55
+   ]
+  },
+  {
+   "id": "feather",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/ui/icons/items/feather.png",
+   "shape": "feather",
+   "colour": [
+    0.85,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "id": "moon_charm",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "res://assets/ui/icons/items/moon_charm.png",
+   "shape": "",
+   "colour": [
+    0.85,
+    0.85,
+    1.0
+   ]
+  },
+  {
+   "id": "scroll",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "res://assets/ui/icons/items/scroll.png",
+   "shape": "",
+   "colour": [
+    0.95,
+    0.88,
+    0.7
+   ]
+  },
+  {
+   "id": "red_potion",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "res://assets/ui/icons/items/red_potion.png",
+   "shape": "",
+   "colour": [
+    0.95,
+    0.25,
+    0.3
+   ]
+  },
+  {
+   "id": "lantern",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "res://assets/ui/icons/items/lantern.png",
+   "shape": "",
+   "colour": [
+    1.0,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "compass",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "res://assets/ui/icons/items/compass.png",
+   "shape": "",
+   "colour": [
+    0.85,
+    0.7,
+    0.4
+   ]
+  },
+  {
+   "id": "framed_picture",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "res://assets/ui/icons/items/framed_picture.png",
+   "shape": "",
+   "colour": [
+    0.9,
+    0.75,
+    0.45
+   ]
+  },
+  {
+   "id": "pouch",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "res://assets/ui/icons/items/pouch.png",
+   "shape": "",
+   "colour": [
+    0.6,
+    0.42,
+    0.25
+   ]
+  },
+  {
+   "id": "key",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "res://assets/ui/icons/items/key.png",
+   "shape": "",
+   "colour": [
+    0.95,
+    0.8,
+    0.35
+   ]
+  }
+ ]
+}

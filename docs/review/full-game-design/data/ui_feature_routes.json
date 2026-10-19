@@ -1,0 +1,1821 @@
+[
+  {
+    "id": "UI_FEATURE_CH01",
+    "source_feature_id": "CH01",
+    "feature": "Create a personal character with race, body, face and appearance choices.",
+    "screen_ids": [
+      "UI_creation",
+      "UI_character",
+      "UI_abilities",
+      "UI_tree",
+      "UI_class_switch"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CH02",
+    "source_feature_id": "CH02",
+    "feature": "The current seven peoples are humans, elves, dwarves, fish-folk, Dragonites, orcs and Asgardians.",
+    "screen_ids": [
+      "UI_creation",
+      "UI_character",
+      "UI_abilities",
+      "UI_tree",
+      "UI_class_switch"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CH03",
+    "source_feature_id": "CH03",
+    "feature": "Any race can choose any class.",
+    "screen_ids": [
+      "UI_creation",
+      "UI_character",
+      "UI_abilities",
+      "UI_tree",
+      "UI_class_switch"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CH04",
+    "source_feature_id": "CH04",
+    "feature": "Race-specific movement, resistances and trade aptitudes.",
+    "screen_ids": [
+      "UI_creation",
+      "UI_character",
+      "UI_abilities",
+      "UI_tree",
+      "UI_class_switch"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CH05",
+    "source_feature_id": "CH05",
+    "feature": "A shared equipment skeleton within each race, with male/female fit adjustments.",
+    "screen_ids": [
+      "UI_creation",
+      "UI_character",
+      "UI_abilities",
+      "UI_tree",
+      "UI_class_switch"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CH06",
+    "source_feature_id": "CH06",
+    "feature": "Warrior and Ninja as concrete existing development directions.",
+    "screen_ids": [
+      "UI_creation",
+      "UI_character",
+      "UI_abilities",
+      "UI_tree",
+      "UI_class_switch"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CH07",
+    "source_feature_id": "CH07",
+    "feature": "Six-class proposal: Warrior, Ninja, Mage, Ranger, Warden and Wildcaller, each with three specializations.",
+    "screen_ids": [
+      "UI_creation",
+      "UI_character",
+      "UI_abilities",
+      "UI_tree",
+      "UI_class_switch"
+    ],
+    "disposition": "superseded source proposal; current chapter governs",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CH08",
+    "source_feature_id": "CH08",
+    "feature": "Talent trees, secondary specializations, late heroic paths and respecialization.",
+    "screen_ids": [
+      "UI_creation",
+      "UI_character",
+      "UI_abilities",
+      "UI_tree",
+      "UI_class_switch"
+    ],
+    "disposition": "superseded source proposal; current chapter governs",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CO01",
+    "source_feature_id": "CO01",
+    "feature": "Frequent fighting, substantial dungeons, minibosses and wilderness threats throughout the journey.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_targeting",
+      "UI_abilities",
+      "UI_loadouts",
+      "UI_tree",
+      "UI_status",
+      "UI_practice"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "04-Classes-and-Abilities.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CO02",
+    "source_feature_id": "CO02",
+    "feature": "Targeting and basic attacks.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_targeting",
+      "UI_abilities",
+      "UI_loadouts",
+      "UI_tree",
+      "UI_status",
+      "UI_practice"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "39-WoW-Style-Targeting.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CO03",
+    "source_feature_id": "CO03",
+    "feature": "Light/heavy attacks, combos, special attacks, blocking, dodging and interrupts.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_targeting",
+      "UI_abilities",
+      "UI_loadouts",
+      "UI_tree",
+      "UI_status",
+      "UI_practice"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "04-Classes-and-Abilities.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CO04",
+    "source_feature_id": "CO04",
+    "feature": "Combat resources, cooldowns, charges, cast times and channels.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_targeting",
+      "UI_abilities",
+      "UI_loadouts",
+      "UI_tree",
+      "UI_status",
+      "UI_practice"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "04-Classes-and-Abilities.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CO05",
+    "source_feature_id": "CO05",
+    "feature": "Status effects, elemental damage, damage-over-time, healing, control and dispels.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_targeting",
+      "UI_abilities",
+      "UI_loadouts",
+      "UI_tree",
+      "UI_status",
+      "UI_practice"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "04-Classes-and-Abilities.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CO06",
+    "source_feature_id": "CO06",
+    "feature": "Threat, tanking, healing and damage roles; taunts and encounter positioning.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_targeting",
+      "UI_abilities",
+      "UI_loadouts",
+      "UI_tree",
+      "UI_status",
+      "UI_practice"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "04-Classes-and-Abilities.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CO07",
+    "source_feature_id": "CO07",
+    "feature": "Ten-slot ability bar, spellbook and multiple presets.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_targeting",
+      "UI_abilities",
+      "UI_loadouts",
+      "UI_tree",
+      "UI_status",
+      "UI_practice"
+    ],
+    "disposition": "Current existing HUD capacity supersedes earlier ten-slot draft.",
+    "authority": "40-Existing-HUD-Data-Bindings.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CO08",
+    "source_feature_id": "CO08",
+    "feature": "Impact feedback: animation events, hit effects, sound, knockback, cast bars and optional damage numbers.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_targeting",
+      "UI_abilities",
+      "UI_loadouts",
+      "UI_tree",
+      "UI_status",
+      "UI_practice"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "04-Classes-and-Abilities.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CO09",
+    "source_feature_id": "CO09",
+    "feature": "Sparring/practice arena, reset console, damage meter, waves, movement course and range tests.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_targeting",
+      "UI_abilities",
+      "UI_loadouts",
+      "UI_tree",
+      "UI_status",
+      "UI_practice"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "04-Classes-and-Abilities.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CO10",
+    "source_feature_id": "CO10",
+    "feature": "Growing powerful enough to deliver the final strike.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_targeting",
+      "UI_abilities",
+      "UI_loadouts",
+      "UI_tree",
+      "UI_status",
+      "UI_practice"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "04-Classes-and-Abilities.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_MV01",
+    "source_feature_id": "MV01",
+    "feature": "Free sprinting, dodging and climbing without a movement stamina bar.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_map",
+      "UI_travel",
+      "UI_collections"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_MV02",
+    "source_feature_id": "MV02",
+    "feature": "Climb surfaces that look climbable, rather than only marked points.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_map",
+      "UI_travel",
+      "UI_collections"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_MV03",
+    "source_feature_id": "MV03",
+    "feature": "Jumping and possible double jump, air dash, glide, wall movement, ledge grab, grapple and slide.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_map",
+      "UI_travel",
+      "UI_collections"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_MV04",
+    "source_feature_id": "MV04",
+    "feature": "Flying mounts as the first flight priority; flying machines, race movement and movement spells as later possibilities.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_map",
+      "UI_travel",
+      "UI_collections"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_MV05",
+    "source_feature_id": "MV05",
+    "feature": "Buy a basic mount after a level-20 licence, with an upgraded licence around 50.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_map",
+      "UI_travel",
+      "UI_collections"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_MV06",
+    "source_feature_id": "MV06",
+    "feature": "Swimming, underwater travel and possible aquatic mounts.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_map",
+      "UI_travel",
+      "UI_collections"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_MV07",
+    "source_feature_id": "MV07",
+    "feature": "Visited waypoints, home return, inn binding and group travel.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_map",
+      "UI_travel",
+      "UI_collections"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_MV08",
+    "source_feature_id": "MV08",
+    "feature": "Roads, caravans and memorable journeys between small towns, regional hubs and capitals.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_map",
+      "UI_travel",
+      "UI_collections"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_MV09",
+    "source_feature_id": "MV09",
+    "feature": "Tree branches, vines and floating islands as traversable places.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_map",
+      "UI_travel",
+      "UI_collections"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_MV10",
+    "source_feature_id": "MV10",
+    "feature": "Momentum flying, traversal races and airborne exploration challenges.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_map",
+      "UI_travel",
+      "UI_collections"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_PR01",
+    "source_feature_id": "PR01",
+    "feature": "A campaign planned through level 100, with milestones at 40 and the final 80–100 arc.",
+    "screen_ids": [
+      "UI_skills",
+      "UI_skill_detail",
+      "UI_quests",
+      "UI_class_switch"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "02-Skills-and-Progression.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_PR02",
+    "source_feature_id": "PR02",
+    "feature": "Separate character level, trained skill levels, faction rank, item tier and rarity.",
+    "screen_ids": [
+      "UI_skills",
+      "UI_skill_detail",
+      "UI_quests",
+      "UI_class_switch"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "02-Skills-and-Progression.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_PR03",
+    "source_feature_id": "PR03",
+    "feature": "Use-based adventure skills.",
+    "screen_ids": [
+      "UI_skills",
+      "UI_skill_detail",
+      "UI_quests",
+      "UI_class_switch"
+    ],
+    "disposition": "superseded source proposal; current chapter governs",
+    "authority": "02-Skills-and-Progression.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_PR04",
+    "source_feature_id": "PR04",
+    "feature": "Skill recipes, milestones, trainers and rare skill-specific consumables.",
+    "screen_ids": [
+      "UI_skills",
+      "UI_skill_detail",
+      "UI_quests",
+      "UI_class_switch"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "02-Skills-and-Progression.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_PR05",
+    "source_feature_id": "PR05",
+    "feature": "Quest, combat, exploration and crafting reward balance; rested XP, level sync and catch-up.",
+    "screen_ids": [
+      "UI_skills",
+      "UI_skill_detail",
+      "UI_quests",
+      "UI_class_switch"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "02-Skills-and-Progression.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_PR06",
+    "source_feature_id": "PR06",
+    "feature": "Personal real-world-learning “System.”",
+    "screen_ids": [
+      "UI_skills",
+      "UI_skill_detail",
+      "UI_quests",
+      "UI_class_switch"
+    ],
+    "disposition": "future integration only",
+    "authority": "02-Skills-and-Progression.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CR01",
+    "source_feature_id": "CR01",
+    "feature": "Resource nodes, gathering actions, tools and resource tiers.",
+    "screen_ids": [
+      "UI_craft",
+      "UI_forge",
+      "UI_skill_detail",
+      "UI_housing"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "03-Items-Crafting-and-Economy.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CR02",
+    "source_feature_id": "CR02",
+    "feature": "Regional materials, rare drops and gatherable resources inside dungeons.",
+    "screen_ids": [
+      "UI_craft",
+      "UI_forge",
+      "UI_skill_detail",
+      "UI_housing"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "03-Items-Crafting-and-Economy.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CR03",
+    "source_feature_id": "CR03",
+    "feature": "Hunting, fishing, foraging, farming and weather/time-dependent resources.",
+    "screen_ids": [
+      "UI_craft",
+      "UI_forge",
+      "UI_skill_detail",
+      "UI_housing"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "03-Items-Crafting-and-Economy.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CR04",
+    "source_feature_id": "CR04",
+    "feature": "Recipes, blueprints, discovery and specialized stations.",
+    "screen_ids": [
+      "UI_craft",
+      "UI_forge",
+      "UI_skill_detail",
+      "UI_housing"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "03-Items-Crafting-and-Economy.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CR05",
+    "source_feature_id": "CR05",
+    "feature": "“Words to item”: describe an item, translate its tags into authored parts and rules, preview, adjust and create it.",
+    "screen_ids": [
+      "UI_craft",
+      "UI_forge",
+      "UI_skill_detail",
+      "UI_housing"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "03-Items-Crafting-and-Economy.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CR06",
+    "source_feature_id": "CR06",
+    "feature": "Crafting quality, rare ingredients, specializations and master stations.",
+    "screen_ids": [
+      "UI_craft",
+      "UI_forge",
+      "UI_skill_detail",
+      "UI_housing"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "03-Items-Crafting-and-Economy.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CR07",
+    "source_feature_id": "CR07",
+    "feature": "Elemental fusion and equipment combination.",
+    "screen_ids": [
+      "UI_craft",
+      "UI_forge",
+      "UI_skill_detail",
+      "UI_housing"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "03-Items-Crafting-and-Economy.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CR08",
+    "source_feature_id": "CR08",
+    "feature": "Refining chains, salvage, recrafting, upgrading and work orders.",
+    "screen_ids": [
+      "UI_craft",
+      "UI_forge",
+      "UI_skill_detail",
+      "UI_housing"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "03-Items-Crafting-and-Economy.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CR09",
+    "source_feature_id": "CR09",
+    "feature": "Rare recipes and ingredients from adventure, exploration, bosses and relationships.",
+    "screen_ids": [
+      "UI_craft",
+      "UI_forge",
+      "UI_skill_detail",
+      "UI_housing"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "03-Items-Crafting-and-Economy.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CR10",
+    "source_feature_id": "CR10",
+    "feature": "Limited wear for core gathering implements.",
+    "screen_ids": [
+      "UI_craft",
+      "UI_forge",
+      "UI_skill_detail",
+      "UI_housing"
+    ],
+    "disposition": "superseded source proposal; current chapter governs",
+    "authority": "03-Items-Crafting-and-Economy.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CR11",
+    "source_feature_id": "CR11",
+    "feature": "The Forge as the creation hub, with saved creations and possible later sharing/export.",
+    "screen_ids": [
+      "UI_craft",
+      "UI_forge",
+      "UI_skill_detail",
+      "UI_housing"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "03-Items-Crafting-and-Economy.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EQ01",
+    "source_feature_id": "EQ01",
+    "feature": "Gear rarity and progression tier are different.",
+    "screen_ids": [
+      "UI_inventory",
+      "UI_character",
+      "UI_enhance",
+      "UI_collections",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "09-Encounters-and-Loot.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EQ02",
+    "source_feature_id": "EQ02",
+    "feature": "Resource-based tier upgrades with regional and boss materials.",
+    "screen_ids": [
+      "UI_inventory",
+      "UI_character",
+      "UI_enhance",
+      "UI_collections",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "09-Encounters-and-Loot.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EQ03",
+    "source_feature_id": "EQ03",
+    "feature": "Starter drops, a full armour set around 40 and strong trinkets around 70.",
+    "screen_ids": [
+      "UI_inventory",
+      "UI_character",
+      "UI_enhance",
+      "UI_collections",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "09-Encounters-and-Loot.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EQ04",
+    "source_feature_id": "EQ04",
+    "feature": "Higher-tier armour sockets and gems; weapon decorations.",
+    "screen_ids": [
+      "UI_inventory",
+      "UI_character",
+      "UI_enhance",
+      "UI_collections",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "09-Encounters-and-Loot.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EQ05",
+    "source_feature_id": "EQ05",
+    "feature": "No durability or repair bills on combat gear or buildings.",
+    "screen_ids": [
+      "UI_inventory",
+      "UI_character",
+      "UI_enhance",
+      "UI_collections",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "09-Encounters-and-Loot.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EQ06",
+    "source_feature_id": "EQ06",
+    "feature": "Bag stacks, split/sort, equipment slots, stash and appearance collection.",
+    "screen_ids": [
+      "UI_inventory",
+      "UI_character",
+      "UI_enhance",
+      "UI_collections",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "09-Encounters-and-Loot.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EQ07",
+    "source_feature_id": "EQ07",
+    "feature": "Boss chests, rare loot, first-clear rewards and repeatable rewards.",
+    "screen_ids": [
+      "UI_inventory",
+      "UI_character",
+      "UI_enhance",
+      "UI_collections",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "09-Encounters-and-Loot.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EQ08",
+    "source_feature_id": "EQ08",
+    "feature": "Transmog, dyes, cosmetic wardrobes, item identification and visible trophies.",
+    "screen_ids": [
+      "UI_inventory",
+      "UI_character",
+      "UI_enhance",
+      "UI_collections",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "09-Encounters-and-Loot.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_QU01",
+    "source_feature_id": "QU01",
+    "feature": "Twenty main arcs, side adventures and regional stories with their own payoffs.",
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "08-Campaign-and-Side-Quests.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_QU02",
+    "source_feature_id": "QU02",
+    "feature": "Seventy-five earlier side outlines plus eighteen added combat/exploration adventures.",
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "08-Campaign-and-Side-Quests.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_QU03",
+    "source_feature_id": "QU03",
+    "feature": "Twelve dungeon briefs, ten optional wilderness bosses and twelve local-contract patterns.",
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "08-Campaign-and-Side-Quests.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_QU04",
+    "source_feature_id": "QU04",
+    "feature": "Repeatable dungeon and wilderness encounters, including threats seen early and challenged later.",
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "08-Campaign-and-Side-Quests.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_QU05",
+    "source_feature_id": "QU05",
+    "feature": "Bosses with readable tells, positioning, behavior changes and environmental interaction.",
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "08-Campaign-and-Side-Quests.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_QU06",
+    "source_feature_id": "QU06",
+    "feature": "Branching cave test dungeon with gatherables, loot rooms, subbosses and a final key/chest.",
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "08-Campaign-and-Side-Quests.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_QU07",
+    "source_feature_id": "QU07",
+    "feature": "Normal/harder modes, challenge keys, raids, small-group vaults, boss rushes and time trials.",
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "08-Campaign-and-Side-Quests.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_QU08",
+    "source_feature_id": "QU08",
+    "feature": "Paid hunting, mob-clearing, escort, recovery, defence and investigation contracts.",
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "08-Campaign-and-Side-Quests.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_QU09",
+    "source_feature_id": "QU09",
+    "feature": "Secrets, treasure maps, puzzles, exploration records and discoveries off the main road.",
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "08-Campaign-and-Side-Quests.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_QU10",
+    "source_feature_id": "QU10",
+    "feature": "Local events, invasions, festivals, races, minigames and community projects.",
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "08-Campaign-and-Side-Quests.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_QU11",
+    "source_feature_id": "QU11",
+    "feature": "Quest journal, chapter recap, markers, progress sharing and return visits.",
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "08-Campaign-and-Side-Quests.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_QU12",
+    "source_feature_id": "QU12",
+    "feature": "Story continuity across repeat play and players at different chapters.",
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue",
+      "UI_loot"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "08-Campaign-and-Side-Quests.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_PV01",
+    "source_feature_id": "PV01",
+    "feature": "PvP killer can choose up to three single items from the defeated player.",
+    "screen_ids": [
+      "UI_defeat",
+      "UI_hud",
+      "UI_party"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_PV02",
+    "source_feature_id": "PV02",
+    "feature": "Defeated-player spectator option, exit and killcam.",
+    "screen_ids": [
+      "UI_defeat",
+      "UI_hud",
+      "UI_party"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_PV03",
+    "source_feature_id": "PV03",
+    "feature": "PvE death, revival, checkpoint and recovery consequences.",
+    "screen_ids": [
+      "UI_defeat",
+      "UI_hud",
+      "UI_party"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_PV04",
+    "source_feature_id": "PV04",
+    "feature": "Safe starting zones roughly 300 metres across.",
+    "screen_ids": [
+      "UI_defeat",
+      "UI_hud",
+      "UI_party"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_PV05",
+    "source_feature_id": "PV05",
+    "feature": "World PvP, opt-in/risk regions, duels, arenas, battlegrounds and warfronts.",
+    "screen_ids": [
+      "UI_defeat",
+      "UI_hud",
+      "UI_party"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_PV06",
+    "source_feature_id": "PV06",
+    "feature": "Honour ranks, PvP rewards, normalization and territory warfare.",
+    "screen_ids": [
+      "UI_defeat",
+      "UI_hud",
+      "UI_party"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_PV07",
+    "source_feature_id": "PV07",
+    "feature": "Player attacks on settlements, theft, law, guards and protection from griefing.",
+    "screen_ids": [
+      "UI_defeat",
+      "UI_hud",
+      "UI_party"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "01-Game-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CP01",
+    "source_feature_id": "CP01",
+    "feature": "A companion roster obtainable through rare world, dungeon and gathering discoveries.",
+    "screen_ids": [
+      "UI_companions",
+      "UI_collections",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "07-Creatures-and-Companions.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CP02",
+    "source_feature_id": "CP02",
+    "feature": "Companions can gather, fight, help or offer hints according to their design.",
+    "screen_ids": [
+      "UI_companions",
+      "UI_collections",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "07-Creatures-and-Companions.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CP03",
+    "source_feature_id": "CP03",
+    "feature": "Origin, backstory, personality traits and authored reactions that develop through play.",
+    "screen_ids": [
+      "UI_companions",
+      "UI_collections",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "07-Creatures-and-Companions.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CP04",
+    "source_feature_id": "CP04",
+    "feature": "Echo as the personal companion, distinct from every normal player's collectible roster.",
+    "screen_ids": [
+      "UI_companions",
+      "UI_collections",
+      "UI_dialogue"
+    ],
+    "disposition": "future integration only",
+    "authority": "07-Creatures-and-Companions.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CP05",
+    "source_feature_id": "CP05",
+    "feature": "Talking weapons or other living items with a voice and an associated ability or exploration use.",
+    "screen_ids": [
+      "UI_companions",
+      "UI_collections",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "07-Creatures-and-Companions.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_CP06",
+    "source_feature_id": "CP06",
+    "feature": "Creature collection, taming, breeding, egg hatching, variants and pet battles.",
+    "screen_ids": [
+      "UI_companions",
+      "UI_collections",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "07-Creatures-and-Companions.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_SO01",
+    "source_feature_id": "SO01",
+    "feature": "Recurring characters, remembered actions, return visits and changing relationships.",
+    "screen_ids": [
+      "UI_party",
+      "UI_guild",
+      "UI_factions",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_SO02",
+    "source_feature_id": "SO02",
+    "feature": "Per-faction ranks: Initiate, Sworn, Enforcer, Champion and Exalted.",
+    "screen_ids": [
+      "UI_party",
+      "UI_guild",
+      "UI_factions",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_SO03",
+    "source_feature_id": "SO03",
+    "feature": "Reputation benefits such as safer access, shops, mounts and equipment.",
+    "screen_ids": [
+      "UI_party",
+      "UI_guild",
+      "UI_factions",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_SO04",
+    "source_feature_id": "SO04",
+    "feature": "Groups and guilds with chat, ranks, permissions, shared storage, identity and group activity.",
+    "screen_ids": [
+      "UI_party",
+      "UI_guild",
+      "UI_factions",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_SO05",
+    "source_feature_id": "SO05",
+    "feature": "Late-game player-founded factions, towns or kingdoms.",
+    "screen_ids": [
+      "UI_party",
+      "UI_guild",
+      "UI_factions",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_SO06",
+    "source_feature_id": "SO06",
+    "feature": "Secure trade, mail, friends, party finder and chat channels.",
+    "screen_ids": [
+      "UI_party",
+      "UI_guild",
+      "UI_factions",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_SO07",
+    "source_feature_id": "SO07",
+    "feature": "Shared quest credit, level sync, mentor support and NPC dungeon allies.",
+    "screen_ids": [
+      "UI_party",
+      "UI_guild",
+      "UI_factions",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_SO08",
+    "source_feature_id": "SO08",
+    "feature": "Account-wide mounts, looks, collections, banks, exploration and repeat-story skips.",
+    "screen_ids": [
+      "UI_party",
+      "UI_guild",
+      "UI_factions",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_SO09",
+    "source_feature_id": "SO09",
+    "feature": "Gifts, schedules, support scenes, celebrations, local disputes and town chronicles.",
+    "screen_ids": [
+      "UI_party",
+      "UI_guild",
+      "UI_factions",
+      "UI_dialogue"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EC01",
+    "source_feature_id": "EC01",
+    "feature": "A deliberately valuable economy: restrained income, meaningful purchases and less disposable loot.",
+    "screen_ids": [
+      "UI_vendor",
+      "UI_trade",
+      "UI_market"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "14-Vendors-Factions-and-Services.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EC02",
+    "source_feature_id": "EC02",
+    "feature": "Gold, upgrade resources and possible separate PvP/event currencies.",
+    "screen_ids": [
+      "UI_vendor",
+      "UI_trade",
+      "UI_market"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "14-Vendors-Factions-and-Services.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EC03",
+    "source_feature_id": "EC03",
+    "feature": "Vendors, buy/sell values, receipts, item recovery and travelling merchants.",
+    "screen_ids": [
+      "UI_vendor",
+      "UI_trade",
+      "UI_market"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "14-Vendors-Factions-and-Services.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EC04",
+    "source_feature_id": "EC04",
+    "feature": "Player markets, commission boards, auction-style sales and direct trade.",
+    "screen_ids": [
+      "UI_vendor",
+      "UI_trade",
+      "UI_market"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "14-Vendors-Factions-and-Services.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EC05",
+    "source_feature_id": "EC05",
+    "feature": "Regional supply and demand, production chains and caravans.",
+    "screen_ids": [
+      "UI_vendor",
+      "UI_trade",
+      "UI_market"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "14-Vendors-Factions-and-Services.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EC06",
+    "source_feature_id": "EC06",
+    "feature": "Gold sinks from mounts, property, services and optional conveniences.",
+    "screen_ids": [
+      "UI_vendor",
+      "UI_trade",
+      "UI_market"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "14-Vendors-Factions-and-Services.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EC07",
+    "source_feature_id": "EC07",
+    "feature": "Shops, workshops and businesses owned by players or NPCs.",
+    "screen_ids": [
+      "UI_vendor",
+      "UI_trade",
+      "UI_market"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "14-Vendors-Factions-and-Services.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_EC08",
+    "source_feature_id": "EC08",
+    "feature": "Seasons, reward tracks, weekly chests, monetization and live-service cadence.",
+    "screen_ids": [
+      "UI_vendor",
+      "UI_trade",
+      "UI_market"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "14-Vendors-Factions-and-Services.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_BU01",
+    "source_feature_id": "BU01",
+    "feature": "Build, move, rotate, replace and remove modular structures, with snap and free-placement possibilities.",
+    "screen_ids": [
+      "UI_housing",
+      "UI_craft"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_BU02",
+    "source_feature_id": "BU02",
+    "feature": "Homes, storage, stations, gardens, trophies and decoration.",
+    "screen_ids": [
+      "UI_housing",
+      "UI_craft"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_BU03",
+    "source_feature_id": "BU03",
+    "feature": "Buildable World Tree branches and platforms, excluding the elven city interior.",
+    "screen_ids": [
+      "UI_housing",
+      "UI_craft"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_BU04",
+    "source_feature_id": "BU04",
+    "feature": "Plenty of land for later settlements, with possible shared plots and instanced neighborhoods.",
+    "screen_ids": [
+      "UI_housing",
+      "UI_craft"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_BU05",
+    "source_feature_id": "BU05",
+    "feature": "Construction-linked settlement growth and protective dome.",
+    "screen_ids": [
+      "UI_housing",
+      "UI_craft"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_BU06",
+    "source_feature_id": "BU06",
+    "feature": "Siege damage, invasions, repairs and restoration quests.",
+    "screen_ids": [
+      "UI_housing",
+      "UI_craft"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_BU07",
+    "source_feature_id": "BU07",
+    "feature": "Doors, movable objects, destructible obstacles, environmental devices and interactive objectives.",
+    "screen_ids": [
+      "UI_housing",
+      "UI_craft"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "13-Remaining-Systems-and-Content-Rules.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_WO01",
+    "source_feature_id": "WO01",
+    "feature": "Anima is primordial; gods master it, while Salarn's tree connects to and circulates existing Anima.",
+    "screen_ids": [
+      "UI_map",
+      "UI_quests",
+      "UI_dialogue",
+      "UI_skill_detail"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "16-Lore-Continuity-and-Knowledge.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_WO02",
+    "source_feature_id": "WO02",
+    "feature": "Roots, veins, vines, ley lines, islands and waterfalls distribute Anima through land and water.",
+    "screen_ids": [
+      "UI_map",
+      "UI_quests",
+      "UI_dialogue",
+      "UI_skill_detail"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "16-Lore-Continuity-and-Knowledge.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_WO03",
+    "source_feature_id": "WO03",
+    "feature": "Blockages can back up through earlier junctions and leak into environments.",
+    "screen_ids": [
+      "UI_map",
+      "UI_quests",
+      "UI_dialogue",
+      "UI_skill_detail"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "16-Lore-Continuity-and-Knowledge.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_WO04",
+    "source_feature_id": "WO04",
+    "feature": "Different causes of blockage, repairs spanning a whole line, changed creatures and dangerous concentrated regions.",
+    "screen_ids": [
+      "UI_map",
+      "UI_quests",
+      "UI_dialogue",
+      "UI_skill_detail"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "16-Lore-Continuity-and-Knowledge.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_WO05",
+    "source_feature_id": "WO05",
+    "feature": "Ancient gateways tap richer dimensions before the tree; overload or broken containment creates tears and escaping Anima.",
+    "screen_ids": [
+      "UI_map",
+      "UI_quests",
+      "UI_dialogue",
+      "UI_skill_detail"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "16-Lore-Continuity-and-Knowledge.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_WO06",
+    "source_feature_id": "WO06",
+    "feature": "Day/night behavior, weather, migration, habitat and escalating creature danger.",
+    "screen_ids": [
+      "UI_map",
+      "UI_quests",
+      "UI_dialogue",
+      "UI_skill_detail"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "16-Lore-Continuity-and-Knowledge.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_WO07",
+    "source_feature_id": "WO07",
+    "feature": "Roaming bosses, tracks, sounds, nests and creatures interacting with terrain or each other.",
+    "screen_ids": [
+      "UI_map",
+      "UI_quests",
+      "UI_dialogue",
+      "UI_skill_detail"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "16-Lore-Continuity-and-Knowledge.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_WO08",
+    "source_feature_id": "WO08",
+    "feature": "Other worlds, dimensions, gods and alien civilizations remain within the creative scope.",
+    "screen_ids": [
+      "UI_map",
+      "UI_quests",
+      "UI_dialogue",
+      "UI_skill_detail"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "16-Lore-Continuity-and-Knowledge.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_NP01",
+    "source_feature_id": "NP01",
+    "feature": "Individual perception and private memory.",
+    "screen_ids": [
+      "UI_dialogue",
+      "UI_quests"
+    ],
+    "disposition": "future integration only",
+    "authority": "12-Engineering-and-Playtest-Acceptance.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_NP02",
+    "source_feature_id": "NP02",
+    "feature": "Connected individual mind.",
+    "screen_ids": [
+      "UI_dialogue",
+      "UI_quests"
+    ],
+    "disposition": "future integration only",
+    "authority": "12-Engineering-and-Playtest-Acceptance.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_NP03",
+    "source_feature_id": "NP03",
+    "feature": "Learning, discovery and knowledge transfer.",
+    "screen_ids": [
+      "UI_dialogue",
+      "UI_quests"
+    ],
+    "disposition": "future integration only",
+    "authority": "12-Engineering-and-Playtest-Acceptance.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_NP04",
+    "source_feature_id": "NP04",
+    "feature": "Physical work, movement, materials, food, sleep and resources.",
+    "screen_ids": [
+      "UI_dialogue",
+      "UI_quests"
+    ],
+    "disposition": "future integration only",
+    "authority": "12-Engineering-and-Playtest-Acceptance.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_NP05",
+    "source_feature_id": "NP05",
+    "feature": "Independent jobs, trade and invention.",
+    "screen_ids": [
+      "UI_dialogue",
+      "UI_quests"
+    ],
+    "disposition": "future integration only",
+    "authority": "12-Engineering-and-Playtest-Acceptance.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_NP06",
+    "source_feature_id": "NP06",
+    "feature": "Relationships, families, migration and settlement formation.",
+    "screen_ids": [
+      "UI_dialogue",
+      "UI_quests"
+    ],
+    "disposition": "future integration only",
+    "authority": "12-Engineering-and-Playtest-Acceptance.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_NP07",
+    "source_feature_id": "NP07",
+    "feature": "Memory of player actions and town history.",
+    "screen_ids": [
+      "UI_dialogue",
+      "UI_quests"
+    ],
+    "disposition": "future integration only",
+    "authority": "12-Engineering-and-Playtest-Acceptance.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_NP08",
+    "source_feature_id": "NP08",
+    "feature": "Population detail, persistence and performance.",
+    "screen_ids": [
+      "UI_dialogue",
+      "UI_quests"
+    ],
+    "disposition": "future integration only",
+    "authority": "12-Engineering-and-Playtest-Acceptance.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_NP09",
+    "source_feature_id": "NP09",
+    "feature": "Integration with authored quests and multiplayer.",
+    "screen_ids": [
+      "UI_dialogue",
+      "UI_quests"
+    ],
+    "disposition": "future integration only",
+    "authority": "12-Engineering-and-Playtest-Acceptance.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_UI01",
+    "source_feature_id": "UI01",
+    "feature": "Health/resource/target frames, ability bars, quest tracker, map and inventory panels.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_hud_edit",
+      "UI_settings",
+      "UI_save",
+      "UI_roster",
+      "UI_photo"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "11-Interface-Art-Audio-and-Cinematics.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_UI02",
+    "source_feature_id": "UI02",
+    "feature": "Character, abilities, skill book, talents, journal, collections, guild, map and group screens.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_hud_edit",
+      "UI_settings",
+      "UI_save",
+      "UI_roster",
+      "UI_photo"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "11-Interface-Art-Audio-and-Cinematics.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_UI03",
+    "source_feature_id": "UI03",
+    "feature": "Search, sorting, area loot, material storage, linked items, clear requirements and tooltips.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_hud_edit",
+      "UI_settings",
+      "UI_save",
+      "UI_roster",
+      "UI_photo"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "11-Interface-Art-Audio-and-Cinematics.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_UI04",
+    "source_feature_id": "UI04",
+    "feature": "Stuck/repeated-death hints, with one global off switch.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_hud_edit",
+      "UI_settings",
+      "UI_save",
+      "UI_roster",
+      "UI_photo"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "11-Interface-Art-Audio-and-Cinematics.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_UI05",
+    "source_feature_id": "UI05",
+    "feature": "Rebindable controls, camera settings, text/UI scale, subtitles and motion comfort.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_hud_edit",
+      "UI_settings",
+      "UI_save",
+      "UI_roster",
+      "UI_photo"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "11-Interface-Art-Audio-and-Cinematics.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_UI06",
+    "source_feature_id": "UI06",
+    "feature": "Photo mode, screenshots, poses, emotes, music and collectible presentation.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_hud_edit",
+      "UI_settings",
+      "UI_save",
+      "UI_roster",
+      "UI_photo"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "11-Interface-Art-Audio-and-Cinematics.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_UI07",
+    "source_feature_id": "UI07",
+    "feature": "Manual/automatic saves, character roster, backups, versioning and recoverable settings.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_hud_edit",
+      "UI_settings",
+      "UI_save",
+      "UI_roster",
+      "UI_photo"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "11-Interface-Art-Audio-and-Cinematics.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_UI08",
+    "source_feature_id": "UI08",
+    "feature": "Single-player, friends co-op and eventual MMO-scale sharing.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_hud_edit",
+      "UI_settings",
+      "UI_save",
+      "UI_roster",
+      "UI_photo"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "11-Interface-Art-Audio-and-Cinematics.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_UI09",
+    "source_feature_id": "UI09",
+    "feature": "Server authority, protected transactions, shared-state saves, permissions and anti-cheat.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_hud_edit",
+      "UI_settings",
+      "UI_save",
+      "UI_roster",
+      "UI_photo"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "11-Interface-Art-Audio-and-Cinematics.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  },
+  {
+    "id": "UI_FEATURE_UI10",
+    "source_feature_id": "UI10",
+    "feature": "Whole-game feel testing and iteration.",
+    "screen_ids": [
+      "UI_hud",
+      "UI_hud_edit",
+      "UI_settings",
+      "UI_save",
+      "UI_roster",
+      "UI_photo"
+    ],
+    "disposition": "current design surface; implement only the linked current rules",
+    "authority": "11-Interface-Art-Audio-and-Cinematics.md",
+    "note": "Interface route coverage, not proof this source proposal is approved, fully authored or implemented."
+  }
+]

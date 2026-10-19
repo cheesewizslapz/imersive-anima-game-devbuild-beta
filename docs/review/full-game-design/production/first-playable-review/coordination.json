@@ -1,0 +1,33 @@
+{
+  "status": "adventure_on_user_hold_creature_production_continues",
+  "recorded_utc": "2026-10-18 00:01:10 UTC",
+  "authorization": "Latest user correction: adventure/game/map implementation is not authorized yet. Only the two approved dragon and demon assets should continue. Earlier adventure-start instruction is superseded.",
+  "target": {
+    "title": "Review Immersive Anima progress",
+    "thread_id": "01a14239-75f4-7710-bc13-6beb42ed6259",
+    "host_id": "local"
+  },
+  "handoff": "C:\\LocalStudio\\Docs\\review\\full-game-design\\56-First-Playable-Ready-to-Build.md",
+  "message_sent": true,
+  "implementation_acknowledged": true,
+  "last_review_utc": "2026-10-18T00:37:38.4264103Z",
+  "latest_observation": "Builder explicitly acknowledged: story implementation stopped; story-code draft parked outside the game and never activated (builder-reported). It is continuing demon cloth cleanup and the two approved creature assets only. Automatic adventure follow-ups are paused.",
+  "last_cursor": "2a89047b-e43e-4b9f-a739-1cbf1f5421c7:11",
+  "first_checkpoint": "A critical saved campaign fact, an idempotent reward receipt and one actual supported Warrior action survive restart through the existing HUD.",
+  "monitor": {
+    "id": "review-first-playable-adventure-build",
+    "kind": "heartbeat",
+    "status": "PAUSED",
+    "interval_minutes": 15,
+    "target_review_thread": "01a14510-173f-7432-938a-0ad653aa8f18"
+  },
+  "review_rules": [
+    "Builder owns active implementation files; review without competing edits.",
+    "Preserve evolving dragon/demon sources; do not revert to older handoff hash snapshots.",
+    "Record observed game tests separately from design/browser checks.",
+    "Escalate real blockers, stay quiet on routine or unchanged progress.",
+    "End oversight when the first opening is complete and independently reviewed; no automatic expansion to full campaign."
+  ],
+  "next_review": "Await explicit user authorization before any adventure implementation or monitoring resumes. Current dragon/demon asset production continues in the build chat.",
+  "user_hold_acknowledged": true
+}

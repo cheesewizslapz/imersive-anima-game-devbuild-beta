@@ -1,0 +1,114 @@
+[
+  {
+    "id": "D13",
+    "name": "Rootshelter Grotto",
+    "region": "R01",
+    "levels": [
+      8,
+      15
+    ],
+    "x": -1400,
+    "z": 1390,
+    "anchor": "P01",
+    "reason": "Regional appropriate-level gap closed in the authoritative dungeon catalog; terrain and gameplay validation remain required.",
+    "rooms": [
+      "Garden-edge descent: identify displaced roots and a supported public exit.",
+      "Runoff gallery: fight small native scavengers and read signs before entering their territory.",
+      "Optional keeper alcove: gather a small permitted material cache and a personal/context discovery.",
+      "Brood chamber: a larger territorial Ruvashi variant telegraphs a short rush and recovery; retreat lane stays open."
+    ],
+    "skill_options": [
+      "Foraging: identify material or use supplied guidance.",
+      "Crafting: prepare a fitting or use the caretaker’s supplied part."
+    ],
+    "boss": "Root dust rises and the head lowers for 1.8s; dash 12m along a fixed 3m lane, then recover for 2.5s. Sidestep, guard or use the outer refuge. At 65% add one juvenile every 25s, cap two; At 30% two sequential rushes separated by 1.5s. No unavoidable overlap.",
+    "reward": "Guaranteed useful level-band equipment choice and common materials; optional local pattern. No opening-story gate.",
+    "entry": "Available after first-town arrival; never inserted into the homestead/camp/Bartle sequence.",
+    "status": "incorporated",
+    "catalog_id": "D13"
+  },
+  {
+    "id": "D14",
+    "name": "The Countercurrent Vault",
+    "region": "R03",
+    "levels": [
+      40,
+      45
+    ],
+    "x": 640,
+    "z": -200,
+    "anchor": "P02",
+    "reason": "Regional appropriate-level gap closed in the authoritative dungeon catalog; terrain and gameplay validation remain required.",
+    "rooms": [
+      "Working-quay threshold: separate maintenance access from everyday cargo.",
+      "Counterweight hall: observe and cross clearly signaled machinery pressure; supplied controls work solo.",
+      "Storage side-gallery: optional recovery with a short route back.",
+      "Vent chamber: an individual territorial Zhesvara uses a visible vent tell, committed charge and exposed recovery."
+    ],
+    "skill_options": [
+      "Anima Tending: perform the bounded optional bypass.",
+      "Relic Recovery: document an authorized work record, not sell civic evidence."
+    ],
+    "boss": "Steam vents hiss for 2s with a white rim and sound cue; only one 90-degree sector erupts for 3s. Creature charges after a 1.6s shoulder tell; recover 3s after striking a guarded pillar. At 65% alternate vent and charge; At 30% add a second vent only after the first ends. A manual lever is usable by every class.",
+    "reward": "Level-appropriate gear, crafting materials and an optional machinery/furnishing pattern.",
+    "entry": "Optional from the existing waterfront; main civic investigation remains usable without clearing it.",
+    "status": "incorporated",
+    "catalog_id": "D14"
+  },
+  {
+    "id": "D15",
+    "name": "Ashbound Foundry",
+    "region": "R09",
+    "levels": [
+      89,
+      94
+    ],
+    "x": -188,
+    "z": -3098,
+    "anchor": "R09",
+    "reason": "Regional appropriate-level gap closed in the authoritative dungeon catalog; terrain and gameplay validation remain required.",
+    "rooms": [
+      "Ash store approach: clear specific hazards and preserve a visible safe return.",
+      "Cooling trench: time movement against announced releases; appropriate shelter and supplied controls are available.",
+      "Abandoned pattern room: optional forge history and a bounded material cache.",
+      "Crucible yard: a plated heat-country animal commits to a charge, exposes vulnerable joints and changes its approach as vents open."
+    ],
+    "skill_options": [
+      "Smithing: optional useful prepared part or obtain the supplied equivalent.",
+      "Firemaking: an optional draft adjustment, never a compulsory profession check."
+    ],
+    "boss": "A 2.2s glowing joint windup precedes a 120-degree slam; retreat behind the shoulder. Cooling shutters vent for 4s every 20s with 3s warning; two dry corridors remain. At 65% a charge opens a joint for 4s. At 30% cycle both patterns with at least 2s recovery, never seal both corridors. Regular damage always works; breaking a plate speeds the clear.",
+    "reward": "High-band metal/forge materials and equivalent-budget gear or a guaranteed pattern choice.",
+    "entry": "A separate optional foundry expedition with a refuge connection; no race-wide enemy labeling or interruption of the demon rescue.",
+    "status": "incorporated",
+    "catalog_id": "D15"
+  },
+  {
+    "id": "D16",
+    "name": "The Severed Service Conduit",
+    "region": "R06",
+    "levels": [
+      61,
+      65
+    ],
+    "x": 2840,
+    "z": 2100,
+    "anchor": "R06",
+    "reason": "Regional appropriate-level gap closed in the authoritative dungeon catalog; terrain and gameplay validation remain required.",
+    "rooms": [
+      "Controlled inspection threshold: establish permission and a safe exit.",
+      "Damaged service lane: mineral-armored scavengers occupy abandoned space, not Little Sentinel units.",
+      "Isolated work bay: an optional fitting task supplied by the authorized service team.",
+      "Broken collector chamber: a native channel prowler exposes its seam after a readable slam; restored local pressure opens the exit."
+    ],
+    "skill_options": [
+      "Anima Tending: bounded optional maintenance with supplied crew fallback.",
+      "Gemcutting/Relic Recovery: authorized components or context reward."
+    ],
+    "boss": "A 2s resonant pulse marks a 6m ring, then a 1s seam slam; move beyond the rim. The exposed seam lasts 3s. At 65% two inert collectors alternate warnings, never overlap across the whole floor. At 30% the beast repeats its slam after a visible 1.5s reset. Supplied isolation controls stop one collector; no Anima skill required.",
+    "reward": "Ordinary prepared components, appropriate gear and a local service pattern; no captive Sentinel farming.",
+    "entry": "Optional inspected service spur. Final entrance fit and relation to the Foreign Quarter remote approach remain review gates.",
+    "status": "incorporated",
+    "catalog_id": "D16"
+  }
+]

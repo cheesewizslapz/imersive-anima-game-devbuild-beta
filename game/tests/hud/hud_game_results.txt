@@ -1,0 +1,20 @@
+HUD in the game test, 2026-10-15T03:24:51
+
+PASS  the hub scene is running
+PASS  the game's own ability bar is there before the new HUD
+PASS  the new HUD layer is added to the game scene (no scene file changed)
+PASS  the game bridge is connected
+PASS  the old ability bar is hidden while the new HUD is on
+PASS  the player frame shows the player's real health  (220.0 / 220.0)
+PASS  slot 1 of the new bar is the game's own slot 1  (twin_fang)
+PASS  clicking it asks the game to run its ability  (ok)
+PASS  window screenshot of Layout B in the game
+PASS  F7's switch rebuilds the game HUD as Layout A
+PASS  window screenshot of Layout A in the game
+PASS  switching the new HUD off removes its layer
+PASS  the bridge lets go of the game
+PASS  the old ability bar runs again
+PASS  the old ability bar shows again  (true -> true)
+PASS  no HUD errors or warnings in the log
+
+RESULT PASS  16 passed, 0 failed, 25.8 s

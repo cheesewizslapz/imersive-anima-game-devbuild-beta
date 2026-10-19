@@ -1,0 +1,767 @@
+[
+  {
+    "id": "SC01_SHOT01",
+    "scene": "SC01",
+    "order": 1,
+    "focus": "camp edge",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      -3,
+      1.6,
+      4
+    ],
+    "fov_degrees": 55,
+    "action": "Over the player toward the quiet fire, a moving shadow interrupts ordinary sound.",
+    "sound": "Crickets and a small fire; a distant pressure sound arrives before the light.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC01_SHOT02",
+    "scene": "SC01",
+    "order": 2,
+    "focus": "clash silhouette",
+    "seconds": 7,
+    "local_camera_offset_m": [
+      0,
+      1.7,
+      0
+    ],
+    "fov_degrees": 68,
+    "action": "From the ground, silhouettes cross above a ridge; show one readable dragon/demon collision, never a cosmic history montage.",
+    "sound": "Two distinct creature calls, impact then ringing silence; reduced-flash setting replaces the light pulse.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC01_SHOT03",
+    "scene": "SC01",
+    "order": 3,
+    "focus": "escape direction",
+    "seconds": 3,
+    "local_camera_offset_m": [
+      2,
+      1.8,
+      4
+    ],
+    "fov_degrees": 55,
+    "action": "A falling ember reveals the safe ground route beside the player; return to ordinary third-person control.",
+    "sound": "Music yields to falling debris and the readable route cue.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC02_SHOT01",
+    "scene": "SC02",
+    "order": 1,
+    "focus": "shared work",
+    "seconds": 4,
+    "local_camera_offset_m": [
+      -4,
+      1.6,
+      5
+    ],
+    "fov_degrees": 55,
+    "action": "A mismatched table is steadied by two people already known to the player.",
+    "sound": "Tools, quiet joking and cloth moved across timber.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC02_SHOT02",
+    "scene": "SC02",
+    "order": 2,
+    "focus": "empty place",
+    "seconds": 3,
+    "local_camera_offset_m": [
+      1,
+      1.4,
+      3
+    ],
+    "fov_degrees": 50,
+    "action": "Hold the prepared place for the missing worker without an ominous magical effect.",
+    "sound": "Conversation continues around a brief gap; no revelation sting.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC02_SHOT03",
+    "scene": "SC02",
+    "order": 3,
+    "focus": "invitation",
+    "seconds": 4,
+    "local_camera_offset_m": [
+      0,
+      1.6,
+      3
+    ],
+    "fov_degrees": 50,
+    "action": "A neighbor moves a bowl into reach; the player may sit or keep walking.",
+    "sound": "Let the invitation finish, then resume local bustle.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC03_SHOT01",
+    "scene": "SC03",
+    "order": 1,
+    "focus": "approach",
+    "seconds": 6,
+    "local_camera_offset_m": [
+      -3,
+      2,
+      5
+    ],
+    "fov_degrees": 65,
+    "action": "Bartle and the player pass from a narrow road into the moving market.",
+    "sound": "Cart wheels open into voices and unfamiliar instruments.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC03_SHOT02",
+    "scene": "SC03",
+    "order": 2,
+    "focus": "living scale",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      0,
+      2,
+      0
+    ],
+    "fov_degrees": 68,
+    "action": "Show workshop, market and Guild landmark in a single orienting direction; no fly-through to unseen capitals.",
+    "sound": "Layer identifiable work sounds rather than one undifferentiated crowd loop.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC03_SHOT03",
+    "scene": "SC03",
+    "order": 3,
+    "focus": "parting",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      2,
+      1.7,
+      3
+    ],
+    "fov_degrees": 52,
+    "action": "Bartle indicates a meeting place and continues his own business; control remains with the player.",
+    "sound": "Personal voice stays above the market without muting the whole city.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC04_SHOT01",
+    "scene": "SC04",
+    "order": 1,
+    "focus": "surface",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      -3,
+      1.8,
+      4
+    ],
+    "fov_degrees": 60,
+    "action": "The capsule starts beside familiar reeds and ordinary water; keep the accessible exit visible.",
+    "sound": "Ropes and dock creaks give way to water pressure.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC04_SHOT02",
+    "scene": "SC04",
+    "order": 2,
+    "focus": "depth opens",
+    "seconds": 8,
+    "local_camera_offset_m": [
+      0,
+      1.6,
+      0
+    ],
+    "fov_degrees": 70,
+    "action": "Valleys, fauna and Anima-lit routes emerge as visibility changes; the enclosure is visible before entering.",
+    "sound": "Sound narrows underwater; distant living calls, not an empty silent aquarium.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC04_SHOT03",
+    "scene": "SC04",
+    "order": 3,
+    "focus": "dry threshold",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      0,
+      1.6,
+      3
+    ],
+    "fov_degrees": 55,
+    "action": "Cross the maintained visitor lock into breathable streets with people unloading goods.",
+    "sound": "Muffled water becomes ordinary footsteps and a nearby work song.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC05_SHOT01",
+    "scene": "SC05",
+    "order": 1,
+    "focus": "old stone",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      -2,
+      1.6,
+      4
+    ],
+    "fov_degrees": 55,
+    "action": "A root bends around an older doorway rather than replacing every trace of the earlier city.",
+    "sound": "Broom against stone, leaves and a household greeting.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC05_SHOT02",
+    "scene": "SC05",
+    "order": 2,
+    "focus": "canopy lift",
+    "seconds": 7,
+    "local_camera_offset_m": [
+      0,
+      2,
+      0
+    ],
+    "fov_degrees": 68,
+    "action": "The supported public route reveals inhabited layers and the first distant island feeder proposal after its approved construction.",
+    "sound": "Wooden lift, wind, birds and a low circulation tone; no electric-cable buzz.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC05_SHOT03",
+    "scene": "SC05",
+    "order": 3,
+    "focus": "public court",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      3,
+      1.7,
+      4
+    ],
+    "fov_degrees": 55,
+    "action": "The player arrives among work and food before the restricted archive.",
+    "sound": "Nimra welcomes the visitor in ordinary city sound.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC06_SHOT01",
+    "scene": "SC06",
+    "order": 1,
+    "focus": "witnesses",
+    "seconds": 6,
+    "local_camera_offset_m": [
+      -3,
+      1.6,
+      4
+    ],
+    "fov_degrees": 52,
+    "action": "Oren and Saelin stand beside the exhibit rather than above a throne-bound interrogation.",
+    "sound": "Sparse room ambience; testimony is captioned.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC06_SHOT02",
+    "scene": "SC06",
+    "order": 2,
+    "focus": "the strike",
+    "seconds": 7,
+    "local_camera_offset_m": [
+      0,
+      1.6,
+      3
+    ],
+    "fov_degrees": 50,
+    "action": "The recorded final opening, Mother committed to it, and the chaos-infused strike remain spatially legible.",
+    "sound": "Old battle sound is filtered as recorded material, distinct from a current alarm.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC06_SHOT03",
+    "scene": "SC06",
+    "order": 3,
+    "focus": "two traces",
+    "seconds": 6,
+    "local_camera_offset_m": [
+      1,
+      1.6,
+      3
+    ],
+    "fov_degrees": 50,
+    "action": "One coherent presence becomes two distorted traces; compare with field observations the player already collected.",
+    "sound": "A paired sound recurs from the opening, now intelligible as a connection.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC07_SHOT01",
+    "scene": "SC07",
+    "order": 1,
+    "focus": "small circuit",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      -2,
+      1.5,
+      3
+    ],
+    "fov_degrees": 50,
+    "action": "Tilli checks the isolated feed while the vast assembly remains dark.",
+    "sound": "One relay and the player's movement; no premature triumph swell.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC07_SHOT02",
+    "scene": "SC07",
+    "order": 2,
+    "focus": "old question",
+    "seconds": 6,
+    "local_camera_offset_m": [
+      0,
+      1.6,
+      3
+    ],
+    "fov_degrees": 50,
+    "action": "A small answering light asks for remaining evacuees. Show the listener before demanding another answer.",
+    "sound": "Evacuation route seven. Report remaining persons. Hold through the spoken line.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC07_SHOT03",
+    "scene": "SC07",
+    "order": 3,
+    "focus": "boundary",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      2,
+      1.6,
+      3
+    ],
+    "fov_degrees": 55,
+    "action": "The terminal marks the larger unsafe network while the player retains a usable return route.",
+    "sound": "A low, steady signal confirms contact, not full awakening.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC08_SHOT01",
+    "scene": "SC08",
+    "order": 1,
+    "focus": "lower stairs",
+    "seconds": 6,
+    "local_camera_offset_m": [
+      -3,
+      1.7,
+      4
+    ],
+    "fov_degrees": 55,
+    "action": "Laundry, carrying work and a market precede the broad cliff view.",
+    "sound": "Footsteps and residents before ceremonial music.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC08_SHOT02",
+    "scene": "SC08",
+    "order": 2,
+    "focus": "capital reveal",
+    "seconds": 8,
+    "local_camera_offset_m": [
+      0,
+      2,
+      0
+    ],
+    "fov_degrees": 70,
+    "action": "The view expands over terraces and sky while the arrival direction remains understandable.",
+    "sound": "Wind and a restrained melodic arrival; avoid covering speech.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC08_SHOT03",
+    "scene": "SC08",
+    "order": 3,
+    "focus": "ordinary doorway",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      2,
+      1.6,
+      4
+    ],
+    "fov_degrees": 55,
+    "action": "Hesta opens the independent office where evidence can actually be examined.",
+    "sound": "A latch and an ordinary greeting ground the scale.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC09_SHOT01",
+    "scene": "SC09",
+    "order": 1,
+    "focus": "brace",
+    "seconds": 4,
+    "local_camera_offset_m": [
+      -6,
+      2,
+      7
+    ],
+    "fov_degrees": 60,
+    "action": "Ground-level framing shows the armored body find stable support; no weightless pop-in.",
+    "sound": "Deep physical joints and a controlled network call.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC09_SHOT02",
+    "scene": "SC09",
+    "order": 2,
+    "focus": "waves",
+    "seconds": 6,
+    "local_camera_offset_m": [
+      0,
+      2,
+      0
+    ],
+    "fov_degrees": 65,
+    "action": "Young divide around an obstacle and rejoin at a weak point; the useful crew route remains readable.",
+    "sound": "Near units have distinct movement; distant swarms use a broader texture.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC09_SHOT03",
+    "scene": "SC09",
+    "order": 3,
+    "focus": "return",
+    "seconds": 4,
+    "local_camera_offset_m": [
+      3,
+      1.8,
+      5
+    ],
+    "fov_degrees": 55,
+    "action": "A damaged unit withdraws through a path held by the player; the battle task continues.",
+    "sound": "Recall cue is audibly distinct from an attack cue.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC10_SHOT01",
+    "scene": "SC10",
+    "order": 1,
+    "focus": "refuge first",
+    "seconds": 4,
+    "local_camera_offset_m": [
+      -3,
+      1.7,
+      4
+    ],
+    "fov_degrees": 60,
+    "action": "Frame the occupied shelter and safe route before revealing the creature above it.",
+    "sound": "Vesk gives a practical readiness report.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC10_SHOT02",
+    "scene": "SC10",
+    "order": 2,
+    "focus": "recognition",
+    "seconds": 4,
+    "local_camera_offset_m": [
+      0,
+      1.7,
+      0
+    ],
+    "fov_degrees": 65,
+    "action": "During a player-earned interruption, the dragon turns its force away from the shelter.",
+    "sound": "Its call briefly loses the hostile paired undertone.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC10_SHOT03",
+    "scene": "SC10",
+    "order": 3,
+    "focus": "carrier cost",
+    "seconds": 4,
+    "local_camera_offset_m": [
+      2,
+      1.6,
+      3
+    ],
+    "fov_degrees": 55,
+    "action": "Isolated nonliving stone warps while the soul position stabilizes; no corpse or lootable soul gem.",
+    "sound": "Mother confirms hold; the carrier creaks rather than dissolving into harmless glitter.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC11_SHOT01",
+    "scene": "SC11",
+    "order": 1,
+    "focus": "heat lane",
+    "seconds": 4,
+    "local_camera_offset_m": [
+      -3,
+      1.8,
+      4
+    ],
+    "fov_degrees": 60,
+    "action": "Mazka's secured retreat is visible through the heat, not a group of helpless anonymous extras.",
+    "sound": "Human voices remain audible under the elemental roar.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC11_SHOT02",
+    "scene": "SC11",
+    "order": 2,
+    "focus": "interruption",
+    "seconds": 4,
+    "local_camera_offset_m": [
+      0,
+      1.8,
+      0
+    ],
+    "fov_degrees": 65,
+    "action": "The demon's rush stops in the prepared interval created by the player's actions.",
+    "sound": "The corruption motif breaks; this does not become a full divine speech.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC11_SHOT03",
+    "scene": "SC11",
+    "order": 3,
+    "focus": "not yet joined",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      2,
+      1.6,
+      3
+    ],
+    "fov_degrees": 55,
+    "action": "Two stable status indicators remain deliberately separate while the second carrier locks into isolation.",
+    "sound": "Mother: Second position stable. Do not join them.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC12_SHOT01",
+    "scene": "SC12",
+    "order": 1,
+    "focus": "fracture",
+    "seconds": 3,
+    "local_camera_offset_m": [
+      -5,
+      1.8,
+      7
+    ],
+    "fov_degrees": 65,
+    "action": "Show the failing prison face and the clear external landing beyond it.",
+    "sound": "A material fracture precedes the alarm.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC12_SHOT02",
+    "scene": "SC12",
+    "order": 2,
+    "focus": "escape",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      0,
+      1.8,
+      0
+    ],
+    "fov_degrees": 68,
+    "action": "The entire enemy crosses the broken boundary; Mother and the young hold the approach in the same spatial frame.",
+    "sound": "Containment lost. Ashkarath is outside the seal.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC12_SHOT03",
+    "scene": "SC12",
+    "order": 3,
+    "focus": "player purpose",
+    "seconds": 3,
+    "local_camera_offset_m": [
+      2,
+      1.8,
+      4
+    ],
+    "fov_degrees": 55,
+    "action": "Return behind the player facing the interrupted working and visible objective.",
+    "sound": "Crew calls identify the rehearsed fallback; control returns before another attack.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC13_SHOT01",
+    "scene": "SC13",
+    "order": 1,
+    "focus": "last reversal",
+    "seconds": 4,
+    "local_camera_offset_m": [
+      -3,
+      1.8,
+      5
+    ],
+    "fov_degrees": 60,
+    "action": "Two responses approach while the curse attempts opposition; the player-restored path remains visible.",
+    "sound": "The opening clash motif reverses into one coherent phrase.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC13_SHOT02",
+    "scene": "SC13",
+    "order": 2,
+    "focus": "separation",
+    "seconds": 4,
+    "local_camera_offset_m": [
+      0,
+      1.7,
+      4
+    ],
+    "fov_degrees": 60,
+    "action": "Chaos enters the isolated carriers; the two manifestations cease as separate forms. No descendants transform back.",
+    "sound": "Stone strain stays audible under the changing motif.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC13_SHOT03",
+    "scene": "SC13",
+    "order": 3,
+    "focus": "return",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      2,
+      1.7,
+      4
+    ],
+    "fov_degrees": 55,
+    "action": "Salarn stands exhausted among the working crew, not as an invulnerable replacement protagonist.",
+    "sound": "I can hear you. All of you. Keep going. I cannot finish this alone.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC14_SHOT01",
+    "scene": "SC14",
+    "order": 1,
+    "focus": "opening",
+    "seconds": 3,
+    "local_camera_offset_m": [
+      -2,
+      1.7,
+      4
+    ],
+    "fov_degrees": 55,
+    "action": "Mother disrupts the external workings and Salarn prevents their reformation; the weak point is visible.",
+    "sound": "The opening is yours; the decisive input is never swallowed by the line.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC14_SHOT02",
+    "scene": "SC14",
+    "order": 2,
+    "focus": "class action",
+    "seconds": 4,
+    "local_camera_offset_m": [
+      2,
+      1.5,
+      4
+    ],
+    "fov_degrees": 58,
+    "action": "Use the current class finisher after the player acts. A missed input retries from the phase checkpoint; no NPC takes the blow.",
+    "sound": "Weapon or technique carries impact; mix avoids a screen-obscuring roar.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC14_SHOT03",
+    "scene": "SC14",
+    "order": 3,
+    "focus": "confirmation",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      -3,
+      1.7,
+      5
+    ],
+    "fov_degrees": 60,
+    "action": "The enemy form fails, crossing closes, foreign stone becomes inert and Salarn remains present alive.",
+    "sound": "No rising enemy pulse or survival stinger. Salarn confirms the end.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC15_SHOT01",
+    "scene": "SC15",
+    "order": 1,
+    "focus": "road open",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      -3,
+      1.7,
+      4
+    ],
+    "fov_degrees": 60,
+    "action": "Travelers use the repaired route while familiar people continue useful work.",
+    "sound": "Ordinary wagon sound returns from the first region.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC15_SHOT02",
+    "scene": "SC15",
+    "order": 2,
+    "focus": "table",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      0,
+      1.5,
+      3
+    ],
+    "fov_degrees": 50,
+    "action": "Nell offers the place prepared before her rescue; side-story outcomes choose the present guests.",
+    "sound": "There is a place at the table. No speech unless you insist on ruining the meal.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  },
+  {
+    "id": "SC15_SHOT03",
+    "scene": "SC15",
+    "order": 3,
+    "focus": "continue living",
+    "seconds": 5,
+    "local_camera_offset_m": [
+      2,
+      1.7,
+      4
+    ],
+    "fov_degrees": 60,
+    "action": "Return control in the town. The next prompt is ordinary available life, not immediate resurrection of the defeated enemy.",
+    "sound": "The familiar local melody resolves without drowning out nearby conversation.",
+    "collision": "Raycast/sweep from focus to proposed camera, shorten toward focus if obstructed. Preserve horizon and accessible reduced-motion mode.",
+    "accessibility": "Full captions, speaker labels, reduced flashes, adjustable camera movement and third-person no-cut alternative."
+  }
+]

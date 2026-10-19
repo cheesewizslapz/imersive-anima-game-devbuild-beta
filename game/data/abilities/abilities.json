@@ -1,0 +1,450 @@
+{
+ "note": "Abilities for the ability bar and the skill book (skills helper, Oct 12, 2026). Each: id, name (a UI label), icon (Tyler's art, assets/ui/icons/abilities or skills), skill (which adventure skill gives XP and owns its book page), unlock_level, cooldown_s, needs_target, range ('melee' = the move's reach, 'projectile' = any distance, 'reach' = the gathering reach), does: {kind: move (light / heavy / special / roll / guard / combo), projectile (an id in data/projectiles/projectiles.json), gather (start the gathering loop on the target), later (a move still to come: shown locked in the book)}. No numbers are shown in the game. A bar slot stores {kind: 'ability' | 'macro', id}; only 'ability' runs now.",
+ "abilities": [
+  {
+   "id": "swift_slash",
+   "name": "Swift Slash",
+   "icon": "res://assets/ui/icons/abilities/fire_slash.png",
+   "skill": "attack",
+   "unlock_level": 1,
+   "cooldown_s": 0.0,
+   "needs_target": false,
+   "range": "melee",
+   "does": {
+    "kind": "move",
+    "move": "light"
+   }
+  },
+  {
+   "id": "storm_combo",
+   "name": "Storm Combo",
+   "icon": "res://assets/ui/icons/abilities/cyclone.png",
+   "skill": "attack",
+   "unlock_level": 20,
+   "cooldown_s": 4.0,
+   "needs_target": false,
+   "range": "melee",
+   "does": {
+    "kind": "move",
+    "move": "combo",
+    "hits": 3
+   }
+  },
+  {
+   "id": "rising_cut",
+   "name": "Rising Cut",
+   "icon": "res://assets/ui/icons/abilities/fire_slash.png",
+   "skill": "attack",
+   "unlock_level": 40,
+   "cooldown_s": 0.0,
+   "needs_target": false,
+   "range": "melee",
+   "does": {
+    "kind": "later"
+   }
+  },
+  {
+   "id": "earth_breaker",
+   "name": "Earth Breaker",
+   "icon": "res://assets/ui/icons/abilities/earth_shatter.png",
+   "skill": "strength",
+   "unlock_level": 1,
+   "cooldown_s": 1.0,
+   "needs_target": false,
+   "range": "melee",
+   "does": {
+    "kind": "move",
+    "move": "heavy"
+   }
+  },
+  {
+   "id": "aura_burst",
+   "name": "Aura Burst",
+   "icon": "res://assets/ui/icons/abilities/star_burst.png",
+   "skill": "strength",
+   "unlock_level": 1,
+   "cooldown_s": 0.0,
+   "needs_target": false,
+   "range": "melee",
+   "does": {
+    "kind": "move",
+    "move": "special"
+   }
+  },
+  {
+   "id": "mountain_fist",
+   "name": "Mountain Fist",
+   "icon": "res://assets/ui/icons/abilities/earth_shatter.png",
+   "skill": "strength",
+   "unlock_level": 30,
+   "cooldown_s": 0.0,
+   "needs_target": false,
+   "range": "melee",
+   "does": {
+    "kind": "later"
+   }
+  },
+  {
+   "id": "blink_roll",
+   "name": "Blink Roll",
+   "icon": "res://assets/ui/icons/abilities/blink_dash.png",
+   "skill": "defence",
+   "unlock_level": 1,
+   "cooldown_s": 0.0,
+   "needs_target": false,
+   "range": "self",
+   "does": {
+    "kind": "move",
+    "move": "roll"
+   }
+  },
+  {
+   "id": "stone_guard",
+   "name": "Stone Guard",
+   "icon": "res://assets/ui/icons/abilities/stone_guard.png",
+   "skill": "defence",
+   "unlock_level": 10,
+   "cooldown_s": 6.0,
+   "needs_target": false,
+   "range": "self",
+   "does": {
+    "kind": "move",
+    "move": "guard",
+    "seconds": 1.5
+   }
+  },
+  {
+   "id": "shadow_veil",
+   "name": "Shadow Veil",
+   "icon": "res://assets/ui/icons/abilities/shadow_cloak.png",
+   "skill": "defence",
+   "unlock_level": 40,
+   "cooldown_s": 0.0,
+   "needs_target": false,
+   "range": "self",
+   "does": {
+    "kind": "later"
+   }
+  },
+  {
+   "id": "tide_bolt",
+   "name": "Tide Bolt",
+   "icon": "res://assets/ui/icons/abilities/water_dash.png",
+   "skill": "magic",
+   "unlock_level": 1,
+   "cooldown_s": 1.2,
+   "needs_target": false,
+   "range": "projectile",
+   "does": {
+    "kind": "projectile",
+    "projectile": "magic_bolt"
+   }
+  },
+  {
+   "id": "lotus_bloom",
+   "name": "Lotus Bloom",
+   "icon": "res://assets/ui/icons/abilities/lotus_heal.png",
+   "skill": "magic",
+   "unlock_level": 15,
+   "cooldown_s": 4.0,
+   "needs_target": false,
+   "range": "projectile",
+   "does": {
+    "kind": "projectile",
+    "projectile": "magic_bolt_big"
+   }
+  },
+  {
+   "id": "nature_mend",
+   "name": "Nature Mend",
+   "icon": "res://assets/ui/icons/abilities/nature_mend.png",
+   "skill": "magic",
+   "unlock_level": 50,
+   "cooldown_s": 0.0,
+   "needs_target": false,
+   "range": "self",
+   "does": {
+    "kind": "later"
+   }
+  },
+  {
+   "id": "wind_shot",
+   "name": "Wind Shot",
+   "icon": "res://assets/ui/icons/abilities/wind_arrow.png",
+   "skill": "ranged",
+   "unlock_level": 1,
+   "cooldown_s": 1.0,
+   "needs_target": false,
+   "range": "projectile",
+   "does": {
+    "kind": "projectile",
+    "projectile": "ranged_shot"
+   }
+  },
+  {
+   "id": "thorn_throw",
+   "name": "Thorn Throw",
+   "icon": "res://assets/ui/icons/abilities/thorn_bind.png",
+   "skill": "ranged",
+   "unlock_level": 10,
+   "cooldown_s": 0.6,
+   "needs_target": false,
+   "range": "projectile",
+   "does": {
+    "kind": "projectile",
+    "projectile": "quick_throw"
+   }
+  },
+  {
+   "id": "rain_of_thorns",
+   "name": "Rain of Thorns",
+   "icon": "res://assets/ui/icons/abilities/thorn_bind.png",
+   "skill": "ranged",
+   "unlock_level": 40,
+   "cooldown_s": 0.0,
+   "needs_target": false,
+   "range": "projectile",
+   "does": {
+    "kind": "later"
+   }
+  },
+  {
+   "id": "chop",
+   "name": "Chop",
+   "icon": "res://assets/ui/icons/skills/woodcutting.png",
+   "skill": "woodcutting",
+   "unlock_level": 1,
+   "cooldown_s": 0.0,
+   "needs_target": true,
+   "range": "reach",
+   "does": {
+    "kind": "gather",
+    "skill": "woodcutting"
+   }
+  },
+  {
+   "id": "cast_line",
+   "name": "Cast Line",
+   "icon": "res://assets/ui/icons/skills/fishing.png",
+   "skill": "fishing",
+   "unlock_level": 1,
+   "cooldown_s": 0.0,
+   "needs_target": true,
+   "range": "reach",
+   "does": {
+    "kind": "gather",
+    "skill": "fishing"
+   }
+  },
+  {
+   "id": "mine",
+   "name": "Mine",
+   "icon": "res://assets/ui/icons/skills/mining.png",
+   "skill": "mining",
+   "unlock_level": 1,
+   "cooldown_s": 0.0,
+   "needs_target": true,
+   "range": "reach",
+   "does": {
+    "kind": "gather",
+    "skill": "mining"
+   }
+  },
+  {
+   "id": "gather",
+   "name": "Gather",
+   "icon": "res://assets/ui/icons/skills/foraging.png",
+   "skill": "foraging",
+   "unlock_level": 1,
+   "cooldown_s": 0.0,
+   "needs_target": true,
+   "range": "reach",
+   "does": {
+    "kind": "gather",
+    "skill": "foraging"
+   }
+  },
+  {
+   "id": "twin_fang",
+   "name": "Twin Fang",
+   "icon": "res://assets/ui/icons/abilities/fire_slash.png",
+   "skill": "attack",
+   "unlock_level": 1,
+   "cooldown_s": 4.0,
+   "needs_target": false,
+   "range": "melee",
+   "does": {
+    "kind": "move",
+    "move": "id",
+    "id": "wo_twin_fang"
+   }
+  },
+  {
+   "id": "emberstep",
+   "name": "Emberstep",
+   "icon": "res://assets/ui/icons/abilities/blink_dash.png",
+   "skill": "defence",
+   "unlock_level": 1,
+   "cooldown_s": 5.0,
+   "needs_target": false,
+   "range": "melee",
+   "does": {
+    "kind": "move",
+    "move": "id",
+    "id": "wo_emberstep"
+   }
+  },
+  {
+   "id": "chain_snare",
+   "name": "Chain Snare",
+   "icon": "res://assets/ui/icons/abilities/thorn_bind.png",
+   "skill": "ranged",
+   "unlock_level": 1,
+   "cooldown_s": 7.0,
+   "needs_target": false,
+   "range": "melee",
+   "does": {
+    "kind": "move",
+    "move": "id",
+    "id": "wo_chain_snare"
+   }
+  },
+  {
+   "id": "cinder_cyclone",
+   "name": "Cinder Cyclone",
+   "icon": "res://assets/ui/icons/abilities/cyclone.png",
+   "skill": "attack",
+   "unlock_level": 1,
+   "cooldown_s": 9.0,
+   "needs_target": false,
+   "range": "melee",
+   "does": {
+    "kind": "move",
+    "move": "id",
+    "id": "wo_cinder_cyclone"
+   }
+  },
+  {
+   "id": "ashfall",
+   "name": "Ashfall",
+   "icon": "res://assets/ui/icons/abilities/earth_shatter.png",
+   "skill": "strength",
+   "unlock_level": 1,
+   "cooldown_s": 10.0,
+   "needs_target": false,
+   "range": "melee",
+   "does": {
+    "kind": "move",
+    "move": "id",
+    "id": "wo_ashfall"
+   }
+  },
+  {
+   "id": "smoke_step",
+   "name": "Smoke Step",
+   "icon": "res://assets/ui/icons/abilities/shadow_cloak.png",
+   "skill": "defence",
+   "unlock_level": 1,
+   "cooldown_s": 1.5,
+   "needs_target": false,
+   "range": "self",
+   "does": {
+    "kind": "move",
+    "move": "id",
+    "id": "wo_smoke_step"
+   }
+  },
+  {
+   "id": "phoenix_rise",
+   "name": "Phoenix Rise",
+   "icon": "res://assets/ui/icons/abilities/star_burst.png",
+   "skill": "strength",
+   "unlock_level": 1,
+   "cooldown_s": 8.0,
+   "needs_target": false,
+   "range": "self",
+   "does": {
+    "kind": "move",
+    "move": "id",
+    "id": "wo_phoenix_rise"
+   }
+  },
+  {
+   "id": "meteor_dive",
+   "name": "Meteor Dive",
+   "icon": "res://assets/ui/icons/abilities/earth_shatter.png",
+   "skill": "strength",
+   "unlock_level": 1,
+   "cooldown_s": 12.0,
+   "needs_target": false,
+   "range": "melee",
+   "does": {
+    "kind": "move",
+    "move": "id",
+    "id": "wo_meteor_dive"
+   }
+  },
+  {
+   "id": "x_slash",
+   "name": "X-Slash",
+   "icon": "res://assets/ui/icons/abilities/fire_slash.png",
+   "skill": "attack",
+   "unlock_level": 1,
+   "cooldown_s": 0.0,
+   "needs_target": false,
+   "range": "melee",
+   "does": {
+    "kind": "move",
+    "move": "special"
+   }
+  }
+ ],
+ "bar_sets": [
+  {
+   "name": "Combat",
+   "slots": [
+    "tide_bolt",
+    "wind_shot",
+    "aura_burst",
+    "blink_roll",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "Ranged & magic",
+   "slots": [
+    "tide_bolt",
+    "wind_shot",
+    "lotus_bloom",
+    "thorn_throw",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "Gathering",
+   "slots": [
+    "chop",
+    "mine",
+    "cast_line",
+    "gather",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ ],
+ "gathering_set": 2
+}

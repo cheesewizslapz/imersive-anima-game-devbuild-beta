@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://look/anima_toon/toon_outline_default.tres" id="1_ramwv"]
+[ext_resource type="Shader" path="res://look/anima_toon/toon.gdshader" id="2_a78wa"]
+
+[resource]
+render_priority = 0
+next_pass = ExtResource("1_ramwv")
+shader = ExtResource("2_a78wa")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_edge_width = null
+shader_parameter/toon_shadow_floor = null
+shader_parameter/toon_shadow_tint = null
+shader_parameter/toon_rim_amount = null
+shader_parameter/toon_rim_width = null
+shader_parameter/toon_spec_amount = null
+shader_parameter/toon_spec_size = null
+shader_parameter/albedo = null
+shader_parameter/use_vertex_color = null
+shader_parameter/emission = null
+shader_parameter/emission_energy = null

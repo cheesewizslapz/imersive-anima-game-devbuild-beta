@@ -1,0 +1,343 @@
+{
+ "about": "Wild flora across the whole 8 km map (world-build, Oct 13 2026), drawn by scripts/flora/wild_flora.gd. Streams square cells around the player; nothing is stored per plant. Density comes from data/world8k/maps/wild_mask_1024.bin (channel g = undergrowth, b = rocks), species from the biome (or a region theme later). start_m: inside this distance from the clearing the hand-built jungle flora is used instead; blend_m: soft edge. per_m2 = plants per square metre where the mask is full. | Biome 20 orc_ashland (Oct 14): the orc land on the middle table mountain and the ash valley north of it; burned trees, ash, obsidian, bones; no grass.",
+ "start_m": 1000.0,
+ "blend_m": 220.0,
+ "village_clear_m": 2.0,
+ "cells_per_frame": 2,
+ "layers": {
+  "under": {
+   "cell": 64.0,
+   "radius": 180.0,
+   "per_m2": 0.04,
+   "channel": "g",
+   "scale": [
+    0.8,
+    1.25
+   ]
+  },
+  "grass": {
+   "cell": 32.0,
+   "radius": 75.0,
+   "per_m2": 0.08,
+   "channel": "g",
+   "scale": [
+    0.8,
+    1.3
+   ]
+  },
+  "small": {
+   "cell": 64.0,
+   "radius": 110.0,
+   "per_m2": 0.01,
+   "channel": "g",
+   "scale": [
+    0.7,
+    1.2
+   ]
+  },
+  "rock": {
+   "cell": 96.0,
+   "radius": 190.0,
+   "per_m2": 0.0016,
+   "channel": "b",
+   "scale": [
+    0.6,
+    1.3
+   ]
+  },
+  "tree": {
+   "cell": 128.0,
+   "radius": 540.0,
+   "per_m2": 0.0018,
+   "channel": "r",
+   "scale": [
+    0.85,
+    1.2
+   ],
+   "type": "tree",
+   "near_end": 190.0,
+   "collide": true
+  }
+ },
+ "biome_names": {
+  "3": "sandbar",
+  "4": "mud_reeds",
+  "5": "floodplain_jungle",
+  "6": "glowcanopy_jungle",
+  "7": "hill_crest",
+  "8": "cliff",
+  "9": "scree",
+  "10": "clearing",
+  "11": "trail",
+  "12": "glade",
+  "13": "spray_moss",
+  "14": "plateau_mistwood",
+  "15": "summit_rock",
+  "17": "tepui_top",
+  "20": "orc_ashland"
+ },
+ "default": {
+  "under": {
+   "fern_giant_green": 4,
+   "plant_broadleaf": 3,
+   "shrub_jungle_green": 3,
+   "fern_giant_blue": 1,
+   "shrub_jungle_teal": 1,
+   "plant_broadleaf_tall": 1
+  },
+  "grass": {
+   "grass_tuft": 3,
+   "moss_tuft": 1
+  },
+  "small": {
+   "shroom_cluster_small": 3,
+   "shroom_cluster_tall": 1,
+   "flower_trumpet": 1,
+   "flower_orb": 1
+  },
+  "rock": {
+   "boulder_round": 2,
+   "boulder_flat": 2,
+   "rock_medium_outcrop": 1
+  },
+  "tree": {
+   "tree_fan_palm_a": 3,
+   "tree_titan_buttress_a": 2,
+   "tree_titan_buttress_b": 2,
+   "tree_lantern_twist_a": 1,
+   "tree_giant_mushroom_b": 1
+  }
+ },
+ "biomes": {
+  "3": {
+   "under": {
+    "plant_broadleaf": 1
+   },
+   "grass": {
+    "grass_tuft": 2,
+    "polish_reeds": 2
+   },
+   "small": {
+    "polish_pebbles": 1
+   },
+   "rock": {
+    "boulder_flat": 1
+   },
+   "tree": {
+    "tree_fan_palm_a": 2,
+    "tree_fan_palm_b": 1
+   }
+  },
+  "4": {
+   "under": {
+    "plant_broadleaf_tall": 2,
+    "fern_giant_green": 1
+   },
+   "grass": {
+    "polish_reeds": 3,
+    "grass_tuft": 1
+   },
+   "small": {
+    "shroom_cluster_small": 1
+   },
+   "rock": {
+    "boulder_flat": 1
+   },
+   "tree": {
+    "tree_fan_palm_a": 2,
+    "tree_fan_palm_b": 1
+   }
+  },
+  "5": {
+   "under": {
+    "fern_giant_green": 3,
+    "plant_broadleaf_tall": 3,
+    "plant_broadleaf": 2,
+    "shrub_jungle_teal": 1
+   },
+   "grass": {
+    "grass_tuft": 2,
+    "polish_reeds": 1,
+    "moss_tuft": 1
+   },
+   "tree": {
+    "tree_fan_palm_a": 3,
+    "tree_titan_buttress_b": 2,
+    "tree_fan_palm_b": 1
+   }
+  },
+  "7": {
+   "under": {
+    "shrub_jungle_green": 3,
+    "fern_giant_green": 2,
+    "plant_broadleaf": 1
+   },
+   "small": {
+    "flower_trumpet": 2,
+    "flower_orb": 1,
+    "shroom_cluster_small": 1
+   },
+   "tree": {
+    "tree_titan_buttress_a": 2,
+    "tree_lantern_twist_a": 2,
+    "tree_lantern_twist_b": 1,
+    "tree_fan_palm_a": 1
+   }
+  },
+  "8": {
+   "under": {
+    "fern_giant_blue": 1,
+    "shrub_jungle_teal": 1
+   },
+   "grass": {
+    "moss_tuft": 3
+   },
+   "small": {
+    "crystal_cluster_teal": 1,
+    "boulder_pebbles": 2
+   },
+   "rock": {
+    "rock_medium_ledges": 2,
+    "rock_medium_outcrop": 2,
+    "boulder_tall": 1
+   },
+   "tree": {
+    "tree_crystal_leaf": 1
+   }
+  },
+  "9": {
+   "under": {
+    "shrub_jungle_teal": 1
+   },
+   "grass": {
+    "moss_tuft": 2,
+    "grass_tuft": 1
+   },
+   "small": {
+    "boulder_pebbles": 3,
+    "boulder_small_sprout": 1
+   },
+   "rock": {
+    "boulder_round": 3,
+    "boulder_tall": 1,
+    "rock_medium_outcrop": 1
+   },
+   "tree": {
+    "tree_crystal_leaf": 1
+   }
+  },
+  "12": {
+   "under": {
+    "plant_broadleaf": 2,
+    "fern_giant_green": 1
+   },
+   "grass": {
+    "grass_tuft": 4
+   },
+   "small": {
+    "flower_trumpet": 2,
+    "flower_orb": 2,
+    "flower_spiral": 1,
+    "flower_trumpet_blue": 1
+   },
+   "tree": {
+    "tree_lantern_twist_a": 1,
+    "tree_fan_palm_a": 1
+   }
+  },
+  "13": {
+   "under": {
+    "fern_giant_blue": 3,
+    "fern_giant_green": 2
+   },
+   "grass": {
+    "moss_tuft": 3
+   },
+   "tree": {
+    "tree_giant_mushroom_b": 1,
+    "tree_titan_buttress_a": 1
+   }
+  },
+  "14": {
+   "under": {
+    "fern_giant_blue": 3,
+    "shrub_jungle_teal": 3,
+    "plant_broadleaf_tall": 1
+   },
+   "grass": {
+    "moss_tuft": 2,
+    "grass_tuft": 1
+   },
+   "small": {
+    "shroom_cluster_tall": 2,
+    "shroom_cluster_small": 2,
+    "crystal_cluster_teal": 1
+   },
+   "tree": {
+    "tree_giant_mushroom_b": 3,
+    "tree_giant_mushroom_a": 1,
+    "tree_lantern_twist_b": 2,
+    "tree_crystal_leaf": 1
+   }
+  },
+  "15": {
+   "under": {},
+   "grass": {
+    "moss_tuft": 1
+   },
+   "small": {
+    "boulder_pebbles": 2
+   },
+   "rock": {
+    "boulder_tall": 2,
+    "rock_medium_crystal": 1,
+    "rock_medium_ledges": 1
+   },
+   "tree": {}
+  },
+  "17": {
+   "under": {
+    "shrub_jungle_teal": 1,
+    "fern_giant_blue": 1
+   },
+   "grass": {
+    "moss_tuft": 2
+   },
+   "small": {
+    "crystal_cluster_teal": 2,
+    "crystal_cluster_magenta": 1,
+    "flower_orb": 1
+   },
+   "rock": {
+    "rock_medium_crystal": 2,
+    "boulder_split_glow": 1
+   },
+   "tree": {
+    "tree_crystal_leaf": 2,
+    "tree_tube_coral": 1
+   }
+  },
+  "20": {
+   "under": {
+    "orc_burned_stump": 3,
+    "orc_ash_mound": 3,
+    "orc_scorched_bones": 0.4
+   },
+   "small": {
+    "orc_lava_crack_rock": 2,
+    "orc_fumarole_vent": 1,
+    "orc_obsidian_boulder_b": 1
+   },
+   "rock": {
+    "orc_obsidian_boulder_a": 2,
+    "orc_basalt_columns_cluster": 2,
+    "orc_lava_crack_rock": 1
+   },
+   "tree": {
+    "orc_burned_tree_tall": 3,
+    "orc_burned_tree_snapped": 2
+   },
+   "grass": {}
+  }
+ }
+}

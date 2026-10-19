@@ -1,0 +1,809 @@
+[
+  {
+    "id": "UI_CMD_character_create",
+    "screen_id": "UI_creation",
+    "model_ids": [
+      "UI_MODEL_Character",
+      "UI_MODEL_Appearance"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "A valid name, approved people/class pair and supported appearance.",
+    "accepted": "Create one character and first-level records plus class bar.",
+    "rejected": "Do not create a partial character; preserve preview selections.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_appearance_apply",
+    "screen_id": "UI_character",
+    "model_ids": [
+      "UI_MODEL_Appearance"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Selected appearance is owned/allowed and rig compatible.",
+    "accepted": "Commit appearance only, preserving stats and original saved option.",
+    "rejected": "Show incompatible component and retain old appearance.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_hud_save",
+    "screen_id": "UI_hud_edit",
+    "model_ids": [
+      "UI_MODEL_HudLayout"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "All references are known widgets or skills; reachable safe-area bounds.",
+    "accepted": "Save normalized anchors and every selected tracker; offer undo to previous layout.",
+    "rejected": "Keep applied layout and mark invalid widget for correction.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_tree_apply",
+    "screen_id": "UI_tree",
+    "model_ids": [
+      "UI_MODEL_Build",
+      "UI_MODEL_Loadout"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Current class/level, required nodes and total spent <= earned.",
+    "accepted": "Apply allocation atomically and mark unavailable bar actions; no silent replacement.",
+    "rejected": "Show node-specific errors and preserve saved allocation.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_preset_save",
+    "screen_id": "UI_tree",
+    "model_ids": [
+      "UI_MODEL_Build"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Preset belongs to owner and active class.",
+    "accepted": "Store a named preview without spending or refunding points.",
+    "rejected": "Keep unsaved preview and explain storage/name issue.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_loadout_apply",
+    "screen_id": "UI_loadouts",
+    "model_ids": [
+      "UI_MODEL_Loadout"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Slot count matches the existing bar definition; referenced activatable techniques learned by current class.",
+    "accepted": "Replace bar assignment and retain input profile.",
+    "rejected": "Display invalid slots and do not cast or buy a missing technique.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_ability_activate",
+    "screen_id": "UI_hud",
+    "model_ids": [
+      "UI_MODEL_CombatView",
+      "UI_MODEL_ComboWindow",
+      "UI_MODEL_StatusInstance"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Learned action, valid target/range/resource, allowed cast state and cooldown.",
+    "accepted": "Reserve then commit once at defined action event; consume eligible combo once.",
+    "rejected": "Cancel before commit releases reservation; an already committed miss still pays.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_aura_select",
+    "screen_id": "UI_status",
+    "model_ids": [
+      "UI_MODEL_Build",
+      "UI_MODEL_StatusInstance"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Learned aura for current class, one selected aura per caster.",
+    "accepted": "Replace old aura and recalculate actual strongest-source benefits.",
+    "rejected": "Retain prior selection and show missing prerequisite.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_target_select",
+    "screen_id": "UI_targeting",
+    "model_ids": [
+      "UI_MODEL_TargetSelection"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Explicit visible unit/frame click or eligible forward/reverse cycle; actor handle valid.",
+    "accepted": "Update selected target only; selection by itself never starts a new attack.",
+    "rejected": "Keep prior valid selection if no cycle candidate; invalid actor clears safely without choosing a replacement.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_target_focus",
+    "screen_id": "UI_targeting",
+    "model_ids": [
+      "UI_MODEL_TargetSelection"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Explicit set/clear focus request and permitted valid actor handle.",
+    "accepted": "Change focus only, leaving selected target and attack intent unchanged.",
+    "rejected": "No focus cast redirects to another actor silently.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_autoattack_toggle",
+    "screen_id": "UI_targeting",
+    "model_ids": [
+      "UI_MODEL_TargetSelection",
+      "UI_MODEL_CombatView"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Attackable selected target, legal hostility/PvP and explicit attack-start request.",
+    "accepted": "Set armed state; each basic swing independently validates range, facing, sight and cadence.",
+    "rejected": "No target or unlawful target cannot start attack; temporary range/cover prevents hits without changing selection.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_item_move",
+    "screen_id": "UI_inventory",
+    "model_ids": [
+      "UI_MODEL_Inventory",
+      "UI_MODEL_ItemInstance"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Ownership, destination permission, stack limit and no active reservation.",
+    "accepted": "Move/split exact quantity once and merge only compatible records.",
+    "rejected": "Refresh conflicting slot; never silently discard overflow.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_equip",
+    "screen_id": "UI_character",
+    "model_ids": [
+      "UI_MODEL_Inventory",
+      "UI_MODEL_ItemInstance"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Owner meets class, level and slot requirements.",
+    "accepted": "Equip once, return displaced gear intact, recalculate derived values.",
+    "rejected": "Show failing requirement and unchanged gear.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_enhancement_swap",
+    "screen_id": "UI_enhance",
+    "model_ids": [
+      "UI_MODEL_Inventory",
+      "UI_MODEL_ItemInstance"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Owned compatible addition and eligible target slot.",
+    "accepted": "Swap free; return removed addition intact to inventory/pending delivery.",
+    "rejected": "No fee, cooldown, required station or destruction on rejection.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_craft_queue",
+    "screen_id": "UI_craft",
+    "model_ids": [
+      "UI_MODEL_CraftJob",
+      "UI_MODEL_Inventory"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Known recipe, required skills/station, inputs and fewer than ten queued jobs.",
+    "accepted": "Reserve exact materials, show output/time/XP and queue position.",
+    "rejected": "Highlight missing inputs or access and link public station alternative.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_craft_commit",
+    "screen_id": "UI_craft",
+    "model_ids": [
+      "UI_MODEL_CraftJob",
+      "UI_MODEL_Inventory",
+      "UI_MODEL_SkillProgress"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Reserved job actually completes at valid station with output deliverable.",
+    "accepted": "Consume reservation and deliver output/XP receipt together once.",
+    "rejected": "Keep pending job/reward recoverable; do not pay XP for a cancelled preview.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_craft_cancel",
+    "screen_id": "UI_craft",
+    "model_ids": [
+      "UI_MODEL_CraftJob",
+      "UI_MODEL_Inventory"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Queued/working job has not committed.",
+    "accepted": "Cancel once, release reserved materials.",
+    "rejected": "If already committed show actual receipt; never refund completed output twice.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_creation_validate",
+    "screen_id": "UI_forge",
+    "model_ids": [
+      "UI_MODEL_CraftJob",
+      "UI_MODEL_Appearance"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Text maps to authored compatible components and recipe budget.",
+    "accepted": "Create a bounded output preview and exact recipe requirements.",
+    "rejected": "Return unsupported tags with available alternatives; no economic change.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_quest_track",
+    "screen_id": "UI_quests",
+    "model_ids": [
+      "UI_MODEL_QuestProgress",
+      "UI_MODEL_MapKnowledge"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Player knows the quest and selected objective.",
+    "accepted": "Set visible tracker without advancing quest facts.",
+    "rejected": "Keep current objective and explain hidden/unavailable entry.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_quest_commit",
+    "screen_id": "UI_quests",
+    "model_ids": [
+      "UI_MODEL_QuestProgress",
+      "UI_MODEL_Inventory"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Actual objective conditions and personal chapter eligibility.",
+    "accepted": "Record stage/reward once and deliver overflow to pending tray.",
+    "rejected": "Shared repeat action never reverses an already-rescued person.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_map_pin",
+    "screen_id": "UI_map",
+    "model_ids": [
+      "UI_MODEL_MapKnowledge"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Known place or player-selected coordinate; sharing recipients allowed.",
+    "accepted": "Create/edit an owned pin, optional explicitly shared copy.",
+    "rejected": "Keep private local pin if sharing fails; no map knowledge copied globally.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_companion_activate",
+    "screen_id": "UI_companions",
+    "model_ids": [
+      "UI_MODEL_CompanionRoster"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Owned helper, valid destination and max two active after replacement.",
+    "accepted": "Replace named active slot; no third follower.",
+    "rejected": "Ask which slot to replace, retain current pair until accepted.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_companion_command",
+    "screen_id": "UI_companions",
+    "model_ids": [
+      "UI_MODEL_CompanionRoster"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Owner/delegated command, reachable target and permitted helper ability.",
+    "accepted": "Apply one follow/hold/focus/assist/interact/retreat command.",
+    "rejected": "Show unreachable node or full pack and regroup safely; no remote gathering.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_vendor_buy",
+    "screen_id": "UI_vendor",
+    "model_ids": [
+      "UI_MODEL_Inventory",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Current stock quote, funds, eligibility and valid quantity.",
+    "accepted": "Deduct exact quoted currency and deliver item once.",
+    "rejected": "Changed quote requires new preview; pending delivery prevents loss.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_vendor_sell",
+    "screen_id": "UI_vendor",
+    "model_ids": [
+      "UI_MODEL_Inventory",
+      "UI_MODEL_ItemInstance",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Owned sale-eligible unreserved quantity at shown price.",
+    "accepted": "Move quantity, credit currency and create item recovery receipt.",
+    "rejected": "Protected or reserved object stays owned with reason.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_trade_offer",
+    "screen_id": "UI_trade",
+    "model_ids": [
+      "UI_MODEL_TradeSession",
+      "UI_MODEL_Inventory"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Allowed partner, owned unreserved item and permitted amount.",
+    "accepted": "Reserve offer, advance offer revision, clear both confirmations.",
+    "rejected": "No unauthorized or protected items enter exchange.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_trade_commit",
+    "screen_id": "UI_trade",
+    "model_ids": [
+      "UI_MODEL_TradeSession",
+      "UI_MODEL_Inventory",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Both parties accept identical current offer version, funds/items reserved.",
+    "accepted": "Exchange both sides atomically once.",
+    "rejected": "Release on cancellation; retry returns original exchange receipt.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_market_post",
+    "screen_id": "UI_market",
+    "model_ids": [
+      "UI_MODEL_Inventory",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Tradable owned stock, displayed fee/duration and valid price.",
+    "accepted": "Escrow item and fee with listing receipt.",
+    "rejected": "Rejected listing retains stock and currency.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_mail_claim",
+    "screen_id": "UI_market",
+    "model_ids": [
+      "UI_MODEL_Inventory",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Recipient owns unclaimed delivery receipt.",
+    "accepted": "Transfer item/currency once, use pending tray for overflow.",
+    "rejected": "Already claimed returns same receipt; no duplicate grant.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_loot_choose",
+    "screen_id": "UI_loot",
+    "model_ids": [
+      "UI_MODEL_LootSession"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Eligible snapshot, open deadline and permitted choice.",
+    "accepted": "Save choice for current session; expose applicable priority and result.",
+    "rejected": "Late choice rejected clearly; retained guaranteed rewards are unaffected.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_loot_claim",
+    "screen_id": "UI_loot",
+    "model_ids": [
+      "UI_MODEL_LootSession",
+      "UI_MODEL_Inventory",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Personal entitlement already resolved.",
+    "accepted": "Deliver once; preserve pending delivery on full inventory or disconnect.",
+    "rejected": "Repeated request returns same receipt.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_party_invite",
+    "screen_id": "UI_party",
+    "model_ids": [
+      "UI_MODEL_SocialMembership"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Target accepts invites and neither side blocked.",
+    "accepted": "Create pending invitation; acceptance adds member within capacity.",
+    "rejected": "Decline/timeout does not prevent solo content.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_guild_policy",
+    "screen_id": "UI_guild",
+    "model_ids": [
+      "UI_MODEL_GuildPolicy"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Current master/delegate has permission for the edited setting.",
+    "accepted": "Apply named recruitment/role/permission edit with audit.",
+    "rejected": "Stale or unauthorized edit leaves current policy intact.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_guild_join",
+    "screen_id": "UI_guild",
+    "model_ids": [
+      "UI_MODEL_SocialMembership",
+      "UI_MODEL_GuildPolicy"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Open join or valid invitation and fewer than one hundred members.",
+    "accepted": "Add member to explicit default role without storage withdrawal.",
+    "rejected": "Show full/private/expired invitation reason.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_plot_place",
+    "screen_id": "UI_housing",
+    "model_ids": [
+      "UI_MODEL_Plot",
+      "UI_MODEL_Inventory"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Ownership/build rights, support, collision and protected routes validated.",
+    "accepted": "Commit piece and exact cost together; update contribution ledger.",
+    "rejected": "Keep preview and identify failed check; consume nothing.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_plot_remove",
+    "screen_id": "UI_housing",
+    "model_ids": [
+      "UI_MODEL_Plot",
+      "UI_MODEL_Inventory"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Remove permission and safe dependent-structure resolution.",
+    "accepted": "Remove once, return normal materials with prior-XP credit markers.",
+    "rejected": "Reject unsafe dependency deletion with highlighted supported pieces.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_plot_permissions",
+    "screen_id": "UI_housing",
+    "model_ids": [
+      "UI_MODEL_Plot"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Owner/delegate can change named permission.",
+    "accepted": "Update visit/build/decorate/station/withdraw independently with audit.",
+    "rejected": "No implied withdrawal or ownership transfer.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_travel",
+    "screen_id": "UI_travel",
+    "model_ids": [
+      "UI_MODEL_TravelOwnership",
+      "UI_MODEL_MapKnowledge",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Visited destination, applicable licence/fare and allowed travel state.",
+    "accepted": "Commit fare and transit once, arrive at safe approved endpoint.",
+    "rejected": "Rejected travel consumes nothing; interrupted committed trip resumes/reconciles.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_class_switch",
+    "screen_id": "UI_class_switch",
+    "model_ids": [
+      "UI_MODEL_Character",
+      "UI_MODEL_Build",
+      "UI_MODEL_Loadout",
+      "UI_MODEL_Inventory",
+      "UI_MODEL_StatusInstance",
+      "UI_MODEL_ComboWindow"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Specialized city trainer, stated substantial fee, eligible safe state.",
+    "accepted": "Keep level/XP/skills, refund all earned tree points, change class/tree, clear old effects and primes; return incompatible gear intact.",
+    "rejected": "Any failed check changes nothing; never sell or delete old equipment.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_pvp_opt_in",
+    "screen_id": "UI_defeat",
+    "model_ids": [
+      "UI_MODEL_SocialMembership"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Player sees exact risk and confirms intentional opt-in.",
+    "accepted": "Enable declared PvP risk state under zone rules.",
+    "rejected": "No hidden item-loss participation from an ordinary PvE action.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_pvp_loot",
+    "screen_id": "UI_defeat",
+    "model_ids": [
+      "UI_MODEL_Inventory",
+      "UI_MODEL_LootSession"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Winner entitlement, eligible unprotected items, at most three single units.",
+    "accepted": "Transfer selected single quantities and record public-to-participants loss receipt.",
+    "rejected": "Reject protected item or fourth unit without losing original entitlement.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_settings_apply",
+    "screen_id": "UI_settings",
+    "model_ids": [
+      "UI_MODEL_UiPreferences",
+      "UI_MODEL_HudLayout"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Supported values and at least one usable navigation/back binding.",
+    "accepted": "Save settings independent of character and update presentation.",
+    "rejected": "Revert unreadable display preview automatically to prior valid setting.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_save_restore",
+    "screen_id": "UI_save",
+    "model_ids": [
+      "UI_MODEL_SaveManifest",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Checksum/schema valid and chosen personal snapshot can reconcile shared receipts.",
+    "accepted": "Restore migrated copy; retain original and authoritative shared transactions.",
+    "rejected": "Open last verified recovery copy; never overwrite sole original on failed migration.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_photo_capture",
+    "screen_id": "UI_photo",
+    "model_ids": [
+      "UI_MODEL_Appearance",
+      "UI_MODEL_UiPreferences"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Photo feature available; capture excludes blocked private chat by default.",
+    "accepted": "Save chosen composition, then restore prior HUD on exit.",
+    "rejected": "Capture error retains view and exposes retry without losing controls.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  },
+  {
+    "id": "UI_CMD_practice_reset",
+    "screen_id": "UI_practice",
+    "model_ids": [
+      "UI_MODEL_CombatView",
+      "UI_MODEL_StatusInstance",
+      "UI_MODEL_ComboWindow"
+    ],
+    "request": [
+      "request_id",
+      "actor_id",
+      "expected_revisions",
+      "payload"
+    ],
+    "guard": "Player is in isolated authorized practice session.",
+    "accepted": "Reset only test targets/counters/windows; no inventory rewards or economic XP.",
+    "rejected": "Never reset live encounter, field cooldown or shared progression.",
+    "transport": "Authenticated authority; duplicate request returns prior receipt, stale revisions refresh preview. Local layout/preferences use the same revision logic without a world transaction."
+  }
+]

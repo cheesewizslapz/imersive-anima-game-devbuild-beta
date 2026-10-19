@@ -1,0 +1,173 @@
+[
+  {
+    "id": "OPEN_TASK01",
+    "name": "Confirm a non-destructive campaign test profile",
+    "depends_on": [],
+    "inspected_game_paths": [
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\character\\character_roster.gd",
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\save\\save_manager.gd"
+    ],
+    "implementation": "Use the existing chosen character appearance. Start a named campaign test run with separate save/receipt scope; preserve existing roster, progress and garage.",
+    "acceptance": "Old saves still open; campaign start chooses the woodland home rather than the existing garage spawn.",
+    "status": "Designed; implementation awaits reviewed handoff.",
+    "runtime_tested": false
+  },
+  {
+    "id": "OPEN_TASK02",
+    "name": "Add persistent campaign state",
+    "depends_on": [
+      "OPEN_TASK01"
+    ],
+    "inspected_game_paths": [
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\save\\save_manager.gd"
+    ],
+    "implementation": "Add a campaign authority service and serialize it into the existing quests section. Keep character UID, quest stage flags, receipts, choices, escrow, encounters and world-instance ID.",
+    "acceptance": "Saving after each opening beat and reloading resumes that beat; no empty quest dictionary or repeated grants.",
+    "status": "Designed; implementation awaits reviewed handoff.",
+    "runtime_tested": false
+  },
+  {
+    "id": "OPEN_TASK03A",
+    "name": "Load real item definitions and campaign currency",
+    "depends_on": [
+      "OPEN_TASK02"
+    ],
+    "inspected_game_paths": [
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\inventory\\inventory.gd",
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\data\\inventory\\items.json",
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\economy\\economy.gd"
+    ],
+    "implementation": "Import or map opening_content_subset into the actual Inventory/Gear catalogs with correct equipment slot semantics. Add versioned integer-copper display/reward handling over the current placeholder currency service; preserve legacy records.",
+    "acceptance": "Inventory.item resolves every granted ID, item additions are checked for success, 12,000 copper displays as one gold twenty silver, and no existing shard save is silently revalued.",
+    "status": "Designed; implementation awaits reviewed handoff.",
+    "runtime_tested": false
+  },
+  {
+    "id": "OPEN_TASK03",
+    "name": "Route real class actions and XP",
+    "depends_on": [
+      "OPEN_TASK03A"
+    ],
+    "inspected_game_paths": [
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\hud\\ui_actions.gd",
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\hud\\game_bridge.gd",
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\skills\\player_skills.gd"
+    ],
+    "implementation": "Resolve design IDs to actual implemented actions. Send all campaign actions to the gameplay authority. Populate class XP/resource from real character state and use the existing class point schedule.",
+    "acceptance": "A working display cannot pass if only the UI model takes damage. First user session certifies the existing Warrior; each additional class is tested independently.",
+    "status": "Designed; implementation awaits reviewed handoff.",
+    "runtime_tested": false
+  },
+  {
+    "id": "OPEN_TASK04",
+    "name": "Connect persistent WoW targeting",
+    "depends_on": [
+      "OPEN_TASK03"
+    ],
+    "inspected_game_paths": [
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\skills\\player_skills.gd",
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\hud\\game_bridge.gd"
+    ],
+    "implementation": "Implement chapter 39 click/Tab selection, target/focus frames and separate action range checks. game_bridge.target must change the actual gameplay target.",
+    "acceptance": "A clicked hostile stays selected while the camera turns; friendly selection does not attack; Tab cycles eligible targets.",
+    "status": "Designed; implementation awaits reviewed handoff.",
+    "runtime_tested": false
+  },
+  {
+    "id": "OPEN_TASK05",
+    "name": "Fit opening blockout and safe graves",
+    "depends_on": [
+      "OPEN_TASK02"
+    ],
+    "inspected_game_paths": [
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\save\\waypoints.gd",
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\combat\\player_combat.gd"
+    ],
+    "implementation": "Survey the seven candidate site roots and place nearby safe physical graves. Implement 25% health, cleared active advantages and original cooldown deadlines; replace full-health waypoint wake for campaign defeat.",
+    "acceptance": "No water/cliff/hostile spawn, reasonable run back, full inventory survives and an unavailable long ability does not prevent a retry.",
+    "status": "Designed; implementation awaits reviewed handoff.",
+    "runtime_tested": false
+  },
+  {
+    "id": "OPEN_TASK06",
+    "name": "Build home, trail and camp interactions",
+    "depends_on": [
+      "OPEN_TASK03",
+      "OPEN_TASK05"
+    ],
+    "inspected_game_paths": [],
+    "implementation": "Bind OPEN01 through OPEN07 to stable actors/props and authoritative world events; issue one starter kit and handle all keepsake branches.",
+    "acceptance": "All selected origins cast their four relatives correctly; declining a keepsake and using supplied food still progress.",
+    "status": "Designed; implementation awaits reviewed handoff.",
+    "runtime_tested": false
+  },
+  {
+    "id": "OPEN_TASK07",
+    "name": "Stage clash and dawn",
+    "depends_on": [
+      "OPEN_TASK06"
+    ],
+    "inspected_game_paths": [],
+    "implementation": "Use OPEN_ENCOUNTER_CLASH with the supplied dragon/demon visual authority. Preserve movement, safe shelter and the hidden World Tree.",
+    "acceptance": "The event is survivable through movement alone, retries retain prior state, and dawn restores access without duplicating the pack.",
+    "status": "Designed; implementation awaits reviewed handoff.",
+    "runtime_tested": false
+  },
+  {
+    "id": "OPEN_TASK08",
+    "name": "Build Bartle road encounter and cargo",
+    "depends_on": [
+      "OPEN_TASK04",
+      "OPEN_TASK07"
+    ],
+    "inspected_game_paths": [
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\inventory\\inventory.gd"
+    ],
+    "implementation": "Stage OPEN10 through OPEN14, the specified scavenger variant, three escrow cargo identities and two wagon legs. Use safe regrouping and one receipt per entitlement.",
+    "acceptance": "No animal escort timer, no generic-material cargo substitution, no required bag slot and no rewards from repeated resolved events.",
+    "status": "Designed; implementation awaits reviewed handoff.",
+    "runtime_tested": false
+  },
+  {
+    "id": "OPEN_TASK09",
+    "name": "Stage town arrival and first inn night",
+    "depends_on": [
+      "OPEN_TASK08"
+    ],
+    "inspected_game_paths": [],
+    "implementation": "Implement OPEN15 through OPEN17, Ketta, Elda, Dena and the safe bed. Keep the later market-animal scene separate.",
+    "acceptance": "Canopy comes before market sound, both main arcs complete, pending gear remains claimable and loading reaches an ordinary town morning.",
+    "status": "Designed; implementation awaits reviewed handoff.",
+    "runtime_tested": false
+  },
+  {
+    "id": "OPEN_TASK10",
+    "name": "Populate the existing HUD and sample workshop",
+    "depends_on": [
+      "OPEN_TASK03",
+      "OPEN_TASK09"
+    ],
+    "inspected_game_paths": [
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\hud\\ui_state.gd",
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\scripts\\hud\\content_db.gd",
+      "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\data\\hud\\layouts\\layout_a.json"
+    ],
+    "implementation": "Project actual gear, bags, quest progress, class XP, resource, targeting and cooldowns. Preserve 12 main and 12 secondary slots; remove the first-ten-slot bridge split for executed abilities. Connect optional REC_ASSEMBLY_01 at the public bench.",
+    "acceptance": "Final two main slots execute real actions, all tooltips show real requirements, the level-nine personal bench stays locked at Crafting one, and one assembly grants one output/15 Crafting XP.",
+    "status": "Designed; implementation awaits reviewed handoff.",
+    "runtime_tested": false
+  },
+  {
+    "id": "OPEN_TASK11",
+    "name": "Run the opening acceptance session",
+    "depends_on": [
+      "OPEN_TASK05",
+      "OPEN_TASK10"
+    ],
+    "inspected_game_paths": [],
+    "implementation": "Run the documented cases on the chosen build and record build ID, class, save, inputs, observed result, captures and defects.",
+    "acceptance": "Only executed passing cases count as verified; the milestone is a playable opening, not the whole-campaign beta.",
+    "status": "Designed; implementation awaits reviewed handoff.",
+    "runtime_tested": false
+  }
+]

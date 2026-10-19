@@ -1,0 +1,1444 @@
+[
+  {
+    "id": "CL01_BUILD_EXPLORATION",
+    "class_id": "CL01",
+    "name": "Warrior — Personal exploration",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL01_N01",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N06",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_M01",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_M05",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_C05",
+        "ranks": 1
+      },
+      {
+        "node": "CL01_N04",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL01_M01": "CL01_A01",
+      "CL01_M03": "CL01_A02",
+      "CL01_M05": "CL01_A01"
+    },
+    "active_aura": "CL01_A21",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL01_A01",
+      "CL01_A02",
+      "CL01_A03",
+      "CL01_A04",
+      "CL01_A05",
+      "CL01_A06",
+      "CL01_A07"
+    ]
+  },
+  {
+    "id": "CL01_BUILD_PROTECTION",
+    "class_id": "CL01",
+    "name": "Warrior — Protection and recovery",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL01_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N05",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N08",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N10",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_M04",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_C01",
+        "ranks": 1
+      },
+      {
+        "node": "CL01_N12",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL01_M03": "CL01_A02",
+      "CL01_M04": "CL01_A01"
+    },
+    "active_aura": "CL01_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL01_A01",
+      "CL01_A02",
+      "CL01_A03",
+      "CL01_A04",
+      "CL01_A05",
+      "CL01_A06",
+      "CL01_A07"
+    ]
+  },
+  {
+    "id": "CL01_BUILD_SUPPORT",
+    "class_id": "CL01",
+    "name": "Warrior — Shared support",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL01_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N07",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N12",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_M02",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_M06",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL01_C03",
+        "ranks": 1
+      },
+      {
+        "node": "CL01_N16",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL01_M02": "CL01_A02",
+      "CL01_M03": "CL01_A02",
+      "CL01_M06": "CL01_A10"
+    },
+    "active_aura": "CL01_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL01_A01",
+      "CL01_A02",
+      "CL01_A03",
+      "CL01_A04",
+      "CL01_A05",
+      "CL01_A06",
+      "CL01_A07"
+    ]
+  },
+  {
+    "id": "CL02_BUILD_EXPLORATION",
+    "class_id": "CL02",
+    "name": "Ninja — Personal exploration",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL02_N01",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N06",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_M01",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_M05",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_C05",
+        "ranks": 1
+      },
+      {
+        "node": "CL02_N04",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL02_M01": "CL02_A01",
+      "CL02_M03": "CL02_A02",
+      "CL02_M05": "CL02_A01"
+    },
+    "active_aura": "CL02_A21",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL02_A01",
+      "CL02_A02",
+      "CL02_A03",
+      "CL02_A04",
+      "CL02_A05",
+      "CL02_A06",
+      "CL02_A07"
+    ]
+  },
+  {
+    "id": "CL02_BUILD_PROTECTION",
+    "class_id": "CL02",
+    "name": "Ninja — Protection and recovery",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL02_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N05",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N08",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N10",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_M04",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_C01",
+        "ranks": 1
+      },
+      {
+        "node": "CL02_N12",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL02_M03": "CL02_A02",
+      "CL02_M04": "CL02_A01"
+    },
+    "active_aura": "CL02_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL02_A01",
+      "CL02_A02",
+      "CL02_A03",
+      "CL02_A04",
+      "CL02_A05",
+      "CL02_A06",
+      "CL02_A07"
+    ]
+  },
+  {
+    "id": "CL02_BUILD_SUPPORT",
+    "class_id": "CL02",
+    "name": "Ninja — Shared support",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL02_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N07",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N12",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_M02",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_M06",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL02_C03",
+        "ranks": 1
+      },
+      {
+        "node": "CL02_N16",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL02_M02": "CL02_A02",
+      "CL02_M03": "CL02_A02",
+      "CL02_M06": "CL02_A10"
+    },
+    "active_aura": "CL02_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL02_A01",
+      "CL02_A02",
+      "CL02_A03",
+      "CL02_A04",
+      "CL02_A05",
+      "CL02_A06",
+      "CL02_A07"
+    ]
+  },
+  {
+    "id": "CL03_BUILD_EXPLORATION",
+    "class_id": "CL03",
+    "name": "Anima Weaver — Personal exploration",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL03_N01",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N06",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_M01",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_M05",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_C05",
+        "ranks": 1
+      },
+      {
+        "node": "CL03_N04",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL03_M01": "CL03_A01",
+      "CL03_M03": "CL03_A02",
+      "CL03_M05": "CL03_A01"
+    },
+    "active_aura": "CL03_A21",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL03_A01",
+      "CL03_A02",
+      "CL03_A03",
+      "CL03_A04",
+      "CL03_A05",
+      "CL03_A06",
+      "CL03_A07"
+    ]
+  },
+  {
+    "id": "CL03_BUILD_PROTECTION",
+    "class_id": "CL03",
+    "name": "Anima Weaver — Protection and recovery",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL03_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N05",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N08",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N10",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_M04",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_C01",
+        "ranks": 1
+      },
+      {
+        "node": "CL03_N12",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL03_M03": "CL03_A02",
+      "CL03_M04": "CL03_A01"
+    },
+    "active_aura": "CL03_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL03_A01",
+      "CL03_A02",
+      "CL03_A03",
+      "CL03_A04",
+      "CL03_A05",
+      "CL03_A06",
+      "CL03_A07"
+    ]
+  },
+  {
+    "id": "CL03_BUILD_SUPPORT",
+    "class_id": "CL03",
+    "name": "Anima Weaver — Shared support",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL03_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N07",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N12",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_M02",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_M06",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL03_C03",
+        "ranks": 1
+      },
+      {
+        "node": "CL03_N16",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL03_M02": "CL03_A02",
+      "CL03_M03": "CL03_A02",
+      "CL03_M06": "CL03_A10"
+    },
+    "active_aura": "CL03_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL03_A01",
+      "CL03_A02",
+      "CL03_A03",
+      "CL03_A04",
+      "CL03_A05",
+      "CL03_A06",
+      "CL03_A07"
+    ]
+  },
+  {
+    "id": "CL04_BUILD_EXPLORATION",
+    "class_id": "CL04",
+    "name": "Ranger — Personal exploration",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL04_N01",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N06",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_M01",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_M05",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_C05",
+        "ranks": 1
+      },
+      {
+        "node": "CL04_N04",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL04_M01": "CL04_A01",
+      "CL04_M03": "CL04_A02",
+      "CL04_M05": "CL04_A01"
+    },
+    "active_aura": "CL04_A21",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL04_A01",
+      "CL04_A02",
+      "CL04_A03",
+      "CL04_A04",
+      "CL04_A05",
+      "CL04_A06",
+      "CL04_A07"
+    ]
+  },
+  {
+    "id": "CL04_BUILD_PROTECTION",
+    "class_id": "CL04",
+    "name": "Ranger — Protection and recovery",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL04_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N05",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N08",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N10",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_M04",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_C01",
+        "ranks": 1
+      },
+      {
+        "node": "CL04_N12",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL04_M03": "CL04_A02",
+      "CL04_M04": "CL04_A01"
+    },
+    "active_aura": "CL04_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL04_A01",
+      "CL04_A02",
+      "CL04_A03",
+      "CL04_A04",
+      "CL04_A05",
+      "CL04_A06",
+      "CL04_A07"
+    ]
+  },
+  {
+    "id": "CL04_BUILD_SUPPORT",
+    "class_id": "CL04",
+    "name": "Ranger — Shared support",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL04_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N07",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N12",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_M02",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_M06",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL04_C03",
+        "ranks": 1
+      },
+      {
+        "node": "CL04_N16",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL04_M02": "CL04_A02",
+      "CL04_M03": "CL04_A02",
+      "CL04_M06": "CL04_A10"
+    },
+    "active_aura": "CL04_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL04_A01",
+      "CL04_A02",
+      "CL04_A03",
+      "CL04_A04",
+      "CL04_A05",
+      "CL04_A06",
+      "CL04_A07"
+    ]
+  },
+  {
+    "id": "CL05_BUILD_EXPLORATION",
+    "class_id": "CL05",
+    "name": "Warden — Personal exploration",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL05_N01",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N06",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_M01",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_M05",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_C05",
+        "ranks": 1
+      },
+      {
+        "node": "CL05_N04",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL05_M01": "CL05_A01",
+      "CL05_M03": "CL05_A02",
+      "CL05_M05": "CL05_A01"
+    },
+    "active_aura": "CL05_A21",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL05_A01",
+      "CL05_A02",
+      "CL05_A03",
+      "CL05_A04",
+      "CL05_A05",
+      "CL05_A06",
+      "CL05_A07"
+    ]
+  },
+  {
+    "id": "CL05_BUILD_PROTECTION",
+    "class_id": "CL05",
+    "name": "Warden — Protection and recovery",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL05_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N05",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N08",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N10",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_M04",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_C01",
+        "ranks": 1
+      },
+      {
+        "node": "CL05_N12",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL05_M03": "CL05_A02",
+      "CL05_M04": "CL05_A01"
+    },
+    "active_aura": "CL05_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL05_A01",
+      "CL05_A02",
+      "CL05_A03",
+      "CL05_A04",
+      "CL05_A05",
+      "CL05_A06",
+      "CL05_A07"
+    ]
+  },
+  {
+    "id": "CL05_BUILD_SUPPORT",
+    "class_id": "CL05",
+    "name": "Warden — Shared support",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL05_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N07",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N12",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_M02",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_M06",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL05_C03",
+        "ranks": 1
+      },
+      {
+        "node": "CL05_N16",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL05_M02": "CL05_A02",
+      "CL05_M03": "CL05_A02",
+      "CL05_M06": "CL05_A03"
+    },
+    "active_aura": "CL05_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL05_A01",
+      "CL05_A02",
+      "CL05_A03",
+      "CL05_A04",
+      "CL05_A05",
+      "CL05_A06",
+      "CL05_A07"
+    ]
+  },
+  {
+    "id": "CL06_BUILD_EXPLORATION",
+    "class_id": "CL06",
+    "name": "Wildcaller — Personal exploration",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL06_N01",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N06",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_M01",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_M05",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_C05",
+        "ranks": 1
+      },
+      {
+        "node": "CL06_N04",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL06_M01": "CL06_A01",
+      "CL06_M03": "CL06_A02",
+      "CL06_M05": "CL06_A01"
+    },
+    "active_aura": "CL06_A21",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL06_A01",
+      "CL06_A02",
+      "CL06_A03",
+      "CL06_A04",
+      "CL06_A05",
+      "CL06_A06",
+      "CL06_A07"
+    ]
+  },
+  {
+    "id": "CL06_BUILD_PROTECTION",
+    "class_id": "CL06",
+    "name": "Wildcaller — Protection and recovery",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL06_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N05",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N08",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N10",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_M04",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_C01",
+        "ranks": 1
+      },
+      {
+        "node": "CL06_N12",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL06_M03": "CL06_A02",
+      "CL06_M04": "CL06_A01"
+    },
+    "active_aura": "CL06_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL06_A01",
+      "CL06_A02",
+      "CL06_A03",
+      "CL06_A04",
+      "CL06_A05",
+      "CL06_A06",
+      "CL06_A07"
+    ]
+  },
+  {
+    "id": "CL06_BUILD_SUPPORT",
+    "class_id": "CL06",
+    "name": "Wildcaller — Shared support",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL06_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N07",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N12",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_M02",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_M06",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL06_C03",
+        "ranks": 1
+      },
+      {
+        "node": "CL06_N16",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL06_M02": "CL06_A02",
+      "CL06_M03": "CL06_A02",
+      "CL06_M06": "CL06_A03"
+    },
+    "active_aura": "CL06_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL06_A01",
+      "CL06_A02",
+      "CL06_A03",
+      "CL06_A04",
+      "CL06_A05",
+      "CL06_A06",
+      "CL06_A07"
+    ]
+  },
+  {
+    "id": "CL07_BUILD_EXPLORATION",
+    "class_id": "CL07",
+    "name": "Artificer — Personal exploration",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL07_N01",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N06",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_M01",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_M05",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_C05",
+        "ranks": 1
+      },
+      {
+        "node": "CL07_N04",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL07_M01": "CL07_A01",
+      "CL07_M03": "CL07_A02",
+      "CL07_M05": "CL07_A01"
+    },
+    "active_aura": "CL07_A21",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL07_A01",
+      "CL07_A02",
+      "CL07_A03",
+      "CL07_A04",
+      "CL07_A05",
+      "CL07_A06",
+      "CL07_A07"
+    ]
+  },
+  {
+    "id": "CL07_BUILD_PROTECTION",
+    "class_id": "CL07",
+    "name": "Artificer — Protection and recovery",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL07_N02",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N05",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N08",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N10",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_M04",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N16",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_C01",
+        "ranks": 1
+      },
+      {
+        "node": "CL07_N12",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL07_M03": "CL07_A02",
+      "CL07_M04": "CL07_A01"
+    },
+    "active_aura": "CL07_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL07_A01",
+      "CL07_A02",
+      "CL07_A03",
+      "CL07_A04",
+      "CL07_A05",
+      "CL07_A06",
+      "CL07_A07"
+    ]
+  },
+  {
+    "id": "CL07_BUILD_SUPPORT",
+    "class_id": "CL07",
+    "name": "Artificer — Shared support",
+    "at_level": 100,
+    "allocated_points": 50,
+    "allocation": [
+      {
+        "node": "CL07_N03",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N07",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N11",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N12",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N15",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_M02",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_M03",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_M06",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_N14",
+        "ranks": 5
+      },
+      {
+        "node": "CL07_C03",
+        "ranks": 1
+      },
+      {
+        "node": "CL07_N16",
+        "ranks": 4
+      }
+    ],
+    "improvement_targets": {
+      "CL07_M02": "CL07_A02",
+      "CL07_M03": "CL07_A02",
+      "CL07_M06": "CL07_A03"
+    },
+    "active_aura": "CL07_A22",
+    "purpose": "An editable comparison build for tests, not a declared optimal build or locked specialization.",
+    "free_signatures": [
+      "CL07_A01",
+      "CL07_A02",
+      "CL07_A03",
+      "CL07_A04",
+      "CL07_A05",
+      "CL07_A06",
+      "CL07_A07"
+    ]
+  }
+]

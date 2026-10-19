@@ -1,0 +1,20 @@
+﻿id,setup,expected,execution
+DEATH01,Die with full bags and equipped enhancements,"All item instances, socket choices and currency survive; health is 25% and no corpse recovery task appears.",Design acceptance case; runtime execution awaits an approved build.
+DEATH02,"Die with an aura, meal and unspent combo proc","Temporary benefits disappear, passive build remains, no automatic aura restart occurs.",Design acceptance case; runtime execution awaits an approved build.
+DEATH03,Die ten minutes into a thirty-minute cooldown,Twenty minutes remain at death; recovery does not restart thirty minutes or grant readiness.,Design acceptance case; runtime execution awaits an approved build.
+DEATH04,Reconnect during cooldown and after a pending death,One death transaction is restored with the original cooldown deadlines and same inventory revision.,Design acceptance case; runtime execution awaits an approved build.
+DEATH05,Closest straight-line grave is across an impassable valley,"Select the nearest traversably reachable eligible site, not an unreachable Euclidean candidate.",Design acceptance case; runtime execution awaits an approved build.
+DEATH06,Die on an island before owning flight,Use an eligible public-relay-connected grave and return route; never require the mount being unlocked.,Design acceptance case; runtime execution awaits an approved build.
+DEATH07,Die while allies still fight a boss,"No duplicate loot, free boss-health reset or automatic teleport back into combat. Remaining allies continue the attempt.",Design acceptance case; runtime execution awaits an approved build.
+DEATH08,Whole party fails after rescuing a worker,"Reset active hostile encounter, preserve the rescued person and opened escape route.",Design acceptance case; runtime execution awaits an approved build.
+DEATH09,Rest at a grave with no consumables and no healer,Ordinary safe recovery restores fight readiness; no potion or crafting gate.,Design acceptance case; runtime execution awaits an approved build.
+DEATH10,Main boss is retried with long cooldowns unavailable,Each class has a viable ordinary-gear route without waiting 15–30 minutes.,Design acceptance case; runtime execution awaits an approved build.
+FLIGHT01,Accept QFLY01 with no flyer or license,Public relay and loan provide the entire route without circular prerequisites.,Design acceptance case; runtime execution awaits an approved build.
+FLIGHT02,Complete all lessons with insufficient money,"Qualification persists, ownership stays false and purchase shows the exact missing amount.",Design acceptance case; runtime execution awaits an approved build.
+FLIGHT03,Repeat purchase request after a connection loss,"Same transaction returns one receipt, one deduction and one entitlement grant.",Design acceptance case; runtime execution awaits an approved build.
+FLIGHT04,Start training with two companions,Training instructor is not a third combat companion; helpers regroup using supported public travel.,Design acceptance case; runtime execution awaits an approved build.
+FLIGHT05,Fly the lesson route at level 65,"No Asgard story requirement, forced hunt, high profession level or MQ20 island access.",Design acceptance case; runtime execution awaits an approved build.
+FLIGHT06,Abandon or relog during a lesson,Personal completed stages persist; loan ends safely at a landing and never becomes collection ownership.,Design acceptance case; runtime execution awaits an approved build.
+LEVEL01,Return to an early region after reaching level 80,Ordinary authored enemy levels remain fixed and feel easier.,Design acceptance case; runtime execution awaits an approved build.
+LEVEL02,A higher-level friend joins an active encounter,Do not rescale mid-hit; join and scale using existing checkpoint/attempt rules.,Design acceptance case; runtime execution awaits an approved build.
+LEVEL03,Replay a harder optional dungeon variant,Explicit difficulty and reward preview apply; no silent level change to the ordinary world.,Design acceptance case; runtime execution awaits an approved build.

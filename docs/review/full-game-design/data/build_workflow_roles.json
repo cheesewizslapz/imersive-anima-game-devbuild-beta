@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ROLE_TYLER",
+    "name": "Tyler",
+    "responsibility": "Vision, meaningful visual decisions and final acceptance.",
+    "boundary": "Approve or reject a reviewable milestone, not every small production choice.",
+    "assignment": null,
+    "status": "planned; not dispatched"
+  },
+  {
+    "id": "ROLE_REVIEW",
+    "name": "Design and build reviewer",
+    "responsibility": "Keep canon, inspect evidence, compare design to delivered gameplay and maintain the issue ledger.",
+    "boundary": "Review snapshots and completed gates. Do not modify an active maker's files or run a second competing implementation.",
+    "assignment": null,
+    "status": "planned; not dispatched"
+  },
+  {
+    "id": "ROLE_LEAD",
+    "name": "Build lead and integrator",
+    "responsibility": "Own game integration, dependency order, versioned builds, saves and rollback.",
+    "boundary": "One integration writer for shared scenes/catalogs. Stage accepted deliveries before mainline integration.",
+    "assignment": null,
+    "status": "planned; not dispatched"
+  },
+  {
+    "id": "ROLE_ASSETS",
+    "name": "Asset manager",
+    "responsibility": "Turn requirements into exact briefs; reserve IDs/paths; track source, dependencies, deliveries and QA.",
+    "boundary": "One authoritative register writer. Do not claim an asset accepted because its source was generated.",
+    "assignment": null,
+    "status": "planned; not dispatched"
+  },
+  {
+    "id": "ROLE_MAKER",
+    "name": "Asset makers",
+    "responsibility": "Make assigned models, rigs, animation, materials, VFX, icons or audio to a frozen brief.",
+    "boundary": "Work only in the assigned staging directory/isolated checkout. Do not edit shared game scenes or another maker's work.",
+    "assignment": null,
+    "status": "planned; not dispatched"
+  },
+  {
+    "id": "ROLE_QA",
+    "name": "Independent QA",
+    "responsibility": "Check import, gameplay-scale presentation, mechanics and regressions against the same revision.",
+    "boundary": "Report reproducible defects and evidence; do not silently redesign or repair other owners' active tasks.",
+    "assignment": null,
+    "status": "planned; not dispatched"
+  }
+]

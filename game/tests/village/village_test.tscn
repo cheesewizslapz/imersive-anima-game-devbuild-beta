@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/village/village_test.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/props/village.gd" id="2"]
+[ext_resource type="Environment" path="res://look/anima_toon/anime_environment.tres" id="3"]
+[ext_resource type="Script" path="res://look/anima_toon/shader_globals_driver.gd" id="5"]
+[ext_resource type="Shader" path="res://look/anima_toon/toon.gdshader" id="6"]
+
+[sub_resource type="ShaderMaterial" id="gm"]
+shader = ExtResource("6")
+shader_parameter/albedo = Color(0.36, 0.6, 0.3, 1)
+
+[sub_resource type="PlaneMesh" id="pm"]
+size = Vector2(120, 120)
+
+[node name="VillageTest" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Env" type="WorldEnvironment" parent="."]
+environment = ExtResource("3")
+
+[node name="Globals" type="Node" parent="."]
+script = ExtResource("5")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
+shadow_enabled = true
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("pm")
+surface_material_override/0 = SubResource("gm")
+
+[node name="Village" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Cam" type="Camera3D" parent="."]
+current = true
+fov = 55.0

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ROUTE01",
+    "origin": "R01",
+    "destination": "R02",
+    "straight_distance_m": 4572,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": false,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE02",
+    "origin": "R02",
+    "destination": "R03",
+    "straight_distance_m": 3544,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": false,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE03",
+    "origin": "R03",
+    "destination": "R04",
+    "straight_distance_m": 4682,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE04",
+    "origin": "R04",
+    "destination": "R05",
+    "straight_distance_m": 3588,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE05",
+    "origin": "R05",
+    "destination": "R03",
+    "straight_distance_m": 2575,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE06",
+    "origin": "R03",
+    "destination": "R06",
+    "straight_distance_m": 3760,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE07",
+    "origin": "R06",
+    "destination": "R07",
+    "straight_distance_m": 3699,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE08",
+    "origin": "R07",
+    "destination": "R08",
+    "straight_distance_m": 5684,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE09",
+    "origin": "R08",
+    "destination": "R09",
+    "straight_distance_m": 4834,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE10",
+    "origin": "R09",
+    "destination": "R10",
+    "straight_distance_m": 1512,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE11",
+    "origin": "R10",
+    "destination": "R03",
+    "straight_distance_m": 3957,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE12",
+    "origin": "R03",
+    "destination": "R06",
+    "straight_distance_m": 3760,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE13",
+    "origin": "R06",
+    "destination": "R08",
+    "straight_distance_m": 6379,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE14",
+    "origin": "R08",
+    "destination": "R09",
+    "straight_distance_m": 4834,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE15",
+    "origin": "R09",
+    "destination": "R11",
+    "straight_distance_m": 3548,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  },
+  {
+    "id": "ROUTE16",
+    "origin": "R11",
+    "destination": "R01",
+    "straight_distance_m": 6022,
+    "geometry": "Intent line only; follow existing surveyed roads/ferries and inspect cliffs.",
+    "return_shortcut": true,
+    "walkability_verified": false
+  }
+]

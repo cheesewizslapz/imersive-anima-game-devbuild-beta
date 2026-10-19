@@ -1,0 +1,408 @@
+{
+ "note": "Gathering nodes (skills helper, Oct 12, 2026): which of the hub's real plants, rocks and water are nodes. kinds: flora species id (data/flora/near_<species>.json) -> node. XP follows RuneScape's ladders (normal tree L1 25 XP, oak L15 37.5, willow L30 67.5, maple L45 100, yew L60 175; copper L1 17.5, iron L15 35, coal L30 50, gold L40 65, mithril L55 80; shrimp L1 10, trout L20 50, lobster L40 90). per_hub = how many of that species near the clearing become nodes (nearest first, within radius_m). logs = actions before it runs out [min, max] (1 = a small tree falls after one log). respawn_s = time to grow back or recharge. reach_m = how close you must stand (no auto-walk). roll: chance = base + per_level * (level - node level) + per_tier * (tool tier - 1), clamped. Fishing: a splash cue every bite_every_s [min, max]; press E (or click) within bite_window_s.",
+ "radius_m": 70.0,
+ "centre": [
+  0.0,
+  0.0,
+  30.0
+ ],
+ "reach_m": 2.5,
+ "swing_s": {
+  "woodcutting": 1.6,
+  "mining": 1.6,
+  "foraging": 1.2,
+  "fishing": 1.0
+ },
+ "roll": {
+  "base": 0.4,
+  "per_level": 0.012,
+  "per_tier": 0.06,
+  "min": 0.12,
+  "max": 0.95
+ },
+ "bite_every_s": [
+  1.5,
+  4.0
+ ],
+ "bite_window_s": 1.1,
+ "kinds": {
+  "tree_fan_palm_a": {
+   "skill": "woodcutting",
+   "label": "Fan palm",
+   "level": 1,
+   "xp": 25.0,
+   "item": "logs",
+   "logs": [
+    1,
+    1
+   ],
+   "respawn_s": 8.0,
+   "per_hub": 6,
+   "fall": true
+  },
+  "tree_fan_palm_b": {
+   "skill": "woodcutting",
+   "label": "Fan palm",
+   "level": 1,
+   "xp": 25.0,
+   "item": "logs",
+   "logs": [
+    1,
+    1
+   ],
+   "respawn_s": 8.0,
+   "per_hub": 6,
+   "fall": true
+  },
+  "tree_lantern_twist_a": {
+   "skill": "woodcutting",
+   "label": "Lantern twist",
+   "level": 15,
+   "xp": 37.5,
+   "item": "logs",
+   "logs": [
+    2,
+    5
+   ],
+   "respawn_s": 14.0,
+   "per_hub": 3,
+   "fall": true
+  },
+  "tree_lantern_twist_b": {
+   "skill": "woodcutting",
+   "label": "Lantern twist",
+   "level": 15,
+   "xp": 37.5,
+   "item": "logs",
+   "logs": [
+    2,
+    5
+   ],
+   "respawn_s": 14.0,
+   "per_hub": 3,
+   "fall": true
+  },
+  "tree_tube_coral": {
+   "skill": "woodcutting",
+   "label": "Tube coral tree",
+   "level": 30,
+   "xp": 67.5,
+   "item": "logs",
+   "logs": [
+    3,
+    7
+   ],
+   "respawn_s": 18.0,
+   "per_hub": 2,
+   "fall": true
+  },
+  "tree_crystal_leaf": {
+   "skill": "woodcutting",
+   "label": "Crystal-leaf tree",
+   "level": 30,
+   "xp": 67.5,
+   "item": "logs",
+   "logs": [
+    3,
+    7
+   ],
+   "respawn_s": 18.0,
+   "per_hub": 1,
+   "fall": true
+  },
+  "tree_giant_mushroom_b": {
+   "skill": "woodcutting",
+   "label": "Giant mushroom",
+   "level": 45,
+   "xp": 100.0,
+   "item": "logs",
+   "logs": [
+    4,
+    8
+   ],
+   "respawn_s": 24.0,
+   "per_hub": 2,
+   "fall": true
+  },
+  "tree_titan_buttress_a": {
+   "skill": "woodcutting",
+   "label": "Titan buttress",
+   "level": 60,
+   "xp": 175.0,
+   "item": "logs",
+   "logs": [
+    6,
+    12
+   ],
+   "respawn_s": 40.0,
+   "per_hub": 2,
+   "fall": false
+  },
+  "boulder_round": {
+   "skill": "mining",
+   "label": "Round boulder",
+   "level": 1,
+   "xp": 17.5,
+   "item": "gold_ore",
+   "logs": [
+    1,
+    1
+   ],
+   "respawn_s": 6.0,
+   "per_hub": 5
+  },
+  "boulder_flat": {
+   "skill": "mining",
+   "label": "Flat boulder",
+   "level": 1,
+   "xp": 17.5,
+   "item": "gold_ore",
+   "logs": [
+    1,
+    2
+   ],
+   "respawn_s": 6.0,
+   "per_hub": 4
+  },
+  "boulder_tall": {
+   "skill": "mining",
+   "label": "Tall boulder",
+   "level": 15,
+   "xp": 35.0,
+   "item": "gold_ore",
+   "logs": [
+    1,
+    3
+   ],
+   "respawn_s": 10.0,
+   "per_hub": 2
+  },
+  "rock_medium_outcrop": {
+   "skill": "mining",
+   "label": "Outcrop",
+   "level": 30,
+   "xp": 50.0,
+   "item": "gold_ore",
+   "logs": [
+    2,
+    4
+   ],
+   "respawn_s": 14.0,
+   "per_hub": 1
+  },
+  "rock_medium_ledges": {
+   "skill": "mining",
+   "label": "Ledge rock",
+   "level": 30,
+   "xp": 50.0,
+   "item": "gold_ore",
+   "logs": [
+    2,
+    4
+   ],
+   "respawn_s": 14.0,
+   "per_hub": 1
+  },
+  "crystal_cluster_teal": {
+   "skill": "mining",
+   "label": "Teal crystals",
+   "level": 40,
+   "xp": 65.0,
+   "item": "crystal",
+   "logs": [
+    1,
+    3
+   ],
+   "respawn_s": 16.0,
+   "per_hub": 4
+  },
+  "crystal_cluster_magenta": {
+   "skill": "mining",
+   "label": "Magenta crystals",
+   "level": 55,
+   "xp": 80.0,
+   "item": "crystal",
+   "logs": [
+    1,
+    3
+   ],
+   "respawn_s": 20.0,
+   "per_hub": 3
+  },
+  "flower_orb": {
+   "skill": "foraging",
+   "label": "Orb flower",
+   "level": 1,
+   "xp": 10.0,
+   "item": "petals",
+   "logs": [
+    1,
+    2
+   ],
+   "respawn_s": 6.0,
+   "per_hub": 6
+  },
+  "flower_trumpet": {
+   "skill": "foraging",
+   "label": "Trumpet flower",
+   "level": 10,
+   "xp": 18.0,
+   "item": "petals",
+   "logs": [
+    1,
+    2
+   ],
+   "respawn_s": 8.0,
+   "per_hub": 4
+  },
+  "plant_broadleaf": {
+   "skill": "foraging",
+   "label": "Broadleaf",
+   "level": 20,
+   "xp": 27.0,
+   "item": "herbs",
+   "logs": [
+    1,
+    3
+   ],
+   "respawn_s": 10.0,
+   "per_hub": 4
+  },
+  "flower_trumpet_blue": {
+   "skill": "foraging",
+   "label": "Blue trumpet",
+   "level": 30,
+   "xp": 40.0,
+   "item": "petals",
+   "logs": [
+    1,
+    3
+   ],
+   "respawn_s": 12.0,
+   "per_hub": 3
+  },
+  "shroom_cluster_tall": {
+   "skill": "foraging",
+   "label": "Tall glowcaps",
+   "level": 45,
+   "xp": 60.0,
+   "item": "herbs",
+   "logs": [
+    1,
+    3
+   ],
+   "respawn_s": 16.0,
+   "per_hub": 3
+  },
+  "fern_giant_blue": {
+   "skill": "foraging",
+   "label": "Blue giant fern",
+   "level": 60,
+   "xp": 85.0,
+   "item": "herbs",
+   "logs": [
+    2,
+    4
+   ],
+   "respawn_s": 20.0,
+   "per_hub": 2
+  }
+ },
+ "fishing_spots": {
+  "river": {
+   "label": "River shallows",
+   "level": 1,
+   "xp": 10.0,
+   "item": "fish",
+   "logs": [
+    4,
+    8
+   ],
+   "respawn_s": 10.0,
+   "water": "river",
+   "near": [
+    -540.0,
+    590.0
+   ],
+   "count": 3
+  },
+  "pool": {
+   "label": "Falls pool",
+   "level": 20,
+   "xp": 50.0,
+   "item": "fish",
+   "logs": [
+    3,
+    6
+   ],
+   "respawn_s": 14.0,
+   "water": "pool",
+   "near": [
+    700.0,
+    -830.0
+   ],
+   "count": 2
+  },
+  "lake": {
+   "label": "Oxbow deep",
+   "level": 40,
+   "xp": 90.0,
+   "item": "fish",
+   "logs": [
+    3,
+    6
+   ],
+   "respawn_s": 18.0,
+   "water": "oxbow",
+   "near": [
+    -1412.0,
+    738.0
+   ],
+   "count": 2
+  }
+ },
+ "clips": {
+  "woodcutting": [
+   "TreeChopping",
+   "TreeChopping_Loop",
+   "Sword_Regular_C",
+   "Sword_Regular_A"
+  ],
+  "mining": [
+   "TreeChopping",
+   "TreeChopping_Loop",
+   "Sword_Regular_C",
+   "Sword_Regular_A"
+  ],
+  "foraging": [
+   "Farm_Harvest",
+   "PickUp_Table",
+   "Interact",
+   "Crouch_Idle"
+  ],
+  "fishing_cast": [
+   "OverhandThrow",
+   "Spell_Simple_Shoot",
+   "Interact"
+  ],
+  "fishing_wait": [
+   "Idle_Torch",
+   "Idle_Lantern",
+   "Spell_Simple_Idle",
+   "Idle"
+  ],
+  "fishing_reel": [
+   "Farm_Harvest",
+   "Interact",
+   "Yes"
+  ],
+  "magic": [
+   "Spell_Simple_Shoot"
+  ],
+  "ranged": [
+   "OverhandThrow",
+   "Spell_Simple_Shoot"
+  ]
+ },
+ "note_clips": "Animation clips per action, first one the body has wins (the UAL library: TreeChopping is a real chop clip; mining borrows it, the closest swing; fishing casts with OverhandThrow and holds the rod with Idle_Torch)."
+}

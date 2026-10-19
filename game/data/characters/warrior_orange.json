@@ -1,0 +1,348 @@
+{
+  "id": "warrior_orange",
+  "name": "Warrior Orange",
+  "title": "",
+  "card": "",
+  "portrait_aura": "flame",
+  "source_sheet": "",
+  "status": "final",
+  "height_m": 1.816,
+  "tags": [],
+  "model": "res://assets/characters/warrior_orange/warrior_orange.glb",
+  "scale": 1.0,
+  "capsule": {
+    "radius": 0.345,
+    "height": 1.725
+  },
+  "eye_height": 1.634,
+  "camera_scale": 1.038,
+  "fits_indoors": true,
+  "speeds": {
+    "walk": 4.2,
+    "run": 6.8,
+    "sprint": 9.0,
+    "backpedal": 0.55
+  },
+  "jump": 4.6,
+  "floor_snap": 0.45,
+  "step_height": 0.42,
+  "anim_speed": 1.0,
+  "armed_idle": "Idle",
+  "anim_stride": {
+    "walk": 1.6,
+    "jog": 4.2,
+    "sprint": 7.0
+  },
+  "weapons": [
+    {
+      "name": "katana_blue_b",
+      "file": "res://assets/characters/weapons/wpn_katana_blue_b.glb",
+      "hand": "RightHand",
+      "offset": [
+        0.0,
+        0.0451,
+        0.0154
+      ],
+      "rotation": [
+        -49.7,
+        83.7,
+        -165.9
+      ],
+      "scale": 1.0,
+      "standin_length": 0.83,
+      "colour": [
+        0.35,
+        0.6,
+        1.0
+      ],
+      "trail": {
+        "base": [
+          0,
+          0,
+          0.12
+        ],
+        "tip": [
+          0,
+          0,
+          0.82
+        ]
+      }
+    },
+    {
+      "name": "katana_blue_a",
+      "file": "res://assets/characters/weapons/wpn_katana_blue_a.glb",
+      "hand": "LeftHand",
+      "offset": [
+        0.0,
+        0.0451,
+        0.0154
+      ],
+      "rotation": [
+        -47.9,
+        -116.6,
+        177.4
+      ],
+      "scale": 1.0,
+      "standin_length": 0.83,
+      "colour": [
+        0.35,
+        0.6,
+        1.0
+      ],
+      "trail": {
+        "base": [
+          0,
+          0,
+          0.12
+        ],
+        "tip": [
+          0,
+          0,
+          0.82
+        ]
+      }
+    }
+  ],
+  "aura": {
+    "scene": "res://assets/characters/fx/aura_korvax.tscn",
+    "colour": [
+      1.0,
+      0.78,
+      0.25
+    ],
+    "spark": [
+      1.0,
+      0.42,
+      0.08
+    ],
+    "radius": 1.6,
+    "bolt": [
+      0.95,
+      0.12,
+      0.02,
+      1.0,
+      0.8,
+      0.4
+    ]
+  },
+  "element": "fire",
+  "moves": {
+    "light": [
+      "korvax_light_a",
+      "korvax_light_b",
+      "korvax_light_c"
+    ],
+    "heavy": "korvax_heavy",
+    "special": "orange_xslash",
+    "roll": "roll",
+    "guard": "guard"
+  },
+  "stats": {
+    "hp": 220,
+    "regen_per_s": 18,
+    "regen_delay": 4.0,
+    "guard_taken": 0.3
+  },
+  "footstep_shake": 0.0,
+  "footstep_slam": 0.0,
+  "class": "",
+  "species": "",
+  "note": "Oct 14 2026 (world-build chat): warrior_orange from the animation chat (v18 xslash body v2, 65-bone UAL skeleton). Katanas extracted from v16 as wpn_katana_blue_a/b, gripped at origin, blade along +Z. Grip offsets copied from s21_szyra (same skeleton) for a first test; Oct 15: the void_glass swap is done by the import settings; the X-slash (R special, orange_xslash in data/combat/moves.json), its fire and the stowed swords are in. korvax_special is still in moves.json.",
+  "weapon_grip": {
+    "finger_m": 0.1188,
+    "offset": [
+      0.0,
+      0.0451,
+      0.0154
+    ],
+    "rotation_right": [
+      -49.7,
+      83.7,
+      -165.9
+    ],
+    "rotation_left": [
+      -47.9,
+      -116.6,
+      177.4
+    ],
+    "note": "merge v3.4: finger_m = 0.991 x the middle finger's first joint distance (tools/gear/finger_probe.gd), the same rule the four card bodies follow",
+    "note_rotation": "merge v3.4 (Oct 12): solved in Idle (blade up tilted 20 deg forward, edge forward; research r_attach REPORT, re-measured by tools/gear/grip_probe.gd: same on all four bodies within 2 deg)",
+    "gear_offset_right": [
+      0.0018,
+      0.0941,
+      0.0184
+    ],
+    "gear_rotation_right": [
+      -25.2,
+      -152.5,
+      32.5
+    ],
+    "gear_offset_left": [
+      -0.0018,
+      0.0941,
+      0.0184
+    ],
+    "gear_rotation_left": [
+      -19.1,
+      130.8,
+      -38.3
+    ],
+    "note_gear": "Oct 15 overnight (build lead): gear items (handle along +Y, head +Z) get their own grip, solved by tests/combat/grip_shots.gd from the katana's blade axis and the closed fist in Twin Fang; the katanas keep offset/rotation_*."
+  },
+  "fit": {
+    "cut": "male",
+    "body_plan": "athletic",
+    "has": [],
+    "class": "warrior"
+  },
+  "own_clips": {
+    "xslash": "Animation",
+    "twin_fang": "wo_twin_fang",
+    "emberstep": "wo_emberstep",
+    "chain_snare": "wo_chain_snare",
+    "cinder_cyclone": "wo_cinder_cyclone",
+    "ashfall_air": "wo_ashfall_air",
+    "ashfall_land": "wo_ashfall_land"
+  },
+  "stow": {
+    "bone": "UpperChest",
+    "after": 8.0,
+    "xform": {
+      "katana_blue_a": [
+        0.88295,
+        0.46947,
+        0.0,
+        -0.02274,
+        0.04276,
+        0.99883,
+        0.46892,
+        -0.88191,
+        0.04843,
+        0.01504,
+        0.12452,
+        -0.2069
+      ],
+      "katana_blue_b": [
+        0.88295,
+        -0.46947,
+        0.0,
+        0.02274,
+        0.04276,
+        0.99883,
+        -0.46892,
+        -0.88191,
+        0.04843,
+        -0.01504,
+        0.12452,
+        -0.2069
+      ]
+    },
+    "note": "Oct 15 (world-build): the katanas' spot on the back from chr_warrior_orange_v16_belt_snug.glb (bone spine_03, renamed UpperChest by the import), converted into the imported skeleton's bone frame and the weapon files' own origin (tools/characters/wo_bone_probe.gd prints the bone frames)."
+  },
+  "grip_sets": {
+    "xslash": {
+      "katana_blue_a": [
+        0.0,
+        0.0,
+        1.0,
+        0.39188,
+        -0.92001,
+        0.0,
+        0.92001,
+        0.39188,
+        0.0,
+        0.09,
+        0.0,
+        0.022
+      ],
+      "katana_blue_b": [
+        0.0,
+        0.0,
+        -1.0,
+        -0.39188,
+        -0.92001,
+        0.0,
+        -0.92001,
+        0.39188,
+        0.0,
+        -0.09,
+        0.0,
+        0.022
+      ]
+    },
+    "note": "Oct 15 (world-build): the X-slash fist grips from the handoff (section 5), converted the same way. Other moves keep the record's own grips."
+  },
+  "trail_style": "flame",
+  "ability_kit": {
+    "version": 1,
+    "set_name": "Warrior Orange",
+    "slots": [
+      "twin_fang",
+      "emberstep",
+      "chain_snare",
+      "cinder_cyclone",
+      "ashfall",
+      "smoke_step",
+      "phoenix_rise",
+      "meteor_dive",
+      "x_slash",
+      ""
+    ],
+    "note": "Oct 15 (build lead): put once into ability bar set 1 for each Warrior Orange character (the old set 1 moves to set 2 if set 2 is empty)."
+  },
+  "air_jumps": 1,
+  "anim_files": [
+    {
+      "file": "res://assets/characters/warrior_orange/wo_anims_extra.glb",
+      "clips": {
+        "combat_idle": "Animation"
+      },
+      "loop": [
+        "combat_idle"
+      ],
+      "note": "Oct 15 overnight (build lead): animation-only file from WARRIOR_ORANGE_CURRENT.blend (actions WO_combat_idle_* baked to wo_combat_idle; exported with the Eyebrows mesh so Godot builds the skeleton). The guard stance plays while his blades are out."
+    },
+    {
+      "file": "res://assets/characters/warrior_orange/wo_anims_chiburi.glb",
+      "clips": {
+        "chiburi": "Animation"
+      },
+      "loop": [],
+      "note": "Oct 15 overnight (build lead): blade-flick before sheathing (actions WO_chiburi_* baked to wo_chiburi, 36 frames). Plays when he puts his blades away standing still; Look tab 'flick'."
+    },
+    {
+      "file": "res://assets/characters/warrior_orange/wo_anims_phoenix.glb",
+      "clips": {
+        "phoenix_rise": "Animation"
+      },
+      "loop": [],
+      "note": "Oct 15 overnight (build lead): Phoenix Rise launch (crouch, blades up, wings spread; WO_phoenix_* baked to wo_phoenix, 20 frames)."
+    },
+    {
+      "file": "res://assets/characters/warrior_orange/wo_anims_smoke.glb",
+      "clips": {
+        "smoke_step": "Animation"
+      },
+      "loop": [],
+      "note": "Oct 15 overnight (build lead): Smoke Step dash pose (low lunge, blades trailing; WO_smoke_* baked to wo_smoke_step, 10 frames)."
+    }
+  ],
+  "hide_meshes": [
+    "arm_warrior_upperarm_wrap",
+    "arm_warrior_forearm_wrap"
+  ],
+  "note_hide_meshes": "Oct 15 overnight (build lead): the upper-arm and forearm wraps' shrinkwrap + solidify modifiers did not make it into the game file, so they showed as flat strips floating off his arms in his own moves. Hidden until the model is re-exported with modifiers applied.",
+  "part_files": [
+    {
+      "file": "res://assets/characters/warrior_orange/wo_parts_wraps.glb",
+      "meshes": [
+        "arm_warrior_upperarm_wrap",
+        "arm_warrior_forearm_wrap"
+      ],
+      "note": "Oct 15 overnight (build lead): the two arm wraps re-exported alone from WARRIOR_ORANGE_CURRENT.blend with their shrinkwrap + solidify applied (rest pose); they replace the broken copies in the main file (hide_meshes)."
+    }
+  ],
+  "air_dashes": 1,
+  "air_dash_speed": 16.0,
+  "air_dash_time": 0.22
+}

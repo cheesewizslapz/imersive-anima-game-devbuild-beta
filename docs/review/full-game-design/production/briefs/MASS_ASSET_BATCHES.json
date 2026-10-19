@@ -1,0 +1,34 @@
+{
+  "id": "MASS_ASSET_BATCHES",
+  "title": "Expand accepted asset families in bounded batches",
+  "owner_role": "ROLE_ASSETS",
+  "assigned_chat": null,
+  "dependencies": [
+    "ASSET_OPEN_ENV",
+    "ASSET_OPEN_MOB",
+    "ASSET_OPEN_FX"
+  ],
+  "documents": [
+    "48-Build-Orchestration-and-Asset-Management.md"
+  ],
+  "acceptance": "Gate each family on its own runtime-verified pilot. City kits additionally require MAP_CITY_BLOCKOUT; unrelated family batches do not wait for city work or the entire player review. Prioritize the next complete playable chapter.",
+  "purpose": "Production expansion",
+  "status": "planned",
+  "dispatch_authorized": false,
+  "brief_revision": 1,
+  "staging_directory": "production/staging/MASS_ASSET_BATCHES",
+  "allowed_writes": [
+    "production/staging/MASS_ASSET_BATCHES/**"
+  ],
+  "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+  "delivery": [
+    "Editable source files",
+    "Engine export and materials/textures/audio as applicable",
+    "Preview at gameplay scale",
+    "Machine-readable file manifest with SHA256",
+    "Import/animation/collision/LOD check report",
+    "Known defects and deviations"
+  ],
+  "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+  "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+}

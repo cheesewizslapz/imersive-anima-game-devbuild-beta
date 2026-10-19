@@ -1,0 +1,16 @@
+{
+ "about": "Collision for the town kit pieces (village fixer, Oct 14 2026). Read by scripts/props/village.gd, which gives every village one StaticBody3D on the world layer (layer 1, the one the player walks into). Shapes are in kit space (metres, +y up, the piece faces +z). box = [centre x, y, z, size x, y, z]. hull_of = a convex hull of that kit part's mesh (used for the stairs, so the hull is a ramp you can walk up). A kit missing here gets one box the size of its whole mesh. none = no collision (small clutter).",
+ "kits": {
+  "kit_hut": {"boxes": [[0, 1.2, 0, 2.7, 2.4, 2.7]], "note": "log walls and corner posts; the roof needs none (nobody stands up there)"},
+  "kit_stall": {"boxes": [[0, 0.63, 0, 2.25, 1.25, 1.8], [-1.0, 1.15, 0.8, 0.26, 2.3, 0.26], [1.0, 1.15, 0.8, 0.26, 2.3, 0.26], [-1.0, 1.15, -0.8, 0.26, 2.3, 0.26], [1.0, 1.15, -0.8, 0.26, 2.3, 0.26]], "note": "counter plus the four posts"},
+  "kit_awning": {"boxes": [[-1.0, 1.2, -0.9, 0.3, 2.4, 0.3], [1.0, 1.2, -0.9, 0.3, 2.4, 0.3], [-1.0, 0.75, 0.9, 0.3, 1.5, 0.3], [1.0, 0.75, 0.9, 0.3, 1.5, 0.3]], "note": "four posts; you can walk under the canopy"},
+  "kit_fence": {"boxes": [[0, 0.6, 0, 2.7, 1.2, 0.3]], "note": "thin box, posts at both ends"},
+  "kit_crate": {"boxes": [[0, 0.45, 0, 1.0, 0.9, 1.0]]},
+  "kit_barrel": {"boxes": [[0, 1.0, 0, 1.1, 2.0, 1.1]]},
+  "kit_lantern_post": {"boxes": [[0, 1.45, 0, 0.3, 2.9, 0.3]], "note": "post only; the lantern arm is above head height"},
+  "kit_signpost": {"boxes": [[0, 1.15, 0, 0.3, 2.3, 0.3]]},
+  "kit_firepit": {"boxes": [[0, 0.5, 0, 1.8, 1.0, 1.8]], "note": "keeps you out of the fire"},
+  "kit_platform": {"boxes": [[0, 0.52, 0, 2.1, 1.04, 2.1]], "note": "deck top at 1.04 m, stand on it"},
+  "kit_stairs": {"hull_of": "plank", "note": "ramp over the steps"}
+ }
+}

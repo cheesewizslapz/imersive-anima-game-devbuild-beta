@@ -1,0 +1,331 @@
+{
+ "volcano_seal": {
+  "x": 2930.0,
+  "z": -3180.0,
+  "y": 1196.2020969704683,
+  "rim_y": 1270.0,
+  "crater_floor_y": 1200.0
+ },
+ "dwarf_great_gate": {
+  "x": 2200,
+  "z": -1368,
+  "y": 317.93739318847656,
+  "face_dir": [
+   -0.904,
+   0.428
+  ],
+  "width": 110,
+  "apron_m": 150
+ },
+ "dwarf_statue_left": {
+  "x": 2200,
+  "z": -1368,
+  "note": "two king statues on goat mounts: stand on the apron at +-40 m along the face, 60 m out"
+ },
+ "goblin_door": {
+  "x": 2178,
+  "z": -1754,
+  "y": 408.79917907714844,
+  "face_dir": [
+   -0.946,
+   -0.323
+  ],
+  "width": 26,
+  "apron_m": 34
+ },
+ "sentinel_lair_entrance": {
+  "x": 3098.0,
+  "z": 2220.0,
+  "y": 82.01346969604492,
+  "face_dir": [
+   -0.803,
+   -0.596
+  ],
+  "width": 44,
+  "apron_m": 30
+ },
+ "asgard_citadel": {
+  "x": -2120.0,
+  "z": -3460.0,
+  "y": 415.4942932128906,
+  "terraces_step_m": 24.0,
+  "wall_r": 190,
+  "note": "citadel inside the giant-built wall; Bifrost head at the south rim"
+ },
+ "hub": {
+  "x": 648,
+  "z": -632,
+  "y": 5.29,
+  "pad_r": 97.6
+ },
+ "orc_hold": {
+  "x": -608.0,
+  "z": -3448.0,
+  "pad_r": 100,
+  "y": 476.0843505859375,
+  "note": "War citadel on the middle table mountain (tepui 1). Moved by Tyler Oct 14 from the volcano flank."
+ },
+ "dragonite_hold": {
+  "x": -3096,
+  "z": 696,
+  "y": -31.96,
+  "pad_r": 23.7
+ },
+ "tower_outpost": {
+  "x": 2920,
+  "z": 2088,
+  "y": 61.88,
+  "pad_r": 80
+ },
+ "elf_door": {
+  "x": -1187.2,
+  "z": -1062.4,
+  "pad_r": 60,
+  "note": "Oct 14: moved to the World Tree v3 main entrance (the old spot is inside the new trunk)"
+ },
+ "asgard_foot": {
+  "x": -1992,
+  "z": -2904,
+  "y": 283.8,
+  "pad_r": 40
+ },
+ "start_human": {
+  "x": -1496,
+  "z": 904,
+  "y": -14.33,
+  "pad_r": 26
+ },
+ "start_elf": {
+  "x": -1864,
+  "z": -376,
+  "y": 293.33,
+  "pad_r": 26
+ },
+ "start_asgard": {
+  "x": -1992,
+  "z": -2696,
+  "y": 289.59,
+  "pad_r": 26
+ },
+ "start_dwarf": {
+  "x": 2040,
+  "z": -328,
+  "y": 24.72,
+  "pad_r": 26
+ },
+ "start_dragonite": {
+  "x": -2584,
+  "z": 40,
+  "y": 14.37,
+  "pad_r": 26
+ },
+ "start_orc": {
+  "x": 3080,
+  "z": 24,
+  "y": 57.24,
+  "pad_r": 12.0
+ },
+ "start_fish": {
+  "x": -2456,
+  "z": 1992,
+  "y": -4.08,
+  "pad_r": 26
+ },
+ "ruins": [
+  {
+   "x": 250.0,
+   "z": 1654.0,
+   "r": 210,
+   "h": 22,
+   "kind": "old_citadel",
+   "y_top": 5.33206012218572
+  },
+  {
+   "x": -762.0,
+   "z": 418.0,
+   "r": 120,
+   "h": 11,
+   "kind": "vault_tell",
+   "y_top": 7.718114413879491
+  },
+  {
+   "x": 1282.0,
+   "z": -306.0,
+   "r": 62.780072648495576,
+   "h": 10.686847965704295,
+   "kind": "tell",
+   "y_top": 30.70562647206483
+  },
+  {
+   "x": 130.0,
+   "z": 2398.0,
+   "r": 93.30872671274467,
+   "h": 9.048940900081075,
+   "kind": "tell",
+   "y_top": 39.5216297143539
+  },
+  {
+   "x": -82.0,
+   "z": 426.0,
+   "r": 115.85161495001893,
+   "h": 7.889974428567527,
+   "kind": "tell",
+   "y_top": 8.071877514496862
+  },
+  {
+   "x": 1122.0,
+   "z": 730.0,
+   "r": 107.22805067879708,
+   "h": 9.647124517868733,
+   "kind": "tell",
+   "y_top": 1.8892587002120553
+  },
+  {
+   "x": 1114.0,
+   "z": 1998.0,
+   "r": 63.15393855325422,
+   "h": 6.642108271285426,
+   "kind": "tell",
+   "y_top": 12.455034774075152
+  },
+  {
+   "x": 338.0,
+   "z": -198.0,
+   "r": 59.903632030717716,
+   "h": 7.724508475002322,
+   "kind": "tell",
+   "y_top": 2.686300560834047
+  },
+  {
+   "x": -1482.0,
+   "z": 1118.0,
+   "r": 63.675705365023816,
+   "h": 10.260279958376493,
+   "kind": "tell",
+   "y_top": -10.279725494996502
+  },
+  {
+   "x": 1890.0,
+   "z": 486.0,
+   "r": 85.80014550389653,
+   "h": 5.540670954937912,
+   "kind": "tell",
+   "y_top": 15.549885618726947
+  },
+  {
+   "x": 614.0,
+   "z": -1078.0,
+   "r": 75.42342012161276,
+   "h": 6.134799476910568,
+   "kind": "tell",
+   "y_top": 91.48719795258673
+  },
+  {
+   "x": 1610.0,
+   "z": 1526.0,
+   "r": 72.21380564548889,
+   "h": 7.1897876529849745,
+   "kind": "tell",
+   "y_top": -61.60666670775799
+  },
+  {
+   "x": -278.0,
+   "z": 1550.0,
+   "r": 82.47304474435533,
+   "h": 7.331078852266786,
+   "kind": "tell",
+   "y_top": -12.641002170214595
+  },
+  {
+   "x": -838.0,
+   "z": 1730.0,
+   "r": 77.2979501669191,
+   "h": 8.263384004646635,
+   "kind": "tell",
+   "y_top": 12.780701628078337
+  }
+ ],
+ "deep_vault_marker": {
+  "x": -762.0,
+  "z": 418.0,
+  "note": "deep void-glass vault under the ruins; opens late in Mother Sentinel line"
+ },
+ "fish_town": {
+  "x": -3128,
+  "z": 2136,
+  "y": -65.56835783516526,
+  "water_level": -65.56835783516526,
+  "lake_id": 161
+ },
+ "orc_seal_watch": {
+  "x": 1976.0,
+  "z": -2600.0,
+  "pad_r": 18.0,
+  "note": "small orc post that watches the seal (the old hold spot)"
+ },
+ "orc_war_wall": {
+  "x": -1436.0,
+  "z": -3700.0,
+  "pad_r": 40.0,
+  "note": "orc wall at the north mouth of the gap facing Asgard"
+ },
+ "orc_camp_ashpit": {
+  "x": -1048,
+  "z": -3728,
+  "pad_r": 36.0
+ },
+ "orc_camp_forge": {
+  "x": -908,
+  "z": -3708,
+  "pad_r": 36.0
+ },
+ "orc_camp_pit": {
+  "x": -424,
+  "z": -3948,
+  "pad_r": 36.0
+ },
+ "orc_camp_slag": {
+  "x": 180,
+  "z": -3836,
+  "pad_r": 36.0
+ },
+ "orc_land": {
+  "about": "Orc land: tepui 1 top plus the ash valley north of it to the map edge. Mask: data/world8k/maps/orc_land_mask_note",
+  "centre": [
+   -600,
+   -3600
+  ]
+ },
+ "bifrost_head": {
+  "x": -2018.0,
+  "z": -3152.0,
+  "pad_r": 30.0
+ },
+ "bifrost_foot": {
+  "x": -1992.0,
+  "z": -2904.0,
+  "pad_r": 25.0
+ },
+ "asgard_halls": {
+  "x": -2120.0,
+  "z": -3460.0,
+  "pad_r": 150.0
+ },
+ "dwarf_stair_foot": {
+  "x": 1690.2,
+  "z": -1126.6,
+  "pad_r": 20.0
+ },
+ "orc_ramp_foot": {
+  "x": -600.0,
+  "z": -3794.0,
+  "pad_r": 16.0
+ },
+ "world_tree": {
+  "x": -1859.0,
+  "z": -1220.0,
+  "pad_r": 720.0,
+  "height_m": 6144,
+  "note": "World Tree v3 = the elven capital; entrance faces the plains (toward the hub)"
+ }
+}

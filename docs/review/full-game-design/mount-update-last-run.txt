@@ -1,0 +1,194 @@
+Building build_catalogs.py
+{"skills": 17, "unlocks": 1700, "items": 720, "recipes": 640, "enhancements": 120}
+Building build_combat.py
+7 classes, 140 abilities, 168 tree nodes
+Building build_people.py
+33 actors, 132 context lines, 24 creature families, 8 companions
+Building build_campaign.py
+20 main arcs; 120 stages; 93 side cards
+Building build_encounters.py
+12 dungeons; 10 wilderness bosses; 12 contracts; 25 loot tables
+Building build_services.py
+877 items; 770 recipes; 61 actors; 24 services; 567 stock rows
+Building build_dialogue.py
+93 conversations, 28 scene lines, 14 exchanges
+Building build_atlas.py
+{"placements": 45, "islands": 31, "links": 30, "falls": 15, "cells": 64, "routes": 16}
+Building build_resource_plan.py
+742 biome-backed patch candidates, 137 habitat records
+Building finalize_design.py
+{"items": 877, "recipes": 770, "actors": 82, "mechanics": 129, "quest_bindings": 213, "asset_groups": 117}
+Building build_special_content.py
+897 items, 788 recipes, 9 companions, 85 actors
+Building build_spaces.py
+48 rooms, 36 connections, 72 creature moves
+Building build_material_details.py
+937 items; 818 recipes; 25 vendor services; 624 stock records
+Building complete_services.py
+8 mounts; 33 services; 992 stock records
+Building build_feeder_proposal.py
+Three source-derived feeder proposals; no installed geometry changed
+Building build_settlements.py
+11 settlement plans, 96 role footprints
+Building build_vendor_experience.py
+33 storefront experiences and 12 commerce rules
+Building build_scene_blocking.py
+15 scene contracts; 45 ordered shots
+Building build_atlas_details.py
+Added optional source-derived feeder, settlement and local footprint layers; authored source links are portable.
+Building build_opening_continuity.py
+Opening continuity: 7 linked arcs, 20 scenes, 35 retained side-detail records, 15 object records; existing quest counts preserved.
+Building build_native_naming.py
+Native naming: 110 resource labels and 25 creature labels propagated by stable IDs; original source snapshots retained.
+Building build_class_support.py
+168 techniques, 196 class tree nodes, 38 structured status contracts
+Building build_class_interactions.py
+21 class interaction contracts with explicit triggers and consumption
+Building build_targeting_design.py
+WoW-style targeting: 24 rules, 16 bindings, 168 ability modes, 20 acceptance cases; live game untouched.
+Building build_skill_utility.py
+51 general-skill field techniques across seventeen skills
+Building build_skill_book.py
+Skill book: 700 class levels, 1700 skill levels, 671 class-equipment links and 818 full crafting paths.
+Building build_asset_plan.py
+1343 asset/variant requirements; 39 quest interactables
+Building build_design_audit.py
+20 whole-design review areas and 6 primary-source comparison records
+Building build_interface_design.py
+Interface design: 36 screens, 26 typed models, 45 commands, 129 feature routes, 49 acceptance cases.
+Building build_existing_hud_mapping.py
+Existing HUD mapped: 13 windows, 40 tabs, 22 modules; staged 168 class definitions without changing game files.
+Building validate_design.py
+{
+  "status": "passed",
+  "checks": 7786,
+  "failed": 0,
+  "errors": [],
+  "counts": {
+    "ability_targeting": 168,
+    "account_scope": 2,
+    "agility_routes": 10,
+    "ambient_exchanges": 14,
+    "asset_requirements": 1343,
+    "basic_supply_counters": 11,
+    "campaign_routes": 16,
+    "care_jobs": 2,
+    "cinematic_scenes": 15,
+    "cinematic_shots": 45,
+    "classes": 7,
+    "class_abilities": 168,
+    "class_build_examples": 21,
+    "class_equipment_index": 671,
+    "class_interaction_contracts": 21,
+    "class_level_book": 700,
+    "class_point_progression": 100,
+    "class_trainers": 7,
+    "class_tree_nodes": 196,
+    "commerce_research": 2,
+    "commerce_rules": 12,
+    "companions": 9,
+    "companion_acquisition_rules": 2,
+    "crafting_paths": 818,
+    "creatures": 25,
+    "creature_attacks": 72,
+    "design_research_additions": 6,
+    "dialogue_lines": 207,
+    "dungeons": 12,
+    "dungeon_rooms": 48,
+    "dungeon_room_connections": 36,
+    "enhancements": 120,
+    "equipment_affixes": 6,
+    "existing_hud_modules": 22,
+    "existing_hud_sources": 12,
+    "existing_hud_tabs": 40,
+    "existing_roads": 35,
+    "factions": 7,
+    "faction_rewards": 35,
+    "feeder_source_manifest": 2,
+    "habitat_plan": 137,
+    "hud_aura_projection": 38,
+    "hud_item_projection": 955,
+    "hud_spell_projection": 168,
+    "islands": 31,
+    "island_connections": 30,
+    "items": 955,
+    "licenses": 3,
+    "local_contracts": 12,
+    "loot_tables": 26,
+    "main_conversations": 20,
+    "main_quests": 20,
+    "main_quest_stages": 120,
+    "main_scene_lines": 28,
+    "map_source_manifest": 5,
+    "mechanics_coverage": 129,
+    "mounts": 8,
+    "mount_acquisition_rules": 2,
+    "native_creature_names": 25,
+    "native_mount_names": 8,
+    "native_naming_rules": 6,
+    "native_resource_names": 110,
+    "npcs": 106,
+    "opening_continuity_rules": 15,
+    "opening_crafting_access": 1,
+    "opening_family_cast": 28,
+    "opening_family_roles": 4,
+    "opening_objects": 15,
+    "opening_scenes": 20,
+    "opening_side_details": 35,
+    "origins": 7,
+    "peoples": 7,
+    "placements": 45,
+    "production_budgets": 4,
+    "proposed_tree_feeders": 3,
+    "protected_design_zones": 3,
+    "quest_branches": 8,
+    "quest_interactables": 39,
+    "quest_placement_bindings": 213,
+    "rarity_rules": 6,
+    "recipes": 818,
+    "regions": 11,
+    "resource_patches": 742,
+    "settlements": 11,
+    "settlement_blocks": 96,
+    "shop_experiences": 33,
+    "side_conversations": 93,
+    "side_quests": 93,
+    "skills": 17,
+    "skill_activity_specs": 17,
+    "skill_level_book": 1700,
+    "skill_mastery_rewards": 17,
+    "skill_unlocks": 1700,
+    "skill_utility_actions": 51,
+    "source_manifest": 34,
+    "special_discoveries": 3,
+    "special_encounter_actors": 2,
+    "status_effects": 38,
+    "status_rules": 8,
+    "surface_coverage": 64,
+    "targeting_acceptance": 20,
+    "targeting_bindings": 16,
+    "targeting_references": 3,
+    "targeting_rules": 24,
+    "ui_acceptance_cases": 49,
+    "ui_commands": 45,
+    "ui_command_payloads": 45,
+    "ui_feature_routes": 129,
+    "ui_models": 26,
+    "ui_screens": 36,
+    "ui_value_types": 23,
+    "upgrade_recipes": 9,
+    "vendors": 33,
+    "vendor_stock": 992,
+    "visual_authority_updates": 3,
+    "weapon_profiles": 12,
+    "whole_design_review": 20,
+    "wilderness_bosses": 10,
+    "xp_curves": 200
+  },
+  "runtime_tests": false,
+  "playtest": false,
+  "map_collision_verified": false,
+  "meaning": "Structural validation of this design data only; not proof of completeness, fun, runtime performance or publication readiness."
+}
+Building publish_review.py
+{"review": "C:\\LocalStudio\\Docs\\review\\full-game-design\\00-START-HERE.md", "html_bytes": 1986378, "archive_bytes": 13353782, "archive_entries": 371}

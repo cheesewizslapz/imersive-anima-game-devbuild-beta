@@ -1,0 +1,2604 @@
+{
+ "about": "Alien jungle scatter rules for the hub clearing and the garage mound (Claude, outdoor_flora agent, Oct 11 2026).",
+ "coordinates": "Hub coordinates: Blender Z-up metres, origin = garage floor centre, door faces -Y. Godot (Y-up): (x, z, -y). Rotations rot_z are degrees about Blender +Z (= Godot +Y).",
+ "zones": {
+  "clearing": "within r 18 of the clearing centre (0,-26): open sandy ground, keep almost empty (pebbles, sparse grass).",
+  "clearing_edge": "r 18-26 from (0,-26): the showcase ring: flowers, ferns, boulders, alien accent trees on its outer edge.",
+  "jungle_floor": "r 26-45: under the tree ring.",
+  "deep_jungle": "r > 45: densest, darkest, mostly titans, palms and shrubs.",
+  "mound": "the earth-and-moss mound over the garage (estimated by mound_height below); top over the hangar: small plants, moss and grass only; flanks and back: mound trees.",
+  "mound_back": "behind the mound (y > 30) where it meets the jungle.",
+  "path_side": "1-3 m either side of the stone path (door (0,-13) -> clearing centre (0,-26) -> gazebo stair (-10.0,-33.5)).",
+  "path": "the path centre lines themselves (path stones only).",
+  "trail_edge": "1-3 m either side of the two trails leaving the clearing along y=-26 toward -X and +X."
+ },
+ "keep_clear": [
+  {
+   "what": "building footprint + 2 m",
+   "x": [
+    -16,
+    16
+   ],
+   "y": [
+    -15,
+    15
+   ]
+  },
+  {
+   "what": "door apron (in front of the big arched door)",
+   "x": [
+    -9,
+    9
+   ],
+   "y": [
+    -16,
+    -10
+   ]
+  },
+  {
+   "what": "trail west",
+   "from": [
+    -20,
+    -26
+   ],
+   "to": [
+    -75,
+    -26
+   ],
+   "half_width": 3.5
+  },
+  {
+   "what": "trail east",
+   "from": [
+    20,
+    -26
+   ],
+   "to": [
+    75,
+    -26
+   ],
+   "half_width": 3.5
+  },
+  {
+   "what": "path (plants keep 1.2 m from the centre line)",
+   "polyline": [
+    [
+     0,
+     -13
+    ],
+    [
+     0,
+     -26
+    ],
+    [
+     -1.1,
+     -26.5
+    ],
+    [
+     -9.956,
+     -33.467
+    ]
+   ],
+   "half_width": 1.2
+  },
+  {
+   "what": "gazebo",
+   "centre": [
+    -16.0,
+    -38.0
+   ],
+   "radius": 9.6,
+   "trees_radius": 12.5
+  }
+ ],
+ "mound_height_estimate": "z = 12.5*sqrt(1-(|x|/15)^2) over the hangar (|x|<=14), fading to 0 at |x|=34 and at y=33; 0 for y<-13. Always snap to the real mound/ground surface by raycast.",
+ "density_note": "density_per_100m2 = expected count per 100 m2 in that zone; use Poisson-disc sampling with min_spacing_m. Scale is uniform. Sink plants 0.02-0.05 m into the ground on slopes.",
+ "assets": {
+  "tree_titan_buttress_a.glb": {
+   "where": [
+    "jungle_floor",
+    "deep_jungle"
+   ],
+   "density_per_100m2": {
+    "jungle_floor": 0.1,
+    "deep_jungle": 0.22
+   },
+   "min_spacing_m": 12.0,
+   "scale": [
+    0.9,
+    1.15
+   ],
+   "rot_z": "random 0-360",
+   "notes": "The jungle wall's skyline. Keep 3 or 4 nearer the clearing edge (r 26-30) to frame views like the reference."
+  },
+  "tree_titan_buttress_b.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor",
+    "deep_jungle",
+    "mound_back"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.05,
+    "jungle_floor": 0.12,
+    "deep_jungle": 0.15,
+    "mound_back": 0.05
+   },
+   "min_spacing_m": 10.0,
+   "scale": [
+    0.85,
+    1.15
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "tree_lantern_twist_a.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor",
+    "mound"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.12,
+    "jungle_floor": 0.12,
+    "mound": 0.08
+   },
+   "min_spacing_m": 6.0,
+   "scale": [
+    0.85,
+    1.2
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Glowing pods read best at the clearing edge and on trails; react=glow_pods is tagged."
+  },
+  "tree_lantern_twist_b.glb": {
+   "where": [
+    "clearing_edge",
+    "mound",
+    "jungle_floor"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.1,
+    "mound": 0.1,
+    "jungle_floor": 0.08
+   },
+   "min_spacing_m": 5.0,
+   "scale": [
+    0.85,
+    1.2
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "tree_fan_palm_a.glb": {
+   "where": [
+    "jungle_floor",
+    "deep_jungle"
+   ],
+   "density_per_100m2": {
+    "jungle_floor": 0.12,
+    "deep_jungle": 0.15
+   },
+   "min_spacing_m": 6.0,
+   "scale": [
+    0.85,
+    1.2
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Tall palms poke above the titans' lower tier: good silhouette breakers."
+  },
+  "tree_fan_palm_b.glb": {
+   "where": [
+    "clearing_edge",
+    "mound",
+    "jungle_floor"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.08,
+    "mound": 0.15,
+    "jungle_floor": 0.08
+   },
+   "min_spacing_m": 5.0,
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "rot_z": "random 0-360",
+   "notes": "On the mound top like the reference's palms."
+  },
+  "tree_giant_mushroom_a.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.06,
+    "jungle_floor": 0.05
+   },
+   "min_spacing_m": 10.0,
+   "scale": [
+    0.85,
+    1.15
+   ],
+   "rot_z": "random 0-360",
+   "notes": "A hero accent: 2-3 visible from the clearing, not more."
+  },
+  "tree_giant_mushroom_b.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor",
+    "mound"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.06,
+    "jungle_floor": 0.06,
+    "mound": 0.05
+   },
+   "min_spacing_m": 7.0,
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "tree_tube_coral.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor",
+    "mound"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.06,
+    "jungle_floor": 0.05,
+    "mound": 0.06
+   },
+   "min_spacing_m": 6.0,
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "tree_crystal_leaf.glb": {
+   "where": [
+    "clearing_edge",
+    "mound",
+    "jungle_floor"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.06,
+    "mound": 0.08,
+    "jungle_floor": 0.04
+   },
+   "min_spacing_m": 6.0,
+   "scale": [
+    0.85,
+    1.15
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Pairs well with crystal_cluster_* and boulder_split_glow nearby."
+  },
+  "shrub_jungle_green.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor",
+    "deep_jungle",
+    "mound"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 2.0,
+    "jungle_floor": 3.0,
+    "deep_jungle": 3.5,
+    "mound": 1.0
+   },
+   "min_spacing_m": 3.0,
+   "scale": [
+    0.8,
+    1.4
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Fills the gaps between trunks so the clearing reads as walled in. Back row of the clearing edge (r 20-26)."
+  },
+  "shrub_jungle_teal.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor",
+    "deep_jungle"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 1.0,
+    "jungle_floor": 1.5,
+    "deep_jungle": 1.5
+   },
+   "min_spacing_m": 2.5,
+   "scale": [
+    0.8,
+    1.3
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "fern_giant_green.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor",
+    "deep_jungle",
+    "mound",
+    "path_side"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 4.0,
+    "jungle_floor": 3.0,
+    "deep_jungle": 2.5,
+    "mound": 2.0,
+    "path_side": 1.0
+   },
+   "min_spacing_m": 2.5,
+   "scale": [
+    0.8,
+    1.35
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "fern_giant_blue.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor",
+    "deep_jungle"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 1.5,
+    "jungle_floor": 1.5,
+    "deep_jungle": 1.5
+   },
+   "min_spacing_m": 2.5,
+   "scale": [
+    0.8,
+    1.3
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "plant_broadleaf.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor",
+    "path_side"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 2.5,
+    "jungle_floor": 2.0,
+    "path_side": 1.0
+   },
+   "min_spacing_m": 2.0,
+   "scale": [
+    0.8,
+    1.3
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "plant_broadleaf_tall.glb": {
+   "where": [
+    "jungle_floor",
+    "deep_jungle",
+    "clearing_edge"
+   ],
+   "density_per_100m2": {
+    "jungle_floor": 1.0,
+    "deep_jungle": 1.0,
+    "clearing_edge": 0.6
+   },
+   "min_spacing_m": 3.0,
+   "scale": [
+    0.85,
+    1.25
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "flower_trumpet.glb": {
+   "where": [
+    "clearing_edge",
+    "path_side",
+    "mound"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 1.5,
+    "path_side": 2.0,
+    "mound": 1.0
+   },
+   "min_spacing_m": 1.5,
+   "scale": [
+    0.8,
+    1.25
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Group 2-4 together; colour spots against the green."
+  },
+  "flower_trumpet_blue.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 1.0,
+    "jungle_floor": 0.6
+   },
+   "min_spacing_m": 1.5,
+   "scale": [
+    0.8,
+    1.25
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "flower_orb.glb": {
+   "where": [
+    "clearing_edge",
+    "path_side",
+    "mound",
+    "jungle_floor"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 1.0,
+    "path_side": 1.5,
+    "mound": 1.0,
+    "jungle_floor": 0.6
+   },
+   "min_spacing_m": 1.5,
+   "scale": [
+    0.8,
+    1.3
+   ],
+   "rot_z": "random 0-360",
+   "notes": "react=glow_orbs is tagged (walk-in bubble)."
+  },
+  "flower_spiral.glb": {
+   "where": [
+    "clearing_edge",
+    "path_side"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 1.0,
+    "path_side": 1.5
+   },
+   "min_spacing_m": 1.2,
+   "scale": [
+    0.8,
+    1.3
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "shroom_cluster_small.glb": {
+   "where": [
+    "jungle_floor",
+    "deep_jungle",
+    "clearing_edge"
+   ],
+   "density_per_100m2": {
+    "jungle_floor": 2.0,
+    "deep_jungle": 2.5,
+    "clearing_edge": 0.8
+   },
+   "min_spacing_m": 1.0,
+   "scale": [
+    0.7,
+    1.4
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Best tucked at tree feet and against roots and rocks."
+  },
+  "shroom_cluster_tall.glb": {
+   "where": [
+    "deep_jungle",
+    "jungle_floor",
+    "clearing_edge"
+   ],
+   "density_per_100m2": {
+    "deep_jungle": 0.8,
+    "jungle_floor": 0.6,
+    "clearing_edge": 0.3
+   },
+   "min_spacing_m": 2.0,
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "crystal_cluster_teal.glb": {
+   "where": [
+    "clearing_edge",
+    "mound",
+    "jungle_floor"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.4,
+    "mound": 0.5,
+    "jungle_floor": 0.2
+   },
+   "min_spacing_m": 3.0,
+   "scale": [
+    0.7,
+    1.4
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "crystal_cluster_magenta.glb": {
+   "where": [
+    "clearing_edge",
+    "mound",
+    "path_side"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.4,
+    "mound": 0.4,
+    "path_side": 0.3
+   },
+   "min_spacing_m": 2.5,
+   "scale": [
+    0.7,
+    1.4
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "grass_tuft.glb": {
+   "where": [
+    "clearing",
+    "clearing_edge",
+    "path_side",
+    "mound",
+    "jungle_floor"
+   ],
+   "density_per_100m2": {
+    "clearing": 3.0,
+    "clearing_edge": 25.0,
+    "path_side": 15.0,
+    "mound": 30.0,
+    "jungle_floor": 10.0
+   },
+   "min_spacing_m": 0.45,
+   "scale": [
+    0.7,
+    1.4
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Use AnimaPlantPatch (MultiMesh) for this one: extract its mesh from the imported GLB. Sparse in the open clearing (it is sandy)."
+  },
+  "moss_tuft.glb": {
+   "where": [
+    "mound",
+    "jungle_floor",
+    "clearing_edge"
+   ],
+   "density_per_100m2": {
+    "mound": 12.0,
+    "jungle_floor": 6.0,
+    "clearing_edge": 4.0
+   },
+   "min_spacing_m": 0.8,
+   "scale": [
+    0.7,
+    1.6
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Thick on the mound (the reference mound is a moss carpet)."
+  },
+  "curtain_hanging_moss.glb": {
+   "where": [
+    "attach: titan lower limbs (z 18-24), garage door arch top, rock ledges"
+   ],
+   "density_per_100m2": {
+    "per_titan_tree": 1.0
+   },
+   "min_spacing_m": 3.0,
+   "scale": [
+    0.7,
+    1.2
+   ],
+   "rot_z": "face the clearing",
+   "notes": "Pivot = TOP centre. Hang, don't scatter on the ground."
+  },
+  "curtain_vines.glb": {
+   "where": [
+    "attach: titan limbs, twist-tree branches, garage arch and front wall"
+   ],
+   "density_per_100m2": {
+    "per_titan_tree": 1.0
+   },
+   "min_spacing_m": 3.0,
+   "scale": [
+    0.7,
+    1.3
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Pivot = TOP centre."
+  },
+  "root_surface_long.glb": {
+   "where": [
+    "at tree feet (titan/twist), mound slopes, jungle_floor"
+   ],
+   "density_per_100m2": {
+    "per_titan_tree": 1.5,
+    "jungle_floor": 0.2,
+    "mound": 0.3
+   },
+   "min_spacing_m": 5.0,
+   "scale": [
+    0.8,
+    1.4
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Start the thick end at a trunk foot, pointing away from the trunk; on the mound, point it downhill."
+  },
+  "root_surface_knot.glb": {
+   "where": [
+    "jungle_floor",
+    "deep_jungle",
+    "mound"
+   ],
+   "density_per_100m2": {
+    "jungle_floor": 0.2,
+    "deep_jungle": 0.25,
+    "mound": 0.2
+   },
+   "min_spacing_m": 6.0,
+   "scale": [
+    0.8,
+    1.3
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "root_surface_arch.glb": {
+   "where": [
+    "mound",
+    "trail_edge"
+   ],
+   "density_per_100m2": {
+    "mound": 0.1,
+    "trail_edge": 0.3
+   },
+   "min_spacing_m": 10.0,
+   "scale": [
+    0.9,
+    1.2
+   ],
+   "rot_z": "across the trail",
+   "notes": "An arch over each trail entrance makes a nice natural gateway (walk-under height ~2.4 m at scale 1)."
+  },
+  "boulder_round.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor",
+    "path_side",
+    "mound"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.5,
+    "jungle_floor": 0.3,
+    "path_side": 0.3,
+    "mound": 0.3
+   },
+   "min_spacing_m": 1.5,
+   "scale": [
+    0.5,
+    1.5
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Boulders in groups of 2-4, half sunk; scale 0.35-1.6 covers 0.3-1.5 m."
+  },
+  "boulder_flat.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor",
+    "mound"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.4,
+    "jungle_floor": 0.3,
+    "mound": 0.3
+   },
+   "min_spacing_m": 2.0,
+   "scale": [
+    0.5,
+    1.2
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "boulder_tall.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.25,
+    "jungle_floor": 0.2
+   },
+   "min_spacing_m": 3.0,
+   "scale": [
+    0.6,
+    1.1
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "boulder_split_glow.glb": {
+   "where": [
+    "clearing_edge",
+    "mound"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.05,
+    "mound": 0.05
+   },
+   "min_spacing_m": 15.0,
+   "scale": [
+    0.8,
+    1.2
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Rare: the violet seam is a multiverse leak; 1-3 in the whole area."
+  },
+  "boulder_pebbles.glb": {
+   "where": [
+    "clearing",
+    "clearing_edge",
+    "path_side"
+   ],
+   "density_per_100m2": {
+    "clearing": 0.3,
+    "clearing_edge": 0.6,
+    "path_side": 0.6
+   },
+   "min_spacing_m": 1.0,
+   "scale": [
+    0.6,
+    1.5
+   ],
+   "rot_z": "random 0-360",
+   "notes": "The reference scatters small grey stones over the sandy clearing."
+  },
+  "boulder_small_sprout.glb": {
+   "where": [
+    "clearing_edge",
+    "path_side",
+    "mound"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.3,
+    "path_side": 0.3,
+    "mound": 0.3
+   },
+   "min_spacing_m": 1.5,
+   "scale": [
+    0.6,
+    1.4
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "rock_medium_ledges.glb": {
+   "where": [
+    "clearing_edge",
+    "jungle_floor"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.08,
+    "jungle_floor": 0.06
+   },
+   "min_spacing_m": 8.0,
+   "scale": [
+    0.85,
+    1.15
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "rock_medium_crystal.glb": {
+   "where": [
+    "clearing_edge",
+    "mound"
+   ],
+   "density_per_100m2": {
+    "clearing_edge": 0.05,
+    "mound": 0.05
+   },
+   "min_spacing_m": 10.0,
+   "scale": [
+    0.85,
+    1.15
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "rock_medium_outcrop.glb": {
+   "where": [
+    "mound",
+    "jungle_floor",
+    "clearing_edge"
+   ],
+   "density_per_100m2": {
+    "mound": 0.08,
+    "jungle_floor": 0.05,
+    "clearing_edge": 0.04
+   },
+   "min_spacing_m": 8.0,
+   "scale": [
+    0.85,
+    1.2
+   ],
+   "rot_z": "random 0-360",
+   "notes": ""
+  },
+  "path_stone_a.glb": {
+   "where": [
+    "path"
+   ],
+   "density_per_100m2": {
+    "path": "line"
+   },
+   "min_spacing_m": 0.12,
+   "scale": [
+    0.9,
+    1.15
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Lay along the path centre lines, ~1.0-1.3 m apart along the line, +-0.25 m sideways jitter, cycling a-e. Top sits at z+0.05."
+  },
+  "path_stone_b.glb": {
+   "where": [
+    "path"
+   ],
+   "density_per_100m2": {
+    "path": "line"
+   },
+   "min_spacing_m": 0.12,
+   "scale": [
+    0.9,
+    1.15
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Lay along the path centre lines, ~1.0-1.3 m apart along the line, +-0.25 m sideways jitter, cycling a-e. Top sits at z+0.05."
+  },
+  "path_stone_c.glb": {
+   "where": [
+    "path"
+   ],
+   "density_per_100m2": {
+    "path": "line"
+   },
+   "min_spacing_m": 0.12,
+   "scale": [
+    0.9,
+    1.15
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Lay along the path centre lines, ~1.0-1.3 m apart along the line, +-0.25 m sideways jitter, cycling a-e. Top sits at z+0.05."
+  },
+  "path_stone_d.glb": {
+   "where": [
+    "path"
+   ],
+   "density_per_100m2": {
+    "path": "line"
+   },
+   "min_spacing_m": 0.12,
+   "scale": [
+    0.9,
+    1.15
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Lay along the path centre lines, ~1.0-1.3 m apart along the line, +-0.25 m sideways jitter, cycling a-e. Top sits at z+0.05."
+  },
+  "path_stone_e.glb": {
+   "where": [
+    "path"
+   ],
+   "density_per_100m2": {
+    "path": "line"
+   },
+   "min_spacing_m": 0.12,
+   "scale": [
+    0.9,
+    1.15
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Lay along the path centre lines, ~1.0-1.3 m apart along the line, +-0.25 m sideways jitter, cycling a-e. Top sits at z+0.05."
+  },
+  "teaser_desert_puffcactus.glb": {
+   "where": [
+    "future biome (not the hub)"
+   ],
+   "density_per_100m2": {},
+   "min_spacing_m": 3.0,
+   "scale": [
+    0.7,
+    1.4
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Biome teaser for the alien-Earth planet."
+  },
+  "teaser_tundra_frostshrub.glb": {
+   "where": [
+    "future biome (not the hub)"
+   ],
+   "density_per_100m2": {},
+   "min_spacing_m": 3.0,
+   "scale": [
+    0.7,
+    1.4
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Biome teaser for the alien-Earth planet."
+  },
+  "teaser_shore_coral.glb": {
+   "where": [
+    "future biome (not the hub)"
+   ],
+   "density_per_100m2": {},
+   "min_spacing_m": 3.0,
+   "scale": [
+    0.7,
+    1.4
+   ],
+   "rot_z": "random 0-360",
+   "notes": "Biome teaser for the alien-Earth planet."
+  }
+ },
+ "tree_layout": {
+  "what": "Suggested explicit placement for the tall trees: ring r 26-60 around (0,-26), denser outward, plus mound flanks and behind the mound. z = estimated ground/mound height (snap it).",
+  "counts": {
+   "titan_a": 21,
+   "titan_b": 13,
+   "coral": 5,
+   "crystal": 5,
+   "palm_b": 30,
+   "shroom_a": 2,
+   "shroom_b": 10,
+   "twist_b": 19,
+   "twist_a": 15,
+   "palm_a": 28
+  },
+  "total": 148,
+  "trees": [
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     -0.47,
+     -53.85,
+     0.0
+    ],
+    "rot_z": 216.3,
+    "scale": 0.91,
+    "band": "inner"
+   },
+   {
+    "file": "tree_titan_buttress_b.glb",
+    "at": [
+     -11.82,
+     -52.57,
+     0.0
+    ],
+    "rot_z": 343.3,
+    "scale": 1.12,
+    "band": "inner"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     25.84,
+     -36.63,
+     0.0
+    ],
+    "rot_z": 215.1,
+    "scale": 1.08,
+    "band": "inner"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     30.31,
+     -20.06,
+     0.0
+    ],
+    "rot_z": 195.7,
+    "scale": 0.93,
+    "band": "inner"
+   },
+   {
+    "file": "tree_titan_buttress_b.glb",
+    "at": [
+     -40.83,
+     -42.5,
+     0.0
+    ],
+    "rot_z": 152.4,
+    "scale": 1.09,
+    "band": "mid"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     -34.59,
+     -30.0,
+     0.0
+    ],
+    "rot_z": 196.2,
+    "scale": 1.06,
+    "band": "mid"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     8.93,
+     -71.02,
+     0.0
+    ],
+    "rot_z": 195.7,
+    "scale": 0.92,
+    "band": "mid"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     -30.13,
+     -42.95,
+     0.0
+    ],
+    "rot_z": 86.3,
+    "scale": 0.92,
+    "band": "mid"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     -12.41,
+     -62.55,
+     0.0
+    ],
+    "rot_z": 140.4,
+    "scale": 0.91,
+    "band": "mid"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     39.67,
+     -14.72,
+     0.0
+    ],
+    "rot_z": 350.1,
+    "scale": 1.04,
+    "band": "mid"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     16.8,
+     -62.48,
+     0.0
+    ],
+    "rot_z": 293.6,
+    "scale": 0.91,
+    "band": "mid"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     -31.39,
+     -10.77,
+     0.0
+    ],
+    "rot_z": 35.4,
+    "scale": 1.03,
+    "band": "mid"
+   },
+   {
+    "file": "tree_titan_buttress_b.glb",
+    "at": [
+     37.54,
+     -40.75,
+     0.0
+    ],
+    "rot_z": 233.5,
+    "scale": 1.02,
+    "band": "mid"
+   },
+   {
+    "file": "tree_titan_buttress_b.glb",
+    "at": [
+     39.05,
+     -30.13,
+     0.0
+    ],
+    "rot_z": 251.9,
+    "scale": 1.01,
+    "band": "mid"
+   },
+   {
+    "file": "tree_titan_buttress_b.glb",
+    "at": [
+     -24.6,
+     -61.41,
+     0.0
+    ],
+    "rot_z": 15.9,
+    "scale": 0.93,
+    "band": "mid"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     -10.52,
+     -72.47,
+     0.0
+    ],
+    "rot_z": 272.7,
+    "scale": 0.93,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_b.glb",
+    "at": [
+     -22.85,
+     -74.96,
+     0.0
+    ],
+    "rot_z": 338.3,
+    "scale": 1.12,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     50.3,
+     -8.55,
+     0.0
+    ],
+    "rot_z": 267.9,
+    "scale": 0.95,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     49.8,
+     -21.1,
+     0.0
+    ],
+    "rot_z": 188.6,
+    "scale": 1.08,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     53.63,
+     -36.05,
+     0.0
+    ],
+    "rot_z": 17.7,
+    "scale": 0.96,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     -40.52,
+     -56.5,
+     0.0
+    ],
+    "rot_z": 83.7,
+    "scale": 0.95,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_b.glb",
+    "at": [
+     50.3,
+     -58.68,
+     0.0
+    ],
+    "rot_z": 338.1,
+    "scale": 1.08,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_b.glb",
+    "at": [
+     38.28,
+     9.19,
+     0.0
+    ],
+    "rot_z": 231.9,
+    "scale": 0.94,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     -51.64,
+     3.44,
+     0.0
+    ],
+    "rot_z": 36.2,
+    "scale": 1.08,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     -49.53,
+     -8.15,
+     0.0
+    ],
+    "rot_z": 28.4,
+    "scale": 0.92,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     36.27,
+     -72.53,
+     0.0
+    ],
+    "rot_z": 321.5,
+    "scale": 1.01,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_b.glb",
+    "at": [
+     -52.26,
+     -52.01,
+     0.0
+    ],
+    "rot_z": 203.7,
+    "scale": 0.9,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     -29.87,
+     22.25,
+     0.0
+    ],
+    "rot_z": 9.8,
+    "scale": 1.09,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     -36.66,
+     14.61,
+     0.0
+    ],
+    "rot_z": 332.7,
+    "scale": 1.03,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_b.glb",
+    "at": [
+     20.66,
+     -75.86,
+     0.0
+    ],
+    "rot_z": 100.9,
+    "scale": 1.0,
+    "band": "outer"
+   },
+   {
+    "file": "tree_titan_buttress_a.glb",
+    "at": [
+     34.72,
+     -61.5,
+     0.0
+    ],
+    "rot_z": 244.5,
+    "scale": 0.91,
+    "band": "outer"
+   },
+   {
+    "file": "tree_tube_coral.glb",
+    "at": [
+     30.65,
+     -29.74,
+     0.0
+    ],
+    "rot_z": 42.9,
+    "scale": 1.07,
+    "band": "inner"
+   },
+   {
+    "file": "tree_crystal_leaf.glb",
+    "at": [
+     25.52,
+     -13.06,
+     0.0
+    ],
+    "rot_z": 235.2,
+    "scale": 0.97,
+    "band": "inner"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     12.52,
+     -50.96,
+     0.0
+    ],
+    "rot_z": 76.6,
+    "scale": 1.1,
+    "band": "inner"
+   },
+   {
+    "file": "tree_giant_mushroom_a.glb",
+    "at": [
+     -27.2,
+     -17.93,
+     0.0
+    ],
+    "rot_z": 2.1,
+    "scale": 1.01,
+    "band": "inner"
+   },
+   {
+    "file": "tree_crystal_leaf.glb",
+    "at": [
+     8.56,
+     -53.83,
+     0.0
+    ],
+    "rot_z": 102.8,
+    "scale": 0.95,
+    "band": "inner"
+   },
+   {
+    "file": "tree_giant_mushroom_b.glb",
+    "at": [
+     18.3,
+     -46.49,
+     0.0
+    ],
+    "rot_z": 52.1,
+    "scale": 0.9,
+    "band": "inner"
+   },
+   {
+    "file": "tree_crystal_leaf.glb",
+    "at": [
+     -26.11,
+     -36.35,
+     0.0
+    ],
+    "rot_z": 278.4,
+    "scale": 1.01,
+    "band": "inner"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     -18.61,
+     -52.39,
+     0.0
+    ],
+    "rot_z": 104.3,
+    "scale": 1.02,
+    "band": "inner"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -31.99,
+     -21.02,
+     0.0
+    ],
+    "rot_z": 179.3,
+    "scale": 0.99,
+    "band": "inner"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     -26.3,
+     -30.54,
+     0.0
+    ],
+    "rot_z": 69.8,
+    "scale": 0.92,
+    "band": "inner"
+   },
+   {
+    "file": "tree_giant_mushroom_a.glb",
+    "at": [
+     -20.97,
+     -42.92,
+     0.0
+    ],
+    "rot_z": 181.7,
+    "scale": 0.97,
+    "band": "inner"
+   },
+   {
+    "file": "tree_tube_coral.glb",
+    "at": [
+     -22.84,
+     -50.07,
+     0.0
+    ],
+    "rot_z": 314.3,
+    "scale": 0.96,
+    "band": "inner"
+   },
+   {
+    "file": "tree_tube_coral.glb",
+    "at": [
+     23.43,
+     -49.18,
+     0.0
+    ],
+    "rot_z": 228.1,
+    "scale": 1.05,
+    "band": "inner"
+   },
+   {
+    "file": "tree_giant_mushroom_b.glb",
+    "at": [
+     5.04,
+     -59.11,
+     0.0
+    ],
+    "rot_z": 43.6,
+    "scale": 1.04,
+    "band": "inner"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     16.72,
+     -51.88,
+     0.0
+    ],
+    "rot_z": 81.9,
+    "scale": 0.98,
+    "band": "inner"
+   },
+   {
+    "file": "tree_giant_mushroom_b.glb",
+    "at": [
+     26.72,
+     -44.8,
+     0.0
+    ],
+    "rot_z": 300.0,
+    "scale": 1.1,
+    "band": "inner"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     -16.12,
+     -48.12,
+     0.0
+    ],
+    "rot_z": 226.5,
+    "scale": 1.04,
+    "band": "inner"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     -54.89,
+     -40.56,
+     0.0
+    ],
+    "rot_z": 321.5,
+    "scale": 0.95,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -52.11,
+     -16.74,
+     0.0
+    ],
+    "rot_z": 342.5,
+    "scale": 1.08,
+    "band": "outer"
+   },
+   {
+    "file": "tree_giant_mushroom_b.glb",
+    "at": [
+     -5.32,
+     -65.27,
+     0.0
+    ],
+    "rot_z": 209.2,
+    "scale": 0.97,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -56.21,
+     -7.44,
+     0.0
+    ],
+    "rot_z": 350.7,
+    "scale": 1.0,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     24.78,
+     -80.62,
+     0.0
+    ],
+    "rot_z": 94.4,
+    "scale": 0.99,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     41.69,
+     0.72,
+     0.0
+    ],
+    "rot_z": 100.8,
+    "scale": 0.92,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     43.18,
+     15.3,
+     0.0
+    ],
+    "rot_z": 304.5,
+    "scale": 0.99,
+    "band": "outer"
+   },
+   {
+    "file": "tree_giant_mushroom_b.glb",
+    "at": [
+     -38.37,
+     -13.59,
+     0.0
+    ],
+    "rot_z": 64.9,
+    "scale": 0.93,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     35.48,
+     -0.93,
+     0.0
+    ],
+    "rot_z": 140.6,
+    "scale": 0.97,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -43.32,
+     12.94,
+     0.0
+    ],
+    "rot_z": 228.5,
+    "scale": 1.09,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -33.64,
+     -73.49,
+     0.0
+    ],
+    "rot_z": 198.0,
+    "scale": 0.96,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -27.2,
+     -56.34,
+     0.0
+    ],
+    "rot_z": 136.4,
+    "scale": 1.02,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     50.81,
+     0.66,
+     0.0
+    ],
+    "rot_z": 6.2,
+    "scale": 1.09,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     43.54,
+     -63.02,
+     0.0
+    ],
+    "rot_z": 117.7,
+    "scale": 1.04,
+    "band": "outer"
+   },
+   {
+    "file": "tree_giant_mushroom_b.glb",
+    "at": [
+     -44.99,
+     -19.08,
+     0.0
+    ],
+    "rot_z": 215.6,
+    "scale": 1.0,
+    "band": "mid"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     -53.5,
+     -34.81,
+     0.0
+    ],
+    "rot_z": 230.4,
+    "scale": 0.99,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     20.12,
+     -69.62,
+     0.0
+    ],
+    "rot_z": 58.3,
+    "scale": 1.01,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     -45.44,
+     -38.05,
+     0.0
+    ],
+    "rot_z": 261.2,
+    "scale": 1.05,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     10.79,
+     -78.34,
+     0.0
+    ],
+    "rot_z": 8.6,
+    "scale": 1.05,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     14.01,
+     -84.13,
+     0.0
+    ],
+    "rot_z": 32.0,
+    "scale": 1.01,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     -42.12,
+     -4.28,
+     0.0
+    ],
+    "rot_z": 94.8,
+    "scale": 1.02,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     30.29,
+     23.72,
+     0.0
+    ],
+    "rot_z": 307.9,
+    "scale": 0.98,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     -58.98,
+     -34.34,
+     0.0
+    ],
+    "rot_z": 339.8,
+    "scale": 0.96,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     -31.68,
+     -53.35,
+     0.0
+    ],
+    "rot_z": 272.2,
+    "scale": 1.01,
+    "band": "mid"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     38.97,
+     -3.71,
+     0.0
+    ],
+    "rot_z": 131.7,
+    "scale": 0.91,
+    "band": "mid"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     19.29,
+     30.46,
+     0.0
+    ],
+    "rot_z": 266.0,
+    "scale": 0.98,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     38.42,
+     -22.26,
+     0.0
+    ],
+    "rot_z": 352.3,
+    "scale": 0.95,
+    "band": "mid"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     48.72,
+     -41.32,
+     0.0
+    ],
+    "rot_z": 99.1,
+    "scale": 0.98,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     -34.4,
+     -0.1,
+     0.0
+    ],
+    "rot_z": 105.5,
+    "scale": 1.09,
+    "band": "mid"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     9.6,
+     32.13,
+     0.0
+    ],
+    "rot_z": 325.0,
+    "scale": 0.98,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     55.03,
+     -49.4,
+     0.0
+    ],
+    "rot_z": 266.8,
+    "scale": 0.95,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     27.19,
+     -61.54,
+     0.0
+    ],
+    "rot_z": 28.4,
+    "scale": 1.09,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     44.28,
+     -50.58,
+     0.0
+    ],
+    "rot_z": 152.4,
+    "scale": 0.92,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     36.5,
+     -49.02,
+     0.0
+    ],
+    "rot_z": 289.5,
+    "scale": 1.11,
+    "band": "mid"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     -42.97,
+     -65.21,
+     0.0
+    ],
+    "rot_z": 261.3,
+    "scale": 0.92,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     34.49,
+     -8.62,
+     0.0
+    ],
+    "rot_z": 92.2,
+    "scale": 0.94,
+    "band": "mid"
+   },
+   {
+    "file": "tree_crystal_leaf.glb",
+    "at": [
+     -38.18,
+     -19.99,
+     0.0
+    ],
+    "rot_z": 349.0,
+    "scale": 1.0,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     26.74,
+     -66.9,
+     0.0
+    ],
+    "rot_z": 165.5,
+    "scale": 0.99,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     0.75,
+     33.06,
+     0.0
+    ],
+    "rot_z": 118.0,
+    "scale": 1.05,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     56.4,
+     -45.8,
+     0.0
+    ],
+    "rot_z": 55.6,
+    "scale": 0.98,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     59.53,
+     -19.47,
+     0.0
+    ],
+    "rot_z": 296.7,
+    "scale": 1.04,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -47.6,
+     -46.22,
+     0.0
+    ],
+    "rot_z": 280.9,
+    "scale": 0.97,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     4.88,
+     -65.32,
+     0.0
+    ],
+    "rot_z": 118.6,
+    "scale": 1.07,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     26.56,
+     -54.62,
+     0.0
+    ],
+    "rot_z": 97.6,
+    "scale": 1.06,
+    "band": "mid"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     3.39,
+     -82.75,
+     0.0
+    ],
+    "rot_z": 255.1,
+    "scale": 1.11,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     43.16,
+     -36.89,
+     0.0
+    ],
+    "rot_z": 334.2,
+    "scale": 1.09,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -31.89,
+     -59.37,
+     0.0
+    ],
+    "rot_z": 269.0,
+    "scale": 1.08,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -55.69,
+     -46.19,
+     0.0
+    ],
+    "rot_z": 103.4,
+    "scale": 0.93,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     1.74,
+     -70.83,
+     0.0
+    ],
+    "rot_z": 328.8,
+    "scale": 1.05,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     44.42,
+     -45.13,
+     0.0
+    ],
+    "rot_z": 121.8,
+    "scale": 0.91,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     -47.48,
+     10.61,
+     0.0
+    ],
+    "rot_z": 40.3,
+    "scale": 1.05,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -40.2,
+     -48.64,
+     0.0
+    ],
+    "rot_z": 353.0,
+    "scale": 1.12,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -37.92,
+     -71.32,
+     0.0
+    ],
+    "rot_z": 109.1,
+    "scale": 0.97,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     -10.76,
+     -83.98,
+     0.0
+    ],
+    "rot_z": 160.0,
+    "scale": 0.94,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -28.23,
+     -71.67,
+     0.0
+    ],
+    "rot_z": 80.4,
+    "scale": 0.99,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -42.89,
+     0.33,
+     0.0
+    ],
+    "rot_z": 204.7,
+    "scale": 1.1,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     -18.39,
+     -80.71,
+     0.0
+    ],
+    "rot_z": 82.4,
+    "scale": 0.99,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -3.95,
+     -59.53,
+     0.0
+    ],
+    "rot_z": 317.6,
+    "scale": 1.07,
+    "band": "inner"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     -37.02,
+     -4.69,
+     0.0
+    ],
+    "rot_z": 54.6,
+    "scale": 1.11,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -0.42,
+     -78.39,
+     0.0
+    ],
+    "rot_z": 282.5,
+    "scale": 0.94,
+    "band": "outer"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     34.68,
+     22.67,
+     0.0
+    ],
+    "rot_z": 320.7,
+    "scale": 1.08,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     57.78,
+     -12.72,
+     0.0
+    ],
+    "rot_z": 194.3,
+    "scale": 0.94,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -58.87,
+     -16.67,
+     0.0
+    ],
+    "rot_z": 210.4,
+    "scale": 1.1,
+    "band": "outer"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -32.49,
+     4.27,
+     0.0
+    ],
+    "rot_z": 233.9,
+    "scale": 0.91,
+    "band": "mid"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     31.79,
+     5.21,
+     0.0
+    ],
+    "rot_z": 37.0,
+    "scale": 0.92,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     31.5,
+     -42.17,
+     0.0
+    ],
+    "rot_z": 157.8,
+    "scale": 0.94,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -35.86,
+     -46.92,
+     0.0
+    ],
+    "rot_z": 289.8,
+    "scale": 0.91,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -44.76,
+     -30.7,
+     0.0
+    ],
+    "rot_z": 200.3,
+    "scale": 0.93,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     44.93,
+     -32.2,
+     0.0
+    ],
+    "rot_z": 67.9,
+    "scale": 1.0,
+    "band": "mid"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     13.92,
+     -56.58,
+     0.0
+    ],
+    "rot_z": 294.0,
+    "scale": 1.07,
+    "band": "inner"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -32.09,
+     -36.11,
+     0.0
+    ],
+    "rot_z": 181.9,
+    "scale": 0.98,
+    "band": "inner"
+   },
+   {
+    "file": "tree_tube_coral.glb",
+    "at": [
+     31.3,
+     -12.81,
+     0.0
+    ],
+    "rot_z": 338.4,
+    "scale": 0.91,
+    "band": "inner"
+   },
+   {
+    "file": "tree_crystal_leaf.glb",
+    "at": [
+     -13.98,
+     22.71,
+     2.34
+    ],
+    "rot_z": 21.9,
+    "scale": 1.01,
+    "band": "mound"
+   },
+   {
+    "file": "tree_titan_buttress_b.glb",
+    "at": [
+     -23.5,
+     30.52,
+     0.29
+    ],
+    "rot_z": 136.5,
+    "scale": 1.02,
+    "band": "mound_back"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -23.59,
+     -3.63,
+     2.33
+    ],
+    "rot_z": 138.9,
+    "scale": 1.09,
+    "band": "mound"
+   },
+   {
+    "file": "tree_giant_mushroom_b.glb",
+    "at": [
+     1.0,
+     20.88,
+     7.56
+    ],
+    "rot_z": 228.0,
+    "scale": 1.04,
+    "band": "mound"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     28.03,
+     7.71,
+     1.34
+    ],
+    "rot_z": 276.2,
+    "scale": 1.06,
+    "band": "mound"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -9.39,
+     31.37,
+     0.79
+    ],
+    "rot_z": 352.6,
+    "scale": 1.08,
+    "band": "mound"
+   },
+   {
+    "file": "tree_giant_mushroom_b.glb",
+    "at": [
+     20.07,
+     13.05,
+     3.12
+    ],
+    "rot_z": 259.4,
+    "scale": 0.97,
+    "band": "mound"
+   },
+   {
+    "file": "tree_giant_mushroom_b.glb",
+    "at": [
+     -21.82,
+     14.28,
+     2.56
+    ],
+    "rot_z": 140.5,
+    "scale": 0.93,
+    "band": "mound"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -31.14,
+     35.81,
+     0.0
+    ],
+    "rot_z": 228.1,
+    "scale": 0.92,
+    "band": "mound_back"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     19.13,
+     19.38,
+     2.27
+    ],
+    "rot_z": 20.6,
+    "scale": 1.09,
+    "band": "mound"
+   },
+   {
+    "file": "tree_titan_buttress_b.glb",
+    "at": [
+     28.66,
+     31.84,
+     0.07
+    ],
+    "rot_z": 131.3,
+    "scale": 0.94,
+    "band": "mound_back"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -20.55,
+     38.2,
+     0.0
+    ],
+    "rot_z": 36.0,
+    "scale": 0.99,
+    "band": "mound_back"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     22.18,
+     -1.15,
+     2.65
+    ],
+    "rot_z": 146.4,
+    "scale": 0.89,
+    "band": "mound"
+   },
+   {
+    "file": "tree_giant_mushroom_b.glb",
+    "at": [
+     8.94,
+     23.92,
+     4.55
+    ],
+    "rot_z": 10.4,
+    "scale": 0.98,
+    "band": "mound"
+   },
+   {
+    "file": "tree_tube_coral.glb",
+    "at": [
+     27.52,
+     13.77,
+     1.4
+    ],
+    "rot_z": 25.1,
+    "scale": 0.95,
+    "band": "mound"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -17.03,
+     3.09,
+     3.81
+    ],
+    "rot_z": 75.6,
+    "scale": 0.92,
+    "band": "mound"
+   },
+   {
+    "file": "tree_lantern_twist_a.glb",
+    "at": [
+     16.67,
+     39.59,
+     0.0
+    ],
+    "rot_z": 322.2,
+    "scale": 1.06,
+    "band": "mound_back"
+   },
+   {
+    "file": "tree_titan_buttress_b.glb",
+    "at": [
+     -11.13,
+     36.83,
+     0.0
+    ],
+    "rot_z": 199.4,
+    "scale": 1.05,
+    "band": "mound_back"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -8.2,
+     20.17,
+     6.72
+    ],
+    "rot_z": 312.5,
+    "scale": 0.87,
+    "band": "mound"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -18.32,
+     -6.58,
+     3.52
+    ],
+    "rot_z": 89.5,
+    "scale": 0.94,
+    "band": "mound"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     17.38,
+     24.53,
+     1.58
+    ],
+    "rot_z": 173.5,
+    "scale": 0.99,
+    "band": "mound"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     28.52,
+     0.23,
+     1.23
+    ],
+    "rot_z": 339.9,
+    "scale": 0.97,
+    "band": "mound"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -10.07,
+     16.12,
+     7.82
+    ],
+    "rot_z": 351.9,
+    "scale": 1.02,
+    "band": "mound"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     24.48,
+     36.16,
+     0.0
+    ],
+    "rot_z": 75.5,
+    "scale": 0.98,
+    "band": "mound_back"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     3.56,
+     29.65,
+     2.03
+    ],
+    "rot_z": 138.6,
+    "scale": 1.03,
+    "band": "mound"
+   },
+   {
+    "file": "tree_fan_palm_b.glb",
+    "at": [
+     -28.57,
+     12.76,
+     1.22
+    ],
+    "rot_z": 84.7,
+    "scale": 0.91,
+    "band": "mound"
+   },
+   {
+    "file": "tree_lantern_twist_b.glb",
+    "at": [
+     27.84,
+     -7.36,
+     1.38
+    ],
+    "rot_z": 296.2,
+    "scale": 0.88,
+    "band": "mound"
+   },
+   {
+    "file": "tree_fan_palm_a.glb",
+    "at": [
+     -1.84,
+     37.47,
+     0.0
+    ],
+    "rot_z": 91.3,
+    "scale": 0.96,
+    "band": "mound_back"
+   }
+  ]
+ }
+}

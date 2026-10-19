@@ -1,0 +1,96 @@
+{
+ "about": "HUD look tokens (hud-build, Oct 14, 2026). The ONE place for the HUD's colours, border width, corner radius, ornament size and text sizes. themes/hud_theme.gd turns this file into the HUD's Theme; no HUD script sets a colour of its own. Colours are #RRGGBB or #RRGGBBAA. Swap this file (or one value) to reskin the whole HUD. Oct 14 evening: reskinned to void glass (frame_style \"void\"); the gold look is kept in theme_tokens_ornate_gold.json (copy it over this file, or set frame_style to \"ornate\", to go back). Colour names like border_gold are kept so no widget changes: in the void look border_gold is the main rim, border_gold_bright the inner highlight, ornament the outer glow.",
+ "version": 1,
+ "style_name": "void glass (Tyler, Oct 14: round edges, darker and calmer colours, galaxy inside)",
+ "colors": {
+  "panel_bg": "#07050ef4",
+  "panel_bg_light": "#110d20f6",
+  "panel_inner": "#05040af2",
+  "border_gold": "#5a4aa0",
+  "border_gold_bright": "#8fd0e066",
+  "border_dark": "#07050f",
+  "ornament": "#6a4cff38",
+  "text": "#d9def0",
+  "text_dim": "#8c90aa",
+  "title_gold": "#b8c4f5",
+  "key_label": "#c9cfe6",
+  "health": "#3aa57a",
+  "health_low": "#c0524c",
+  "health_alt": "#3fb8b0",
+  "mana": "#4a68c8",
+  "energy": "#c0a548",
+  "rage": "#b0443a",
+  "xp": "#7656c8",
+  "xp_rested": "#4a68c855",
+  "cast": "#b89a52",
+  "cast_fail": "#a83a3a",
+  "bar_back": "#05040af0",
+  "hostile": "#d0584c",
+  "friendly": "#58b878",
+  "neutral": "#cdb456",
+  "cooldown_veil": "#000000b8",
+  "gcd_veil": "#0000008c",
+  "out_of_range": "#ff3a2a80",
+  "no_resource": "#3058ff70",
+  "proc_glow": "#9fe0ff",
+  "error_text": "#e86a5a",
+  "chat_say": "#dde0ea",
+  "chat_system": "#b8c4f5",
+  "chat_combat": "#d4a080",
+  "chat_whisper": "#c890d8",
+  "chat_party": "#88a8e8",
+  "map_ring": "#5a4aa0",
+  "dim_overlay": "#00000080",
+  "edit_outline": "#4ad8ff",
+  "edit_outline_hot": "#ffe27a"
+ },
+ "rarity": [
+  {
+   "name": "Worn",
+   "color": "#8e8a80"
+  },
+  {
+   "name": "Common",
+   "color": "#f0ece0"
+  },
+  {
+   "name": "Fine",
+   "color": "#58d68c"
+  },
+  {
+   "name": "Rare",
+   "color": "#4aa6ff"
+  },
+  {
+   "name": "Mythic",
+   "color": "#c46cff"
+  },
+  {
+   "name": "Ascendant",
+   "color": "#ffb347"
+  }
+ ],
+ "border_width": 2,
+ "corner_radius": 12,
+ "ornament_px": 7,
+ "slot_px": 52,
+ "slot_small_px": 34,
+ "bar_height": 16,
+ "font_sizes": {
+  "title": 18,
+  "body": 15,
+  "small": 12,
+  "number": 13,
+  "big": 22,
+  "key": 12
+ },
+ "gcd_seconds": 1.2,
+ "health_style": "green",
+ "health_styles": {
+  "green": "health",
+  "palette": "health_alt"
+ },
+ "frame_style": "void",
+ "glow_px": 6,
+ "sheen": 0.03
+}

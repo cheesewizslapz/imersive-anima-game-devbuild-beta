@@ -1,0 +1,121 @@
+{
+  "authorship": "Original geometry authored locally from mathematical growth paths; no scanned mesh input.",
+  "design_source": "native_resource_names.json NAME_M_WOODCUTTING_01: pale segmented trunk, broad layered fans.",
+  "parts": {
+    "Thaelun_Native_Bark": 82148,
+    "Thaelun_Native_Fans": 55944
+  },
+  "base_pivot": [
+    0,
+    0,
+    0
+  ],
+  "scope": "One isolated native-tree specimen; do not mass replace approved composition without review.",
+  "accepted": false,
+  "mesh_validation_repairs": {
+    "Thaelun_Native_Bark": true,
+    "Thaelun_Native_Fans": false
+  },
+  "canopy_refinement": {
+    "scaffold_limbs": [
+      {
+        "height": 8.635433860516848,
+        "reach": 5.134257738417174,
+        "fan_count": 8,
+        "inner_fan_count": 3
+      },
+      {
+        "height": 9.82497906478077,
+        "reach": 6.476485921657761,
+        "fan_count": 7,
+        "inner_fan_count": 3
+      },
+      {
+        "height": 11.293334962070803,
+        "reach": 4.473079988478076,
+        "fan_count": 4,
+        "inner_fan_count": 3
+      },
+      {
+        "height": 12.040661173855456,
+        "reach": 4.295324412520168,
+        "fan_count": 4,
+        "inner_fan_count": 3
+      },
+      {
+        "height": 12.187281911885533,
+        "reach": 5.071786042941507,
+        "fan_count": 2,
+        "inner_fan_count": 2
+      },
+      {
+        "height": 13.461181456198915,
+        "reach": 4.329263162336798,
+        "fan_count": 7,
+        "inner_fan_count": 3
+      },
+      {
+        "height": 14.531610207756916,
+        "reach": 5.363655632771134,
+        "fan_count": 4,
+        "inner_fan_count": 2
+      },
+      {
+        "height": 14.876628470800586,
+        "reach": 4.016376743408158,
+        "fan_count": 2,
+        "inner_fan_count": 2
+      },
+      {
+        "height": 15.823395380079994,
+        "reach": 5.114795057742484,
+        "fan_count": 3,
+        "inner_fan_count": 3
+      },
+      {
+        "height": 16.189530589850317,
+        "reach": 5.147308696487062,
+        "fan_count": 5,
+        "inner_fan_count": 2
+      },
+      {
+        "height": 17.34818720328793,
+        "reach": 3.3296133583963363,
+        "fan_count": 7,
+        "inner_fan_count": 2
+      },
+      {
+        "height": 17.155995502499188,
+        "reach": 5.112843264543208,
+        "fan_count": 5,
+        "inner_fan_count": 3
+      },
+      {
+        "height": 18.609897437511762,
+        "reach": 4.399465209483209,
+        "fan_count": 6,
+        "inner_fan_count": 2
+      },
+      {
+        "height": 19.274334033947298,
+        "reach": 3.748982464374859,
+        "fan_count": 5,
+        "inner_fan_count": 3
+      },
+      {
+        "height": 19.753143566517576,
+        "reach": 4.2048157503689945,
+        "fan_count": 4,
+        "inner_fan_count": 2
+      }
+    ],
+    "fan_count": 111,
+    "method": "Uneven scaffold heights/reaches, forked twigs and varied primary fans, plus smaller attached inner fans to bridge crown gaps"
+  },
+  "surface_refinement": [
+    "shallow geometric bark relief",
+    "asymmetric and lightly damaged fan edges",
+    "NativeLeafTint COLOR_0 age/edge variation",
+    "runtime pale triplanar bark detail from existing Poly Haven CC0 bark_brown_02 maps"
+  ]
+}

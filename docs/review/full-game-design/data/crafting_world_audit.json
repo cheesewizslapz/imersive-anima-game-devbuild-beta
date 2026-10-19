@@ -1,0 +1,280 @@
+{
+  "items": 955,
+  "recipes": 818,
+  "skills": 17,
+  "resource_patches": 742,
+  "invalid_recipe_references": [],
+  "recipe_dependency_cycles": [],
+  "recipes_by_skill": {
+    "SK04": 10,
+    "SK09": 10,
+    "SK02": 10,
+    "SK11": 10,
+    "SK05": 638,
+    "SK06": 50,
+    "SK15": 10,
+    "SK17": 10,
+    "SK07": 50,
+    "SK12": 10,
+    "SK14": 10
+  },
+  "recipes_by_station": {
+    "forge": 10,
+    "kiln": 10,
+    "hearth": 10,
+    "alembic": 10,
+    "bench": 648,
+    "inscription table": 50,
+    "flow workstation": 10,
+    "animal shelter": 10,
+    "lapidary wheel": 50,
+    "cultivated bed": 10
+  },
+  "category_coverage": {
+    "fish": {
+      "without_recipe": 10
+    },
+    "meal": {
+      "with_recipe": 10
+    },
+    "ore": {
+      "without_recipe": 10
+    },
+    "metal": {
+      "with_recipe": 10
+    },
+    "assembly": {
+      "with_recipe": 10
+    },
+    "rune": {
+      "with_recipe": 10
+    },
+    "gem": {
+      "with_recipe": 10
+    },
+    "timber": {
+      "without_recipe": 10
+    },
+    "fuel": {
+      "with_recipe": 10
+    },
+    "herb": {
+      "without_recipe": 10
+    },
+    "brew": {
+      "with_recipe": 10
+    },
+    "produce": {
+      "with_recipe": 10
+    },
+    "hide": {
+      "without_recipe": 10
+    },
+    "relic": {
+      "without_recipe": 10
+    },
+    "conductor": {
+      "with_recipe": 10
+    },
+    "care kit": {
+      "with_recipe": 10
+    },
+    "rough gem": {
+      "without_recipe": 10
+    },
+    "seed": {
+      "without_recipe": 10
+    },
+    "weapon": {
+      "with_recipe": 132
+    },
+    "armor": {
+      "with_recipe": 66
+    },
+    "building": {
+      "with_recipe": 240
+    },
+    "enhancement": {
+      "with_recipe": 120
+    },
+    "tool": {
+      "with_recipe": 120
+    },
+    "upgrade component": {
+      "without_recipe": 10
+    },
+    "boss claim": {
+      "without_recipe": 10
+    },
+    "trinket": {
+      "with_recipe": 10
+    },
+    "mount": {
+      "without_recipe": 8
+    },
+    "personal quest object": {
+      "without_recipe": 1
+    },
+    "living utility item": {
+      "without_recipe": 1
+    },
+    "fiber": {
+      "without_recipe": 10
+    },
+    "cloth": {
+      "with_recipe": 10
+    },
+    "leather": {
+      "with_recipe": 10
+    },
+    "special ammunition": {
+      "with_recipe": 10
+    },
+    "cosmetic certificate": {
+      "without_recipe": 17
+    }
+  },
+  "field_material_bands": {
+    "Fishing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "Foraging": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "Hunting": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "Mining": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "Relic Recovery": [
+      1,
+      9,
+      10
+    ],
+    "Woodcutting": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "missing_explicit_patch_fields": {
+    "output_item_id": 742,
+    "gathering_skill": 742,
+    "minimum_skill_level": 742,
+    "tool_rule": 742,
+    "yield": 742,
+    "renewal": 742,
+    "ownership": 742,
+    "exact_transform_status": 742
+  },
+  "southern_patch_candidates": 119,
+  "source_manifest": [
+    {
+      "name": "skills",
+      "sha256": "bda7a998ec7a6669bcb49d6fb7bd99d36b02260002cf3adcf34ef87c5ac61207"
+    },
+    {
+      "name": "items",
+      "sha256": "16f5f57841d40eb025a34dbb0ca6e91a9c4fe856e94b92fbdeadbd0750cabec9"
+    },
+    {
+      "name": "recipes",
+      "sha256": "77f0e489ccffa00d19141a3e544d6f1ae71891df3d5481dae6048ff34b60e943"
+    },
+    {
+      "name": "crafting_paths",
+      "sha256": "e493d3fb083b0e2272b245283c924dd81bea57884118efe1e080013c050b457c"
+    },
+    {
+      "name": "resource_patches",
+      "sha256": "6327b8aad16bb627dd2cc364ee5a2648c1245b569998508eb6ebbb276d7dea89"
+    },
+    {
+      "name": "surface_coverage",
+      "sha256": "3bc7b2b0c283dcc4b5e0dfd0e31cb4a5bbb1116c31999700c1df90a7fae48b12"
+    },
+    {
+      "name": "regions",
+      "sha256": "1aa32128fdb4adaa5644182dfc45b977db4db99f8a16b9965af802f772d970ff"
+    },
+    {
+      "name": "placements",
+      "sha256": "587ab96daacf59a4d1ac5e7d842dc6b267c99bb7cf18ad2f2e97a980eee75638"
+    },
+    {
+      "name": "dungeons",
+      "sha256": "6ece343c87b45256e5d2b85634315754e76ea311d74a04f9905b8c1b32f86440"
+    },
+    {
+      "name": "main_quests",
+      "sha256": "61d885d196cc309bc14c37e90923231e2400e4d03d8d73a4087300e99d9fc9aa"
+    },
+    {
+      "name": "side_quests",
+      "sha256": "08996432133278bf72110f5207b9e83c370fc2811480cf4cf8a0b257a5544e3a"
+    },
+    {
+      "name": "creatures",
+      "sha256": "1b3c6a23192e74ae6b76ae2c76df18d1ebb70d1300631247d1bd05281f3be0ba"
+    },
+    {
+      "name": "npcs",
+      "sha256": "2668d1be0d86e83e941f772bb10ff52d385018e0b32f4baef93f0cc58016c627"
+    },
+    {
+      "name": "agility_routes",
+      "sha256": "1b8e35df0682d58ed263948a875092dc61793f7e80322be8b45d85612f249a32"
+    },
+    {
+      "name": "care_jobs",
+      "sha256": "4404843695e0cb7436b5da59e7e46e59df2f3eaed38888e2d31c1528a21d92e2"
+    },
+    {
+      "name": "native_resource_names",
+      "sha256": "8457b8b81a4c604e4be088754199506b1db46b0da1db3dc057d18fa9ca002ee0"
+    }
+  ]
+}

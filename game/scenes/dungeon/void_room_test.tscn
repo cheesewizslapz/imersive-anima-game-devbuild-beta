@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/regions/region_shell.tscn" id="1_shell"]
+[ext_resource type="Script" path="res://scripts/dungeon/void_room.gd" id="2_room"]
+
+[node name="VoidRoomTest" instance=ExtResource("1_shell")]
+script = ExtResource("2_room")
+region_id = "voidroom"
+own_environment = false
+has_map = false
+metadata/region_id = "voidroom"
+metadata/about = "The void hall (voidroom, Oct 12, 2026): a boss-room-sized hall of void glass around a stone fight floor. Built by scripts/dungeon/void_room.gd on the region shell. Runs alone (F6) and through the glass door in the hub."

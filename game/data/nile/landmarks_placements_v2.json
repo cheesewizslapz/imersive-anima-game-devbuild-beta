@@ -1,0 +1,2212 @@
+{
+ "about": "Nile landmarks placements (Godot world coords: x east, y up, z south; world origin = main plaza). rot_y = Godot rotation.y in degrees; a piece's front (Blender -Y) faces +Z at rot_y 0. 'far' = the piece's far version for distant views. y sampled from region_height_4096.r16.",
+ "count": 182,
+ "placements": [
+  {
+   "file": "tomb_great.glb",
+   "at": [
+    -1215.64,
+    38.0,
+    -177.2
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "the great tomb (teal cap), on the processional axis; faces the gate and the city",
+   "far": "tomb_great_far.glb",
+   "id": "great"
+  },
+  {
+   "file": "mortuary_temple_teal.glb",
+   "at": [
+    -1109.68,
+    38.0,
+    -162.31
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "mortuary temple: walk-through court in front of its tomb; front gate faces east, back door faces the tomb",
+   "far": "mortuary_temple_far.glb",
+   "id": "temple_great"
+  },
+  {
+   "file": "tomb_big_a.glb",
+   "at": [
+    -1153.31,
+    38.0,
+    -318.91
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "violet big tomb, north; faces east",
+   "far": "tomb_big_a_far.glb",
+   "id": "big_a"
+  },
+  {
+   "file": "mortuary_temple_violet.glb",
+   "at": [
+    -1069.14,
+    38.0,
+    -307.08
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "mortuary temple: walk-through court in front of its tomb; front gate faces east, back door faces the tomb",
+   "far": "mortuary_temple_far.glb",
+   "id": "temple_big_a"
+  },
+  {
+   "file": "tomb_big_b.glb",
+   "at": [
+    -1182.34,
+    38.0,
+    -26.1
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "gold big tomb, south; faces east",
+   "far": "tomb_big_b_far.glb",
+   "id": "big_b"
+  },
+  {
+   "file": "mortuary_temple_gold.glb",
+   "at": [
+    -1114.01,
+    38.0,
+    -16.5
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "mortuary temple: walk-through court in front of its tomb; front gate faces east, back door faces the tomb",
+   "far": "mortuary_temple_far.glb",
+   "id": "temple_big_b"
+  },
+  {
+   "file": "tomb_small_a.glb",
+   "at": [
+    -993.39,
+    38.0,
+    -206.56
+   ],
+   "rot_y": -98.0,
+   "scale": 1.0,
+   "notes": "queen tomb with its chapel; faces west onto its branch path",
+   "far": "tomb_small_a_far.glb",
+   "id": "queen_1"
+  },
+  {
+   "file": "tomb_small_b.glb",
+   "at": [
+    -986.99,
+    38.0,
+    -252.11
+   ],
+   "rot_y": -98.0,
+   "scale": 1.0,
+   "notes": "queen tomb with its chapel; faces west onto its branch path",
+   "far": "tomb_small_b_far.glb",
+   "id": "queen_2"
+  },
+  {
+   "file": "tomb_small_c.glb",
+   "at": [
+    -985.1,
+    38.0,
+    -294.26
+   ],
+   "rot_y": -98.0,
+   "scale": 1.0,
+   "notes": "queen tomb with its chapel; faces west onto its branch path",
+   "far": "tomb_small_c_far.glb",
+   "id": "queen_3"
+  },
+  {
+   "file": "tomb_small_c.glb",
+   "at": [
+    -1019.34,
+    38.0,
+    -50.65
+   ],
+   "rot_y": -98.0,
+   "scale": 1.0,
+   "notes": "queen tomb with its chapel; faces west onto its branch path",
+   "far": "tomb_small_c_far.glb",
+   "id": "queen_4"
+  },
+  {
+   "file": "tomb_small_b.glb",
+   "at": [
+    -1027.44,
+    38.0,
+    -7.36
+   ],
+   "rot_y": -98.0,
+   "scale": 1.0,
+   "notes": "queen tomb with its chapel; faces west onto its branch path",
+   "far": "tomb_small_b_far.glb",
+   "id": "queen_5"
+  },
+  {
+   "file": "tomb_small_a.glb",
+   "at": [
+    -1272.16,
+    38.0,
+    -33.67
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "queen tomb with its chapel; faces east",
+   "far": "tomb_small_a_far.glb",
+   "id": "queen_6"
+  },
+  {
+   "file": "guardian_statue.glb",
+   "at": [
+    -986.63,
+    38.0,
+    -96.55
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "guardian beast lying at the east rim, south of the gate, looking at the city",
+   "far": "guardian_statue_far.glb",
+   "id": "guardian"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1318.81,
+    38.0,
+    -314.9
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_00"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1321.2,
+    38.0,
+    -297.93
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_01"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1323.58,
+    38.0,
+    -280.95
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_02"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1325.97,
+    38.0,
+    -263.98
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_03"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1328.35,
+    38.0,
+    -247.0
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_04"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1330.74,
+    38.0,
+    -230.02
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_05"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1333.12,
+    38.0,
+    -213.05
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_06"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1335.51,
+    38.0,
+    -196.07
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_07"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1337.9,
+    38.0,
+    -179.1
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_08"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1340.28,
+    38.0,
+    -162.12
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_09"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1342.67,
+    38.0,
+    -145.14
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_10"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1345.05,
+    38.0,
+    -128.17
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_11"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1347.44,
+    38.0,
+    -111.19
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_12"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1349.83,
+    38.0,
+    -94.22
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_13"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1352.21,
+    38.0,
+    -77.24
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_14"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1300.32,
+    38.0,
+    -312.31
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_15"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1302.71,
+    38.0,
+    -295.33
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_16"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1305.1,
+    38.0,
+    -278.35
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_17"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1307.48,
+    38.0,
+    -261.38
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_18"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1309.87,
+    38.0,
+    -244.4
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_19"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1312.25,
+    38.0,
+    -227.43
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_20"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1314.64,
+    38.0,
+    -210.45
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_21"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1317.03,
+    38.0,
+    -193.47
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_22"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1319.41,
+    38.0,
+    -176.5
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_23"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1321.8,
+    38.0,
+    -159.52
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_24"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1324.18,
+    38.0,
+    -142.55
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_25"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1326.57,
+    38.0,
+    -125.57
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_26"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1328.95,
+    38.0,
+    -108.59
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_27"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1331.34,
+    38.0,
+    -91.62
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_28"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1333.73,
+    38.0,
+    -74.64
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_29"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1281.84,
+    38.0,
+    -309.71
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_30"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1284.23,
+    38.0,
+    -292.73
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_31"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1312.86,
+    38.0,
+    -89.02
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_32"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1315.24,
+    38.0,
+    -72.04
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_33"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1299.59,
+    38.0,
+    -343.51
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_34"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1280.35,
+    38.0,
+    -359.32
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_35"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1282.9,
+    38.0,
+    -341.16
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_36"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1261.1,
+    38.0,
+    -375.13
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_37"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1263.66,
+    38.0,
+    -356.97
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_38"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1266.21,
+    38.0,
+    -338.82
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_39"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1268.76,
+    38.0,
+    -320.66
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_40"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1271.31,
+    38.0,
+    -302.51
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_41"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1273.86,
+    38.0,
+    -284.35
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_42"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1244.41,
+    38.0,
+    -372.78
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_43"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1246.96,
+    38.0,
+    -354.62
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_44"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1249.51,
+    38.0,
+    -336.47
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_45"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1252.07,
+    38.0,
+    -318.31
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_46"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1254.62,
+    38.0,
+    -300.16
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_47"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1257.17,
+    38.0,
+    -282.01
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_48"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1227.72,
+    38.0,
+    -370.43
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_49"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1230.27,
+    38.0,
+    -352.28
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_50"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1232.82,
+    38.0,
+    -334.12
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_51"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1235.37,
+    38.0,
+    -315.97
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_52"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1237.92,
+    38.0,
+    -297.81
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_53"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1240.48,
+    38.0,
+    -279.66
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_54"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1344.11,
+    38.0,
+    -44.8
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_55"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1328.67,
+    38.0,
+    -42.63
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_56"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1331.22,
+    38.0,
+    -24.47
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_57"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1313.22,
+    38.0,
+    -40.45
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_58"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1315.77,
+    38.0,
+    -22.3
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_59"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1318.32,
+    38.0,
+    -4.14
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_60"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1290.11,
+    38.0,
+    -92.75
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_61"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1292.67,
+    38.0,
+    -74.59
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_62"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1302.87,
+    38.0,
+    -1.97
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_63"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1302.28,
+    38.0,
+    -92.44
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_64"
+  },
+  {
+   "file": "mastaba_b.glb",
+   "at": [
+    -1271.78,
+    38.0,
+    -88.15
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_65"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1256.53,
+    38.0,
+    -86.01
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_66"
+  },
+  {
+   "file": "mastaba_a.glb",
+   "at": [
+    -1241.28,
+    38.0,
+    -83.86
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "low bench tomb in a cemetery field; faces east",
+   "id": "mastaba_67"
+  },
+  {
+   "file": "plateau_paths.glb",
+   "at": [
+    -1150.0,
+    38.0,
+    -170.0
+   ],
+   "rot_y": -8.0,
+   "scale": 1.0,
+   "notes": "all processional paths on the plateau; pivot = plateau centre; built in the plateau frame (u east, v south)",
+   "id": "paths"
+  },
+  {
+   "file": "pylon_a.glb",
+   "at": [
+    -950.3,
+    38.0,
+    -153.85
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "floating crystal pylon on the plateau (pair)",
+   "id": "pylon_plateau_0"
+  },
+  {
+   "file": "pylon_a.glb",
+   "at": [
+    -954.06,
+    38.0,
+    -127.11
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "floating crystal pylon on the plateau (pair)",
+   "id": "pylon_plateau_1"
+  },
+  {
+   "file": "pylon_c.glb",
+   "at": [
+    -1075.19,
+    38.0,
+    -170.59
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "floating crystal pylon on the plateau (pair)",
+   "id": "pylon_plateau_2"
+  },
+  {
+   "file": "pylon_c.glb",
+   "at": [
+    -1078.81,
+    38.0,
+    -144.85
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "floating crystal pylon on the plateau (pair)",
+   "id": "pylon_plateau_3"
+  },
+  {
+   "file": "pylon_b.glb",
+   "at": [
+    -1040.87,
+    38.0,
+    -314.22
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "floating crystal pylon on the plateau (pair)",
+   "id": "pylon_plateau_4"
+  },
+  {
+   "file": "pylon_b.glb",
+   "at": [
+    -1043.93,
+    38.0,
+    -292.43
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "floating crystal pylon on the plateau (pair)",
+   "id": "pylon_plateau_5"
+  },
+  {
+   "file": "pylon_b.glb",
+   "at": [
+    -1084.75,
+    38.0,
+    -23.49
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "floating crystal pylon on the plateau (pair)",
+   "id": "pylon_plateau_6"
+  },
+  {
+   "file": "pylon_b.glb",
+   "at": [
+    -1087.82,
+    38.0,
+    -1.71
+   ],
+   "rot_y": 82.0,
+   "scale": 1.0,
+   "notes": "floating crystal pylon on the plateau (pair)",
+   "id": "pylon_plateau_7"
+  },
+  {
+   "file": "pylon_c.glb",
+   "at": [
+    -972.2,
+    38.0,
+    -156.12
+   ],
+   "rot_y": 82.0,
+   "scale": 0.75,
+   "notes": "floating crystal pylon on the plateau (avenue alley)",
+   "id": "pylon_plateau_8"
+  },
+  {
+   "file": "pylon_c.glb",
+   "at": [
+    -975.82,
+    38.0,
+    -130.37
+   ],
+   "rot_y": 82.0,
+   "scale": 0.75,
+   "notes": "floating crystal pylon on the plateau (avenue alley)",
+   "id": "pylon_plateau_9"
+  },
+  {
+   "file": "pylon_c.glb",
+   "at": [
+    -997.95,
+    38.0,
+    -159.74
+   ],
+   "rot_y": 82.0,
+   "scale": 0.75,
+   "notes": "floating crystal pylon on the plateau (avenue alley)",
+   "id": "pylon_plateau_10"
+  },
+  {
+   "file": "pylon_c.glb",
+   "at": [
+    -1001.57,
+    38.0,
+    -133.99
+   ],
+   "rot_y": 82.0,
+   "scale": 0.75,
+   "notes": "floating crystal pylon on the plateau (avenue alley)",
+   "id": "pylon_plateau_11"
+  },
+  {
+   "file": "pylon_c.glb",
+   "at": [
+    -1023.7,
+    38.0,
+    -163.36
+   ],
+   "rot_y": 82.0,
+   "scale": 0.75,
+   "notes": "floating crystal pylon on the plateau (avenue alley)",
+   "id": "pylon_plateau_12"
+  },
+  {
+   "file": "pylon_c.glb",
+   "at": [
+    -1027.31,
+    38.0,
+    -137.61
+   ],
+   "rot_y": 82.0,
+   "scale": 0.75,
+   "notes": "floating crystal pylon on the plateau (avenue alley)",
+   "id": "pylon_plateau_13"
+  },
+  {
+   "file": "causeway_gate.glb",
+   "at": [
+    -926.0,
+    38.0,
+    -141.51
+   ],
+   "rot_y": 93.09,
+   "scale": 1.0,
+   "notes": "cliff-notch gate where the causeway reaches the plateau; front faces the city; tower foundations reach 14 m down into the cliff",
+   "far": "causeway_gate_far.glb",
+   "id": "gate"
+  },
+  {
+   "file": "causeway_parapets.glb",
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_y": 0.0,
+   "scale": 1.0,
+   "notes": "parapet walls + glacis along both causeway edges; pivot = WORLD ORIGIN",
+   "id": "parapets"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -368.42,
+    10.244,
+    49.35
+   ],
+   "rot_y": 169.59,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_0"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -382.91,
+    10.483,
+    46.69
+   ],
+   "rot_y": 349.59,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_n_0"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -397.39,
+    10.722,
+    44.03
+   ],
+   "rot_y": 169.59,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_1"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -411.87,
+    10.961,
+    41.37
+   ],
+   "rot_y": 169.59,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_2"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -426.36,
+    11.2,
+    38.71
+   ],
+   "rot_y": 349.59,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_n_1"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -440.84,
+    11.44,
+    36.05
+   ],
+   "rot_y": 169.59,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_3"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -455.33,
+    11.676,
+    33.39
+   ],
+   "rot_y": 169.59,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_4"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -469.81,
+    11.915,
+    30.73
+   ],
+   "rot_y": 349.59,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_n_2"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -482.38,
+    12.103,
+    23.68
+   ],
+   "rot_y": 145.98,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_5"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -494.47,
+    12.346,
+    15.52
+   ],
+   "rot_y": 145.98,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_6"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -506.56,
+    12.579,
+    7.36
+   ],
+   "rot_y": 325.98,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_n_3"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -518.65,
+    12.82,
+    -0.8
+   ],
+   "rot_y": 145.98,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_7"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -530.74,
+    13.053,
+    -8.96
+   ],
+   "rot_y": 145.98,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_8"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -542.83,
+    13.299,
+    -17.12
+   ],
+   "rot_y": 325.98,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_n_4"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -554.91,
+    13.789,
+    -25.28
+   ],
+   "rot_y": 145.98,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_9"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -567.0,
+    14.0,
+    -33.43
+   ],
+   "rot_y": 145.98,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_10"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -591.34,
+    14.0,
+    -45.01
+   ],
+   "rot_y": 163.12,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_11"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -605.52,
+    14.922,
+    -49.32
+   ],
+   "rot_y": 343.12,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_n_5"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -619.7,
+    17.001,
+    -53.62
+   ],
+   "rot_y": 163.12,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_12"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -633.88,
+    18.031,
+    -57.92
+   ],
+   "rot_y": 163.12,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_13"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -648.06,
+    19.04,
+    -62.23
+   ],
+   "rot_y": 343.12,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_n_6"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -662.23,
+    20.052,
+    -66.53
+   ],
+   "rot_y": 163.12,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_14"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -676.41,
+    21.06,
+    -70.83
+   ],
+   "rot_y": 163.12,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_15"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -690.59,
+    22.077,
+    -75.13
+   ],
+   "rot_y": 343.12,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_n_7"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -704.77,
+    23.085,
+    -79.44
+   ],
+   "rot_y": 163.12,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_16"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -718.95,
+    24.099,
+    -83.74
+   ],
+   "rot_y": 163.12,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_17"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -733.07,
+    25.1,
+    -88.32
+   ],
+   "rot_y": 341.7,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_n_8"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -747.16,
+    26.112,
+    -92.98
+   ],
+   "rot_y": 161.7,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_18"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -761.26,
+    27.121,
+    -97.64
+   ],
+   "rot_y": 161.7,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_19"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -775.36,
+    28.141,
+    -102.3
+   ],
+   "rot_y": 341.7,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_n_9"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -789.45,
+    29.151,
+    -106.97
+   ],
+   "rot_y": 161.7,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_20"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -803.55,
+    30.163,
+    -111.63
+   ],
+   "rot_y": 161.7,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_21"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -817.64,
+    31.176,
+    -116.29
+   ],
+   "rot_y": 341.7,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_n_10"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -831.74,
+    32.19,
+    -120.95
+   ],
+   "rot_y": 161.7,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_22"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -845.83,
+    33.203,
+    -125.62
+   ],
+   "rot_y": 161.7,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_23"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -860.16,
+    34.297,
+    -128.51
+   ],
+   "rot_y": 353.5,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_n_11"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -874.66,
+    35.297,
+    -130.16
+   ],
+   "rot_y": 173.5,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_24"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -889.15,
+    36.292,
+    -131.81
+   ],
+   "rot_y": 173.5,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_25"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -903.64,
+    37.293,
+    -133.46
+   ],
+   "rot_y": 353.5,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_n_12"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -918.19,
+    38.0,
+    -134.32
+   ],
+   "rot_y": -176.91,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_n_26"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -365.29,
+    10.24,
+    34.47
+   ],
+   "rot_y": -10.41,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_27"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -380.23,
+    10.486,
+    31.72
+   ],
+   "rot_y": 169.59,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_s_13"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -395.18,
+    10.734,
+    28.98
+   ],
+   "rot_y": -10.41,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_28"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -410.12,
+    10.979,
+    26.23
+   ],
+   "rot_y": -10.41,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_29"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -425.07,
+    11.228,
+    23.49
+   ],
+   "rot_y": 169.59,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_s_14"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -440.01,
+    11.475,
+    20.74
+   ],
+   "rot_y": -10.41,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_30"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -454.96,
+    11.723,
+    18.0
+   ],
+   "rot_y": -10.41,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_31"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -469.45,
+    12.017,
+    14.07
+   ],
+   "rot_y": 145.98,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_s_15"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -482.17,
+    12.261,
+    5.48
+   ],
+   "rot_y": -34.02,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_32"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -494.89,
+    12.514,
+    -3.1
+   ],
+   "rot_y": -34.02,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_33"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -507.61,
+    12.758,
+    -11.69
+   ],
+   "rot_y": 145.98,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_s_16"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -520.33,
+    13.01,
+    -20.27
+   ],
+   "rot_y": -34.02,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_34"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -533.05,
+    13.259,
+    -28.86
+   ],
+   "rot_y": -34.02,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_35"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -545.77,
+    13.751,
+    -37.44
+   ],
+   "rot_y": 145.98,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_s_17"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -558.49,
+    14.0,
+    -46.03
+   ],
+   "rot_y": -34.02,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_36"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -586.94,
+    14.0,
+    -59.56
+   ],
+   "rot_y": -16.88,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_37"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -601.23,
+    14.974,
+    -63.9
+   ],
+   "rot_y": 163.12,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_s_18"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -615.52,
+    17.043,
+    -68.24
+   ],
+   "rot_y": -16.88,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_38"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -629.81,
+    18.067,
+    -72.57
+   ],
+   "rot_y": -16.88,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_39"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -644.1,
+    19.088,
+    -76.91
+   ],
+   "rot_y": 163.12,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_s_19"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -658.39,
+    20.101,
+    -81.25
+   ],
+   "rot_y": -16.88,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_40"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -672.68,
+    21.124,
+    -85.58
+   ],
+   "rot_y": -16.88,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_41"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -686.97,
+    22.137,
+    -89.92
+   ],
+   "rot_y": 163.12,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_s_20"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -701.26,
+    23.156,
+    -94.25
+   ],
+   "rot_y": -16.88,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_42"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -715.54,
+    24.172,
+    -98.59
+   ],
+   "rot_y": -16.88,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_43"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -729.72,
+    25.196,
+    -103.22
+   ],
+   "rot_y": 161.7,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_s_21"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -743.87,
+    26.217,
+    -107.9
+   ],
+   "rot_y": -18.3,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_44"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -758.02,
+    27.23,
+    -112.58
+   ],
+   "rot_y": -18.3,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_45"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -772.17,
+    28.246,
+    -117.26
+   ],
+   "rot_y": 161.7,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_s_22"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -786.32,
+    29.26,
+    -121.94
+   ],
+   "rot_y": -18.3,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_46"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -800.47,
+    30.276,
+    -126.62
+   ],
+   "rot_y": -18.3,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_47"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -814.62,
+    31.288,
+    -131.3
+   ],
+   "rot_y": 161.7,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_s_23"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -828.78,
+    32.31,
+    -135.98
+   ],
+   "rot_y": -18.3,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_48"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -842.93,
+    33.322,
+    -140.67
+   ],
+   "rot_y": -18.3,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_49"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -857.64,
+    34.254,
+    -143.52
+   ],
+   "rot_y": 173.5,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_s_24"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -872.71,
+    35.283,
+    -145.24
+   ],
+   "rot_y": -6.5,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_50"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -887.77,
+    36.32,
+    -146.95
+   ],
+   "rot_y": -6.5,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_51"
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "at": [
+    -902.84,
+    37.349,
+    -148.67
+   ],
+   "rot_y": 173.5,
+   "scale": 1.0,
+   "notes": "lamp post on the parapet; arm and lantern reach outward over the embankment",
+   "id": "lamp_s_25"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "at": [
+    -917.9,
+    38.0,
+    -149.56
+   ],
+   "rot_y": 3.09,
+   "scale": 1.0,
+   "notes": "parapet post",
+   "id": "post_s_52"
+  },
+  {
+   "file": "pylon_c.glb",
+   "at": [
+    -360.24,
+    10.029,
+    49.22
+   ],
+   "rot_y": 79.59,
+   "scale": 1.0,
+   "notes": "floating crystal pylon pair just outside the citadel's back gate, on the causeway forecourt",
+   "id": "pylon_citadel_n"
+  },
+  {
+   "file": "pylon_c.glb",
+   "at": [
+    -357.93,
+    9.99,
+    37.45
+   ],
+   "rot_y": 79.59,
+   "scale": 1.0,
+   "notes": "floating crystal pylon pair just outside the citadel's back gate, on the causeway forecourt",
+   "id": "pylon_citadel_s"
+  },
+  {
+   "file": "travellers_landing.glb",
+   "at": [
+    -575.0,
+    14.0,
+    -48.0
+   ],
+   "rot_y": -101.98,
+   "scale": 1.0,
+   "notes": "arrival pad (radius 16 m) + travel beacon; front faces the plateau; the player spawns at the centre (keep r < 4 m clear); beacon_body carries react=travel radius 3",
+   "id": "landing",
+   "spawn": {
+    "at": [
+     -575.0,
+     14.1,
+     -48.0
+    ],
+    "rot_y_marker": 78.0
+   }
+  },
+  {
+   "file": "pylon_a.glb",
+   "at": [
+    -573.7,
+    14.1,
+    -35.57
+   ],
+   "rot_y": -101.98,
+   "scale": 0.85,
+   "notes": "pylon pair flanking the pad's city-side entrance and the beacon (stands on the pad floor, +0.10), 0.85 scale",
+   "id": "pylon_pad_0"
+  },
+  {
+   "file": "pylon_a.glb",
+   "at": [
+    -562.98,
+    14.1,
+    -51.44
+   ],
+   "rot_y": -101.98,
+   "scale": 0.85,
+   "notes": "pylon pair flanking the pad's city-side entrance and the beacon (stands on the pad floor, +0.10), 0.85 scale",
+   "id": "pylon_pad_1"
+  }
+ ]
+}

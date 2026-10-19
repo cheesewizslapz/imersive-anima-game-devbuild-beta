@@ -1,0 +1,1178 @@
+{
+ "coords": "Blender Z-up metres; origin = centre of the interior floor at floor level; door faces -Y. Godot position = (x, z, -y). Place every file at the origin.",
+ "total_visible_tris": 131958,
+ "pieces": [
+  {
+   "file": "hub_shell.glb",
+   "kind": "building_shell",
+   "what": "Vaulted hangar inner shell: vault with 6 T-section ribs (~3.9 m apart) + end frames, purlins, panel seams, springline ledge with corbels, 6 glowing portholes, front wall around the door, back wall with the framed skill-tree recess (panel object 'skilltree_recess_panel', group skill_tree_slot), wainscot band + rust trim, wall panels.",
+   "size_m": [
+    28.87,
+    27.1,
+    12.0
+   ],
+   "bounds_min": [
+    -14.434,
+    -13.7,
+    -0.3
+   ],
+   "bounds_max": [
+    14.434,
+    13.4,
+    11.7
+   ],
+   "tris": 23628,
+   "pivot": "hub_origin",
+   "place": [
+    {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "tags": {
+    "shell_vault": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_shell"
+    },
+    "shell_end_walls": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_shell"
+    },
+    "skilltree_recess_panel": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_shell, skill_tree_slot"
+    },
+    "shell_ribs": {
+     "look": "toon",
+     "group": "hub_shell"
+    },
+    "shell_seams": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_shell"
+    },
+    "shell_wall_panels": {
+     "look": "toon",
+     "outline": 2,
+     "group": "hub_shell"
+    },
+    "shell_recess_frame": {
+     "look": "toon",
+     "group": "hub_shell"
+    },
+    "shell_wainscot": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_shell"
+    },
+    "shell_trim": {
+     "look": "toon",
+     "group": "hub_shell"
+    },
+    "shell_porthole_frames": {
+     "look": "toon",
+     "group": "hub_shell"
+    },
+    "shell_porthole_glass": {
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off",
+     "group": "hub_shell, glow"
+    }
+   },
+   "notes": "collision: hub_shell_collision-colonly (Godot makes these StaticBody3D trimesh shapes); visible tris 23628, collision tris 216",
+   "extra": {
+    "porthole_places": [
+     [
+      [
+       -12.661413192749023,
+       -7.150000095367432,
+       7.772950172424316
+      ],
+      [
+       0.707026481628418,
+       0.0,
+       -0.7071869969367981
+      ]
+     ],
+     [
+      [
+       -12.661413192749023,
+       0.6499999761581421,
+       7.772950172424316
+      ],
+      [
+       0.707026481628418,
+       0.0,
+       -0.7071869969367981
+      ]
+     ],
+     [
+      [
+       -12.661413192749023,
+       8.449999809265137,
+       7.772950172424316
+      ],
+      [
+       0.707026481628418,
+       0.0,
+       -0.7071869969367981
+      ]
+     ],
+     [
+      [
+       12.661413192749023,
+       -7.150000095367432,
+       7.772950172424316
+      ],
+      [
+       -0.707026481628418,
+       0.0,
+       -0.7071869969367981
+      ]
+     ],
+     [
+      [
+       12.661413192749023,
+       0.6499999761581421,
+       7.772950172424316
+      ],
+      [
+       -0.707026481628418,
+       0.0,
+       -0.7071869969367981
+      ]
+     ],
+     [
+      [
+       12.661413192749023,
+       8.449999809265137,
+       7.772950172424316
+      ],
+      [
+       -0.707026481628418,
+       0.0,
+       -0.7071869969367981
+      ]
+     ]
+    ],
+    "purlins_xz": [
+     [
+      -10.676236152648926,
+      9.154464721679688
+     ],
+     [
+      -6.048725128173828,
+      10.571647644042969
+     ],
+     [
+      6.048725128173828,
+      10.571647644042969
+     ],
+     [
+      10.676236152648926,
+      9.154464721679688
+     ]
+    ],
+    "skilltree_recess": {
+     "x": [
+      -4.0,
+      4.0
+     ],
+     "z": [
+      4.5,
+      10.0
+     ],
+     "panel_y": 13.15
+    }
+   }
+  },
+  {
+   "file": "hub_floor.glb",
+   "kind": "building_floor",
+   "what": "Interior floor: 2 m plates with seams and worn tints, the pit (lip r5.2 z0, step1 z-0.3, step2 z-0.6, floor z-0.9) with nosings and teal light strips, grating ring, hazard ring, column collars, stair-foot arc, loft-edge dashes, drains, clear-zone outline (clipped at the pit).",
+   "size_m": [
+    28.0,
+    26.4,
+    1.28
+   ],
+   "bounds_min": [
+    -14.0,
+    -13.4,
+    -1.25
+   ],
+   "bounds_max": [
+    14.0,
+    13.0,
+    0.032
+   ],
+   "tris": 15066,
+   "pivot": "hub_origin",
+   "place": [
+    {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "tags": {
+    "floor_slab": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_floor"
+    },
+    "floor_pit_steps": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_floor"
+    },
+    "floor_pit_nosings": {
+     "look": "toon",
+     "outline": 2,
+     "group": "hub_floor"
+    },
+    "floor_pit_light_strips": {
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off",
+     "group": "hub_floor, glow, pit_lights"
+    },
+    "floor_pit_grating": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_floor"
+    },
+    "floor_paint": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_floor"
+    },
+    "floor_trims": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_floor"
+    },
+    "floor_drains": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_floor"
+    }
+   },
+   "notes": "collision: hub_floor_collision-colonly (Godot makes these StaticBody3D trimesh shapes); visible tris 15066, collision tris 484",
+   "extra": {
+    "pit_centre": [
+     0.0,
+     -1.0
+    ],
+    "lip_r": 5.2,
+    "step1": [
+     4.4,
+     5.2,
+     -0.3
+    ],
+    "step2": [
+     3.6,
+     4.4,
+     -0.6
+    ],
+    "pit_floor": [
+     3.6,
+     -0.9
+    ],
+    "drains": [
+     [
+      -2.4,
+      -10.8,
+      0
+     ],
+     [
+      2.4,
+      -10.8,
+      0
+     ],
+     [
+      0.0,
+      5.6,
+      0
+     ],
+     [
+      12.45,
+      0.5,
+      90
+     ],
+     [
+      -12.45,
+      -11.9,
+      90
+     ],
+     [
+      -6.6,
+      5.6,
+      0
+     ]
+    ],
+    "clear_zone": [
+     3.0,
+     13.0,
+     -12.0,
+     -3.0
+    ],
+    "note": "clear-zone outline is clipped where it would cross the pit (its corner (3,-3) lies inside the pit lip)"
+   }
+  },
+  {
+   "file": "hub_loft.glb",
+   "kind": "building_loft",
+   "what": "Mezzanine deck (top z 4.0, 0.35 thick, x -13..13, y 6.5..13), plate pattern, rust fascia, edge/cross beams and joists, 4 columns with knee braces and hazard sleeves, railing with the stair gap (x -11.9..-10.1) and returns, side railings, warm under-deck strip lights.",
+   "size_m": [
+    26.14,
+    6.81,
+    5.12
+   ],
+   "bounds_min": [
+    -13.07,
+    6.17,
+    0.0
+   ],
+   "bounds_max": [
+    13.07,
+    12.98,
+    5.118
+   ],
+   "tris": 10914,
+   "pivot": "hub_origin",
+   "place": [
+    {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "tags": {
+    "loft_deck": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_loft"
+    },
+    "loft_deck_pattern": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_loft"
+    },
+    "loft_structure": {
+     "look": "toon",
+     "group": "hub_loft"
+    },
+    "loft_column_sleeves": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_loft"
+    },
+    "loft_railing": {
+     "look": "toon",
+     "group": "hub_loft"
+    },
+    "loft_railing_infill": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_loft"
+    },
+    "loft_underlights": {
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off",
+     "group": "hub_loft, glow"
+    },
+    "loft_underlight_housings": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_loft"
+    }
+   },
+   "notes": "collision: hub_loft_collision-colonly (Godot makes these StaticBody3D trimesh shapes); visible tris 10914, collision tris 132",
+   "extra": {
+    "deck_top_z": 4.0,
+    "deck_bottom_z": 3.65,
+    "beam_bottom_z": 3.35,
+    "railing_line_y": 6.6,
+    "railing_top_z": 5.12,
+    "stair_gap_x": [
+     -11.9,
+     -10.1
+    ],
+    "columns": [
+     [
+      -10.0,
+      6.5
+     ],
+     [
+      -3.5,
+      6.5
+     ],
+     [
+      3.5,
+      6.5
+     ],
+     [
+      10.0,
+      6.5
+     ]
+    ]
+   }
+  },
+  {
+   "file": "hub_stairs.glb",
+   "kind": "building_stairs",
+   "what": "Spiral stair, centre (-11, 4.5), r 1.4: 19 treads + landing = 20 rises of 0.2 m, 22.5 deg per tread, centre pole with collars, helical stringer, balusters, curved handrail, landing bridging to the loft edge.",
+   "size_m": [
+    3.02,
+    3.62,
+    5.44
+   ],
+   "bounds_min": [
+    -12.479,
+    3.02,
+    -0.24
+   ],
+   "bounds_max": [
+    -9.457,
+    6.64,
+    5.2
+   ],
+   "tris": 7436,
+   "pivot": "hub_origin",
+   "place": [
+    {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "tags": {
+    "stair_tread_slots": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_stairs"
+    },
+    "stair_body": {
+     "look": "toon",
+     "group": "hub_stairs"
+    },
+    "stair_railing": {
+     "look": "toon",
+     "group": "hub_stairs"
+    }
+   },
+   "notes": "collision: hub_stairs_collision-colonly (Godot makes these StaticBody3D trimesh shapes); visible tris 7436, collision tris 1416",
+   "extra": {
+    "centre": [
+     -11.0,
+     4.5
+    ],
+    "radius": 1.4,
+    "treads": 19,
+    "rise": 0.2,
+    "deg_per_tread": 22.5,
+    "first_tread_centre_deg": 22.5,
+    "landing": [
+     [
+      -10.972687721252441,
+      4.637310028076172
+     ],
+     [
+      -10.726873397827148,
+      5.873099327087402
+     ],
+     [
+      -10.1,
+      5.95
+     ],
+     [
+      -10.1,
+      6.5
+     ],
+     [
+      -11.9,
+      6.5
+     ],
+     [
+      -11.9,
+      4.6
+     ],
+     [
+      -11.16,
+      4.59
+     ]
+    ],
+    "entry": "from the room side, walking +Y at about x -10.3, y 4.0",
+    "exit": "landing at z 4.0 opens onto the loft between x -11.9 and -10.1"
+   }
+  },
+  {
+   "file": "hub_door.glb",
+   "kind": "building_door",
+   "what": "Front arched door (opening x -5..5, arch top 7.5, left clear): layered ring frame with voussoir blocks and keystone lens, teal + violet glow strips, rolled-up shutter drum with motor and guide rails (inside), machinery plinths with hydraulic pistons and hoses, beacons, threshold plate with tread ribs and chevrons.",
+   "size_m": [
+    15.91,
+    4.27,
+    9.05
+   ],
+   "bounds_min": [
+    -7.955,
+    -15.5,
+    0.0
+   ],
+   "bounds_max": [
+    7.955,
+    -11.23,
+    9.05
+   ],
+   "tris": 11526,
+   "pivot": "hub_origin",
+   "place": [
+    {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "tags": {
+    "door_ring_frame": {
+     "look": "toon",
+     "group": "hub_door"
+    },
+    "door_glow_strips": {
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off",
+     "group": "hub_door, glow"
+    },
+    "door_machinery": {
+     "look": "toon",
+     "group": "hub_door"
+    },
+    "door_beacons": {
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off",
+     "group": "hub_door, glow"
+    },
+    "door_plinth_stripes": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_door"
+    },
+    "door_threshold": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_door"
+    },
+    "door_threshold_chevrons": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_door"
+    },
+    "door_shutter_drum": {
+     "look": "toon",
+     "group": "hub_door"
+    }
+   },
+   "notes": "collision: hub_door_collision-colonly (Godot makes these StaticBody3D trimesh shapes); visible tris 11526, collision tris 48",
+   "extra": {
+    "opening": {
+     "x": [
+      -5.0,
+      5.0
+     ],
+     "arch_top_z": 7.5,
+     "clear_x": [
+      -4.97,
+      4.97
+     ],
+     "note": "liner sits 3 cm inside the wall reveal"
+    },
+    "threshold_top_z": 0.075,
+    "drum": {
+     "y": -11.95,
+     "z": 8.2,
+     "r": 0.55
+    }
+   }
+  },
+  {
+   "file": "hub_mound.glb",
+   "kind": "building_exterior",
+   "what": "Outside: irregular earth-and-moss berm over the vault (toe ~23.5 m at the sides, ~25 m at the back), earth bank, mossy cheeks sweeping forward beside the door, exposed rocks, roots crawling from 4 tree spots, the metal front facade (voussoir ring, panels, vents, coping), 4 warm facade lamps, moss lip, patches, drips and hanging vines.",
+   "size_m": [
+    53.8,
+    50.9,
+    14.4
+   ],
+   "bounds_min": [
+    -29.101,
+    -22.0,
+    -0.259
+   ],
+   "bounds_max": [
+    24.7,
+    28.902,
+    14.138
+   ],
+   "tris": 33042,
+   "pivot": "hub_origin",
+   "place": [
+    {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "tags": {
+    "mound_berm": {
+     "look": "toon",
+     "outline": 2,
+     "group": "hub_mound, terrain"
+    },
+    "mound_cheeks": {
+     "look": "toon",
+     "outline": 2,
+     "group": "hub_mound, terrain"
+    },
+    "mound_rocks": {
+     "look": "toon",
+     "group": "hub_mound"
+    },
+    "mound_roots": {
+     "look": "toon",
+     "group": "hub_mound"
+    },
+    "facade_backing": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_mound, facade"
+    },
+    "facade_panels": {
+     "look": "toon",
+     "group": "hub_mound, facade"
+    },
+    "facade_lamps": {
+     "look": "toon",
+     "group": "hub_mound, facade"
+    },
+    "facade_lamp_glow": {
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off",
+     "group": "hub_mound, glow"
+    },
+    "facade_moss": {
+     "look": "toon",
+     "outline": 2,
+     "group": "hub_mound"
+    },
+    "facade_vine_stems": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_mound"
+    },
+    "facade_vine_leaves": {
+     "look": "foliage",
+     "group": "hub_mound, foliage"
+    }
+   },
+   "notes": "collision: hub_mound_collision-colonly (Godot makes these StaticBody3D trimesh shapes); visible tris 33042, collision tris 1914",
+   "extra": {
+    "tree_spots": [
+     [
+      -7.5,
+      3.0,
+      13.0
+     ],
+     [
+      8.0,
+      -6.0,
+      11.97
+     ],
+     [
+      2.0,
+      17.0,
+      13.04
+     ],
+     [
+      -16.5,
+      -8.5,
+      6.52
+     ]
+    ],
+    "facade_lamps": [
+     [
+      -9.6,
+      4.3
+     ],
+     [
+      9.6,
+      4.3
+     ],
+     [
+      -4.6,
+      9.75
+     ],
+     [
+      4.6,
+      9.75
+     ]
+    ],
+    "toe_side_x": 23.5,
+    "toe_back_y": 25.389795918367348,
+    "front_plane_y": -13.45,
+    "facade_front_y": -13.7
+   }
+  },
+  {
+   "file": "hub_details.glb",
+   "kind": "building_dressing",
+   "what": "Interior dressing: ledge pipes and cable bundles, rib conduits, drop pipes and junction boxes, floor-level pipe run (right wall), sagging cables, 14 hanging lamps + 6 wall lamps (warm), cove and ridge strip lights, vault/front-wall vents and two round exhaust fans, door control panels, 10 canisters, violet energy cracks (floor by the left wall and door, left wall, front wall, back wall corner, outside facade), vines with ivy leaf cards and hanging strands from the door up the front wall and along ribs.",
+   "size_m": [
+    28.42,
+    26.85,
+    11.13
+   ],
+   "bounds_min": [
+    -14.083,
+    -13.83,
+    -0.121
+   ],
+   "bounds_max": [
+    14.337,
+    13.02,
+    11.005
+   ],
+   "tris": 30346,
+   "pivot": "hub_origin",
+   "place": [
+    {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "tags": {
+    "details_pipes": {
+     "look": "toon",
+     "group": "hub_details"
+    },
+    "details_hanging_lamps": {
+     "look": "toon",
+     "group": "hub_details"
+    },
+    "details_lamp_glow": {
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off",
+     "group": "hub_details, glow, lamps"
+    },
+    "details_strip_lights": {
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off",
+     "group": "hub_details, glow"
+    },
+    "details_ridge_channels": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_details"
+    },
+    "details_vents_panels": {
+     "look": "toon",
+     "group": "hub_details"
+    },
+    "details_panel_glow": {
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off",
+     "group": "hub_details, glow"
+    },
+    "details_canisters": {
+     "look": "toon",
+     "group": "hub_details"
+    },
+    "details_crack_rims": {
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off",
+     "group": "hub_details, violet_cracks"
+    },
+    "details_violet_cracks": {
+     "look": "toon",
+     "outline": 0,
+     "shadow": "off",
+     "group": "hub_details, glow, violet_cracks"
+    },
+    "details_vine_stems": {
+     "look": "toon",
+     "outline": 0,
+     "group": "hub_details, vines"
+    },
+    "details_vine_leaves": {
+     "look": "foliage",
+     "group": "hub_details, vines, foliage"
+    }
+   },
+   "notes": "no collision (dressing only); visible tris 30346, collision tris 0",
+   "extra": {
+    "lamps": [
+     [
+      -6.848,
+      -9.1,
+      6.9
+     ],
+     [
+      6.848,
+      -9.1,
+      6.9
+     ],
+     [
+      -6.848,
+      -5.2,
+      6.9
+     ],
+     [
+      6.848,
+      -5.2,
+      6.9
+     ],
+     [
+      -6.848,
+      -1.3,
+      6.9
+     ],
+     [
+      6.848,
+      -1.3,
+      6.9
+     ],
+     [
+      0.0,
+      -1.3,
+      7.2
+     ],
+     [
+      -6.848,
+      2.6,
+      6.9
+     ],
+     [
+      6.848,
+      2.6,
+      6.9
+     ],
+     [
+      0.0,
+      2.6,
+      7.2
+     ],
+     [
+      -6.848,
+      6.5,
+      7.4
+     ],
+     [
+      6.848,
+      6.5,
+      7.4
+     ],
+     [
+      -6.848,
+      10.4,
+      7.4
+     ],
+     [
+      6.848,
+      10.4,
+      7.4
+     ],
+     [
+      13.64,
+      -7.15,
+      2.95
+     ],
+     [
+      13.64,
+      -3.25,
+      2.95
+     ],
+     [
+      13.64,
+      0.65,
+      2.95
+     ],
+     [
+      -13.64,
+      -12.1,
+      2.95
+     ],
+     [
+      -9.2,
+      -12.64,
+      5.75
+     ],
+     [
+      9.2,
+      -12.64,
+      5.75
+     ]
+    ],
+    "junction_boxes": [
+     [
+      -13.86,
+      -11.52,
+      2.15
+     ],
+     [
+      -13.86,
+      5.38,
+      2.15
+     ],
+     [
+      13.86,
+      -11.22,
+      2.15
+     ],
+     [
+      13.86,
+      -1.52,
+      2.15
+     ],
+     [
+      13.86,
+      4.68,
+      2.15
+     ],
+     [
+      13.86,
+      10.68,
+      2.15
+     ]
+    ],
+    "vents": [
+     [
+      -10.126840591430664,
+      -3.25,
+      9.412712097167969
+     ],
+     [
+      10.126840591430664,
+      4.55,
+      9.412712097167969
+     ],
+     [
+      -10.4,
+      -13.0,
+      3.5
+     ],
+     [
+      10.4,
+      -13.0,
+      3.5
+     ],
+     [
+      -8.6,
+      13.0,
+      8.2
+     ],
+     [
+      8.6,
+      13.0,
+      8.2
+     ]
+    ],
+    "cracks": [
+     "floor near left wall, x -13.8..-9, y -10..0",
+     "floor beside both door jambs (right one kept outside the clear zone)",
+     "left wall at y -5.6..-2.6, z 0..3.6",
+     "front wall inside, left of the door",
+     "back wall under the loft, right corner",
+     "outside facade, left of the door plinth"
+    ],
+    "vines": [
+     "front wall left of the door",
+     "front wall right of the door",
+     "front end frame (left) and along the left ledge to y -5",
+     "rib y=-9.1 left side",
+     "rib y=-9.1 right side",
+     "rib y=2.6 right side",
+     "rib y=-5.2 left side"
+    ],
+    "canisters": [
+     [
+      -12.7,
+      -12.25
+     ],
+     [
+      -12.25,
+      -12.45
+     ],
+     [
+      -13.15,
+      -11.8
+     ],
+     [
+      12.75,
+      -12.55
+     ],
+     [
+      12.3,
+      -12.62
+     ],
+     [
+      13.15,
+      -2.45
+     ],
+     [
+      13.2,
+      -1.9
+     ],
+     [
+      -12.85,
+      11.95
+     ],
+     [
+      -12.35,
+      12.35
+     ],
+     [
+      -13.05,
+      11.35
+     ]
+    ],
+    "suggested_omni_lights": [
+     [
+      -6.85,
+      -9.1,
+      6.6
+     ],
+     [
+      6.85,
+      -9.1,
+      6.6
+     ],
+     [
+      -6.85,
+      -5.2,
+      6.6
+     ],
+     [
+      6.85,
+      -5.2,
+      6.6
+     ],
+     [
+      -6.85,
+      -1.3,
+      6.6
+     ],
+     [
+      6.85,
+      -1.3,
+      6.6
+     ],
+     [
+      0.0,
+      -1.3,
+      6.9
+     ],
+     [
+      -6.85,
+      2.6,
+      6.6
+     ],
+     [
+      6.85,
+      2.6,
+      6.6
+     ],
+     [
+      0.0,
+      2.6,
+      6.9
+     ],
+     [
+      -6.85,
+      6.5,
+      7.1
+     ],
+     [
+      6.85,
+      6.5,
+      7.1
+     ],
+     [
+      -6.85,
+      10.4,
+      7.1
+     ],
+     [
+      6.85,
+      10.4,
+      7.1
+     ],
+     [
+      13.64,
+      -7.15,
+      2.65
+     ],
+     [
+      13.64,
+      -3.25,
+      2.65
+     ],
+     [
+      13.64,
+      0.65,
+      2.65
+     ],
+     [
+      -13.64,
+      -12.1,
+      2.65
+     ],
+     [
+      -9.2,
+      -12.64,
+      5.45
+     ],
+     [
+      9.2,
+      -12.64,
+      5.45
+     ]
+    ]
+   }
+  }
+ ]
+}

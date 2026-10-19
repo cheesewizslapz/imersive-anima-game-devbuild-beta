@@ -1,0 +1,948 @@
+[
+  {
+    "id": "UI_PAYLOAD_character_create",
+    "command_id": "UI_CMD_character_create",
+    "fields": [
+      {
+        "name": "people_id",
+        "type": "catalog(peoples)"
+      },
+      {
+        "name": "class_id",
+        "type": "catalog(classes)"
+      },
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "appearance",
+        "type": "Appearance"
+      }
+    ],
+    "guarded_by": "A valid name, approved people/class pair and supported appearance.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_appearance_apply",
+    "command_id": "UI_CMD_appearance_apply",
+    "fields": [
+      {
+        "name": "appearance_id",
+        "type": "uuid"
+      },
+      {
+        "name": "changes",
+        "type": "map<string,scalar>"
+      },
+      {
+        "name": "preview_revision",
+        "type": "int"
+      }
+    ],
+    "guarded_by": "Selected appearance is owned/allowed and rig compatible.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_hud_save",
+    "command_id": "UI_CMD_hud_save",
+    "fields": [
+      {
+        "name": "profile_id",
+        "type": "uuid"
+      },
+      {
+        "name": "widgets",
+        "type": "map<string,layout>"
+      },
+      {
+        "name": "pinned_skill_ids",
+        "type": "list<skill_id>"
+      },
+      {
+        "name": "hidden_widgets",
+        "type": "set<string>"
+      }
+    ],
+    "guarded_by": "All references are known widgets or skills; reachable safe-area bounds.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_tree_apply",
+    "command_id": "UI_CMD_tree_apply",
+    "fields": [
+      {
+        "name": "build_id",
+        "type": "uuid"
+      },
+      {
+        "name": "allocations",
+        "type": "map<node_id,int>"
+      },
+      {
+        "name": "unavailable_slot_acknowledgement",
+        "type": "bool"
+      }
+    ],
+    "guarded_by": "Current class/level, required nodes and total spent <= earned.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_preset_save",
+    "command_id": "UI_CMD_preset_save",
+    "fields": [
+      {
+        "name": "class_id",
+        "type": "catalog(classes)"
+      },
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "allocations",
+        "type": "map<node_id,int>"
+      }
+    ],
+    "guarded_by": "Preset belongs to owner and active class.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_loadout_apply",
+    "command_id": "UI_CMD_loadout_apply",
+    "fields": [
+      {
+        "name": "loadout_id",
+        "type": "uuid"
+      },
+      {
+        "name": "bar_id",
+        "type": "string"
+      },
+      {
+        "name": "slots",
+        "type": "list<nullable<action_reference>>"
+      }
+    ],
+    "guarded_by": "Slot count matches the existing bar definition; referenced activatable techniques learned by current class.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_ability_activate",
+    "command_id": "UI_CMD_ability_activate",
+    "fields": [
+      {
+        "name": "action_id",
+        "type": "string"
+      },
+      {
+        "name": "target_id",
+        "type": "nullable<uuid>"
+      },
+      {
+        "name": "aim_world",
+        "type": "nullable<vec3>"
+      },
+      {
+        "name": "client_input_sequence",
+        "type": "int>=0"
+      },
+      {
+        "name": "combo_window_id",
+        "type": "nullable<uuid>"
+      }
+    ],
+    "guarded_by": "Learned action, valid target/range/resource, allowed cast state and cooldown.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_aura_select",
+    "command_id": "UI_CMD_aura_select",
+    "fields": [
+      {
+        "name": "ability_id",
+        "type": "nullable<string>"
+      }
+    ],
+    "guarded_by": "Learned aura for current class, one selected aura per caster.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_target_select",
+    "command_id": "UI_CMD_target_select",
+    "fields": [
+      {
+        "name": "selection_method",
+        "type": "enum[unit_click,frame_click,enemy_next,enemy_previous,friendly_next,friendly_previous,self,party,last_hostile,target_of_target,clear]"
+      },
+      {
+        "name": "requested_handle",
+        "type": "nullable<actor_handle>"
+      }
+    ],
+    "guarded_by": "Explicit visible unit/frame click or eligible forward/reverse cycle; actor handle valid.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_target_focus",
+    "command_id": "UI_CMD_target_focus",
+    "fields": [
+      {
+        "name": "requested_handle",
+        "type": "nullable<actor_handle>"
+      }
+    ],
+    "guarded_by": "Explicit set/clear focus request and permitted valid actor handle.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_autoattack_toggle",
+    "command_id": "UI_CMD_autoattack_toggle",
+    "fields": [
+      {
+        "name": "enabled",
+        "type": "bool"
+      },
+      {
+        "name": "selected_handle",
+        "type": "nullable<actor_handle>"
+      }
+    ],
+    "guarded_by": "Attackable selected target, legal hostility/PvP and explicit attack-start request.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_item_move",
+    "command_id": "UI_CMD_item_move",
+    "fields": [
+      {
+        "name": "instance_id",
+        "type": "uuid"
+      },
+      {
+        "name": "quantity",
+        "type": "int>=1"
+      },
+      {
+        "name": "source_inventory_id",
+        "type": "uuid"
+      },
+      {
+        "name": "destination_inventory_id",
+        "type": "uuid"
+      },
+      {
+        "name": "destination_slot",
+        "type": "int>=0"
+      }
+    ],
+    "guarded_by": "Ownership, destination permission, stack limit and no active reservation.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_equip",
+    "command_id": "UI_CMD_equip",
+    "fields": [
+      {
+        "name": "instance_id",
+        "type": "uuid"
+      },
+      {
+        "name": "equipment_slot",
+        "type": "string"
+      }
+    ],
+    "guarded_by": "Owner meets class, level and slot requirements.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_enhancement_swap",
+    "command_id": "UI_CMD_enhancement_swap",
+    "fields": [
+      {
+        "name": "target_instance_id",
+        "type": "uuid"
+      },
+      {
+        "name": "enhancement_slot",
+        "type": "string"
+      },
+      {
+        "name": "addition_instance_id",
+        "type": "nullable<uuid>"
+      }
+    ],
+    "guarded_by": "Owned compatible addition and eligible target slot.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_craft_queue",
+    "command_id": "UI_CMD_craft_queue",
+    "fields": [
+      {
+        "name": "recipe_id",
+        "type": "catalog(recipes)"
+      },
+      {
+        "name": "station_id",
+        "type": "uuid"
+      },
+      {
+        "name": "batch_count",
+        "type": "int>=1"
+      }
+    ],
+    "guarded_by": "Known recipe, required skills/station, inputs and fewer than ten queued jobs.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_craft_commit",
+    "command_id": "UI_CMD_craft_commit",
+    "fields": [
+      {
+        "name": "job_id",
+        "type": "uuid"
+      },
+      {
+        "name": "completion_event_id",
+        "type": "uuid"
+      }
+    ],
+    "guarded_by": "Reserved job actually completes at valid station with output deliverable.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authority internal event",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_craft_cancel",
+    "command_id": "UI_CMD_craft_cancel",
+    "fields": [
+      {
+        "name": "job_id",
+        "type": "uuid"
+      }
+    ],
+    "guarded_by": "Queued/working job has not committed.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_creation_validate",
+    "command_id": "UI_CMD_creation_validate",
+    "fields": [
+      {
+        "name": "description",
+        "type": "string"
+      },
+      {
+        "name": "choices",
+        "type": "list<property_choice>"
+      },
+      {
+        "name": "station_id",
+        "type": "nullable<uuid>"
+      }
+    ],
+    "guarded_by": "Text maps to authored compatible components and recipe budget.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_quest_track",
+    "command_id": "UI_CMD_quest_track",
+    "fields": [
+      {
+        "name": "quest_id",
+        "type": "string"
+      },
+      {
+        "name": "stage_id",
+        "type": "string"
+      },
+      {
+        "name": "tracked",
+        "type": "bool"
+      }
+    ],
+    "guarded_by": "Player knows the quest and selected objective.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_quest_commit",
+    "command_id": "UI_CMD_quest_commit",
+    "fields": [
+      {
+        "name": "quest_id",
+        "type": "string"
+      },
+      {
+        "name": "stage_id",
+        "type": "string"
+      },
+      {
+        "name": "objective_event_id",
+        "type": "uuid"
+      }
+    ],
+    "guarded_by": "Actual objective conditions and personal chapter eligibility.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authority internal event",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_map_pin",
+    "command_id": "UI_CMD_map_pin",
+    "fields": [
+      {
+        "name": "pin",
+        "type": "map_pin"
+      },
+      {
+        "name": "remove",
+        "type": "bool"
+      }
+    ],
+    "guarded_by": "Known place or player-selected coordinate; sharing recipients allowed.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_companion_activate",
+    "command_id": "UI_CMD_companion_activate",
+    "fields": [
+      {
+        "name": "companion_id",
+        "type": "string"
+      },
+      {
+        "name": "replace_slot",
+        "type": "nullable<int[0..1]>"
+      }
+    ],
+    "guarded_by": "Owned helper, valid destination and max two active after replacement.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_companion_command",
+    "command_id": "UI_CMD_companion_command",
+    "fields": [
+      {
+        "name": "companion_id",
+        "type": "string"
+      },
+      {
+        "name": "command",
+        "type": "command"
+      }
+    ],
+    "guarded_by": "Owner/delegated command, reachable target and permitted helper ability.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_vendor_buy",
+    "command_id": "UI_CMD_vendor_buy",
+    "fields": [
+      {
+        "name": "vendor_id",
+        "type": "string"
+      },
+      {
+        "name": "stock_row_id",
+        "type": "string"
+      },
+      {
+        "name": "quantity",
+        "type": "int>=1"
+      },
+      {
+        "name": "quote_id",
+        "type": "uuid"
+      }
+    ],
+    "guarded_by": "Current stock quote, funds, eligibility and valid quantity.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_vendor_sell",
+    "command_id": "UI_CMD_vendor_sell",
+    "fields": [
+      {
+        "name": "vendor_id",
+        "type": "string"
+      },
+      {
+        "name": "instance_id",
+        "type": "uuid"
+      },
+      {
+        "name": "quantity",
+        "type": "int>=1"
+      },
+      {
+        "name": "quote_id",
+        "type": "uuid"
+      }
+    ],
+    "guarded_by": "Owned sale-eligible unreserved quantity at shown price.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_trade_offer",
+    "command_id": "UI_CMD_trade_offer",
+    "fields": [
+      {
+        "name": "trade_id",
+        "type": "uuid"
+      },
+      {
+        "name": "offer",
+        "type": "offer"
+      }
+    ],
+    "guarded_by": "Allowed partner, owned unreserved item and permitted amount.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_trade_commit",
+    "command_id": "UI_CMD_trade_commit",
+    "fields": [
+      {
+        "name": "trade_id",
+        "type": "uuid"
+      },
+      {
+        "name": "offer_revision",
+        "type": "int>=0"
+      }
+    ],
+    "guarded_by": "Both parties accept identical current offer version, funds/items reserved.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_market_post",
+    "command_id": "UI_CMD_market_post",
+    "fields": [
+      {
+        "name": "market_id",
+        "type": "string"
+      },
+      {
+        "name": "instance_id",
+        "type": "uuid"
+      },
+      {
+        "name": "quantity",
+        "type": "int>=1"
+      },
+      {
+        "name": "price_currency",
+        "type": "int>=0"
+      },
+      {
+        "name": "quote_id",
+        "type": "uuid"
+      },
+      {
+        "name": "duration_option_id",
+        "type": "string"
+      }
+    ],
+    "guarded_by": "Tradable owned stock, displayed fee/duration and valid price.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_mail_claim",
+    "command_id": "UI_CMD_mail_claim",
+    "fields": [
+      {
+        "name": "delivery_receipt_id",
+        "type": "uuid"
+      }
+    ],
+    "guarded_by": "Recipient owns unclaimed delivery receipt.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_loot_choose",
+    "command_id": "UI_CMD_loot_choose",
+    "fields": [
+      {
+        "name": "loot_id",
+        "type": "uuid"
+      },
+      {
+        "name": "choice",
+        "type": "roll_choice"
+      }
+    ],
+    "guarded_by": "Eligible snapshot, open deadline and permitted choice.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_loot_claim",
+    "command_id": "UI_CMD_loot_claim",
+    "fields": [
+      {
+        "name": "loot_id",
+        "type": "uuid"
+      },
+      {
+        "name": "entitlement_id",
+        "type": "uuid"
+      }
+    ],
+    "guarded_by": "Personal entitlement already resolved.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_party_invite",
+    "command_id": "UI_CMD_party_invite",
+    "fields": [
+      {
+        "name": "target_character_id",
+        "type": "uuid"
+      }
+    ],
+    "guarded_by": "Target accepts invites and neither side blocked.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_guild_policy",
+    "command_id": "UI_CMD_guild_policy",
+    "fields": [
+      {
+        "name": "guild_id",
+        "type": "uuid"
+      },
+      {
+        "name": "recruitment",
+        "type": "enum[open,invite]"
+      },
+      {
+        "name": "role_changes",
+        "type": "map<string,permissions>"
+      },
+      {
+        "name": "emblem",
+        "type": "nullable<string>"
+      }
+    ],
+    "guarded_by": "Current master/delegate has permission for the edited setting.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_guild_join",
+    "command_id": "UI_CMD_guild_join",
+    "fields": [
+      {
+        "name": "guild_id",
+        "type": "uuid"
+      },
+      {
+        "name": "invite_id",
+        "type": "nullable<uuid>"
+      }
+    ],
+    "guarded_by": "Open join or valid invitation and fewer than one hundred members.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_plot_place",
+    "command_id": "UI_CMD_plot_place",
+    "fields": [
+      {
+        "name": "plot_id",
+        "type": "uuid"
+      },
+      {
+        "name": "preview",
+        "type": "placement_preview"
+      },
+      {
+        "name": "recipe_id",
+        "type": "string"
+      }
+    ],
+    "guarded_by": "Ownership/build rights, support, collision and protected routes validated.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_plot_remove",
+    "command_id": "UI_CMD_plot_remove",
+    "fields": [
+      {
+        "name": "plot_id",
+        "type": "uuid"
+      },
+      {
+        "name": "piece_id",
+        "type": "uuid"
+      },
+      {
+        "name": "dependent_piece_acknowledgement",
+        "type": "list<uuid>"
+      }
+    ],
+    "guarded_by": "Remove permission and safe dependent-structure resolution.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_plot_permissions",
+    "command_id": "UI_CMD_plot_permissions",
+    "fields": [
+      {
+        "name": "plot_id",
+        "type": "uuid"
+      },
+      {
+        "name": "subject_id",
+        "type": "uuid"
+      },
+      {
+        "name": "permissions",
+        "type": "permissions"
+      }
+    ],
+    "guarded_by": "Owner/delegate can change named permission.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_travel",
+    "command_id": "UI_CMD_travel",
+    "fields": [
+      {
+        "name": "destination_id",
+        "type": "string"
+      },
+      {
+        "name": "travel_mode_id",
+        "type": "string"
+      },
+      {
+        "name": "quote_id",
+        "type": "nullable<uuid>"
+      }
+    ],
+    "guarded_by": "Visited destination, applicable licence/fare and allowed travel state.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_class_switch",
+    "command_id": "UI_CMD_class_switch",
+    "fields": [
+      {
+        "name": "trainer_id",
+        "type": "string"
+      },
+      {
+        "name": "new_class_id",
+        "type": "catalog(classes)"
+      },
+      {
+        "name": "quote_id",
+        "type": "uuid"
+      },
+      {
+        "name": "old_ability_acknowledgement",
+        "type": "bool"
+      }
+    ],
+    "guarded_by": "Specialized city trainer, stated substantial fee, eligible safe state.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_pvp_opt_in",
+    "command_id": "UI_CMD_pvp_opt_in",
+    "fields": [
+      {
+        "name": "risk_policy_id",
+        "type": "string"
+      },
+      {
+        "name": "confirmed",
+        "type": "bool"
+      }
+    ],
+    "guarded_by": "Player sees exact risk and confirms intentional opt-in.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_pvp_loot",
+    "command_id": "UI_CMD_pvp_loot",
+    "fields": [
+      {
+        "name": "loot_id",
+        "type": "uuid"
+      },
+      {
+        "name": "selected_single_units",
+        "type": "list<instance_id>[0..3]"
+      }
+    ],
+    "guarded_by": "Winner entitlement, eligible unprotected items, at most three single units.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_settings_apply",
+    "command_id": "UI_CMD_settings_apply",
+    "fields": [
+      {
+        "name": "profile_id",
+        "type": "uuid"
+      },
+      {
+        "name": "settings",
+        "type": "UiPreferences"
+      },
+      {
+        "name": "bindings",
+        "type": "list<input_binding>"
+      }
+    ],
+    "guarded_by": "Supported values and at least one usable navigation/back binding.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_save_restore",
+    "command_id": "UI_CMD_save_restore",
+    "fields": [
+      {
+        "name": "save_id",
+        "type": "uuid"
+      },
+      {
+        "name": "migration_preview_revision",
+        "type": "int>=0"
+      },
+      {
+        "name": "restore_to_copy",
+        "type": "bool"
+      }
+    ],
+    "guarded_by": "Checksum/schema valid and chosen personal snapshot can reconcile shared receipts.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_photo_capture",
+    "command_id": "UI_CMD_photo_capture",
+    "fields": [
+      {
+        "name": "camera_position",
+        "type": "vec3"
+      },
+      {
+        "name": "camera_rotation",
+        "type": "vec3"
+      },
+      {
+        "name": "pose_id",
+        "type": "nullable<string>"
+      },
+      {
+        "name": "include_private_chat",
+        "type": "bool"
+      }
+    ],
+    "guarded_by": "Photo feature available; capture excludes blocked private chat by default.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  },
+  {
+    "id": "UI_PAYLOAD_practice_reset",
+    "command_id": "UI_CMD_practice_reset",
+    "fields": [
+      {
+        "name": "practice_session_id",
+        "type": "uuid"
+      },
+      {
+        "name": "reset_target_ids",
+        "type": "list<uuid>"
+      }
+    ],
+    "guarded_by": "Player is in isolated authorized practice session.",
+    "response_type": "UI_MODEL_TransactionReceipt",
+    "origin": "authenticated player intent",
+    "validation": "Check each typed field plus current catalog/instance state; never trust a supplied price, XP, health, hit or reward."
+  }
+]

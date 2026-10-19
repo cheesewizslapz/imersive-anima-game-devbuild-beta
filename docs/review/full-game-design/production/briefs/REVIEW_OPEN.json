@@ -1,0 +1,37 @@
+{
+  "id": "REVIEW_OPEN",
+  "title": "Independent opening integration review",
+  "owner_role": "ROLE_QA",
+  "assigned_chat": null,
+  "dependencies": [
+    "ASSET_OPEN_ENV",
+    "ASSET_OPEN_CAST",
+    "ASSET_OPEN_MOB",
+    "ASSET_OPEN_FX",
+    "ASSET_OPEN_AUDIO",
+    "BUILD_OPEN_GAME"
+  ],
+  "documents": [
+    "44-Opening-Adventure-Build-Handoff.md"
+  ],
+  "acceptance": "Run all 24 opening acceptance cases against an identified build; attach video/screens, logs, save roundtrip and defects.",
+  "purpose": "Review snapshot",
+  "status": "planned",
+  "dispatch_authorized": false,
+  "brief_revision": 1,
+  "staging_directory": "production/staging/REVIEW_OPEN",
+  "allowed_writes": [
+    "production/staging/REVIEW_OPEN/**"
+  ],
+  "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+  "delivery": [
+    "Editable source files",
+    "Engine export and materials/textures/audio as applicable",
+    "Preview at gameplay scale",
+    "Machine-readable file manifest with SHA256",
+    "Import/animation/collision/LOD check report",
+    "Known defects and deviations"
+  ],
+  "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+  "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+}

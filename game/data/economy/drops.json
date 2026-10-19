@@ -1,0 +1,2149 @@
+{
+ "note": "Drop tables (economy helper, Oct 13, 2026). Read by the Drops autoload (scripts/economy/drops.gd). A table (tables.<id>) says: size tier (defaults from sizes), pools (item pools by theme, merged), rolls [min,max] on the curve, currency [min,max] shards, optional min_tier / max_tier, guaranteed {tier,count} (extra items at least that tier), signature {item,chance,count} (a keepsake rolled outside the curve), first_clear {item} (once per character), mimic {chance,rolls,bump_tier}, tier_shift (adds to the weights), safe_zone_ok. A pool lists items per tier: [item id, weight] or [item id, weight, count min, count max]. Curve = tier weights (percent). tier_shift tilts the curve towards better tiers (weight x tier_shift_factor per tier step per shift); level bands add shift and multiply shards. Pity: after pity.soft_after dry rolls (no prize or better) the prize chance climbs, and at pity.hard_at-1 dry rolls the next roll is a prize. Size tier by hit_radius is used for kinds with no table. no_pity (creature-behaviour fix, Oct 14, 2026): a kill from this table neither reads nor moves the character's pity count (the material tables of docile creatures).",
+ "version": 1,
+ "tiers": [
+  "scrap",
+  "plain",
+  "fine",
+  "rare",
+  "prize",
+  "jackpot"
+ ],
+ "curve": {
+  "scrap": 38.0,
+  "plain": 36.0,
+  "fine": 18.0,
+  "rare": 6.0,
+  "prize": 1.8,
+  "jackpot": 0.2
+ },
+ "tier_shift_factor": 1.6,
+ "pity": {
+  "tier": "prize",
+  "soft_after": 40,
+  "hard_at": 90
+ },
+ "size_by_radius": [
+  [
+   0.9,
+   "small"
+  ],
+  [
+   1.8,
+   "medium"
+  ],
+  [
+   3.0,
+   "large"
+  ],
+  [
+   5.0,
+   "very_large"
+  ],
+  [
+   9999.0,
+   "boss"
+  ]
+ ],
+ "sizes": {
+  "small": {
+   "rolls": [
+    1,
+    1
+   ],
+   "currency": [
+    2,
+    6
+   ],
+   "currency_chance": 0.9
+  },
+  "medium": {
+   "rolls": [
+    1,
+    2
+   ],
+   "currency": [
+    6,
+    16
+   ],
+   "currency_chance": 1.0
+  },
+  "large": {
+   "rolls": [
+    2,
+    2
+   ],
+   "currency": [
+    14,
+    34
+   ],
+   "currency_chance": 1.0
+  },
+  "very_large": {
+   "rolls": [
+    2,
+    3
+   ],
+   "currency": [
+    30,
+    70
+   ],
+   "currency_chance": 1.0
+  },
+  "boss": {
+   "rolls": [
+    3,
+    3
+   ],
+   "currency": [
+    120,
+    260
+   ],
+   "currency_chance": 1.0,
+   "guaranteed": {
+    "tier": "fine",
+    "count": 1
+   },
+   "tier_shift": 0.5,
+   "safe_zone_ok": true
+  }
+ },
+ "level_bands": [
+  {
+   "min": 1,
+   "max": 9,
+   "currency_mult": 1.0,
+   "tier_shift": 0.0
+  },
+  {
+   "min": 10,
+   "max": 24,
+   "currency_mult": 1.8,
+   "tier_shift": 0.2
+  },
+  {
+   "min": 25,
+   "max": 49,
+   "currency_mult": 3.5,
+   "tier_shift": 0.4
+  },
+  {
+   "min": 50,
+   "max": 98,
+   "currency_mult": 7.0,
+   "tier_shift": 0.6
+  },
+  {
+   "min": 99,
+   "max": 9999,
+   "currency_mult": 14.0,
+   "tier_shift": 0.8
+  }
+ ],
+ "pools": {
+  "beast": {
+   "tiers": {
+    "scrap": [
+     [
+      "junk_wobbly_tooth",
+      3
+     ],
+     [
+      "junk_giggle_bone",
+      3
+     ],
+     [
+      "junk_slime_rag",
+      2
+     ],
+     [
+      "junk_button_eye",
+      2
+     ]
+    ],
+    "plain": [
+     [
+      "scale",
+      4
+     ],
+     [
+      "scale_ember",
+      2
+     ],
+     [
+      "feather_dusk",
+      2
+     ],
+     [
+      "herbs",
+      2
+     ]
+    ],
+    "fine": [
+     [
+      "scale_glimmer",
+      3
+     ],
+     [
+      "crystal_shard_amber",
+      3
+     ],
+     [
+      "mat_ribbon_sinew",
+      1
+     ]
+    ],
+    "rare": [
+     [
+      "trinket_bead",
+      2
+     ],
+     [
+      "trinket_shell",
+      2
+     ],
+     [
+      "moon_charm",
+      1
+     ],
+     [
+      "pouch",
+      2
+     ]
+    ],
+    "prize": [
+     [
+      "lantern",
+      2
+     ],
+     [
+      "compass",
+      2
+     ],
+     [
+      "scroll",
+      2
+     ],
+     [
+      "red_potion",
+      2
+     ]
+    ],
+    "jackpot": [
+     [
+      "fang_charm",
+      1
+     ],
+     [
+      "leaf_heart",
+      1
+     ],
+     [
+      "star_ring",
+      1
+     ],
+     [
+      "leather_bracer",
+      1
+     ]
+    ]
+   }
+  },
+  "rift": {
+   "tiers": {
+    "scrap": [
+     [
+      "junk_void_lint",
+      3
+     ],
+     [
+      "junk_singed_ribbon",
+      2
+     ]
+    ],
+    "plain": [
+     [
+      "mat_rift_silk",
+      4
+     ],
+     [
+      "crystal_shard_violet",
+      3
+     ]
+    ],
+    "fine": [
+     [
+      "mat_rift_silk",
+      2,
+      2,
+      3
+     ],
+     [
+      "mat_echo_pearl",
+      2
+     ]
+    ],
+    "rare": [
+     [
+      "mat_void_ink",
+      2
+     ],
+     [
+      "trinket_cog",
+      2
+     ]
+    ],
+    "prize": [
+     [
+      "key",
+      2
+     ],
+     [
+      "keep_hound_whistle",
+      1
+     ]
+    ],
+    "jackpot": [
+     [
+      "void_crystal",
+      1
+     ],
+     [
+      "cosmic_orb",
+      1
+     ]
+    ]
+   }
+  },
+  "mirror": {
+   "tiers": {
+    "scrap": [
+     [
+      "junk_cracked_mirror",
+      4
+     ],
+     [
+      "junk_glass_dust",
+      4
+     ]
+    ],
+    "plain": [
+     [
+      "mat_mirror_glass",
+      4
+     ],
+     [
+      "crystal_shard_teal",
+      3
+     ]
+    ],
+    "fine": [
+     [
+      "mat_mirror_glass",
+      2,
+      2,
+      3
+     ],
+     [
+      "mat_glass_quill",
+      2
+     ],
+     [
+      "mat_echo_pearl",
+      1
+     ]
+    ],
+    "rare": [
+     [
+      "keep_moth_lace",
+      1
+     ],
+     [
+      "trinket_shell",
+      2
+     ]
+    ],
+    "prize": [
+     [
+      "framed_picture",
+      2
+     ],
+     [
+      "keep_boar_tusk_comb",
+      1
+     ],
+     [
+      "keep_spider_bell",
+      1
+     ]
+    ],
+    "jackpot": [
+     [
+      "star_ring",
+      1
+     ],
+     [
+      "scarab_medallion",
+      1
+     ]
+    ]
+   }
+  },
+  "void": {
+   "tiers": {
+    "scrap": [
+     [
+      "junk_void_lint",
+      4
+     ],
+     [
+      "junk_slime_rag",
+      2
+     ]
+    ],
+    "plain": [
+     [
+      "mat_void_ink",
+      3
+     ],
+     [
+      "crystal_shard_violet",
+      3
+     ]
+    ],
+    "fine": [
+     [
+      "mat_void_ink",
+      2,
+      2,
+      3
+     ],
+     [
+      "mat_echo_pearl",
+      2
+     ],
+     [
+      "scale_glimmer",
+      1
+     ]
+    ],
+    "rare": [
+     [
+      "keep_bear_button",
+      1
+     ],
+     [
+      "moon_charm",
+      2
+     ]
+    ],
+    "prize": [
+     [
+      "scroll",
+      2
+     ],
+     [
+      "keep_split_antler",
+      1
+     ]
+    ],
+    "jackpot": [
+     [
+      "void_crystal",
+      2
+     ],
+     [
+      "abyss_scythe",
+      1
+     ],
+     [
+      "eclipse_twinblades",
+      1
+     ]
+    ]
+   }
+  },
+  "flora": {
+   "tiers": {
+    "scrap": [
+     [
+      "junk_wilted_husk",
+      5
+     ],
+     [
+      "junk_slime_rag",
+      2
+     ]
+    ],
+    "plain": [
+     [
+      "herbs",
+      4
+     ],
+     [
+      "petals",
+      4
+     ],
+     [
+      "logs",
+      1
+     ]
+    ],
+    "fine": [
+     [
+      "mat_gravity_seed",
+      3
+     ],
+     [
+      "petals",
+      2,
+      2,
+      4
+     ]
+    ],
+    "rare": [
+     [
+      "keep_bloom_tooth",
+      1
+     ],
+     [
+      "keep_bulb_lamp",
+      1
+     ],
+     [
+      "pouch",
+      2
+     ]
+    ],
+    "prize": [
+     [
+      "red_potion",
+      3
+     ],
+     [
+      "lantern",
+      1
+     ]
+    ],
+    "jackpot": [
+     [
+      "leaf_heart",
+      1
+     ],
+     [
+      "thorn_whip",
+      1
+     ]
+    ]
+   }
+  },
+  "shell": {
+   "tiers": {
+    "scrap": [
+     [
+      "junk_gnawed_cog",
+      3
+     ],
+     [
+      "junk_glass_dust",
+      2
+     ],
+     [
+      "junk_giggle_bone",
+      1
+     ]
+    ],
+    "plain": [
+     [
+      "mat_split_shell",
+      4
+     ],
+     [
+      "crystal_shard_teal",
+      3
+     ],
+     [
+      "crystal",
+      2
+     ]
+    ],
+    "fine": [
+     [
+      "mat_geode_heart",
+      3
+     ],
+     [
+      "mat_split_shell",
+      2,
+      2,
+      3
+     ],
+     [
+      "gold_ore",
+      2
+     ]
+    ],
+    "rare": [
+     [
+      "keep_crab_claw_clip",
+      1
+     ],
+     [
+      "keep_golem_geode",
+      1
+     ],
+     [
+      "trinket_cog",
+      2
+     ]
+    ],
+    "prize": [
+     [
+      "key",
+      2
+     ],
+     [
+      "compass",
+      1
+     ],
+     [
+      "keep_hollow_thimble",
+      1
+     ]
+    ],
+    "jackpot": [
+     [
+      "tide_trident",
+      1
+     ],
+     [
+      "frost_hammer",
+      1
+     ],
+     [
+      "ember_gauntlet",
+      1
+     ]
+    ]
+   }
+  },
+  "sky": {
+   "tiers": {
+    "scrap": [
+     [
+      "junk_button_eye",
+      2
+     ],
+     [
+      "junk_giggle_bone",
+      2
+     ],
+     [
+      "junk_singed_ribbon",
+      2
+     ]
+    ],
+    "plain": [
+     [
+      "feather",
+      4
+     ],
+     [
+      "feather_sky",
+      3
+     ],
+     [
+      "mat_glass_quill",
+      1
+     ]
+    ],
+    "fine": [
+     [
+      "mat_glass_quill",
+      3
+     ],
+     [
+      "feather_sky",
+      2,
+      2,
+      3
+     ],
+     [
+      "mat_rift_silk",
+      1
+     ]
+    ],
+    "rare": [
+     [
+      "keep_crow_monocle",
+      1
+     ],
+     [
+      "keep_roc_egg_shell",
+      1
+     ],
+     [
+      "trinket_bead",
+      2
+     ]
+    ],
+    "prize": [
+     [
+      "scroll",
+      2
+     ],
+     [
+      "compass",
+      1
+     ]
+    ],
+    "jackpot": [
+     [
+      "winged_helm",
+      1
+     ],
+     [
+      "feather_mantle",
+      1
+     ],
+     [
+      "storm_bow",
+      1
+     ]
+    ]
+   }
+  },
+  "worm": {
+   "tiers": {
+    "scrap": [
+     [
+      "junk_slime_rag",
+      4
+     ],
+     [
+      "junk_wobbly_tooth",
+      2
+     ]
+    ],
+    "plain": [
+     [
+      "mat_ribbon_sinew",
+      3
+     ],
+     [
+      "herbs",
+      2
+     ],
+     [
+      "scale_glimmer",
+      2
+     ]
+    ],
+    "fine": [
+     [
+      "mat_ribbon_sinew",
+      2,
+      2,
+      3
+     ],
+     [
+      "mat_split_shell",
+      2
+     ]
+    ],
+    "rare": [
+     [
+      "keep_worm_ring",
+      1
+     ],
+     [
+      "keep_serpent_bow",
+      1
+     ],
+     [
+      "pouch",
+      1
+     ]
+    ],
+    "prize": [
+     [
+      "red_potion",
+      2
+     ],
+     [
+      "key",
+      1
+     ]
+    ],
+    "jackpot": [
+     [
+      "thorn_whip",
+      1
+     ],
+     [
+      "wanderer_sash",
+      1
+     ]
+    ]
+   }
+  },
+  "imp": {
+   "tiers": {
+    "scrap": [
+     [
+      "junk_singed_ribbon",
+      3
+     ],
+     [
+      "junk_button_eye",
+      3
+     ],
+     [
+      "junk_gnawed_cog",
+      2
+     ]
+    ],
+    "plain": [
+     [
+      "trinket_cog",
+      2
+     ],
+     [
+      "trinket_bead",
+      2
+     ],
+     [
+      "crystal_shard_amber",
+      2
+     ]
+    ],
+    "fine": [
+     [
+      "trinket_shell",
+      2
+     ],
+     [
+      "mat_echo_pearl",
+      2
+     ],
+     [
+      "scroll",
+      1
+     ]
+    ],
+    "rare": [
+     [
+      "keep_imp_top_hat",
+      1
+     ],
+     [
+      "moon_charm",
+      1
+     ],
+     [
+      "lantern",
+      1
+     ]
+    ],
+    "prize": [
+     [
+      "compass",
+      2
+     ],
+     [
+      "key",
+      2
+     ]
+    ],
+    "jackpot": [
+     [
+      "fang_charm",
+      1
+     ],
+     [
+      "scarab_medallion",
+      1
+     ]
+    ]
+   }
+  },
+  "toad": {
+   "tiers": {
+    "scrap": [
+     [
+      "junk_slime_rag",
+      4
+     ],
+     [
+      "junk_wobbly_tooth",
+      2
+     ],
+     [
+      "junk_wilted_husk",
+      2
+     ]
+    ],
+    "plain": [
+     [
+      "herbs",
+      3
+     ],
+     [
+      "scale",
+      3
+     ],
+     [
+      "fish",
+      2
+     ]
+    ],
+    "fine": [
+     [
+      "scale_glimmer",
+      2
+     ],
+     [
+      "mat_gravity_seed",
+      1
+     ],
+     [
+      "fish",
+      2,
+      2,
+      3
+     ]
+    ],
+    "rare": [
+     [
+      "keep_toad_burp_jar",
+      1
+     ],
+     [
+      "pouch",
+      2
+     ]
+    ],
+    "prize": [
+     [
+      "red_potion",
+      3
+     ],
+     [
+      "lantern",
+      1
+     ]
+    ],
+    "jackpot": [
+     [
+      "leaf_heart",
+      1
+     ],
+     [
+      "tide_trident",
+      1
+     ]
+    ]
+   }
+  },
+  "chest": {
+   "tiers": {
+    "scrap": [
+     [
+      "junk_gnawed_cog",
+      2
+     ],
+     [
+      "junk_cracked_mirror",
+      2
+     ],
+     [
+      "junk_singed_ribbon",
+      2
+     ],
+     [
+      "junk_void_lint",
+      1
+     ]
+    ],
+    "plain": [
+     [
+      "crystal_shard_teal",
+      2
+     ],
+     [
+      "crystal_shard_amber",
+      2
+     ],
+     [
+      "scale",
+      2
+     ],
+     [
+      "feather",
+      2
+     ],
+     [
+      "herbs",
+      2
+     ],
+     [
+      "logs",
+      1
+     ]
+    ],
+    "fine": [
+     [
+      "mat_rift_silk",
+      2
+     ],
+     [
+      "mat_mirror_glass",
+      2
+     ],
+     [
+      "mat_geode_heart",
+      2
+     ],
+     [
+      "gold_ore",
+      2
+     ],
+     [
+      "red_potion",
+      2
+     ]
+    ],
+    "rare": [
+     [
+      "trinket_bead",
+      2
+     ],
+     [
+      "trinket_cog",
+      2
+     ],
+     [
+      "moon_charm",
+      2
+     ],
+     [
+      "lantern",
+      2
+     ],
+     [
+      "pouch",
+      2
+     ]
+    ],
+    "prize": [
+     [
+      "compass",
+      2
+     ],
+     [
+      "key",
+      2
+     ],
+     [
+      "framed_picture",
+      2
+     ],
+     [
+      "scroll",
+      2
+     ]
+    ],
+    "jackpot": [
+     [
+      "cosmic_chest",
+      1
+     ],
+     [
+      "star_ring",
+      1
+     ],
+     [
+      "cosmic_blade",
+      1
+     ],
+     [
+      "phoenix_vial",
+      1
+     ],
+     [
+      "scarab_medallion",
+      1
+     ]
+    ]
+   }
+  },
+  "dragon": {
+   "tiers": {
+    "scrap": [
+     [
+      "junk_singed_ribbon",
+      3
+     ],
+     [
+      "junk_giggle_bone",
+      2
+     ]
+    ],
+    "plain": [
+     [
+      "scale_ember",
+      4
+     ],
+     [
+      "mat_dragon_ember",
+      2
+     ]
+    ],
+    "fine": [
+     [
+      "mat_dragon_ember",
+      3,
+      1,
+      2
+     ],
+     [
+      "scale_glimmer",
+      2
+     ]
+    ],
+    "rare": [
+     [
+      "mat_dragon_ember",
+      2,
+      2,
+      3
+     ],
+     [
+      "moon_charm",
+      1
+     ],
+     [
+      "phoenix_vial",
+      1
+     ]
+    ],
+    "prize": [
+     [
+      "magma_cleaver",
+      1
+     ],
+     [
+      "ember_mace",
+      1
+     ],
+     [
+      "ember_gauntlet",
+      1
+     ],
+     [
+      "phoenix_vial",
+      1
+     ]
+    ],
+    "jackpot": [
+     [
+      "cosmic_blade",
+      1
+     ],
+     [
+      "magma_cleaver",
+      1
+     ],
+     [
+      "eclipse_twinblades",
+      1
+     ],
+     [
+      "cosmic_orb",
+      1
+     ]
+    ]
+   }
+  },
+  "demon": {
+   "tiers": {
+    "scrap": [
+     [
+      "junk_void_lint",
+      3
+     ],
+     [
+      "junk_singed_ribbon",
+      2
+     ]
+    ],
+    "plain": [
+     [
+      "mat_demon_horn",
+      3
+     ],
+     [
+      "mat_void_ink",
+      3
+     ]
+    ],
+    "fine": [
+     [
+      "mat_demon_horn",
+      3,
+      1,
+      2
+     ],
+     [
+      "mat_echo_pearl",
+      2
+     ]
+    ],
+    "rare": [
+     [
+      "mat_demon_horn",
+      2,
+      2,
+      3
+     ],
+     [
+      "scarab_medallion",
+      1
+     ],
+     [
+      "void_crystal",
+      1
+     ]
+    ],
+    "prize": [
+     [
+      "abyss_scythe",
+      1
+     ],
+     [
+      "eclipse_twinblades",
+      1
+     ],
+     [
+      "void_crystal",
+      1
+     ],
+     [
+      "fang_charm",
+      1
+     ]
+    ],
+    "jackpot": [
+     [
+      "abyss_scythe",
+      1
+     ],
+     [
+      "cosmic_chest",
+      1
+     ],
+     [
+      "eclipse_twinblades",
+      1
+     ],
+     [
+      "cosmic_orb",
+      1
+     ]
+    ]
+   }
+  },
+  "mat_hide": {
+   "tiers": {
+    "scrap": [
+     [
+      "mat_hide",
+      4
+     ]
+    ],
+    "plain": [
+     [
+      "mat_leather",
+      3
+     ],
+     [
+      "mat_hide",
+      2
+     ]
+    ],
+    "fine": [
+     [
+      "mat_leather",
+      2,
+      2,
+      3
+     ]
+    ]
+   }
+  },
+  "mat_bone": {
+   "tiers": {
+    "scrap": [
+     [
+      "mat_bone",
+      4
+     ]
+    ],
+    "plain": [
+     [
+      "mat_bone",
+      2,
+      1,
+      2
+     ]
+    ],
+    "fine": [
+     [
+      "mat_bone",
+      2,
+      2,
+      3
+     ]
+    ]
+   }
+  },
+  "mat_feather": {
+   "tiers": {
+    "scrap": [
+     [
+      "feather",
+      4
+     ]
+    ],
+    "plain": [
+     [
+      "feather",
+      3
+     ],
+     [
+      "feather_dusk",
+      1
+     ]
+    ],
+    "fine": [
+     [
+      "feather_sky",
+      2
+     ]
+    ]
+   }
+  },
+  "mat_scale": {
+   "tiers": {
+    "scrap": [
+     [
+      "scale",
+      4
+     ]
+    ],
+    "plain": [
+     [
+      "scale",
+      2,
+      1,
+      2
+     ]
+    ],
+    "fine": [
+     [
+      "scale_glimmer",
+      1
+     ]
+    ]
+   }
+  },
+  "mat_chitin": {
+   "tiers": {
+    "scrap": [
+     [
+      "mat_chitin",
+      4
+     ]
+    ],
+    "plain": [
+     [
+      "mat_chitin",
+      2,
+      1,
+      2
+     ]
+    ],
+    "fine": [
+     [
+      "mat_chitin",
+      2,
+      2,
+      3
+     ]
+    ]
+   }
+  },
+  "mat_crystal": {
+   "tiers": {
+    "scrap": [
+     [
+      "crystal_shard_teal",
+      2
+     ]
+    ],
+    "plain": [
+     [
+      "crystal",
+      3
+     ]
+    ],
+    "fine": [
+     [
+      "crystal",
+      2,
+      2,
+      3
+     ],
+     [
+      "crystal_shard_amber",
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "tables": {
+  "rift_hound": {
+   "size": "medium",
+   "pools": [
+    "beast",
+    "rift"
+   ],
+   "signature": {
+    "item": "keep_hound_whistle",
+    "chance": 0.03
+   },
+   "note": "a dog that is mostly doorway"
+  },
+  "split_stag": {
+   "size": "large",
+   "pools": [
+    "beast",
+    "rift"
+   ],
+   "signature": {
+    "item": "keep_split_antler",
+    "chance": 0.03
+   }
+  },
+  "mirror_boar": {
+   "size": "medium",
+   "pools": [
+    "beast",
+    "mirror"
+   ],
+   "signature": {
+    "item": "keep_boar_tusk_comb",
+    "chance": 0.03
+   }
+  },
+  "void_bear": {
+   "size": "large",
+   "pools": [
+    "beast",
+    "void"
+   ],
+   "signature": {
+    "item": "keep_bear_button",
+    "chance": 0.03
+   }
+  },
+  "mirror_moth": {
+   "size": "small",
+   "pools": [
+    "mirror"
+   ],
+   "signature": {
+    "item": "keep_moth_lace",
+    "chance": 0.03
+   }
+  },
+  "shard_crab": {
+   "size": "small",
+   "pools": [
+    "shell"
+   ],
+   "signature": {
+    "item": "keep_crab_claw_clip",
+    "chance": 0.03
+   }
+  },
+  "gravity_bulb": {
+   "size": "small",
+   "pools": [
+    "flora"
+   ],
+   "signature": {
+    "item": "keep_bulb_lamp",
+    "chance": 0.03
+   }
+  },
+  "split_worm": {
+   "size": "medium",
+   "pools": [
+    "worm"
+   ],
+   "signature": {
+    "item": "keep_worm_ring",
+    "chance": 0.03
+   }
+  },
+  "shell_titan": {
+   "size": "boss",
+   "pools": [
+    "shell"
+   ],
+   "note": "a boss: first-clear keepsake below",
+   "rolls": [
+    3,
+    3
+   ],
+   "currency": [
+    160,
+    320
+   ],
+   "first_clear": {
+    "item": "keep_fc_shell_titan"
+   }
+  },
+  "hat_imp": {
+   "size": "small",
+   "pools": [
+    "imp"
+   ],
+   "signature": {
+    "item": "keep_imp_top_hat",
+    "chance": 0.04
+   }
+  },
+  "glass_crow": {
+   "size": "small",
+   "pools": [
+    "sky",
+    "mirror"
+   ],
+   "signature": {
+    "item": "keep_crow_monocle",
+    "chance": 0.03
+   }
+  },
+  "hollow_giant": {
+   "size": "very_large",
+   "pools": [
+    "shell",
+    "void"
+   ],
+   "signature": {
+    "item": "keep_hollow_thimble",
+    "chance": 0.04
+   }
+  },
+  "ribbon_serpent": {
+   "size": "large",
+   "pools": [
+    "worm"
+   ],
+   "signature": {
+    "item": "keep_serpent_bow",
+    "chance": 0.03
+   }
+  },
+  "rift_roc": {
+   "size": "very_large",
+   "pools": [
+    "sky",
+    "rift"
+   ],
+   "signature": {
+    "item": "keep_roc_egg_shell",
+    "chance": 0.04
+   }
+  },
+  "snap_bloom": {
+   "size": "small",
+   "pools": [
+    "flora"
+   ],
+   "signature": {
+    "item": "keep_bloom_tooth",
+    "chance": 0.03
+   }
+  },
+  "geode_golem": {
+   "size": "large",
+   "pools": [
+    "shell"
+   ],
+   "signature": {
+    "item": "keep_golem_geode",
+    "chance": 0.03
+   }
+  },
+  "mirror_spider": {
+   "size": "small",
+   "pools": [
+    "mirror"
+   ],
+   "signature": {
+    "item": "keep_spider_bell",
+    "chance": 0.03
+   }
+  },
+  "gulp_toad": {
+   "size": "medium",
+   "pools": [
+    "toad"
+   ],
+   "signature": {
+    "item": "keep_toad_burp_jar",
+    "chance": 0.03
+   }
+  },
+  "shardfang": {
+   "size": "medium",
+   "pools": [
+    "beast",
+    "shell"
+   ],
+   "note": "already in the game: scaly, crystal-spined runner"
+  },
+  "bramblejaw": {
+   "size": "large",
+   "pools": [
+    "beast",
+    "flora"
+   ],
+   "note": "already in the game: thorny horned beast"
+  },
+  "generic_small": {
+   "size": "small",
+   "pools": [
+    "beast"
+   ],
+   "note": "fallback by size tier when a kind has no table"
+  },
+  "generic_medium": {
+   "size": "medium",
+   "pools": [
+    "beast"
+   ],
+   "note": "fallback by size tier when a kind has no table"
+  },
+  "generic_large": {
+   "size": "large",
+   "pools": [
+    "beast"
+   ],
+   "note": "fallback by size tier when a kind has no table"
+  },
+  "generic_very_large": {
+   "size": "very_large",
+   "pools": [
+    "beast"
+   ],
+   "note": "fallback by size tier when a kind has no table"
+  },
+  "generic_boss": {
+   "size": "boss",
+   "pools": [
+    "beast",
+    "shell"
+   ],
+   "note": "fallback for a boss with no table of its own",
+   "first_clear": {
+    "item": "keep_fc_dungeon"
+   }
+  },
+  "sparring_dummy": {
+   "size": "small",
+   "pools": [
+    "beast"
+   ],
+   "currency": [
+    1,
+    3
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "safe_zone_ok": true,
+   "note": "sparring targets respawn at once: straw and splinters, no big prizes"
+  },
+  "sparring_construct": {
+   "size": "small",
+   "pools": [
+    "shell"
+   ],
+   "currency": [
+    1,
+    3
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "safe_zone_ok": true,
+   "note": "sparring targets respawn at once: crystals, no big prizes"
+  },
+  "sparring_brawler": {
+   "size": "small",
+   "pools": [
+    "beast",
+    "sky"
+   ],
+   "currency": [
+    1,
+    3
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "safe_zone_ok": true,
+   "note": "sparring targets respawn at once: scales and feathers, no big prizes"
+  },
+  "sparring_default": {
+   "size": "small",
+   "pools": [
+    "beast"
+   ],
+   "currency": [
+    1,
+    3
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "safe_zone_ok": true,
+   "note": "sparring targets respawn at once: anything else on the grounds, no big prizes"
+  },
+  "world_boss_dragon": {
+   "size": "boss",
+   "pools": [
+    "dragon"
+   ],
+   "rolls": [
+    10,
+    10
+   ],
+   "currency": [
+    900,
+    1500
+   ],
+   "tier_shift": 1.0,
+   "guaranteed": {
+    "tier": "fine",
+    "count": 2
+   },
+   "first_clear": {
+    "item": "keep_fc_dragon"
+   },
+   "signature": {
+    "item": "mat_dragon_ember",
+    "chance": 1.0,
+    "count": [
+     2,
+     4
+    ]
+   },
+   "note": "very hard world boss"
+  },
+  "world_boss_demon": {
+   "size": "boss",
+   "pools": [
+    "demon"
+   ],
+   "rolls": [
+    8,
+    8
+   ],
+   "currency": [
+    800,
+    1300
+   ],
+   "tier_shift": 1.0,
+   "guaranteed": {
+    "tier": "fine",
+    "count": 2
+   },
+   "first_clear": {
+    "item": "keep_fc_demon"
+   },
+   "signature": {
+    "item": "mat_demon_horn",
+    "chance": 1.0,
+    "count": [
+     2,
+     4
+    ]
+   },
+   "note": "very hard world boss"
+  },
+  "chest": {
+   "size": "small",
+   "pools": [
+    "chest"
+   ],
+   "rolls": [
+    2,
+    2
+   ],
+   "currency": [
+    10,
+    40
+   ],
+   "currency_chance": 1.0,
+   "safe_zone_ok": true,
+   "mimic": {
+    "chance": 0.125,
+    "rolls": 3,
+    "bump_tier": 1
+   },
+   "note": "a normal chest: 2 rolls; 1 in 8 is a mimic that pays one tier up with 3 rolls"
+  },
+  "secret_chest": {
+   "size": "small",
+   "pools": [
+    "chest"
+   ],
+   "rolls": [
+    3,
+    3
+   ],
+   "min_tier": "fine",
+   "currency": [
+    30,
+    90
+   ],
+   "currency_chance": 1.0,
+   "safe_zone_ok": true,
+   "note": "3 rolls, never below fine"
+  },
+  "gather_bonus": {
+   "size": "small",
+   "pools": [
+    "flora",
+    "chest"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "currency": [
+    0,
+    0
+   ],
+   "currency_chance": 0.0,
+   "max_tier": "rare",
+   "safe_zone_ok": true,
+   "note": "for a gathering node that wants a bonus roll (no shards)"
+  },
+  "dungeon_boss": {
+   "size": "boss",
+   "pools": [
+    "chest",
+    "beast"
+   ],
+   "rolls": [
+    3,
+    3
+   ],
+   "guaranteed": {
+    "tier": "fine",
+    "count": 1
+   },
+   "currency": [
+    150,
+    300
+   ],
+   "first_clear": {
+    "item": "keep_fc_dungeon"
+   },
+   "safe_zone_ok": true,
+   "note": "default dungeon boss: pass opts.first_clear_id so the keepsake is once per boss"
+  },
+  "critter_hide": {
+   "size": "small",
+   "pools": [
+    "mat_hide"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): grazers",
+   "currency": [
+    0,
+    2
+   ],
+   "currency_chance": 0.25
+  },
+  "critter_hide_bone": {
+   "size": "small",
+   "pools": [
+    "mat_hide",
+    "mat_bone"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): foragers",
+   "currency": [
+    0,
+    2
+   ],
+   "currency_chance": 0.25
+  },
+  "critter_hide_bone_big": {
+   "size": "large",
+   "pools": [
+    "mat_hide",
+    "mat_bone"
+   ],
+   "rolls": [
+    1,
+    2
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): big plateau grazers",
+   "currency": [
+    0,
+    2
+   ],
+   "currency_chance": 0.25
+  },
+  "critter_crystal": {
+   "size": "large",
+   "pools": [
+    "mat_hide",
+    "mat_crystal"
+   ],
+   "rolls": [
+    1,
+    2
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): crystal-backed valley grazers",
+   "currency": [
+    0,
+    2
+   ],
+   "currency_chance": 0.25
+  },
+  "critter_feather": {
+   "size": "small",
+   "pools": [
+    "mat_feather"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): waders and flyers",
+   "currency": [
+    0,
+    2
+   ],
+   "currency_chance": 0.25
+  },
+  "critter_chitin": {
+   "size": "small",
+   "pools": [
+    "mat_chitin"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): night crawlers (bugs)",
+   "currency": [
+    0,
+    2
+   ],
+   "currency_chance": 0.25
+  },
+  "critter_scale": {
+   "size": "small",
+   "pools": [
+    "mat_scale"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): fish",
+   "currency": [
+    0,
+    2
+   ],
+   "currency_chance": 0.25
+  },
+  "critter_scale_big": {
+   "size": "medium",
+   "pools": [
+    "mat_scale",
+    "mat_bone"
+   ],
+   "rolls": [
+    1,
+    2
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): the river giant",
+   "currency": [
+    0,
+    2
+   ],
+   "currency_chance": 0.25
+  },
+  "gulpling": {
+   "size": "small",
+   "pools": [
+    "mat_hide"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): toad"
+  },
+  "wobble_bulb": {
+   "size": "small",
+   "pools": [
+    "mat_crystal"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): floating crystal bulb"
+  },
+  "prism_moth": {
+   "size": "small",
+   "pools": [
+    "mat_chitin"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): moth"
+  },
+  "twintail_biter": {
+   "size": "small",
+   "pools": [
+    "mat_hide",
+    "mat_bone"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): small beast"
+  },
+  "dreamdeer": {
+   "size": "medium",
+   "pools": [
+    "mat_hide"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): deer"
+  },
+  "stilt_stalker": {
+   "size": "medium",
+   "pools": [
+    "mat_feather"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): wading bird"
+  },
+  "puddle_newt": {
+   "size": "small",
+   "pools": [
+    "mat_scale"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): newt"
+  },
+  "plate_tortoise": {
+   "size": "large",
+   "pools": [
+    "mat_scale",
+    "mat_bone"
+   ],
+   "rolls": [
+    1,
+    2
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): tortoise"
+  },
+  "puff_moth": {
+   "size": "small",
+   "pools": [
+    "mat_chitin"
+   ],
+   "rolls": [
+    1,
+    1
+   ],
+   "max_tier": "fine",
+   "no_pity": true,
+   "note": "crafting materials (creature-behaviour fix, Oct 14, 2026): moth"
+  }
+ }
+}

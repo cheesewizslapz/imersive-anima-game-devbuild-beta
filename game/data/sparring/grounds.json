@@ -1,0 +1,40 @@
+{
+  "about": "Sparring Grounds layout (sparring helper, Oct 11, 2026). Godot coordinates (Y up, metres). The grounds sit just past the far side of the hub clearing (clearing centre 0,0,26), off the trails and the stone path. Pieces are placed in polar coordinates around the centre: 'a' is degrees from the entrance direction (0 = toward the clearing, turning about +Y), 'r' is metres from the centre. 'face': 'centre' (front looks at the middle), 'out' (front looks away) or a number of degrees. Every piece is set on the terrain at its own spot.",
+  "centre": [-10.0, -0.4, 67.0],
+  "entrance_toward": [0.0, 0.0, 26.0],
+  "ring_radius": 14.5,
+  "clear_radius": 15.6,
+  "clear_plants": true,
+  "torch_light": {"range": 7.5, "energy": 1.6, "colour": "#ffb85c", "flicker": 0.12},
+  "pieces": [
+    {"piece": "standing_stone_a", "a": 16, "r": 14.5, "face": "centre", "col": [0.55, 3.0]},
+    {"piece": "standing_stone_b", "a": -16, "r": 14.5, "face": "centre", "col": [0.65, 2.4]},
+    {"piece": "crystal_post", "a": 45, "r": 14.6, "face": "centre", "col": [0.4, 2.2]},
+    {"piece": "standing_stone_b", "a": 75, "r": 14.4, "face": "centre", "col": [0.65, 2.4]},
+    {"piece": "standing_stone_a", "a": 105, "r": 14.5, "face": "centre", "col": [0.55, 3.0]},
+    {"piece": "crystal_post", "a": 135, "r": 14.6, "face": "centre", "col": [0.4, 2.2]},
+    {"piece": "standing_stone_a", "a": 165, "r": 14.5, "face": "centre", "col": [0.55, 3.0]},
+    {"piece": "standing_stone_b", "a": -165, "r": 14.4, "face": "centre", "col": [0.65, 2.4]},
+    {"piece": "crystal_post", "a": -135, "r": 14.6, "face": "centre", "col": [0.4, 2.2]},
+    {"piece": "standing_stone_a", "a": -105, "r": 14.5, "face": "centre", "col": [0.55, 3.0]},
+    {"piece": "standing_stone_b", "a": -75, "r": 14.4, "face": "centre", "col": [0.65, 2.4]},
+    {"piece": "crystal_post", "a": -45, "r": 14.6, "face": "centre", "col": [0.4, 2.2]},
+    {"piece": "sign_board", "a": 0, "r": 17.8, "face": "out", "col_box": [3.2, 2.6, 0.3], "label": "SPARRING GROUNDS"},
+    {"piece": "torch", "a": 9, "r": 16.6, "face": "out", "col": [0.2, 2.0], "light": true},
+    {"piece": "torch", "a": -9, "r": 16.6, "face": "out", "col": [0.2, 2.0], "light": true},
+    {"piece": "torch", "a": 90, "r": 12.6, "face": "centre", "col": [0.2, 2.0], "light": true},
+    {"piece": "torch", "a": -90, "r": 12.6, "face": "centre", "col": [0.2, 2.0], "light": true},
+    {"piece": "bench", "a": 58, "r": 17.2, "face": "centre", "col_box": [2.3, 0.5, 0.55]},
+    {"piece": "weapon_rack", "a": -32, "r": 12.4, "face": "centre", "col_box": [2.6, 1.8, 0.6]}
+  ],
+  "targets": [
+    {"type": "dummy", "id": "dummy_1", "a": 30, "r": 8.2},
+    {"type": "dummy", "id": "dummy_2", "a": 52, "r": 9.0},
+    {"type": "dummy", "id": "dummy_3", "a": 74, "r": 9.4},
+    {"type": "construct", "id": "construct_1", "a": 155, "r": 7.0},
+    {"type": "construct", "id": "construct_2", "a": 180, "r": 4.5},
+    {"type": "construct", "id": "construct_3", "a": -155, "r": 7.0},
+    {"type": "brawler", "id": "brawler_crystalhorn", "kind": "crystalhorn", "a": -65, "r": 8.0},
+    {"type": "brawler", "id": "brawler_frillrunner", "kind": "frillrunner", "a": -112, "r": 8.5}
+  ]
+}

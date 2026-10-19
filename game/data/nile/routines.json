@@ -1,0 +1,1472 @@
+{
+ "about": "Where the Sefarrun townsfolk spend the day and night (nile_people agent, Claude, Oct 11, 2026). Per kind: how many live in the city (count), their walk speed (m/s, from the walk clip's foot slide), the default wander radius (metres around a spot, the Wanderer's home_radius) and a schedule: for each phase, groups of {area, count, activity (clip -> share of the time), wander_radius, notes}. Townsfolk not listed in a phase are at home (hide or despawn them). Areas, posts and routes are below; coordinates are Godot world (Y up, x east, z south), y from the region height map. Area names follow the brief, so the assembly can swap centres (the bazaar already moved: see areas.bazaar).",
+ "coords": "Godot world; rot_y = Godot rotation.y in degrees, 0 = the model's front facing +Z (south), 90 = east",
+ "phases": {
+  "dawn": {
+   "hours": [
+    5,
+    8
+   ],
+   "night_amount": "falling 0.6 -> 0.2"
+  },
+  "day": {
+   "hours": [
+    8,
+    17
+   ],
+   "night_amount": "below 0.2"
+  },
+  "dusk": {
+   "hours": [
+    17,
+    20
+   ],
+   "night_amount": "rising 0.2 -> 0.6"
+  },
+  "night": {
+   "hours": [
+    20,
+    5
+   ],
+   "night_amount": "above 0.6 (LifeUtil.night_amount)"
+  }
+ },
+ "areas": {
+  "plaza": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "radius": 38.0,
+   "notes": "main plaza; the fountain (r 9.7, nile_city) at the centre: keep 11 m clear of it"
+  },
+  "bazaar": {
+   "centre": [
+    -0.2,
+    0.0,
+    127.7
+   ],
+   "radius": 55.0,
+   "default_centre": [
+    40.0,
+    0.0,
+    -90.0
+   ],
+   "default_radius": 60.0,
+   "notes": "covered bazaar. centre = nile_city's current bazaar (read Oct 11 15:20; it moved it off the terrace edge); default_* = the brief's. Swap centres freely, the name stays."
+  },
+  "quay_market": {
+   "centre": [
+    199.4,
+    -5.0,
+    -35.1
+   ],
+   "radius": 25.0,
+   "notes": "nile_city's quay market stalls on the river promenade (46 stalls around this centre)"
+  },
+  "quay_front": {
+   "centre": [
+    212.9,
+    -5.0,
+    -26.7
+   ],
+   "radius": 30.0,
+   "notes": "river landing of the processional road (keep the road's 14 m clear)"
+  },
+  "harbour_mole": {
+   "centre": [
+    217.7,
+    -5.0,
+    50.0
+   ],
+   "radius": 15.0,
+   "notes": "mole head between the river and the harbour basin"
+  },
+  "citadel": {
+   "centre": [
+    -285.7,
+    10.0,
+    36.2
+   ],
+   "radius": 40.0,
+   "city_centre": [
+    -290.4,
+    10.0,
+    -9.6
+   ],
+   "city_radius": 70.0,
+   "notes": "the brief's marker on the road; nile_city's citadel terrace area given as city_*"
+  },
+  "arrival_pad": {
+   "centre": [
+    -575.0,
+    14.0,
+    -48.0
+   ],
+   "radius": 16.0,
+   "notes": "Traveller's Landing and its beacon; keep the pad's middle 6 m clear for the player arriving"
+  },
+  "temple": {
+   "centre": [
+    -8.3,
+    0.0,
+    -73.5
+   ],
+   "radius": 34.0,
+   "notes": "nile_city's temple precinct (steps face the plaza); optional, falls back to the plaza"
+  },
+  "strip_fields": {
+   "biome_class": 7,
+   "points": [
+    {
+     "at": [
+      212.0,
+      -6.17,
+      520.0
+     ]
+    },
+    {
+     "at": [
+      160.0,
+      -6.18,
+      541.0
+     ]
+    },
+    {
+     "at": [
+      263.0,
+      -6.1,
+      500.0
+     ]
+    },
+    {
+     "at": [
+      118.0,
+      -6.16,
+      559.0
+     ]
+    },
+    {
+     "at": [
+      75.0,
+      -6.16,
+      578.0
+     ]
+    },
+    {
+     "at": [
+      200.0,
+      -6.15,
+      564.0
+     ]
+    },
+    {
+     "at": [
+      252.0,
+      -6.15,
+      544.0
+     ]
+    },
+    {
+     "at": [
+      303.0,
+      -6.05,
+      523.0
+     ]
+    },
+    {
+     "at": [
+      159.0,
+      -6.16,
+      586.0
+     ]
+    },
+    {
+     "at": [
+      113.0,
+      -6.17,
+      604.0
+     ]
+    }
+   ],
+   "notes": "strip-field points nearest the city (interior pixels, 45 m apart, ~500 m south); y from the height map"
+  },
+  "river_beach": {
+   "biome_class": 3,
+   "points": [
+    {
+     "at": [
+      503.0,
+      -7.67,
+      -803.0
+     ]
+    },
+    {
+     "at": [
+      512.0,
+      -7.71,
+      -837.0
+     ]
+    },
+    {
+     "at": [
+      530.0,
+      -7.62,
+      -869.0
+     ]
+    },
+    {
+     "at": [
+      324.0,
+      -7.59,
+      -995.0
+     ]
+    },
+    {
+     "at": [
+      329.0,
+      -7.58,
+      -1030.0
+     ]
+    },
+    {
+     "at": [
+      651.0,
+      -7.57,
+      1077.0
+     ]
+    },
+    {
+     "at": [
+      671.0,
+      -7.72,
+      1107.0
+     ]
+    },
+    {
+     "at": [
+      689.0,
+      -7.58,
+      1138.0
+     ]
+    },
+    {
+     "at": [
+      700.0,
+      -7.75,
+      1173.0
+     ]
+    }
+   ],
+   "notes": "sand/beach points on the city's bank (interior pixels, 35 m apart); the nearest are ~0.9 km north of the plaza"
+  },
+  "fishing_quay": {
+   "spots": [
+    {
+     "at": [
+      217.66,
+      -5.0,
+      -39.56
+     ],
+     "rot_y": 98.7,
+     "water_y": -8.0,
+     "water_ahead_m": 2.0,
+     "on_class": 9
+    },
+    {
+     "at": [
+      220.69,
+      -5.0,
+      -15.29
+     ],
+     "rot_y": 94.5,
+     "water_y": -8.0,
+     "water_ahead_m": 2.0,
+     "on_class": 9
+    },
+    {
+     "at": [
+      220.66,
+      -5.0,
+      -8.53
+     ],
+     "rot_y": 98.3,
+     "water_y": -8.0,
+     "water_ahead_m": 2.0,
+     "on_class": 9
+    },
+    {
+     "at": [
+      216.68,
+      -5.0,
+      -46.43
+     ],
+     "rot_y": 96.6,
+     "water_y": -8.0,
+     "water_ahead_m": 2.0,
+     "on_class": 9
+    },
+    {
+     "at": [
+      221.95,
+      -5.0,
+      -2.99
+     ],
+     "rot_y": 95.7,
+     "water_y": -8.0,
+     "water_ahead_m": 2.0,
+     "on_class": 9
+    },
+    {
+     "at": [
+      216.95,
+      -5.0,
+      -52.0
+     ],
+     "rot_y": 94.3,
+     "water_y": -8.0,
+     "water_ahead_m": 2.0,
+     "on_class": 9
+    },
+    {
+     "at": [
+      215.67,
+      -5.0,
+      -57.49
+     ],
+     "rot_y": 97.7,
+     "water_y": -8.0,
+     "water_ahead_m": 2.0,
+     "on_class": 9
+    },
+    {
+     "at": [
+      222.68,
+      -5.0,
+      3.66
+     ],
+     "rot_y": 95.2,
+     "water_y": -8.0,
+     "water_ahead_m": 2.0,
+     "on_class": 9
+    },
+    {
+     "at": [
+      214.94,
+      -5.0,
+      -64.15
+     ],
+     "rot_y": 94.3,
+     "water_y": -8.0,
+     "water_ahead_m": 3.0,
+     "on_class": 9
+    },
+    {
+     "at": [
+      222.95,
+      -5.0,
+      10.0
+     ],
+     "rot_y": 94.3,
+     "water_y": -8.0,
+     "water_ahead_m": 2.0,
+     "on_class": 9
+    }
+   ],
+   "notes": "quay paving 0.3 m back from the 3 m quay wall, facing the river (rot_y); keep fish-loop for these spots: its line hangs 4.8 m from the rod tip to the water"
+  },
+  "fishing_mole": {
+   "spots": [
+    {
+     "at": [
+      218.68,
+      -5.0,
+      53.64
+     ],
+     "rot_y": 10.6,
+     "water_y": -8.0,
+     "water_ahead_m": 2.0,
+     "on_class": 9
+    },
+    {
+     "at": [
+      212.75,
+      -5.0,
+      54.62
+     ],
+     "rot_y": 11.7,
+     "water_y": -8.0,
+     "water_ahead_m": 3.0,
+     "on_class": 9
+    },
+    {
+     "at": [
+      226.06,
+      -5.0,
+      53.07
+     ],
+     "rot_y": 33.8,
+     "water_y": -8.0,
+     "water_ahead_m": 3.0,
+     "on_class": 9
+    },
+    {
+     "at": [
+      212.99,
+      -5.0,
+      56.95
+     ],
+     "rot_y": 6.7,
+     "water_y": -8.0,
+     "water_ahead_m": 2.0,
+     "on_class": 9
+    }
+   ],
+   "notes": "same, on the harbour mole"
+  }
+ },
+ "posts": {
+  "notes": "guard posts: pairs at the plaza's two road entries, the citadel and the quay landing (9 m off the road centreline, facing across), and two at the arrival pad edge facing the beacon",
+  "guard": [
+   {
+    "at": [
+     38.58,
+     0.0,
+     -13.74
+    ],
+    "rot_y": 7.2,
+    "notes": "plaza, east road entry (road edge, facing across the road)"
+   },
+   {
+    "at": [
+     40.84,
+     0.0,
+     4.12
+    ],
+    "rot_y": -172.8,
+    "notes": "plaza, east road entry (road edge, facing across the road)"
+   },
+   {
+    "at": [
+     -40.79,
+     0.0,
+     -3.73
+    ],
+    "rot_y": 7.2,
+    "notes": "plaza, west road entry (road edge, facing across the road)"
+   },
+   {
+    "at": [
+     -38.54,
+     0.0,
+     14.13
+    ],
+    "rot_y": -172.8,
+    "notes": "plaza, west road entry (road edge, facing across the road)"
+   },
+   {
+    "at": [
+     -286.82,
+     10.0,
+     27.29
+    ],
+    "rot_y": 7.2,
+    "notes": "citadel, on the processional road (road edge, facing across the road)"
+   },
+   {
+    "at": [
+     -284.57,
+     10.0,
+     45.15
+    ],
+    "rot_y": -172.8,
+    "notes": "citadel, on the processional road (road edge, facing across the road)"
+   },
+   {
+    "at": [
+     205.87,
+     -5.0,
+     -34.83
+    ],
+    "rot_y": 7.2,
+    "notes": "quay landing (road edge, facing across the road)"
+   },
+   {
+    "at": [
+     208.12,
+     -5.0,
+     -16.97
+    ],
+    "rot_y": -172.8,
+    "notes": "quay landing (road edge, facing across the road)"
+   },
+   {
+    "at": [
+     -569.78,
+     14.0,
+     -59.36
+    ],
+    "rot_y": -24.7,
+    "notes": "arrival pad edge, facing the beacon"
+   },
+   {
+    "at": [
+     -580.22,
+     14.0,
+     -36.64
+    ],
+    "rot_y": 155.3,
+    "notes": "arrival pad edge, facing the beacon"
+   }
+  ]
+ },
+ "routes": {
+  "water": {
+   "points": [
+    [
+     205.39,
+     -5.0,
+     -22.67
+    ],
+    [
+     173.21,
+     -5.0,
+     -18.62
+    ],
+    [
+     141.03,
+     -5.0,
+     -14.56
+    ],
+    [
+     108.85,
+     -5.0,
+     -10.5
+    ],
+    [
+     76.67,
+     -3.09,
+     -6.44
+    ],
+    [
+     44.49,
+     0.0,
+     -2.39
+    ],
+    [
+     12.31,
+     0.0,
+     1.67
+    ],
+    [
+     6.0,
+     0.0,
+     10.5
+    ],
+    [
+     4.0,
+     0.0,
+     60.0
+    ],
+    [
+     0.0,
+     0.0,
+     100.0
+    ]
+   ],
+   "stops": {
+    "0": "river (fill the jars: carry-loop 8-14 s)",
+    "last": "bazaar (carry-loop)",
+    "fountain": [
+     6.0,
+     0.0,
+     10.5
+    ]
+   },
+   "notes": "quay landing up the processional road (ramps at the terrace walls) to the plaza fountain, then to the bazaar; walk it back and forth. Walk 3 m right of the road centre."
+  },
+  "road_patrol": {
+   "points": [
+    [
+     204.51,
+     -5.0,
+     -29.62
+    ],
+    [
+     155.44,
+     -5.0,
+     -23.43
+    ],
+    [
+     106.37,
+     -5.0,
+     -17.24
+    ],
+    [
+     57.3,
+     -0.89,
+     -11.06
+    ],
+    [
+     8.23,
+     0.0,
+     -4.87
+    ],
+    [
+     -40.84,
+     0.0,
+     1.31
+    ],
+    [
+     -89.92,
+     1.63,
+     7.5
+    ],
+    [
+     -138.99,
+     5.0,
+     13.69
+    ],
+    [
+     -188.06,
+     5.35,
+     19.87
+    ],
+    [
+     -237.13,
+     10.0,
+     26.06
+    ],
+    [
+     -286.2,
+     10.0,
+     32.25
+    ]
+   ],
+   "notes": "guard patrol along the processional road, quay to citadel and back, 4 m off the centreline"
+  },
+  "caravan": {
+   "points": [
+    [
+     -575.0,
+     14.0,
+     -48.0
+    ],
+    [
+     -469.8,
+     11.94,
+     23.0
+    ],
+    [
+     -352.2,
+     10.0,
+     44.6
+    ],
+    [
+     -351.7,
+     10.0,
+     48.57
+    ],
+    [
+     -290.18,
+     10.0,
+     40.81
+    ],
+    [
+     -228.67,
+     10.0,
+     33.06
+    ],
+    [
+     -167.15,
+     5.0,
+     25.3
+    ],
+    [
+     -105.64,
+     3.57,
+     17.55
+    ],
+    [
+     -44.12,
+     0.0,
+     9.79
+    ]
+   ],
+   "notes": "arrival pad -> causeway -> citadel back gate -> processional road -> plaza west entry; drivers walk beside their lanternback (nile_creatures) or ride (drive-loop)"
+  }
+ },
+ "kinds": {
+  "nile_stall_keeper": {
+   "count": 14,
+   "home": "bazaar",
+   "wander_radius": 5.0,
+   "schedule": {
+    "dawn": [
+     {
+      "area": "bazaar",
+      "count": 10,
+      "activity": {
+       "walk-loop": 0.5,
+       "idle-loop": 0.5
+      },
+      "wander_radius": 8.0,
+      "notes": "setting up"
+     },
+     {
+      "area": "quay_market",
+      "count": 4,
+      "activity": {
+       "walk-loop": 0.4,
+       "idle-loop": 0.6
+      },
+      "wander_radius": 6.0
+     }
+    ],
+    "day": [
+     {
+      "area": "bazaar",
+      "count": 10,
+      "activity": {
+       "sell-loop": 0.6,
+       "talk-loop": 0.25,
+       "idle-loop": 0.15
+      },
+      "wander_radius": 3.0,
+      "notes": "one per stall, facing the lane"
+     },
+     {
+      "area": "quay_market",
+      "count": 4,
+      "activity": {
+       "sell-loop": 0.6,
+       "talk-loop": 0.25,
+       "idle-loop": 0.15
+      },
+      "wander_radius": 3.0
+     }
+    ],
+    "dusk": [
+     {
+      "area": "bazaar",
+      "count": 6,
+      "activity": {
+       "sell-loop": 0.5,
+       "talk-loop": 0.5
+      },
+      "wander_radius": 3.0
+     },
+     {
+      "area": "plaza",
+      "count": 4,
+      "activity": {
+       "talk-loop": 0.5,
+       "sit-loop": 0.5
+      },
+      "wander_radius": 8.0
+     }
+    ],
+    "night": [
+     {
+      "area": "bazaar",
+      "count": 3,
+      "activity": {
+       "sell-loop": 0.5,
+       "sit-loop": 0.5
+      },
+      "wander_radius": 2.0,
+      "notes": "night market under the glowing fruit"
+     },
+     {
+      "area": "plaza",
+      "count": 2,
+      "activity": {
+       "sit-loop": 0.6,
+       "talk-loop": 0.4
+      },
+      "wander_radius": 6.0
+     }
+    ]
+   },
+   "walk_speed": 0.96,
+   "run_speed": null,
+   "out_per_phase": {
+    "dawn": 14,
+    "day": 14,
+    "dusk": 10,
+    "night": 5
+   }
+  },
+  "nile_fisher": {
+   "count": 8,
+   "home": "quay_front",
+   "wander_radius": 0.0,
+   "schedule": {
+    "dawn": [
+     {
+      "area": "fishing_quay",
+      "count": 5,
+      "activity": {
+       "fish-loop": 1.0
+      },
+      "wander_radius": 0.0,
+      "notes": "stand on a fishing spot, rot_y from the spot"
+     },
+     {
+      "area": "fishing_mole",
+      "count": 3,
+      "activity": {
+       "fish-loop": 1.0
+      },
+      "wander_radius": 0.0
+     }
+    ],
+    "day": [
+     {
+      "area": "fishing_quay",
+      "count": 3,
+      "activity": {
+       "fish-loop": 1.0
+      },
+      "wander_radius": 0.0
+     },
+     {
+      "area": "fishing_mole",
+      "count": 2,
+      "activity": {
+       "fish-loop": 1.0
+      },
+      "wander_radius": 0.0
+     },
+     {
+      "area": "river_beach",
+      "count": 3,
+      "activity": {
+       "sit-loop": 0.5,
+       "idle-loop": 0.3,
+       "talk-loop": 0.2
+      },
+      "wander_radius": 4.0,
+      "notes": "mending nets by a nile_prop_net_bundle; no fish-loop here (the line would go into the sand)"
+     }
+    ],
+    "dusk": [
+     {
+      "area": "fishing_mole",
+      "count": 2,
+      "activity": {
+       "fish-loop": 1.0
+      },
+      "wander_radius": 0.0
+     },
+     {
+      "area": "quay_front",
+      "count": 3,
+      "activity": {
+       "talk-loop": 0.5,
+       "sit-loop": 0.3,
+       "idle-loop": 0.2
+      },
+      "wander_radius": 6.0
+     },
+     {
+      "area": "plaza",
+      "count": 1,
+      "activity": {
+       "talk-loop": 1.0
+      },
+      "wander_radius": 8.0
+     }
+    ],
+    "night": [
+     {
+      "area": "fishing_mole",
+      "count": 2,
+      "activity": {
+       "fish-loop": 1.0
+      },
+      "wander_radius": 0.0,
+      "notes": "night fishers: the glowing lures and floats read well in the dark"
+     }
+    ]
+   },
+   "walk_speed": 1.16,
+   "run_speed": null,
+   "out_per_phase": {
+    "dawn": 8,
+    "day": 8,
+    "dusk": 6,
+    "night": 2
+   }
+  },
+  "nile_city_guard": {
+   "count": 10,
+   "home": "citadel",
+   "wander_radius": 1.5,
+   "schedule": {
+    "dawn": [
+     {
+      "area": "posts",
+      "count": 8,
+      "activity": {
+       "guard-loop": 0.85,
+       "idle-loop": 0.15
+      },
+      "wander_radius": 0.5,
+      "notes": "one per post (posts list), rot_y from the post"
+     },
+     {
+      "area": "road_patrol",
+      "count": 2,
+      "activity": {
+       "walk-loop": 1.0
+      },
+      "notes": "walk the road_patrol route"
+     }
+    ],
+    "day": [
+     {
+      "area": "posts",
+      "count": 8,
+      "activity": {
+       "guard-loop": 0.75,
+       "talk-loop": 0.15,
+       "idle-loop": 0.1
+      },
+      "wander_radius": 0.5
+     },
+     {
+      "area": "road_patrol",
+      "count": 2,
+      "activity": {
+       "walk-loop": 1.0
+      }
+     }
+    ],
+    "dusk": [
+     {
+      "area": "posts",
+      "count": 8,
+      "activity": {
+       "guard-loop": 0.85,
+       "idle-loop": 0.15
+      },
+      "wander_radius": 0.5
+     },
+     {
+      "area": "road_patrol",
+      "count": 2,
+      "activity": {
+       "walk-loop": 1.0
+      }
+     }
+    ],
+    "night": [
+     {
+      "area": "posts",
+      "count": 6,
+      "activity": {
+       "guard-loop": 1.0
+      },
+      "wander_radius": 0.5,
+      "notes": "plaza x2, citadel x2, arrival pad x2"
+     },
+     {
+      "area": "road_patrol",
+      "count": 2,
+      "activity": {
+       "walk-loop": 1.0
+      }
+     }
+    ]
+   },
+   "walk_speed": 1.23,
+   "run_speed": null,
+   "out_per_phase": {
+    "dawn": 10,
+    "day": 10,
+    "dusk": 10,
+    "night": 8
+   }
+  },
+  "nile_scholar": {
+   "count": 5,
+   "home": "temple",
+   "wander_radius": 6.0,
+   "schedule": {
+    "dawn": [
+     {
+      "area": "arrival_pad",
+      "count": 1,
+      "activity": {
+       "read-loop": 0.8,
+       "idle-loop": 0.2
+      },
+      "wander_radius": 4.0,
+      "notes": "taking notes on the beacon"
+     },
+     {
+      "area": "temple",
+      "count": 2,
+      "activity": {
+       "read-loop": 0.7,
+       "walk-loop": 0.3
+      },
+      "wander_radius": 8.0
+     }
+    ],
+    "day": [
+     {
+      "area": "temple",
+      "count": 2,
+      "activity": {
+       "read-loop": 0.6,
+       "talk-loop": 0.4
+      },
+      "wander_radius": 8.0
+     },
+     {
+      "area": "citadel",
+      "count": 1,
+      "activity": {
+       "read-loop": 0.7,
+       "walk-loop": 0.3
+      },
+      "wander_radius": 10.0
+     },
+     {
+      "area": "plaza",
+      "count": 1,
+      "activity": {
+       "talk-loop": 0.6,
+       "read-loop": 0.4
+      },
+      "wander_radius": 10.0
+     },
+     {
+      "area": "bazaar",
+      "count": 1,
+      "activity": {
+       "talk-loop": 0.5,
+       "idle-loop": 0.5
+      },
+      "wander_radius": 10.0
+     }
+    ],
+    "dusk": [
+     {
+      "area": "arrival_pad",
+      "count": 2,
+      "activity": {
+       "read-loop": 0.8,
+       "idle-loop": 0.2
+      },
+      "wander_radius": 5.0,
+      "notes": "watching the tomb caps light up"
+     },
+     {
+      "area": "plaza",
+      "count": 2,
+      "activity": {
+       "sit-loop": 0.5,
+       "talk-loop": 0.5
+      },
+      "wander_radius": 8.0
+     }
+    ],
+    "night": [
+     {
+      "area": "arrival_pad",
+      "count": 1,
+      "activity": {
+       "read-loop": 1.0
+      },
+      "wander_radius": 3.0
+     }
+    ]
+   },
+   "walk_speed": 1.08,
+   "run_speed": null,
+   "out_per_phase": {
+    "dawn": 3,
+    "day": 5,
+    "dusk": 4,
+    "night": 1
+   }
+  },
+  "nile_child": {
+   "count": 10,
+   "home": "plaza",
+   "wander_radius": 12.0,
+   "schedule": {
+    "dawn": [],
+    "day": [
+     {
+      "area": "plaza",
+      "count": 5,
+      "activity": {
+       "play-loop": 0.45,
+       "walk-loop": 0.2,
+       "run-loop": 0.15,
+       "talk-loop": 0.1,
+       "idle-loop": 0.1
+      },
+      "wander_radius": 14.0,
+      "notes": "chasing round the fountain; run-loop when the player comes close"
+     },
+     {
+      "area": "bazaar",
+      "count": 2,
+      "activity": {
+       "play-loop": 0.4,
+       "walk-loop": 0.4,
+       "talk-loop": 0.2
+      },
+      "wander_radius": 10.0
+     },
+     {
+      "area": "quay_front",
+      "count": 2,
+      "activity": {
+       "play-loop": 0.5,
+       "idle-loop": 0.3,
+       "talk-loop": 0.2
+      },
+      "wander_radius": 8.0,
+      "notes": "watching the boats"
+     },
+     {
+      "area": "temple",
+      "count": 1,
+      "activity": {
+       "play-loop": 0.6,
+       "sit-loop": 0.4
+      },
+      "wander_radius": 8.0
+     }
+    ],
+    "dusk": [
+     {
+      "area": "plaza",
+      "count": 4,
+      "activity": {
+       "play-loop": 0.5,
+       "sit-loop": 0.3,
+       "talk-loop": 0.2
+      },
+      "wander_radius": 12.0
+     }
+    ],
+    "night": []
+   },
+   "walk_speed": 1.4,
+   "run_speed": 3.0,
+   "out_per_phase": {
+    "dawn": 0,
+    "day": 10,
+    "dusk": 4,
+    "night": 0
+   }
+  },
+  "nile_elder": {
+   "count": 6,
+   "home": "plaza",
+   "wander_radius": 3.0,
+   "schedule": {
+    "dawn": [
+     {
+      "area": "plaza",
+      "count": 1,
+      "activity": {
+       "lean-loop": 0.7,
+       "walk-loop": 0.3
+      },
+      "wander_radius": 6.0
+     }
+    ],
+    "day": [
+     {
+      "area": "plaza",
+      "count": 3,
+      "activity": {
+       "sit-loop": 0.5,
+       "lean-loop": 0.3,
+       "talk-loop": 0.2
+      },
+      "wander_radius": 3.0,
+      "notes": "on nile_prop_bench seats"
+     },
+     {
+      "area": "temple",
+      "count": 1,
+      "activity": {
+       "lean-loop": 0.6,
+       "talk-loop": 0.4
+      },
+      "wander_radius": 4.0
+     },
+     {
+      "area": "bazaar",
+      "count": 1,
+      "activity": {
+       "lean-loop": 0.5,
+       "talk-loop": 0.3,
+       "walk-loop": 0.2
+      },
+      "wander_radius": 6.0
+     },
+     {
+      "area": "quay_front",
+      "count": 1,
+      "activity": {
+       "sit-loop": 0.7,
+       "lean-loop": 0.3
+      },
+      "wander_radius": 3.0,
+      "notes": "watching the river"
+     }
+    ],
+    "dusk": [
+     {
+      "area": "plaza",
+      "count": 3,
+      "activity": {
+       "sit-loop": 0.6,
+       "talk-loop": 0.4
+      },
+      "wander_radius": 3.0,
+      "notes": "story time: children nearby"
+     }
+    ],
+    "night": [
+     {
+      "area": "plaza",
+      "count": 1,
+      "activity": {
+       "sit-loop": 1.0
+      },
+      "wander_radius": 2.0
+     }
+    ]
+   },
+   "walk_speed": 0.83,
+   "run_speed": null,
+   "out_per_phase": {
+    "dawn": 1,
+    "day": 6,
+    "dusk": 3,
+    "night": 1
+   }
+  },
+  "nile_caravan_driver": {
+   "count": 5,
+   "home": "arrival_pad",
+   "wander_radius": 6.0,
+   "schedule": {
+    "dawn": [
+     {
+      "area": "arrival_pad",
+      "count": 2,
+      "activity": {
+       "drive-loop": 0.4,
+       "idle-loop": 0.4,
+       "talk-loop": 0.2
+      },
+      "wander_radius": 5.0,
+      "notes": "drive-loop only when seated on a cart bench or a pack beast"
+     },
+     {
+      "area": "caravan",
+      "count": 1,
+      "activity": {
+       "walk-loop": 1.0
+      }
+     }
+    ],
+    "day": [
+     {
+      "area": "arrival_pad",
+      "count": 2,
+      "activity": {
+       "idle-loop": 0.4,
+       "talk-loop": 0.4,
+       "drive-loop": 0.2
+      },
+      "wander_radius": 6.0
+     },
+     {
+      "area": "quay_front",
+      "count": 2,
+      "activity": {
+       "idle-loop": 0.5,
+       "talk-loop": 0.5
+      },
+      "wander_radius": 6.0,
+      "notes": "unloading by a nile_prop_hand_cart"
+     },
+     {
+      "area": "bazaar",
+      "count": 1,
+      "activity": {
+       "talk-loop": 0.6,
+       "idle-loop": 0.4
+      },
+      "wander_radius": 8.0,
+      "notes": "trading"
+     }
+    ],
+    "dusk": [
+     {
+      "area": "arrival_pad",
+      "count": 3,
+      "activity": {
+       "sit-loop": 0.6,
+       "talk-loop": 0.4
+      },
+      "wander_radius": 4.0,
+      "notes": "camp at the landing"
+     },
+     {
+      "area": "plaza",
+      "count": 1,
+      "activity": {
+       "talk-loop": 1.0
+      },
+      "wander_radius": 8.0
+     }
+    ],
+    "night": [
+     {
+      "area": "arrival_pad",
+      "count": 2,
+      "activity": {
+       "sit-loop": 0.8,
+       "idle-loop": 0.2
+      },
+      "wander_radius": 3.0
+     }
+    ]
+   },
+   "walk_speed": 1.0,
+   "run_speed": null,
+   "out_per_phase": {
+    "dawn": 3,
+    "day": 5,
+    "dusk": 4,
+    "night": 2
+   }
+  },
+  "nile_water_carrier": {
+   "count": 8,
+   "home": "quay_front",
+   "wander_radius": 2.0,
+   "schedule": {
+    "dawn": [
+     {
+      "area": "water",
+      "count": 6,
+      "activity": {
+       "walk-loop": 0.8,
+       "carry-loop": 0.2
+      },
+      "notes": "walk the water route; carry-loop at each stop"
+     }
+    ],
+    "day": [
+     {
+      "area": "water",
+      "count": 4,
+      "activity": {
+       "walk-loop": 0.8,
+       "carry-loop": 0.2
+      }
+     },
+     {
+      "area": "plaza",
+      "count": 2,
+      "activity": {
+       "carry-loop": 0.6,
+       "talk-loop": 0.4
+      },
+      "wander_radius": 4.0,
+      "notes": "at the fountain"
+     },
+     {
+      "area": "strip_fields",
+      "count": 2,
+      "activity": {
+       "carry-loop": 0.6,
+       "walk-loop": 0.4
+      },
+      "wander_radius": 10.0,
+      "notes": "watering the strip fields"
+     }
+    ],
+    "dusk": [
+     {
+      "area": "water",
+      "count": 3,
+      "activity": {
+       "walk-loop": 0.8,
+       "carry-loop": 0.2
+      }
+     }
+    ],
+    "night": []
+   },
+   "walk_speed": 1.16,
+   "run_speed": null,
+   "out_per_phase": {
+    "dawn": 6,
+    "day": 8,
+    "dusk": 3,
+    "night": 0
+   }
+  }
+ },
+ "totals": {
+  "dawn": 45,
+  "day": 66,
+  "dusk": 44,
+  "night": 19
+ },
+ "checks": {
+  "plaza": {
+   "y": 0.0,
+   "class": 9
+  },
+  "bazaar_default": {
+   "y": 0.0,
+   "class": 8
+  },
+  "bazaar_city": {
+   "y": 0.0,
+   "class": 8
+  },
+  "quay_front": {
+   "y": -5.0,
+   "class": 10
+  },
+  "harbour_mole": {
+   "y": -5.0,
+   "class": 9
+  },
+  "citadel": {
+   "y": 10.0,
+   "class": 10
+  },
+  "arrival_pad": {
+   "y": 14.0,
+   "class": 9
+  },
+  "temple_city": {
+   "y": 0.0,
+   "class": 8
+  },
+  "quay_market_city": {
+   "y": -5.0,
+   "class": 9
+  }
+ }
+}

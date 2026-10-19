@@ -1,0 +1,135 @@
+extends Node3D
+## Original local tool geometry and procedural two-arm motion study.
+var actor
+var tool: Node3D
+var family=""
+var working=false
+var clock=0.0
+var samples=0
+var max_grip_error=0.0
+var cycles=0
+var last_cycle=-1
+var tools={}
+var max_fingertip_distance=0.0
+var wrist_samples=0
+
+func setup(player) -> void:
+	actor=player
+	var shaft=StandardMaterial3D.new();shaft.albedo_color=Color(.20,.25,.14);shaft.roughness=.83
+	var metal=StandardMaterial3D.new();metal.albedo_color=Color(.26,.40,.35);metal.metallic=.55;metal.roughness=.43
+	var wrap=StandardMaterial3D.new();wrap.albedo_color=Color(.085,.13,.11);wrap.roughness=.92
+	for kind in ["AXE","PICK"]:
+		var root=Node3D.new();root.name="Veyrite_"+kind;add_child(root);root.visible=false;tools[kind]=root
+		var stick=CylinderMesh.new();stick.height=1.85;stick.top_radius=.035;stick.bottom_radius=.047;_part(root,stick,Vector3(0,.55,0),shaft)
+		for i in 9:
+			var ring=TorusMesh.new();ring.inner_radius=.039;ring.outer_radius=.051;ring.rings=12;ring.ring_segments=6;_part(root,ring,Vector3(0,-.21+i*.055,0),wrap)
+		var ferrule=CylinderMesh.new();ferrule.height=.19;ferrule.top_radius=.068;ferrule.bottom_radius=.055;_part(root,ferrule,Vector3(0,1.32,0),metal)
+		# Thick bevelled blade perimeter; head lies in the swing plane (Y/Z).
+		var outline=[Vector2(.89,-.055),Vector2(1.18,-.11),Vector2(1.27,.16),Vector2(1.19,.39),Vector2(.95,.43),Vector2(.84,.17)] if kind=="AXE" else [Vector2(.99,-.42),Vector2(1.12,-.18),Vector2(1.15,.13),Vector2(1.03,.52),Vector2(1.02,.15),Vector2(.98,-.10)]
+		var mesh=SurfaceTool.new();mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for side in [-1.0,1.0]:
+			for i in outline.size():
+				var a=outline[i]+Vector2(.3,0);var b=outline[(i+1)%outline.size()]+Vector2(.3,0);var center=Vector2(1.35,.08)
+				var points=[Vector3(side*.055,center.x,center.y),Vector3(side*.022,a.x,a.y),Vector3(side*.022,b.x,b.y)]
+				for index in ([0,1,2] if side>0 else [0,2,1]):mesh.add_vertex(points[index])
+		for i in outline.size():
+			var a=outline[i]+Vector2(.3,0);var b=outline[(i+1)%outline.size()]+Vector2(.3,0)
+			for vertex in [Vector3(-.022,a.x,a.y),Vector3(.022,a.x,a.y),Vector3(.022,b.x,b.y),Vector3(-.022,a.x,a.y),Vector3(.022,b.x,b.y),Vector3(-.022,b.x,b.y)]:mesh.add_vertex(vertex)
+		mesh.generate_normals();_part(root,mesh.commit(),Vector3.ZERO,metal)
+
+func _part(parent,mesh,position_value,material) -> void:
+	var instance=MeshInstance3D.new();instance.mesh=mesh;instance.position=position_value;instance.material_override=material;parent.add_child(instance)
+
+func stop() -> void:
+	if not working:return
+	working=false
+	for node in tools.values():node.visible=false
+	actor.rig.reset_bone_poses()
+	if actor.animator:actor.animator.play("ual1/Idle",.12)
+
+func _aim_bone(index: int,child: int,destination: Vector3) -> void:
+	var rig=actor.rig
+	var pose: Transform3D=rig.get_bone_global_pose(index)
+	var direction=(rig.get_bone_global_pose(child).origin-pose.origin).normalized()
+	var wanted=(destination-pose.origin).normalized()
+	var desired=Basis(Quaternion(direction,wanted))*pose.basis
+	var parent=rig.get_bone_parent(index)
+	var parent_basis=rig.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY
+	var local=parent_basis.inverse()*desired
+	rig.set_bone_pose_rotation(index,local.orthonormalized().get_rotation_quaternion())
+
+func _set_global_basis(index: int,desired: Basis) -> void:
+	var rig=actor.rig;var parent=rig.get_bone_parent(index)
+	var parent_basis=rig.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY
+	rig.set_bone_pose_rotation(index,(parent_basis.inverse()*desired).orthonormalized().get_rotation_quaternion())
+
+func _grip(side: String,hand: int) -> void:
+	var rig=actor.rig
+	var index=rig.find_bone(side+"IndexProximal");var little=rig.find_bone(side+"LittleProximal");var middle=rig.find_bone(side+"MiddleProximal")
+	var across=(rig.get_bone_rest(index).origin-rig.get_bone_rest(little).origin).normalized()
+	var forward=rig.get_bone_rest(middle).origin.normalized();forward=(forward-across*forward.dot(across)).normalized()
+	var local_grip=Basis(across,forward,across.cross(forward)).orthonormalized()
+	var shaft=(rig.global_basis.inverse()*tool.global_basis.y).normalized()
+	var inward=(rig.global_basis.inverse()*tool.global_basis.x).normalized()*(1.0 if side=="Right" else -1.0)
+	var desired_across=shaft*(1.0 if side=="Right" else -1.0)
+	var desired_forward=(inward-desired_across*inward.dot(desired_across)).normalized()
+	var desired=Basis(desired_across,desired_forward,desired_across.cross(desired_forward))*local_grip.inverse()
+	_set_global_basis(hand,desired)
+	for finger in ["Index","Middle","Ring","Little"]:
+		for joint in ["Proximal","Intermediate","Distal"]:
+			var bone=rig.find_bone(side+finger+joint)
+			if bone<0:continue
+			var angle={"Proximal":.38,"Intermediate":.92,"Distal":.58}[joint]
+			var basis=rig.get_bone_global_pose(bone).basis
+			_set_global_basis(bone,Basis(Quaternion(desired_across,-angle))*basis)
+		var distal=rig.find_bone(side+finger+"Distal")
+		var children=rig.get_bone_children(distal)
+		if not children.is_empty():
+			var tip=rig.global_transform*rig.get_bone_global_pose(children[0]).origin
+			var offset=tip-tool.global_position;var distance=(offset-tool.global_basis.y*offset.dot(tool.global_basis.y)).length()
+			max_fingertip_distance=maxf(max_fingertip_distance,distance)
+	var thumb=rig.find_bone(side+"ThumbProximal")
+	if thumb>=0:_set_global_basis(thumb,Basis(Quaternion(desired_forward,.45 if side=="Right" else -.45))*rig.get_bone_global_pose(thumb).basis)
+	wrist_samples+=1
+
+func _arm(side: String,target_world: Vector3) -> void:
+	var rig=actor.rig
+	var upper=rig.find_bone(side+"UpperArm");var lower=rig.find_bone(side+"LowerArm");var hand=rig.find_bone(side+"Hand")
+	var target=rig.global_transform.affine_inverse()*target_world
+	var shoulder=rig.get_bone_global_pose(upper).origin
+	var a=rig.get_bone_rest(lower).origin.length();var b=rig.get_bone_rest(hand).origin.length()
+	var offset=target-shoulder;var distance=clampf(offset.length(),absf(a-b)+.015,a+b-.015)
+	var direction=offset.normalized();var bend=Vector3(-.7 if side=="Left" else .7,-.6,.45)
+	bend=(bend-direction*bend.dot(direction)).normalized()
+	var along=(a*a-b*b+distance*distance)/(2*distance)
+	var elbow=shoulder+direction*along+bend*sqrt(maxf(0,a*a-along*along))
+	_aim_bone(upper,lower,elbow);_aim_bone(lower,hand,shoulder+direction*distance)
+	max_grip_error=maxf(max_grip_error,(rig.global_transform*rig.get_bone_global_pose(hand).origin).distance_to(target_world))
+	_grip(side,hand)
+
+func update_work(delta: float,node: Dictionary,implement: Dictionary) -> void:
+	if node.is_empty() or implement.is_empty() or not actor.rig:return
+	var kind=str(node.contract.tool_rule.required_family)
+	if not tools.has(kind):return
+	if not working:
+		working=true;clock=0;last_cycle=-1
+		if actor.animator:actor.animator.stop()
+	family=kind;tool=tools[kind]
+	for key in tools:tools[key].visible=key==kind
+	clock+=delta;actor.rig.reset_bone_poses()
+	var direction=node.root.global_position-actor.global_position;direction.y=0
+	actor.visual.rotation.y=atan2(direction.x,direction.z)
+	var phase=fmod(clock,1.35)/1.35
+	# Raise, strike, recover. This is cosmetic; the finite-yield timer owns rewards.
+	var strike=smoothstep(.15,.53,phase)*(1.0-smoothstep(.63,1.0,phase))
+	var spine=actor.rig.find_bone("Spine");var chest=actor.rig.find_bone("UpperChest")
+	_set_global_basis(spine,Basis(Quaternion(Vector3.RIGHT,.04+.09*strike))*actor.rig.get_bone_global_pose(spine).basis)
+	_set_global_basis(chest,Basis(Quaternion(Vector3.UP,.045*sin(phase*TAU)))*actor.rig.get_bone_global_pose(chest).basis)
+	var angle=lerpf(-.65,1.40 if kind=="AXE" else 1.77,strike)
+	tool.position=Vector3(0,1.34-.16*strike,.22)
+	tool.rotation=Vector3(angle,0,.12 if kind=="AXE" else -.08)
+	_arm("Right",tool.to_global(Vector3(-.055,-.12,0)))
+	_arm("Left",tool.to_global(Vector3(.055,.08,0)))
+	var cycle=int(clock/1.35)
+	if cycle!=last_cycle:cycles+=1;last_cycle=cycle
+	samples+=1

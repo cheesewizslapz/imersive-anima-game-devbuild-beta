@@ -1,0 +1,611 @@
+[
+  {
+    "id": "UI_VALUE_actor_handle",
+    "name": "actor_handle",
+    "fields": [
+      {
+        "name": "entity_id",
+        "type": "uuid"
+      },
+      {
+        "name": "generation",
+        "type": "int>=0"
+      }
+    ],
+    "rule": "A generation prevents a stale selected target from addressing a different actor after entity-slot reuse."
+  },
+  {
+    "id": "UI_VALUE_layout",
+    "name": "layout",
+    "fields": [
+      {
+        "name": "anchor",
+        "type": "enum[top_left,top_right,bottom_left,bottom_right,center]"
+      },
+      {
+        "name": "position_normalized",
+        "type": "vec2[0..1]"
+      },
+      {
+        "name": "size_reference_px",
+        "type": "vec2>0"
+      },
+      {
+        "name": "scale",
+        "type": "float[1..2]"
+      },
+      {
+        "name": "visible",
+        "type": "bool"
+      },
+      {
+        "name": "z_order",
+        "type": "int"
+      }
+    ],
+    "rule": "Clamp final bounds within the current viewport safe area; keep a recoverable edit handle."
+  },
+  {
+    "id": "UI_VALUE_action_reference",
+    "name": "action_reference",
+    "fields": [
+      {
+        "name": "kind",
+        "type": "enum[class_ability,field_technique,consumable]"
+      },
+      {
+        "name": "definition_id",
+        "type": "string"
+      },
+      {
+        "name": "instance_id",
+        "type": "nullable<uuid>"
+      }
+    ],
+    "rule": "Class and field actions reference definitions; a consumable also identifies an owned item instance. Passives and auras are identified by actual activation mode."
+  },
+  {
+    "id": "UI_VALUE_activity_receipt",
+    "name": "activity_receipt",
+    "fields": [
+      {
+        "name": "receipt_id",
+        "type": "uuid"
+      },
+      {
+        "name": "action_id",
+        "type": "string"
+      },
+      {
+        "name": "amount",
+        "type": "number"
+      },
+      {
+        "name": "xp_awarded",
+        "type": "int>=0"
+      },
+      {
+        "name": "completed_at",
+        "type": "server_time"
+      }
+    ],
+    "rule": "One completed activity credits its owner once. Recent UI history may be bounded without deleting authoritative receipts."
+  },
+  {
+    "id": "UI_VALUE_cast_view",
+    "name": "cast_view",
+    "fields": [
+      {
+        "name": "action_id",
+        "type": "string"
+      },
+      {
+        "name": "started_at",
+        "type": "server_time"
+      },
+      {
+        "name": "commits_at",
+        "type": "server_time"
+      },
+      {
+        "name": "ends_at",
+        "type": "server_time"
+      },
+      {
+        "name": "phase",
+        "type": "enum[preparation,committed,recovery]"
+      },
+      {
+        "name": "interruptible",
+        "type": "bool"
+      }
+    ],
+    "rule": "Interpolation is visual only; commit and interruption are acknowledged by authority."
+  },
+  {
+    "id": "UI_VALUE_affix",
+    "name": "affix",
+    "fields": [
+      {
+        "name": "definition_id",
+        "type": "catalog(equipment_affixes)"
+      },
+      {
+        "name": "value",
+        "type": "number"
+      },
+      {
+        "name": "source_instance_id",
+        "type": "nullable<uuid>"
+      }
+    ],
+    "rule": "Actual value is subject to item budget and shared stacking rules."
+  },
+  {
+    "id": "UI_VALUE_map_pin",
+    "name": "map_pin",
+    "fields": [
+      {
+        "name": "pin_id",
+        "type": "uuid"
+      },
+      {
+        "name": "position_world",
+        "type": "vec3"
+      },
+      {
+        "name": "layer",
+        "type": "string"
+      },
+      {
+        "name": "label",
+        "type": "string"
+      },
+      {
+        "name": "known_source_id",
+        "type": "nullable<string>"
+      },
+      {
+        "name": "shared_to",
+        "type": "list<uuid>"
+      }
+    ],
+    "rule": "Map world coordinates use X/Z horizontal and Y height. Sharing is explicit; source may not reveal unknown story facts."
+  },
+  {
+    "id": "UI_VALUE_command",
+    "name": "command",
+    "fields": [
+      {
+        "name": "kind",
+        "type": "enum[follow,hold,focus,assist,interact,retreat]"
+      },
+      {
+        "name": "target_id",
+        "type": "nullable<uuid>"
+      },
+      {
+        "name": "issued_at",
+        "type": "server_time"
+      }
+    ],
+    "rule": "Only reachable permitted targets, with one current command per helper."
+  },
+  {
+    "id": "UI_VALUE_role",
+    "name": "role",
+    "fields": [
+      {
+        "name": "name",
+        "type": "enum[gatherer,fighter,defender,healer]"
+      },
+      {
+        "name": "priority",
+        "type": "enum[combat,collection]"
+      }
+    ],
+    "rule": "Available role must match the companion definition, not a player-written arbitrary ability."
+  },
+  {
+    "id": "UI_VALUE_permissions",
+    "name": "permissions",
+    "fields": [
+      {
+        "name": "visit",
+        "type": "bool"
+      },
+      {
+        "name": "build",
+        "type": "bool"
+      },
+      {
+        "name": "decorate",
+        "type": "bool"
+      },
+      {
+        "name": "station_use",
+        "type": "bool"
+      },
+      {
+        "name": "withdraw",
+        "type": "bool"
+      },
+      {
+        "name": "invite",
+        "type": "bool"
+      },
+      {
+        "name": "manage_roles",
+        "type": "bool"
+      }
+    ],
+    "rule": "Only applicable permissions are enabled by context. Neither visiting nor building implies withdrawal."
+  },
+  {
+    "id": "UI_VALUE_offer",
+    "name": "offer",
+    "fields": [
+      {
+        "name": "item_quantities",
+        "type": "map<instance_id,int>=1"
+      },
+      {
+        "name": "currency",
+        "type": "int>=0"
+      },
+      {
+        "name": "offer_revision",
+        "type": "int>=0"
+      }
+    ],
+    "rule": "Reservations require owned transferable quantities; stack splitting preserves item provenance."
+  },
+  {
+    "id": "UI_VALUE_eligibility",
+    "name": "eligibility",
+    "fields": [
+      {
+        "name": "character_id",
+        "type": "uuid"
+      },
+      {
+        "name": "eligible",
+        "type": "bool"
+      },
+      {
+        "name": "reason_code",
+        "type": "string"
+      },
+      {
+        "name": "class_id_at_resolution",
+        "type": "string"
+      },
+      {
+        "name": "allowed_choices",
+        "type": "set<roll_choice>"
+      }
+    ],
+    "rule": "Snapshot before roll; a subsequent class switch cannot change eligibility retroactively."
+  },
+  {
+    "id": "UI_VALUE_roll_choice",
+    "name": "roll_choice",
+    "fields": [
+      {
+        "name": "choice",
+        "type": "enum[need,appearance,greed,pass]"
+      }
+    ],
+    "rule": "Only a permitted category participates; deterministic tie resolution follows authoritative roll result."
+  },
+  {
+    "id": "UI_VALUE_evidence_record",
+    "name": "evidence_record",
+    "fields": [
+      {
+        "name": "evidence_id",
+        "type": "string"
+      },
+      {
+        "name": "kind",
+        "type": "enum[direct_sight,inference,reported_rumor]"
+      },
+      {
+        "name": "source_actor_id",
+        "type": "nullable<string>"
+      },
+      {
+        "name": "known_at_stage",
+        "type": "string"
+      },
+      {
+        "name": "summary",
+        "type": "string"
+      }
+    ],
+    "rule": "Never display inference as confirmation or expose a future archive identity in early witness descriptions."
+  },
+  {
+    "id": "UI_VALUE_property_choice",
+    "name": "property_choice",
+    "fields": [
+      {
+        "name": "component_id",
+        "type": "string"
+      },
+      {
+        "name": "material_id",
+        "type": "nullable<string>"
+      },
+      {
+        "name": "palette",
+        "type": "map<string,color>"
+      },
+      {
+        "name": "allowed_effect_ids",
+        "type": "list<string>"
+      }
+    ],
+    "rule": "All component and effect selections must resolve to an authored supported recipe budget."
+  },
+  {
+    "id": "UI_VALUE_input_binding",
+    "name": "input_binding",
+    "fields": [
+      {
+        "name": "device",
+        "type": "enum[keyboard,mouse,controller]"
+      },
+      {
+        "name": "physical_control",
+        "type": "string"
+      },
+      {
+        "name": "modifiers",
+        "type": "set<string>"
+      },
+      {
+        "name": "action_id",
+        "type": "string"
+      },
+      {
+        "name": "context",
+        "type": "string"
+      }
+    ],
+    "rule": "Detect conflicts within the active context; retain at least one reachable back/cancel control."
+  },
+  {
+    "id": "UI_VALUE_transaction_error",
+    "name": "transaction_error",
+    "fields": [
+      {
+        "name": "code",
+        "type": "enum[invalid,locked,missing_level,missing_skill,missing_material,insufficient_funds,stock_changed,permission_denied,stale_revision,full,expired,unreachable,offline,already_committed]"
+      },
+      {
+        "name": "field",
+        "type": "nullable<string>"
+      },
+      {
+        "name": "message_key",
+        "type": "string"
+      },
+      {
+        "name": "refresh_refs",
+        "type": "list<string>"
+      }
+    ],
+    "rule": "Expose recovery and preserve preview. Do not interpret a timeout as a confirmed failed economic mutation."
+  },
+  {
+    "id": "UI_VALUE_display_projection",
+    "name": "display_projection",
+    "fields": [
+      {
+        "name": "entity_id",
+        "type": "uuid"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      },
+      {
+        "name": "definition_version",
+        "type": "int>=1"
+      },
+      {
+        "name": "server_time",
+        "type": "timestamp"
+      },
+      {
+        "name": "permitted_fields",
+        "type": "map<string,scalar>"
+      }
+    ],
+    "rule": "Projections exclude unauthorized private facts. Definition version and instance revision are distinct."
+  },
+  {
+    "id": "UI_VALUE_status_tooltip",
+    "name": "status_tooltip",
+    "fields": [
+      {
+        "name": "instance_id",
+        "type": "uuid"
+      },
+      {
+        "name": "effect_label",
+        "type": "string"
+      },
+      {
+        "name": "source_label",
+        "type": "string"
+      },
+      {
+        "name": "magnitude",
+        "type": "number"
+      },
+      {
+        "name": "expires_at",
+        "type": "nullable<server_time>"
+      },
+      {
+        "name": "stack_explanation",
+        "type": "string"
+      },
+      {
+        "name": "eligible_actions",
+        "type": "list<string>"
+      }
+    ],
+    "rule": "Render actual effective magnitude, not an uncapped sum of all sources."
+  },
+  {
+    "id": "UI_VALUE_item_comparison",
+    "name": "item_comparison",
+    "fields": [
+      {
+        "name": "old_instance_id",
+        "type": "nullable<uuid>"
+      },
+      {
+        "name": "candidate_instance_id",
+        "type": "uuid"
+      },
+      {
+        "name": "stat_deltas",
+        "type": "map<string,number>"
+      },
+      {
+        "name": "removed_effects",
+        "type": "list<string>"
+      },
+      {
+        "name": "added_effects",
+        "type": "list<string>"
+      }
+    ],
+    "rule": "Comparison derives from the same equipment/stat rules as committed equip; preview is not a grant."
+  },
+  {
+    "id": "UI_VALUE_recipe_preview",
+    "name": "recipe_preview",
+    "fields": [
+      {
+        "name": "recipe_id",
+        "type": "string"
+      },
+      {
+        "name": "batch_count",
+        "type": "int>=1"
+      },
+      {
+        "name": "owned_inputs",
+        "type": "map<string,int>"
+      },
+      {
+        "name": "reserved_inputs",
+        "type": "map<string,int>"
+      },
+      {
+        "name": "missing_inputs",
+        "type": "map<string,int>"
+      },
+      {
+        "name": "station_candidates",
+        "type": "list<string>"
+      },
+      {
+        "name": "output_count",
+        "type": "int>=1"
+      },
+      {
+        "name": "duration_seconds",
+        "type": "number"
+      },
+      {
+        "name": "xp",
+        "type": "int>=0"
+      }
+    ],
+    "rule": "Display count for the requested batch and distinguish existing reserved stock from available stock."
+  },
+  {
+    "id": "UI_VALUE_placement_preview",
+    "name": "placement_preview",
+    "fields": [
+      {
+        "name": "definition_id",
+        "type": "string"
+      },
+      {
+        "name": "position_world",
+        "type": "vec3"
+      },
+      {
+        "name": "rotation_degrees",
+        "type": "vec3"
+      },
+      {
+        "name": "scale",
+        "type": "vec3>0"
+      },
+      {
+        "name": "snap",
+        "type": "bool"
+      },
+      {
+        "name": "collision_ok",
+        "type": "bool"
+      },
+      {
+        "name": "support_ok",
+        "type": "bool"
+      },
+      {
+        "name": "permissions_ok",
+        "type": "bool"
+      },
+      {
+        "name": "protected_space_ok",
+        "type": "bool"
+      }
+    ],
+    "rule": "Client preview informs placement; authority repeats all checks at commit against current world/plot revision."
+  },
+  {
+    "id": "UI_VALUE_save_preview",
+    "name": "save_preview",
+    "fields": [
+      {
+        "name": "save_id",
+        "type": "uuid"
+      },
+      {
+        "name": "schema_from",
+        "type": "int>=1"
+      },
+      {
+        "name": "schema_to",
+        "type": "int>=1"
+      },
+      {
+        "name": "valid_checksum",
+        "type": "bool"
+      },
+      {
+        "name": "preserved_fields",
+        "type": "list<string>"
+      },
+      {
+        "name": "migration_warnings",
+        "type": "list<string>"
+      },
+      {
+        "name": "shared_receipts_reconciled",
+        "type": "bool"
+      }
+    ],
+    "rule": "Do not allow a preview with unresolved economic reconciliation to replace the only known-good save."
+  }
+]

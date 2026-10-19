@@ -1,0 +1,17 @@
+{
+ "about": "The 8 km home region maps (terrain8k, Oct 12, 2026; plan stage 1). All in WORLD coordinates: pixel (i, j) -> world x = x0 + i * m_per_px, z = z0 + j * m_per_px (row 0 = north), y = world y (0 = garage floor = 60 m above sea level). The kept v3.1 4 km (x, z -2048..2047) is the shipped data, shifted into world coordinates (its source maps are in region coordinates, 26 m north of world).",
+ "origin_world_xz": [
+  -4096,
+  -4096
+ ],
+ "size_m": 8192,
+ "files": {
+  "height_8k_2048_4cm.png": "16-bit, 4 m per px (2048 px, mean of 4 x 4 m): metres above sea level = value x 0.04 (0..2621 m; the Skyspine-style 4 cm steps)",
+  "biome_8k_8192.png": "8-bit class ids, 1 m per px; legend biome_legend_8k.json",
+  "biome_8k_2048.png": "the same at 4 m per px (nearest)",
+  "colour_8k_4096.png": "RGB terrain colour (what the region colour maps hold), 2 m per px; colour_8k_2048.png at 4 m",
+  "water_level_8k_8192.png": "16-bit water surface, 1 m per px: metres above sea level = value x 0.01 (0 = dry)",
+  "water_mask_8k_8192.png": "0 dry, 1 river, 2 oxbow lake, 3 stream, 4 plunge pool, 5 basin lake (SW)",
+  "scatter_8k_4096.png": "RGB density 0..255 at 2 m per px: R trees, G undergrowth, B rocks (as v3.1 region_scatter_2048.png)"
+ }
+}

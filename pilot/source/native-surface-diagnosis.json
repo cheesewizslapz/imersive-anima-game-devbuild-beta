@@ -1,0 +1,27 @@
+{
+  "scope": "Local Godot native-tree specimen under the pilot canopy",
+  "observations": [
+    "Probe 0: normal lighting showed a fine repeated surface pattern.",
+    "Probe 1: constant emissive bark removed it, ruling against an albedo-only cause.",
+    "Probe 3: flat lit bark with roughness 1/specular 0 retained it.",
+    "Probes 5 and 6: disabling SSAO or fog separately retained it.",
+    "Probes 4 and 9: disabling the sun shadows or surrounding scanned-canopy shadow casting removed most of it.",
+    "Probe 10: setting sun angular distance to zero produced clean filtered leaf shadows while keeping shadow casting enabled.",
+    "Probe 11: high filtering with angular distance .35 reduced the noise but retained some fine pattern."
+  ],
+  "final_settings": {
+    "sun_angular_distance": 0,
+    "directional_shadow_filter_quality": 4,
+    "directional_shadow_size": 4096,
+    "ssao_and_fog": "retained",
+    "source_leaf_alpha": "BLEND in the original imported glTF; pilot overrides leaf-card materials to alpha scissor .35",
+    "source_files": "unchanged"
+  },
+  "conclusion": "The visible pattern was primarily associated with the wide sun soft-shadow penumbra. Final filtered shadow maps retain dappled leaf shadows without that wide penumbra; viewed final bark captures are substantially cleaner. Cutout conversion alone did not solve it.",
+  "limits": "This establishes the selected fixture, not every light/camera angle or the final native-tree art quality. Do not call the native specimen accepted.",
+  "shutdown": {
+    "before": "shutdown-audit.log identified AudioStreamWAV and AudioStreamPlaybackWAV retained at exit",
+    "change": "Stop playback and clear stream, yield a frame, allow 100ms for audio drain only during exit, remove pilot audio bus, then quit",
+    "after": "shutdown-fixed.log verbose run completed without the prior leaked-instance warning"
+  }
+}

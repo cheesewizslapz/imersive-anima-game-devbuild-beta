@@ -1,0 +1,15 @@
+﻿id,site,label,interaction,range_metres,save_scope
+OPEN_PACK,SITE_OPEN_HOME,The half-ready travel pack,Pack interaction grants OPEN_LOADOUT for the selected class once.,3,Character campaign instance; stable world object identity.
+OPEN_KEEPSAKE_SHELF,SITE_OPEN_HOME,"Letter, small tool and family token",Explicit choose or decline records OP_OBJ01; no stat benefit.,3,Character campaign instance; stable world object identity.
+OPEN_HOME_GATE,SITE_OPEN_HOME,Garden gate and departure path,"Triggers departure after the pack and keepsake decision, with a short farewell option.",3,Character campaign instance; stable world object identity.
+OPEN_CAMP_WATER,SITE_OPEN_TRAIL,Reachable usable water,Record inspection; no bottle or profession prerequisite.,3,Character campaign instance; stable world object identity.
+OPEN_CAMP_SHELTER,SITE_OPEN_TRAIL,Dry camp and nearby stable rock shelter,Record inspection and make the safe escape destination readable.,3,Character campaign instance; stable world object identity.
+OPEN_CAMP_FIRE,SITE_OPEN_CAMP,Prepared camp hearth,Supplied basic means to light it; no Firemaking level gate.,3,Character campaign instance; stable world object identity.
+OPEN_CAMP_SUPPLIES,SITE_OPEN_CAMP,Supplied food and retained belongings,Meal alternative stays available; dawn recovery never duplicates owned items.,3,Character campaign instance; stable world object identity.
+OPEN_CARGO_A,SITE_OPEN_ROAD,Lamp stock crate,"First unique OP_OBJ02 cargo unit; quest escrow, not ordinary bag inventory.",3,Character campaign instance; stable world object identity.
+OPEN_CARGO_B,SITE_OPEN_ROAD,Sealed food parcel,Second unique OP_OBJ02 cargo unit; no spoil timer.,3,Character campaign instance; stable world object identity.
+OPEN_CARGO_C,SITE_OPEN_ROAD,Workshop fittings bundle,Third unique OP_OBJ02 cargo unit; generic fittings cannot substitute.,3,Character campaign instance; stable world object identity.
+OPEN_WAGON,SITE_OPEN_ROAD,Bartle's damaged working wagon,Cargo state and two road leg flags persist; no free player mount ownership.,3,Character campaign instance; stable world object identity.
+OPEN_PUBLIC_BENCH,SITE_OPEN_TOWN,Public assembly bench,Optional REC_ASSEMBLY_01 at Crafting one; display the level-nine personal bench recipe honestly.,3,Character campaign instance; stable world object identity.
+OPEN_INN_TABLE,SITE_OPEN_INN,Dena's first meal and modest toast,"Resolve supper once, with a short acknowledgement option.",3,Character campaign instance; stable world object identity.
+OPEN_INN_BED,SITE_OPEN_INN,The promised first safe bed,Complete first rest and save the ordinary morning; no purchase prerequisite.,3,Character campaign instance; stable world object identity.

@@ -1,0 +1,257 @@
+{
+ "about": "M map for SEFARRUN (map helper, Oct 11, 2026). Godot world coordinates. type = icon; tier 0 shows always, 1 when zoomed in, 2 up close. Outdoor places take their height from Terrain3D when you arrive.",
+ "region": "nile",
+ "title": "SEFARRUN",
+ "subtitle": "on the Lumen River  \u00b7  Coral Salt Dunes",
+ "map_image": "res://data/map/nile_map.jpg",
+ "map_px": 2048,
+ "map_size_m": 4096,
+ "map_origin_godot": [
+  -2048.0,
+  -2048.0
+ ],
+ "meters_per_pixel": 2.0,
+ "places": [
+  {
+   "id": "landing",
+   "name": "Traveller's Landing",
+   "note": "the travel pad on the causeway",
+   "type": "pad",
+   "tier": 0,
+   "x": -575.0,
+   "z": -48.0,
+   "look": [
+    -1150,
+    38,
+    -170
+   ],
+   "ground_y": 14.0
+  },
+  {
+   "id": "plaza",
+   "name": "Main plaza",
+   "note": "heart of Sefarrun",
+   "type": "plaza",
+   "tier": 0,
+   "x": 0.0,
+   "z": 0.0,
+   "look": [
+    212,
+    -5,
+    -27
+   ],
+   "ground_y": 0.0
+  },
+  {
+   "id": "citadel",
+   "name": "Citadel terrace",
+   "note": "top terrace over the harbour",
+   "type": "landmark",
+   "tier": 1,
+   "x": -285.7,
+   "z": 36.2,
+   "look": [
+    150,
+    -8,
+    97
+   ],
+   "ground_y": 10.0
+  },
+  {
+   "id": "quay",
+   "name": "River quay",
+   "note": "the processional road's foot",
+   "type": "plaza",
+   "tier": 1,
+   "x": 212.9,
+   "z": -26.7,
+   "look": [
+    600,
+    -8,
+    -40
+   ],
+   "ground_y": -5.0
+  },
+  {
+   "id": "mole",
+   "name": "Harbour mole head",
+   "note": "across the river",
+   "type": "view",
+   "tier": 1,
+   "x": 217.7,
+   "z": 50.0,
+   "look": [
+    900,
+    0,
+    0
+   ],
+   "ground_y": -5.0
+  },
+  {
+   "id": "plateau",
+   "name": "Pyramid plateau rim",
+   "note": "over the causeway and the city",
+   "type": "view",
+   "tier": 0,
+   "x": -949.0,
+   "z": -145.0,
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "ground_y": 38.0
+  },
+  {
+   "id": "escarpment",
+   "name": "Escarpment rim",
+   "note": "sunset view west",
+   "type": "view",
+   "tier": 0,
+   "x": 1741.9,
+   "z": -120.0,
+   "look": [
+    -600,
+    0,
+    -100
+   ],
+   "ground_y": 55.54
+  },
+  {
+   "id": "island",
+   "name": "Island beach",
+   "note": "sand tip of the river island",
+   "type": "water",
+   "tier": 1,
+   "x": 545.1,
+   "z": -910.5,
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "ground_y": -6.64
+  },
+  {
+   "id": "dunes",
+   "name": "Dune crest",
+   "note": "highest dune of the south-west field",
+   "type": "view",
+   "tier": 1,
+   "x": -1140.0,
+   "z": 906.0,
+   "look": [
+    -1150,
+    0,
+    -170
+   ],
+   "ground_y": 22.8
+  }
+ ],
+ "labels": [
+  {
+   "text": "SEFARRUN",
+   "x": 0.0,
+   "z": -120.0,
+   "kind": "region",
+   "tier": 0,
+   "size": 1.5
+  },
+  {
+   "text": "Lumen River",
+   "x": 979.3,
+   "z": 1333.4,
+   "kind": "water",
+   "tier": 0,
+   "size": 1.3
+  },
+  {
+   "text": "Coral Salt Dunes",
+   "x": -1150.0,
+   "z": 1250.0,
+   "kind": "area",
+   "tier": 0,
+   "size": 1.2
+  },
+  {
+   "text": "Pyramid Plateau",
+   "x": -1150.0,
+   "z": -320.0,
+   "kind": "area",
+   "tier": 0,
+   "size": 1.1
+  },
+  {
+   "text": "Rose Escarpment",
+   "x": 1650.0,
+   "z": -420.0,
+   "kind": "area",
+   "tier": 0,
+   "size": 1.0
+  },
+  {
+   "text": "Harbour",
+   "x": 150.0,
+   "z": 140.0,
+   "kind": "feature",
+   "tier": 1,
+   "size": 0.9
+  },
+  {
+   "text": "Causeway",
+   "x": -760.0,
+   "z": -70.0,
+   "kind": "feature",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "Processional road",
+   "x": -60.0,
+   "z": 20.0,
+   "kind": "feature",
+   "tier": 2,
+   "size": 0.75
+  },
+  {
+   "text": "Spire field",
+   "x": -980.0,
+   "z": 1260.0,
+   "kind": "district",
+   "tier": 1,
+   "size": 0.85
+  },
+  {
+   "text": "Spire field",
+   "x": -1560.0,
+   "z": -1470.0,
+   "kind": "district",
+   "tier": 1,
+   "size": 0.85
+  },
+  {
+   "text": "Spire field",
+   "x": 1880.0,
+   "z": 240.0,
+   "kind": "district",
+   "tier": 1,
+   "size": 0.85
+  },
+  {
+   "text": "Spire field",
+   "x": -380.0,
+   "z": 1780.0,
+   "kind": "district",
+   "tier": 1,
+   "size": 0.85
+  },
+  {
+   "text": "the Wadi",
+   "x": 1711.5,
+   "z": 702.9,
+   "kind": "feature",
+   "tier": 1,
+   "size": 0.85
+  }
+ ]
+}

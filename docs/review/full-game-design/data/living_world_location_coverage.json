@@ -1,0 +1,2100 @@
+[
+  {
+    "catalog": "regions",
+    "id": "R01",
+    "name": "First Hearth Country",
+    "profile": "LIFE_FORD",
+    "basis": "Non-settlement ecology, work or encounter treatment",
+    "existing_local_context": {
+      "role": "home, Bartle route, gathering and community"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "regions",
+    "id": "R02",
+    "name": "Lantern Uplands",
+    "profile": "LIFE_DEPOT",
+    "basis": "Non-settlement ecology, work or encounter treatment",
+    "existing_local_context": {
+      "role": "quarry, watchtower rescue and depot reopening"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "regions",
+    "id": "R03",
+    "name": "Confluence",
+    "profile": "LIFE_CONFLUENCE",
+    "basis": "Non-settlement ecology, work or encounter treatment",
+    "existing_local_context": {
+      "role": "regional city, guild, witnesses and basin expedition"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "regions",
+    "id": "R04",
+    "name": "Stillwater Reaches",
+    "profile": "LIFE_STILLWATER",
+    "basis": "Non-settlement ecology, work or encounter treatment",
+    "existing_local_context": {
+      "role": "wetlands and submerged homeland, regulated water"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "regions",
+    "id": "R05",
+    "name": "World Tree Canopy",
+    "profile": "LIFE_ELF",
+    "basis": "Non-settlement ecology, work or encounter treatment",
+    "existing_local_context": {
+      "role": "old city, living canopy and archive"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "regions",
+    "id": "R06",
+    "name": "Foreign Quarter and Cradle",
+    "profile": "LIFE_FOREIGN",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "role": "human civic struggle, wartime ruins and limited Mother contact"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "regions",
+    "id": "R07",
+    "name": "East Range Underways",
+    "profile": "LIFE_DWARF",
+    "basis": "Non-settlement ecology, work or encounter treatment",
+    "existing_local_context": {
+      "role": "mountain capital, engineering archive and deep descent"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "regions",
+    "id": "R08",
+    "name": "Western Scars",
+    "profile": "LIFE_DRAGONITE",
+    "basis": "Non-settlement ecology, work or encounter treatment",
+    "existing_local_context": {
+      "role": "Dragonite homeland, glacial routes and dragon rescue"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "regions",
+    "id": "R09",
+    "name": "Fire Country",
+    "profile": "LIFE_ORC",
+    "basis": "Non-settlement ecology, work or encounter treatment",
+    "existing_local_context": {
+      "role": "orc choices, refuge defense and demon rescue"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "regions",
+    "id": "R10",
+    "name": "Asgard Heights",
+    "profile": "LIFE_ASGARD",
+    "basis": "Non-settlement ecology, work or encounter treatment",
+    "existing_local_context": {
+      "role": "late city arrival, political authority, storm galleries"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "regions",
+    "id": "R11",
+    "name": "Broken Seal Basin",
+    "profile": "LIFE_COALITION",
+    "basis": "Non-settlement ecology, work or encounter treatment",
+    "existing_local_context": {
+      "role": "restraint stations, rehearsals and final battle"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlements",
+    "id": "SET01",
+    "name": "Old Crown Ford",
+    "profile": "LIFE_FORD",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "functions": [
+        "Gathering green",
+        "Elda civic room",
+        "Dena Marrs road-side inn",
+        "Ketta and Orla workshops",
+        "Public kitchen",
+        "Nell family home",
+        "Keeper shelter",
+        "River store",
+        "Small home plots"
+      ],
+      "purpose": "Maintained timber and stone, giant trees between uneven plots, covered stalls, kitchens and gardens. Branch streets follow the ford and dry ground."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlements",
+    "id": "SET02",
+    "name": "Lantern Depot",
+    "profile": "LIFE_DEPOT",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "functions": [
+        "Supply yard",
+        "Public waystation",
+        "Rescue dispatch shelter",
+        "Contract hearing corner",
+        "Lower-hall entrance",
+        "Worker bunkroom"
+      ],
+      "purpose": "A practical route stop grown in stages. Lower refuge passages stay distinct from the occupied surface yard."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlements",
+    "id": "SET03",
+    "name": "Confluence",
+    "profile": "LIFE_CONFLUENCE",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "functions": [
+        "Adventurers Guild",
+        "Civic hall",
+        "Old Tobins inn",
+        "Public market",
+        "Iria material exchange",
+        "Rovan equipment shop",
+        "Nessa enhancement counter",
+        "Dara quartermaster",
+        "Bank and trade board",
+        "Public craft courtyard",
+        "Practice yard",
+        "Class trainer gallery",
+        "Communal kitchen",
+        "Arrival stable",
+        "Worker meeting room"
+      ],
+      "purpose": "A busy regional city with several useful streets, bankside activity, roofed courts and ordinary homes. The central hub is larger than a collection of counters."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlements",
+    "id": "SET04",
+    "name": "Stillwater stilt town and hidden lake city",
+    "profile": "LIFE_STILLWATER",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "functions": [
+        "Dry arrival lock",
+        "Pellow household table",
+        "Wet cargo gallery",
+        "Luma dry stores",
+        "Public service square",
+        "Ooli performance alcove",
+        "Water regulation gallery",
+        "Visitor refuge",
+        "Household streets"
+      ],
+      "purpose": "Visible inhabited stilt town above a much larger concealed Fish-folk city. Branching living chambers, household galleries, wet routes and sheltered visitor passages form a vast local network; reveal its scale through trusted access."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlements",
+    "id": "SET05",
+    "name": "Elven first-city and root streets",
+    "profile": "LIFE_ELF",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "functions": [
+        "Public approach",
+        "Old courtyard kitchen",
+        "Nimra service court",
+        "Public history gallery",
+        "Oren and Saelin witness hall",
+        "Restricted operations archive",
+        "Public lift terminal",
+        "Market and work alcoves",
+        "Caretaker refuge"
+      ],
+      "purpose": "Ancient masonry in irregular courtyards, later roots and branch houses above, and public lifts joining actual inhabited levels. Preserve the finished World Tree and its supports."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlements",
+    "id": "SET06",
+    "name": "Sentinel cradle service ring",
+    "profile": "LIFE_CRADLE",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "functions": [
+        "Upper service threshold",
+        "Tilli isolated terminal",
+        "Public commission alcove",
+        "Repair history wall",
+        "Cradle overlook",
+        "Lower regulation ring",
+        "Lilt partnership space",
+        "Controlled deployment exit"
+      ],
+      "purpose": "Large void-glass service spaces and connected levels around Mother, with side workshops and controlled exits. This is a working lair, not a miniature surface town."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlements",
+    "id": "SET07",
+    "name": "East Range civic interior",
+    "profile": "LIFE_DWARF",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "functions": [
+        "Gate reception",
+        "Brannoch commitments hall",
+        "Mixed ancestral workshop",
+        "Public forge market",
+        "Engineering record room",
+        "Crew dispatch floor",
+        "Safe lower lift",
+        "Small refuge windows"
+      ],
+      "purpose": "A substantial dwarven interior with inhabited side galleries, deep work floors and a genuine monumental gate. Fit the authored interior behind the existing landmark."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlements",
+    "id": "SET08",
+    "name": "Dragonite ridge homes and valley refuges",
+    "profile": "LIFE_DRAGONITE",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "functions": [
+        "Hold reception",
+        "Vesk route board",
+        "Skarra public memorial",
+        "Gem and carving work",
+        "Household stores",
+        "Public rest court",
+        "Western expedition depot"
+      ],
+      "purpose": "Dragonite homes follow the user-selected western mountain range. Protected upper terraces, recessed workshops, public switchbacks and lower refuge neighbourhoods face the dragon valley without occupying its encounter space. Anima ancestry is not friendship with the chaos-bound dragon."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlements",
+    "id": "SET09",
+    "name": "Fire-country hold",
+    "profile": "LIFE_ORC",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "functions": [
+        "Hold courtyard",
+        "Gorrum command room",
+        "Mazka refuge office",
+        "Rusk signed reserve",
+        "Nara workshop",
+        "Household market",
+        "Public stable",
+        "Outer-route dispatch"
+      ],
+      "purpose": "A sizable inhabited fire-country city shaped by shelter, work and tepui access, with covered lanes and safe public routes."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlements",
+    "id": "SET10",
+    "name": "Asgard inhabited terraces",
+    "profile": "LIFE_ASGARD",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "functions": [
+        "Arrival terrace",
+        "Public market",
+        "Hesta independent office",
+        "House council hearing hall",
+        "Custody inspection room",
+        "Elin equipment arcade",
+        "Vara flight court",
+        "Gardens and laundry walk",
+        "Ordinary household stairs"
+      ],
+      "purpose": "One of the most detailed and magical capitals: pale stone, luminous inlay, controlled gold and crystal reflections, gardens and elegant bridges. Rich shine without eye-searing bloom."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlements",
+    "id": "SET11",
+    "name": "Joint work camp",
+    "profile": "LIFE_COALITION",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "functions": [
+        "Dispatch board",
+        "Arrivals clerk",
+        "Crew shelter",
+        "Shared kitchen",
+        "Medical rest space",
+        "Protected tool stores",
+        "Rehearsal lane",
+        "Carrier access control"
+      ],
+      "purpose": "Practical temporary lanes and sheltered work, with medical and rest spaces away from machinery and carrier access."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlements",
+    "id": "SET12",
+    "name": "Neravel stilt town and hidden lake city",
+    "profile": "LIFE_NERAVEL",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "functions": [
+        "Public shore landing",
+        "Shore household street",
+        "Visitor descent lock",
+        "Wet cargo gallery",
+        "Submerged civic hall",
+        "Underwater households",
+        "Living gardens",
+        "Visitor refuge"
+      ],
+      "purpose": "A second stilt settlement above the northern lake city west of Asgard. Its hidden civic chambers and household galleries are a distinct inhabited network, not an unverified tunnel connecting distant lakes."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET01_DISTRICT01",
+    "name": "Road and trading frontage",
+    "profile": "LIFE_FORD",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET01_DISTRICT02",
+    "name": "Workshop yards",
+    "profile": "LIFE_FORD",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET01_DISTRICT03",
+    "name": "Garden homes",
+    "profile": "LIFE_FORD",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET01_DISTRICT04",
+    "name": "Waterside homes",
+    "profile": "LIFE_FORD",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET02_DISTRICT01",
+    "name": "Road stores",
+    "profile": "LIFE_DEPOT",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET02_DISTRICT02",
+    "name": "Crew shelter",
+    "profile": "LIFE_DEPOT",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET02_DISTRICT03",
+    "name": "Secured work yard",
+    "profile": "LIFE_DEPOT",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET03_DISTRICT01",
+    "name": "Guild and civic quarter",
+    "profile": "LIFE_CONFLUENCE",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET03_DISTRICT02",
+    "name": "Working waterfront",
+    "profile": "LIFE_CONFLUENCE",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET03_DISTRICT03",
+    "name": "Market streets",
+    "profile": "LIFE_CONFLUENCE",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET03_DISTRICT04",
+    "name": "Homes and gardens",
+    "profile": "LIFE_CONFLUENCE",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET03_DISTRICT05",
+    "name": "Arrival and service yards",
+    "profile": "LIFE_CONFLUENCE",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET04_DISTRICT01",
+    "name": "Visitor arrival",
+    "profile": "LIFE_STILLWATER",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET04_DISTRICT02",
+    "name": "Submerged households",
+    "profile": "LIFE_STILLWATER",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET04_DISTRICT03",
+    "name": "Wet work and stores",
+    "profile": "LIFE_STILLWATER",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET04_DISTRICT04",
+    "name": "Gardens and performance",
+    "profile": "LIFE_STILLWATER",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET05_DISTRICT01",
+    "name": "Old ground courtyards",
+    "profile": "LIFE_ELF",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET05_DISTRICT02",
+    "name": "Records and testimony",
+    "profile": "LIFE_ELF",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET05_DISTRICT03",
+    "name": "Root markets",
+    "profile": "LIFE_ELF",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET05_DISTRICT04",
+    "name": "Branch households",
+    "profile": "LIFE_ELF",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET06_DISTRICT01",
+    "name": "Upper reception",
+    "profile": "LIFE_CRADLE",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET06_DISTRICT02",
+    "name": "Cradle overlook",
+    "profile": "LIFE_CRADLE",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET06_DISTRICT03",
+    "name": "Lower regulation",
+    "profile": "LIFE_CRADLE",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET07_DISTRICT01",
+    "name": "Gate and reception",
+    "profile": "LIFE_DWARF",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET07_DISTRICT02",
+    "name": "Great work avenues",
+    "profile": "LIFE_DWARF",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET07_DISTRICT03",
+    "name": "Upper records",
+    "profile": "LIFE_DWARF",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET07_DISTRICT04",
+    "name": "Lower households",
+    "profile": "LIFE_DWARF",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET08_DISTRICT01",
+    "name": "Upper ridge households",
+    "profile": "LIFE_DRAGONITE",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET08_DISTRICT02",
+    "name": "Sheltered craft terraces",
+    "profile": "LIFE_DRAGONITE",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET08_DISTRICT03",
+    "name": "Lower refuge neighbourhoods",
+    "profile": "LIFE_DRAGONITE",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET09_DISTRICT01",
+    "name": "Hold and commitments",
+    "profile": "LIFE_ORC",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET09_DISTRICT02",
+    "name": "Refuge and homes",
+    "profile": "LIFE_ORC",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET09_DISTRICT03",
+    "name": "Workshop and reserves",
+    "profile": "LIFE_ORC",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET09_DISTRICT04",
+    "name": "Supply approach",
+    "profile": "LIFE_ORC",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET10_DISTRICT01",
+    "name": "Riverward arrival",
+    "profile": "LIFE_ASGARD",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET10_DISTRICT02",
+    "name": "Public city and craft",
+    "profile": "LIFE_ASGARD",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET10_DISTRICT03",
+    "name": "Council and records",
+    "profile": "LIFE_ASGARD",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET10_DISTRICT04",
+    "name": "Cliff households",
+    "profile": "LIFE_ASGARD",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET10_DISTRICT05",
+    "name": "Flight terraces",
+    "profile": "LIFE_ASGARD",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET10_DISTRICT06",
+    "name": "High gardens",
+    "profile": "LIFE_ASGARD",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET10_DISTRICT07",
+    "name": "Northern palace crown",
+    "profile": "LIFE_ASGARD",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET11_DISTRICT01",
+    "name": "Arrival and dispatch",
+    "profile": "LIFE_COALITION",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET11_DISTRICT02",
+    "name": "Shared care and rest",
+    "profile": "LIFE_COALITION",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET11_DISTRICT03",
+    "name": "Tools and rehearsal",
+    "profile": "LIFE_COALITION",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET12_DISTRICT01",
+    "name": "Stilt-town visitor approach",
+    "profile": "LIFE_NERAVEL",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET12_DISTRICT02",
+    "name": "Concealed civic galleries",
+    "profile": "LIFE_NERAVEL",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "settlement_districts",
+    "id": "SET12_DISTRICT03",
+    "name": "Households and living gardens",
+    "profile": "LIFE_NERAVEL",
+    "basis": "Parent settlement plus recorded district purpose",
+    "existing_local_context": {
+      "purpose": "Inhabited neighbourhood, not a solitary service counter. Include several connected blocks, doors, work, storage, domestic details and quiet public space."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "R01",
+    "name": "First Hearth Country",
+    "profile": "LIFE_FORD",
+    "basis": "Regional lifestyle baseline",
+    "existing_local_context": {
+      "role": "home, Bartle route, gathering and community"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "R02",
+    "name": "Lantern Uplands",
+    "profile": "LIFE_DEPOT",
+    "basis": "Regional lifestyle baseline",
+    "existing_local_context": {
+      "role": "quarry, watchtower rescue and depot reopening"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "R03",
+    "name": "Confluence",
+    "profile": "LIFE_CONFLUENCE",
+    "basis": "Regional lifestyle baseline",
+    "existing_local_context": {
+      "role": "regional city, guild, witnesses and basin expedition"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "R04",
+    "name": "Stillwater regional source reference",
+    "profile": "LIFE_STILLWATER",
+    "basis": "Regional lifestyle baseline",
+    "existing_local_context": {
+      "role": "Original region survey reference retained as provenance only. Build inhabited Stillwater at P14/P15; this is not the current city pin."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "R05",
+    "name": "World Tree Canopy",
+    "profile": "LIFE_ELF",
+    "basis": "Regional lifestyle baseline",
+    "existing_local_context": {
+      "role": "old city, living canopy and archive"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "R06",
+    "name": "Foreign Quarter and Cradle",
+    "profile": "LIFE_FOREIGN",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "role": "human civic struggle, wartime ruins and limited Mother contact"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "R07",
+    "name": "East Range Underways",
+    "profile": "LIFE_DWARF",
+    "basis": "Regional lifestyle baseline",
+    "existing_local_context": {
+      "role": "mountain capital, engineering archive and deep descent"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "R08",
+    "name": "Western Dragonite regional source reference",
+    "profile": "LIFE_DRAGONITE",
+    "basis": "Regional lifestyle baseline",
+    "existing_local_context": {
+      "role": "Retained original region landmark, not the current inhabited city pin. P17 and P07 govern the ridge settlement."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "R09",
+    "name": "Fire Country",
+    "profile": "LIFE_ORC",
+    "basis": "Regional lifestyle baseline",
+    "existing_local_context": {
+      "role": "orc choices, refuge defense and demon rescue"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "R10",
+    "name": "Asgard Heights",
+    "profile": "LIFE_ASGARD",
+    "basis": "Regional lifestyle baseline",
+    "existing_local_context": {
+      "role": "late city arrival, political authority, storm galleries"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "R11",
+    "name": "Broken Seal Basin",
+    "profile": "LIFE_COALITION",
+    "basis": "Regional lifestyle baseline",
+    "existing_local_context": {
+      "role": "restraint stations, rehearsals and final battle"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "D01",
+    "name": "Lantern Quarry",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Dungeon entrance; interior is a separate authored space with a safe exit."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "D02",
+    "name": "Watchtower Lower Halls",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Dungeon entrance; interior is a separate authored space with a safe exit."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "D03",
+    "name": "Underford Cistern",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Dungeon entrance; interior is a separate authored space with a safe exit."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "D04",
+    "name": "Steamcut Caverns",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Dungeon entrance; interior is a separate authored space with a safe exit."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "D05",
+    "name": "Drowned Causeway",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Dungeon entrance; interior is a separate authored space with a safe exit."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "D06",
+    "name": "Rootbound Observatory",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Dungeon entrance; interior is a separate authored space with a safe exit."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "D07",
+    "name": "Foreign Quarter Approach",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Dungeon entrance; interior is a separate authored space with a safe exit."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "D08",
+    "name": "Brass and Basalt",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Dungeon entrance; interior is a separate authored space with a safe exit."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "D09",
+    "name": "Hoard Below",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Dungeon entrance; interior is a separate authored space with a safe exit."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "D10",
+    "name": "Stormward Galleries",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Dungeon entrance; interior is a separate authored space with a safe exit."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "D11",
+    "name": "Childrens Forge",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Dungeon entrance; interior is a separate authored space with a safe exit."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "D12",
+    "name": "Ashen Spillway",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Dungeon entrance; interior is a separate authored space with a safe exit."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "W01",
+    "name": "Tervuun",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Optional hunt territory; signs, bypass and retreat space required."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "W02",
+    "name": "Vareshan",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Optional hunt territory; signs, bypass and retreat space required."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "W03",
+    "name": "Osvarek",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Optional hunt territory; signs, bypass and retreat space required."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "W04",
+    "name": "Veshuk",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Optional hunt territory; signs, bypass and retreat space required."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "W05",
+    "name": "Aelkora",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Optional hunt territory; signs, bypass and retreat space required."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "W06",
+    "name": "Veyrusk",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Optional hunt territory; signs, bypass and retreat space required."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "W07",
+    "name": "Druvoth",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Optional hunt territory; signs, bypass and retreat space required."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "W08",
+    "name": "Vaelkir",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Optional hunt territory; signs, bypass and retreat space required."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "W09",
+    "name": "Esharuun",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Optional hunt territory; signs, bypass and retreat space required."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "W10",
+    "name": "Zharveth",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing encounter and ecology; no settlement population implied",
+    "existing_local_context": {
+      "role": "Optional hunt territory; signs, bypass and retreat space required."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P01",
+    "name": "Old Crown Ford",
+    "profile": "LIFE_FORD",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "First recurring town; Elda, Jory, Ketta, meals, public workshops and homes."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P02",
+    "name": "Hal Landing",
+    "profile": "LIFE_FORD",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Landing evidence with readable ordinary and surge water marks."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P03",
+    "name": "Wenna Growing Ground",
+    "profile": "LIFE_FORD",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Curved damage boundary beside healthy plants; no new mutation cure."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P04",
+    "name": "Sera Lookout",
+    "profile": "LIFE_FORD",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Ridge sightline ties witness timing together."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P05",
+    "name": "Stillwater stilt-town visitor landing",
+    "profile": "LIFE_STILLWATER",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Air-breather arrival, visitor capsule and public ferry; no compulsory diving skill."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P06",
+    "name": "Elven Public Approach",
+    "profile": "LIFE_ELF",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Public access only; current tree geometry must determine final door clearance."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P07",
+    "name": "Dragonite lower refuge terraces",
+    "profile": "LIFE_DRAGONITE",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Vesk shelters residents before dragon confrontation."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P08",
+    "name": "Ash Refuge",
+    "profile": "LIFE_ORC",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Mazka leads residents; on the current Fire Country approach, not the obsolete orc starting marker."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P09",
+    "name": "Joint Work Camp",
+    "profile": "LIFE_COALITION",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Crew staging, rehearsal, supplies and isolated carrier handling."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P10",
+    "name": "Western Fragment Arena",
+    "profile": "LIFE_FIELD",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Dragon restraint grounds; prove safe route and no forced flight."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P11",
+    "name": "Fire Fragment Arena",
+    "profile": "LIFE_FIELD",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Demon restraint ground; local authority and safe evacuation corridor."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P12",
+    "name": "Seal Carrier Chamber",
+    "profile": "LIFE_FIELD",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Nonliving warped carriers isolated from water and ordinary circulation; inside authored worksite."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P13",
+    "name": "Neravel concealed lake city",
+    "profile": "LIFE_NERAVEL",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Second submerged Fish-folk city in the northern lake selected in the user screenshot, west of Asgard; not on the previous land candidate."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P14",
+    "name": "Stillwater concealed lake city",
+    "profile": "LIFE_STILLWATER",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "First submerged city in the user-selected lake south of the western hold; existing regional source anchor is retained only as provenance."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P15",
+    "name": "Stillwater stilt town",
+    "profile": "LIFE_STILLWATER",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Visible stilt town and visitor reception above the eastern part of the lake; shore connection requires blockout."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P16",
+    "name": "Neravel stilt town",
+    "profile": "LIFE_NERAVEL",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Visible ridge-side stilt settlement and concealed visitor descent into the northern lake city."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "placements",
+    "id": "P17",
+    "name": "Dragonite upper ridge homes",
+    "profile": "LIFE_DRAGONITE",
+    "basis": "Explicit local community or encounter assignment; preserve recorded purpose",
+    "existing_local_context": {
+      "role": "Main Dragonite settlement on the screenshot-selected range, replacing the compact lake-side hold candidate; descend by sheltered public routes to lower refuge terraces."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_00",
+    "name": "Raincatch Orchard",
+    "profile": "LIFE_DEPOT",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "Open fruit terraces collect spray; an irrigation keeper needs two bypass channels compared.",
+      "skill": "Farming",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_01",
+    "name": "Copper Thunder",
+    "profile": "LIFE_DWARF",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "Exposed mineral seams and a storm-sheltered survey camp; ground receiver inspection precedes ascent.",
+      "skill": "Mining",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_02",
+    "name": "Kites Rest",
+    "profile": "LIFE_FOREIGN",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A migratory roost where handling comes from observation, not killing every parent.",
+      "skill": "Beastkeeping",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_03",
+    "name": "Blueglass Garden",
+    "profile": "LIFE_DWARF",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "Cloud light reveals inclusions in crystals; choose a cut for a visible ornament.",
+      "skill": "Gemcutting",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_04",
+    "name": "The Broken Sundial",
+    "profile": "LIFE_DEPOT",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A misaligned old observation plate records seasonal shadows, not a portal coordinate.",
+      "skill": "Relic Recovery",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_05",
+    "name": "Amber Ladder",
+    "profile": "LIFE_FOREIGN",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "Optional short traverses between stable terraces, with a public landing and recovery line.",
+      "skill": "Agility",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_06",
+    "name": "Ash Above Snow",
+    "profile": "LIFE_ORC",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A warm flow pocket supports strange reeds above the fire country; a safe baffle prevents seepage.",
+      "skill": "Anima Tending",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_07",
+    "name": "Menders Perch",
+    "profile": "LIFE_DEPOT",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A field clinic tends expedition injuries and trades prepared extracts.",
+      "skill": "Alchemy",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_08",
+    "name": "The Hanging Kiln",
+    "profile": "LIFE_DWARF",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "Wind alters kiln draft; test shutters without spreading flame across living growth.",
+      "skill": "Firemaking",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_09",
+    "name": "Old Rope Feast",
+    "profile": "LIFE_CONFLUENCE",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "An ascent crew holds a shared meal with visitors from three homelands.",
+      "skill": "Cooking",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_10",
+    "name": "Quiet Crown",
+    "profile": "LIFE_COALITION",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "No combat in the central garden; identification and scenic silence are the point.",
+      "skill": "Foraging",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_11",
+    "name": "The Bell That Drinks Rain",
+    "profile": "LIFE_DEPOT",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "An ordinary rain gauge bell needs a fabricated clapper and a maintenance log.",
+      "skill": "Crafting",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_12",
+    "name": "Silver Thread Pool",
+    "profile": "LIFE_CONFLUENCE",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A contained rain pool has its own small fish ecology and a nonlethal observation option.",
+      "skill": "Fishing",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_13",
+    "name": "Surveyors Error",
+    "profile": "LIFE_CONFLUENCE",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "Two old instruments disagree because one was moved; compare the mounts.",
+      "skill": "Relic Recovery",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_14",
+    "name": "Rootbridge Nursery",
+    "profile": "LIFE_FORD",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "Managed branch litter supplies wood without felling the World Tree or island supports.",
+      "skill": "Woodcutting",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_15",
+    "name": "The Long Eave",
+    "profile": "LIFE_CONFLUENCE",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A licensed player-building terrace preserves a public landing and view corridor.",
+      "skill": "Crafting",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_16",
+    "name": "Cloudglass Bowl",
+    "profile": "LIFE_DWARF",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "Shallow crystal basins amplify the sky; extracting a seam leaves the view intact.",
+      "skill": "Gemcutting",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_17",
+    "name": "Hearth Without Walls",
+    "profile": "LIFE_DEPOT",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A wind-sheltered communal hearth offers a quiet refuge between demanding hunts.",
+      "skill": "Cooking",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_18",
+    "name": "Feather Archive",
+    "profile": "LIFE_STILLWATER",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "Keepers record migratory calls; establish a safe roost boundary rather than capture sacred birds.",
+      "skill": "Beastkeeping",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_19",
+    "name": "A Measure of Storm",
+    "profile": "LIFE_CONFLUENCE",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A bounded mark diverts a measured pulse into a nonliving test plate.",
+      "skill": "Runecraft",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_20",
+    "name": "White Orchard",
+    "profile": "LIFE_DWARF",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "Cold-tolerant fruit grows beside a warm vein; irrigation must not empty the receiving fall.",
+      "skill": "Farming",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_21",
+    "name": "The Low Star",
+    "profile": "LIFE_DEPOT",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A receiver survey links an island service decision to a downstream household.",
+      "skill": "Anima Tending",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_22",
+    "name": "Nine Pots",
+    "profile": "LIFE_DEPOT",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A retired field brewer labels ingredients by smell; verify supplies before mixing.",
+      "skill": "Alchemy",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_23",
+    "name": "The Missing Chime",
+    "profile": "LIFE_COALITION",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A lost ordinary fitting is caught under a safe ledge; rescue gear provides the return.",
+      "skill": "Crafting",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_24",
+    "name": "Weather Ledger",
+    "profile": "LIFE_DEPOT",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A keeper compares current falls against older seasons without predicting divine identity.",
+      "skill": "Relic Recovery",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_25",
+    "name": "Wild Balcony",
+    "profile": "LIFE_FORD",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "An optional predator territory has a clear bypass and nonlethal survey task.",
+      "skill": "Hunting",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_26",
+    "name": "The Red Lantern",
+    "profile": "LIFE_DWARF",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "An emergency light service needs clean fuel, not an endlessly attacked village.",
+      "skill": "Firemaking",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_27",
+    "name": "Glasswing Rest",
+    "profile": "LIFE_COALITION",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A tired migrating animal accepts care after a quiet approach; no automatic rare companion.",
+      "skill": "Beastkeeping",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_28",
+    "name": "Concord Bench",
+    "profile": "LIFE_ORC",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A multi-culture workbench lets smiths test fittings before final operations.",
+      "skill": "Smithing",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_29",
+    "name": "The Last Clear View",
+    "profile": "LIFE_FORD",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "A marked optional ridge yields a view of the coalition roads and a safe descent.",
+      "skill": "Agility",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "islands",
+    "id": "ISLAND_30",
+    "name": "Water After Victory",
+    "profile": "LIFE_STILLWATER",
+    "basis": "Regional materials and lifestyle with this island existing activity; no automatic village",
+    "existing_local_context": {
+      "adventure": "Postwar receiver readings show safer circulation while transformed life persists.",
+      "skill": "Anima Tending",
+      "access": "Public lift/ferry relay from nearest inspected landing; personal flight optional at sixty-five after its quest and substantial payment.",
+      "encounter": "Quiet or work activity unless the named adventure explicitly specifies predator danger."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "dungeons",
+    "id": "D01",
+    "name": "Lantern Quarry",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing dungeon sequence and story state; no invented inhabited town",
+    "existing_local_context": {
+      "sequence": "Sorting yard → occupied cutting tunnels → deep workface"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "dungeons",
+    "id": "D02",
+    "name": "Watchtower Lower Halls",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing dungeon sequence and story state; no invented inhabited town",
+    "existing_local_context": {
+      "sequence": "Braced entrance → work passages → refuge cistern → rescue exit"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "dungeons",
+    "id": "D03",
+    "name": "Underford Cistern",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing dungeon sequence and story state; no invented inhabited town",
+    "existing_local_context": {
+      "sequence": "Storage shell → flooded holding bays → loading chamber → lower dock"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "dungeons",
+    "id": "D04",
+    "name": "Steamcut Caverns",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing dungeon sequence and story state; no invented inhabited town",
+    "existing_local_context": {
+      "sequence": "Cool entrance → work shelves → diverted outlet → optional deep cavity"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "dungeons",
+    "id": "D05",
+    "name": "Drowned Causeway",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing dungeon sequence and story state; no invented inhabited town",
+    "existing_local_context": {
+      "sequence": "Human foundations → later memorial → service galleries → junction"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "dungeons",
+    "id": "D06",
+    "name": "Rootbound Observatory",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing dungeon sequence and story state; no invented inhabited town",
+    "existing_local_context": {
+      "sequence": "Caretaker approach → old gallery → overgrown instrument court"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "dungeons",
+    "id": "D07",
+    "name": "Foreign Quarter Approach",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing dungeon sequence and story state; no invented inhabited town",
+    "existing_local_context": {
+      "sequence": "Domestic foundations → fused streets → service workshop → regulated terminal"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "dungeons",
+    "id": "D08",
+    "name": "Brass and Basalt",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing dungeon sequence and story state; no invented inhabited town",
+    "existing_local_context": {
+      "sequence": "Loading floor → old engineering archive → damaged section → crew holdout"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "dungeons",
+    "id": "D09",
+    "name": "Hoard Below",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing dungeon sequence and story state; no invented inhabited town",
+    "existing_local_context": {
+      "sequence": "Reconnaissance shelf → treasure approach → nesting chambers → hoard"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "dungeons",
+    "id": "D10",
+    "name": "Stormward Galleries",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing dungeon sequence and story state; no invented inhabited town",
+    "existing_local_context": {
+      "sequence": "Maintained terrace → broken route → reachable roost → observation niche"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "dungeons",
+    "id": "D11",
+    "name": "Childrens Forge",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing dungeon sequence and story state; no invented inhabited town",
+    "existing_local_context": {
+      "sequence": "Connection halls → salvage work bay → failed assembly → controlled field deployment"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "dungeons",
+    "id": "D12",
+    "name": "Ashen Spillway",
+    "profile": "LIFE_FIELD",
+    "basis": "Existing dungeon sequence and story state; no invented inhabited town",
+    "existing_local_context": {
+      "sequence": "Marauder barricade → cooling shelf → plated-beast basin → outer station"
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "opening_build_sites",
+    "id": "SITE_OPEN_HOME",
+    "name": "Family homestead",
+    "profile": "LIFE_HOME",
+    "basis": "Explicit authored place profile",
+    "existing_local_context": {
+      "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival.",
+      "purpose": "Occupied woodland home, family kitchen, pack, keepsake shelf, gate and usable family bench."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "opening_build_sites",
+    "id": "SITE_OPEN_TRAIL",
+    "name": "Covered woodland path",
+    "profile": "LIFE_FIELD",
+    "basis": "Opening purpose and quest commitments override ambient scheduling",
+    "existing_local_context": {
+      "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival.",
+      "purpose": "Dense overhead and hanging foliage; water and shelter observations lead naturally toward camp."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "opening_build_sites",
+    "id": "SITE_OPEN_CAMP",
+    "name": "First camp",
+    "profile": "LIFE_FIELD",
+    "basis": "Opening purpose and quest commitments override ambient scheduling",
+    "existing_local_context": {
+      "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival.",
+      "purpose": "A modest dry clearing, usable water, supplied-food alternative and a stable escape shelter within sixteen metres."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "opening_build_sites",
+    "id": "SITE_OPEN_ROAD",
+    "name": "Bartle wagon bend",
+    "profile": "LIFE_FIELD",
+    "basis": "Opening purpose and quest commitments override ambient scheduling",
+    "existing_local_context": {
+      "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival.",
+      "purpose": "A sheltered wagon bay, a 30 by 24 metre fight pocket, three reachable cargo props and an open bypass."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "opening_build_sites",
+    "id": "SITE_OPEN_ESCORT",
+    "name": "Road between wagon and town",
+    "profile": "LIFE_FIELD",
+    "basis": "Opening purpose and quest commitments override ambient scheduling",
+    "existing_local_context": {
+      "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival.",
+      "purpose": "Two short player-led wagon stretches with visible resting bays; fit to terrain rather than force a straight road."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "opening_build_sites",
+    "id": "SITE_OPEN_TOWN",
+    "name": "Old Crown Ford trading yard",
+    "profile": "LIFE_FORD",
+    "basis": "Opening purpose and quest commitments override ambient scheduling",
+    "existing_local_context": {
+      "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival.",
+      "purpose": "Local giant trees frame arrival; maintained workshops, market sound and Ketta at the damaged wagon."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  },
+  {
+    "catalog": "opening_build_sites",
+    "id": "SITE_OPEN_INN",
+    "name": "Dena inn and bed",
+    "profile": "LIFE_FORD",
+    "basis": "Opening purpose and quest commitments override ambient scheduling",
+    "existing_local_context": {
+      "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival.",
+      "purpose": "Meal and toast downstairs, reachable quiet bed upstairs, ordinary safe morning state."
+    },
+    "status": "Design baseline assigned; individual staging, visual review and runtime checks pending"
+  }
+]

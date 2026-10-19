@@ -1,0 +1,27 @@
+{
+ "note": "Character list (avatar helper, Oct 11, 2026; groups by picker_grid, Oct 11). A new character = its model in res://assets/characters/<id>/<id>.glb plus a record data/characters/<id>.json and its id in a group here (tools/characters/import_characters.sh does all three). 'playable' = K cycles them in this order; 'assets' = in the card station picker only (unless F2 'K cycles every character' is on). Move an id from assets to playable to promote it. merge v3.4 (Oct 12): 'retired' = old records kept on disk but hidden everywhere (status retired); 'aliases' maps an old body id to the body that replaced it (roster entries and saves).",
+ "default": "warrior_orange",
+ "groups": {
+  "playable": [
+   "warrior_orange"
+  ],
+  "assets": [
+   "s09_drak",
+   "s19_valka",
+   "s11_orra",
+   "s11_vex",
+   "s12_sable",
+   "s21_szyra",
+   "korvax_card",
+   "gorran_card"
+  ],
+  "retired": [
+   "korvax",
+   "gorran"
+  ]
+ },
+ "aliases": {
+  "korvax": "korvax_card",
+  "gorran": "gorran_card"
+ }
+}

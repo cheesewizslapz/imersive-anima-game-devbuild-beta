@@ -1,0 +1,85 @@
+# Living-world research round (Oct 7, 2026, evening)
+
+Date: Oct 7, 2026, about 10:35 to 11:15 pm · Written by Claude from eight research reports (Sonnet researchers, about 20 web reads each) plus Claude's own spot-check of the key claims.
+Status: **research only, nothing adopted, nothing installed.** Picks come back to Tyler. C$0 (ran on Tyler's plan).
+Why this round (Tyler: "review what we all have done, then rethink the review for maximum potential"): the earlier rounds (Oct 2 3D visuals, Oct 6 graphics tools, Oct 7 creative studio) already answered *which tools exist*. This round answers **how to build what Tyler designed today**: the day/night garage from the ChatGPT and Grok references, capsules, jars and orbs, a walkable world that reloads exactly, a living companion, and which engine carries all of it without a rebuild.
+Marks: V = read on a page that day; U = not checked. Prices in CAD at 1.42 per USD.
+
+## The one big finding (Claude's synthesis)
+Every thread points to the same design: **one plain-data record per creation, and worlds are lists of those records.**
+- The Catalogue card (already built, 155 items) *is* the creation record. A world is a small JSON "recipe": seed, landscape settings, edits, and placed items (`catalogue id @ version`, position, rotation, scale, locked, settings).
+- The engine only *draws* that data. Save, undo, reload-exactly, version history, the build menu, capsules on the shelf and a later move to another engine all read the same records.
+- Dreams (Media Molecule) worked this way (Elements stamped into Scenes, remix flags) [V]; Roblox adds Play/Edit roles, autosave and version history [V]; the three.js editor's undo is a list of small commands [V].
+- So the Catalogue we built today is the foundation of the living world, not a side tool. Small fields to add later: scale class (decal, prop, room, building), size budget, and a version on every placed reference.
+
+## 1. Engine (the biggest lock-in)
+- **Pick (fairly sure for the garage and hub; a toss-up for a giant world years from now):** three.js in the browser, starting with the stable WebGLRenderer plus pmndrs postprocessing. Reasons: the live event stream and the phone window come free because it's a web page; GLB loads natively; MIT, C$0; the most examples and AI know-how.
+- WebGPURenderer is still "experimental" on the official manual page, falls back to WebGL 2, and does *not* run EffectComposer, ShaderMaterial or onBeforeCompile; effects there are written in TSL [V]. Pick one pipeline now (WebGL), move later. r184 added a node-material layer for WebGL that eases the move [V].
+- three.js r186 is current (Sep 24) and **now ships a native Gaussian splat renderer** [V, spot-check].
+- Godot: **4.7.2 is current** (the reports said 4.6; corrected by spot-check). Strong desktop editor and Jolt physics, but the web export is limited to the Compatibility renderer, WebGL 2 only, with Safari/iOS trouble and threading header rules [V for 4.4 docs]. Keep it as an **optional desktop app later** for a huge world, reading the same server stream and the same JSON and GLB.
+- Babylon.js 8 is the strong runner-up (a fuller engine in the browser); PlayCanvas has the best web editor but private projects need a paid plan (about C$21/month) [V, vendor page].
+- **Lock-in rule:** keep world data (JSON), models (GLB), textures and the event schema engine-neutral; only the player controller, shaders and effects get rewritten in any move.
+- React-three-fiber (R3F) and its drei helpers: skip for the first test unless the hub UI goes React. Note: several handy pieces below (MeshPortalMaterial, MeshTransmissionMaterial) live in drei, so plain three.js means writing those by hand (doable).
+
+## 2. The day/night look in real time
+- **Stack:** bake the still light into lightmaps in Blender, **two sets (day and night) on the same UVs**, swap or cross-fade them on the real clock; a few real-time lights for hero lamps and holograms; moving and glowing things stay live.
+- **Wet floor:** low roughness + normal map + a puddle mask (white = mirror-wet, darker colour), an environment probe for the whole floor, and **one** planar reflection on the hero puddle only. Screen-space reflections flicker at the edges. A Godot "Rain Puddles" shader shows the recipe (MIT, attribution) [V].
+- **Light beams:** fake additive cone meshes with soft edges (cheap); three-good-godrays for one or two hero beams [V]. Haze: fog plus a few soft layers. Real volumetric fog is a Godot-desktop luxury.
+- **Glow:** bloom with a brightness threshold, so only emissive things glow (HDR buffers). **Holograms:** fresnel edges, scanlines, additive, flicker. Rain, drips and steam: particles.
+- **Phone window:** lightmaps only, no planar reflection, fake beams, cheap or no bloom, half the particles, 30 fps cap, 1K to 2K textures.
+- Day/night lightmap blending has no ready-made three.js recipe (U); swapping is simple. Needle Engine documents day/night lightmap variants but is a whole engine (lock-in) [V].
+- Free materials: Poly Haven and ambientCG are CC0 [V].
+
+## 3. Worlds in glass: capsules, jars, orbs
+- **Capsules:** a baked snapshot by default; **one live render-to-texture (256 to 512 px)** for the capsule you look at or hold. Fake glass everywhere (fresnel, environment reflection, tint, edge highlights); real transmission (true refraction) only on the held item, because it adds a whole extra render [V for drei's notes].
+- **Jars:** a looping baked flip-book of the effect; live particles only when looked at, spawned inside a shape smaller than the jar so they stay in. three.quarks (MIT) has a visual editor and JSON export; WebGPU support isn't done [V].
+- **Orbs:** no live view; one swirling shader core with tiny instanced snapshot capsules and jars orbiting inside (instancing = many copies in one draw).
+- **Shrink and grow:** don't keep a separate mini model. The capsule shows the *same* landscape scaled down (for example 0.02); setting it on the pit animates the scale and camera, with a dissolve as the glass fades. drei's portal material has a ready `blend` fade [V]. Watch precision and light ranges at 50x scale changes.
+- No ready-made open-source terrarium demo was found; a snow-globe making-of exists [V].
+
+## 4. Landscapes and worlds from a seed
+- **Workflow:** Blender's A.N.T. Landscape (free, built in) → sculpt → bake a height picture (heightmap) to **32-bit EXR** + a **PNG biome/splat map** + the **JSON recipe**. Images carry across Blender, three.js and Godot with no lock-in; GLB is for props and capsule meshes, not the master terrain.
+- Gaea's free Community edition exports only up to 1024 × 1024 and is non-commercial; World Creator's free edition has export disabled (paid from about C$212) [V]. Skip both for now.
+- **Big world later:** Godot's Terrain3D add-on (MIT; up to 10 detail levels, 32 textures, regions up to 65.5 km) [V]; it reads EXR, and Godot reads only 8-bit PNG [V].
+- **Seed worlds (No Man's Sky's trick):** the same seed + the same position always gives the same ground, so nothing needs storing; layered noise (fBm) and warping for natural shapes; chunks streamed near the player; coarser rings far away. GDC 2017 "Continuous World Generation in No Man's Sky" [V, abstract only].
+- **Reload exactly:** pin the generator version in the recipe (change the code and old worlds would change shape); use integer-hash noise so the browser and Godot give identical numbers; keep player edits as a list for the session and bake them to a "delta" height layer, the way sandbox games save only what changed [U].
+- **Two scales:** the capsule is a 128 to 256 grid sampled from the same source; the full world samples it chunk by chunk with seeded detail on top.
+
+## 5. Living-world systems
+- **World state:** plain data (entities with small fields; the ECS idea), never the drawn scene; rebuild the scene on load. Start with a tiny home-made registry; miniplex (MIT) or bitECS (MPL-2.0, has a save guide) if needed [V].
+- **Save:** `meta` (version, parentVersion, schemaVersion), `clock` (seed, tick), `environment` (weather, wind, time), `entities` (id, kind, assetRef "name@version", transform, locked, components). Autosave + save-on-leave, every save a new version, keep the last ~20 plus named milestones; write new, then switch the pointer; never overwrite.
+- **Edit mode:** BUILD vs LIVE mode, a `locked` flag per item and lock groups ("garage shell locked, props free"); ghost preview + grid/socket snap; three.js TransformControls with snapping [V]; undo as small commands that merge a drag into one step, copied from the three.js editor [V]. Each command also goes to the event stream.
+- **Live tweaks:** Tweakpane or lil-gui sliders; every slider change is the same "set" command, so tweaks land in the save. Theatre.js is good for timing, but its editor is **AGPL-3.0** and development moved to a private repo [V]; fine privately, check before sharing Anima publicly.
+- **Creatures alive:** steering (wander, seek, flee) from Yuka (MIT, quiet for years, small enough to copy parts) [V]; a simple needs + utility score picks actions; wind and wetness as world fields; Rapier physics (Apache-2.0; saves snapshots; deterministic if bodies are added in the same order; npm `@dimforge/rapier3d`, the standalone JS repo was archived Jul 2026) [V].
+- **"Lives on its own":** simulate on return: on opening a world, fast-forward a coarse simulation up to a cap and summarise ("the cat napped 3 times"); a server tick only if it must live while the laptop is off. Clicker Heroes does it this way [V].
+
+## 6. Reference pictures to 3D, and the rights
+- **Workflow:** the AI images stay **reference only**; the room is hand-built in Blender. fSpy (free) matches a camera from 3 to 5 hero images with straight lines, then a box blockout to scale (a ~2 m door sets scale) [V]. AI pictures aren't perfectly consistent, so fSpy fits roughly; settle the floor plan yourself.
+- **Image-to-3D:** only for rough base meshes, rebuilt by hand. Hunyuan3D 2.0: shape ~6 GB (fits 8 GB), shape + texture 16 GB [V]; 2.1 needs 10 GB for shape (no fit), and its licence excludes the EU, UK and South Korea and bans training other AI on outputs [V, licence mirror]; TRELLIS.2 needs 24 GB [V]; Stable Fast 3D is free under US$1M revenue [V]; Meshy's free plan is CC BY (credit required) [V].
+- **Splats:** three.js r186 now draws splats natively [V]; Spark (MIT) also. World Labs Marble can turn an image into a walk-in splat, but export needs a paid plan [V]. Nice-to-have mood tool, not a build step.
+- **Rights (not legal advice):** OpenAI: "you … own the Output" and it assigns its rights, but output "may not be unique" [V]. xAI: you retain rights "to the extent permitted by applicable law", while xAI gets a perpetual, sublicensable licence; don't use its branding [V]. US Copyright Office: purely AI-generated material isn't protected; prompts alone aren't enough; human selection, arrangement and modifications can be [V]. Canada: unsettled (U). **Meaning:** the raw pictures are weak to own and anyone could copy them; Tyler's hand-built models, textures and layout are his. Before shipping, compare hero shapes with the cartoon garage that inspired the look and change anything recognisable.
+
+## 7. Avatar and the living companion
+- **Avatar:** VRoid Studio (free; you set your own terms; exports VRM with a rig, face expressions and hair physics) → three-vrm (MIT) [V]. It's an anime style, which may not match the gritty-real/hand-painted look. Custom route: MPFB2 in Blender (output CC0) → Rigify → Mixamo animations (free with an Adobe ID, royalty-free including games; humanoids only) [V]. **Ready Player Me shut down Jan 31, 2026** after Netflix bought it (several vendor blogs) [V-ish].
+- **Companion creature, no rigging at first:** one blob mesh driven by code: breathing (inhale a little faster than exhale), noise wobble, fresnel glow, **spring-follow** near the head (lag and overshoot is most of the "alive" feel), two eyes that blink irregularly and glance at you. Tails and tentacles later as follow-the-leader chains (Rain World's procedural creatures) [V].
+- **States from real events only:** listening (voice detected), thinking (only while a request is really in flight), speaking (glow follows the actual audio volume via a Web Audio analyser), waiting, offline. TalkingHead (MIT) does full lip-sync for a human avatar later [V].
+
+## 8. Reverse-engineered from the best
+Ranked for Tyler: (1) one creation record + stamp-in (Dreams); (2) fail-soft building that always succeeds, with snapping and a ghost (Townscaper); (3) rules fill in the details, such as rocks and plants dressed onto a painted area (Townscaper's wave function collapse) [V]; (4) juice on the core action: sound, easing, particles, a smoothed camera, leftover debris (Art of Screenshake) [V]; (5) Play/Edit modes, locks, autosave and version history (Roblox) [V]; (6) a distinct, cheap style over expensive realism (Townscaper; Dreams' renderer took years of experiments) [V]; (7) the garage as a safe base camp with portals as gated doors (Mario 64/Odyssey) [V].
+**Failures:** Dreams' live service ended Sep 1, 2023 ("couldn't find a sustainable path") and added size limits for stability [V]; Rec Room closed June 1, 2026 after never being profitable with 150M+ players, building for every device and lacking performance tools [V, spot-checked]. Lessons: one platform (the laptop), a size budget and performance meter per item and world, open export so work is never trapped, and **build the smallest loop first: make one thing, place it, save, reload.**
+
+## Cheapest proof: "Garage Proof v0" (proposal, one or two sessions, C$0)
+One private three.js page:
+1. A box blockout of the garage from 2 to 3 fSpy-matched references.
+2. A night slice: puddle floor with one planar patch, bloom, one cone beam, a hologram shader in the pit, rain on a skylight; a day/night button (two simple baked lightmaps in a later pass).
+3. A shelf of 20 snapshot capsules plus 1 live capsule (render-to-texture) and 1 VFX jar.
+4. The companion blob with the four states on buttons.
+5. BUILD/LIVE toggle, move-and-lock one prop with undo, save to JSON and reload exactly.
+6. A frame-rate readout, checked on the laptop and on Tyler's phone.
+It tests the riskiest unknowns at once (live capsules, wet floor cost, reload-exactly) before any big build.
+
+## Not checked
+Babylon physics and streaming details; Godot 4.7 web limits (the 4.4 docs were read); lightmap cross-fade in three.js; the exact Dreams renderer; Fortnite UEFN, Valheim, Minecraft, VRChat and Spatial internals; Tripo, Rodin and TripoSR licences; Marble prices; AccuRIG commercial terms; the Canadian AI-copyright status in 2026; all laptop and phone speeds (measure them in the proof).
+
+## Sources (opened Oct 7, 2026)
+threejs.org/manual/en/webgpurenderer · github.com/mrdoob/three.js/releases · radiancefields.com (r186 splat renderer) · docs.godotengine.org (web export 4.4; LightmapGI; volumetric fog) · gamefromscratch.com (Godot 4.6) · godotengine.org/article/maintenance-release-godot-4-7-1 and gamedev.net (4.7.2) · blogs.windows.com (Babylon.js 8) · app.cinevva.com (vendor comparisons, PlayCanvas pricing) · utsubo.com (WebGPU migration guide) · cdn.jsdelivr.net three-good-godrays README · engine.needle.tools (lightmapping) · godotshaders.com (rain puddles) · polyhaven.com/license · docs.ambientcg.com/license · drei.docs.pmnd.rs (MeshPortalMaterial, MeshTransmissionMaterial) · tympanus.net/codrops (glass and caustics) · luthonium.com (snow-globe making-of) · github.com/Alchemist0823/three.quarks · github.com/Ctrlmonster/three-octahedral-impostor · gdcvault.com (No Man's Sky 2017 talks) · github.com/TokisanGames/Terrain3D · docs.blender.org (A.N.T. Landscape) · quadspinner.com · world-creator.com · github.com/Olluo/geometry-clipmaps-demo · github.com/NateTheGreatt/bitECS · github.com/hmans/miniplex · github.com/pmndrs/koota · rapier.rs (serialization, determinism) · github.com/mrdoob/three.js (TransformControls, editor commands) · github.com/theatre-js/theatre · tweakpane.github.io · github.com/Mugen87/yuka · blog.clickerheroes.com · openai.com/policies/row-terms-of-use · x.ai/legal/terms-of-service · copyright.gov (AI Part 2) · mltaikins.com · github.com/Tencent-Hunyuan (Hunyuan3D 2 and 2.1) · github.com/microsoft/TRELLIS.2 · huggingface.co/stabilityai/stable-fast-3d · fspy.io · docs.meshy.ai · docs.worldlabs.ai · github.com/sparkjsdev/spark · vroid.com/en/studio · cgchannel.com (MPFB2) · avatarsdk.com and genies.com (Ready Player Me shutdown) · helpx.adobe.com (Mixamo FAQ) · github.com/pixiv/three-vrm · threejs.org/examples (skinning blending) · unity.com/blog (Rain World) · abratabia.com (audio-driven animation) · github.com/met4citizen/TalkingHead · github.com/DanielSWolf/rhubarb-lip-sync · en.wikipedia.org (Dreams; Core) · gamedeveloper.com (Townscaper; Mario 64 vs Odyssey) · rpgplayground.com (game juice) · create.roblox.com (collaboration) · mediamolecule.com (SIGGRAPH 2015) · roadtovr.com and virtual.reality.news (Rec Room) · pushsquare.com (Dreams).

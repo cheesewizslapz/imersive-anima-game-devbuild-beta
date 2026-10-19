@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://shaders/materials/void_glass.gdshader" id="1_void"]
+[ext_resource type="Material" path="res://look/anima_toon/toon_outline_default.tres" id="2_ink"]
+
+[resource]
+resource_name = "void_glass_teal"
+next_pass = ExtResource("2_ink")
+shader = ExtResource("1_void")
+shader_parameter/toon_spec_amount = 1.4
+shader_parameter/toon_spec_size = 0.06
+shader_parameter/toon_rim_amount = 0.2
+shader_parameter/nebula_a = Color(0.02, 0.12, 0.32, 1)
+shader_parameter/nebula_b = Color(0.03, 0.44, 0.5, 1)
+shader_parameter/star_tint = Color(0.7, 1, 1, 1)
+shader_parameter/rim_color = Color(0.35, 0.9, 1, 1)
+shader_parameter/node_color = Color(0.3, 1, 0.78, 1)
+shader_parameter/core_line_color = Color(0.25, 0.55, 0.6, 1)

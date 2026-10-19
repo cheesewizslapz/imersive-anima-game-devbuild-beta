@@ -1,0 +1,50 @@
+[
+  {
+    "id": "CITY_STILLWATER",
+    "settlement": "SET04",
+    "name": "Stillwater",
+    "region": "R04",
+    "surface_anchor": "P15",
+    "underwater_anchor": "P14",
+    "visitor_anchor": "P05",
+    "dungeon_anchor": "D05",
+    "screenshot": "CITY_REF_3",
+    "selection": "Southern lake below the western hold, the second of the two first-city options. The user allowed either.",
+    "levels": [
+      45,
+      51
+    ],
+    "reveal_event": "MQ09_02_complete",
+    "network": "Local lake galleries, civic chambers, homes, gardens, cargo and waterworks; a vast inhabited network, not a single bubble.",
+    "secret": "Fish-folk residents and trusted visitors know. Most surface travelers know only the stilt town; the hidden extent is not public map knowledge.",
+    "map_rule": "Design atlas intentionally exposes authoring information. Player map shows discovered stilt streets first and reveals submerged district names only after its own discovery event.",
+    "depth_rule": "Y values are water-relative planning offsets. Verify actual lake surface, bed clearance, enclosure roof and pressure/water transition in blockout; do not deepen or move existing terrain silently.",
+    "access_rule": "A public host and supplied enclosed descent/return serve every race and class. No personal mount, diving skill, consumable payment or optional hunt is required for the campaign.",
+    "knowledge_rule": "Revealing city extent grants no early knowledge of Salarn, the chaos split or the elven archive.",
+    "network_limit": "The two lakes have separate physical networks. Exchange uses existing surface travel plus boats/public services; no enormous connecting underwater tunnel is asserted."
+  },
+  {
+    "id": "CITY_NERAVEL",
+    "settlement": "SET12",
+    "name": "Neravel",
+    "region": "R10",
+    "surface_anchor": "P16",
+    "underwater_anchor": "P13",
+    "visitor_anchor": "P16",
+    "dungeon_anchor": null,
+    "screenshot": "CITY_REF_1",
+    "selection": "Northern lake west of Asgard, exactly the waterbody identified by the user, replacing the previous adjacent-land proposal.",
+    "levels": [
+      65,
+      90
+    ],
+    "reveal_event": "NQ01_03_complete",
+    "network": "A separate northern network with ridge-side stilt households, submerged receiving halls, family galleries and living gardens.",
+    "secret": "Fish-folk residents and trusted visitors know. Most surface travelers know only the stilt town; the hidden extent is not public map knowledge.",
+    "map_rule": "Design atlas intentionally exposes authoring information. Player map shows discovered stilt streets first and reveals submerged district names only after its own discovery event.",
+    "depth_rule": "Y values are water-relative planning offsets. Verify actual lake surface, bed clearance, enclosure roof and pressure/water transition in blockout; do not deepen or move existing terrain silently.",
+    "access_rule": "A public host and supplied enclosed descent/return serve every race and class. No personal mount, diving skill, consumable payment or optional hunt is required for the campaign.",
+    "knowledge_rule": "Revealing city extent grants no early knowledge of Salarn, the chaos split or the elven archive.",
+    "network_limit": "The two lakes have separate physical networks. Exchange uses existing surface travel plus boats/public services; no enormous connecting underwater tunnel is asserted."
+  }
+]

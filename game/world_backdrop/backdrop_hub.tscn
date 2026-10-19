@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world_backdrop/world_backdrop.gd" id="1_24swr"]
+[ext_resource type="Material" path="res://world_backdrop/materials/backdrop_hub.tres" id="2_t4qbv"]
+[ext_resource type="ArrayMesh" path="res://world_backdrop/meshes/backdrop_hub.res" id="3_b5ups"]
+
+[node name="WorldBackdrop_hub" type="Node3D" unique_id=957214528]
+script = ExtResource("1_24swr")
+metadata/region = "hub"
+metadata/about = "Distant world ring around the region (world_backdrop helper, Oct 11 2026): 52826 triangles, one draw call, outer radius 50000.0 m"
+
+[node name="Far" type="MeshInstance3D" parent="." unique_id=797601519]
+material_override = ExtResource("2_t4qbv")
+cast_shadow = 0
+ignore_occlusion_culling = true
+gi_mode = 0
+mesh = ExtResource("3_b5ups")

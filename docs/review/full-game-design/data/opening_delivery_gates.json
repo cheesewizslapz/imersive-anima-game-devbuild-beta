@@ -1,0 +1,30 @@
+[
+  {
+    "id": "OPEN_GATE_DESIGN",
+    "name": "Design handoff",
+    "status": "Prepared for review and user queueing",
+    "requirement": "Current story, WoW targeting, existing HUD, reward budgets, save contracts and physical gravesite recovery agree. Structural checks must pass before packaging.",
+    "evidence_scope": "Design documents and data only."
+  },
+  {
+    "id": "OPEN_GATE_BUILD_START",
+    "name": "Begin implementation",
+    "status": "User will queue with build chat",
+    "requirement": "Builder checks inspected hooks, preserves current work, fits candidate site roots and graves, assigns the actual asset files and starts persistent campaign integration.",
+    "evidence_scope": "Not a promise that the map or game is already integrated."
+  },
+  {
+    "id": "OPEN_GATE_FIRST_PLAYABLE",
+    "name": "First user playable adventure",
+    "status": "Not yet verified",
+    "requirement": "Current chosen character can finish the homestead-to-inn sequence, fight through real authority, receive rewards once, recover physically at a grave and resume after restart. Execute the opening game acceptance cases appropriate to this build.",
+    "evidence_scope": "Requires actual build ID, game tests and user play; all saved game-test cases remain not_run."
+  },
+  {
+    "id": "OPEN_GATE_FULL_BETA",
+    "name": "Complete campaign beta",
+    "status": "Later milestone",
+    "requirement": "Implement and test the full campaign, region travel, supported classes/skills and systems, including the approved ending. Use the wider completion audit and measured playtests.",
+    "evidence_scope": "The first opening adventure does not establish whole-campaign beta readiness."
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "fdc_id": 167640,
+    "description": "Blueberries, wild, raw (Alaska Native)",
+    "data_type": "SR Legacy",
+    "file": "usda-167640.json",
+    "bytes": 23271,
+    "sha256": "a68174e4a1d1ad284e01927312cc9c74af804699cac43ceadfa8fb19ea5c1053",
+    "source_url": "https://api.nal.usda.gov/fdc/v1/food/167640?api_key=DEMO_KEY",
+    "public_example_api_key": true,
+    "retrieved_at": "2026-10-17T01:52:34.968299+00:00",
+    "content": "USDA food data JSON only; no downloaded code executed"
+  },
+  {
+    "fdc_id": 169804,
+    "description": "Cranberries, wild, bush, raw (Alaska Native)",
+    "data_type": "SR Legacy",
+    "file": "usda-169804.json",
+    "bytes": 9591,
+    "sha256": "450e5daa4188c1d2e733aabd53f90ee0b7c03055fba11839e3f608924d3c4669",
+    "source_url": "https://api.nal.usda.gov/fdc/v1/food/169804?api_key=DEMO_KEY",
+    "public_example_api_key": true,
+    "retrieved_at": "2026-10-17T01:52:35.656473+00:00",
+    "content": "USDA food data JSON only; no downloaded code executed"
+  },
+  {
+    "fdc_id": 169818,
+    "description": "Prairie Turnips, raw (Northern Plains Indians)",
+    "data_type": "SR Legacy",
+    "file": "usda-169818.json",
+    "bytes": 15487,
+    "sha256": "dbf291175eb3ead6986bbf71dc526e9b536f303d05cf2047106af41e687884a2",
+    "source_url": "https://api.nal.usda.gov/fdc/v1/food/169818?api_key=DEMO_KEY",
+    "public_example_api_key": true,
+    "retrieved_at": "2026-10-17T01:52:36.977209+00:00",
+    "content": "USDA food data JSON only; no downloaded code executed"
+  }
+]

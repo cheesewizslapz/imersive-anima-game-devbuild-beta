@@ -1,0 +1,14 @@
+{
+ "note": "The loading screen's pictures (start, Oct 12, 2026), shown one at a time in this order, each on its own for a few seconds. Tyler: edit this list freely. Each entry: path (a res:// picture), caption (optional, shown under it), fit ('cover' fills the frame, 'contain' keeps the whole picture). Add a picture by dropping it in assets/ui/loading/ and adding a line.",
+ "seconds_each": 6.0,
+ "art": [
+  {"path": "res://assets/characters/cards/card_20_korvax_sunfang.png", "caption": "", "fit": "cover"},
+  {"path": "res://assets/ui/loading/charscreen_B_anime_adventure.png", "caption": "", "fit": "cover"},
+  {"path": "res://assets/characters/cards/card_25_gorran_skycrusher.png", "caption": "", "fit": "cover"},
+  {"path": "res://assets/ui/loading/charscreen_A_holo_glass.png", "caption": "", "fit": "cover"},
+  {"path": "res://assets/characters/cards/s09_drak_card.png", "caption": "", "fit": "cover"},
+  {"path": "res://assets/ui/loading/charscreen_C_multiverse_portals.png", "caption": "", "fit": "cover"},
+  {"path": "res://assets/characters/cards/s19_valka_card.png", "caption": "", "fit": "cover"},
+  {"path": "res://assets/ui/loading/charscreen_D_collector_cards.png", "caption": "", "fit": "cover"}
+ ]
+}

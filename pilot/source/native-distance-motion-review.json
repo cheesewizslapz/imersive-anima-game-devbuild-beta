@@ -1,0 +1,116 @@
+{
+  "checkpoint": 11,
+  "asset_sha256": "25985f4371ef210da0b10dd568790becc9e1b010fe0095075bbbaf529197bf11",
+  "geometry_triangles": {
+    "Thaelun_Native_Bark": 82148,
+    "Thaelun_Native_Fans": 55944
+  },
+  "fan_count": 111,
+  "changes": [
+    "38 attached inner fans; original primary scaffold/fan layout preserved",
+    "specimen-only lighter green palette, roughness .64, backlight .52; no emission/global lighting change"
+  ],
+  "generated_lods": {
+    "Thaelun_Native_Bark": [
+      41074,
+      20534,
+      10266,
+      5132,
+      2566,
+      1276,
+      630,
+      310,
+      154,
+      76,
+      38,
+      18,
+      8
+    ],
+    "Thaelun_Native_Fans": [
+      27972,
+      13986,
+      6992,
+      3044,
+      1400
+    ]
+  },
+  "runtime": {
+    "native_errors_bytes": 0,
+    "motion_errors_bytes": 0,
+    "samples": [
+      {
+        "camera_xyz": [
+          95.3121109008789,
+          6.5334644317627,
+          58.7048645019531
+        ],
+        "file": "native_motion_90.png",
+        "frame": 90,
+        "radius_m": 24.0,
+        "seconds": 0.581895666666668,
+        "visible_primitives": 388072
+      },
+      {
+        "camera_xyz": [
+          95.3121109008789,
+          6.5334644317627,
+          58.7048645019531
+        ],
+        "file": "native_motion_120.png",
+        "frame": 120,
+        "radius_m": 24.0,
+        "seconds": 0.807254000000001,
+        "visible_primitives": 388072
+      },
+      {
+        "camera_xyz": [
+          112.75545501709,
+          6.5334644317627,
+          67.7231369018555
+        ],
+        "file": "native_motion_240.png",
+        "frame": 240,
+        "radius_m": 43.3333333333333,
+        "seconds": 1.151708,
+        "visible_primitives": 145518
+      },
+      {
+        "camera_xyz": [
+          128.336853027344,
+          6.5334644317627,
+          80.4457855224609
+        ],
+        "file": "native_motion_360.png",
+        "frame": 360,
+        "radius_m": 62.6666666666667,
+        "seconds": 1.46914581818182,
+        "visible_primitives": 114714
+      },
+      {
+        "camera_xyz": [
+          141.474914550781,
+          6.5334644317627,
+          96.5572662353516
+        ],
+        "file": "native_motion_480.png",
+        "frame": 480,
+        "radius_m": 82.0,
+        "seconds": 1.78130766666667,
+        "visible_primitives": 114714
+      }
+    ],
+    "boundary": "Actual Godot native views and isolated rendered camera motion, not manual animation acceptance or full game performance."
+  },
+  "visual_review": [
+    "Crown fills more of the gaps while retaining uneven primary silhouette.",
+    "Sunlit edges are more readable; heavily shaded undersides remain dark.",
+    "Single view comparisons do not establish final reference quality, all-angle branch attachment or wind acceptance."
+  ],
+  "editor_import": {
+    "status": "Local APPDATA import completed exit 0 without prior safe-save warning.",
+    "log": "evidence/native-import-11.log",
+    "reproduce": "Import-Pilot.cmd",
+    "boundary": "Process-local workaround; global failure cause unproven. No global or security settings modified."
+  },
+  "next": "Review fuller crown at walking distance and varied angles, then improve overall canopy/understory composition without mass replacing from an unaccepted specimen."
+}

@@ -1,0 +1,976 @@
+[
+  {
+    "id": "HUD_TAB_character_gear",
+    "window_id": "character",
+    "window_title": "Character",
+    "tab_id": "gear",
+    "existing_label": "Gear",
+    "existing_page": "gear",
+    "inspected_status": "real",
+    "catalogs": [
+      "items",
+      "class_equipment_index",
+      "class_level_book",
+      "equipment_affixes",
+      "enhancements",
+      "factions",
+      "faction_rewards"
+    ],
+    "screen_ids": [
+      "UI_character",
+      "UI_inventory",
+      "UI_factions"
+    ],
+    "population_rule": "Use actual owned equipment and currencies; preserve Look & Roster and the rendered character. Reputation uses the five current ranks.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_character_stats",
+    "window_id": "character",
+    "window_title": "Character",
+    "tab_id": "stats",
+    "existing_label": "Record",
+    "existing_page": "record",
+    "inspected_status": "real",
+    "catalogs": [
+      "items",
+      "class_equipment_index",
+      "class_level_book",
+      "equipment_affixes",
+      "enhancements",
+      "factions",
+      "faction_rewards"
+    ],
+    "screen_ids": [
+      "UI_character",
+      "UI_inventory",
+      "UI_factions"
+    ],
+    "population_rule": "Use actual owned equipment and currencies; preserve Look & Roster and the rendered character. Reputation uses the five current ranks.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_character_reputation",
+    "window_id": "character",
+    "window_title": "Character",
+    "tab_id": "reputation",
+    "existing_label": "Reputation",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "items",
+      "class_equipment_index",
+      "class_level_book",
+      "equipment_affixes",
+      "enhancements",
+      "factions",
+      "faction_rewards"
+    ],
+    "screen_ids": [
+      "UI_character",
+      "UI_inventory",
+      "UI_factions"
+    ],
+    "population_rule": "Use actual owned equipment and currencies; preserve Look & Roster and the rendered character. Reputation uses the five current ranks.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_character_currency",
+    "window_id": "character",
+    "window_title": "Character",
+    "tab_id": "currency",
+    "existing_label": "Currency",
+    "existing_page": "currency",
+    "inspected_status": "real",
+    "catalogs": [
+      "items",
+      "class_equipment_index",
+      "class_level_book",
+      "equipment_affixes",
+      "enhancements",
+      "factions",
+      "faction_rewards"
+    ],
+    "screen_ids": [
+      "UI_character",
+      "UI_inventory",
+      "UI_factions"
+    ],
+    "population_rule": "Use actual owned equipment and currencies; preserve Look & Roster and the rendered character. Reputation uses the five current ranks.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_character_full",
+    "window_id": "character",
+    "window_title": "Character",
+    "tab_id": "full",
+    "existing_label": "Look & Roster",
+    "existing_page": "old_character",
+    "inspected_status": "real",
+    "catalogs": [
+      "items",
+      "class_equipment_index",
+      "class_level_book",
+      "equipment_affixes",
+      "enhancements",
+      "factions",
+      "faction_rewards"
+    ],
+    "screen_ids": [
+      "UI_character",
+      "UI_inventory",
+      "UI_factions"
+    ],
+    "population_rule": "Use actual owned equipment and currencies; preserve Look & Roster and the rendered character. Reputation uses the five current ranks.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_professions_gathering",
+    "window_id": "professions",
+    "window_title": "Professions",
+    "tab_id": "gathering",
+    "existing_label": "Gathering",
+    "existing_page": "skills",
+    "inspected_status": "real",
+    "catalogs": [
+      "skills",
+      "skill_level_book",
+      "skill_utility_actions",
+      "recipes",
+      "crafting_paths"
+    ],
+    "screen_ids": [
+      "UI_skills",
+      "UI_skill_detail",
+      "UI_craft"
+    ],
+    "population_rule": "Replace legacy duplicate combat skills with the prominent class tile and seventeen universal skills. Keep the window frame; its obsolete Combat skills label becomes Class. Crafting is a functional recipe list, not a placeholder banner.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_professions_combat",
+    "window_id": "professions",
+    "window_title": "Professions",
+    "tab_id": "combat",
+    "existing_label": "Combat skills",
+    "existing_page": "skills",
+    "inspected_status": "real",
+    "catalogs": [
+      "skills",
+      "skill_level_book",
+      "skill_utility_actions",
+      "recipes",
+      "crafting_paths"
+    ],
+    "screen_ids": [
+      "UI_skills",
+      "UI_skill_detail",
+      "UI_craft"
+    ],
+    "population_rule": "Replace legacy duplicate combat skills with the prominent class tile and seventeen universal skills. Keep the window frame; its obsolete Combat skills label becomes Class. Crafting is a functional recipe list, not a placeholder banner.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_professions_crafting",
+    "window_id": "professions",
+    "window_title": "Professions",
+    "tab_id": "crafting",
+    "existing_label": "Crafting",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "skills",
+      "skill_level_book",
+      "skill_utility_actions",
+      "recipes",
+      "crafting_paths"
+    ],
+    "screen_ids": [
+      "UI_skills",
+      "UI_skill_detail",
+      "UI_craft"
+    ],
+    "population_rule": "Replace legacy duplicate combat skills with the prominent class tile and seventeen universal skills. Keep the window frame; its obsolete Combat skills label becomes Class. Crafting is a functional recipe list, not a placeholder banner.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_talents_spellbook",
+    "window_id": "talents",
+    "window_title": "Talents & Spellbook",
+    "tab_id": "spellbook",
+    "existing_label": "Spellbook",
+    "existing_page": "spellbook",
+    "inspected_status": "real",
+    "catalogs": [
+      "classes",
+      "class_abilities",
+      "class_tree_nodes",
+      "class_build_examples",
+      "class_point_progression",
+      "ability_targeting",
+      "status_effects"
+    ],
+    "screen_ids": [
+      "UI_abilities",
+      "UI_tree",
+      "UI_loadouts"
+    ],
+    "population_rule": "Fill Spellbook/Talents using the active class and earned points. Reuse the specialization card area for class/build overview; do not invent three mandatory specializations.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_talents_specialization",
+    "window_id": "talents",
+    "window_title": "Talents & Spellbook",
+    "tab_id": "specialization",
+    "existing_label": "Specialization",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "classes",
+      "class_abilities",
+      "class_tree_nodes",
+      "class_build_examples",
+      "class_point_progression",
+      "ability_targeting",
+      "status_effects"
+    ],
+    "screen_ids": [
+      "UI_abilities",
+      "UI_tree",
+      "UI_loadouts"
+    ],
+    "population_rule": "Fill Spellbook/Talents using the active class and earned points. Reuse the specialization card area for class/build overview; do not invent three mandatory specializations.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_talents_talents",
+    "window_id": "talents",
+    "window_title": "Talents & Spellbook",
+    "tab_id": "talents",
+    "existing_label": "Talents",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "classes",
+      "class_abilities",
+      "class_tree_nodes",
+      "class_build_examples",
+      "class_point_progression",
+      "ability_targeting",
+      "status_effects"
+    ],
+    "screen_ids": [
+      "UI_abilities",
+      "UI_tree",
+      "UI_loadouts"
+    ],
+    "population_rule": "Fill Spellbook/Talents using the active class and earned points. Reuse the specialization card area for class/build overview; do not invent three mandatory specializations.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_achievements_summary",
+    "window_id": "achievements",
+    "window_title": "Achievements",
+    "tab_id": "summary",
+    "existing_label": "Summary",
+    "existing_page": "achievements",
+    "inspected_status": "real",
+    "catalogs": [
+      "skill_mastery_rewards",
+      "main_quests",
+      "special_discoveries"
+    ],
+    "screen_ids": [
+      "UI_collections",
+      "UI_quests"
+    ],
+    "population_rule": "Derive earned progress from real completion receipts. Feats show authored mastery and discovery achievements, not free power or false completions.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_achievements_statistics",
+    "window_id": "achievements",
+    "window_title": "Achievements",
+    "tab_id": "statistics",
+    "existing_label": "Statistics",
+    "existing_page": "record",
+    "inspected_status": "real",
+    "catalogs": [
+      "skill_mastery_rewards",
+      "main_quests",
+      "special_discoveries"
+    ],
+    "screen_ids": [
+      "UI_collections",
+      "UI_quests"
+    ],
+    "population_rule": "Derive earned progress from real completion receipts. Feats show authored mastery and discovery achievements, not free power or false completions.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_achievements_feats",
+    "window_id": "achievements",
+    "window_title": "Achievements",
+    "tab_id": "feats",
+    "existing_label": "Feats",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "skill_mastery_rewards",
+      "main_quests",
+      "special_discoveries"
+    ],
+    "screen_ids": [
+      "UI_collections",
+      "UI_quests"
+    ],
+    "population_rule": "Derive earned progress from real completion receipts. Feats show authored mastery and discovery achievements, not free power or false completions.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_quests_log",
+    "window_id": "quests",
+    "window_title": "Map & Quest Log",
+    "tab_id": "log",
+    "existing_label": "Quest Log",
+    "existing_page": "quests",
+    "inspected_status": "real",
+    "catalogs": [
+      "main_quests",
+      "main_quest_stages",
+      "side_quests",
+      "main_conversations",
+      "native_resource_names",
+      "islands"
+    ],
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue"
+    ],
+    "population_rule": "Use real stage facts, spoiler-safe recaps, witness evidence and discovered map sources. Current garage is not the campaign start.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_quests_map",
+    "window_id": "quests",
+    "window_title": "Map & Quest Log",
+    "tab_id": "map",
+    "existing_label": "Map",
+    "existing_page": "open_map",
+    "inspected_status": "real",
+    "catalogs": [
+      "main_quests",
+      "main_quest_stages",
+      "side_quests",
+      "main_conversations",
+      "native_resource_names",
+      "islands"
+    ],
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue"
+    ],
+    "population_rule": "Use real stage facts, spoiler-safe recaps, witness evidence and discovered map sources. Current garage is not the campaign start.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_quests_lore",
+    "window_id": "quests",
+    "window_title": "Map & Quest Log",
+    "tab_id": "lore",
+    "existing_label": "Lore Book",
+    "existing_page": "lore",
+    "inspected_status": "real",
+    "catalogs": [
+      "main_quests",
+      "main_quest_stages",
+      "side_quests",
+      "main_conversations",
+      "native_resource_names",
+      "islands"
+    ],
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_dialogue"
+    ],
+    "population_rule": "Use real stage facts, spoiler-safe recaps, witness evidence and discovered map sources. Current garage is not the campaign start.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_housing_home",
+    "window_id": "housing",
+    "window_title": "Housing",
+    "tab_id": "home",
+    "existing_label": "My Garage",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "recipes",
+      "items",
+      "settlements",
+      "protected_design_zones"
+    ],
+    "screen_ids": [
+      "UI_housing",
+      "UI_craft"
+    ],
+    "population_rule": "Use My Home for normal campaign housing; retain the personal garage as a separate owned addition. Populate recipes/decor and permission controls without rent, decay or upkeep bills.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_housing_decor",
+    "window_id": "housing",
+    "window_title": "Housing",
+    "tab_id": "decor",
+    "existing_label": "Decor",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "recipes",
+      "items",
+      "settlements",
+      "protected_design_zones"
+    ],
+    "screen_ids": [
+      "UI_housing",
+      "UI_craft"
+    ],
+    "population_rule": "Use My Home for normal campaign housing; retain the personal garage as a separate owned addition. Populate recipes/decor and permission controls without rent, decay or upkeep bills.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_guild_guild",
+    "window_id": "guild",
+    "window_title": "Guild & Communities",
+    "tab_id": "guild",
+    "existing_label": "Guild",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "factions",
+      "faction_rewards",
+      "ui_models"
+    ],
+    "screen_ids": [
+      "UI_guild",
+      "UI_party"
+    ],
+    "population_rule": "Render real members, configurable roles, invitations and open/private joining. Offline gives an honest connection state, not fabricated people.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_guild_friends",
+    "window_id": "guild",
+    "window_title": "Guild & Communities",
+    "tab_id": "friends",
+    "existing_label": "Friends",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "factions",
+      "faction_rewards",
+      "ui_models"
+    ],
+    "screen_ids": [
+      "UI_guild",
+      "UI_party"
+    ],
+    "population_rule": "Render real members, configurable roles, invitations and open/private joining. Offline gives an honest connection state, not fabricated people.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_guild_finder",
+    "window_id": "guild",
+    "window_title": "Guild & Communities",
+    "tab_id": "finder",
+    "existing_label": "Guild Finder",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "factions",
+      "faction_rewards",
+      "ui_models"
+    ],
+    "screen_ids": [
+      "UI_guild",
+      "UI_party"
+    ],
+    "population_rule": "Render real members, configurable roles, invitations and open/private joining. Offline gives an honest connection state, not fabricated people.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_group_dungeons",
+    "window_id": "group",
+    "window_title": "Group Finder",
+    "tab_id": "dungeons",
+    "existing_label": "Dungeons",
+    "existing_page": "dungeon_finder",
+    "inspected_status": "real",
+    "catalogs": [
+      "dungeons",
+      "wilderness_bosses",
+      "local_contracts"
+    ],
+    "screen_ids": [
+      "UI_party",
+      "UI_defeat"
+    ],
+    "population_rule": "Provide optional group browsing and declared PvP risk. Every campaign/dungeon entry still has solo access; listing is not a compulsory queue gate.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_group_premade",
+    "window_id": "group",
+    "window_title": "Group Finder",
+    "tab_id": "premade",
+    "existing_label": "Premade Groups",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "dungeons",
+      "wilderness_bosses",
+      "local_contracts"
+    ],
+    "screen_ids": [
+      "UI_party",
+      "UI_defeat"
+    ],
+    "population_rule": "Provide optional group browsing and declared PvP risk. Every campaign/dungeon entry still has solo access; listing is not a compulsory queue gate.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_group_pvp",
+    "window_id": "group",
+    "window_title": "Group Finder",
+    "tab_id": "pvp",
+    "existing_label": "Player vs. Player",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "dungeons",
+      "wilderness_bosses",
+      "local_contracts"
+    ],
+    "screen_ids": [
+      "UI_party",
+      "UI_defeat"
+    ],
+    "population_rule": "Provide optional group browsing and declared PvP risk. Every campaign/dungeon entry still has solo access; listing is not a compulsory queue gate.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_collections_appearances",
+    "window_id": "collections",
+    "window_title": "Collections",
+    "tab_id": "appearances",
+    "existing_label": "Appearances",
+    "existing_page": "appearances",
+    "inspected_status": "real",
+    "catalogs": [
+      "mounts",
+      "companions",
+      "items",
+      "skill_mastery_rewards",
+      "special_discoveries"
+    ],
+    "screen_ids": [
+      "UI_collections",
+      "UI_companions",
+      "UI_character"
+    ],
+    "population_rule": "Appearances/mounts/helpers come from real ownership and known sources. Toy Box shows only authored reusable utility objects; Heirlooms shows eligible keepsakes as cosmetic legacy records, not an invented XP/power system.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_collections_mounts",
+    "window_id": "collections",
+    "window_title": "Collections",
+    "tab_id": "mounts",
+    "existing_label": "Mounts",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "mounts",
+      "companions",
+      "items",
+      "skill_mastery_rewards",
+      "special_discoveries"
+    ],
+    "screen_ids": [
+      "UI_collections",
+      "UI_companions",
+      "UI_character"
+    ],
+    "population_rule": "Appearances/mounts/helpers come from real ownership and known sources. Toy Box shows only authored reusable utility objects; Heirlooms shows eligible keepsakes as cosmetic legacy records, not an invented XP/power system.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_collections_pets",
+    "window_id": "collections",
+    "window_title": "Collections",
+    "tab_id": "pets",
+    "existing_label": "Pets",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "mounts",
+      "companions",
+      "items",
+      "skill_mastery_rewards",
+      "special_discoveries"
+    ],
+    "screen_ids": [
+      "UI_collections",
+      "UI_companions",
+      "UI_character"
+    ],
+    "population_rule": "Appearances/mounts/helpers come from real ownership and known sources. Toy Box shows only authored reusable utility objects; Heirlooms shows eligible keepsakes as cosmetic legacy records, not an invented XP/power system.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_collections_toys",
+    "window_id": "collections",
+    "window_title": "Collections",
+    "tab_id": "toys",
+    "existing_label": "Toy Box",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "mounts",
+      "companions",
+      "items",
+      "skill_mastery_rewards",
+      "special_discoveries"
+    ],
+    "screen_ids": [
+      "UI_collections",
+      "UI_companions",
+      "UI_character"
+    ],
+    "population_rule": "Appearances/mounts/helpers come from real ownership and known sources. Toy Box shows only authored reusable utility objects; Heirlooms shows eligible keepsakes as cosmetic legacy records, not an invented XP/power system.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_collections_heirlooms",
+    "window_id": "collections",
+    "window_title": "Collections",
+    "tab_id": "heirlooms",
+    "existing_label": "Heirlooms",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "mounts",
+      "companions",
+      "items",
+      "skill_mastery_rewards",
+      "special_discoveries"
+    ],
+    "screen_ids": [
+      "UI_collections",
+      "UI_companions",
+      "UI_character"
+    ],
+    "population_rule": "Appearances/mounts/helpers come from real ownership and known sources. Toy Box shows only authored reusable utility objects; Heirlooms shows eligible keepsakes as cosmetic legacy records, not an invented XP/power system.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_guide_dungeons",
+    "window_id": "guide",
+    "window_title": "Adventure Guide",
+    "tab_id": "dungeons",
+    "existing_label": "Dungeons",
+    "existing_page": "dungeon_journal",
+    "inspected_status": "real",
+    "catalogs": [
+      "dungeons",
+      "dungeon_rooms",
+      "creatures",
+      "main_quests",
+      "campaign_routes",
+      "special_discoveries"
+    ],
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_collections"
+    ],
+    "population_rule": "Populate encounter journals, known regional journeys and actual discoveries. Gate sensitive lore by known facts; do not reveal Salarns identity before the archive.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_guide_journeys",
+    "window_id": "guide",
+    "window_title": "Adventure Guide",
+    "tab_id": "journeys",
+    "existing_label": "Journeys",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "dungeons",
+      "dungeon_rooms",
+      "creatures",
+      "main_quests",
+      "campaign_routes",
+      "special_discoveries"
+    ],
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_collections"
+    ],
+    "population_rule": "Populate encounter journals, known regional journeys and actual discoveries. Gate sensitive lore by known facts; do not reveal Salarns identity before the archive.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_guide_log",
+    "window_id": "guide",
+    "window_title": "Adventure Guide",
+    "tab_id": "log",
+    "existing_label": "Traveler's Log",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "dungeons",
+      "dungeon_rooms",
+      "creatures",
+      "main_quests",
+      "campaign_routes",
+      "special_discoveries"
+    ],
+    "screen_ids": [
+      "UI_quests",
+      "UI_map",
+      "UI_collections"
+    ],
+    "population_rule": "Populate encounter journals, known regional journeys and actual discoveries. Gate sensitive lore by known facts; do not reveal Salarns identity before the archive.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_shop_featured",
+    "window_id": "shop",
+    "window_title": "Shop",
+    "tab_id": "featured",
+    "existing_label": "Featured",
+    "existing_page": "layout",
+    "inspected_status": "layout",
+    "catalogs": [
+      "vendors",
+      "vendor_stock",
+      "shop_experiences"
+    ],
+    "screen_ids": [
+      "UI_vendor"
+    ],
+    "population_rule": "Populate with known in-world vendor goods and ordinary-currency information. No real-money checkout or remote purchase bypass; purchase still requires the actual service/range/eligibility.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_menu_menu",
+    "window_id": "menu",
+    "window_title": "Game Menu",
+    "tab_id": "menu",
+    "existing_label": "Menu",
+    "existing_page": "game_menu",
+    "inspected_status": "real",
+    "catalogs": [
+      "ui_models",
+      "ui_screens"
+    ],
+    "screen_ids": [
+      "UI_settings",
+      "UI_save",
+      "UI_hud_edit"
+    ],
+    "population_rule": "Use existing settings, controls, save/recovery and layout editing routes. Preserve user settings and window positions.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_bags_all",
+    "window_id": "bags",
+    "window_title": "Bags",
+    "tab_id": "all",
+    "existing_label": "All",
+    "existing_page": "bag",
+    "inspected_status": "real",
+    "catalogs": [
+      "items",
+      "enhancements",
+      "recipes"
+    ],
+    "screen_ids": [
+      "UI_inventory",
+      "UI_character",
+      "UI_enhance"
+    ],
+    "population_rule": "All, Gear, Weapons, Materials and Keepsakes filter the same owned inventory. Catalog coverage does not grant every item, and locked quest objects cannot be sold or lost as ordinary PvP loot.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_bags_gear",
+    "window_id": "bags",
+    "window_title": "Bags",
+    "tab_id": "gear",
+    "existing_label": "Gear",
+    "existing_page": "bag",
+    "inspected_status": "real",
+    "catalogs": [
+      "items",
+      "enhancements",
+      "recipes"
+    ],
+    "screen_ids": [
+      "UI_inventory",
+      "UI_character",
+      "UI_enhance"
+    ],
+    "population_rule": "All, Gear, Weapons, Materials and Keepsakes filter the same owned inventory. Catalog coverage does not grant every item, and locked quest objects cannot be sold or lost as ordinary PvP loot.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_bags_weapons",
+    "window_id": "bags",
+    "window_title": "Bags",
+    "tab_id": "weapons",
+    "existing_label": "Weapons",
+    "existing_page": "bag",
+    "inspected_status": "real",
+    "catalogs": [
+      "items",
+      "enhancements",
+      "recipes"
+    ],
+    "screen_ids": [
+      "UI_inventory",
+      "UI_character",
+      "UI_enhance"
+    ],
+    "population_rule": "All, Gear, Weapons, Materials and Keepsakes filter the same owned inventory. Catalog coverage does not grant every item, and locked quest objects cannot be sold or lost as ordinary PvP loot.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_bags_materials",
+    "window_id": "bags",
+    "window_title": "Bags",
+    "tab_id": "materials",
+    "existing_label": "Materials",
+    "existing_page": "bag",
+    "inspected_status": "real",
+    "catalogs": [
+      "items",
+      "enhancements",
+      "recipes"
+    ],
+    "screen_ids": [
+      "UI_inventory",
+      "UI_character",
+      "UI_enhance"
+    ],
+    "population_rule": "All, Gear, Weapons, Materials and Keepsakes filter the same owned inventory. Catalog coverage does not grant every item, and locked quest objects cannot be sold or lost as ordinary PvP loot.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  },
+  {
+    "id": "HUD_TAB_bags_keepsakes",
+    "window_id": "bags",
+    "window_title": "Bags",
+    "tab_id": "keepsakes",
+    "existing_label": "Keepsakes",
+    "existing_page": "bag",
+    "inspected_status": "real",
+    "catalogs": [
+      "items",
+      "enhancements",
+      "recipes"
+    ],
+    "screen_ids": [
+      "UI_inventory",
+      "UI_character",
+      "UI_enhance"
+    ],
+    "population_rule": "All, Gear, Weapons, Materials and Keepsakes filter the same owned inventory. Catalog coverage does not grant every item, and locked quest objects cannot be sold or lost as ordinary PvP loot.",
+    "content_owner": "Catalog defines possible records; character/world state defines ownership, progress and availability.",
+    "action_route": "Existing window_pages.gd -> UiActions -> authoritative game bridge; same HudService theme/window shell.",
+    "implementation_status": "Design mapping prepared; inspected status retained without calling it complete."
+  }
+]

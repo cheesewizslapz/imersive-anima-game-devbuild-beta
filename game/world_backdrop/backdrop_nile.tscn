@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world_backdrop/world_backdrop.gd" id="1_jcjjf"]
+[ext_resource type="Material" path="res://world_backdrop/materials/backdrop_nile.tres" id="2_a2cex"]
+[ext_resource type="ArrayMesh" path="res://world_backdrop/meshes/backdrop_nile.res" id="3_m00c7"]
+
+[node name="WorldBackdrop_nile" type="Node3D" unique_id=1051788947]
+script = ExtResource("1_jcjjf")
+metadata/region = "nile"
+metadata/about = "Distant world ring around the region (world_backdrop helper, Oct 11 2026): 52382 triangles, one draw call, outer radius 50000.0 m"
+
+[node name="Far" type="MeshInstance3D" parent="." unique_id=661559253]
+material_override = ExtResource("2_a2cex")
+cast_shadow = 0
+ignore_occlusion_culling = true
+gi_mode = 0
+mesh = ExtResource("3_m00c7")

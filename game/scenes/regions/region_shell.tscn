@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/travel/region_shell.gd" id="1_shell"]
+[ext_resource type="Environment" path="res://look/anima_world/anime_world_environment.tres" id="2_env"]
+[ext_resource type="Script" path="res://life/day_night_controller.gd" id="3_daynight"]
+[ext_resource type="Script" path="res://look/anima_toon/shader_globals_driver.gd" id="4_globals"]
+[ext_resource type="Script" path="res://look/anima_world/world_mood.gd" id="5_mood"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="6_player"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="7_hud"]
+
+[node name="RegionShell" type="Node3D"]
+script = ExtResource("1_shell")
+metadata/about = "Travel helper (Oct 11, 2026): the shell every region scene inherits. Put the region's world under World; set region_id (its travel_points.gd id)."
+
+[node name="Sky" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Sky"]
+environment = ExtResource("2_env")
+
+[node name="SunPivot" type="Node3D" parent="Sky"]
+metadata/about = "turned by RegionShell.sun_yaw_offset_deg: the day/night controller sets the sun's own rotation"
+
+[node name="Sun" type="DirectionalLight3D" parent="Sky/SunPivot"]
+transform = Transform3D(0.81915206, 0.4967318, -0.2867882, 0, 0.49999997, 0.86602545, 0.57357645, -0.70940655, 0.409576, 0, 0, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.25
+light_angular_distance = 0.4
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.4
+directional_shadow_split_1 = 0.06
+directional_shadow_split_2 = 0.16
+directional_shadow_split_3 = 0.4
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.85
+directional_shadow_max_distance = 150.0
+
+[node name="DayNight" type="Node" parent="Sky"]
+script = ExtResource("3_daynight")
+sun_path = NodePath("../SunPivot/Sun")
+environment_path = NodePath("../WorldEnvironment")
+day_sun_color = Color(1, 0.95, 0.86, 1)
+day_sun_pitch = -60.0
+night_ambient = Color(0.3, 0.27, 0.56, 1)
+night_ambient_energy = 0.5
+
+[node name="ShaderGlobals" type="Node" parent="Sky"]
+script = ExtResource("4_globals")
+
+[node name="WorldMood" type="Node" parent="Sky" node_paths=PackedStringArray("night_source")]
+script = ExtResource("5_mood")
+night_source = NodePath("../DayNight")
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+script = ExtResource("6_player")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("7_hud")

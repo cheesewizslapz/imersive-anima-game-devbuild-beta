@@ -1,0 +1,24 @@
+{
+  "revision": 22,
+  "scope": "Bounded pilot: catalog-backed starter resources plus tree growth-form variety. No campaign integration or original save edits.",
+  "canon": "data/starter_resources.json stores exact copied contracts and source hashes. Original design and atlas node locations are unchanged; these are explicitly PILOT node IDs.",
+  "content": {
+    "permitted_young_thaelun": 8,
+    "distinct_original_growth_meshes": 3,
+    "protected_maturing_thaelun": 5,
+    "veyrite_ore_seams": 3
+  },
+  "rules": "Level 1, band-1 axe/pick, 10s base gather, 3 materials and 15 corresponding skill XP. Higher tool bands shorten duration by 2% per band, capped at 30%. Hold interruption/range/LoS/combat/tool/skill checks; no repeated payout from depletion. Persist inventory/raw XP/depletion. 300s renewal only >20m and out of combat.",
+  "reference_comparison": "forest-v02 used for broad overlapping green fans beneath larger canopy and asymmetrical layering. Scan-derived giant tree repetition remains unresolved. Young forms follow pale segmented trunk and broad layered fan canon. The dry patch is not a suitable habitat for Oruvai; do not place wetland species merely to inflate variety.",
+  "visual_review": "Forward+ views inspected. Ore now uses narrower broken forked seams with rough dark edges rather than broad regular parallel ribbons. Close mineral-face readability remains below final art acceptance. Small faceted mineral inclusions now add geometry to the fractured seams. Current GPU gathering evidence is captured within 4m of the actual resource, correcting the earlier review camera local/global-position mistake. Equipment capture waits for post-draw and verifies visible panel bounds.",
+  "boundaries": [
+    "Pilot tool slots, original tool geometry and procedural two-arm work motion are present. Final hand/finger animation, impact SFX, acquisition flow and combat weapon restoration still require production work.",
+    "E hold, node depletion, material/XP transactions and pilot-only persistence are implemented; this is not full crafting or campaign inventory.",
+    "XP totals persist; skill level advancement is not implemented here; the starter study runs at level 1.",
+    "No recipe crafting stations built in this pass. Existing approved recipes consume these item IDs.",
+    "Three new tree shapes are growth forms of Thaelun, not three new named species. Scanned canopy placeholders remain protected and are not renamed into canon.",
+    "Renewal does not guarantee literal camera invisibility beyond 20m, matching the existing distance guard; no instant visible mature pop within 20m."
+  ],
+  "next": "Improve wrist/finger and torso motion, exact strike contact and original sound/particle feedback, while preserving authoritative timed rewards. Continue canonical habitat-led canopy/material quality. Full recipe/main-game integration remains separate.",
+  "equipment": "Owned tool instances persist in dedicated AXE/PICK slots; resource automatically resolves equipped implement. No manual 1/2 tool selection. Missing or invalid slot blocks work. Higher owned but unequipped tool is not selected. Combat keys pass through; cancel hook covers attack requests, modal UI and equipment changes, requiring fresh Use input."
+}

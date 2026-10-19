@@ -1,0 +1,28 @@
+{
+  "checked_at_utc": "2026-10-18T12:56:29.934Z",
+  "thread_id": "01a14239-75f4-7710-bc13-6beb42ed6259",
+  "host": "local",
+  "cursor": "5760fcf9-e4dd-4aa6-b32c-9c32a4606835:2",
+  "scope": "cyan dragon and forward-horn mask demon only; adventure remains on user hold",
+  "observed_status": "active turn inProgress; command execution marker completed",
+  "builder_report": "Continuing dragon flight deformation and demon clothing fixes, followed by materials, animations, effects and Godot testing. Other creatures and adventure stay on hold.",
+  "observed_files": [
+    {
+      "path": "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\cyan_bone_dragon\\rig_pose_study\\cyan_dragon_rig_study.glb",
+      "bytes": 4711756,
+      "modified_utc": "2026-10-18T01:29:36.9586647Z"
+    },
+    {
+      "path": "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\horned_hollow\\flowing_cloth_revision\\horned_hollow_flowing_cloth.glb",
+      "bytes": 5035644,
+      "modified_utc": "2026-10-18T02:22:24.4307491Z"
+    }
+  ],
+  "evidence_limits": "Snapshot confirms continuation commentary and tool activity, not completion. Listed previous exports retain prior timestamps; no newly delivered version or runtime acceptance was reported in the compact snapshot. No visual or game tests run by reviewer this checkpoint.",
+  "unresolved_review_concerns": [
+    "Previously observed dragon flight stretching awaits a new delivered version and motion review.",
+    "Previously observed demon clothing mismatch awaits a new delivered version and reference comparison."
+  ],
+  "action": "No message sent: builder is active and has acknowledged the existing defects and scope. Preserve active source work and existing acceptance records.",
+  "next_checkpoint": "Use this saved cursor. Review newly delivered versions and Godot motion evidence at a meaningful milestone. Do not repeat correction prompts while the owner is working."
+}

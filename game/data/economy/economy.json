@@ -1,0 +1,18 @@
+{
+ "note": "Currency and receipts (economy helper, Oct 13, 2026). One currency. The name is ONE string here (placeholder 'shards'): change name/name_one and every message follows. Balances live in each character's record (roster.json -> economy) and in each save's economy section, never on the player node.",
+ "version": 1,
+ "currency": {
+  "id": "shards",
+  "name": "shards",
+  "name_one": "shard"
+ },
+ "start_balance": 0,
+ "max_balance": 999999999,
+ "receipts_max": 50,
+ "reason_max_len": 24,
+ "notify": {
+  "lane": "toast",
+  "seconds": 3.0,
+  "show_items_max": 3
+ }
+}

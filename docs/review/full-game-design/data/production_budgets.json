@@ -1,0 +1,26 @@
+[
+  {
+    "id": "BUDGET_NEAR",
+    "subject": "Nearby presentation",
+    "target": "Profile with up to eighty animated near actors; use distance/importance LOD rather than promise this capacity.",
+    "measure": "CPU/GPU frame time, animation cost, draw calls, overdraw and camera readability"
+  },
+  {
+    "id": "BUDGET_SWARM",
+    "subject": "Mother swarm",
+    "target": "At most twelve detailed nearby young initially; distant waves use instancing/aggregate motion and readable return paths.",
+    "measure": "Worst-case glass/transparent overdraw, combat tell visibility and animation cost"
+  },
+  {
+    "id": "BUDGET_WORLD",
+    "subject": "Shared world",
+    "target": "Hundred-player shard is a proposed goal; validate smaller parties first, then load scenarios.",
+    "measure": "Server step, network latency, AI, navigation, saving and transaction throughput"
+  },
+  {
+    "id": "BUDGET_ASSET",
+    "subject": "Asset evidence",
+    "target": "Every unique source family has a source render and matching runtime approval before multiplication.",
+    "measure": "Silhouette, approved material/light treatment, clipping, scale, texture quality and movement"
+  }
+]

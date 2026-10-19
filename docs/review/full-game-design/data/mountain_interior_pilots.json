@@ -1,0 +1,47 @@
+[
+  {
+    "id": "MOUNTAIN_PILOT01",
+    "name": "Exterior doorway to a small occupied room",
+    "acceptance": "Prove actual terrain/collision opening, metre scale, door clearance and a grounded return in one representative module.",
+    "status": "not_run",
+    "evidence": null,
+    "shared": "Technical method may be reused across Dragonite and dwarven sites after verification.",
+    "owner": "Build lead for the future authorized implementation"
+  },
+  {
+    "id": "MOUNTAIN_PILOT02",
+    "name": "Connected hall and gallery",
+    "acceptance": "Prove readable navigation, vertical circulation, camera clearance and room-to-room sightlines before authoring a large maze.",
+    "status": "not_run",
+    "evidence": null,
+    "shared": "Technical method may be reused across Dragonite and dwarven sites after verification.",
+    "owner": "Build lead for the future authorized implementation"
+  },
+  {
+    "id": "MOUNTAIN_PILOT03",
+    "name": "Mountain light and weather transition",
+    "acceptance": "Compare exterior daylight, interior light shafts, roof occlusion, rain exclusion and audio transitions at the normal gameplay camera.",
+    "status": "not_run",
+    "evidence": null,
+    "shared": "Technical method may be reused across Dragonite and dwarven sites after verification.",
+    "owner": "Build lead for the future authorized implementation"
+  },
+  {
+    "id": "MOUNTAIN_PILOT04",
+    "name": "Representative architecture import and reimport",
+    "acceptance": "Preserve wrappers, authored collision and scene logic when an updated source mesh/material is reimported.",
+    "status": "not_run",
+    "evidence": null,
+    "shared": "Technical method may be reused across Dragonite and dwarven sites after verification.",
+    "owner": "Build lead for the future authorized implementation"
+  },
+  {
+    "id": "MOUNTAIN_PILOT05",
+    "name": "Performance and cultural variant",
+    "acceptance": "Measure the module in gameplay with actors and effects, then dress the same technical shell separately for Dragonite and dwarven review without assuming identical architecture.",
+    "status": "not_run",
+    "evidence": null,
+    "shared": "Technical method may be reused across Dragonite and dwarven sites after verification.",
+    "owner": "Build lead for the future authorized implementation"
+  }
+]

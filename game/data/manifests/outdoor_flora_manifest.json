@@ -1,0 +1,1472 @@
+[
+ {
+  "file": "tree_crystal_leaf.glb",
+  "kind": "tree",
+  "what": "Crystal-leaf alien tree, 13 m: pale lilac twisting trunk, crown of faceted teal and magenta crystal leaves (a few glowing), shards at the foot",
+  "size_m": [
+   11.69,
+   12.12,
+   13.13
+  ],
+  "tris": 5652,
+  "pivot": "base_centre",
+  "tags": {
+   "crystal_tree_wood": {
+    "group": "flora, trees, outdoor",
+    "look": "toon"
+   },
+   "crystal_tree_leaves": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 2
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "tree_fan_palm_a.glb",
+  "kind": "tree",
+  "what": "Slender ringed alien fan palm, 22 m: blue-teal fan fronds, magenta crownshaft, glowing cyan berry strings",
+  "size_m": [
+   15.83,
+   14.59,
+   24.45
+  ],
+  "tris": 3040,
+  "pivot": "base_centre",
+  "tags": {
+   "fan_palm_wood": {
+    "group": "flora, trees, outdoor",
+    "look": "toon"
+   },
+   "fan_palm_fronds": {
+    "group": "flora, trees, outdoor",
+    "look": "foliage"
+   },
+   "fan_palm_berries": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "Collider covers the lower half of the trunk only (the trunk leans).",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "tree_fan_palm_b.glb",
+  "kind": "tree",
+  "what": "Slender ringed alien fan palm, 16 m: blue-teal fan fronds, magenta crownshaft, glowing cyan berry strings",
+  "size_m": [
+   11.87,
+   11.53,
+   18.16
+  ],
+  "tris": 2899,
+  "pivot": "base_centre",
+  "tags": {
+   "fan_palm_wood": {
+    "group": "flora, trees, outdoor",
+    "look": "toon"
+   },
+   "fan_palm_fronds": {
+    "group": "flora, trees, outdoor",
+    "look": "foliage"
+   },
+   "fan_palm_berries": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "Collider covers the lower half of the trunk only (the trunk leans).",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "tree_giant_mushroom_a.glb",
+  "kind": "tree",
+  "what": "Giant alien mushroom tree, 11 m tall, cap 12 m across: spotted dome, glowing gills, glowing rim with dripping glow threads, skirt ring, rooted foot",
+  "size_m": [
+   13.14,
+   12.77,
+   15.28
+  ],
+  "tris": 4542,
+  "pivot": "base_centre",
+  "tags": {
+   "giant_mushroom_stem": {
+    "group": "flora, trees, outdoor",
+    "look": "toon"
+   },
+   "giant_mushroom_cap": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 3
+   },
+   "gills": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 0
+   },
+   "rim": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "tree_giant_mushroom_b.glb",
+  "kind": "tree",
+  "what": "Giant alien mushroom tree, 8 m tall, cap 8 m across: spotted dome, glowing gills, glowing rim with dripping glow threads, skirt ring, rooted foot",
+  "size_m": [
+   8.54,
+   8.74,
+   10.94
+  ],
+  "tris": 4500,
+  "pivot": "base_centre",
+  "tags": {
+   "giant_mushroom_stem": {
+    "group": "flora, trees, outdoor",
+    "look": "toon"
+   },
+   "giant_mushroom_cap": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 3
+   },
+   "gills": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 0
+   },
+   "rim": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "tree_lantern_twist_a.glb",
+  "kind": "tree",
+  "what": "Twisted three-strand alien tree wrapped in lime vines, teal drooping canopy with hanging moss, 15 glowing violet/cyan pods",
+  "size_m": [
+   12.31,
+   14.25,
+   15.91
+  ],
+  "tris": 7501,
+  "pivot": "base_centre",
+  "tags": {
+   "lantern_twist_wood": {
+    "group": "flora, trees, outdoor",
+    "look": "toon"
+   },
+   "lantern_twist_canopy": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 3
+   },
+   "lantern_twist_leaves": {
+    "group": "flora, trees, outdoor",
+    "look": "foliage"
+   },
+   "lantern_twist_stalks": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 1
+   },
+   "lantern_twist_pods": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off",
+    "react": "glow_pods",
+    "radius": 3.0
+   }
+  },
+  "notes": "Pods carry react=glow_pods (walk-in bubble, radius 3 m) for a later proximity effect (brighten/sway).",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "tree_lantern_twist_b.glb",
+  "kind": "tree",
+  "what": "Twisted three-strand alien tree wrapped in lime vines, teal drooping canopy with hanging moss, 15 glowing violet/cyan pods",
+  "size_m": [
+   10.56,
+   10.35,
+   12.18
+  ],
+  "tris": 7457,
+  "pivot": "base_centre",
+  "tags": {
+   "lantern_twist_wood": {
+    "group": "flora, trees, outdoor",
+    "look": "toon"
+   },
+   "lantern_twist_canopy": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 3
+   },
+   "lantern_twist_leaves": {
+    "group": "flora, trees, outdoor",
+    "look": "foliage"
+   },
+   "lantern_twist_stalks": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 1
+   },
+   "lantern_twist_pods": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off",
+    "react": "glow_pods",
+    "radius": 3.0
+   }
+  },
+  "notes": "Pods carry react=glow_pods (walk-in bubble, radius 3 m) for a later proximity effect (brighten/sway).",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "tree_titan_buttress_a.glb",
+  "kind": "tree",
+  "what": "Giant buttress-root alien jungle tree, 36 m: layered umbrella canopy, grooved plum bark, moss cushions, vines, glowing shelf fungus and lantern fruit",
+  "size_m": [
+   26.5,
+   28.12,
+   37.13
+  ],
+  "tris": 13991,
+  "pivot": "base_centre",
+  "tags": {
+   "titan_tree_wood": {
+    "group": "flora, trees, outdoor",
+    "look": "toon"
+   },
+   "titan_tree_canopy": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 3
+   },
+   "titan_tree_leaves": {
+    "group": "flora, trees, outdoor",
+    "look": "foliage"
+   },
+   "titan_tree_details": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 2
+   },
+   "titan_tree_glow": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "Collider: convex cylinder around the trunk (fins and roots are walk-through).",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "tree_titan_buttress_b.glb",
+  "kind": "tree",
+  "what": "Giant buttress-root alien jungle tree, 28 m: layered umbrella canopy, grooved plum bark, moss cushions, vines, glowing shelf fungus and lantern fruit",
+  "size_m": [
+   20.45,
+   23.06,
+   28.81
+  ],
+  "tris": 12521,
+  "pivot": "base_centre",
+  "tags": {
+   "titan_tree_wood": {
+    "group": "flora, trees, outdoor",
+    "look": "toon"
+   },
+   "titan_tree_canopy": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 3
+   },
+   "titan_tree_leaves": {
+    "group": "flora, trees, outdoor",
+    "look": "foliage"
+   },
+   "titan_tree_details": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 2
+   },
+   "titan_tree_glow": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "Collider: convex cylinder around the trunk (fins and roots are walk-through).",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "tree_tube_coral.glb",
+  "kind": "tree",
+  "what": "Alien tube-coral tree, 11 m: ringed branching coral tubes with open lips and 8 glowing throats",
+  "size_m": [
+   10.12,
+   9.66,
+   10.71
+  ],
+  "tris": 3854,
+  "pivot": "base_centre",
+  "tags": {
+   "tube_coral_body": {
+    "group": "flora, trees, outdoor",
+    "look": "toon"
+   },
+   "tube_coral_glow": {
+    "group": "flora, trees, outdoor",
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "crystal_cluster_magenta.glb",
+  "kind": "plant",
+  "what": "Alien crystal plant cluster, 0.8 m: 8 faceted teal/magenta crystals with a glowing violet core spike on a mossy stone",
+  "size_m": [
+   0.89,
+   0.85,
+   0.86
+  ],
+  "tris": 320,
+  "pivot": "base_centre",
+  "tags": {
+   "crystal_cluster_magenta_rock": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "toon",
+    "outline": 2
+   },
+   "crystal_cluster_magenta_crystals": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "toon",
+    "outline": 2
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "crystal_cluster_teal.glb",
+  "kind": "plant",
+  "what": "Alien crystal plant cluster, 1.3 m: 11 faceted teal/magenta crystals with a glowing violet core spike on a mossy stone",
+  "size_m": [
+   1.55,
+   1.44,
+   1.36
+  ],
+  "tris": 410,
+  "pivot": "base_centre",
+  "tags": {
+   "crystal_cluster_teal_rock": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "toon",
+    "outline": 2
+   },
+   "crystal_cluster_teal_crystals": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "toon",
+    "outline": 2
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "curtain_hanging_moss.glb",
+  "kind": "plant",
+  "what": "Hanging moss and vine curtain, 2.4 m wide, 4.0 m drop, glowing violet vine buds",
+  "size_m": [
+   2.86,
+   0.98,
+   4.62
+  ],
+  "tris": 572,
+  "pivot": "top_centre",
+  "tags": {
+   "curtain_hanging_moss_strands": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "foliage"
+   },
+   "curtain_hanging_moss_vines": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "toon",
+    "outline": 2
+   },
+   "curtain_hanging_moss_buds": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "Pivot is the TOP centre (hang it from a branch, the garage arch or a rock ledge). The foliage shader sways from the pivot up, so these strands stay still; a hanging sway would need the shader's vertex-colour stiffness mask.",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "curtain_vines.glb",
+  "kind": "plant",
+  "what": "Hanging moss and vine curtain, 1.8 m wide, 6.0 m drop, glowing violet vine buds",
+  "size_m": [
+   2.07,
+   0.48,
+   8.09
+  ],
+  "tris": 1197,
+  "pivot": "top_centre",
+  "tags": {
+   "curtain_vines_strands": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "foliage"
+   },
+   "curtain_vines_vines": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "toon",
+    "outline": 2
+   },
+   "curtain_vines_buds": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "Pivot is the TOP centre (hang it from a branch, the garage arch or a rock ledge). The foliage shader sways from the pivot up, so these strands stay still; a hanging sway would need the shader's vertex-colour stiffness mask.",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "fern_giant_blue.glb",
+  "kind": "plant",
+  "what": "Giant alien fern, 3.0 m: 12 cut-out fronds, scaly stub, coiled fiddleheads with glowing buds",
+  "size_m": [
+   5.13,
+   5.59,
+   1.95
+  ],
+  "tris": 1015,
+  "pivot": "base_centre",
+  "tags": {
+   "fern_giant_blue_fronds": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "foliage"
+   },
+   "fern_giant_blue_stub": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "toon",
+    "outline": 2
+   },
+   "fern_giant_blue_buds": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "fern_giant_green.glb",
+  "kind": "plant",
+  "what": "Giant alien fern, 3.4 m: 14 cut-out fronds, scaly stub, coiled fiddleheads with glowing buds",
+  "size_m": [
+   5.96,
+   6.12,
+   2.6
+  ],
+  "tris": 1055,
+  "pivot": "base_centre",
+  "tags": {
+   "fern_giant_green_fronds": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "foliage"
+   },
+   "fern_giant_green_stub": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "toon",
+    "outline": 2
+   },
+   "fern_giant_green_buds": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "flower_orb.glb",
+  "kind": "plant",
+  "what": "Orb-on-stalk alien flower, 1.7 m: five stalks topped with glowing cyan and violet orbs in cups, curled blade rosette",
+  "size_m": [
+   0.82,
+   0.86,
+   2.09
+  ],
+  "tris": 1245,
+  "pivot": "base_centre",
+  "tags": {
+   "flower_orb_body": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "toon",
+    "outline": 2
+   },
+   "flower_orb_orbs": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off",
+    "react": "glow_orbs",
+    "radius": 1.5
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "flower_spiral.glb",
+  "kind": "plant",
+  "what": "Spiral alien flower, 1.2 m: two pinwheel heads of coral and magenta petals around glowing gold hearts, coiled tendrils",
+  "size_m": [
+   0.86,
+   0.71,
+   1.4
+  ],
+  "tris": 2000,
+  "pivot": "base_centre",
+  "tags": {
+   "flower_spiral_body": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 55,
+    "look": "toon",
+    "outline": 2
+   },
+   "flower_spiral_heart": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 55,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "flower_trumpet.glb",
+  "kind": "plant",
+  "what": "Alien trumpet flower, 1.4 m: three wavy-lipped trumpets with glowing throats and stamens",
+  "size_m": [
+   1.35,
+   1.53,
+   1.9
+  ],
+  "tris": 1990,
+  "pivot": "base_centre",
+  "tags": {
+   "flower_trumpet_body": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "toon",
+    "outline": 2
+   },
+   "flower_trumpet_glow": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   },
+   "flower_trumpet_leaves": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "foliage"
+   }
+  },
+  "notes": "",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "flower_trumpet_blue.glb",
+  "kind": "plant",
+  "what": "Alien trumpet flower, 1.1 m: three wavy-lipped trumpets with glowing throats and stamens",
+  "size_m": [
+   1.38,
+   1.22,
+   1.5
+  ],
+  "tris": 1990,
+  "pivot": "base_centre",
+  "tags": {
+   "flower_trumpet_blue_body": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "toon",
+    "outline": 2
+   },
+   "flower_trumpet_blue_glow": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   },
+   "flower_trumpet_blue_leaves": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 60,
+    "look": "foliage"
+   }
+  },
+  "notes": "",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "grass_tuft.glb",
+  "kind": "plant",
+  "what": "Grass tuft, 0.8 m: 4 crossed cut-out cards",
+  "size_m": [
+   0.89,
+   0.9,
+   0.81
+  ],
+  "tris": 16,
+  "pivot": "base_centre",
+  "tags": {
+   "grass_tuft_cards": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 40,
+    "look": "foliage"
+   }
+  },
+  "notes": "",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "moss_tuft.glb",
+  "kind": "plant",
+  "what": "Moss tuft: soft moss cushions with short grass cards, 0.4 m",
+  "size_m": [
+   1.07,
+   0.95,
+   0.41
+  ],
+  "tris": 732,
+  "pivot": "base_centre",
+  "tags": {
+   "moss_tuft_cards": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 40,
+    "look": "foliage"
+   },
+   "moss_tuft_moss": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 40,
+    "look": "toon",
+    "outline": 2
+   }
+  },
+  "notes": "",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "plant_broadleaf.glb",
+  "kind": "plant",
+  "what": "Broad-leaf alien plant, 1.9 m: 8 elephant-ear leaves with magenta veins, magenta spathe with glowing gold spadix",
+  "size_m": [
+   3.83,
+   3.97,
+   1.49
+  ],
+  "tris": 711,
+  "pivot": "base_centre",
+  "tags": {
+   "plant_broadleaf_leaves": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "foliage"
+   },
+   "plant_broadleaf_stems": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "toon",
+    "outline": 2
+   },
+   "plant_broadleaf_spadix": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "plant_broadleaf_tall.glb",
+  "kind": "plant",
+  "what": "Broad-leaf alien plant, 2.8 m: 9 elephant-ear leaves with magenta veins, magenta spathe with glowing gold spadix",
+  "size_m": [
+   6.1,
+   6.23,
+   2.19
+  ],
+  "tris": 778,
+  "pivot": "base_centre",
+  "tags": {
+   "plant_broadleaf_tall_leaves": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "foliage"
+   },
+   "plant_broadleaf_tall_stems": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "toon",
+    "outline": 2
+   },
+   "plant_broadleaf_tall_spadix": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 70,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "root_surface_arch.glb",
+  "kind": "plant",
+  "what": "Arching surface root, 7 m long, rises ~1.9 m (walk-under on the mound or trail)",
+  "size_m": [
+   1.97,
+   11.09,
+   3.26
+  ],
+  "tris": 1269,
+  "pivot": "base_centre",
+  "tags": {
+   "root_surface_arch_body": {
+    "group": "flora, roots, outdoor",
+    "look": "toon"
+   }
+  },
+  "notes": "Partly sunk below z=0 so it reads as emerging from the ground; lay along slopes (rotate to the slope) on the mound.",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "root_surface_knot.glb",
+  "kind": "plant",
+  "what": "Root knot: four roots spreading from a burl, 5 m across",
+  "size_m": [
+   4.88,
+   5.54,
+   1.75
+  ],
+  "tris": 1466,
+  "pivot": "base_centre",
+  "tags": {
+   "root_surface_knot_body": {
+    "group": "flora, roots, outdoor",
+    "look": "toon"
+   }
+  },
+  "notes": "Partly sunk below z=0 so it reads as emerging from the ground; lay along slopes (rotate to the slope) on the mound.",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "root_surface_long.glb",
+  "kind": "plant",
+  "what": "Long snaking surface root, 7 m, with side roots and moss",
+  "size_m": [
+   4.49,
+   7.48,
+   1.97
+  ],
+  "tris": 738,
+  "pivot": "base_centre",
+  "tags": {
+   "root_surface_long_body": {
+    "group": "flora, roots, outdoor",
+    "look": "toon"
+   }
+  },
+  "notes": "Partly sunk below z=0 so it reads as emerging from the ground; lay along slopes (rotate to the slope) on the mound.",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "shroom_cluster_small.glb",
+  "kind": "plant",
+  "what": "Small glowing mushroom cluster, 0.5 m: six blue caps with glowing cyan gills and spots",
+  "size_m": [
+   1.05,
+   0.92,
+   0.71
+  ],
+  "tris": 1752,
+  "pivot": "base_centre",
+  "tags": {
+   "shroom_cluster_small_body": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 55,
+    "look": "toon",
+    "outline": 2
+   },
+   "shroom_cluster_small_glow": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 55,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off",
+    "react": "glow_shrooms",
+    "radius": 1.5
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "shroom_cluster_tall.glb",
+  "kind": "plant",
+  "what": "Tall glowing mushroom cluster, 1.5 m: four violet bell caps with glowing pink gills and spots",
+  "size_m": [
+   1.18,
+   1.0,
+   1.92
+  ],
+  "tris": 1284,
+  "pivot": "base_centre",
+  "tags": {
+   "shroom_cluster_tall_body": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 55,
+    "look": "toon",
+    "outline": 2
+   },
+   "shroom_cluster_tall_glow": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 55,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off",
+    "react": "glow_shrooms",
+    "radius": 1.5
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "shrub_jungle_green.glb",
+  "kind": "plant",
+  "what": "Understorey jungle shrub, 3.0 m tall, 4.2 m wide: lobed toon foliage with leaf fringe and glowing berries",
+  "size_m": [
+   5.33,
+   6.04,
+   3.35
+  ],
+  "tris": 1766,
+  "pivot": "base_centre",
+  "tags": {
+   "shrub_jungle_green_foliage": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 120,
+    "look": "toon",
+    "outline": 3
+   },
+   "shrub_jungle_green_stems": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 120,
+    "look": "toon",
+    "outline": 1
+   },
+   "shrub_jungle_green_leaves": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 120,
+    "look": "foliage"
+   },
+   "shrub_jungle_green_berries": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 120,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "Fills the gaps between trunks in the jungle wall so the clearing reads as enclosed.",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "shrub_jungle_teal.glb",
+  "kind": "plant",
+  "what": "Understorey jungle shrub, 2.2 m tall, 3.0 m wide: lobed toon foliage with leaf fringe and glowing berries",
+  "size_m": [
+   3.85,
+   3.99,
+   2.24
+  ],
+  "tris": 1766,
+  "pivot": "base_centre",
+  "tags": {
+   "shrub_jungle_teal_foliage": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 120,
+    "look": "toon",
+    "outline": 3
+   },
+   "shrub_jungle_teal_stems": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 120,
+    "look": "toon",
+    "outline": 1
+   },
+   "shrub_jungle_teal_leaves": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 120,
+    "look": "foliage"
+   },
+   "shrub_jungle_teal_berries": {
+    "group": "flora, undergrowth, outdoor",
+    "view_distance": 120,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "Fills the gaps between trunks in the jungle wall so the clearing reads as enclosed.",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ },
+ {
+  "file": "teaser_desert_puffcactus.glb",
+  "kind": "plant",
+  "what": "Biome teaser (alien desert): inflated ribbed puff-cactus, 2.6 m, pink spines, magenta band, glowing gold crown flowers",
+  "size_m": [
+   2.02,
+   1.45,
+   2.61
+  ],
+  "tris": 2428,
+  "pivot": "base_centre",
+  "tags": {
+   "teaser_desert_puffcactus_body": {
+    "group": "flora, biome_teaser, outdoor",
+    "look": "toon"
+   },
+   "teaser_desert_puffcactus_flowers": {
+    "group": "flora, biome_teaser, outdoor",
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "teaser_shore_coral.glb",
+  "kind": "plant",
+  "what": "Biome teaser (alien shore): coral cluster on a beach rock, 1.5 m: pink antler coral with glowing teal tips and an amber brain dome",
+  "size_m": [
+   1.85,
+   1.43,
+   1.13
+  ],
+  "tris": 1754,
+  "pivot": "base_centre",
+  "tags": {
+   "teaser_shore_coral_body": {
+    "group": "flora, biome_teaser, outdoor",
+    "look": "toon",
+    "outline": 2
+   },
+   "teaser_shore_coral_tips": {
+    "group": "flora, biome_teaser, outdoor",
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "teaser_tundra_frostshrub.glb",
+  "kind": "plant",
+  "what": "Biome teaser (alien tundra): crystal-frost shrub, 1.6 m, slate twigs tipped with ice crystals, glowing core spike, snow cushion",
+  "size_m": [
+   2.39,
+   2.21,
+   1.57
+  ],
+  "tris": 1939,
+  "pivot": "base_centre",
+  "tags": {
+   "teaser_tundra_frostshrub_twigs": {
+    "group": "flora, biome_teaser, outdoor",
+    "look": "toon",
+    "outline": 2
+   },
+   "teaser_tundra_frostshrub_ice": {
+    "group": "flora, biome_teaser, outdoor",
+    "look": "toon",
+    "outline": 2
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "boulder_flat.glb",
+  "kind": "rock",
+  "what": "Flat mossy boulder, ~1.6 m wide, 0.6 m high",
+  "size_m": [
+   1.66,
+   1.15,
+   0.65
+  ],
+  "tris": 664,
+  "pivot": "base_centre",
+  "tags": {
+   "boulder_flat_stone": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon"
+   },
+   "moss_cap": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon",
+    "outline": 2
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "boulder_pebbles.glb",
+  "kind": "rock",
+  "what": "Small stone group: a 0.5 m stone with three pebbles",
+  "size_m": [
+   0.84,
+   0.75,
+   0.44
+  ],
+  "tris": 840,
+  "pivot": "base_centre",
+  "tags": {
+   "boulder_pebbles_stone": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon"
+   },
+   "boulder_pebbles_moss": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon",
+    "outline": 2
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "boulder_round.glb",
+  "kind": "rock",
+  "what": "Round mossy boulder, 0.9 m",
+  "size_m": [
+   1.03,
+   0.94,
+   0.77
+  ],
+  "tris": 532,
+  "pivot": "base_centre",
+  "tags": {
+   "boulder_round_stone": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon"
+   },
+   "moss_cap": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon",
+    "outline": 2
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "boulder_small_sprout.glb",
+  "kind": "rock",
+  "what": "Small mossy stone, 0.6 m, with a tiny glowing alien sprout",
+  "size_m": [
+   0.69,
+   0.6,
+   1.01
+  ],
+  "tris": 716,
+  "pivot": "base_centre",
+  "tags": {
+   "boulder_small_sprout_stone": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon"
+   },
+   "moss_cap": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon",
+    "outline": 2
+   },
+   "boulder_small_sprout_sprout": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon",
+    "outline": 1
+   },
+   "boulder_small_sprout_bud": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "boulder_split_glow.glb",
+  "kind": "rock",
+  "what": "Split boulder, 1.4 m: two halves with a faint violet glowing seam (multiverse leak)",
+  "size_m": [
+   1.64,
+   1.12,
+   1.08
+  ],
+  "tris": 1264,
+  "pivot": "base_centre",
+  "tags": {
+   "boulder_split_glow_stone": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon"
+   },
+   "boulder_split_glow_moss": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon",
+    "outline": 2
+   },
+   "boulder_split_glow_seam": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon",
+    "outline": 0,
+    "shadow": "off"
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "boulder_tall.glb",
+  "kind": "rock",
+  "what": "Tall standing boulder, 1.5 m, moss cap",
+  "size_m": [
+   1.01,
+   0.82,
+   1.62
+  ],
+  "tris": 420,
+  "pivot": "base_centre",
+  "tags": {
+   "boulder_tall_stone": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon"
+   },
+   "moss_cap": {
+    "group": "rocks, outdoor",
+    "view_distance": 90,
+    "look": "toon",
+    "outline": 2
+   }
+  },
+  "notes": "",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "path_stone_a.glb",
+  "kind": "rock",
+  "what": "Flat cracked path stone 1.1 x 0.8 m in 3 pieces over a mossy bed",
+  "size_m": [
+   1.01,
+   0.83,
+   0.16
+  ],
+  "tris": 385,
+  "pivot": "base_centre",
+  "tags": {
+   "path_stone_a_slab": {
+    "group": "rocks, path, outdoor",
+    "view_distance": 80,
+    "look": "toon",
+    "outline": 2
+   },
+   "path_stone_a_bed": {
+    "group": "rocks, path, outdoor",
+    "view_distance": 80,
+    "look": "toon",
+    "outline": 0
+   }
+  },
+  "notes": "Top surface sits at z = +0.05; lay them along the path from the door (0,-13) to the clearing centre (0,-26) and the gazebo, ~0.15 m apart.",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "path_stone_b.glb",
+  "kind": "rock",
+  "what": "Flat cracked path stone 0.8 x 0.7 m in 2 pieces over a mossy bed",
+  "size_m": [
+   0.76,
+   0.73,
+   0.17
+  ],
+  "tris": 293,
+  "pivot": "base_centre",
+  "tags": {
+   "path_stone_b_slab": {
+    "group": "rocks, path, outdoor",
+    "view_distance": 80,
+    "look": "toon",
+    "outline": 2
+   },
+   "path_stone_b_bed": {
+    "group": "rocks, path, outdoor",
+    "view_distance": 80,
+    "look": "toon",
+    "outline": 0
+   }
+  },
+  "notes": "Top surface sits at z = +0.05; lay them along the path from the door (0,-13) to the clearing centre (0,-26) and the gazebo, ~0.15 m apart.",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "path_stone_c.glb",
+  "kind": "rock",
+  "what": "Flat cracked path stone 1.2 x 1.0 m in 4 pieces over a mossy bed",
+  "size_m": [
+   1.22,
+   0.98,
+   0.16
+  ],
+  "tris": 517,
+  "pivot": "base_centre",
+  "tags": {
+   "path_stone_c_slab": {
+    "group": "rocks, path, outdoor",
+    "view_distance": 80,
+    "look": "toon",
+    "outline": 2
+   },
+   "path_stone_c_bed": {
+    "group": "rocks, path, outdoor",
+    "view_distance": 80,
+    "look": "toon",
+    "outline": 0
+   }
+  },
+  "notes": "Top surface sits at z = +0.05; lay them along the path from the door (0,-13) to the clearing centre (0,-26) and the gazebo, ~0.15 m apart.",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "path_stone_d.glb",
+  "kind": "rock",
+  "what": "Flat cracked path stone 0.7 x 0.6 m in 2 pieces over a mossy bed",
+  "size_m": [
+   0.66,
+   0.6,
+   0.16
+  ],
+  "tris": 277,
+  "pivot": "base_centre",
+  "tags": {
+   "path_stone_d_slab": {
+    "group": "rocks, path, outdoor",
+    "view_distance": 80,
+    "look": "toon",
+    "outline": 2
+   },
+   "path_stone_d_bed": {
+    "group": "rocks, path, outdoor",
+    "view_distance": 80,
+    "look": "toon",
+    "outline": 0
+   }
+  },
+  "notes": "Top surface sits at z = +0.05; lay them along the path from the door (0,-13) to the clearing centre (0,-26) and the gazebo, ~0.15 m apart.",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "path_stone_e.glb",
+  "kind": "rock",
+  "what": "Flat cracked path stone 0.9 x 0.8 m in 3 pieces over a mossy bed",
+  "size_m": [
+   0.96,
+   0.78,
+   0.15
+  ],
+  "tris": 397,
+  "pivot": "base_centre",
+  "tags": {
+   "path_stone_e_slab": {
+    "group": "rocks, path, outdoor",
+    "view_distance": 80,
+    "look": "toon",
+    "outline": 2
+   },
+   "path_stone_e_bed": {
+    "group": "rocks, path, outdoor",
+    "view_distance": 80,
+    "look": "toon",
+    "outline": 0
+   }
+  },
+  "notes": "Top surface sits at z = +0.05; lay them along the path from the door (0,-13) to the clearing centre (0,-26) and the gazebo, ~0.15 m apart.",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "rock_medium_crystal.glb",
+  "kind": "rock",
+  "what": "Medium standing rock, ~2.4 m tall, with a teal crystal growth and a glowing violet spike",
+  "size_m": [
+   1.89,
+   1.45,
+   2.63
+  ],
+  "tris": 1140,
+  "pivot": "base_centre",
+  "tags": {
+   "rock_medium_crystal_stone": {
+    "group": "rocks, outdoor",
+    "look": "toon"
+   },
+   "moss_cap": {
+    "group": "rocks, outdoor",
+    "look": "toon",
+    "outline": 2
+   },
+   "rock_medium_crystal_crystals": {
+    "group": "rocks, outdoor",
+    "look": "toon",
+    "outline": 2
+   }
+  },
+  "notes": "Collider: convex 8-sided cylinder fitted to the rock.",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "rock_medium_ledges.glb",
+  "kind": "rock",
+  "what": "Medium rock with stepped ledges, ~2.8 m wide, moss on every ledge",
+  "size_m": [
+   2.78,
+   2.03,
+   2.14
+  ],
+  "tris": 1392,
+  "pivot": "base_centre",
+  "tags": {
+   "rock_medium_ledges_stone": {
+    "group": "rocks, outdoor",
+    "look": "toon"
+   },
+   "moss_cap": {
+    "group": "rocks, outdoor",
+    "look": "toon",
+    "outline": 2
+   }
+  },
+  "notes": "Collider: convex 8-sided cylinder fitted to the rock.",
+  "textures": "none (flat colours)"
+ },
+ {
+  "file": "rock_medium_outcrop.glb",
+  "kind": "rock",
+  "what": "Low wide outcrop, ~3.2 m, moss cap with hanging moss over the edge",
+  "size_m": [
+   3.32,
+   2.32,
+   1.67
+  ],
+  "tris": 1436,
+  "pivot": "base_centre",
+  "tags": {
+   "rock_medium_outcrop_stone": {
+    "group": "rocks, outdoor",
+    "look": "toon"
+   },
+   "moss_cap": {
+    "group": "rocks, outdoor",
+    "look": "toon",
+    "outline": 2
+   },
+   "rock_medium_outcrop_drape": {
+    "group": "rocks, outdoor",
+    "look": "foliage"
+   }
+  },
+  "notes": "Collider: convex 8-sided cylinder fitted to the rock.",
+  "textures": "embedded in the GLB (leaf_* cut-out PNGs)"
+ }
+]

@@ -1,0 +1,131 @@
+[
+  {
+    "id": "ASSET_STATE_backlog",
+    "state": "backlog",
+    "next_states": [
+      "ready",
+      "blocked",
+      "superseded"
+    ],
+    "evidence_required": "Role, time, reason and linked evidence for every transition."
+  },
+  {
+    "id": "ASSET_STATE_ready",
+    "state": "ready",
+    "next_states": [
+      "claimed",
+      "blocked",
+      "superseded"
+    ],
+    "evidence_required": "Role, time, reason and linked evidence for every transition."
+  },
+  {
+    "id": "ASSET_STATE_claimed",
+    "state": "claimed",
+    "next_states": [
+      "working",
+      "ready",
+      "blocked"
+    ],
+    "evidence_required": "Role, time, reason and linked evidence for every transition."
+  },
+  {
+    "id": "ASSET_STATE_working",
+    "state": "working",
+    "next_states": [
+      "delivered",
+      "blocked",
+      "revision_requested"
+    ],
+    "evidence_required": "Role, time, reason and linked evidence for every transition."
+  },
+  {
+    "id": "ASSET_STATE_delivered",
+    "state": "delivered",
+    "next_states": [
+      "technical_review",
+      "revision_requested"
+    ],
+    "evidence_required": "Files, hashes and technical check report"
+  },
+  {
+    "id": "ASSET_STATE_technical_review",
+    "state": "technical_review",
+    "next_states": [
+      "visual_review",
+      "revision_requested",
+      "blocked"
+    ],
+    "evidence_required": "Role, time, reason and linked evidence for every transition."
+  },
+  {
+    "id": "ASSET_STATE_visual_review",
+    "state": "visual_review",
+    "next_states": [
+      "accepted",
+      "revision_requested"
+    ],
+    "evidence_required": "Role, time, reason and linked evidence for every transition."
+  },
+  {
+    "id": "ASSET_STATE_accepted",
+    "state": "accepted",
+    "next_states": [
+      "integrated",
+      "revision_requested",
+      "superseded"
+    ],
+    "evidence_required": "Role, time, reason and linked evidence for every transition."
+  },
+  {
+    "id": "ASSET_STATE_integrated",
+    "state": "integrated",
+    "next_states": [
+      "runtime_verified",
+      "revision_requested"
+    ],
+    "evidence_required": "Role, time, reason and linked evidence for every transition."
+  },
+  {
+    "id": "ASSET_STATE_runtime_verified",
+    "state": "runtime_verified",
+    "next_states": [
+      "released",
+      "revision_requested"
+    ],
+    "evidence_required": "Gameplay capture, build revision and reviewer signoff"
+  },
+  {
+    "id": "ASSET_STATE_released",
+    "state": "released",
+    "next_states": [
+      "superseded"
+    ],
+    "evidence_required": "Gameplay capture, build revision and reviewer signoff"
+  },
+  {
+    "id": "ASSET_STATE_revision_requested",
+    "state": "revision_requested",
+    "next_states": [
+      "ready",
+      "blocked",
+      "superseded"
+    ],
+    "evidence_required": "Role, time, reason and linked evidence for every transition."
+  },
+  {
+    "id": "ASSET_STATE_blocked",
+    "state": "blocked",
+    "next_states": [
+      "ready",
+      "superseded"
+    ],
+    "evidence_required": "Role, time, reason and linked evidence for every transition."
+  },
+  {
+    "id": "ASSET_STATE_superseded",
+    "state": "superseded",
+    "next_states": [],
+    "evidence_required": "Role, time, reason and linked evidence for every transition."
+  }
+]

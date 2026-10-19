@@ -1,0 +1,11 @@
+﻿id,seconds,event,direction,status
+CLASH_EVENT_01,0,warning,"Low canopy pressure and creature calls; retain player control, no tree panorama.",authored_not_runtime_tested
+CLASH_EVENT_02,4,warn_A,Show two-metre debris A footprint; distinct audio plus non-color visual cue.,authored_not_runtime_tested
+CLASH_EVENT_03,6,hit_A,Single authoritative hit volume; begin debris-passes phase.,authored_not_runtime_tested
+CLASH_EVENT_04,8,warn_B,Show debris B footprint.,authored_not_runtime_tested
+CLASH_EVENT_05,10,hit_B,Single B hit volume.,authored_not_runtime_tested
+CLASH_EVENT_06,12,warn_C,Show debris C footprint.,authored_not_runtime_tested
+CLASH_EVENT_07,14,hit_C,Single C hit volume.,authored_not_runtime_tested
+CLASH_EVENT_08,18,await_shelter,No further damaging debris. Hold at this phase until player reaches shelter.,authored_not_runtime_tested
+CLASH_EVENT_09,,final_hold,Four continuous seconds inside safe volume; final impact remains outside shelter and clear corridor.,authored_not_runtime_tested
+CLASH_EVENT_10,,dawn,"Commit shelter success once, fade <=1.5 s, then dawn camp recovery. No unplayed history explanation.",authored_not_runtime_tested

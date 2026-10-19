@@ -1,0 +1,11 @@
+{
+ "note": "Companions for the Character screen's stage (charscreen, Oct 12, 2026). One stands beside the character, idling. 'echo' is the companion Tyler starts with in the real game; its look isn't designed yet, so it shows a soft glowing orb until a model exists (put the file in 'model'). The others are the hub's critters. height_m = how tall it stands on the stage; float = hovers.",
+ "companions": [
+  {"id": "echo", "label": "Echo", "model": "", "height_m": 0.5, "float": true, "orb": [0.55, 0.95, 1.0]},
+  {"id": "critter_glowcap", "label": "Glowcap", "model": "res://assets/creatures/critter_glowcap.glb", "height_m": 0.55},
+  {"id": "critter_beetlecrab", "label": "Beetlecrab", "model": "res://assets/creatures/critter_beetlecrab.glb", "height_m": 0.45},
+  {"id": "critter_spikepuff", "label": "Spikepuff", "model": "res://assets/creatures/critter_spikepuff.glb", "height_m": 0.5},
+  {"id": "night_lanternmite", "label": "Lanternmite", "model": "res://assets/creatures/night_lanternmite.glb", "height_m": 0.45},
+  {"id": "flyer_driftjelly", "label": "Driftjelly", "model": "res://assets/creatures/flyer_driftjelly.glb", "height_m": 0.6, "float": true}
+ ]
+}

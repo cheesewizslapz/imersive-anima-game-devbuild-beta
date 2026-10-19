@@ -1,0 +1,768 @@
+[
+  {
+    "region": "R01",
+    "name": "First Hearth Country",
+    "combat_band": [
+      1,
+      17
+    ],
+    "dominant_material_tiers": [
+      1,
+      2
+    ],
+    "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+    "current_patch_count": 81,
+    "current_patch_families": {
+      "Fishing": 14,
+      "Woodcutting": 21,
+      "Foraging": 19,
+      "Hunting": 21,
+      "Mining": 6
+    },
+    "current_dungeons": [
+      "D07",
+      "D13"
+    ],
+    "entry_band_dungeon_ids": [
+      "D13"
+    ],
+    "proposed_dungeon_ids": [],
+    "skill_focus": [
+      "Woodcutting",
+      "Foraging",
+      "Fishing",
+      "Cooking",
+      "Crafting",
+      "Farming"
+    ],
+    "adventure_hooks": [
+      "Family/home and first-town belonging",
+      "Small native-habitat discoveries and a safe garden/river circuit",
+      "Optional short dungeon after town; camp and clash order unchanged"
+    ],
+    "main_quest_ids": [
+      "MQ01",
+      "MQ02",
+      "MQ03",
+      "MQ07"
+    ],
+    "side_quest_count": 33,
+    "creature_ids": [
+      "CR001",
+      "CR021"
+    ],
+    "npcs": 44,
+    "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+    "source_ids": [
+      "SOURCE_M_FISHING_01",
+      "SOURCE_M_MINING_01",
+      "SOURCE_M_WOODCUTTING_01",
+      "SOURCE_M_FORAGING_01",
+      "SOURCE_M_HUNTING_01",
+      "SOURCE_M_RELIC_RECOVERY_01",
+      "SOURCE_RAW_GEM_01",
+      "SOURCE_SEED_01",
+      "SOURCE_MAT_01_FIBER",
+      "SOURCE_MAT_01_STONE",
+      "SOURCE_MAT_01_CLAY",
+      "SOURCE_MAT_01_SAND",
+      "SOURCE_MAT_01_PROTEIN"
+    ],
+    "event_ids": [
+      "EVENT_R01"
+    ],
+    "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+  },
+  {
+    "region": "R02",
+    "name": "Lantern Uplands",
+    "combat_band": [
+      14,
+      40
+    ],
+    "dominant_material_tiers": [
+      2,
+      3,
+      4
+    ],
+    "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+    "current_patch_count": 108,
+    "current_patch_families": {
+      "Fishing": 7,
+      "Mining": 20,
+      "Woodcutting": 27,
+      "Foraging": 27,
+      "Hunting": 27
+    },
+    "current_dungeons": [
+      "D01",
+      "D02",
+      "D03"
+    ],
+    "entry_band_dungeon_ids": [
+      "D01"
+    ],
+    "proposed_dungeon_ids": [],
+    "skill_focus": [
+      "Mining",
+      "Smithing",
+      "Firemaking",
+      "Relic Recovery",
+      "Alchemy",
+      "Agility"
+    ],
+    "adventure_hooks": [
+      "Cargo, quarry and crew history",
+      "Survey marks, ravine routes and useful depot work",
+      "Rescue urgency overrides optional gathering detours"
+    ],
+    "main_quest_ids": [
+      "MQ04",
+      "MQ05",
+      "MQ06"
+    ],
+    "side_quest_count": 5,
+    "creature_ids": [
+      "CR002",
+      "CR003",
+      "CR004",
+      "CR005",
+      "CR022"
+    ],
+    "npcs": 5,
+    "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+    "source_ids": [
+      "SOURCE_M_FISHING_02",
+      "SOURCE_M_FISHING_03",
+      "SOURCE_M_FISHING_04",
+      "SOURCE_M_MINING_02",
+      "SOURCE_M_MINING_03",
+      "SOURCE_M_MINING_04",
+      "SOURCE_M_WOODCUTTING_02",
+      "SOURCE_M_WOODCUTTING_03",
+      "SOURCE_M_WOODCUTTING_04",
+      "SOURCE_M_FORAGING_02",
+      "SOURCE_M_FORAGING_03",
+      "SOURCE_M_FORAGING_04",
+      "SOURCE_M_HUNTING_02",
+      "SOURCE_M_HUNTING_03",
+      "SOURCE_M_HUNTING_04",
+      "SOURCE_M_RELIC_RECOVERY_02",
+      "SOURCE_M_RELIC_RECOVERY_03",
+      "SOURCE_M_RELIC_RECOVERY_04",
+      "SOURCE_RAW_GEM_02",
+      "SOURCE_SEED_02",
+      "SOURCE_RAW_GEM_03",
+      "SOURCE_SEED_03",
+      "SOURCE_RAW_GEM_04",
+      "SOURCE_SEED_04",
+      "SOURCE_MAT_02_FIBER",
+      "SOURCE_MAT_03_FIBER",
+      "SOURCE_MAT_04_FIBER",
+      "SOURCE_MAT_02_STONE",
+      "SOURCE_MAT_02_CLAY",
+      "SOURCE_MAT_02_SAND",
+      "SOURCE_MAT_02_PROTEIN",
+      "SOURCE_MAT_03_STONE",
+      "SOURCE_MAT_03_CLAY",
+      "SOURCE_MAT_03_SAND",
+      "SOURCE_MAT_03_PROTEIN",
+      "SOURCE_MAT_04_STONE",
+      "SOURCE_MAT_04_CLAY",
+      "SOURCE_MAT_04_SAND",
+      "SOURCE_MAT_04_PROTEIN"
+    ],
+    "event_ids": [
+      "EVENT_R02"
+    ],
+    "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+  },
+  {
+    "region": "R03",
+    "name": "Confluence",
+    "combat_band": [
+      40,
+      45
+    ],
+    "dominant_material_tiers": [
+      4,
+      5
+    ],
+    "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+    "current_patch_count": 58,
+    "current_patch_families": {
+      "Woodcutting": 18,
+      "Foraging": 18,
+      "Hunting": 18,
+      "Fishing": 3,
+      "Mining": 1
+    },
+    "current_dungeons": [
+      "D14"
+    ],
+    "entry_band_dungeon_ids": [
+      "D14"
+    ],
+    "proposed_dungeon_ids": [],
+    "skill_focus": [
+      "Crafting",
+      "Smithing",
+      "Cooking",
+      "Farming",
+      "Anima Tending",
+      "Gemcutting"
+    ],
+    "adventure_hooks": [
+      "Trade, training and civic investigation",
+      "Waterfront/growing-ground/lookout evidence circuit",
+      "A city-outskirts dungeon and public workshop choices, not monsters in market streets"
+    ],
+    "main_quest_ids": [
+      "MQ08",
+      "MQ11",
+      "MQ15"
+    ],
+    "side_quest_count": 12,
+    "creature_ids": [
+      "CR006",
+      "CR007",
+      "CR023"
+    ],
+    "npcs": 20,
+    "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+    "source_ids": [],
+    "event_ids": [
+      "EVENT_R03"
+    ],
+    "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+  },
+  {
+    "region": "R04",
+    "name": "Stillwater Reaches",
+    "combat_band": [
+      45,
+      51
+    ],
+    "dominant_material_tiers": [
+      5,
+      6
+    ],
+    "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+    "current_patch_count": 100,
+    "current_patch_families": {
+      "Fishing": 12,
+      "Mining": 16,
+      "Woodcutting": 24,
+      "Foraging": 24,
+      "Hunting": 24
+    },
+    "current_dungeons": [
+      "D05"
+    ],
+    "entry_band_dungeon_ids": [
+      "D05"
+    ],
+    "proposed_dungeon_ids": [],
+    "skill_focus": [
+      "Fishing",
+      "Alchemy",
+      "Farming",
+      "Relic Recovery",
+      "Anima Tending",
+      "Beastkeeping"
+    ],
+    "adventure_hooks": [
+      "Surface stilt life then trusted underwater discovery",
+      "Wet/dry neighborhoods, water gardens and optional causeway depth",
+      "Visitor transport and supplied main-story work avoid swimming/profession gates"
+    ],
+    "main_quest_ids": [
+      "MQ09"
+    ],
+    "side_quest_count": 6,
+    "creature_ids": [
+      "CR008",
+      "CR009",
+      "CR024",
+      "CR025"
+    ],
+    "npcs": 5,
+    "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+    "source_ids": [
+      "SOURCE_M_FISHING_05",
+      "SOURCE_M_FISHING_06",
+      "SOURCE_M_FISHING_07",
+      "SOURCE_M_FISHING_08",
+      "SOURCE_M_FISHING_09",
+      "SOURCE_M_FISHING_10",
+      "SOURCE_M_MINING_05",
+      "SOURCE_M_WOODCUTTING_05",
+      "SOURCE_M_FORAGING_05",
+      "SOURCE_M_HUNTING_05",
+      "SOURCE_M_RELIC_RECOVERY_05",
+      "SOURCE_RAW_GEM_05",
+      "SOURCE_SEED_05",
+      "SOURCE_MAT_05_FIBER",
+      "SOURCE_MAT_05_STONE",
+      "SOURCE_MAT_05_CLAY",
+      "SOURCE_MAT_05_SAND",
+      "SOURCE_MAT_05_PROTEIN"
+    ],
+    "event_ids": [
+      "EVENT_R04"
+    ],
+    "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+  },
+  {
+    "region": "R05",
+    "name": "World Tree Canopy",
+    "combat_band": [
+      51,
+      60
+    ],
+    "dominant_material_tiers": [
+      6
+    ],
+    "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+    "current_patch_count": 62,
+    "current_patch_families": {
+      "Mining": 8,
+      "Woodcutting": 18,
+      "Foraging": 18,
+      "Hunting": 18
+    },
+    "current_dungeons": [
+      "D06"
+    ],
+    "entry_band_dungeon_ids": [
+      "D06"
+    ],
+    "proposed_dungeon_ids": [],
+    "skill_focus": [
+      "Woodcutting",
+      "Foraging",
+      "Agility",
+      "Runecraft",
+      "Anima Tending",
+      "Beastkeeping"
+    ],
+    "adventure_hooks": [
+      "Old masonry below later living branches",
+      "History, native ecology, optional canopy paths and restrained magic",
+      "Preserve World Tree reveal, installed geometry and public lifts"
+    ],
+    "main_quest_ids": [
+      "MQ10"
+    ],
+    "side_quest_count": 5,
+    "creature_ids": [
+      "CR010",
+      "CR011"
+    ],
+    "npcs": 9,
+    "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+    "source_ids": [
+      "SOURCE_M_MINING_06",
+      "SOURCE_M_WOODCUTTING_06",
+      "SOURCE_M_FORAGING_06",
+      "SOURCE_M_HUNTING_06",
+      "SOURCE_M_RELIC_RECOVERY_06",
+      "SOURCE_RAW_GEM_06",
+      "SOURCE_SEED_06",
+      "SOURCE_MAT_06_FIBER",
+      "SOURCE_MAT_06_STONE",
+      "SOURCE_MAT_06_CLAY",
+      "SOURCE_MAT_06_SAND",
+      "SOURCE_MAT_06_PROTEIN"
+    ],
+    "event_ids": [
+      "EVENT_R05"
+    ],
+    "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+  },
+  {
+    "region": "R06",
+    "name": "Foreign Quarter and Cradle",
+    "combat_band": [
+      60,
+      65
+    ],
+    "dominant_material_tiers": [
+      6,
+      7
+    ],
+    "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+    "current_patch_count": 48,
+    "current_patch_families": {
+      "Fishing": 3,
+      "Mining": 12,
+      "Woodcutting": 12,
+      "Foraging": 12,
+      "Hunting": 12
+    },
+    "current_dungeons": [
+      "D11",
+      "D16"
+    ],
+    "entry_band_dungeon_ids": [
+      "D16"
+    ],
+    "proposed_dungeon_ids": [],
+    "skill_focus": [
+      "Relic Recovery",
+      "Anima Tending",
+      "Crafting",
+      "Gemcutting",
+      "Alchemy"
+    ],
+    "adventure_hooks": [
+      "Human civic/foreign history and later Mother service",
+      "Context-rich ruins and bounded network tasks",
+      "Limited contact stays distinct from full deployment; no farming Little Sentinels"
+    ],
+    "main_quest_ids": [
+      "MQ16"
+    ],
+    "side_quest_count": 5,
+    "creature_ids": [
+      "CR012"
+    ],
+    "npcs": 5,
+    "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+    "source_ids": [],
+    "event_ids": [
+      "EVENT_R06"
+    ],
+    "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+  },
+  {
+    "region": "R07",
+    "name": "East Range Underways",
+    "combat_band": [
+      65,
+      70
+    ],
+    "dominant_material_tiers": [
+      7
+    ],
+    "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+    "current_patch_count": 69,
+    "current_patch_families": {
+      "Mining": 16,
+      "Woodcutting": 18,
+      "Foraging": 17,
+      "Hunting": 18
+    },
+    "current_dungeons": [
+      "D04",
+      "D08"
+    ],
+    "entry_band_dungeon_ids": [
+      "D04",
+      "D08"
+    ],
+    "proposed_dungeon_ids": [],
+    "skill_focus": [
+      "Mining",
+      "Smithing",
+      "Gemcutting",
+      "Firemaking",
+      "Crafting",
+      "Relic Recovery"
+    ],
+    "adventure_hooks": [
+      "Dwarven inhabited mountain and craft history",
+      "Deep extraction, engineering, domestic galleries and work routes",
+      "Optional difficult routes retain safe public access"
+    ],
+    "main_quest_ids": [
+      "MQ12"
+    ],
+    "side_quest_count": 8,
+    "creature_ids": [
+      "CR013",
+      "CR014"
+    ],
+    "npcs": 4,
+    "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+    "source_ids": [
+      "SOURCE_M_MINING_07",
+      "SOURCE_M_WOODCUTTING_07",
+      "SOURCE_M_FORAGING_07",
+      "SOURCE_M_HUNTING_07",
+      "SOURCE_M_RELIC_RECOVERY_07",
+      "SOURCE_RAW_GEM_07",
+      "SOURCE_SEED_07",
+      "SOURCE_MAT_07_FIBER",
+      "SOURCE_MAT_07_STONE",
+      "SOURCE_MAT_07_CLAY",
+      "SOURCE_MAT_07_SAND",
+      "SOURCE_MAT_07_PROTEIN"
+    ],
+    "event_ids": [
+      "EVENT_R07"
+    ],
+    "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+  },
+  {
+    "region": "R08",
+    "name": "Western Scars",
+    "combat_band": [
+      70,
+      89
+    ],
+    "dominant_material_tiers": [
+      7,
+      8,
+      9
+    ],
+    "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+    "current_patch_count": 33,
+    "current_patch_families": {
+      "Mining": 6,
+      "Woodcutting": 9,
+      "Foraging": 9,
+      "Hunting": 9,
+      "Fishing": 3
+    },
+    "current_dungeons": [
+      "D09"
+    ],
+    "entry_band_dungeon_ids": [
+      "D09"
+    ],
+    "proposed_dungeon_ids": [],
+    "skill_focus": [
+      "Hunting",
+      "Beastkeeping",
+      "Gemcutting",
+      "Agility",
+      "Crafting",
+      "Relic Recovery"
+    ],
+    "adventure_hooks": [
+      "Dragonite ridge homes and protected valley-side refuges",
+      "Sheltered workshops, safe ledge routes and native aerial ecology",
+      "Hostile dragon encounter stays separate from ordinary household travel"
+    ],
+    "main_quest_ids": [
+      "MQ13",
+      "MQ17"
+    ],
+    "side_quest_count": 7,
+    "creature_ids": [
+      "CR015",
+      "CR016"
+    ],
+    "npcs": 4,
+    "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+    "source_ids": [
+      "SOURCE_M_MINING_08",
+      "SOURCE_M_WOODCUTTING_08",
+      "SOURCE_M_FORAGING_08",
+      "SOURCE_M_HUNTING_08",
+      "SOURCE_M_RELIC_RECOVERY_08",
+      "SOURCE_RAW_GEM_08",
+      "SOURCE_SEED_08",
+      "SOURCE_MAT_08_FIBER",
+      "SOURCE_MAT_08_STONE",
+      "SOURCE_MAT_08_CLAY",
+      "SOURCE_MAT_08_SAND",
+      "SOURCE_MAT_08_PROTEIN"
+    ],
+    "event_ids": [
+      "EVENT_R08"
+    ],
+    "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+  },
+  {
+    "region": "R09",
+    "name": "Fire Country",
+    "combat_band": [
+      71,
+      96
+    ],
+    "dominant_material_tiers": [
+      8,
+      9,
+      10
+    ],
+    "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+    "current_patch_count": 48,
+    "current_patch_families": {
+      "Mining": 12,
+      "Woodcutting": 12,
+      "Foraging": 12,
+      "Hunting": 12
+    },
+    "current_dungeons": [
+      "D15"
+    ],
+    "entry_band_dungeon_ids": [
+      "D15"
+    ],
+    "proposed_dungeon_ids": [],
+    "skill_focus": [
+      "Mining",
+      "Smithing",
+      "Firemaking",
+      "Alchemy",
+      "Anima Tending",
+      "Hunting"
+    ],
+    "adventure_hooks": [
+      "Orc military force, individual choices and cared-for refuges",
+      "Heat-country resources, supply commitments and defended roads",
+      "Optional forge-region dungeon; existing demon story remains unique"
+    ],
+    "main_quest_ids": [
+      "MQ18"
+    ],
+    "side_quest_count": 5,
+    "creature_ids": [
+      "CR017",
+      "CR018"
+    ],
+    "npcs": 4,
+    "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+    "source_ids": [
+      "SOURCE_M_MINING_09",
+      "SOURCE_M_WOODCUTTING_09",
+      "SOURCE_M_FORAGING_09",
+      "SOURCE_M_HUNTING_09",
+      "SOURCE_M_RELIC_RECOVERY_09",
+      "SOURCE_RAW_GEM_09",
+      "SOURCE_SEED_09",
+      "SOURCE_MAT_09_FIBER",
+      "SOURCE_MAT_09_STONE",
+      "SOURCE_MAT_09_CLAY",
+      "SOURCE_MAT_09_SAND",
+      "SOURCE_MAT_09_PROTEIN"
+    ],
+    "event_ids": [
+      "EVENT_R09"
+    ],
+    "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+  },
+  {
+    "region": "R10",
+    "name": "Asgard Heights",
+    "combat_band": [
+      74,
+      90
+    ],
+    "dominant_material_tiers": [
+      8,
+      9
+    ],
+    "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+    "current_patch_count": 68,
+    "current_patch_families": {
+      "Mining": 16,
+      "Woodcutting": 18,
+      "Foraging": 16,
+      "Hunting": 18
+    },
+    "current_dungeons": [
+      "D10"
+    ],
+    "entry_band_dungeon_ids": [
+      "D10"
+    ],
+    "proposed_dungeon_ids": [],
+    "skill_focus": [
+      "Runecraft",
+      "Gemcutting",
+      "Crafting",
+      "Farming",
+      "Agility",
+      "Beastkeeping"
+    ],
+    "adventure_hooks": [
+      "Glamorous inhabited City of Gods with accountable civic work",
+      "Gardens, fine craft, highland routes and storm galleries",
+      "Asgard is not the first-flight unlock vendor; keep level-65 elven island chain"
+    ],
+    "main_quest_ids": [
+      "MQ14"
+    ],
+    "side_quest_count": 4,
+    "creature_ids": [
+      "CR019",
+      "CR020"
+    ],
+    "npcs": 6,
+    "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+    "source_ids": [],
+    "event_ids": [
+      "EVENT_R10"
+    ],
+    "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+  },
+  {
+    "region": "R11",
+    "name": "Broken Seal Basin",
+    "combat_band": [
+      94,
+      100
+    ],
+    "dominant_material_tiers": [
+      10
+    ],
+    "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+    "current_patch_count": 61,
+    "current_patch_families": {
+      "Mining": 15,
+      "Woodcutting": 15,
+      "Foraging": 10,
+      "Hunting": 15,
+      "Relic Recovery": 6
+    },
+    "current_dungeons": [
+      "D12"
+    ],
+    "entry_band_dungeon_ids": [
+      "D12"
+    ],
+    "proposed_dungeon_ids": [],
+    "skill_focus": [
+      "Anima Tending",
+      "Smithing",
+      "Crafting",
+      "Relic Recovery",
+      "Alchemy",
+      "Beastkeeping"
+    ],
+    "adventure_hooks": [
+      "Final operation, preparation and readable enormous combat",
+      "Safe preparation tasks, dangerous operation spaces and a later calmer return",
+      "No optional errand pauses an active emergency; postwar maintenance is new work"
+    ],
+    "main_quest_ids": [
+      "MQ19",
+      "MQ20"
+    ],
+    "side_quest_count": 3,
+    "creature_ids": [],
+    "npcs": 2,
+    "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+    "source_ids": [
+      "SOURCE_M_MINING_10",
+      "SOURCE_M_WOODCUTTING_10",
+      "SOURCE_M_FORAGING_10",
+      "SOURCE_M_HUNTING_10",
+      "SOURCE_M_RELIC_RECOVERY_10",
+      "SOURCE_RAW_GEM_10",
+      "SOURCE_SEED_10",
+      "SOURCE_MAT_10_FIBER",
+      "SOURCE_MAT_10_STONE",
+      "SOURCE_MAT_10_CLAY",
+      "SOURCE_MAT_10_SAND",
+      "SOURCE_MAT_10_PROTEIN"
+    ],
+    "event_ids": [
+      "EVENT_R11"
+    ],
+    "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+  }
+]

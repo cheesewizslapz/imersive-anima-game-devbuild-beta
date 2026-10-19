@@ -1,0 +1,32 @@
+{
+  "id": "ASSET_OPEN_MOB",
+  "title": "First encounter creature pipeline",
+  "owner_role": "ROLE_MAKER",
+  "assigned_chat": null,
+  "dependencies": [
+    "BUILD_CONTRACT"
+  ],
+  "documents": [
+    "44-Opening-Adventure-Build-Handoff.md"
+  ],
+  "acceptance": "One complete first-enemy source/export/material/animation/collision/LOD delivery, proven in combat.",
+  "purpose": "Creature pilot",
+  "status": "planned",
+  "dispatch_authorized": false,
+  "brief_revision": 1,
+  "staging_directory": "production/staging/ASSET_OPEN_MOB",
+  "allowed_writes": [
+    "production/staging/ASSET_OPEN_MOB/**"
+  ],
+  "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+  "delivery": [
+    "Editable source files",
+    "Engine export and materials/textures/audio as applicable",
+    "Preview at gameplay scale",
+    "Machine-readable file manifest with SHA256",
+    "Import/animation/collision/LOD check report",
+    "Known defects and deviations"
+  ],
+  "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+  "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+}

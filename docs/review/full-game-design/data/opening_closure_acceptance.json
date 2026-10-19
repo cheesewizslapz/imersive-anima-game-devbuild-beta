@@ -1,0 +1,146 @@
+[
+  {
+    "id": "OPEN_EXTRA_01",
+    "setup": "Commit two different beats less than 60 seconds apart, terminate and restart",
+    "expected": "Both survive; the critical checkpoint is not discarded by the periodic autosave throttle.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_02",
+    "setup": "Keep opening a modal menu before Rest until evening",
+    "expected": "No clash starts behind the menu; closing it restores controls without held input.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_03",
+    "setup": "Remain outside shelter beyond the three debris passes",
+    "expected": "No infinite impacts or forced instant death. Final phase waits for entry; four-second hold resets only if player leaves.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_04",
+    "setup": "Reload during warning, debris and final shelter hold",
+    "expected": "Safe camp-ready warning restart, no mid-impact hitbox, duplicate item, heal exploit or restarted cooldown deadline.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_05",
+    "setup": "Spend or discard ordinary food before camp",
+    "expected": "One bound packed-meal cache resolves the meal without tradeable output, free repeated Cooking XP or progression block.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_06",
+    "setup": "Press Measured Blow repeatedly while auto-attack runs",
+    "expected": "One 1.5-second offensive cadence and one authoritative hit; no simultaneous legacy damage or repeated Resolve gain.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_07",
+    "setup": "Learn Shield Turn at level two before Iron Guard exists",
+    "expected": "Its own half-second guard window works; one counter maximum, cost/cooldown apply on commit and no attacker means no counter.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_08",
+    "setup": "Move from facing enemy to facing away during Iron Guard",
+    "expected": "Only actual frontal 120-degree direct hits receive 45% reduction; rear hits do not inherit it.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_09",
+    "setup": "Invest every available rank choice through opening level range",
+    "expected": "Point budget, rank effect, tooltip and runner agree; no free tree unlocks; newly earned signature guard can be rebound to slots 11/12.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_10",
+    "setup": "Reduce one scavenger to retreat threshold, then reload after escape",
+    "expected": "Objective member remains resolved; no corpse loot or kill XP for retreat; other unresolved members remain fightable.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_11",
+    "setup": "Claim each final quest equipment option with full bags",
+    "expected": "Exactly one eligible class-pool C/T1 item is eventually issued; no reset of original quest currency/XP receipt.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_12",
+    "setup": "Block wagon and stand in its last safe bay",
+    "expected": "Regroup does not overlap the player, teleport on camera or drag them into hazards; resume from last completed bay.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_13",
+    "setup": "Use grave Rest with active damage, then try it safely",
+    "expected": "Damage cancels the eight-second interaction; safe completion heals without fee, XP, buff or cooldown reset.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_14",
+    "setup": "End first inn night before optional town conversations",
+    "expected": "Brief toast path works; ordinary morning and next hook persist, no forced profession or unrelated fee.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_15",
+    "setup": "Start fresh campaign using an existing high-level custom character",
+    "expected": "Appearance retained; separate test profile starts at level one with selected starter gear; original save and roster remain unchanged.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_16",
+    "setup": "Use study creatures in the opening clash at game camera distance",
+    "expected": "Required motion, materials, force and cues are present; both manifestations remain non-targets and the broad tree reveal stays hidden.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_17",
+    "setup": "Open all existing HUD tabs and activate an unimplemented catalog action",
+    "expected": "Current data/requirements show honestly; unsupported actions report unavailable rather than fake XP, damage or inventory.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  },
+  {
+    "id": "OPEN_EXTRA_18",
+    "setup": "Interrupt a reward write with a disposable-save disk failure",
+    "expected": "No durable acknowledgement or duplicated entitlement; visible failure and backup/retry preserve a coherent revision.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null
+  }
+]

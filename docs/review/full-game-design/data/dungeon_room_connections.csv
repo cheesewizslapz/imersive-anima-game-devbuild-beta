@@ -1,0 +1,53 @@
+﻿id,dungeon,origin,destination,width_m,return_route,requires_clear,geometry_status
+D01_EDGE01,D01,D01_ROOM01,D01_ROOM02,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D01_EDGE02,D01,D01_ROOM02,D01_ROOM03,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D01_EDGE03,D01,D01_ROOM03,D01_ROOM04,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D02_EDGE01,D02,D02_ROOM01,D02_ROOM02,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D02_EDGE02,D02,D02_ROOM02,D02_ROOM03,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D02_EDGE03,D02,D02_ROOM03,D02_ROOM04,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D03_EDGE01,D03,D03_ROOM01,D03_ROOM02,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D03_EDGE02,D03,D03_ROOM02,D03_ROOM03,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D03_EDGE03,D03,D03_ROOM03,D03_ROOM04,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D04_EDGE01,D04,D04_ROOM01,D04_ROOM02,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D04_EDGE02,D04,D04_ROOM02,D04_ROOM03,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D04_EDGE03,D04,D04_ROOM03,D04_ROOM04,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D05_EDGE01,D05,D05_ROOM01,D05_ROOM02,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D05_EDGE02,D05,D05_ROOM02,D05_ROOM03,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D05_EDGE03,D05,D05_ROOM03,D05_ROOM04,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D06_EDGE01,D06,D06_ROOM01,D06_ROOM02,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D06_EDGE02,D06,D06_ROOM02,D06_ROOM03,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D06_EDGE03,D06,D06_ROOM03,D06_ROOM04,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D07_EDGE01,D07,D07_ROOM01,D07_ROOM02,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D07_EDGE02,D07,D07_ROOM02,D07_ROOM03,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D07_EDGE03,D07,D07_ROOM03,D07_ROOM04,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D08_EDGE01,D08,D08_ROOM01,D08_ROOM02,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D08_EDGE02,D08,D08_ROOM02,D08_ROOM03,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D08_EDGE03,D08,D08_ROOM03,D08_ROOM04,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D09_EDGE01,D09,D09_ROOM01,D09_ROOM02,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D09_EDGE02,D09,D09_ROOM02,D09_ROOM03,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D09_EDGE03,D09,D09_ROOM03,D09_ROOM04,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D10_EDGE01,D10,D10_ROOM01,D10_ROOM02,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D10_EDGE02,D10,D10_ROOM02,D10_ROOM03,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D10_EDGE03,D10,D10_ROOM03,D10_ROOM04,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D11_EDGE01,D11,D11_ROOM01,D11_ROOM02,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D11_EDGE02,D11,D11_ROOM02,D11_ROOM03,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D11_EDGE03,D11,D11_ROOM03,D11_ROOM04,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D12_EDGE01,D12,D12_ROOM01,D12_ROOM02,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D12_EDGE02,D12,D12_ROOM02,D12_ROOM03,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D12_EDGE03,D12,D12_ROOM03,D12_ROOM04,6,Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.,,
+D13_EDGE01,D13,D13_ROOM01,D13_ROOM02,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,False,Local topology only; fit passage curves during blockout.
+D13_EDGE02,D13,D13_ROOM02,D13_ROOM03,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,False,Local topology only; fit passage curves during blockout.
+D13_EDGE03,D13,D13_ROOM02,D13_ROOM04,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,False,Local topology only; fit passage curves during blockout.
+D13_EDGE04,D13,D13_ROOM04,D13_ROOM01,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,True,Local topology only; fit passage curves during blockout.
+D14_EDGE01,D14,D14_ROOM01,D14_ROOM02,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,False,Local topology only; fit passage curves during blockout.
+D14_EDGE02,D14,D14_ROOM02,D14_ROOM03,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,False,Local topology only; fit passage curves during blockout.
+D14_EDGE03,D14,D14_ROOM02,D14_ROOM04,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,False,Local topology only; fit passage curves during blockout.
+D14_EDGE04,D14,D14_ROOM04,D14_ROOM01,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,True,Local topology only; fit passage curves during blockout.
+D15_EDGE01,D15,D15_ROOM01,D15_ROOM02,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,False,Local topology only; fit passage curves during blockout.
+D15_EDGE02,D15,D15_ROOM02,D15_ROOM03,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,False,Local topology only; fit passage curves during blockout.
+D15_EDGE03,D15,D15_ROOM02,D15_ROOM04,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,False,Local topology only; fit passage curves during blockout.
+D15_EDGE04,D15,D15_ROOM04,D15_ROOM01,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,True,Local topology only; fit passage curves during blockout.
+D16_EDGE01,D16,D16_ROOM01,D16_ROOM02,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,False,Local topology only; fit passage curves during blockout.
+D16_EDGE02,D16,D16_ROOM02,D16_ROOM03,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,False,Local topology only; fit passage curves during blockout.
+D16_EDGE03,D16,D16_ROOM02,D16_ROOM04,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,False,Local topology only; fit passage curves during blockout.
+D16_EDGE04,D16,D16_ROOM04,D16_ROOM01,6,Last edge is a clear-triggered shortcut; side room is never required for the boss.,True,Local topology only; fit passage curves during blockout.

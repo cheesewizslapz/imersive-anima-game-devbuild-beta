@@ -1,0 +1,404 @@
+[
+  {
+    "id": "BUILD_CONTRACT",
+    "title": "Freeze opening interfaces and isolated integration copy",
+    "owner_role": "ROLE_LEAD",
+    "assigned_chat": null,
+    "dependencies": [],
+    "documents": [
+      "44-Opening-Adventure-Build-Handoff.md",
+      "40-Existing-HUD-Data-Bindings.md"
+    ],
+    "acceptance": "Stable IDs, action/quest event contract, save version, source manifest and tested rollback point.",
+    "purpose": "Design lock and source intake",
+    "status": "planned",
+    "dispatch_authorized": false,
+    "brief_revision": 1,
+    "staging_directory": "production/staging/BUILD_CONTRACT",
+    "allowed_writes": [
+      "production/staging/BUILD_CONTRACT/**"
+    ],
+    "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+    "delivery": [
+      "Editable source files",
+      "Engine export and materials/textures/audio as applicable",
+      "Preview at gameplay scale",
+      "Machine-readable file manifest with SHA256",
+      "Import/animation/collision/LOD check report",
+      "Known defects and deviations"
+    ],
+    "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+    "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+  },
+  {
+    "id": "ASSET_OPEN_ENV",
+    "title": "Opening woodland and maintained homestead kit",
+    "owner_role": "ROLE_MAKER",
+    "assigned_chat": "01a14fa0-4478-7370-a1fe-ea83d8a6c2a6",
+    "dependencies": [
+      "BUILD_CONTRACT"
+    ],
+    "documents": [
+      "31-Approved-Forest-Visual-Blend.md",
+      "32-Opening-Campaign-Continuity.md",
+      "59-Claude-Continuation-and-Visual-Pilot.md"
+    ],
+    "acceptance": "Prove the selected forest material/lighting treatment in one gameplay corner; no early World Tree reveal.",
+    "purpose": "Authorized isolated homestead/forest art pilot. Wider game integration remains gated by BUILD_CONTRACT.",
+    "status": "working",
+    "dispatch_authorized": true,
+    "brief_revision": 2,
+    "staging_directory": "C:\\LocalStudio\\GameEngine\\anima-visual-pilot",
+    "allowed_writes": [
+      "C:\\LocalStudio\\GameEngine\\anima-visual-pilot\\**"
+    ],
+    "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+    "delivery": [
+      "Editable source files",
+      "Engine export and materials/textures/audio as applicable",
+      "Preview at gameplay scale",
+      "Machine-readable file manifest with SHA256",
+      "Import/animation/collision/LOD check report",
+      "Known defects and deviations"
+    ],
+    "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+    "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits.",
+    "progress_note": "Checkpoint 26: Independent impact-pose sweep checks 130 clear, fitted approaches across all 11 starter resources. No gameplay or scenery change since checkpoint 25; per-node worst positions are recorded for further polish.",
+    "evidence": [
+      "C:\\LocalStudio\\GameEngine\\anima-visual-pilot\\evidence\\physics-interior-and-trail.json",
+      "C:\\LocalStudio\\GameEngine\\anima-visual-pilot\\evidence\\render-capture.json"
+    ]
+  },
+  {
+    "id": "ASSET_OPEN_CAST",
+    "title": "Family, Bartle and first-town character fits",
+    "owner_role": "ROLE_MAKER",
+    "assigned_chat": null,
+    "dependencies": [
+      "BUILD_CONTRACT"
+    ],
+    "documents": [
+      "32-Opening-Campaign-Continuity.md",
+      "44-Opening-Adventure-Build-Handoff.md"
+    ],
+    "acceptance": "Rig-compatible cast, costume fit, talk/work/locomotion clips, usable player camera and retained visual identity.",
+    "purpose": "Character pilot",
+    "status": "planned",
+    "dispatch_authorized": false,
+    "brief_revision": 1,
+    "staging_directory": "production/staging/ASSET_OPEN_CAST",
+    "allowed_writes": [
+      "production/staging/ASSET_OPEN_CAST/**"
+    ],
+    "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+    "delivery": [
+      "Editable source files",
+      "Engine export and materials/textures/audio as applicable",
+      "Preview at gameplay scale",
+      "Machine-readable file manifest with SHA256",
+      "Import/animation/collision/LOD check report",
+      "Known defects and deviations"
+    ],
+    "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+    "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+  },
+  {
+    "id": "ASSET_OPEN_MOB",
+    "title": "First encounter creature pipeline",
+    "owner_role": "ROLE_MAKER",
+    "assigned_chat": null,
+    "dependencies": [
+      "BUILD_CONTRACT"
+    ],
+    "documents": [
+      "44-Opening-Adventure-Build-Handoff.md"
+    ],
+    "acceptance": "One complete first-enemy source/export/material/animation/collision/LOD delivery, proven in combat.",
+    "purpose": "Creature pilot",
+    "status": "planned",
+    "dispatch_authorized": false,
+    "brief_revision": 1,
+    "staging_directory": "production/staging/ASSET_OPEN_MOB",
+    "allowed_writes": [
+      "production/staging/ASSET_OPEN_MOB/**"
+    ],
+    "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+    "delivery": [
+      "Editable source files",
+      "Engine export and materials/textures/audio as applicable",
+      "Preview at gameplay scale",
+      "Machine-readable file manifest with SHA256",
+      "Import/animation/collision/LOD check report",
+      "Known defects and deviations"
+    ],
+    "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+    "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+  },
+  {
+    "id": "ASSET_HERO_DRAGON",
+    "title": "Approved dragon source intake and production pass",
+    "owner_role": "ROLE_MAKER",
+    "assigned_chat": null,
+    "dependencies": [
+      "BUILD_CONTRACT"
+    ],
+    "documents": [
+      "11-Interface-Art-Audio-and-Cinematics.md"
+    ],
+    "acceptance": "Preserve exact user mockups; intake the current asset from its existing owner without duplicate sculpting. Check wings, joints, mesh artifacts, rig, texture and gameplay scale.",
+    "purpose": "Existing work intake; no restart",
+    "status": "planned",
+    "dispatch_authorized": false,
+    "brief_revision": 1,
+    "staging_directory": "production/staging/ASSET_HERO_DRAGON",
+    "allowed_writes": [
+      "production/staging/ASSET_HERO_DRAGON/**"
+    ],
+    "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+    "delivery": [
+      "Editable source files",
+      "Engine export and materials/textures/audio as applicable",
+      "Preview at gameplay scale",
+      "Machine-readable file manifest with SHA256",
+      "Import/animation/collision/LOD check report",
+      "Known defects and deviations"
+    ],
+    "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+    "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+  },
+  {
+    "id": "ASSET_OPEN_FX",
+    "title": "Opening ability, clash and readable cue package",
+    "owner_role": "ROLE_MAKER",
+    "assigned_chat": null,
+    "dependencies": [
+      "BUILD_CONTRACT"
+    ],
+    "documents": [
+      "35-Class-Builds-Buffs-and-Auras.md",
+      "44-Opening-Adventure-Build-Handoff.md"
+    ],
+    "acceptance": "Readable timing and reduced-flash variants; effects match actual action range and events.",
+    "purpose": "Combat presentation pilot",
+    "status": "planned",
+    "dispatch_authorized": false,
+    "brief_revision": 1,
+    "staging_directory": "production/staging/ASSET_OPEN_FX",
+    "allowed_writes": [
+      "production/staging/ASSET_OPEN_FX/**"
+    ],
+    "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+    "delivery": [
+      "Editable source files",
+      "Engine export and materials/textures/audio as applicable",
+      "Preview at gameplay scale",
+      "Machine-readable file manifest with SHA256",
+      "Import/animation/collision/LOD check report",
+      "Known defects and deviations"
+    ],
+    "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+    "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+  },
+  {
+    "id": "ASSET_OPEN_AUDIO",
+    "title": "Opening forest, family, wagon and inn audio",
+    "owner_role": "ROLE_MAKER",
+    "assigned_chat": null,
+    "dependencies": [
+      "BUILD_CONTRACT"
+    ],
+    "documents": [
+      "11-Interface-Art-Audio-and-Cinematics.md",
+      "44-Opening-Adventure-Build-Handoff.md"
+    ],
+    "acceptance": "Loop-safe ambience, clear cue priority, dialogue subtitles and no missing source/license record.",
+    "purpose": "Audio pilot",
+    "status": "planned",
+    "dispatch_authorized": false,
+    "brief_revision": 1,
+    "staging_directory": "production/staging/ASSET_OPEN_AUDIO",
+    "allowed_writes": [
+      "production/staging/ASSET_OPEN_AUDIO/**"
+    ],
+    "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+    "delivery": [
+      "Editable source files",
+      "Engine export and materials/textures/audio as applicable",
+      "Preview at gameplay scale",
+      "Machine-readable file manifest with SHA256",
+      "Import/animation/collision/LOD check report",
+      "Known defects and deviations"
+    ],
+    "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+    "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+  },
+  {
+    "id": "BUILD_OPEN_GAME",
+    "title": "Opening campaign, existing HUD, inventory, save and grave wiring",
+    "owner_role": "ROLE_LEAD",
+    "assigned_chat": null,
+    "dependencies": [
+      "BUILD_CONTRACT"
+    ],
+    "documents": [
+      "44-Opening-Adventure-Build-Handoff.md",
+      "45-First-Playable-Build-Queue.md"
+    ],
+    "acceptance": "Keep existing HUD layout; authoritative actions, all granted IDs loaded, idempotent rewards, resume and 25%-health recovery.",
+    "purpose": "Complete playable section",
+    "status": "planned",
+    "dispatch_authorized": false,
+    "brief_revision": 1,
+    "staging_directory": "production/staging/BUILD_OPEN_GAME",
+    "allowed_writes": [
+      "production/staging/BUILD_OPEN_GAME/**"
+    ],
+    "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+    "delivery": [
+      "Editable source files",
+      "Engine export and materials/textures/audio as applicable",
+      "Preview at gameplay scale",
+      "Machine-readable file manifest with SHA256",
+      "Import/animation/collision/LOD check report",
+      "Known defects and deviations"
+    ],
+    "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+    "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+  },
+  {
+    "id": "REVIEW_OPEN",
+    "title": "Independent opening integration review",
+    "owner_role": "ROLE_QA",
+    "assigned_chat": null,
+    "dependencies": [
+      "ASSET_OPEN_ENV",
+      "ASSET_OPEN_CAST",
+      "ASSET_OPEN_MOB",
+      "ASSET_OPEN_FX",
+      "ASSET_OPEN_AUDIO",
+      "BUILD_OPEN_GAME"
+    ],
+    "documents": [
+      "44-Opening-Adventure-Build-Handoff.md"
+    ],
+    "acceptance": "Run all 24 opening acceptance cases against an identified build; attach video/screens, logs, save roundtrip and defects.",
+    "purpose": "Review snapshot",
+    "status": "planned",
+    "dispatch_authorized": false,
+    "brief_revision": 1,
+    "staging_directory": "production/staging/REVIEW_OPEN",
+    "allowed_writes": [
+      "production/staging/REVIEW_OPEN/**"
+    ],
+    "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+    "delivery": [
+      "Editable source files",
+      "Engine export and materials/textures/audio as applicable",
+      "Preview at gameplay scale",
+      "Machine-readable file manifest with SHA256",
+      "Import/animation/collision/LOD check report",
+      "Known defects and deviations"
+    ],
+    "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+    "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+  },
+  {
+    "id": "PLAY_OPEN",
+    "title": "Tyler plays the opening",
+    "owner_role": "ROLE_TYLER",
+    "assigned_chat": null,
+    "dependencies": [
+      "REVIEW_OPEN"
+    ],
+    "documents": [
+      "45-First-Playable-Build-Queue.md"
+    ],
+    "acceptance": "Player notes on class feel, journey, scale, clarity, family attachment and technical failures; feed one prioritized revision queue.",
+    "purpose": "First playable acceptance",
+    "status": "planned",
+    "dispatch_authorized": false,
+    "brief_revision": 1,
+    "staging_directory": "production/staging/PLAY_OPEN",
+    "allowed_writes": [
+      "production/staging/PLAY_OPEN/**"
+    ],
+    "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+    "delivery": [
+      "Editable source files",
+      "Engine export and materials/textures/audio as applicable",
+      "Preview at gameplay scale",
+      "Machine-readable file manifest with SHA256",
+      "Import/animation/collision/LOD check report",
+      "Known defects and deviations"
+    ],
+    "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+    "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+  },
+  {
+    "id": "MAP_CITY_BLOCKOUT",
+    "title": "Capital, stilt-town and submerged city blockout",
+    "owner_role": "ROLE_LEAD",
+    "assigned_chat": null,
+    "dependencies": [
+      "BUILD_CONTRACT"
+    ],
+    "documents": [
+      "46-Settlement-Scale-and-Asgard-Revision.md",
+      "47-Fishfolk-Hidden-Lake-Cities.md"
+    ],
+    "acceptance": "Use screenshot lakes, large Asgard and unique town layouts. Survey dry/wet access, ridges, city scale, occlusion and public return before mass dressing.",
+    "purpose": "World placement pilot",
+    "status": "planned",
+    "dispatch_authorized": false,
+    "brief_revision": 1,
+    "staging_directory": "production/staging/MAP_CITY_BLOCKOUT",
+    "allowed_writes": [
+      "production/staging/MAP_CITY_BLOCKOUT/**"
+    ],
+    "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+    "delivery": [
+      "Editable source files",
+      "Engine export and materials/textures/audio as applicable",
+      "Preview at gameplay scale",
+      "Machine-readable file manifest with SHA256",
+      "Import/animation/collision/LOD check report",
+      "Known defects and deviations"
+    ],
+    "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+    "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+  },
+  {
+    "id": "MASS_ASSET_BATCHES",
+    "title": "Expand accepted asset families in bounded batches",
+    "owner_role": "ROLE_ASSETS",
+    "assigned_chat": null,
+    "dependencies": [
+      "ASSET_OPEN_ENV",
+      "ASSET_OPEN_MOB",
+      "ASSET_OPEN_FX"
+    ],
+    "documents": [
+      "48-Build-Orchestration-and-Asset-Management.md"
+    ],
+    "acceptance": "Gate each family on its own runtime-verified pilot. City kits additionally require MAP_CITY_BLOCKOUT; unrelated family batches do not wait for city work or the entire player review. Prioritize the next complete playable chapter.",
+    "purpose": "Production expansion",
+    "status": "planned",
+    "dispatch_authorized": false,
+    "brief_revision": 1,
+    "staging_directory": "production/staging/MASS_ASSET_BATCHES",
+    "allowed_writes": [
+      "production/staging/MASS_ASSET_BATCHES/**"
+    ],
+    "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+    "delivery": [
+      "Editable source files",
+      "Engine export and materials/textures/audio as applicable",
+      "Preview at gameplay scale",
+      "Machine-readable file manifest with SHA256",
+      "Import/animation/collision/LOD check report",
+      "Known defects and deviations"
+    ],
+    "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+    "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+  }
+]

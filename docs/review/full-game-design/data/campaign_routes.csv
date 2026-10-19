@@ -1,0 +1,17 @@
+﻿id,origin,destination,straight_distance_m,geometry,return_shortcut,walkability_verified
+ROUTE01,R01,R02,4572,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,False,False
+ROUTE02,R02,R03,3544,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,False,False
+ROUTE03,R03,R04,4682,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False
+ROUTE04,R04,R05,3588,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False
+ROUTE05,R05,R03,2575,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False
+ROUTE06,R03,R06,3760,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False
+ROUTE07,R06,R07,3699,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False
+ROUTE08,R07,R08,5684,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False
+ROUTE09,R08,R09,4834,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False
+ROUTE10,R09,R10,1512,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False
+ROUTE11,R10,R03,3957,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False
+ROUTE12,R03,R06,3760,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False
+ROUTE13,R06,R08,6379,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False
+ROUTE14,R08,R09,4834,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False
+ROUTE15,R09,R11,3548,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False
+ROUTE16,R11,R01,6022,Intent line only; follow existing surveyed roads/ferries and inspect cliffs.,True,False

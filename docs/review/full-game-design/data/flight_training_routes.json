@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ROUTE_FLIGHT01",
+    "start": "ISLAND_12",
+    "end": "ISLAND_19",
+    "horizontal_metres": 1112,
+    "height_change_metres": 107,
+    "type": "New authored supervised flight corridor; not an installed vine or Anima link.",
+    "navigation_verified": false,
+    "purpose": "First household delivery",
+    "reveal_rule": "Local route markers reveal these known destinations only; no Asgard fly-through or endgame-island reward.",
+    "safety": "Predictable practice weather; abort to a visible safe landing, no forced hostile drake battle."
+  },
+  {
+    "id": "ROUTE_FLIGHT02",
+    "start": "ISLAND_19",
+    "end": "ISLAND_13",
+    "horizontal_metres": 697,
+    "height_change_metres": -62,
+    "type": "New authored supervised flight corridor; not an installed vine or Anima link.",
+    "navigation_verified": false,
+    "purpose": "Second household delivery",
+    "reveal_rule": "Local route markers reveal these known destinations only; no Asgard fly-through or endgame-island reward.",
+    "safety": "Predictable practice weather; abort to a visible safe landing, no forced hostile drake battle."
+  },
+  {
+    "id": "ROUTE_FLIGHT03",
+    "start": "ISLAND_13",
+    "end": "ISLAND_12",
+    "horizontal_metres": 1466,
+    "height_change_metres": -45,
+    "type": "New authored supervised flight corridor; not an installed vine or Anima link.",
+    "navigation_verified": false,
+    "purpose": "Return and qualification",
+    "reveal_rule": "Local route markers reveal these known destinations only; no Asgard fly-through or endgame-island reward.",
+    "safety": "Predictable practice weather; abort to a visible safe landing, no forced hostile drake battle."
+  }
+]

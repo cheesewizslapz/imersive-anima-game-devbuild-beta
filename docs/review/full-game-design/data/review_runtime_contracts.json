@@ -1,0 +1,83 @@
+[
+  {
+    "id": "MODEL_DEATH_RECOVERY",
+    "owner": "character",
+    "fields": {
+      "death_event_id": "uuid",
+      "character_revision": "int>=0",
+      "world_instance_id": "uuid",
+      "grave_id": "catalog(gravesite_candidates)",
+      "respawn_transform": "surveyed Transform3D",
+      "health_fraction": "float=0.25 on spawn",
+      "cooldown_deadlines": "map(ability_id, server_timestamp)",
+      "cleared_status_instances": "uuid[]",
+      "committed_reward_receipts": "uuid[]"
+    },
+    "authority": "Combat authority emits one resolved defeat event; UI cannot request inventory loss or create respawn rewards.",
+    "persistence": "Commit death, status removals and relocation atomically; duplicate events return the same recovery record.",
+    "existing_ui": [
+      "health bar",
+      "action bar cooldowns",
+      "aura/status display",
+      "Map",
+      "system feedback"
+    ]
+  },
+  {
+    "id": "MODEL_RIDING_QUALIFICATION",
+    "owner": "character",
+    "fields": {
+      "quest_id": "catalog(riding_quests)",
+      "completed_stage_ids": "set(catalog(riding_quest_stages))",
+      "qualification_flags": "set(string)",
+      "license_ids": "set(catalog(licenses))",
+      "revision": "int>=0"
+    },
+    "authority": "Server observes actual handling and deliveries; the client can request interaction but cannot grant a completed stage.",
+    "persistence": "Retain completed lessons after abandon, reconnect or insufficient funds; no repeat XP for the same completed stage.",
+    "existing_ui": [
+      "Quest Log",
+      "Map",
+      "mount collection"
+    ]
+  },
+  {
+    "id": "MODEL_TRAINING_LOAN",
+    "owner": "character in lesson instance",
+    "fields": {
+      "loan_id": "uuid",
+      "mount_catalog_id": "MOUNT07 or MOUNT08",
+      "lesson_stage_id": "catalog(riding_quest_stages)",
+      "last_safe_landing": "surveyed Transform3D",
+      "active": "bool",
+      "grants_collection_ownership": "false"
+    },
+    "authority": "Flightkeeper service issues a temporary mount entity usable only for the active lesson; no bag item is awarded.",
+    "persistence": "On disconnect or abandon settle the character at the safe landing before releasing the loan. A resumed lesson issues at most one active loan.",
+    "existing_ui": [
+      "current mount controls",
+      "Quest Log",
+      "existing interaction prompt"
+    ]
+  },
+  {
+    "id": "COMMAND_QUALIFIED_MOUNT_PURCHASE",
+    "owner": "existing vendor service",
+    "fields": {
+      "request_id": "uuid idempotency key",
+      "character_id": "uuid",
+      "expected_revision": "int>=0",
+      "vendor_id": "catalog(vendors)",
+      "mount_id": "catalog(mounts)",
+      "displayed_quote_id": "server-issued quote"
+    },
+    "authority": "Validate nearby vendor, level, personal completed quest, required training, current price, funds and collection. Determine missing entitlements and commit one deduction plus one receipt.",
+    "persistence": "On stale quote show revised total before accepting; on reconnect query the original receipt. Never consume money for a duplicate account-owned mount.",
+    "existing_ui": [
+      "current vendor window",
+      "mount collection",
+      "currency display",
+      "system feedback"
+    ]
+  }
+]

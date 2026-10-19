@@ -1,0 +1,819 @@
+{
+ "note": "Gear pieces (charscreen, Oct 12, 2026). No names or stats on purpose (pictures and slot only). model = a 3D file when one exists (only those can change the body; weapons attach to the hand bone, sized by grip.made_for_height_m against the body's height). fit = per-species fitting, empty until that build. Slot guesses for the sheet pieces are in the charscreen README. Skills helper (Oct 12): Tyler's armour_b pieces, boss weapons and boss trinkets (pictures in assets/ui/icons/<group>), marked '3D later' and loot_only (they come from boss chests, not the starting kit); fit holds only its empty shape {species, bodies, rule}: the body-type rules are a separate job. Fit (Oct 12, Tyler): the armour_b pieces carry fit = {layer, cuts, plans, needs, avoids, class, exclusive_to} (scripts/character/fit_rules.gd) and an appearance id separate from the item id; the boss weapons and trinkets are props that fit everyone. merge v3.4 (Oct 12): held items carry a 'kind' (sword, axe, hammer, bow, staff, shield, gauntlet); one with no 3D model shows assets/gear/standins/<kind>.tscn in the hand.",
+ "items": [
+  {
+   "id": "g01_gutterstar",
+   "slot": "main_hand",
+   "kind": "hammer",
+   "picture": "res://assets/gear/pictures/g01_gutterstar.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g01_kingbreaker",
+   "slot": "main_hand",
+   "kind": "sword",
+   "picture": "res://assets/gear/pictures/g01_kingbreaker.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g01_thunderjaw",
+   "slot": "main_hand",
+   "kind": "axe",
+   "picture": "res://assets/gear/pictures/g01_thunderjaw.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g02_gravebell",
+   "slot": "main_hand",
+   "kind": "hammer",
+   "picture": "res://assets/gear/pictures/g02_gravebell.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g02_riftreaper",
+   "slot": "main_hand",
+   "kind": "axe",
+   "picture": "res://assets/gear/pictures/g02_riftreaper.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g02_worldsplitter",
+   "slot": "main_hand",
+   "kind": "sword",
+   "picture": "res://assets/gear/pictures/g02_worldsplitter.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g03_boomerangbite",
+   "slot": "off_hand",
+   "kind": "sword",
+   "picture": "res://assets/gear/pictures/g03_boomerangbite.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g03_grudgegourd",
+   "slot": "main_hand",
+   "kind": "hammer",
+   "picture": "res://assets/gear/pictures/g03_grudgegourd.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g03_sneezecannon",
+   "slot": "off_hand",
+   "kind": "gauntlet",
+   "picture": "res://assets/gear/pictures/g03_sneezecannon.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g04_bastion_spine",
+   "slot": "back",
+   "picture": "res://assets/gear/pictures/g04_bastion_spine.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g04_ramshock_gauntlet",
+   "slot": "hands",
+   "picture": "res://assets/gear/pictures/g04_ramshock_gauntlet.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g04_rift_treads",
+   "slot": "feet",
+   "picture": "res://assets/gear/pictures/g04_rift_treads.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g05_echo_decoy",
+   "slot": "trinket",
+   "picture": "res://assets/gear/pictures/g05_echo_decoy.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g05_gravity_maw",
+   "slot": "trinket",
+   "picture": "res://assets/gear/pictures/g05_gravity_maw.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g05_snare_bloom",
+   "slot": "trinket",
+   "picture": "res://assets/gear/pictures/g05_snare_bloom.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g06_crag_clamp",
+   "slot": "movement",
+   "picture": "res://assets/gear/pictures/g06_crag_clamp.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g06_dune_skimmer",
+   "slot": "movement",
+   "picture": "res://assets/gear/pictures/g06_dune_skimmer.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g06_stridebreaker",
+   "slot": "movement",
+   "picture": "res://assets/gear/pictures/g06_stridebreaker.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g07_breathkeeper",
+   "slot": "head",
+   "picture": "res://assets/gear/pictures/g07_breathkeeper.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g07_clamphide",
+   "slot": "chest",
+   "picture": "res://assets/gear/pictures/g07_clamphide.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g07_wardmantle",
+   "slot": "chest",
+   "picture": "res://assets/gear/pictures/g07_wardmantle.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g08_ash_shroud",
+   "slot": "back",
+   "picture": "res://assets/gear/pictures/g08_ash_shroud.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g08_frostbite_boot",
+   "slot": "feet",
+   "picture": "res://assets/gear/pictures/g08_frostbite_boot.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g08_heater",
+   "slot": "trinket",
+   "picture": "res://assets/gear/pictures/g08_heater.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g08_ice_cleats",
+   "slot": "feet",
+   "picture": "res://assets/gear/pictures/g08_ice_cleats.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g08_liner_boot",
+   "slot": "feet",
+   "picture": "res://assets/gear/pictures/g08_liner_boot.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "g08_sun_shell",
+   "slot": "back",
+   "picture": "res://assets/gear/pictures/g08_sun_shell.png",
+   "model": "",
+   "fit": {}
+  },
+  {
+   "id": "w_korvax_axe_large",
+   "slot": "main_hand",
+   "kind": "axe",
+   "picture": "res://assets/gear/pictures/w_korvax_axe_large.png",
+   "model": "res://assets/characters/weapons/korvax_axe_large.glb",
+   "fit": {},
+   "grip": {
+    "made_for_height_m": 2.05,
+    "offset": [
+     0.0,
+     0.085,
+     0.03
+    ],
+    "rotation_right": [
+     0,
+     0,
+     -90
+    ],
+    "rotation_left": [
+     0,
+     0,
+     90
+    ],
+    "scale": 1.0,
+    "trail": {
+     "base": [
+      0,
+      0.15,
+      0
+     ],
+     "tip": [
+      0,
+      0.17,
+      0.42
+     ]
+    }
+   }
+  },
+  {
+   "id": "w_korvax_axe_medium",
+   "slot": "off_hand",
+   "kind": "axe",
+   "picture": "res://assets/gear/pictures/w_korvax_axe_medium.png",
+   "model": "res://assets/characters/weapons/korvax_axe_medium.glb",
+   "fit": {},
+   "grip": {
+    "made_for_height_m": 2.05,
+    "offset": [
+     0.0,
+     0.085,
+     0.03
+    ],
+    "rotation_right": [
+     0,
+     0,
+     -90
+    ],
+    "rotation_left": [
+     0,
+     0,
+     90
+    ],
+    "scale": 1.0,
+    "trail": {
+     "base": [
+      0,
+      0.12,
+      0
+     ],
+     "tip": [
+      0,
+      0.14,
+      0.34
+     ]
+    }
+   }
+  },
+  {
+   "id": "w_gorran_maul",
+   "slot": "main_hand",
+   "kind": "hammer",
+   "picture": "res://assets/gear/pictures/w_gorran_maul.png",
+   "model": "res://assets/characters/weapons/gorran_maul.glb",
+   "fit": {},
+   "grip": {
+    "made_for_height_m": 8.0,
+    "offset": [
+     0.0,
+     0.34,
+     0.12
+    ],
+    "rotation_right": [
+     0,
+     0,
+     -90
+    ],
+    "rotation_left": [
+     0,
+     0,
+     90
+    ],
+    "scale": 1.0,
+    "trail": {
+     "base": [
+      0,
+      2.8,
+      0
+     ],
+     "tip": [
+      0,
+      4.0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "id": "cosmic_chest",
+   "slot": "chest",
+   "picture": "res://assets/ui/icons/armour_b/cosmic_chest.png",
+   "model": "",
+   "fit": {
+    "layer": "shell",
+    "cuts": [
+     "fem",
+     "masc"
+    ],
+    "plans": [
+     "slim",
+     "heavy",
+     "tailed"
+    ],
+    "class": [
+     "warrior",
+     "guardian"
+    ],
+    "needs": [],
+    "avoids": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "armour_b",
+   "appearance": "cosmic_chest"
+  },
+  {
+   "id": "ember_gauntlet",
+   "slot": "hands",
+   "picture": "res://assets/ui/icons/armour_b/ember_gauntlet.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "class": [
+     "warrior"
+    ],
+    "needs": [],
+    "avoids": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "armour_b",
+   "appearance": "ember_gauntlet"
+  },
+  {
+   "id": "feather_mantle",
+   "slot": "back",
+   "picture": "res://assets/ui/icons/armour_b/feather_mantle.png",
+   "model": "",
+   "fit": {
+    "layer": "shell",
+    "cuts": [
+     "fem"
+    ],
+    "plans": [],
+    "class": [
+     "ranger"
+    ],
+    "needs": [],
+    "avoids": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "armour_b",
+   "appearance": "feather_mantle"
+  },
+  {
+   "id": "leaf_pauldron",
+   "slot": "shoulder",
+   "picture": "res://assets/ui/icons/armour_b/leaf_pauldron.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "class": [
+     "ranger"
+    ],
+    "needs": [],
+    "avoids": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "armour_b",
+   "appearance": "leaf_pauldron"
+  },
+  {
+   "id": "leather_bracer",
+   "slot": "wrist",
+   "picture": "res://assets/ui/icons/armour_b/leather_bracer.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "class": [
+     "warrior",
+     "ranger"
+    ],
+    "needs": [],
+    "avoids": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "armour_b",
+   "appearance": "leather_bracer"
+  },
+  {
+   "id": "star_ring",
+   "slot": "trinket",
+   "picture": "res://assets/ui/icons/armour_b/star_ring.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "class": [],
+    "needs": [],
+    "avoids": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "armour_b",
+   "appearance": "star_ring"
+  },
+  {
+   "id": "trail_boots",
+   "slot": "feet",
+   "picture": "res://assets/ui/icons/armour_b/trail_boots.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "avoids": [
+     "claws"
+    ],
+    "class": [
+     "ranger"
+    ],
+    "needs": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "armour_b",
+   "appearance": "trail_boots"
+  },
+  {
+   "id": "wanderer_sash",
+   "slot": "waist",
+   "picture": "res://assets/ui/icons/armour_b/wanderer_sash.png",
+   "model": "",
+   "fit": {
+    "layer": "shell",
+    "cuts": [
+     "fem",
+     "masc"
+    ],
+    "plans": [],
+    "class": [
+     "ranger"
+    ],
+    "needs": [],
+    "avoids": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "armour_b",
+   "appearance": "wanderer_sash"
+  },
+  {
+   "id": "winged_helm",
+   "slot": "head",
+   "picture": "res://assets/ui/icons/armour_b/winged_helm.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "avoids": [
+     "horns"
+    ],
+    "class": [
+     "guardian"
+    ],
+    "needs": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "armour_b",
+   "appearance": "winged_helm"
+  },
+  {
+   "id": "abyss_scythe",
+   "slot": "main_hand",
+   "kind": "axe",
+   "picture": "res://assets/ui/icons/boss_weapons/abyss_scythe.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_weapons",
+   "appearance": "abyss_scythe"
+  },
+  {
+   "id": "cosmic_blade",
+   "slot": "main_hand",
+   "kind": "sword",
+   "picture": "res://assets/ui/icons/boss_weapons/cosmic_blade.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_weapons",
+   "appearance": "cosmic_blade"
+  },
+  {
+   "id": "eclipse_twinblades",
+   "slot": "main_hand",
+   "kind": "sword",
+   "picture": "res://assets/ui/icons/boss_weapons/eclipse_twinblades.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_weapons",
+   "appearance": "eclipse_twinblades"
+  },
+  {
+   "id": "ember_mace",
+   "slot": "main_hand",
+   "kind": "hammer",
+   "picture": "res://assets/ui/icons/boss_weapons/ember_mace.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_weapons",
+   "appearance": "ember_mace"
+  },
+  {
+   "id": "frost_hammer",
+   "slot": "main_hand",
+   "kind": "hammer",
+   "picture": "res://assets/ui/icons/boss_weapons/frost_hammer.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_weapons",
+   "appearance": "frost_hammer"
+  },
+  {
+   "id": "magma_cleaver",
+   "slot": "main_hand",
+   "kind": "sword",
+   "picture": "res://assets/ui/icons/boss_weapons/magma_cleaver.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_weapons",
+   "appearance": "magma_cleaver"
+  },
+  {
+   "id": "storm_bow",
+   "slot": "main_hand",
+   "kind": "bow",
+   "picture": "res://assets/ui/icons/boss_weapons/storm_bow.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_weapons",
+   "appearance": "storm_bow"
+  },
+  {
+   "id": "thorn_whip",
+   "slot": "main_hand",
+   "kind": "staff",
+   "picture": "res://assets/ui/icons/boss_weapons/thorn_whip.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_weapons",
+   "appearance": "thorn_whip"
+  },
+  {
+   "id": "tide_trident",
+   "slot": "main_hand",
+   "kind": "staff",
+   "picture": "res://assets/ui/icons/boss_weapons/tide_trident.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_weapons",
+   "appearance": "tide_trident"
+  },
+  {
+   "id": "cosmic_orb",
+   "slot": "trinket",
+   "picture": "res://assets/ui/icons/boss_trinkets/cosmic_orb.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_trinkets",
+   "appearance": "cosmic_orb"
+  },
+  {
+   "id": "fang_charm",
+   "slot": "trinket",
+   "picture": "res://assets/ui/icons/boss_trinkets/fang_charm.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_trinkets",
+   "appearance": "fang_charm"
+  },
+  {
+   "id": "leaf_heart",
+   "slot": "trinket",
+   "picture": "res://assets/ui/icons/boss_trinkets/leaf_heart.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_trinkets",
+   "appearance": "leaf_heart"
+  },
+  {
+   "id": "phoenix_vial",
+   "slot": "trinket",
+   "picture": "res://assets/ui/icons/boss_trinkets/phoenix_vial.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_trinkets",
+   "appearance": "phoenix_vial"
+  },
+  {
+   "id": "scarab_medallion",
+   "slot": "trinket",
+   "picture": "res://assets/ui/icons/boss_trinkets/scarab_medallion.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_trinkets",
+   "appearance": "scarab_medallion"
+  },
+  {
+   "id": "void_crystal",
+   "slot": "trinket",
+   "picture": "res://assets/ui/icons/boss_trinkets/void_crystal.png",
+   "model": "",
+   "fit": {
+    "layer": "prop",
+    "cuts": [],
+    "plans": [],
+    "needs": [],
+    "avoids": [],
+    "class": [],
+    "exclusive_to": ""
+   },
+   "later": "3D later",
+   "loot_only": true,
+   "group": "boss_trinkets",
+   "appearance": "void_crystal"
+  }
+ ]
+}

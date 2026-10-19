@@ -1,0 +1,254 @@
+[
+  {
+    "id": "CLASS_COMBO_01",
+    "class_id": "CL01",
+    "name": "Iron Guard → Mountain Answer",
+    "abilities": [
+      "CL01_A02",
+      "CL01_A07"
+    ],
+    "contract": "A successfully blocked heavy attack records a six-second opening. The next committed Mountain Answer consumes it for the stated twenty-five-percent increase. Light hits and empty guard do not grant it.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_02",
+    "class_id": "CL01",
+    "name": "Armor Crack → Earthbreaker",
+    "abilities": [
+      "CL01_A13",
+      "CL01_A04"
+    ],
+    "contract": "Armor Crack applies its stated ten-percent armor reduction for six seconds. Earthbreaker uses the resulting actual armor value; no separate hidden combo multiplier is added.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_03",
+    "class_id": "CL01",
+    "name": "Aftershock → Earthbreaker",
+    "abilities": [
+      "CL01_A15",
+      "CL01_A04"
+    ],
+    "contract": "Aftershock primes for eight seconds. The next committed Earthbreaker consumes the prime and schedules one visible second pulse after one second, with the Aftershock coefficient. Each action pays only its own listed cost.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_04",
+    "class_id": "CL02",
+    "name": "Thread Knife → Twin Fang",
+    "abilities": [
+      "CL02_A09",
+      "CL02_A01"
+    ],
+    "contract": "Thread Knife leaves a six-second personal mark. The next committed close strike against that same target consumes it for a ten-percent coefficient increase; it does not multiply both Twin Fang strikes repeatedly.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_05",
+    "class_id": "CL02",
+    "name": "Patient Opening → Twin Fang",
+    "abilities": [
+      "CL02_A19",
+      "CL02_A01"
+    ],
+    "contract": "A dodge that avoids a real incoming attack creates the stated three-second, twenty-percent next-strike bonus. The next committed damaging technique consumes it once; empty rolls cannot prime it.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_06",
+    "class_id": "CL02",
+    "name": "Smoke Step → Quiet Breath",
+    "abilities": [
+      "CL02_A02",
+      "CL02_A10"
+    ],
+    "contract": "Smoke Step breaks ordinary targeting briefly. Quiet Breath still needs two seconds without direct focus; use movement or cover to create that interval. No extra invulnerability is inferred.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_07",
+    "class_id": "CL03",
+    "name": "Shared Barrier → Anima Barrier",
+    "abilities": [
+      "CL03_A17",
+      "CL03_A02"
+    ],
+    "contract": "Prime Shared Barrier for eight seconds, then create Anima Barrier. Extend half the newly generated shield to one eligible nearby ally, or retain the normal self barrier when no ally is selected. Do not copy an expired or overwritten shield.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_08",
+    "class_id": "CL03",
+    "name": "Frost Thread → Convergence",
+    "abilities": [
+      "CL03_A08",
+      "CL03_A05"
+    ],
+    "contract": "The three-second ordinary-target slow provides space for the two-second Convergence channel. Boss control resistance remains; the combination does not receive an unstated frost-damage multiplier.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_09",
+    "class_id": "CL03",
+    "name": "Return to Flow → Ember Lance",
+    "abilities": [
+      "CL03_A13",
+      "CL03_A03"
+    ],
+    "contract": "Complete the vulnerable one-second recovery to gain twenty-five Flow, then use the stated Ember Lance cost. Interrupted recovery grants nothing and does not consume the attack cooldown.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_10",
+    "class_id": "CL04",
+    "name": "Marked Prey → Field Shot",
+    "abilities": [
+      "CL04_A03",
+      "CL04_A01"
+    ],
+    "contract": "The mark lasts ten seconds or four committed aimed shots. Each qualified shot consumes one charge and gains the stated ten-percent damage; a missed shot still consumes its committed charge.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_11",
+    "class_id": "CL04",
+    "name": "Snare Line → Piercing Volley",
+    "abilities": [
+      "CL04_A04",
+      "CL04_A05"
+    ],
+    "contract": "Position up to three ordinary enemies in the readable line. The snare provides time, not automatic alignment. Solid cover still stops the volley and bosses retain hard-control resistance.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_12",
+    "class_id": "CL04",
+    "name": "Sidestep Line → Field Shot",
+    "abilities": [
+      "CL04_A02",
+      "CL04_A01"
+    ],
+    "contract": "After a completed sidestep, the next Field Shot started within three seconds has twenty-percent shorter windup. The shot still needs a valid target and normal recovery.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_13",
+    "class_id": "CL05",
+    "name": "Interpose → Shared Burden",
+    "abilities": [
+      "CL05_A02",
+      "CL05_A06"
+    ],
+    "contract": "Shared Burden runs for six seconds with a personal absorption reserve capped at forty percent of the Wardens maximum health. Divert the stated quarter of protected incoming damage to that reserve. When exhausted, the diversion ends; it does not become unlimited health transfer.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_14",
+    "class_id": "CL05",
+    "name": "Stalwart Reach → Interpose",
+    "abilities": [
+      "CL05_A18",
+      "CL05_A02"
+    ],
+    "contract": "Prime for eight seconds. The next eligible protection action applies to the selected target and one second valid nearby target; never create two copies on the same actor.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_15",
+    "class_id": "CL05",
+    "name": "Courage Bell → Sanctuary",
+    "abilities": [
+      "CL05_A11",
+      "CL05_A04"
+    ],
+    "contract": "Courage Bell reduces fear-like control duration by thirty percent during its five-second window. Sanctuary separately provides its ground damage reduction. Neither removes a boss-required mechanic or grants total control immunity.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_16",
+    "class_id": "CL06",
+    "name": "Root Snare → Waking Roots",
+    "abilities": [
+      "CL06_A02",
+      "CL06_A14"
+    ],
+    "contract": "Waking Roots consumes one eligible existing snare pulse for its listed damage. It does not reset or extend the hard-control duration, including against a boss.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_17",
+    "class_id": "CL06",
+    "name": "Shared Harvest → Seed of Return",
+    "abilities": [
+      "CL06_A18",
+      "CL06_A10"
+    ],
+    "contract": "Shared Harvest primes for eight seconds. Seed of Return lasts ten seconds and triggers on one hit of at least five percent maximum health; its actual heal also gives half to the caster. The triggered heal cannot prime itself, and unused seed duration does not stack.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_18",
+    "class_id": "CL06",
+    "name": "Spore Veil → Restoring Grove",
+    "abilities": [
+      "CL06_A11",
+      "CL06_A03"
+    ],
+    "contract": "Use the veils enemy ranged-attack reduction to create room for the healing patch. Each keeps its actual boundary and duration; a creature outside the veil is not debuffed merely because an ally stands in the grove.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_19",
+    "class_id": "CL07",
+    "name": "Deploy Sentry → Overdrive",
+    "abilities": [
+      "CL07_A02",
+      "CL07_A05"
+    ],
+    "contract": "Overdrive increases the active device action speed by twenty percent within its eight-second window. The class still has only one sentry; expiry and recall end that device source.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_20",
+    "class_id": "CL07",
+    "name": "Salvage Recall → Deploy Sentry",
+    "abilities": [
+      "CL07_A11",
+      "CL07_A02"
+    ],
+    "contract": "Refund half of the actual paid deployment cost multiplied by remaining lifetime divided by original lifetime, clamped from zero to half the paid cost. Repeated recall packets cannot refund twice or generate free Charge.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  },
+  {
+    "id": "CLASS_COMBO_21",
+    "class_id": "CL07",
+    "name": "Grounding Rod → Shelter Assembly",
+    "abilities": [
+      "CL07_A13",
+      "CL07_A06"
+    ],
+    "contract": "Grounding Rod reduces elemental incoming damage in its live field; Shelter Assembly supplies its real shield. Apply the common mitigation cap and spend shield absorption once per incoming event.",
+    "source": "Designer clarification of existing techniques and rough starting synergy values",
+    "test": "Compare against the same level, equipment, target and companions. Verify trigger, timeout, consumption, interruption and save/class-switch clearing."
+  }
+]

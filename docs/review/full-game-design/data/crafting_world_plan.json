@@ -1,0 +1,2080 @@
+{
+  "date": "2026-10-18",
+  "scope": "Full-game exploratory, skill-and-combat design pass, all 17 skills and every region; preserve approved story and rules",
+  "status": "Incorporated in canonical design; awaiting Tyler review, not game implementation.",
+  "audit": {
+    "items": 1145,
+    "recipes": 968,
+    "skills": 17,
+    "resource_patches": 742,
+    "invalid_recipe_references": [],
+    "recipe_dependency_cycles": [],
+    "recipes_by_skill": {
+      "SK04": 200,
+      "SK09": 10,
+      "SK02": 40,
+      "SK11": 40,
+      "SK05": 528,
+      "SK06": 60,
+      "SK15": 10,
+      "SK17": 10,
+      "SK07": 50,
+      "SK12": 10,
+      "SK14": 10
+    },
+    "recipes_by_station": {
+      "forge": 200,
+      "kiln": 40,
+      "hearth": 40,
+      "alembic": 40,
+      "bench": 508,
+      "inscription table": 60,
+      "flow workstation": 10,
+      "animal shelter": 10,
+      "lapidary wheel": 50,
+      "cultivated bed": 10
+    },
+    "category_coverage": {
+      "fish": {
+        "without_recipe": 10
+      },
+      "meal": {
+        "with_recipe": 10
+      },
+      "ore": {
+        "without_recipe": 10
+      },
+      "metal": {
+        "with_recipe": 10
+      },
+      "assembly": {
+        "with_recipe": 10
+      },
+      "rune": {
+        "with_recipe": 10
+      },
+      "gem": {
+        "with_recipe": 10
+      },
+      "timber": {
+        "without_recipe": 10
+      },
+      "fuel": {
+        "with_recipe": 10
+      },
+      "herb": {
+        "without_recipe": 10
+      },
+      "brew": {
+        "with_recipe": 10
+      },
+      "produce": {
+        "with_recipe": 10
+      },
+      "hide": {
+        "without_recipe": 10
+      },
+      "relic": {
+        "without_recipe": 10
+      },
+      "conductor": {
+        "with_recipe": 10
+      },
+      "care kit": {
+        "with_recipe": 10
+      },
+      "rough gem": {
+        "without_recipe": 10
+      },
+      "seed": {
+        "without_recipe": 10
+      },
+      "weapon": {
+        "with_recipe": 132
+      },
+      "armor": {
+        "with_recipe": 66
+      },
+      "building": {
+        "with_recipe": 240
+      },
+      "enhancement": {
+        "with_recipe": 120
+      },
+      "tool": {
+        "with_recipe": 120
+      },
+      "upgrade component": {
+        "without_recipe": 10
+      },
+      "boss claim": {
+        "without_recipe": 10
+      },
+      "trinket": {
+        "with_recipe": 10
+      },
+      "mount": {
+        "without_recipe": 8
+      },
+      "personal quest object": {
+        "without_recipe": 1
+      },
+      "living utility item": {
+        "without_recipe": 1
+      },
+      "fiber": {
+        "without_recipe": 10
+      },
+      "cloth": {
+        "with_recipe": 10
+      },
+      "leather": {
+        "with_recipe": 10
+      },
+      "special ammunition": {
+        "with_recipe": 10
+      },
+      "cosmetic certificate": {
+        "without_recipe": 17
+      }
+    },
+    "field_material_bands": {
+      "fish": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "ore": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "timber": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "herb": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hide": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "relic": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "rough gem": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "seed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "fiber": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "stone": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "clay": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "sand": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "protein": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "missing_explicit_patch_fields": {
+      "output_item_id": 0,
+      "gathering_skill": 0,
+      "minimum_skill_level": 0,
+      "tool_rule": 0,
+      "yield": 0,
+      "renewal": 0,
+      "ownership": 0,
+      "exact_transform_status": 0
+    },
+    "southern_patch_candidates": 119,
+    "active_named_nodes": 736,
+    "guaranteed_raw_sources": 130,
+    "dungeons": 16,
+    "historical_source_manifest": [
+      {
+        "name": "skills",
+        "sha256": "bda7a998ec7a6669bcb49d6fb7bd99d36b02260002cf3adcf34ef87c5ac61207"
+      },
+      {
+        "name": "items",
+        "sha256": "16f5f57841d40eb025a34dbb0ca6e91a9c4fe856e94b92fbdeadbd0750cabec9"
+      },
+      {
+        "name": "recipes",
+        "sha256": "77f0e489ccffa00d19141a3e544d6f1ae71891df3d5481dae6048ff34b60e943"
+      },
+      {
+        "name": "crafting_paths",
+        "sha256": "e493d3fb083b0e2272b245283c924dd81bea57884118efe1e080013c050b457c"
+      },
+      {
+        "name": "resource_patches",
+        "sha256": "6327b8aad16bb627dd2cc364ee5a2648c1245b569998508eb6ebbb276d7dea89"
+      },
+      {
+        "name": "surface_coverage",
+        "sha256": "3bc7b2b0c283dcc4b5e0dfd0e31cb4a5bbb1116c31999700c1df90a7fae48b12"
+      },
+      {
+        "name": "regions",
+        "sha256": "1aa32128fdb4adaa5644182dfc45b977db4db99f8a16b9965af802f772d970ff"
+      },
+      {
+        "name": "placements",
+        "sha256": "587ab96daacf59a4d1ac5e7d842dc6b267c99bb7cf18ad2f2e97a980eee75638"
+      },
+      {
+        "name": "dungeons",
+        "sha256": "6ece343c87b45256e5d2b85634315754e76ea311d74a04f9905b8c1b32f86440"
+      },
+      {
+        "name": "main_quests",
+        "sha256": "61d885d196cc309bc14c37e90923231e2400e4d03d8d73a4087300e99d9fc9aa"
+      },
+      {
+        "name": "side_quests",
+        "sha256": "08996432133278bf72110f5207b9e83c370fc2811480cf4cf8a0b257a5544e3a"
+      },
+      {
+        "name": "creatures",
+        "sha256": "1b3c6a23192e74ae6b76ae2c76df18d1ebb70d1300631247d1bd05281f3be0ba"
+      },
+      {
+        "name": "npcs",
+        "sha256": "2668d1be0d86e83e941f772bb10ff52d385018e0b32f4baef93f0cc58016c627"
+      },
+      {
+        "name": "agility_routes",
+        "sha256": "1b8e35df0682d58ed263948a875092dc61793f7e80322be8b45d85612f249a32"
+      },
+      {
+        "name": "care_jobs",
+        "sha256": "4404843695e0cb7436b5da59e7e46e59df2f3eaed38888e2d31c1528a21d92e2"
+      },
+      {
+        "name": "native_resource_names",
+        "sha256": "8457b8b81a4c604e4be088754199506b1db46b0da1db3dc057d18fa9ca002ee0"
+      }
+    ],
+    "patch_field_scope": "736 active contracts; six retired survey records remain provenance."
+  },
+  "gaps": [
+    {
+      "id": "CRAFT_GAP01",
+      "finding": "Candidate patches are not explicit named-node requirements",
+      "evidence": "736 fixed-output contracts with skill, tier, tool, yield, XP, ownership and renewal; six incompatible water markers retired with real source links.",
+      "resolution": "736 fixed-output contracts with skill, tier, tool, yield, XP, ownership and renewal; six incompatible water markers retired with real source links.",
+      "historical_evidence": "742 patches list an activity and multiple bands; no explicit per-node output/skill/tool/yield contract.",
+      "status": "design incorporated; runtime unverified"
+    },
+    {
+      "id": "CRAFT_GAP02",
+      "finding": "Forging and station identity are too shallow",
+      "evidence": "Metal weapons, formed armor and metal tools moved to Smithing/forge. Blanks, grips, plates and fittings are actual dependencies.",
+      "resolution": "Metal weapons, formed armor and metal tools moved to Smithing/forge. Blanks, grips, plates and fittings are actual dependencies.",
+      "historical_evidence": "Only 10 Smithing recipes; 638 Crafting recipes and 648 bench recipes. Sample metal swords use bench/Crafting.",
+      "status": "design incorporated; runtime unverified"
+    },
+    {
+      "id": "CRAFT_GAP03",
+      "finding": "Not every raw family has complete field-tier coverage",
+      "evidence": "130 guaranteed raw-source contracts across ten tiers, including seed heads, crystal pockets and relic commissions. Expert fishing returns to Stillwater water.",
+      "resolution": "130 guaranteed raw-source contracts across ten tiers, including seed heads, crystal pockets and relic commissions. Expert fishing returns to Stillwater water.",
+      "historical_evidence": "Fishing patch bands omit 10. Relic Recovery patches contain only 1, 9 and 10. Other acquisition routes need separate proof.",
+      "status": "design incorporated; runtime unverified"
+    },
+    {
+      "id": "CRAFT_GAP04",
+      "finding": "Buildings and food need more literal material accounting",
+      "evidence": "Native stone, clay, grit, protein and prepared parts added. Building recipes vary by use; cuisine and utility brews have exact effect contracts.",
+      "resolution": "Native stone, clay, grit, protein and prepared parts added. Building recipes vary by use; cuisine and utility brews have exact effect contracts.",
+      "historical_evidence": "Catalog has no ordinary stone/clay/sand/glass raw categories or explicit cooking-protein family; many building shapes use the same timber/metal/assembly inputs.",
+      "status": "design incorporated; runtime unverified"
+    },
+    {
+      "id": "CRAFT_GAP05",
+      "finding": "Displayed emptiness is partly an atlas problem",
+      "evidence": "Atlas reads canonical natural clusters and exact gathering/source contracts; legacy squares are never drawn as geography.",
+      "resolution": "Atlas reads canonical natural clusters and exact gathering/source contracts; legacy squares are never drawn as geography.",
+      "historical_evidence": "Resource layer defaults off and wide-zoom rendering suppresses resource markers. There are 119 southern candidates, not a confirmed empty southern world.",
+      "status": "design incorporated; runtime unverified"
+    },
+    {
+      "id": "WORLD_GAP01",
+      "finding": "Dungeon count does not prove every-zone appropriate-level coverage",
+      "evidence": "D13–D16 incorporated into dungeons, placements, rooms, edges, loot and graves. Eleven regions have appropriate local dungeon access.",
+      "resolution": "D13–D16 incorporated into dungeons, placements, rooms, edges, loot and graves. Eleven regions have appropriate local dungeon access.",
+      "historical_evidence": "Confluence and Fire Country have no assigned dungeon. R01’s D07 is 61–65; R06’s existing dungeon is 80–84.",
+      "status": "design incorporated; runtime unverified"
+    },
+    {
+      "id": "WORLD_GAP02",
+      "finding": "Creature diversity and event staging are still thin",
+      "evidence": "Eleven regional life/ecology/event contracts and finite recovery states added. Final anatomy, animation, crowd staging and observed variety remain production checks.",
+      "resolution": "Eleven regional life/ecology/event contracts and finite recovery states added. Final anatomy, animation, crowd staging and observed variety remain production checks.",
+      "historical_evidence": "25 creature definitions and broad habitat reuse do not cover a finished living bestiary and individual event scripts across eleven regions.",
+      "status": "design incorporated; runtime unverified"
+    },
+    {
+      "id": "WORLD_GAP03",
+      "finding": "Raw regional pins and newer visual envelopes are not one surveyed boundary system",
+      "evidence": "D07 southern remote approach connects by supervised transit to R06 after MQ11; D16 is optional and deeper Mother work keeps MQ16 gates. Exact terrain fit remains unverified.",
+      "resolution": "D07 southern remote approach connects by supervised transit to R06 after MQ11; D16 is optional and deeper Mother work keeps MQ16 gates. Exact terrain fit remains unverified.",
+      "historical_evidence": "Some source placements retain older regional assignments; the atlas already records the Foreign Quarter mismatch.",
+      "status": "design incorporated; runtime unverified"
+    }
+  ],
+  "skills": [
+    {
+      "skill": "SK01",
+      "name": "Fishing",
+      "existing_recipe_count": 0,
+      "chain": "Native fish schools, bait and water habitats → cleaned catch → food, oils and permitted alchemical ingredients.",
+      "revision": "Name every school and its fixed fish output, water type, minimum Fishing level, rod/bait rule and personal depletion. Include freshwater, shore, deep visitor-safe water and suitable island pools.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Catch every required fish tier through a recorded source; check fishing, cooking and trading routes without advanced swimming or flight before its unlock.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Current patch catalog covers bands 1–9, not band 10. Expert catches need a documented accessible source before high-tier food can be self-made."
+    },
+    {
+      "skill": "SK02",
+      "name": "Cooking",
+      "existing_recipe_count": 40,
+      "chain": "Fish or prepared native protein + produce + optional seasoning → meals, travel food and shared feasts.",
+      "revision": "Separate ingredient preparation and final recipes where they add useful choice. Add recovery, travel and class-support meal families within existing buff budgets; keep batch cooking and shared meals useful.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Make a meal from gathered ingredients, substitute an explicitly allowed protein, batch it, use it and verify the exact buff and shared rules.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Ten main meal recipes are a scaffold, not a complete cuisine. Tie each to real ingredients, regional kitchen life and explicit duration/stacking."
+    },
+    {
+      "skill": "SK03",
+      "name": "Mining",
+      "existing_recipe_count": 0,
+      "chain": "Native ore, quarry stone, mineral powders and rough gems → smelting, masonry, cutting and other crafts.",
+      "revision": "Give deposits fixed identities, visible geology, collection requirements and tools. Separate ore seams, ordinary building stone and special mineral extraction; higher-tier tools improve work rather than forcing impossible bootstrap loops.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Walk the gathering route and obtain every required raw input at the expected skill; verify the first better pick can be made with already obtainable resources.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Current mining patches use broad bands rather than exact named node records; ordinary stone/clay/glass inputs need explicit catalogs if the visual recipe requires them."
+    },
+    {
+      "skill": "SK04",
+      "name": "Smithing",
+      "existing_recipe_count": 200,
+      "chain": "Ore + appropriate fuel → stock/alloys → forged blanks, tool heads, metal weapons/armor and fittings.",
+      "revision": "Give forging, forming and finishing real recipes at forge/anvil capabilities. Move appropriate metal equipment work out of the universal bench; Crafting supplies grips, bindings and other purchased or self-made subparts.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Self-produce a metal weapon and armor piece, buy prepared components for another, and verify Smithing level, station, XP, stats, source chain and no circular station requirement.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Only ten recipes currently award Smithing XP, all at the forge; much metal equipment is presently a Crafting/bench recipe. That needs a classified reassignment, not simply more labels."
+    },
+    {
+      "skill": "SK05",
+      "name": "Crafting",
+      "existing_recipe_count": 528,
+      "chain": "Timber, fibers, hides, minerals and prepared metal → carpentry, textile/leather work, assembly, building and furnishings.",
+      "revision": "Keep the existing skill tile but expose carpentry, bowmaking, textile, leather, masonry, pottery/glass and assembly categories. Use appropriate station capabilities and genuine materials for the selected construction.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Build a tool, cloth garment, leather item, bow/shield, household object and structural component using their own sensible chains; verify permissions and support rules.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "638 recipes are assigned Crafting and 648 use a bench. Style variants and the same ingredient formula do not themselves establish deep manufacturing."
+    },
+    {
+      "skill": "SK06",
+      "name": "Runecraft",
+      "existing_recipe_count": 60,
+      "chain": "Permitted native mineral/ink carriers and prepared components → bounded runes, inscriptions and installed effects.",
+      "revision": "Define carriers, inks, work surfaces, unlocks, effect budgets and optional material choices. Let gathered or traded inputs support a specialist without forcing every other skill.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Trace one rune from source to installation, removal and reuse; verify one effect application, stacking rules, no duplicate socket gain and no invented soul/gateway creation.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "The current ten carrier recipes and installed rune families exist; their practical work sites, source explanations and recipe discovery need a regional pass."
+    },
+    {
+      "skill": "SK07",
+      "name": "Gemcutting",
+      "existing_recipe_count": 50,
+      "chain": "Mining byproducts or other explicit rough-gem sources → cuts/polish → settings, jewelry and socket additions.",
+      "revision": "Different cuts should offer readable choices supported by existing item budgets. Add inspectable rough sources and supply alternatives so core progression is not captive to one 20% roll.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Produce each required cut from a supported source, preview its exact result, install/swap it and verify no loss or doubled stats.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Current cut and gem families exist; rough-gem reliability, settings and actual station access need verification."
+    },
+    {
+      "skill": "SK08",
+      "name": "Woodcutting",
+      "existing_recipe_count": 0,
+      "chain": "Harvestable native growth → timber, resin/bark where defined → fuel, structural stock, handles, bows and furnishings.",
+      "revision": "Map native species and growth states to local ecology. Protect civic trees, World Tree supports and installed island structures. Add milling/joinery only where its outputs have real uses.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Recognize and harvest marked growth, process it and make a useful object while verifying protected growth cannot be felled.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Ten native timber families exist; exact species-level node binding and secondary material uses remain broad."
+    },
+    {
+      "skill": "SK09",
+      "name": "Firemaking",
+      "existing_recipe_count": 10,
+      "chain": "Suitable timber and prepared resources → kindling, charcoal, kiln fuel and controlled high-grade heat.",
+      "revision": "Give fuel a declared process compatibility and useful role in cooking, forging and kilns. Use draft/heat control as optional efficiency, with an accessible standard action.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Bootstrap ordinary fuel at supplied public facilities; test high-grade fuel without needing that same fuel to create its first usable station.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Ten fuel recipes exist; their heat capability and station dependence need explicit links to metal and building processes."
+    },
+    {
+      "skill": "SK10",
+      "name": "Foraging",
+      "existing_recipe_count": 0,
+      "chain": "Native herbs, mature fibers, seeds, dyes and resins where cataloged → alchemy, textiles, cultivation and other crafts.",
+      "revision": "Separate plant families and harvest parts; show skill requirement and renewal. Keep leaves, fibers and seeds tied to explicit outcomes instead of one plant dropping every useful category without explanation.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Collect every needed plant component, obtain seeds through a reliable route, and test correct output identity and regrowth.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Existing herb/fiber/seed sources are broad, and essential seed access should not rely exclusively on a chance drop."
+    },
+    {
+      "skill": "SK11",
+      "name": "Alchemy",
+      "existing_recipe_count": 40,
+      "chain": "Identified herbs and permitted ingredients → extracts/base carriers → healing, resistance and utility preparations.",
+      "revision": "Define preparation, solvents/containers when genuinely consumed, effects, cooldowns and buff conflicts. Keep field recipes straightforward and advanced preparation inspectable.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Brew from raw and purchased inputs, preview duration/stacking, consume once, test combat/death behavior and preserve inventory on cancellation.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Ten core brews exist. A larger useful utility set and its real inputs must be reconciled with current class buffs and the no-destructive-random-failure rule."
+    },
+    {
+      "skill": "SK12",
+      "name": "Farming",
+      "existing_recipe_count": 10,
+      "chain": "Known native seeds + suitable licensed beds and care → produce, fibers/herbs where permitted and reliable supply.",
+      "revision": "Map crops, soil/bed needs, irrigation, growth time, yield and seed replacement; connect plots to kitchens, animal care and trade. Public alternatives prevent home ownership becoming a profession gate.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Complete planting through harvest including save/reload and offline maturity; preserve the existing no-withering/no-offline-XP rules.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Ten crop recipes exist; crop diversity, field placement and seed routes need more than a recipe count."
+    },
+    {
+      "skill": "SK13",
+      "name": "Hunting",
+      "existing_recipe_count": 0,
+      "chain": "Observed legal native habitat → combat/field dressing or supported observation → hides, protein and defined parts.",
+      "revision": "Separate combat rewards from profession-gated premium field yields. Map tracks, territory, danger, tool, harvest condition and responsible repeat rules. Observation does not conjure leather.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Hunt, dress, cook and leatherwork using actual item records; ensure story rewards and ordinary combat progression never require Hunting.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Current hides are tiered, but cooking-compatible protein is not an explicit common item family in the item catalog. That is a concrete supply-chain gap."
+    },
+    {
+      "skill": "SK14",
+      "name": "Relic Recovery",
+      "existing_recipe_count": 10,
+      "chain": "Permitted survey and documented context → authorized salvage/components, restored facsimiles and protected civic finds.",
+      "revision": "Add low-to-high survey sites and explain what is commodity salvage versus protected evidence. Give skilled restoration useful workshop outputs without selling original civic archives.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Trace every required band through a source or commission; verify permissions, provenance and that a completed unique find cannot be farmed repeatedly.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Current field patches cover only bands 1, 9 and 10. Quest/reward sources may fill some gaps, but ordinary repeatable bands 2–8 are not proven by patch coverage."
+    },
+    {
+      "skill": "SK15",
+      "name": "Anima Tending",
+      "existing_recipe_count": 10,
+      "chain": "Measurements and prepared fittings → regulators, conduits and safe maintenance → useful infrastructure/field support.",
+      "revision": "Bind tools, materials, measurement tasks and safe workstations to specific sites. Add repeatable authorized maintenance while preserving the repaired state of unique story infrastructure.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Repair with self-made or traded parts, record the actual useful result, and verify repeats represent new maintenance rather than replaying the same rescue or biological cure.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Manufactured conduit recipes exist; work sites and service rewards need a region-by-region field pass."
+    },
+    {
+      "skill": "SK16",
+      "name": "Agility",
+      "existing_recipe_count": 0,
+      "chain": "Observation, practice and safe traversal → optional routes, expeditions and handling of difficult work access.",
+      "revision": "This remains a field skill, not a manufactured-item category. Place appropriate optional courses, meaningful views and recovery points; clear main routes retain public alternatives.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Test every assigned course and return at ordinary controls with accessible alternatives; no unattended jumping XP or mandatory movement upgrade for story access.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Ten authored courses exist; some zones still lack a local optional route/activity assignment."
+    },
+    {
+      "skill": "SK17",
+      "name": "Beastkeeping",
+      "existing_recipe_count": 10,
+      "chain": "Feed and crafted care equipment + observation → trust, lawful care, handling and supported domestic breeding.",
+      "revision": "Map shelter/roost/water needs, feeding, harness/saddle recipes, practice and supported animal families. Keep sapient peoples and divine creatures outside generic capture/crafting.",
+      "finding": "Ten explicit band contracts link sources/recipes, XP, public access and recovery; the skill book supplies every level.",
+      "acceptance": "Observe/care/handle a supported animal, save and return, test ownership and mount training, and ensure there is no real-world absence punishment.",
+      "status": "Incorporated; see canonical sources and skill-band contracts.",
+      "historical_finding": "Ten care kits and two breeding jobs exist; broader region-specific activities and explicit animal-care supply routes need completing."
+    }
+  ],
+  "regions": [
+    {
+      "region": "R01",
+      "name": "First Hearth Country",
+      "combat_band": [
+        1,
+        17
+      ],
+      "dominant_material_tiers": [
+        1,
+        2
+      ],
+      "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+      "current_patch_count": 81,
+      "current_patch_families": {
+        "Fishing": 14,
+        "Woodcutting": 21,
+        "Foraging": 19,
+        "Hunting": 21,
+        "Mining": 6
+      },
+      "current_dungeons": [
+        "D07",
+        "D13"
+      ],
+      "entry_band_dungeon_ids": [
+        "D13"
+      ],
+      "proposed_dungeon_ids": [],
+      "skill_focus": [
+        "Woodcutting",
+        "Foraging",
+        "Fishing",
+        "Cooking",
+        "Crafting",
+        "Farming"
+      ],
+      "adventure_hooks": [
+        "Family/home and first-town belonging",
+        "Small native-habitat discoveries and a safe garden/river circuit",
+        "Optional short dungeon after town; camp and clash order unchanged"
+      ],
+      "main_quest_ids": [
+        "MQ01",
+        "MQ02",
+        "MQ03",
+        "MQ07"
+      ],
+      "side_quest_count": 33,
+      "creature_ids": [
+        "CR001",
+        "CR021"
+      ],
+      "npcs": 44,
+      "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+      "source_ids": [
+        "SOURCE_M_FISHING_01",
+        "SOURCE_M_MINING_01",
+        "SOURCE_M_WOODCUTTING_01",
+        "SOURCE_M_FORAGING_01",
+        "SOURCE_M_HUNTING_01",
+        "SOURCE_M_RELIC_RECOVERY_01",
+        "SOURCE_RAW_GEM_01",
+        "SOURCE_SEED_01",
+        "SOURCE_MAT_01_FIBER",
+        "SOURCE_MAT_01_STONE",
+        "SOURCE_MAT_01_CLAY",
+        "SOURCE_MAT_01_SAND",
+        "SOURCE_MAT_01_PROTEIN"
+      ],
+      "event_ids": [
+        "EVENT_R01"
+      ],
+      "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+    },
+    {
+      "region": "R02",
+      "name": "Lantern Uplands",
+      "combat_band": [
+        14,
+        40
+      ],
+      "dominant_material_tiers": [
+        2,
+        3,
+        4
+      ],
+      "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+      "current_patch_count": 108,
+      "current_patch_families": {
+        "Fishing": 7,
+        "Mining": 20,
+        "Woodcutting": 27,
+        "Foraging": 27,
+        "Hunting": 27
+      },
+      "current_dungeons": [
+        "D01",
+        "D02",
+        "D03"
+      ],
+      "entry_band_dungeon_ids": [
+        "D01"
+      ],
+      "proposed_dungeon_ids": [],
+      "skill_focus": [
+        "Mining",
+        "Smithing",
+        "Firemaking",
+        "Relic Recovery",
+        "Alchemy",
+        "Agility"
+      ],
+      "adventure_hooks": [
+        "Cargo, quarry and crew history",
+        "Survey marks, ravine routes and useful depot work",
+        "Rescue urgency overrides optional gathering detours"
+      ],
+      "main_quest_ids": [
+        "MQ04",
+        "MQ05",
+        "MQ06"
+      ],
+      "side_quest_count": 5,
+      "creature_ids": [
+        "CR002",
+        "CR003",
+        "CR004",
+        "CR005",
+        "CR022"
+      ],
+      "npcs": 5,
+      "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+      "source_ids": [
+        "SOURCE_M_FISHING_02",
+        "SOURCE_M_FISHING_03",
+        "SOURCE_M_FISHING_04",
+        "SOURCE_M_MINING_02",
+        "SOURCE_M_MINING_03",
+        "SOURCE_M_MINING_04",
+        "SOURCE_M_WOODCUTTING_02",
+        "SOURCE_M_WOODCUTTING_03",
+        "SOURCE_M_WOODCUTTING_04",
+        "SOURCE_M_FORAGING_02",
+        "SOURCE_M_FORAGING_03",
+        "SOURCE_M_FORAGING_04",
+        "SOURCE_M_HUNTING_02",
+        "SOURCE_M_HUNTING_03",
+        "SOURCE_M_HUNTING_04",
+        "SOURCE_M_RELIC_RECOVERY_02",
+        "SOURCE_M_RELIC_RECOVERY_03",
+        "SOURCE_M_RELIC_RECOVERY_04",
+        "SOURCE_RAW_GEM_02",
+        "SOURCE_SEED_02",
+        "SOURCE_RAW_GEM_03",
+        "SOURCE_SEED_03",
+        "SOURCE_RAW_GEM_04",
+        "SOURCE_SEED_04",
+        "SOURCE_MAT_02_FIBER",
+        "SOURCE_MAT_03_FIBER",
+        "SOURCE_MAT_04_FIBER",
+        "SOURCE_MAT_02_STONE",
+        "SOURCE_MAT_02_CLAY",
+        "SOURCE_MAT_02_SAND",
+        "SOURCE_MAT_02_PROTEIN",
+        "SOURCE_MAT_03_STONE",
+        "SOURCE_MAT_03_CLAY",
+        "SOURCE_MAT_03_SAND",
+        "SOURCE_MAT_03_PROTEIN",
+        "SOURCE_MAT_04_STONE",
+        "SOURCE_MAT_04_CLAY",
+        "SOURCE_MAT_04_SAND",
+        "SOURCE_MAT_04_PROTEIN"
+      ],
+      "event_ids": [
+        "EVENT_R02"
+      ],
+      "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+    },
+    {
+      "region": "R03",
+      "name": "Confluence",
+      "combat_band": [
+        40,
+        45
+      ],
+      "dominant_material_tiers": [
+        4,
+        5
+      ],
+      "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+      "current_patch_count": 58,
+      "current_patch_families": {
+        "Woodcutting": 18,
+        "Foraging": 18,
+        "Hunting": 18,
+        "Fishing": 3,
+        "Mining": 1
+      },
+      "current_dungeons": [
+        "D14"
+      ],
+      "entry_band_dungeon_ids": [
+        "D14"
+      ],
+      "proposed_dungeon_ids": [],
+      "skill_focus": [
+        "Crafting",
+        "Smithing",
+        "Cooking",
+        "Farming",
+        "Anima Tending",
+        "Gemcutting"
+      ],
+      "adventure_hooks": [
+        "Trade, training and civic investigation",
+        "Waterfront/growing-ground/lookout evidence circuit",
+        "A city-outskirts dungeon and public workshop choices, not monsters in market streets"
+      ],
+      "main_quest_ids": [
+        "MQ08",
+        "MQ11",
+        "MQ15"
+      ],
+      "side_quest_count": 12,
+      "creature_ids": [
+        "CR006",
+        "CR007",
+        "CR023"
+      ],
+      "npcs": 20,
+      "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+      "source_ids": [],
+      "event_ids": [
+        "EVENT_R03"
+      ],
+      "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+    },
+    {
+      "region": "R04",
+      "name": "Stillwater Reaches",
+      "combat_band": [
+        45,
+        51
+      ],
+      "dominant_material_tiers": [
+        5,
+        6
+      ],
+      "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+      "current_patch_count": 100,
+      "current_patch_families": {
+        "Fishing": 12,
+        "Mining": 16,
+        "Woodcutting": 24,
+        "Foraging": 24,
+        "Hunting": 24
+      },
+      "current_dungeons": [
+        "D05"
+      ],
+      "entry_band_dungeon_ids": [
+        "D05"
+      ],
+      "proposed_dungeon_ids": [],
+      "skill_focus": [
+        "Fishing",
+        "Alchemy",
+        "Farming",
+        "Relic Recovery",
+        "Anima Tending",
+        "Beastkeeping"
+      ],
+      "adventure_hooks": [
+        "Surface stilt life then trusted underwater discovery",
+        "Wet/dry neighborhoods, water gardens and optional causeway depth",
+        "Visitor transport and supplied main-story work avoid swimming/profession gates"
+      ],
+      "main_quest_ids": [
+        "MQ09"
+      ],
+      "side_quest_count": 6,
+      "creature_ids": [
+        "CR008",
+        "CR009",
+        "CR024",
+        "CR025"
+      ],
+      "npcs": 5,
+      "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+      "source_ids": [
+        "SOURCE_M_FISHING_05",
+        "SOURCE_M_FISHING_06",
+        "SOURCE_M_FISHING_07",
+        "SOURCE_M_FISHING_08",
+        "SOURCE_M_FISHING_09",
+        "SOURCE_M_FISHING_10",
+        "SOURCE_M_MINING_05",
+        "SOURCE_M_WOODCUTTING_05",
+        "SOURCE_M_FORAGING_05",
+        "SOURCE_M_HUNTING_05",
+        "SOURCE_M_RELIC_RECOVERY_05",
+        "SOURCE_RAW_GEM_05",
+        "SOURCE_SEED_05",
+        "SOURCE_MAT_05_FIBER",
+        "SOURCE_MAT_05_STONE",
+        "SOURCE_MAT_05_CLAY",
+        "SOURCE_MAT_05_SAND",
+        "SOURCE_MAT_05_PROTEIN"
+      ],
+      "event_ids": [
+        "EVENT_R04"
+      ],
+      "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+    },
+    {
+      "region": "R05",
+      "name": "World Tree Canopy",
+      "combat_band": [
+        51,
+        60
+      ],
+      "dominant_material_tiers": [
+        6
+      ],
+      "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+      "current_patch_count": 62,
+      "current_patch_families": {
+        "Mining": 8,
+        "Woodcutting": 18,
+        "Foraging": 18,
+        "Hunting": 18
+      },
+      "current_dungeons": [
+        "D06"
+      ],
+      "entry_band_dungeon_ids": [
+        "D06"
+      ],
+      "proposed_dungeon_ids": [],
+      "skill_focus": [
+        "Woodcutting",
+        "Foraging",
+        "Agility",
+        "Runecraft",
+        "Anima Tending",
+        "Beastkeeping"
+      ],
+      "adventure_hooks": [
+        "Old masonry below later living branches",
+        "History, native ecology, optional canopy paths and restrained magic",
+        "Preserve World Tree reveal, installed geometry and public lifts"
+      ],
+      "main_quest_ids": [
+        "MQ10"
+      ],
+      "side_quest_count": 5,
+      "creature_ids": [
+        "CR010",
+        "CR011"
+      ],
+      "npcs": 9,
+      "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+      "source_ids": [
+        "SOURCE_M_MINING_06",
+        "SOURCE_M_WOODCUTTING_06",
+        "SOURCE_M_FORAGING_06",
+        "SOURCE_M_HUNTING_06",
+        "SOURCE_M_RELIC_RECOVERY_06",
+        "SOURCE_RAW_GEM_06",
+        "SOURCE_SEED_06",
+        "SOURCE_MAT_06_FIBER",
+        "SOURCE_MAT_06_STONE",
+        "SOURCE_MAT_06_CLAY",
+        "SOURCE_MAT_06_SAND",
+        "SOURCE_MAT_06_PROTEIN"
+      ],
+      "event_ids": [
+        "EVENT_R05"
+      ],
+      "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+    },
+    {
+      "region": "R06",
+      "name": "Foreign Quarter and Cradle",
+      "combat_band": [
+        60,
+        65
+      ],
+      "dominant_material_tiers": [
+        6,
+        7
+      ],
+      "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+      "current_patch_count": 48,
+      "current_patch_families": {
+        "Fishing": 3,
+        "Mining": 12,
+        "Woodcutting": 12,
+        "Foraging": 12,
+        "Hunting": 12
+      },
+      "current_dungeons": [
+        "D11",
+        "D16"
+      ],
+      "entry_band_dungeon_ids": [
+        "D16"
+      ],
+      "proposed_dungeon_ids": [],
+      "skill_focus": [
+        "Relic Recovery",
+        "Anima Tending",
+        "Crafting",
+        "Gemcutting",
+        "Alchemy"
+      ],
+      "adventure_hooks": [
+        "Human civic/foreign history and later Mother service",
+        "Context-rich ruins and bounded network tasks",
+        "Limited contact stays distinct from full deployment; no farming Little Sentinels"
+      ],
+      "main_quest_ids": [
+        "MQ16"
+      ],
+      "side_quest_count": 5,
+      "creature_ids": [
+        "CR012"
+      ],
+      "npcs": 5,
+      "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+      "source_ids": [],
+      "event_ids": [
+        "EVENT_R06"
+      ],
+      "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+    },
+    {
+      "region": "R07",
+      "name": "East Range Underways",
+      "combat_band": [
+        65,
+        70
+      ],
+      "dominant_material_tiers": [
+        7
+      ],
+      "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+      "current_patch_count": 69,
+      "current_patch_families": {
+        "Mining": 16,
+        "Woodcutting": 18,
+        "Foraging": 17,
+        "Hunting": 18
+      },
+      "current_dungeons": [
+        "D04",
+        "D08"
+      ],
+      "entry_band_dungeon_ids": [
+        "D04",
+        "D08"
+      ],
+      "proposed_dungeon_ids": [],
+      "skill_focus": [
+        "Mining",
+        "Smithing",
+        "Gemcutting",
+        "Firemaking",
+        "Crafting",
+        "Relic Recovery"
+      ],
+      "adventure_hooks": [
+        "Dwarven inhabited mountain and craft history",
+        "Deep extraction, engineering, domestic galleries and work routes",
+        "Optional difficult routes retain safe public access"
+      ],
+      "main_quest_ids": [
+        "MQ12"
+      ],
+      "side_quest_count": 8,
+      "creature_ids": [
+        "CR013",
+        "CR014"
+      ],
+      "npcs": 4,
+      "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+      "source_ids": [
+        "SOURCE_M_MINING_07",
+        "SOURCE_M_WOODCUTTING_07",
+        "SOURCE_M_FORAGING_07",
+        "SOURCE_M_HUNTING_07",
+        "SOURCE_M_RELIC_RECOVERY_07",
+        "SOURCE_RAW_GEM_07",
+        "SOURCE_SEED_07",
+        "SOURCE_MAT_07_FIBER",
+        "SOURCE_MAT_07_STONE",
+        "SOURCE_MAT_07_CLAY",
+        "SOURCE_MAT_07_SAND",
+        "SOURCE_MAT_07_PROTEIN"
+      ],
+      "event_ids": [
+        "EVENT_R07"
+      ],
+      "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+    },
+    {
+      "region": "R08",
+      "name": "Western Scars",
+      "combat_band": [
+        70,
+        89
+      ],
+      "dominant_material_tiers": [
+        7,
+        8,
+        9
+      ],
+      "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+      "current_patch_count": 33,
+      "current_patch_families": {
+        "Mining": 6,
+        "Woodcutting": 9,
+        "Foraging": 9,
+        "Hunting": 9,
+        "Fishing": 3
+      },
+      "current_dungeons": [
+        "D09"
+      ],
+      "entry_band_dungeon_ids": [
+        "D09"
+      ],
+      "proposed_dungeon_ids": [],
+      "skill_focus": [
+        "Hunting",
+        "Beastkeeping",
+        "Gemcutting",
+        "Agility",
+        "Crafting",
+        "Relic Recovery"
+      ],
+      "adventure_hooks": [
+        "Dragonite ridge homes and protected valley-side refuges",
+        "Sheltered workshops, safe ledge routes and native aerial ecology",
+        "Hostile dragon encounter stays separate from ordinary household travel"
+      ],
+      "main_quest_ids": [
+        "MQ13",
+        "MQ17"
+      ],
+      "side_quest_count": 7,
+      "creature_ids": [
+        "CR015",
+        "CR016"
+      ],
+      "npcs": 4,
+      "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+      "source_ids": [
+        "SOURCE_M_MINING_08",
+        "SOURCE_M_WOODCUTTING_08",
+        "SOURCE_M_FORAGING_08",
+        "SOURCE_M_HUNTING_08",
+        "SOURCE_M_RELIC_RECOVERY_08",
+        "SOURCE_RAW_GEM_08",
+        "SOURCE_SEED_08",
+        "SOURCE_MAT_08_FIBER",
+        "SOURCE_MAT_08_STONE",
+        "SOURCE_MAT_08_CLAY",
+        "SOURCE_MAT_08_SAND",
+        "SOURCE_MAT_08_PROTEIN"
+      ],
+      "event_ids": [
+        "EVENT_R08"
+      ],
+      "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+    },
+    {
+      "region": "R09",
+      "name": "Fire Country",
+      "combat_band": [
+        71,
+        96
+      ],
+      "dominant_material_tiers": [
+        8,
+        9,
+        10
+      ],
+      "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+      "current_patch_count": 48,
+      "current_patch_families": {
+        "Mining": 12,
+        "Woodcutting": 12,
+        "Foraging": 12,
+        "Hunting": 12
+      },
+      "current_dungeons": [
+        "D15"
+      ],
+      "entry_band_dungeon_ids": [
+        "D15"
+      ],
+      "proposed_dungeon_ids": [],
+      "skill_focus": [
+        "Mining",
+        "Smithing",
+        "Firemaking",
+        "Alchemy",
+        "Anima Tending",
+        "Hunting"
+      ],
+      "adventure_hooks": [
+        "Orc military force, individual choices and cared-for refuges",
+        "Heat-country resources, supply commitments and defended roads",
+        "Optional forge-region dungeon; existing demon story remains unique"
+      ],
+      "main_quest_ids": [
+        "MQ18"
+      ],
+      "side_quest_count": 5,
+      "creature_ids": [
+        "CR017",
+        "CR018"
+      ],
+      "npcs": 4,
+      "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+      "source_ids": [
+        "SOURCE_M_MINING_09",
+        "SOURCE_M_WOODCUTTING_09",
+        "SOURCE_M_FORAGING_09",
+        "SOURCE_M_HUNTING_09",
+        "SOURCE_M_RELIC_RECOVERY_09",
+        "SOURCE_RAW_GEM_09",
+        "SOURCE_SEED_09",
+        "SOURCE_MAT_09_FIBER",
+        "SOURCE_MAT_09_STONE",
+        "SOURCE_MAT_09_CLAY",
+        "SOURCE_MAT_09_SAND",
+        "SOURCE_MAT_09_PROTEIN"
+      ],
+      "event_ids": [
+        "EVENT_R09"
+      ],
+      "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+    },
+    {
+      "region": "R10",
+      "name": "Asgard Heights",
+      "combat_band": [
+        74,
+        90
+      ],
+      "dominant_material_tiers": [
+        8,
+        9
+      ],
+      "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+      "current_patch_count": 68,
+      "current_patch_families": {
+        "Mining": 16,
+        "Woodcutting": 18,
+        "Foraging": 16,
+        "Hunting": 18
+      },
+      "current_dungeons": [
+        "D10"
+      ],
+      "entry_band_dungeon_ids": [
+        "D10"
+      ],
+      "proposed_dungeon_ids": [],
+      "skill_focus": [
+        "Runecraft",
+        "Gemcutting",
+        "Crafting",
+        "Farming",
+        "Agility",
+        "Beastkeeping"
+      ],
+      "adventure_hooks": [
+        "Glamorous inhabited City of Gods with accountable civic work",
+        "Gardens, fine craft, highland routes and storm galleries",
+        "Asgard is not the first-flight unlock vendor; keep level-65 elven island chain"
+      ],
+      "main_quest_ids": [
+        "MQ14"
+      ],
+      "side_quest_count": 4,
+      "creature_ids": [
+        "CR019",
+        "CR020"
+      ],
+      "npcs": 6,
+      "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+      "source_ids": [],
+      "event_ids": [
+        "EVENT_R10"
+      ],
+      "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+    },
+    {
+      "region": "R11",
+      "name": "Broken Seal Basin",
+      "combat_band": [
+        94,
+        100
+      ],
+      "dominant_material_tiers": [
+        10
+      ],
+      "rule": "Entry/return subareas declare exact tiers. Basic supplies may exist at settlements; advanced resource nodes never scale to the individual player.",
+      "current_patch_count": 61,
+      "current_patch_families": {
+        "Mining": 15,
+        "Woodcutting": 15,
+        "Foraging": 10,
+        "Hunting": 15,
+        "Relic Recovery": 6
+      },
+      "current_dungeons": [
+        "D12"
+      ],
+      "entry_band_dungeon_ids": [
+        "D12"
+      ],
+      "proposed_dungeon_ids": [],
+      "skill_focus": [
+        "Anima Tending",
+        "Smithing",
+        "Crafting",
+        "Relic Recovery",
+        "Alchemy",
+        "Beastkeeping"
+      ],
+      "adventure_hooks": [
+        "Final operation, preparation and readable enormous combat",
+        "Safe preparation tasks, dangerous operation spaces and a later calmer return",
+        "No optional errand pauses an active emergency; postwar maintenance is new work"
+      ],
+      "main_quest_ids": [
+        "MQ19",
+        "MQ20"
+      ],
+      "side_quest_count": 3,
+      "creature_ids": [],
+      "npcs": 2,
+      "return_rule": "Later authored visits may contain higher-level explicit pockets and quests; the whole region does not automatically scale.",
+      "source_ids": [
+        "SOURCE_M_MINING_10",
+        "SOURCE_M_WOODCUTTING_10",
+        "SOURCE_M_FORAGING_10",
+        "SOURCE_M_HUNTING_10",
+        "SOURCE_M_RELIC_RECOVERY_10",
+        "SOURCE_RAW_GEM_10",
+        "SOURCE_SEED_10",
+        "SOURCE_MAT_10_FIBER",
+        "SOURCE_MAT_10_STONE",
+        "SOURCE_MAT_10_CLAY",
+        "SOURCE_MAT_10_SAND",
+        "SOURCE_MAT_10_PROTEIN"
+      ],
+      "event_ids": [
+        "EVENT_R11"
+      ],
+      "source_access_rule": "Local habitat sources where physically supported; explicit imports/return areas otherwise. No uniform per-zone checklist of identical nodes."
+    }
+  ],
+  "crafting_contract": {
+    "tiers": [
+      {
+        "tier": 1,
+        "skill_minimum": 1,
+        "skill_band": [
+          1,
+          10
+        ],
+        "rule": "Resource tier, equip requirement, rarity and upgrade tier are distinct fields. Each recipe/node has its own explicit minimum; this is the common material baseline."
+      },
+      {
+        "tier": 2,
+        "skill_minimum": 11,
+        "skill_band": [
+          11,
+          20
+        ],
+        "rule": "Resource tier, equip requirement, rarity and upgrade tier are distinct fields. Each recipe/node has its own explicit minimum; this is the common material baseline."
+      },
+      {
+        "tier": 3,
+        "skill_minimum": 21,
+        "skill_band": [
+          21,
+          30
+        ],
+        "rule": "Resource tier, equip requirement, rarity and upgrade tier are distinct fields. Each recipe/node has its own explicit minimum; this is the common material baseline."
+      },
+      {
+        "tier": 4,
+        "skill_minimum": 31,
+        "skill_band": [
+          31,
+          40
+        ],
+        "rule": "Resource tier, equip requirement, rarity and upgrade tier are distinct fields. Each recipe/node has its own explicit minimum; this is the common material baseline."
+      },
+      {
+        "tier": 5,
+        "skill_minimum": 41,
+        "skill_band": [
+          41,
+          50
+        ],
+        "rule": "Resource tier, equip requirement, rarity and upgrade tier are distinct fields. Each recipe/node has its own explicit minimum; this is the common material baseline."
+      },
+      {
+        "tier": 6,
+        "skill_minimum": 51,
+        "skill_band": [
+          51,
+          60
+        ],
+        "rule": "Resource tier, equip requirement, rarity and upgrade tier are distinct fields. Each recipe/node has its own explicit minimum; this is the common material baseline."
+      },
+      {
+        "tier": 7,
+        "skill_minimum": 61,
+        "skill_band": [
+          61,
+          70
+        ],
+        "rule": "Resource tier, equip requirement, rarity and upgrade tier are distinct fields. Each recipe/node has its own explicit minimum; this is the common material baseline."
+      },
+      {
+        "tier": 8,
+        "skill_minimum": 71,
+        "skill_band": [
+          71,
+          80
+        ],
+        "rule": "Resource tier, equip requirement, rarity and upgrade tier are distinct fields. Each recipe/node has its own explicit minimum; this is the common material baseline."
+      },
+      {
+        "tier": 9,
+        "skill_minimum": 81,
+        "skill_band": [
+          81,
+          90
+        ],
+        "rule": "Resource tier, equip requirement, rarity and upgrade tier are distinct fields. Each recipe/node has its own explicit minimum; this is the common material baseline."
+      },
+      {
+        "tier": 10,
+        "skill_minimum": 91,
+        "skill_band": [
+          91,
+          100
+        ],
+        "rule": "Resource tier, equip requirement, rarity and upgrade tier are distinct fields. Each recipe/node has its own explicit minimum; this is the common material baseline."
+      }
+    ],
+    "requirements": [
+      "Overall class/equip level governs equipment use; the relevant profession governs collecting or manufacturing. Do not disguise them as one level.",
+      "A node has a fixed named output and minimum collection skill; tool family and any power/capability requirement are explicit.",
+      "A better tool must be obtainable with the previous tool or an accessible public/merchant alternative. Default upgrades improve efficiency; no circular same-tool-to-get-own-ingredients gate.",
+      "Recipes declare primary profession/XP, required station capabilities, known-pattern source, all input/output quantities, duration, support prerequisites and exact effects.",
+      "Bought or traded prepared components do not impose the professions that made them. A self-production path lists those additional requirements separately.",
+      "Crafting retains carpentry, textiles, leather, masonry and assembly categories without new skill tiles. Smithing owns actual metal forming; hybrid parts have clear ownership.",
+      "Keep rarity, material tier, item upgrade and appearance separate. Avoid importing a hidden random quality ladder on top of existing rules.",
+      "Public first tools, family/public bench, forge, hearth and later public alternatives prevent bootstrap and housing gates.",
+      "Crafts succeed as previewed when prerequisites are met. Optional timing affects bounded efficiency, not destructive failure.",
+      "No mandatory profession specialization, repair bill, real-time daily power quota, offline crop death or destructive enhancement gamble."
+    ],
+    "recipe_schema": [
+      "id and version",
+      "output item and count",
+      "primary skill and minimum level",
+      "support requirements for the actual action",
+      "station family and capabilities",
+      "pattern unlock source",
+      "exact inputs and allowed alternatives",
+      "duration and committed XP",
+      "output effects, duration, stacking and equip requirement",
+      "cancel/queue/overflow behavior",
+      "sources for every dependency",
+      "trade/commission rules and binding"
+    ],
+    "node_schema": [
+      "output_item_id",
+      "gathering_skill",
+      "minimum_skill_level",
+      "tool_rule",
+      "yield",
+      "renewal",
+      "ownership",
+      "exact_transform_status",
+      "native node name",
+      "region and local subarea",
+      "material tier",
+      "biome/habitat constraint",
+      "secondary drops with reliable alternatives where required",
+      "visual readable state and harvest animation",
+      "safe approach and public-route exclusions",
+      "discovery visibility and persistence"
+    ],
+    "craftability": "Ordinary gear, tools, food, potions, rune/gem additions, building pieces, furnishings, care equipment and useful field supplies need a manufacturing path. Raw resources are gathered; living mounts are earned/cared for; unique story people, souls and protected original records are not generic craft outputs. Earned patterns/components can support equivalent-budget special equipment.",
+    "example": "REC_EQ_01_LONGSWORD uses a Veyrite forged blank, Thaelun shaped grip and fastening set. Inspect its crafting_paths row for the complete batched raw-material ledger; these part IDs now exist.",
+    "economy": "Keep low-tier inputs useful through limited sensible supporting ingredients, housing, consumables and commissions; avoid forcing every late craft to visit every region. Preserve existing successful-sale fee, escrow, fair personal gathering and supply alternatives. Measure no instant buy-craft-sell profit loop.",
+    "discovery": "Basic recipes are known or taught accessibly; regional trainers, recovered books, optional stories, factions and dungeon patterns provide visible additional sources. The UI says where an unknown pattern can be learned without revealing undiscovered world secrets.",
+    "transaction": "Reserve inputs for queued work; commit each completed batch once. Cancellation returns uncommitted materials. Full output uses the existing pending tray. Reconnect and retries return the same result. Commission escrow separates materials, fee, ownership and refunds.",
+    "mastery": "Keep 1–100 progression inspectable. Major material bands unlock at 1/11/21/31/41/51/61/71/81/91; intermediate levels improve useful proficiency and specific techniques. Level 100 provides a visible mastery milestone rather than an unexplained eleventh material tier."
+  },
+  "new_dungeons": [
+    {
+      "id": "D13",
+      "name": "Rootshelter Grotto",
+      "region": "R01",
+      "levels": [
+        8,
+        15
+      ],
+      "x": -1400,
+      "z": 1390,
+      "anchor": "P01",
+      "reason": "Regional appropriate-level gap closed in the authoritative dungeon catalog; terrain and gameplay validation remain required.",
+      "rooms": [
+        "Garden-edge descent: identify displaced roots and a supported public exit.",
+        "Runoff gallery: fight small native scavengers and read signs before entering their territory.",
+        "Optional keeper alcove: gather a small permitted material cache and a personal/context discovery.",
+        "Brood chamber: a larger territorial Ruvashi variant telegraphs a short rush and recovery; retreat lane stays open."
+      ],
+      "skill_options": [
+        "Foraging: identify material or use supplied guidance.",
+        "Crafting: prepare a fitting or use the caretaker’s supplied part."
+      ],
+      "boss": "Root dust rises and the head lowers for 1.8s; dash 12m along a fixed 3m lane, then recover for 2.5s. Sidestep, guard or use the outer refuge. At 65% add one juvenile every 25s, cap two; At 30% two sequential rushes separated by 1.5s. No unavoidable overlap.",
+      "reward": "Guaranteed useful level-band equipment choice and common materials; optional local pattern. No opening-story gate.",
+      "entry": "Available after first-town arrival; never inserted into the homestead/camp/Bartle sequence.",
+      "status": "incorporated",
+      "catalog_id": "D13"
+    },
+    {
+      "id": "D14",
+      "name": "The Countercurrent Vault",
+      "region": "R03",
+      "levels": [
+        40,
+        45
+      ],
+      "x": 640,
+      "z": -200,
+      "anchor": "P02",
+      "reason": "Regional appropriate-level gap closed in the authoritative dungeon catalog; terrain and gameplay validation remain required.",
+      "rooms": [
+        "Working-quay threshold: separate maintenance access from everyday cargo.",
+        "Counterweight hall: observe and cross clearly signaled machinery pressure; supplied controls work solo.",
+        "Storage side-gallery: optional recovery with a short route back.",
+        "Vent chamber: an individual territorial Zhesvara uses a visible vent tell, committed charge and exposed recovery."
+      ],
+      "skill_options": [
+        "Anima Tending: perform the bounded optional bypass.",
+        "Relic Recovery: document an authorized work record, not sell civic evidence."
+      ],
+      "boss": "Steam vents hiss for 2s with a white rim and sound cue; only one 90-degree sector erupts for 3s. Creature charges after a 1.6s shoulder tell; recover 3s after striking a guarded pillar. At 65% alternate vent and charge; At 30% add a second vent only after the first ends. A manual lever is usable by every class.",
+      "reward": "Level-appropriate gear, crafting materials and an optional machinery/furnishing pattern.",
+      "entry": "Optional from the existing waterfront; main civic investigation remains usable without clearing it.",
+      "status": "incorporated",
+      "catalog_id": "D14"
+    },
+    {
+      "id": "D15",
+      "name": "Ashbound Foundry",
+      "region": "R09",
+      "levels": [
+        89,
+        94
+      ],
+      "x": -188,
+      "z": -3098,
+      "anchor": "R09",
+      "reason": "Regional appropriate-level gap closed in the authoritative dungeon catalog; terrain and gameplay validation remain required.",
+      "rooms": [
+        "Ash store approach: clear specific hazards and preserve a visible safe return.",
+        "Cooling trench: time movement against announced releases; appropriate shelter and supplied controls are available.",
+        "Abandoned pattern room: optional forge history and a bounded material cache.",
+        "Crucible yard: a plated heat-country animal commits to a charge, exposes vulnerable joints and changes its approach as vents open."
+      ],
+      "skill_options": [
+        "Smithing: optional useful prepared part or obtain the supplied equivalent.",
+        "Firemaking: an optional draft adjustment, never a compulsory profession check."
+      ],
+      "boss": "A 2.2s glowing joint windup precedes a 120-degree slam; retreat behind the shoulder. Cooling shutters vent for 4s every 20s with 3s warning; two dry corridors remain. At 65% a charge opens a joint for 4s. At 30% cycle both patterns with at least 2s recovery, never seal both corridors. Regular damage always works; breaking a plate speeds the clear.",
+      "reward": "High-band metal/forge materials and equivalent-budget gear or a guaranteed pattern choice.",
+      "entry": "A separate optional foundry expedition with a refuge connection; no race-wide enemy labeling or interruption of the demon rescue.",
+      "status": "incorporated",
+      "catalog_id": "D15"
+    },
+    {
+      "id": "D16",
+      "name": "The Severed Service Conduit",
+      "region": "R06",
+      "levels": [
+        61,
+        65
+      ],
+      "x": 2840,
+      "z": 2100,
+      "anchor": "R06",
+      "reason": "Regional appropriate-level gap closed in the authoritative dungeon catalog; terrain and gameplay validation remain required.",
+      "rooms": [
+        "Controlled inspection threshold: establish permission and a safe exit.",
+        "Damaged service lane: mineral-armored scavengers occupy abandoned space, not Little Sentinel units.",
+        "Isolated work bay: an optional fitting task supplied by the authorized service team.",
+        "Broken collector chamber: a native channel prowler exposes its seam after a readable slam; restored local pressure opens the exit."
+      ],
+      "skill_options": [
+        "Anima Tending: bounded optional maintenance with supplied crew fallback.",
+        "Gemcutting/Relic Recovery: authorized components or context reward."
+      ],
+      "boss": "A 2s resonant pulse marks a 6m ring, then a 1s seam slam; move beyond the rim. The exposed seam lasts 3s. At 65% two inert collectors alternate warnings, never overlap across the whole floor. At 30% the beast repeats its slam after a visible 1.5s reset. Supplied isolation controls stop one collector; no Anima skill required.",
+      "reward": "Ordinary prepared components, appropriate gear and a local service pattern; no captive Sentinel farming.",
+      "entry": "Optional inspected service spur. Final entrance fit and relation to the Foreign Quarter remote approach remain review gates.",
+      "status": "incorporated",
+      "catalog_id": "D16"
+    }
+  ],
+  "feature_matrix": [
+    {
+      "area": "Identity",
+      "feature": "Race/class choice and appearance",
+      "reference": "13-Remaining-Systems-and-Content-Rules.md",
+      "status": "baseline",
+      "action": "Verify body, gear fit, appearance persistence and ordinary-player origin; owner garage/Echo remain separate."
+    },
+    {
+      "area": "Combat",
+      "feature": "Targeting, auto attack, range/facing/line of sight",
+      "reference": "39-WoW-Style-Targeting.md",
+      "status": "baseline",
+      "action": "Exercise every supported targeting mode through existing HUD."
+    },
+    {
+      "area": "Combat",
+      "feature": "Rotations, resources, guard, dodge and interrupts",
+      "reference": "04-Classes-and-Abilities.md",
+      "status": "baseline",
+      "action": "Test equal-level patterns, clear tells and recoverable mistakes with each class."
+    },
+    {
+      "area": "Combat",
+      "feature": "Buffs, auras, debuffs, healing and utility",
+      "reference": "35-Class-Builds-Buffs-and-Auras.md",
+      "status": "baseline",
+      "action": "Verify duration, stacking, cooldown, consumption and death behavior."
+    },
+    {
+      "area": "Combat",
+      "feature": "Build choices, loadouts and class switching",
+      "reference": "13-Remaining-Systems-and-Content-Rules.md",
+      "status": "baseline",
+      "action": "Keep experimentation practical and distinguish cosmetic options from combat power."
+    },
+    {
+      "area": "Combat",
+      "feature": "Practice targets and safe duels",
+      "reference": "13-Remaining-Systems-and-Content-Rules.md",
+      "status": "baseline",
+      "action": "Measure ability behavior without economy rewards or changing field history."
+    },
+    {
+      "area": "Progression",
+      "feature": "Class progression and 17 skills through 100",
+      "reference": "34-Skills-Classes-and-Crafting-to-One-Hundred.md",
+      "status": "baseline plus revision",
+      "action": "Keep equip, profession, tool and material requirements explicit; complete this skill pass."
+    },
+    {
+      "area": "Progression",
+      "feature": "Gear sources, rarity, upgrades, sockets and appearances",
+      "reference": "25-Equipment-and-Companion-Details.md",
+      "status": "baseline",
+      "action": "Crafting, quest and encounter gear remain viable within the existing stat budgets."
+    },
+    {
+      "area": "Story",
+      "feature": "Main campaign, side stories and personal relationships",
+      "reference": "08-Campaign-and-Side-Quests.md",
+      "status": "baseline",
+      "action": "Preserve approved family/Bartle/waystation outcomes; later exact scene staging remains."
+    },
+    {
+      "area": "Story",
+      "feature": "Branches, interruptions, knowledge and returns",
+      "reference": "24-Conversation-State-and-Care.md",
+      "status": "authoring gate",
+      "action": "Finish scene-specific interruption/resume lines without granting knowledge before discovery."
+    },
+    {
+      "area": "World",
+      "feature": "Regional identity, borders and settlement scale",
+      "reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+      "status": "baseline plus visual review",
+      "action": "Retain terrain layout; review new appearance, broad borders and occupied districts."
+    },
+    {
+      "area": "World",
+      "feature": "Open areas, routes, vistas and secrets",
+      "reference": "20-World-Activities-and-Pacing.md",
+      "status": "baseline plus revision",
+      "action": "Assign purposeful local exploration and maintain quiet space rather than filling every metre with combat."
+    },
+    {
+      "area": "World",
+      "feature": "Every-zone dungeons and solo access",
+      "reference": "18-Dungeon-Rooms-and-Attack-Timelines.md",
+      "status": "new gap closures proposed",
+      "action": "Add the four appropriate-band dungeon proposals and validate a local dungeon/expedition in every region."
+    },
+    {
+      "area": "World",
+      "feature": "Bosses, elites, creatures and habitat",
+      "reference": "07-Creatures-and-Companions.md",
+      "status": "needs diversity pass",
+      "action": "Current 25 definitions are not a finished living bestiary. Define nonhostile life, combat families, behavior variants and boss roles for each zone."
+    },
+    {
+      "area": "World",
+      "feature": "Optional monster hunts and component rewards",
+      "reference": "41-Combat-Challenge-and-Monster-Hunts.md",
+      "status": "baseline",
+      "action": "Keep tracking, preparation, breaks/weak points and repeat rewards optional to the main story."
+    },
+    {
+      "area": "World",
+      "feature": "Local events and visible consequences",
+      "reference": "20-World-Activities-and-Pacing.md",
+      "status": "authoring gate",
+      "action": "Define event states, triggers, outcome, participation and cooldown; never re-trap the same rescued workers."
+    },
+    {
+      "area": "World",
+      "feature": "Day/night, weather and daily life",
+      "reference": "13-Remaining-Systems-and-Content-Rules.md",
+      "status": "baseline plus visual review",
+      "action": "Weather and schedules affect ambience/work without blocking required quests behind real dates."
+    },
+    {
+      "area": "World",
+      "feature": "Underwater cities and access",
+      "reference": "47-Fishfolk-Hidden-Lake-Cities.md",
+      "status": "baseline",
+      "action": "Keep secret knowledge, safe dry visitor route, local network and return behavior."
+    },
+    {
+      "area": "World",
+      "feature": "Tree, islands and aerial/ground circulation",
+      "reference": "27-Tree-Island-Circulation-and-Feeder-Proposal.md",
+      "status": "baseline",
+      "action": "Preserve installed geometry; proposed links are not proof of walkability."
+    },
+    {
+      "area": "World",
+      "feature": "Ground mounts, fast riding and first flight",
+      "reference": "42-Riding-and-First-Flight.md",
+      "status": "baseline",
+      "action": "Retain levels 20/45/65, quest plus substantial purchase and elven island training."
+    },
+    {
+      "area": "Production",
+      "feature": "Gathering, refining and meaningful recipe chains",
+      "reference": "03-Items-Crafting-and-Economy.md",
+      "status": "revision needed",
+      "action": "Implement named material sources and appropriate processing/forging instead of a universal bench."
+    },
+    {
+      "area": "Production",
+      "feature": "Tools, stations and bootstrap access",
+      "reference": "32-Opening-Campaign-Continuity.md",
+      "status": "baseline plus revision",
+      "action": "Preserve free basic tools and public facilities; prevent same-tier tool/station circularity."
+    },
+    {
+      "area": "Production",
+      "feature": "Farms, kitchens, animal care and domestic goods",
+      "reference": "20-World-Activities-and-Pacing.md",
+      "status": "revision needed",
+      "action": "Link real supplies to crops, meals, textiles, furnishings and supported beast care."
+    },
+    {
+      "area": "Production",
+      "feature": "Recipe discovery, projects and commissions",
+      "reference": "29-Shops-and-Player-Trade.md",
+      "status": "needs explicit routing",
+      "action": "Record default/trainer/book/quest/faction sources, usable previews and safe commission transactions."
+    },
+    {
+      "area": "Economy",
+      "feature": "Currency, vendors, stock and buyback",
+      "reference": "14-Vendors-Factions-and-Services.md",
+      "status": "baseline",
+      "action": "Test spending against meaningful income and the substantial mount goals."
+    },
+    {
+      "area": "Economy",
+      "feature": "Player market, buy orders, shops and direct trade",
+      "reference": "29-Shops-and-Player-Trade.md",
+      "status": "baseline",
+      "action": "Preserve escrow, receipts and 3% successful-sale fee; test no duplication or instant resale profit."
+    },
+    {
+      "area": "Economy",
+      "feature": "Banks, bags, material storage and reward overflow",
+      "reference": "13-Remaining-Systems-and-Content-Rules.md",
+      "status": "baseline",
+      "action": "All UI routes refer to one ownership record; full bags cannot destroy earned items."
+    },
+    {
+      "area": "Social",
+      "feature": "Party, companions, credit and loot distribution",
+      "reference": "13-Remaining-Systems-and-Content-Rules.md",
+      "status": "baseline",
+      "action": "Maintain two active companions, solo crew alternatives and fair support/objective credit."
+    },
+    {
+      "area": "Social",
+      "feature": "Friends, chat, guilds and permissions",
+      "reference": "26-Travel-Services-and-Ownership.md",
+      "status": "baseline",
+      "action": "Test 100-member guild limit and separate visits, building and storage permissions."
+    },
+    {
+      "area": "Social",
+      "feature": "Housing, furnishing and guild ambitions",
+      "reference": "13-Remaining-Systems-and-Content-Rules.md",
+      "status": "baseline plus material revision",
+      "action": "Connect actual building materials and stations to permitted claims; guild halls remain planned scope."
+    },
+    {
+      "area": "Social",
+      "feature": "Emotes, photos, contests and gatherings",
+      "reference": "13-Remaining-Systems-and-Content-Rules.md",
+      "status": "baseline, details to author",
+      "action": "Give each activity entry, rules, result, reward and return; no compulsory daily calendar."
+    },
+    {
+      "area": "Collection",
+      "feature": "Appearances, mounts, titles and discoveries",
+      "reference": "13-Remaining-Systems-and-Content-Rules.md",
+      "status": "baseline",
+      "action": "Account/character boundaries and explicit sources prevent lost or duplicated progress."
+    },
+    {
+      "area": "Collection",
+      "feature": "Lore, observation and contextual recovery",
+      "reference": "16-Lore-Continuity-and-Knowledge.md",
+      "status": "baseline",
+      "action": "Reward observation while protecting records and avoiding premature central revelations."
+    },
+    {
+      "area": "Challenge",
+      "feature": "Dungeons, repeat challenges and endgame goals",
+      "reference": "09-Encounters-and-Loot.md",
+      "status": "baseline plus tuning",
+      "action": "Keep optional challenge variants, mastery, craft/trade, housing and collection useful after 100."
+    },
+    {
+      "area": "Challenge",
+      "feature": "PvP opt-in, losses and safe settlements",
+      "reference": "13-Remaining-Systems-and-Content-Rules.md",
+      "status": "baseline",
+      "action": "Never force competitive play, home raids or unconsented losses to progress the campaign."
+    },
+    {
+      "area": "Recovery",
+      "feature": "Death, graves and return routes",
+      "reference": "43-Defeat-and-World-Progression.md",
+      "status": "baseline",
+      "action": "Keep gear, physical return at 25% health, cleared buffs, continuing cooldowns and reasonable runs."
+    },
+    {
+      "area": "Interface",
+      "feature": "Existing HUD, skill book and recipe inspection",
+      "reference": "40-Existing-HUD-Data-Bindings.md",
+      "status": "baseline plus revision",
+      "action": "Fill the 12+12 HUD and existing menus with real requirements, node outputs and recipe paths."
+    },
+    {
+      "area": "Interface",
+      "feature": "Map filters, guidance and discovery",
+      "reference": "38-HUD-Menus-and-Interaction-Design.md",
+      "status": "baseline plus atlas fix",
+      "action": "Resource requirements must be visible at useful zoom; author map and player knowledge remain distinct."
+    },
+    {
+      "area": "Access",
+      "feature": "Solo, co-op and class/origin coverage",
+      "reference": "12-Engineering-and-Playtest-Acceptance.md",
+      "status": "runtime gate",
+      "action": "Do not turn party size, guild membership or profession mastery into a mandatory story gate."
+    },
+    {
+      "area": "Access",
+      "feature": "Controller, remapping, readability and reduced effects",
+      "reference": "11-Interface-Art-Audio-and-Cinematics.md",
+      "status": "baseline",
+      "action": "Test subtitles, text scaling, color-independent cues and accessibility alternatives."
+    },
+    {
+      "area": "Reliability",
+      "feature": "Saving, reconnects, atomic economy and recovery",
+      "reference": "12-Engineering-and-Playtest-Acceptance.md",
+      "status": "runtime gate",
+      "action": "Test original saves only through copies; verify no partial consumption, duplicate reward or invalid migration."
+    },
+    {
+      "area": "Production quality",
+      "feature": "Models, animation, materials, audio and effects",
+      "reference": "11-Interface-Art-Audio-and-Cinematics.md",
+      "status": "production gate",
+      "action": "Use the approved whole-world visual benchmark and gameplay-camera evidence."
+    },
+    {
+      "area": "Scope",
+      "feature": "Mandatory daily chores, paid power and repair bills",
+      "reference": "17-Launch-Scope-and-Implementation-Order.md",
+      "status": "intentionally excluded",
+      "action": "These are not missing requirements to import from MMOs; preserve the chosen no-chore/no-repair baseline."
+    },
+    {
+      "area": "Scope",
+      "feature": "Mandatory raid-size groups and seasonal power resets",
+      "reference": "17-Launch-Scope-and-Implementation-Order.md",
+      "status": "intentionally excluded",
+      "action": "Use scalable optional challenges and lasting progress rather than blocking solo story access."
+    },
+    {
+      "area": "Release",
+      "feature": "Performance, localization, provenance and moderation",
+      "reference": "12-Engineering-and-Playtest-Acceptance.md",
+      "status": "release gate",
+      "action": "Final measured and content-complete release work is separate from the first beta and this planning audit."
+    }
+  ],
+  "pacing": [
+    {
+      "stage": "Levels 1–10",
+      "purpose": "Belonging, exploration and first useful self-made items",
+      "content": "Approved opening plus optional short local outings. Teach one combat response at a time; free tools and public work make skill discovery voluntary."
+    },
+    {
+      "stage": "Levels 10–20",
+      "purpose": "First meaningful gathering/production loops and a short dungeon",
+      "content": "Local side stories, visible habitat signs, D13 proposal and the existing quarry. Save toward the existing level-20 quest-and-purchase mount."
+    },
+    {
+      "stage": "Levels 20–40",
+      "purpose": "Combine mechanics and develop attachment to the region",
+      "content": "Existing waystation rescue and depot work, medium dungeon runs, more specialized crafts and public trade. Do not turn an urgent rescue into a gathering quota."
+    },
+    {
+      "stage": "Levels 40–65",
+      "purpose": "The wider world and differentiated cultures/skills",
+      "content": "Confluence and proposed D14, Stillwater, World Tree/archive, existing dungeons and proposed early R06 expedition. Fast riding remains 45 and elven island first flight 65."
+    },
+    {
+      "stage": "Levels 65–90",
+      "purpose": "Stronger class mastery, advanced work and earned spectacular places",
+      "content": "Dwarven/Dragonite/Asgard journeys, multi-phase fights, meaningful preparation and region-specific production. Optional hunts and personal stories break up the main arc."
+    },
+    {
+      "stage": "Levels 90–100 and return",
+      "purpose": "Prepared final operation, then useful mastery and ordinary life",
+      "content": "Fire Country and proposed D15, finale and postwar maintenance, housing, collections, craft/trade and explicit challenge replays. No automatic seasonal reset or required daily grind."
+    },
+    {
+      "stage": "Session pacing targets",
+      "purpose": "Player chooses fighting, skilling or mixed exploration",
+      "content": "Design targets to measure: short 5–10-minute useful activity, 15–30-minute local outing, 20–40-minute standard dungeon and shorter introductory expedition. Aim for meaningful changes/choices every 2–4 minutes on active routes while preserving quiet stretches. These are targets, not measured playtime promises."
+    }
+  ],
+  "acceptance": [
+    "Every region has appropriate-level dungeon/expedition coverage plus a clear safe return.",
+    "Each region has several locally meaningful skill opportunities; do not copy all 17 activities into every biome. All 17 have supported world routes through 100.",
+    "Each material consumed in an ordinary self-production path has a reliable acquisition route; chance bonuses are not the only essential source.",
+    "Every ordinary crafted item category has an explicit appropriate-station path; style variants are not counted as new mechanical depth.",
+    "Each zone has nonhostile life, distinct combat behaviors, an elite/boss role, resource ecology, personal/local story and at least one noncombat discovery.",
+    "Record exact quest/event start, progress, interruption, outcome and return states; preserve unique story results.",
+    "Every node, station, entrance, safe grave and route needs actual terrain/engine fitting before being called placed.",
+    "Run three progression playtests: combat/story, skill/trade and mixed exploration; record stalls, useful output, inventory pressure and travel overhead.",
+    "Verify all seven classes and origins, solo/co-op, low-skill crew fallbacks, save/reload and economy transactions.",
+    "Review the world recap and this gap list before a build dispatch; approved opening and creature sources remain protected."
+  ],
+  "references": [
+    {
+      "title": "RuneScape skill chains",
+      "url": "https://www.runescape.com/game-guide/skills",
+      "application": "Gathering supplies manufacturing; higher skill unlocks more materials and products. Use this as the backbone, while preserving our own 17 skills and level-100 cap."
+    },
+    {
+      "title": "RuneScape Mining & Smithing",
+      "url": "https://secure.runescape.com/m=news/new-skill-levels-110-mining--smithing",
+      "application": "Primary developer progression reference for connected tools, ores and smithing. Do not import its cap, names or every requirement."
+    },
+    {
+      "title": "WoW profession choices and commissions",
+      "url": "https://news.blizzard.com/en-gb/article/23876529/dragonflight-making-it-with-professions",
+      "application": "Historical Dragonflight design reference for prepared reagents, chosen stats and commissions. Its random quality and permanent specialization are not adopted into our existing deterministic rules."
+    },
+    {
+      "title": "Dragonwilds station progression",
+      "url": "https://dragonwilds.runescape.com/news/umbral-crafting-overhaul",
+      "application": "Developer discussion of crafting-station organization. Use capability clarity and learnability, not a mandate to destroy old benches."
+    },
+    {
+      "title": "Valheim biome and station identity",
+      "url": "https://www.valheimgame.com/faq/",
+      "application": "Resource identity, refining and building connect exploration to production. Mandatory boss/biome locks are not copied onto our main story."
+    },
+    {
+      "title": "New World materials and craft choices",
+      "url": "https://www.newworld.com/en-gb/news/articles/crafting-in-new-world",
+      "application": "Developer reference for ingredients influencing chosen outcomes and meaningful gathering/refining. Use readable controlled choices within existing item budgets."
+    },
+    {
+      "title": "Guild Wars 2 event consequences",
+      "url": "https://www.guildwars2.com/en-gb/the-game/dynamic-events/",
+      "application": "Primary reference for local activity changing with outcomes and shared participation; do not claim autonomous simulation already exists here."
+    },
+    {
+      "title": "ESO exploration variety",
+      "url": "https://www.elderscrollsonline.com/en-us/newplayerguide/questing",
+      "application": "Primary reference for looking beyond main quests at exploration and dungeon/resource activities. Do not adopt universal level scaling."
+    },
+    {
+      "title": "WoW breadth and progression",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24266319",
+      "application": "Primary starter guide used as a coverage checklist for quests, professions, dungeons and social play; not a promise of an identical live-service structure."
+    },
+    {
+      "title": "Aion 2 official content presentation",
+      "url": "https://about.ncsoft.com/en/news/article/aion2-update-250530-2",
+      "application": "Primary presentation inspected for exploration, aerial/underwater scope and dungeon content. Our existing level-65 flight and mystery pacing remain."
+    }
+  ]
+}

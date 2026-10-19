@@ -1,0 +1,94 @@
+{
+  "revision": 25,
+  "state": "Working animation study, not visual acceptance",
+  "user_direction": "Single-handed animation; smaller axe/pick/fishing rod from catalogue, reskin temporarily.",
+  "summary": "Six low foliage clumps now bend down around resource working areas without moving their XZ anchors or changing canopy placement. Quiet CC0 positional wood-hit audio is timed to confirmed single-hand strikes and obeys M mute. Render-time tool attachment checks replace the old timing diagnostic.",
+  "assets": {
+    "authorship": "Adapted Quaternius CC0 catalogue copies; originals unchanged. Runtime reskin retains UV textures and normal/roughness maps. Rod staged only, not a fishing-system implementation.",
+    "tools": [
+      {
+        "family": "axe",
+        "source": "assets/catalogue/quaternius/fantasypropsmegakit/glTF/Axe_Bronze.gltf",
+        "source_dimensions_xyz": [
+          0.2944630980491638,
+          0.04601511359214783,
+          0.8269259929656982
+        ],
+        "handle_axis_source": 2,
+        "length_m": 0.65,
+        "grip_from_base_m": 0.12,
+        "triangles": 826
+      },
+      {
+        "family": "pick",
+        "source": "assets/catalogue/quaternius/fantasypropsmegakit/glTF/Pickaxe_Bronze.gltf",
+        "source_dimensions_xyz": [
+          0.8128515481948853,
+          0.13565810024738312,
+          1.197621464729309
+        ],
+        "handle_axis_source": 2,
+        "length_m": 0.75,
+        "grip_from_base_m": 0.12,
+        "triangles": 776
+      },
+      {
+        "family": "rod",
+        "source": "assets/catalogue/quaternius/cutefish/FishingRod_Lvl1.fbx",
+        "source_dimensions_xyz": [
+          0.20837348699569702,
+          0.5768750905990601,
+          6.304801940917969
+        ],
+        "handle_axis_source": 2,
+        "length_m": 1.7,
+        "grip_from_base_m": 0.16,
+        "triangles": 308
+      }
+    ]
+  },
+  "animation": "Locally duplicated UAL Sword_Attack. Hips and leg tracks replaced by Idle; left arm replaced by Idle; torso rotation reduced to 28 percent. Imported animation source untouched.",
+  "rejected": [
+    "Checkpoint 22 long procedural tools and two-handed work pose",
+    "Unmodified Sword_Attack combat lunge"
+  ],
+  "evidence": "Refreshed 41 resource/equipment/save cases, 84 fit samples per resource, actual input/payout review and both gathering encounters with six phase captures. Confirmed strike contact under 3cm in tested encounters; rendered hand attachment origin error 0m at captured phases, 14 debris bursts, 7 wood sound plays and nonzero captured work audio with M-mute verification. Full 17-target GPU walk/save, day/ambience signal and night were refreshed for the lowered foliage; subsequent wood-audio lifecycle passed the focused input/motion runs. Tree/native, deliberate camera and headless route reports retain earlier coverage. No player visual or listening acceptance.",
+  "open": [
+    "Dedicated wood/mining wind-up, wrist/finger grip and overall motion polish still need review.",
+    "Contact targets are collision surfaces, not perfect bark/ore render-triangle contact; only two actual gathering encounters were captured.",
+    "Surrounding ferns/lower-leg occlusion remain; no broad foliage clearing or canopy changes were made.",
+    "The gray character remains the licensed motion reference, not final player art.",
+    "Wood sound needs listening review; a suitable ore impact sound remains to be selected."
+  ],
+  "reference_sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=CjusZwgaOKA",
+      "use": "Official RuneScape Woodcutters Grove footage. Verified loaded frame at 151.114s used for compact tool scale only; successful action-loop viewing was not established. Earlier unbuffered seek frames are invalid timestamps."
+    },
+    {
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/20946579/patch-7-3-new-combat-animations-it-s-magic",
+      "use": "Primary animation weight/responsiveness principles; not an exact gathering clip."
+    },
+    {
+      "url": "https://docs.godotengine.org/en/stable/classes/class_skeletonmodifier3d.html",
+      "use": "Official post-AnimationMixer modifier lifecycle; verified against the installed Godot 4.7 runtime."
+    }
+  ],
+  "protection": "Main game, existing saves and original catalogue sources unchanged.",
+  "contact_method": "2.8m selection retained. Work begins only within .95m of the chest-to-target surface. Wood uses the collision-cylinder working face at 1.15m height; ore uses a physics ray to the host rock. A SkeletonModifier3D solves only the right arm after animation and sets blade/tine orientation near impact. Imported animations and off-hand remain unchanged.",
+  "loop_method": "Return section closes to exact first rotation/position/scale keys. Raw quaternion endpoint components match; interpolated angle tolerance accounts for float precision. Matching endpoint pose does not establish velocity continuity or player approval.",
+  "feedback": "24 pooled cosmetic shards; six per successful contact cycle. Quiet Kenney RPG Audio chop.ogg CC0 sound on wood only; positional playback, mild pitch variation, M mutes current and future hits. No ore audio selected. No loot/XP callbacks. Mixed signal measured; listening suitability remains unaccepted.",
+  "development_findings": [
+    "First contact correction kept the combat wrist orientation and failed with 0.71m wood / 0.51m mining target error; rejected.",
+    "A temporary PI-facing experiment made the body face away; visual inspection caught it and it was removed.",
+    "First seam tolerance used quaternion angle alone and failed at 0.00169 radians (~0.1 degree). Raw endpoint keys were then explicitly checked for equality, with a small interpolated-angle precision allowance.",
+    "The official 2016 RuneScape mining reference at 40\u201341s is a presentation slide, not a mining motion reference; do not treat those captures as inspected action footage."
+  ],
+  "attachment_measurement": "Cache the final hand transform inside SkeletonModifier3D, then compare BoneAttachment3D origin after RenderingServer.frame_post_draw at the six captured phases. This avoids sampling pre-animation poses. Origin equality is not exact finger contact or all-frame mesh acceptance.",
+  "latest_independent_check": {
+    "revision": 26,
+    "report": "evidence/gathering-approach-sweep.json",
+    "summary": "Independent impact-pose sweep checks 130 clear, fitted approaches across all 11 starter resources. No gameplay or scenery change since checkpoint 25; per-node worst positions are recorded for further polish.",
+    "coverage": "The headless sweep passed an 8cm target tolerance, with worst measured error 0.0683m. This is one impact phase, not rendered motion or every-angle player approval. Checkpoint-25 evidence remains: 41 resource/equipment cases, two rendered gathering encounters under 3cm, rendered attachment checks, real input/payouts, work sound signal/mute checks, 17-target GPU walk/save and refreshed day/night."
+  }
+}

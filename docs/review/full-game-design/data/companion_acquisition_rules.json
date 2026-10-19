@@ -1,0 +1,18 @@
+[
+  {
+    "id": "COMP_RULE_COMMON",
+    "type": "Common non-speaking helper family",
+    "eligible": "Relevant completed gathering/exploration activity after the first Beastkeeping introduction",
+    "chance_percent": 0.05,
+    "duplicate": "May recruit another ordinary helper, release it safely or keep a care record; never duplicate a named talking person.",
+    "main_gate": false
+  },
+  {
+    "id": "COMP_RULE_TALKING",
+    "type": "Talking individuals and Lilt",
+    "eligible": "Their named consent/service story",
+    "chance_percent": 100,
+    "duplicate": "Unique person; no duplicate drop",
+    "main_gate": false
+  }
+]

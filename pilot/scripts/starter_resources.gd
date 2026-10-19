@@ -1,0 +1,334 @@
+extends Node
+## Isolated, catalog-backed gathering study. Not the campaign inventory/HUD.
+var host
+var catalog: Dictionary
+var nodes: Array=[]
+var inventory={}
+var xp={"SK03":0,"SK08":0}
+var levels={"SK03":1,"SK08":1}
+var equipment: Dictionary
+var owned_tools={}
+var equipped_tools={}
+var active_tool_instance=""
+var require_release=false
+var tool_panel: PanelContainer
+var tool_selectors={}
+var migration_pending=false
+var active=""
+var progress=0.0
+var start_position=Vector3.ZERO
+var save_path="user://starter_resources.json"
+var depleted={}
+var label: Label
+var progress_bar: ProgressBar
+var message=""
+var selected={}
+var in_combat=false
+
+func setup(scene) -> void:
+	host=scene;catalog=JSON.parse_string(FileAccess.get_file_as_string("res://data/starter_resources.json"))
+	equipment=JSON.parse_string(FileAccess.get_file_as_string("res://data/gathering_equipment.json"))
+	owned_tools=equipment.loaned_instances.duplicate(true);equipped_tools=equipment.default_equipped.duplicate(true)
+	if not InputMap.has_action("use"):
+		InputMap.add_action("use");var event=InputEventKey.new();event.physical_keycode=KEY_E;InputMap.action_add_event("use",event)
+	_load_state()
+	for entry in catalog.nodes:
+		var contract=catalog.contracts[entry.item]
+		var holder=Node3D.new();holder.name=entry.id;host.world.add_child(holder)
+		var p=Vector2(entry.xz[0],entry.xz[1]);holder.position=Vector3(p.x,host.height_at(p.x,p.y),p.y)
+		var node={"id":entry.id,"item":entry.item,"contract":contract,"root":holder,"xz":p,"point":holder.position+Vector3.UP,"entry":entry}
+		if entry.item=="M_WOODCUTTING_01":_tree(node)
+		else:_ore(node)
+		nodes.append(node);_set_depleted(node,depleted.has(node.id))
+	var layer=CanvasLayer.new();layer.name="PilotGatheringStudy";add_child(layer);layer.visible=not host.capture_mode
+	label=Label.new();label.position=Vector2(22,134);label.add_theme_font_size_override("font_size",16);label.add_theme_color_override("font_shadow_color",Color.BLACK);label.add_theme_constant_override("shadow_outline_size",5);layer.add_child(label)
+	progress_bar=ProgressBar.new();progress_bar.position=Vector2(22,226);progress_bar.size=Vector2(420,12);progress_bar.show_percentage=false;progress_bar.max_value=1;progress_bar.visible=false;layer.add_child(progress_bar)
+	_tool_ui(layer)
+	# Additional nonharvest growth forms belong to the same native species.
+	for entry in [[-15,18,2,1.35],[24,36,3,1.6],[51,29,2,1.75],[65,59,3,1.4],[-18,-13,3,1.6]]:
+		var tree=load("res://assets/adapted/thaelun_young_%02d.glb"%entry[2]).instantiate()
+		host.world.add_child(tree);tree.name="ProtectedMaturingThaelun";tree.position=Vector3(entry[0],host.height_at(entry[0],entry[1])-.05,entry[1]);tree.scale=Vector3.ONE*entry[3];tree.rotation.y=float(entry[0])*.23
+		_tree_materials(tree)
+		var body=StaticBody3D.new();tree.add_child(body);var col=CollisionShape3D.new();var cylinder=CylinderShape3D.new();cylinder.height=3; cylinder.radius=.24;col.shape=cylinder;col.position.y=1.5;body.add_child(col)
+
+func _tree_materials(tree) -> void:
+	for mi in tree.find_children("*","MeshInstance3D",true,false):
+		var mat=ShaderMaterial.new()
+		if "Bark" in mi.name:
+			mat.shader=load("res://shaders/native_bark.gdshader")
+			mat.set_shader_parameter("bark_detail",load("res://assets/materials/bark_brown_02/bark_brown_02_diff_2k.jpg"))
+			mat.set_shader_parameter("bark_surface",load("res://assets/materials/bark_brown_02/bark_brown_02_arm_2k.jpg"))
+		else:
+			mat.shader=load("res://shaders/native_leaf.gdshader");mat.set_shader_parameter("leaf_colour",Color(.10,.34,.16));mat.set_shader_parameter("edge_colour",Color(.28,.48,.21));mat.set_shader_parameter("leaf_roughness",.68);mat.set_shader_parameter("vertex_tint_strength",1.0)
+		mi.material_override=mat;mi.visibility_range_end=150
+
+func _tree(node) -> void:
+	var e=node.entry;var tree=load("res://assets/adapted/thaelun_young_%02d.glb"%int(e.variant)).instantiate()
+	node.root.add_child(tree);tree.scale=Vector3.ONE*float(e.scale);tree.rotation.y=float(e.yaw);_tree_materials(tree);node.growth=tree
+	var stump=MeshInstance3D.new();var mesh=CylinderMesh.new();mesh.top_radius=.17;mesh.bottom_radius=.23;mesh.height=.28;stump.mesh=mesh;stump.position.y=.14;stump.material_override=host.wood;node.root.add_child(stump);node.stump=stump
+	var body=StaticBody3D.new();node.root.add_child(body);var col=CollisionShape3D.new();var shape=CylinderShape3D.new();shape.radius=.23;shape.height=2.3;col.shape=shape;col.position.y=1.15;body.add_child(col);node.body=body;node.collision=col
+	# Small physical marker, rather than a glowing resource outline.
+	var band=MeshInstance3D.new();var torus=TorusMesh.new();torus.inner_radius=.18;torus.outer_radius=.23;torus.rings=16;torus.ring_segments=6;band.mesh=torus;band.position.y=.85;band.material_override=host.bronze;node.root.add_child(band);node.marker=band
+
+func _ore(node) -> void:
+	var e=node.entry;var rock=load("res://assets/adapted/moss_boulder_%02d.glb"%int(e.variant)).instantiate()
+	node.root.add_child(rock);rock.position.y=-float(e.scale)*.12;rock.scale=Vector3.ONE*float(e.scale);rock.rotation.y=float(e.yaw)
+	var surfaces=[]
+	var body=StaticBody3D.new();node.root.add_child(body);node.body=body
+	for mi in rock.find_children("*","MeshInstance3D",true,false):
+		surfaces.append({"mesh":mi.mesh.generate_triangle_mesh(),"transform":node.root.global_transform.affine_inverse()*mi.global_transform})
+		var col=CollisionShape3D.new();col.shape=mi.mesh.create_convex_shape(true,true);col.transform=node.root.global_transform.affine_inverse()*mi.global_transform;body.add_child(col)
+	var seam=MeshInstance3D.new();node.root.add_child(seam);node.growth=seam
+	var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Branching ribbons conform to the actual imported rock surface, not its AABB.
+	for branch in 4:
+		for segment in 14:
+			if sin(float(branch*113+segment*27))*.5+.5<.14:continue
+			var points=[]
+			for corner in [Vector2(0,-1),Vector2(1,-1),Vector2(1,1),Vector2(0,1)]:
+				var t=(float(segment)+corner.x)/14.0;var center=_vein_point(branch,t)
+				var tangent=(_vein_point(branch,t+.002)-_vein_point(branch,t-.002)).normalized()
+				var width=.015*(.78+.30*sin(t*31.0+branch*7.0))
+				var p=(center+Vector2(-tangent.y,tangent.x)*corner.y*width)*float(e.scale)
+				var hit=_rock_hit(surfaces,p.x,p.y)
+				if hit.is_empty():points.clear();break
+				points.append(hit.position+hit.normal*.014)
+			if points.size()==4:
+				for j in [0,2,1,0,3,2]:st.set_uv(Vector2([0,0,1,1][j],points[j].length()*3));st.add_vertex(points[j])
+	# Angular inclusions sit partly proud of the fracture, giving it mineral faces
+	# rather than a continuous painted stripe. All contact follows the host mesh.
+	var mineral_rng=RandomNumberGenerator.new();mineral_rng.seed=21861+int(e.variant)
+	for i in 26:
+		var center=_vein_point(i%4,mineral_rng.randf_range(.06,.95))*float(e.scale)
+		center+=Vector2(mineral_rng.randf_range(-.045,.045),mineral_rng.randf_range(-.045,.045))
+		var contact=_rock_hit(surfaces,center.x,center.y)
+		if contact.is_empty():continue
+		var points=[];var radius=mineral_rng.randf_range(.036,.075)*float(e.scale)
+		var angle=mineral_rng.randf()*TAU
+		for corner in 5:
+			var a=angle+TAU*float(corner)/5;var offset=Vector2(cos(a),sin(a))*radius*mineral_rng.randf_range(.7,1.2)
+			var hit=_rock_hit(surfaces,center.x+offset.x,center.y+offset.y)
+			if hit.is_empty():points.clear();break
+			points.append(hit.position+hit.normal*.01)
+		if points.size()!=5:continue
+		var peak=contact.position+contact.normal*mineral_rng.randf_range(.025,.052)
+		for j in 5:
+			for vertex in [points[j],points[(j+1)%5],peak]:
+				st.set_uv(Vector2(.25 if vertex!=peak else .5,float(i)*.13));st.add_vertex(vertex)
+	st.generate_normals();seam.mesh=st.commit()
+	var material=ShaderMaterial.new();material.shader=load("res://shaders/veyrite_seam.gdshader");seam.material_override=material
+	var hit=_rock_hit(surfaces,0,0)
+	if not hit.is_empty():node.point=node.root.position+hit.position+Vector3.UP*.05
+
+func _vein_point(branch: int,t: float) -> Vector2:
+	if branch==0:return Vector2((t-.5)*1.05,sin(t*8)*.11+.025*sin(t*39))
+	var fork=.19+float(branch-1)*.24
+	var origin=_vein_point(0,fork)
+	var side=-1.0 if branch==2 else 1.0
+	return origin+Vector2(t*.32,side*t*.34+sin(t*13.0)*.025)
+
+func _rock_hit(surfaces: Array,x: float,z: float) -> Dictionary:
+	var best={};var top=-1000.0
+	for surface in surfaces:
+		var tr: Transform3D=surface.transform
+		var hit=surface.mesh.intersect_segment(tr.affine_inverse()*Vector3(x,6,z),tr.affine_inverse()*Vector3(x,-3,z))
+		if not hit.is_empty():
+			var p=tr*hit.position;var normal=(tr.basis.inverse().transposed()*hit.normal).normalized()
+			if p.y>top:best={"position":p,"normal":normal};top=p.y
+	return best
+
+func _set_depleted(node,value: bool) -> void:
+	node.growth.visible=not value
+	if node.has("stump"):
+		node.stump.visible=value;node.marker.visible=not value
+		node.collision.shape.height=.28 if value else 2.3;node.collision.position.y=.14 if value else 1.15
+
+func _tool_ui(layer: CanvasLayer) -> void:
+	var button=Button.new();button.text="Tools / profession gear";button.position=Vector2(22,248);layer.add_child(button)
+	button.pressed.connect(_toggle_tools)
+	tool_panel=PanelContainer.new();tool_panel.position=Vector2(22,290);tool_panel.custom_minimum_size=Vector2(440,0);tool_panel.visible=false;layer.add_child(tool_panel)
+	var style=StyleBoxFlat.new();style.bg_color=Color(.035,.07,.055,.97);style.content_margin_left=16;style.content_margin_right=16;style.content_margin_top=12;style.content_margin_bottom=12;style.corner_radius_top_left=7;style.corner_radius_top_right=7;style.corner_radius_bottom_left=7;style.corner_radius_bottom_right=7;tool_panel.add_theme_stylebox_override("panel",style)
+	var column=VBoxContainer.new();column.add_theme_constant_override("separation",9);tool_panel.add_child(column)
+	var title=Label.new();title.text="Profession tool belt · pilot loan equipment";column.add_child(title)
+	for family in equipment.slots:
+		var row=HBoxContainer.new();column.add_child(row)
+		var name_label=Label.new();name_label.text=equipment.slots[family].label;name_label.custom_minimum_size.x=150;row.add_child(name_label)
+		var picker=OptionButton.new();picker.custom_minimum_size.x=260;row.add_child(picker);picker.add_item("[Empty]");picker.set_item_metadata(0,"")
+		for instance in owned_tools:
+			var definition=equipment.definitions.get(owned_tools[instance],{})
+			if _family(definition)==family:
+				picker.add_item(definition.name);picker.set_item_metadata(picker.item_count-1,instance)
+		picker.item_selected.connect(_pick_tool.bind(family,picker));tool_selectors[family]=picker
+	var hint=Label.new();hint.text="The resource selects its equipped tool.\nCombat weapon and ability slots stay unchanged.\nEsc releases the mouse so you can use this panel.";column.add_child(hint)
+	var close=Button.new();close.text="Close tool belt";close.pressed.connect(_toggle_tools);column.add_child(close)
+	_refresh_tools()
+
+func _refresh_tools() -> void:
+	for family in tool_selectors:
+		var picker=tool_selectors[family];picker.select(0)
+		for i in range(1,picker.item_count):
+			if picker.get_item_metadata(i)==equipped_tools.get(family,""):picker.select(i);break
+
+func _toggle_tools() -> void:
+	tool_panel.visible=not tool_panel.visible;cancel_for_combat_or_ui()
+	if tool_panel.visible:Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+
+func _pick_tool(index: int,family: String,picker: OptionButton) -> void:
+	set_equipped_tool(family,picker.get_item_metadata(index));_refresh_tools()
+
+func _family(definition: Dictionary) -> String:
+	var parts=str(definition.get("id","")).split("_",false,2)
+	return parts[2] if parts.size()==3 else ""
+
+func _resolve_slot(family: String) -> Dictionary:
+	var instance=str(equipped_tools.get(family,""))
+	if instance.is_empty() or not owned_tools.has(instance):return {}
+	var definition=equipment.definitions.get(owned_tools[instance],{})
+	if definition.is_empty() or _family(definition)!=family:return {}
+	var skill=str(equipment.slots[family].skill) if equipment.slots.has(family) else ""
+	if int(levels.get(skill,0))<int(definition.equip_level):return {}
+	return {"instance":instance,"definition":definition,"band":int(definition.material_band)}
+
+func set_equipped_tool(family: String,instance: String) -> bool:
+	if not equipment.slots.has(family):return false
+	if not instance.is_empty():
+		if not owned_tools.has(instance):return false
+		var definition=equipment.definitions.get(owned_tools[instance],{})
+		if definition.is_empty() or _family(definition)!=family or int(levels[equipment.slots[family].skill])<int(definition.equip_level):return false
+	equipped_tools[family]=instance;cancel_for_combat_or_ui();_save_state();return true
+
+func _tool_for(node: Dictionary) -> Dictionary:
+	return _resolve_slot(node.contract.tool_rule.required_family)
+
+func _use_label() -> String:
+	var events=InputMap.action_get_events("use")
+	if events.is_empty():return "Use (unbound)"
+	var event=events[0]
+	if event is InputEventKey:
+		var code=event.physical_keycode if event.physical_keycode!=0 else event.keycode
+		var modifiers=("Ctrl+" if event.ctrl_pressed else "")+("Alt+" if event.alt_pressed else "")+("Shift+" if event.shift_pressed else "")
+		return modifiers+OS.get_keycode_string(code)
+	return event.as_text()
+
+func _save_state() -> void:
+	var destination=ProjectSettings.globalize_path(save_path)
+	if migration_pending and FileAccess.file_exists(save_path) and not FileAccess.file_exists(save_path+".schema1-backup"):
+		if DirAccess.copy_absolute(destination,destination+".schema1-backup")!=OK:message="Cannot preserve old gathering save; save deferred.";return
+	var temporary=save_path+".tmp"
+	var file=FileAccess.open(temporary,FileAccess.WRITE)
+	if not file:message="Cannot save gathering state.";return
+	file.store_string(JSON.stringify({"schema":2,"inventory":inventory,"xp":xp,"depleted":depleted,"owned_tools":owned_tools,"equipped_tools":equipped_tools},"\t"));file.close()
+	if DirAccess.rename_absolute(ProjectSettings.globalize_path(temporary),destination)==OK:migration_pending=false
+	else:message="Cannot commit gathering save; prior snapshot retained."
+
+func _load_state() -> void:
+	migration_pending=false
+	if not FileAccess.file_exists(save_path):return
+	var data=JSON.parse_string(FileAccess.get_file_as_string(save_path))
+	if data is Dictionary and int(data.get("schema",0)) in [1,2]:
+		inventory=data.get("inventory",{});xp=data.get("xp",{"SK03":0,"SK08":0});depleted=data.get("depleted",{})
+		if int(data.schema)==2:
+			owned_tools=data.get("owned_tools",{});equipped_tools=data.get("equipped_tools",{})
+		else:
+			owned_tools=equipment.loaned_instances.duplicate(true);equipped_tools=equipment.default_equipped.duplicate(true);migration_pending=true
+
+func _reset_action() -> void:
+	active="";progress=0;active_tool_instance=""
+	if host and host.player and host.player.gathering_visual:host.player.gathering_visual.stop()
+
+func cancel_for_combat_or_ui() -> void:
+	_reset_action();require_release=true
+
+func _working_surface(node: Dictionary,position: Vector3) -> Dictionary:
+	# Selection remains 2.8m; finite work requires a surface within real tool reach.
+	if node.is_empty():return {}
+	if node.item=="M_WOODCUTTING_01":
+		var normal=position-node.root.position;normal.y=0;normal=normal.normalized()
+		return {"position":node.root.position+normal*.23+Vector3.UP*1.15,"normal":normal}
+	var from=position+Vector3.UP*1.1
+	var query=PhysicsRayQueryParameters3D.create(from,node.point-Vector3.UP*.12)
+	query.exclude=[host.player.get_rid()]
+	var hit=host.world.get_world_3d().direct_space_state.intersect_ray(query)
+	return {"position":hit.position,"normal":hit.normal} if not hit.is_empty() and hit.collider==node.body else {}
+
+func _within_work_reach(surface: Dictionary,position: Vector3) -> bool:
+	return not surface.is_empty() and (position+Vector3.UP*1.1).distance_to(surface.position)<=.95
+
+func _step(node: Dictionary,held: bool,delta: float,now: float,position: Vector3,clear=true) -> bool:
+	if not held:
+		_reset_action();require_release=false;return false
+	if require_release:return false
+	if node.is_empty() or not clear or in_combat:
+		if not active.is_empty() or in_combat:require_release=true
+		_reset_action();return false
+	var c=node.contract
+	var implement=_tool_for(node)
+	if depleted.has(node.id) or position.distance_to(node.root.position)>2.8 or implement.is_empty() or int(implement.band)<int(c.tool_rule.minimum_band) or int(levels[c.gathering_skill])<int(c.minimum_skill_level):
+		if not active.is_empty():require_release=true
+		_reset_action();return false
+	var surface=_working_surface(node,position)
+	if not _within_work_reach(surface,position):
+		if not active.is_empty():require_release=true
+		_reset_action();return false
+	if active.is_empty():active=node.id;start_position=position;progress=0;active_tool_instance=implement.instance
+	if active!=node.id or active_tool_instance!=implement.instance or position.distance_to(start_position)>.3:
+		cancel_for_combat_or_ui();return false
+	progress+=delta
+	if host and host.player and host.player.gathering_visual:host.player.gathering_visual.update_work(delta,node,implement,surface)
+	var duration=float(c.seconds)*(1.0-minf(.30,maxi(0,int(implement.band)-1)*.02))
+	if progress<duration:return false
+	inventory[node.item]=int(inventory.get(node.item,0))+int(c.yield_count)
+	xp[c.gathering_skill]=int(xp.get(c.gathering_skill,0))+int(c.xp)
+	depleted[node.id]=now;_set_depleted(node,true);cancel_for_combat_or_ui();_save_state()
+	message="Collected %d %s · +%d %s XP"%[c.yield_count,catalog.names[node.item].name,c.xp,"Woodcutting" if c.gathering_skill=="SK08" else "Mining"]
+	return true
+
+func _renew(now: float,position: Vector3) -> void:
+	if in_combat:return
+	for node in nodes:
+		if depleted.has(node.id) and now-float(depleted[node.id])>=float(node.contract.renewal_seconds) and position.distance_to(node.root.position)>20:
+			depleted.erase(node.id);_set_depleted(node,false);_save_state()
+
+func _line_clear(node) -> bool:
+	var query=PhysicsRayQueryParameters3D.create(host.player.position+Vector3.UP*1.1,node.point)
+	query.exclude=[host.player.get_rid()]
+	var hit=host.world.get_world_3d().direct_space_state.intersect_ray(query)
+	return hit.is_empty() or hit.collider==node.body
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		# Reserve combat inputs; never consume, bind or change equipment with them.
+		# The main game's authoritative cast/attack pipeline must call the same cancel hook.
+		if event.physical_keycode in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_6,KEY_7,KEY_8,KEY_9,KEY_0,KEY_MINUS,KEY_EQUAL,KEY_T]:cancel_for_combat_or_ui()
+		for action in ["attack","special","skill_1","skill_2","skill_3","skill_4","skill_5","skill_6","skill_7","skill_8","skill_9","skill_10","hud_slot_11","hud_slot_12"]:
+			if InputMap.has_action(action) and event.is_action_pressed(action):cancel_for_combat_or_ui()
+
+func _process(delta: float) -> void:
+	if not host or host.capture_mode or host.verify_mode:return
+	var now=Time.get_unix_time_from_system();var position=host.player.position
+	_renew(now,position);selected={};var closest=2.8
+	for node in nodes:
+		var distance=position.distance_to(node.root.position)
+		if distance<closest and _line_clear(node):selected=node;closest=distance
+	var held=Input.is_action_pressed("use",true)
+	if tool_panel.visible or get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit:cancel_for_combat_or_ui()
+	else:_step(selected,held,delta,now,position)
+	var prompt="Approach a marked young Thaelun or exposed Veyrite seam."
+	if not selected.is_empty():
+		var c=selected.contract;prompt=catalog.names[selected.item].name
+		if depleted.has(selected.id):prompt+=" · depleted (5-minute renewal, away from site)"
+		else:
+			var implement=_tool_for(selected)
+			if implement.is_empty():prompt+=" · equip an owned %s in Tools"%c.tool_rule.required_family
+			elif int(levels[c.gathering_skill])<int(c.minimum_skill_level):prompt+=" · requires skill level %d (current %d)"%[c.minimum_skill_level,levels[c.gathering_skill]]
+			elif int(implement.band)<int(c.tool_rule.minimum_band):prompt+=" · requires tool band %d"%c.tool_rule.minimum_band
+			elif not _within_work_reach(_working_surface(selected,position),position):prompt+=" · step closer to the exposed surface"
+			else:prompt+=" · Auto: %s · hold %s: %.1f / %.1fs"%[implement.definition.name,_use_label(),progress,float(c.seconds)*(1.0-minf(.30,maxi(0,int(implement.band)-1)*.02))]
+	if require_release and held:prompt+=" · release Use before starting again"
+	progress_bar.visible=not active.is_empty()
+	if not active.is_empty() and not selected.is_empty():
+		var implement=_tool_for(selected)
+		if not implement.is_empty():progress_bar.value=progress/(float(selected.contract.seconds)*(1.0-minf(.30,maxi(0,int(implement.band)-1)*.02)))
+	var axe=_resolve_slot("AXE");var pick=_resolve_slot("PICK")
+	label.text="TOOL BELT · Woodcutting: %s · Mining: %s\n%s\nThaelun: %d · Veyrite Ore: %d  |  Woodcutting XP: %d · Mining XP: %d\n%s"%[axe.definition.name if not axe.is_empty() else "[Empty]",pick.definition.name if not pick.is_empty() else "[Empty]",prompt,inventory.get("M_WOODCUTTING_01",0),inventory.get("M_MINING_01",0),xp.SK08,xp.SK03,message]
+

@@ -1,0 +1,103 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scenes/tests/void_glass_test.gd" id="1_test"]
+[ext_resource type="Environment" path="res://look/anima_world/anime_world_environment.tres" id="2_env"]
+[ext_resource type="Script" path="res://life/day_night_controller.gd" id="3_dn"]
+[ext_resource type="Script" path="res://look/anima_toon/shader_globals_driver.gd" id="4_glob"]
+[ext_resource type="Script" path="res://look/anima_world/world_mood.gd" id="5_mood"]
+[ext_resource type="Shader" path="res://look/anima_toon/toon.gdshader" id="6_toon"]
+[ext_resource type="PackedScene" path="res://assets/flora/tree_lantern_twist_a.glb" id="7_tree"]
+[ext_resource type="PackedScene" path="res://assets/flora/rock_medium_outcrop.glb" id="8_rock"]
+[ext_resource type="Material" path="res://materials/void_glass.tres" id="9_vg"]
+[ext_resource type="Material" path="res://materials/void_glass_violet.tres" id="10_vgv"]
+[ext_resource type="Material" path="res://materials/void_glass_teal.tres" id="11_vgt"]
+[ext_resource type="Script" path="res://scripts/materials/void_pull.gd" id="12_pull"]
+
+[sub_resource type="ShaderMaterial" id="ground_mat"]
+shader = ExtResource("6_toon")
+shader_parameter/albedo = Color(0.33, 0.42, 0.34, 1)
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("ground_mat")
+size = Vector2(80, 80)
+
+[sub_resource type="CylinderMesh" id="pillar_mesh"]
+top_radius = 0.36
+bottom_radius = 0.5
+height = 4.0
+radial_segments = 6
+rings = 1
+
+[node name="VoidGlassTest" type="Node3D"]
+script = ExtResource("1_test")
+
+[node name="Sky" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Sky"]
+environment = ExtResource("2_env")
+
+[node name="Sun" type="DirectionalLight3D" parent="Sky"]
+transform = Transform3D(0.81915206, 0.4967318, -0.2867882, 0, 0.49999997, 0.86602545, 0.57357645, -0.70940655, 0.409576, 0, 0, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.25
+light_angular_distance = 0.4
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.4
+directional_shadow_blend_splits = true
+
+[node name="DayNight" type="Node" parent="Sky"]
+script = ExtResource("3_dn")
+sun_path = NodePath("../Sun")
+environment_path = NodePath("../WorldEnvironment")
+day_sun_color = Color(1, 0.95, 0.86, 1)
+day_sun_pitch = -60.0
+night_ambient = Color(0.3, 0.27, 0.56, 1)
+night_ambient_energy = 0.5
+
+[node name="ShaderGlobals" type="Node" parent="Sky"]
+script = ExtResource("4_glob")
+
+[node name="WorldMood" type="Node" parent="Sky" node_paths=PackedStringArray("night_source")]
+script = ExtResource("5_mood")
+night_source = NodePath("../DayNight")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("ground_mesh")
+
+[node name="Pillar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("pillar_mesh")
+surface_material_override/0 = ExtResource("9_vg")
+
+[node name="VoidPull" type="Node" parent="Pillar"]
+script = ExtResource("12_pull")
+
+[node name="Rock" parent="." instance=ExtResource("8_rock")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 4.2, 0, 1.6)
+
+[node name="rock_medium_outcrop_stone" parent="Rock"]
+surface_material_override/0 = ExtResource("10_vgv")
+surface_material_override/1 = ExtResource("10_vgv")
+
+[node name="VoidPull" type="Node" parent="Rock/rock_medium_outcrop_stone"]
+script = ExtResource("12_pull")
+
+[node name="Tree" parent="." instance=ExtResource("7_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -3)
+
+[node name="lantern_twist_wood" parent="Tree"]
+surface_material_override/0 = ExtResource("11_vgt")
+surface_material_override/1 = ExtResource("11_vgt")
+
+[node name="VoidPull" type="Node" parent="Tree/lantern_twist_wood"]
+script = ExtResource("12_pull")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.98, 0.2, 0, -0.2, 0.98, -1.5, 3.5, 17)
+fov = 60.0
+far = 2000.0
+current = true
+
+[node name="PlayerProbe" type="Marker3D" parent="." groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1, 17)

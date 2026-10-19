@@ -1,0 +1,102 @@
+[
+  {
+    "id": "MOUNTAIN_NOTE01",
+    "subject": "Terrain representation",
+    "note": "Inspect the actual terrain and collision before choosing a carving method. A room placed below a solid collision surface is not a usable entrance.",
+    "evidence_state": "Planned method; not newly runtime-proven",
+    "applies_to": [
+      "Dragonite mountain city",
+      "Dwarven interior city"
+    ]
+  },
+  {
+    "id": "MOUNTAIN_NOTE02",
+    "subject": "Interior construction choice",
+    "note": "Use a supported terrain opening with a closed interior shell, or a clearly documented separate authored interior when appropriate. Do not silently cut or move approved mountains.",
+    "evidence_state": "Planned method; not newly runtime-proven",
+    "applies_to": [
+      "Dragonite mountain city",
+      "Dwarven interior city"
+    ]
+  },
+  {
+    "id": "MOUNTAIN_NOTE03",
+    "subject": "Shells and thresholds",
+    "note": "Define floors, walls, ceiling, doors, camera clearance, accessible steps/lifts and collision together. Test the exterior-to-interior threshold both ways.",
+    "evidence_state": "Planned method; not newly runtime-proven",
+    "applies_to": [
+      "Dragonite mountain city",
+      "Dwarven interior city"
+    ]
+  },
+  {
+    "id": "MOUNTAIN_NOTE04",
+    "subject": "Circulation",
+    "note": "Provide visible landmarks, useful side rooms and a straightforward public return. Optional exploration branches may add depth without hiding essential doors.",
+    "evidence_state": "Planned method; not newly runtime-proven",
+    "applies_to": [
+      "Dragonite mountain city",
+      "Dwarven interior city"
+    ]
+  },
+  {
+    "id": "MOUNTAIN_NOTE05",
+    "subject": "Lighting and weather",
+    "note": "Record interior/exterior exposure, shadow/occlusion behavior, daylight openings, weather leaks and audio transitions with captures in motion.",
+    "evidence_state": "Planned method; not newly runtime-proven",
+    "applies_to": [
+      "Dragonite mountain city",
+      "Dwarven interior city"
+    ]
+  },
+  {
+    "id": "MOUNTAIN_NOTE06",
+    "subject": "Navigation and safety",
+    "note": "Test the player, both companions and required NPCs; check falls, crowding, stuck recovery, safe graves and separation from dragon flight/attack space.",
+    "evidence_state": "Planned method; not newly runtime-proven",
+    "applies_to": [
+      "Dragonite mountain city",
+      "Dwarven interior city"
+    ]
+  },
+  {
+    "id": "MOUNTAIN_NOTE07",
+    "subject": "Source and integration",
+    "note": "Record editable source, exports, import settings, wrapper scene, collision/LOD choices and content hashes; use the existing single-writer integration workflow.",
+    "evidence_state": "Planned method; not newly runtime-proven",
+    "applies_to": [
+      "Dragonite mountain city",
+      "Dwarven interior city"
+    ]
+  },
+  {
+    "id": "MOUNTAIN_NOTE08",
+    "subject": "Measured budget",
+    "note": "Capture frame time, draw calls, transparency/overdraw, actor cost and loading behavior on the actual target machine before copying a module throughout a kingdom.",
+    "evidence_state": "Planned method; not newly runtime-proven",
+    "applies_to": [
+      "Dragonite mountain city",
+      "Dwarven interior city"
+    ]
+  },
+  {
+    "id": "MOUNTAIN_NOTE09",
+    "subject": "Learning record",
+    "note": "Each pilot records the problem, intended result, actual build revision, source files, steps tried, evidence, failed assumptions, accepted fix and next reusable rule.",
+    "evidence_state": "Planned method; not newly runtime-proven",
+    "applies_to": [
+      "Dragonite mountain city",
+      "Dwarven interior city"
+    ]
+  },
+  {
+    "id": "MOUNTAIN_NOTE10",
+    "subject": "Honest reuse",
+    "note": "Only a tested result becomes a proven production lesson. These notes are planning guidance; no new mountain-interior test was run in this design pass.",
+    "evidence_state": "Planned method; not newly runtime-proven",
+    "applies_to": [
+      "Dragonite mountain city",
+      "Dwarven interior city"
+    ]
+  }
+]

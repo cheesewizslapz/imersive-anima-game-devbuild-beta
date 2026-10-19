@@ -1,0 +1,298 @@
+{
+ "about": "M map for HOLLOWMAW (map helper, Oct 11, 2026). Godot world coordinates. type = icon; tier 0 shows always, 1 when zoomed in, 2 up close. Outdoor places take their height from Terrain3D when you arrive.",
+ "region": "hollowmaw",
+ "title": "HOLLOWMAW",
+ "subtitle": "Saffron Whisper Steppe  \u00b7  the great canyon",
+ "map_image": "res://data/map/hollowmaw_map.jpg",
+ "map_px": 2048,
+ "map_size_m": 4096,
+ "map_origin_godot": [
+  -2048.0,
+  -2048.0
+ ],
+ "meters_per_pixel": 2.0,
+ "places": [
+  {
+   "id": "maws_edge_lookout",
+   "name": "Maw's Edge lookout",
+   "note": "the travel pad on the south rim",
+   "type": "pad",
+   "tier": 0,
+   "x": 40.0,
+   "z": 872.0,
+   "look": [
+    288,
+    40,
+    -178
+   ],
+   "ground_y": 731.08
+  },
+  {
+   "id": "north_rim_point",
+   "name": "North rim point",
+   "note": "back across the whole canyon",
+   "type": "view",
+   "tier": 0,
+   "x": 40.0,
+   "z": -1308.0,
+   "look": [
+    288,
+    40,
+    -178
+   ],
+   "ground_y": 797.34
+  },
+  {
+   "id": "tealshale_overlook",
+   "name": "Tealshale overlook",
+   "note": "the river 210 m straight down",
+   "type": "view",
+   "tier": 1,
+   "x": 105.4,
+   "z": 272.4,
+   "look": [
+    288,
+    40,
+    -178
+   ],
+   "ground_y": 215.24
+  },
+  {
+   "id": "ripple_beach",
+   "name": "Ripple Beach",
+   "note": "where the trail meets the river",
+   "type": "water",
+   "tier": 0,
+   "x": 51.1,
+   "z": 53.9,
+   "look": [
+    288,
+    40,
+    -178
+   ],
+   "ground_y": 1.2
+  },
+  {
+   "id": "glimmerfall_pool",
+   "name": "Glimmerfall pool",
+   "note": "facing the waterfall",
+   "type": "falls",
+   "tier": 0,
+   "x": 287.0,
+   "z": -126.9,
+   "look": [
+    288,
+    40,
+    -178
+   ],
+   "ground_y": 11.06
+  },
+  {
+   "id": "travertine_terraces",
+   "name": "Travertine terraces",
+   "note": "pools above the fall",
+   "type": "landmark",
+   "tier": 1,
+   "x": 307.0,
+   "z": -259.4,
+   "look": [
+    288,
+    40,
+    -178
+   ],
+   "ground_y": 78.56
+  },
+  {
+   "id": "lantern_butte_top",
+   "name": "Lantern Butte",
+   "note": "crystal field on the butte top",
+   "type": "landmark",
+   "tier": 1,
+   "x": 953.0,
+   "z": 488.0,
+   "look": [
+    288,
+    40,
+    -178
+   ],
+   "ground_y": 561.94
+  },
+  {
+   "id": "east_rim_edge",
+   "name": "East rim",
+   "note": "down the canyon to the lookout",
+   "type": "view",
+   "tier": 1,
+   "x": 1300.0,
+   "z": 972.0,
+   "look": [
+    288,
+    40,
+    -178
+   ],
+   "ground_y": 728.82
+  }
+ ],
+ "labels": [
+  {
+   "text": "THE HOLLOWMAW",
+   "x": 0.0,
+   "z": 1250.0,
+   "kind": "region",
+   "tier": 0,
+   "size": 1.5
+  },
+  {
+   "text": "Saffron Whisper Steppe",
+   "x": -1100.0,
+   "z": 1500.0,
+   "kind": "area",
+   "tier": 0,
+   "size": 1.0
+  },
+  {
+   "text": "Spiral Stair Trail",
+   "x": 70.0,
+   "z": 640.0,
+   "kind": "trail",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "Glimmerfall",
+   "x": 330.0,
+   "z": -170.0,
+   "kind": "feature",
+   "tier": 0,
+   "size": 0.95
+  },
+  {
+   "text": "the river",
+   "x": -900.0,
+   "z": -20.0,
+   "kind": "water",
+   "tier": 0,
+   "size": 1.0
+  },
+  {
+   "text": "North rim",
+   "x": -400.0,
+   "z": -1450.0,
+   "kind": "area",
+   "tier": 0,
+   "size": 1.0
+  },
+  {
+   "text": "Vorrel Temple",
+   "x": -873.0,
+   "z": -567.0,
+   "kind": "landmark",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "Saffrelutte",
+   "x": 779.0,
+   "z": -721.0,
+   "kind": "landmark",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "Cinderrown",
+   "x": -248.0,
+   "z": -647.0,
+   "kind": "landmark",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "Twin Lanterns",
+   "x": 586.0,
+   "z": -537.0,
+   "kind": "landmark",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "The Three Teeth",
+   "x": -757.0,
+   "z": 521.0,
+   "kind": "landmark",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "Lanternutte",
+   "x": 953.0,
+   "z": 448.0,
+   "kind": "landmark",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "Amber Throne",
+   "x": -1351.0,
+   "z": 490.0,
+   "kind": "landmark",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "Sunward Temple",
+   "x": 1713.0,
+   "z": -675.0,
+   "kind": "landmark",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "Duskward Temple",
+   "x": -1687.0,
+   "z": 536.0,
+   "kind": "landmark",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "Ninefoldutte",
+   "x": 160.0,
+   "z": 507.0,
+   "kind": "landmark",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "Glimmer Bridge",
+   "x": 309.0,
+   "z": -337.7,
+   "kind": "feature",
+   "tier": 2,
+   "size": 0.72
+  },
+  {
+   "text": "Sky Window",
+   "x": -165.0,
+   "z": 674.0,
+   "kind": "feature",
+   "tier": 2,
+   "size": 0.72
+  },
+  {
+   "text": "River Gate",
+   "x": -175.0,
+   "z": 44.0,
+   "kind": "feature",
+   "tier": 2,
+   "size": 0.72
+  },
+  {
+   "text": "Rim Eye",
+   "x": -180.0,
+   "z": -1324.0,
+   "kind": "feature",
+   "tier": 2,
+   "size": 0.72
+  }
+ ]
+}

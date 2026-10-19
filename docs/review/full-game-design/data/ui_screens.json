@@ -1,0 +1,1346 @@
+[
+  {
+    "id": "UI_roster",
+    "name": "Character roster",
+    "purpose": "Select a character, create a native inhabitant or inspect recovery snapshots.",
+    "model_ids": [
+      "UI_MODEL_Character",
+      "UI_MODEL_Appearance",
+      "UI_MODEL_SaveManifest"
+    ],
+    "controls": [
+      "Create",
+      "Continue",
+      "Rename preview",
+      "Recovery"
+    ],
+    "recovery": "No characters: create. Invalid save: offer last verified snapshot without overwriting the original.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": []
+  },
+  {
+    "id": "UI_creation",
+    "name": "Character creation",
+    "purpose": "Choose one of seven peoples and any of seven classes; rotate, zoom and compare appearance before confirming.",
+    "model_ids": [
+      "UI_MODEL_Character",
+      "UI_MODEL_Appearance"
+    ],
+    "controls": [
+      "People",
+      "Class",
+      "Face",
+      "Body",
+      "Hair",
+      "Colors",
+      "Markings",
+      "Name",
+      "Undo",
+      "Reset section",
+      "Create"
+    ],
+    "recovery": "Missing asset option is visibly unavailable. Do not substitute a default silently or change the existing personal Warrior.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_character_create"
+    ]
+  },
+  {
+    "id": "UI_hud",
+    "name": "Adventure HUD",
+    "purpose": "Fill the existing Layout A frames and action bars with character, target, focus, class XP, quest, status and companion data. Preserve installed bar capacities and player customization.",
+    "model_ids": [
+      "UI_MODEL_CombatView",
+      "UI_MODEL_TargetSelection",
+      "UI_MODEL_Loadout",
+      "UI_MODEL_HudLayout",
+      "UI_MODEL_StatusInstance",
+      "UI_MODEL_ComboWindow"
+    ],
+    "controls": [
+      "Actions",
+      "Target",
+      "Open panels",
+      "Companion commands",
+      "Status inspection"
+    ],
+    "recovery": "No selection hides target details. An obstructed or out-of-range selection remains visible with its failed-action reason. Dead/casting actions explain unavailability without hiding the bar.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_ability_activate"
+    ]
+  },
+  {
+    "id": "UI_targeting",
+    "name": "Targeting and camera settings",
+    "purpose": "Use WoW-style persistent click/Tab selection, reverse cycle, party/self selection, target-of-target and optional focus. Selection never locks the camera.",
+    "model_ids": [
+      "UI_MODEL_TargetSelection",
+      "UI_MODEL_CombatView",
+      "UI_MODEL_UiPreferences"
+    ],
+    "controls": [
+      "Select",
+      "Tab next",
+      "Shift+Tab previous",
+      "Self",
+      "Party member",
+      "Focus",
+      "Target of target",
+      "Auto-attack toggle",
+      "Nameplates",
+      "Rebind"
+    ],
+    "recovery": "No valid target produces a clear message; do not select a random nearby node or hostile. Right-mouse camera drag never attacks on release.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_target_select",
+      "UI_CMD_target_focus",
+      "UI_CMD_autoattack_toggle"
+    ]
+  },
+  {
+    "id": "UI_hud_edit",
+    "name": "HUD editor",
+    "purpose": "Move, resize, anchor and show or hide widgets while preserving the approved game UI as the visual starting point.",
+    "model_ids": [
+      "UI_MODEL_HudLayout",
+      "UI_MODEL_UiPreferences"
+    ],
+    "controls": [
+      "Drag",
+      "Scale",
+      "Anchor",
+      "Pin skill",
+      "Unpin",
+      "Undo",
+      "Reset selected",
+      "Restore layout",
+      "Save"
+    ],
+    "recovery": "Offscreen widgets move into the safe area. Escape restores last applied layout; reset needs a preview, not accidental erasure.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_hud_save"
+    ]
+  },
+  {
+    "id": "UI_character",
+    "name": "Character and equipment",
+    "purpose": "Inspect rendered appearance, class level, gear slots, derived stats and sources.",
+    "model_ids": [
+      "UI_MODEL_Character",
+      "UI_MODEL_Appearance",
+      "UI_MODEL_ItemInstance",
+      "UI_MODEL_Inventory"
+    ],
+    "controls": [
+      "Rotate",
+      "Compare",
+      "Equip",
+      "Unequip",
+      "Appearance",
+      "Inspect stat"
+    ],
+    "recovery": "An occupied or full slot explains where the displaced item will go; pending delivery prevents destruction.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_appearance_apply",
+      "UI_CMD_equip"
+    ]
+  },
+  {
+    "id": "UI_abilities",
+    "name": "Abilities and spells",
+    "purpose": "Browse learned, available-to-learn and locked techniques with rank, resource, timing, target and effects.",
+    "model_ids": [
+      "UI_MODEL_Character",
+      "UI_MODEL_Build",
+      "UI_MODEL_Loadout"
+    ],
+    "controls": [
+      "Search",
+      "Filter",
+      "Inspect",
+      "Assign slot",
+      "Unbind",
+      "Open prerequisite"
+    ],
+    "recovery": "Locked technique can be inspected and cannot be activated. Show missing level or node rather than a generic lock.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": []
+  },
+  {
+    "id": "UI_tree",
+    "name": "Class tree",
+    "purpose": "Preview point allocation and affected abilities before applying one validated build.",
+    "model_ids": [
+      "UI_MODEL_Character",
+      "UI_MODEL_Build"
+    ],
+    "controls": [
+      "Invest",
+      "Remove preview rank",
+      "Undo",
+      "Compare",
+      "Save preset",
+      "Load preset",
+      "Apply"
+    ],
+    "recovery": "Over-budget or unmet prerequisite highlights the responsible nodes. Unspent points are allowed. No invented respec price.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_tree_apply",
+      "UI_CMD_preset_save"
+    ]
+  },
+  {
+    "id": "UI_loadouts",
+    "name": "Action bars and build presets",
+    "purpose": "Fill the installed bars with learned actions and save presets independently of actual point investment; preserve twelve-slot main and second bars.",
+    "model_ids": [
+      "UI_MODEL_Build",
+      "UI_MODEL_Loadout",
+      "UI_MODEL_UiPreferences"
+    ],
+    "controls": [
+      "Assign",
+      "Move",
+      "Swap",
+      "Clear",
+      "Rename",
+      "Copy",
+      "Apply preset"
+    ],
+    "recovery": "Loading a preset reports missing techniques and leaves those slots empty. It never spends points without explicit build application.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_loadout_apply"
+    ]
+  },
+  {
+    "id": "UI_skills",
+    "name": "Skills panel",
+    "purpose": "One prominent class block and seventeen skill tiles open exact level progression and requirements.",
+    "model_ids": [
+      "UI_MODEL_Character",
+      "UI_MODEL_SkillProgress",
+      "UI_MODEL_HudLayout"
+    ],
+    "controls": [
+      "Open tile",
+      "Pin XP",
+      "Search unlock",
+      "Track activity"
+    ],
+    "recovery": "Level one still shows future unlocks. Never add Attack, Strength, Melee, Ranged or Magic progression tiles.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": []
+  },
+  {
+    "id": "UI_skill_detail",
+    "name": "Skill detail and level book",
+    "purpose": "View all hundred levels, useful actions, recipes, tools, requirements and known material sources.",
+    "model_ids": [
+      "UI_MODEL_SkillProgress",
+      "UI_MODEL_MapKnowledge"
+    ],
+    "controls": [
+      "Level filter",
+      "Search",
+      "Expand recipe",
+      "Inspect ingredient",
+      "Pin tracker",
+      "Pin materials"
+    ],
+    "recovery": "No new named unlock at a level is described as continued proficiency; do not invent a reward to fill the row.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": []
+  },
+  {
+    "id": "UI_status",
+    "name": "Buffs auras and combo windows",
+    "purpose": "Inspect active effects with source, magnitude, duration and whether the next eligible action consumes them.",
+    "model_ids": [
+      "UI_MODEL_CombatView",
+      "UI_MODEL_StatusInstance",
+      "UI_MODEL_ComboWindow"
+    ],
+    "controls": [
+      "Inspect effect",
+      "Select aura",
+      "Cancel own aura",
+      "Pin tooltip"
+    ],
+    "recovery": "Expired or consumed combo disappears on acknowledgement. Pending animation does not create a second charge or hidden bonus.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_aura_select"
+    ]
+  },
+  {
+    "id": "UI_inventory",
+    "name": "Inventory and storage",
+    "purpose": "Filter equipment, materials, quest items and appearances without changing underlying ownership.",
+    "model_ids": [
+      "UI_MODEL_Inventory",
+      "UI_MODEL_ItemInstance"
+    ],
+    "controls": [
+      "Search",
+      "Sort",
+      "Split",
+      "Move",
+      "Equip",
+      "Compare",
+      "Inspect",
+      "Open pending rewards"
+    ],
+    "recovery": "Insufficient space, locked trade reservations and protected quest objects each have distinct explanations.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_item_move"
+    ]
+  },
+  {
+    "id": "UI_enhance",
+    "name": "Gems runes and decorations",
+    "purpose": "Preview functional additions and final stats, then freely interchange them with removed additions intact.",
+    "model_ids": [
+      "UI_MODEL_ItemInstance",
+      "UI_MODEL_Inventory"
+    ],
+    "controls": [
+      "Select slot",
+      "Select addition",
+      "Compare",
+      "Swap",
+      "Remove",
+      "Undo preview"
+    ],
+    "recovery": "No station requirement, swap fee, cooldown or destruction. Incompatible slot explains allowed types; full return storage uses pending delivery.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_enhancement_swap"
+    ]
+  },
+  {
+    "id": "UI_craft",
+    "name": "Crafting and processing",
+    "purpose": "Inspect exact recipe, all inputs and skills, station alternatives, output, time, XP and quantity.",
+    "model_ids": [
+      "UI_MODEL_SkillProgress",
+      "UI_MODEL_Inventory",
+      "UI_MODEL_CraftJob"
+    ],
+    "controls": [
+      "Search",
+      "Filter",
+      "Expand inputs",
+      "Choose quantity",
+      "Preview",
+      "Queue",
+      "Cancel"
+    ],
+    "recovery": "Unavailable station links a known public alternative. Missing resources can be bought or commissioned; main quests do not require every profession.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_craft_queue",
+      "UI_CMD_craft_commit",
+      "UI_CMD_craft_cancel"
+    ]
+  },
+  {
+    "id": "UI_forge",
+    "name": "Creation workshop",
+    "purpose": "Describe a desired item, map it to authored parts, preview permitted shapes and effects, then craft valid catalog output.",
+    "model_ids": [
+      "UI_MODEL_Appearance",
+      "UI_MODEL_Inventory",
+      "UI_MODEL_CraftJob"
+    ],
+    "controls": [
+      "Describe",
+      "Choose parts",
+      "Material",
+      "Color",
+      "Rotate preview",
+      "Validate",
+      "Craft",
+      "Save creation"
+    ],
+    "recovery": "Unsupported request offers nearest authored options. Text never grants arbitrary power, free materials or unknown recipes.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_creation_validate"
+    ]
+  },
+  {
+    "id": "UI_quests",
+    "name": "Quest journal and witness ledger",
+    "purpose": "Review main chapters, personal adventures, local work, discoveries, known evidence and completed outcomes.",
+    "model_ids": [
+      "UI_MODEL_QuestProgress",
+      "UI_MODEL_JournalContact"
+    ],
+    "controls": [
+      "Filter",
+      "Track",
+      "Recap",
+      "Inspect witness",
+      "Navigate known site",
+      "Replay summary"
+    ],
+    "recovery": "Essential clues stay on the main path. Unknown causes remain questions, and rumors never become confirmed facts by UI wording.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_quest_track",
+      "UI_CMD_quest_commit"
+    ]
+  },
+  {
+    "id": "UI_map",
+    "name": "World and local map",
+    "purpose": "Use known routes and optional story, services, resources, housing and discovery layers.",
+    "model_ids": [
+      "UI_MODEL_MapKnowledge",
+      "UI_MODEL_QuestProgress",
+      "UI_MODEL_TravelOwnership"
+    ],
+    "controls": [
+      "Pan",
+      "Zoom",
+      "Layer",
+      "Pin",
+      "Share selected pin",
+      "Remove",
+      "Inspect travel"
+    ],
+    "recovery": "Unvisited areas retain uncertainty. Fog, minimap, world preview and pins must not spoil the early World Tree reveal.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_map_pin"
+    ]
+  },
+  {
+    "id": "UI_dialogue",
+    "name": "Conversation and people",
+    "purpose": "Speak, listen and inspect relevant relationships without losing the current quest or higher-priority speech.",
+    "model_ids": [
+      "UI_MODEL_JournalContact",
+      "UI_MODEL_QuestProgress"
+    ],
+    "controls": [
+      "Reply",
+      "Ask optional question",
+      "Subtitles",
+      "Skip completed line",
+      "Leave safely"
+    ],
+    "recovery": "Interruptible work pauses; urgent main dialogue suppresses background chatter. Return lines match actual rescue and family facts.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": []
+  },
+  {
+    "id": "UI_companions",
+    "name": "Companion roster and commands",
+    "purpose": "Choose up to two active helpers, inspect story and role, and issue clear commands.",
+    "model_ids": [
+      "UI_MODEL_CompanionRoster",
+      "UI_MODEL_CombatView"
+    ],
+    "controls": [
+      "Activate",
+      "Dismiss",
+      "Follow",
+      "Hold",
+      "Focus",
+      "Assist",
+      "Interact",
+      "Retreat",
+      "Role priority"
+    ],
+    "recovery": "Third activation asks which slot to replace. Full helper pack is visible and goods return safely; a downed helper is not sold a resurrection.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_companion_activate",
+      "UI_CMD_companion_command"
+    ]
+  },
+  {
+    "id": "UI_collections",
+    "name": "Mounts appearances and discoveries",
+    "purpose": "Inspect ownership, source, licence, variants and cosmetic achievements.",
+    "model_ids": [
+      "UI_MODEL_TravelOwnership",
+      "UI_MODEL_Appearance",
+      "UI_MODEL_MapKnowledge"
+    ],
+    "controls": [
+      "Search",
+      "Filter",
+      "Preview",
+      "Favorite",
+      "Summon",
+      "Inspect source"
+    ],
+    "recovery": "Unknown lore remains hidden. A locked mount explains its licence or acquisition without treating it as purchased.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": []
+  },
+  {
+    "id": "UI_vendor",
+    "name": "Vendors services and receipts",
+    "purpose": "Compare stock, actual price, requirements and available quantities; buy or sell with an exact receipt.",
+    "model_ids": [
+      "UI_MODEL_Inventory",
+      "UI_MODEL_ItemInstance",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "controls": [
+      "Buy quantity",
+      "Sell quantity",
+      "Compare",
+      "Service preview",
+      "Confirm",
+      "Inspect receipt"
+    ],
+    "recovery": "Insufficient funds, stock changes, bound item and sell prohibition have separate feedback. No repair service is introduced.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_vendor_buy",
+      "UI_CMD_vendor_sell"
+    ]
+  },
+  {
+    "id": "UI_trade",
+    "name": "Direct player trade",
+    "purpose": "Offer exact items and currency, inspect both sides and confirm the same version.",
+    "model_ids": [
+      "UI_MODEL_TradeSession",
+      "UI_MODEL_Inventory",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "controls": [
+      "Offer",
+      "Remove",
+      "Inspect",
+      "Confirm",
+      "Cancel"
+    ],
+    "recovery": "Any changed offer removes both confirmations. Disconnect releases uncommitted reservations; retries cannot duplicate exchange.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_trade_offer",
+      "UI_CMD_trade_commit"
+    ]
+  },
+  {
+    "id": "UI_market",
+    "name": "Markets mail and commissions",
+    "purpose": "List or commission valid work, inspect fees and duration, then claim delivered items or returned stock.",
+    "model_ids": [
+      "UI_MODEL_Inventory",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "controls": [
+      "List",
+      "Search",
+      "Inspect",
+      "Bid or buy",
+      "Commission",
+      "Claim",
+      "Cancel eligible listing"
+    ],
+    "recovery": "Fee and expiry are shown before acceptance. Failed delivery remains pending. Locked quest items cannot enter a listing.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_market_post",
+      "UI_CMD_mail_claim"
+    ]
+  },
+  {
+    "id": "UI_loot",
+    "name": "Boss rewards and group rolls",
+    "purpose": "Show guaranteed materials and base equipment, separate rare results, distribution mode and eligibility.",
+    "model_ids": [
+      "UI_MODEL_LootSession",
+      "UI_MODEL_Inventory"
+    ],
+    "controls": [
+      "Inspect",
+      "Need",
+      "Appearance",
+      "Greed",
+      "Pass",
+      "Claim",
+      "Roll history"
+    ],
+    "recovery": "Mode is visible before entry. A timeout passes a group roll, not deletion of already-owned guaranteed rewards.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_loot_choose",
+      "UI_CMD_loot_claim"
+    ]
+  },
+  {
+    "id": "UI_party",
+    "name": "Friends party and group finder",
+    "purpose": "Invite voluntarily, see each persons role and safe chapter status, and play solo when desired.",
+    "model_ids": [
+      "UI_MODEL_SocialMembership",
+      "UI_MODEL_CombatView"
+    ],
+    "controls": [
+      "Invite",
+      "Accept",
+      "Decline",
+      "Leave",
+      "Promote",
+      "Mute",
+      "Block",
+      "Report"
+    ],
+    "recovery": "Declining does not block any campaign content. Mixed-progress members see spoiler-safe progress summaries.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_party_invite"
+    ]
+  },
+  {
+    "id": "UI_guild",
+    "name": "Guild identity membership and policy",
+    "purpose": "Create or join an optional guild, configure roles, recruitment, chat and storage permissions.",
+    "model_ids": [
+      "UI_MODEL_SocialMembership",
+      "UI_MODEL_GuildPolicy"
+    ],
+    "controls": [
+      "Create",
+      "Join",
+      "Invite",
+      "Roles",
+      "Permissions",
+      "Recruitment",
+      "Emblem",
+      "Leave",
+      "Transfer master"
+    ],
+    "recovery": "At one hundred members joining fails clearly. Master transfer needs recipient acceptance; withdrawal rights are never implied by membership.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_guild_policy",
+      "UI_CMD_guild_join"
+    ]
+  },
+  {
+    "id": "UI_factions",
+    "name": "Faction ranks and rewards",
+    "purpose": "Inspect separate faction standing, the five approved ranks and exact reward requirements.",
+    "model_ids": [
+      "UI_MODEL_SocialMembership",
+      "UI_MODEL_Inventory"
+    ],
+    "controls": [
+      "Choose faction",
+      "Inspect rank",
+      "Preview gear",
+      "Preview mount",
+      "Purchase"
+    ],
+    "recovery": "Initiate, Sworn, Enforcer, Champion and Exalted remain separate for each faction. A preview grants nothing.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": []
+  },
+  {
+    "id": "UI_housing",
+    "name": "Housing placement and shared permissions",
+    "purpose": "Preview a piece, its real cost, support and protected spaces; place only with permission.",
+    "model_ids": [
+      "UI_MODEL_Plot",
+      "UI_MODEL_Inventory",
+      "UI_MODEL_CraftJob"
+    ],
+    "controls": [
+      "Select recipe",
+      "Snap toggle",
+      "Move",
+      "Rotate",
+      "Preview",
+      "Place",
+      "Move piece",
+      "Remove",
+      "Permissions"
+    ],
+    "recovery": "Red preview explains support, collision, protection or ownership cause. No decay or recurring repair bill; removal follows credited-material rules.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_plot_place",
+      "UI_CMD_plot_remove",
+      "UI_CMD_plot_permissions"
+    ]
+  },
+  {
+    "id": "UI_travel",
+    "name": "Mounts waypoints and inn binding",
+    "purpose": "Inspect visited destinations, current binding, licence and actual fare before moving.",
+    "model_ids": [
+      "UI_MODEL_TravelOwnership",
+      "UI_MODEL_MapKnowledge",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "controls": [
+      "Bind inn",
+      "Choose visited waypoint",
+      "Preview fare",
+      "Confirm",
+      "Summon mount"
+    ],
+    "recovery": "Unvisited waypoint cannot teleport. Interrupted transit retains transaction outcome and returns to a safe approved endpoint.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_travel"
+    ]
+  },
+  {
+    "id": "UI_class_switch",
+    "name": "City class trainer",
+    "purpose": "Preview new class, retained level and XP, full point refund, fee and disabled old abilities.",
+    "model_ids": [
+      "UI_MODEL_Character",
+      "UI_MODEL_Build",
+      "UI_MODEL_Loadout",
+      "UI_MODEL_Inventory",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "controls": [
+      "Choose class",
+      "Inspect fee",
+      "Compare",
+      "Confirm switch",
+      "Allocate new points"
+    ],
+    "recovery": "Insufficient funds leaves everything intact. Success clears old effects and primes, preserves general skills and returns incompatible equipped gear intact.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_class_switch"
+    ]
+  },
+  {
+    "id": "UI_defeat",
+    "name": "Defeat recovery and PvP results",
+    "purpose": "Choose the correct PvE recovery or PvP killcam, spectator and exit flow.",
+    "model_ids": [
+      "UI_MODEL_CombatView",
+      "UI_MODEL_Inventory",
+      "UI_MODEL_LootSession"
+    ],
+    "controls": [
+      "Revive checkpoint",
+      "Killcam",
+      "Spectate",
+      "Leave",
+      "Inspect loss receipt"
+    ],
+    "recovery": "PvP entry discloses up to three individual items, not stacks. Protected items stay excluded; no repair bill is added.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_pvp_opt_in",
+      "UI_CMD_pvp_loot"
+    ]
+  },
+  {
+    "id": "UI_settings",
+    "name": "Settings accessibility and input",
+    "purpose": "Change bindings, text scale, subtitles, camera comfort, sound, privacy and global hints.",
+    "model_ids": [
+      "UI_MODEL_UiPreferences",
+      "UI_MODEL_HudLayout"
+    ],
+    "controls": [
+      "Rebind",
+      "Resolve conflict",
+      "Scale",
+      "Preview",
+      "Apply",
+      "Revert",
+      "Reset section"
+    ],
+    "recovery": "A failed device binding retains a usable back control. Settings persist independently of character and recover after resolution changes.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_settings_apply"
+    ]
+  },
+  {
+    "id": "UI_save",
+    "name": "Save recovery and migration",
+    "purpose": "Inspect verified snapshots and migration preview before continuing or restoring eligible personal state.",
+    "model_ids": [
+      "UI_MODEL_SaveManifest",
+      "UI_MODEL_TransactionReceipt"
+    ],
+    "controls": [
+      "Save",
+      "Continue",
+      "Inspect snapshot",
+      "Preview migration",
+      "Restore copy"
+    ],
+    "recovery": "Corrupt snapshot is not overwritten. Shared trade and ownership receipts remain authoritative after personal recovery.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_save_restore"
+    ]
+  },
+  {
+    "id": "UI_photo",
+    "name": "Photo mode and emotes",
+    "purpose": "Compose camera, pose, framing and collectible presentation with original character appearance.",
+    "model_ids": [
+      "UI_MODEL_Appearance",
+      "UI_MODEL_UiPreferences"
+    ],
+    "controls": [
+      "Frame",
+      "Hide HUD",
+      "Pose",
+      "Emote",
+      "Capture",
+      "Exit"
+    ],
+    "recovery": "Online world does not pause; danger returns combat UI immediately. Missing pose is disabled rather than substituted silently.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_photo_capture"
+    ]
+  },
+  {
+    "id": "UI_practice",
+    "name": "Practice and build comparison",
+    "purpose": "Test a chosen build on resettable targets and inspect effects without granting economic rewards.",
+    "model_ids": [
+      "UI_MODEL_Build",
+      "UI_MODEL_CombatView",
+      "UI_MODEL_StatusInstance",
+      "UI_MODEL_ComboWindow"
+    ],
+    "controls": [
+      "Target",
+      "Wave",
+      "Reset",
+      "Meter",
+      "Compare same gear",
+      "Exit"
+    ],
+    "recovery": "Practice reset clears combat windows and cannot be used to grant loot, XP, permanent currencies or field cooldown resets.",
+    "entry": "Player menu or relevant contextual interaction; never a mandatory automatic pause.",
+    "navigation": "Visible back and close; remember filter and focus. Return to invoking control when closed.",
+    "common_states": [
+      "loading",
+      "ready",
+      "empty",
+      "locked",
+      "validation_error",
+      "stale_revision",
+      "offline",
+      "permission_denied"
+    ],
+    "definition_links": [
+      "38-HUD-Menus-and-Interaction-Design.md"
+    ],
+    "command_ids": [
+      "UI_CMD_practice_reset"
+    ]
+  }
+]

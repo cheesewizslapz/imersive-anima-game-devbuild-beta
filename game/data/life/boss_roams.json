@@ -1,0 +1,205 @@
+{
+ "note": "World-boss roam loops (world-build, Oct 14 2026). Each boss wanders at home, then walks the loop (resting at each stop) and goes home. Waypoints snap to the ground at run time. Demon home: Table mtn 2 top (Tyler moved it there, Oct 14). Picked with pick_roams.py (least-cost over high ground, away from the S4 trail and the orc hold).",
+ "bosses": {
+  "world_boss_demon": {
+   "home": [
+    950,
+    -3450
+   ],
+   "home_radius_m": 110,
+   "home_wander_s": [
+    90,
+    150
+   ],
+   "stop_s": [
+    20,
+    40
+   ],
+   "arrive_m": 10,
+   "stuck_s": 25,
+   "leash_m": 260,
+   "loop": [
+    {
+     "name": "table east edge",
+     "at": [
+      1272,
+      -3614
+     ]
+    },
+    {
+     "name": "north ridge",
+     "at": [
+      1608,
+      -3662
+     ]
+    },
+    {
+     "name": "burned slope",
+     "at": [
+      1944,
+      -3662
+     ]
+    },
+    {
+     "name": "ash ridge",
+     "at": [
+      2280,
+      -3518
+     ]
+    },
+    {
+     "name": "seal lookout",
+     "at": [
+      2584,
+      -3358
+     ]
+    },
+    {
+     "name": "volcano shoulder",
+     "at": [
+      2824,
+      -3406
+     ]
+    },
+    {
+     "name": "north burn",
+     "at": [
+      2520,
+      -3710
+     ]
+    },
+    {
+     "name": "high saddle",
+     "at": [
+      2104,
+      -3806
+     ]
+    },
+    {
+     "name": "north bench",
+     "at": [
+      1688,
+      -3806
+     ]
+    },
+    {
+     "name": "table north edge",
+     "at": [
+      1272,
+      -3758
+     ]
+    }
+   ],
+   "quiet_zones": [
+    {
+     "centre": [
+      920,
+      -3032
+     ],
+     "radius_m": 420,
+     "notice_m": 30,
+     "lose_m": 60,
+     "no_enter_m": 250,
+     "why": "S4 quest trail below the table"
+    },
+    {
+     "centre": [
+      -608,
+      -3448
+     ],
+     "radius_m": 300,
+     "notice_m": 40,
+     "lose_m": 70,
+     "no_enter_m": 250,
+     "why": "the orc war citadel on the middle table (moved Oct 14)"
+    },
+    {
+     "centre": [
+      1976,
+      -2600
+     ],
+     "radius_m": 120,
+     "notice_m": 40,
+     "lose_m": 70,
+     "no_enter_m": 90,
+     "why": "orc seal watch post"
+    }
+   ]
+  },
+  "world_boss_dragon": {
+   "home": [
+    -3380,
+    -760
+   ],
+   "home_radius_m": 110,
+   "home_wander_s": [
+    90,
+    150
+   ],
+   "stop_s": [
+    20,
+    40
+   ],
+   "arrive_m": 10,
+   "stuck_s": 25,
+   "leash_m": 260,
+   "loop": [
+    {
+     "name": "east snowfield",
+     "at": [
+      -2780,
+      -760
+     ]
+    },
+    {
+     "name": "north-east bench",
+     "at": [
+      -2860,
+      -460
+     ]
+    },
+    {
+     "name": "north col",
+     "at": [
+      -3380,
+      -160
+     ]
+    },
+    {
+     "name": "west ice",
+     "at": [
+      -3900,
+      -1060
+     ]
+    },
+    {
+     "name": "south ridge",
+     "at": [
+      -3380,
+      -1360
+     ]
+    },
+    {
+     "name": "south-east bench",
+     "at": [
+      -3080,
+      -1280
+     ]
+    }
+   ],
+   "quiet_zones": [
+    {
+     "centre": [
+      -3096,
+      696
+     ],
+     "radius_m": 500,
+     "notice_m": 30,
+     "lose_m": 60,
+     "no_enter_m": 350,
+     "why": "the dragonite hold"
+    }
+   ]
+  }
+ }
+}

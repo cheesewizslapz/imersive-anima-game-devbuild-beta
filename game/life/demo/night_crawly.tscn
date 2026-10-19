@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://look/anima_toon/toon_outline_default.tres" id="1_x71a1"]
+[ext_resource type="Shader" path="res://look/anima_toon/toon.gdshader" id="2_en7d3"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_52omq"]
+radius = 0.1
+height = 0.2
+radial_segments = 18
+rings = 9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kdejb"]
+render_priority = 0
+next_pass = ExtResource("1_x71a1")
+shader = ExtResource("2_en7d3")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_band_softness = null
+shader_parameter/toon_shadow_floor = null
+shader_parameter/toon_shadow_tint = null
+shader_parameter/toon_rim_amount = null
+shader_parameter/toon_rim_width = null
+shader_parameter/toon_spec_amount = null
+shader_parameter/toon_spec_size = null
+shader_parameter/albedo = Color(0.2, 0.12, 0.3, 1)
+shader_parameter/use_vertex_color = null
+shader_parameter/emission = null
+shader_parameter/emission_energy = null
+
+[sub_resource type="BoxMesh" id="BoxMesh_k5ba1"]
+size = Vector3(0.12, 0.012, 0.012)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hdax2"]
+render_priority = 0
+shader = ExtResource("2_en7d3")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_band_softness = null
+shader_parameter/toon_shadow_floor = null
+shader_parameter/toon_shadow_tint = null
+shader_parameter/toon_rim_amount = null
+shader_parameter/toon_rim_width = null
+shader_parameter/toon_spec_amount = null
+shader_parameter/toon_spec_size = null
+shader_parameter/albedo = Color(0.15, 0.1, 0.2, 1)
+shader_parameter/use_vertex_color = null
+shader_parameter/emission = null
+shader_parameter/emission_energy = null
+
+[sub_resource type="SphereMesh" id="SphereMesh_wqfw0"]
+radius = 0.018
+height = 0.036
+radial_segments = 18
+rings = 9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kd7r6"]
+render_priority = 0
+shader = ExtResource("2_en7d3")
+shader_parameter/toon_bands = null
+shader_parameter/toon_band_offset = null
+shader_parameter/toon_band_softness = null
+shader_parameter/toon_shadow_floor = null
+shader_parameter/toon_shadow_tint = null
+shader_parameter/toon_rim_amount = null
+shader_parameter/toon_rim_width = null
+shader_parameter/toon_spec_amount = null
+shader_parameter/toon_spec_size = null
+shader_parameter/albedo = Color(0.4, 1, 0.9, 1)
+shader_parameter/use_vertex_color = null
+shader_parameter/emission = Color(0.4, 1, 0.9, 1)
+shader_parameter/emission_energy = 4.0
+
+[node name="Crawly" type="Node3D" unique_id=2144324342]
+
+[node name="shell" type="MeshInstance3D" parent="." unique_id=1153682437]
+transform = Transform3D(1, 0, 0, 0, 0.45, 0, 0, 0, 1.6, 0, 0.05, 0)
+mesh = SubResource("SphereMesh_52omq")
+surface_material_override/0 = SubResource("ShaderMaterial_kdejb")
+
+[node name="leg" type="MeshInstance3D" parent="." unique_id=1760343363]
+transform = Transform3D(0.8516507, -0.39713126, -0.34202012, 0.42261827, 0.90630776, 0, 0.3099755, -0.14454395, 0.9396926, -0.1, 0.03, -0.07)
+mesh = SubResource("BoxMesh_k5ba1")
+surface_material_override/0 = SubResource("ShaderMaterial_hdax2")
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="." unique_id=1614184219]
+transform = Transform3D(0.8516507, 0.39713126, 0.34202012, -0.42261827, 0.90630776, 0, -0.3099755, -0.14454395, 0.9396926, 0.1, 0.03, -0.07)
+mesh = SubResource("BoxMesh_k5ba1")
+surface_material_override/0 = SubResource("ShaderMaterial_hdax2")
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="." unique_id=480041440]
+transform = Transform3D(0.90630776, -0.42261827, 0, 0.42261827, 0.90630776, 0, 0, 0, 1, -0.1, 0.03, 0)
+mesh = SubResource("BoxMesh_k5ba1")
+surface_material_override/0 = SubResource("ShaderMaterial_hdax2")
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="." unique_id=2054562996]
+transform = Transform3D(0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 0, 0, 1, 0.1, 0.03, 0)
+mesh = SubResource("BoxMesh_k5ba1")
+surface_material_override/0 = SubResource("ShaderMaterial_hdax2")
+
+[node name="@MeshInstance3D@6" type="MeshInstance3D" parent="." unique_id=1122462478]
+transform = Transform3D(0.8516507, -0.39713126, 0.34202012, 0.42261827, 0.90630776, 0, -0.3099755, 0.14454395, 0.9396926, -0.1, 0.03, 0.07)
+mesh = SubResource("BoxMesh_k5ba1")
+surface_material_override/0 = SubResource("ShaderMaterial_hdax2")
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="." unique_id=147238333]
+transform = Transform3D(0.8516507, 0.39713126, -0.34202012, -0.42261827, 0.90630776, 0, 0.3099755, 0.14454395, 0.9396926, 0.1, 0.03, 0.07)
+mesh = SubResource("BoxMesh_k5ba1")
+surface_material_override/0 = SubResource("ShaderMaterial_hdax2")
+
+[node name="eye" type="MeshInstance3D" parent="." unique_id=1437969501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.07, 0.14)
+mesh = SubResource("SphereMesh_wqfw0")
+surface_material_override/0 = SubResource("ShaderMaterial_kd7r6")
+
+[node name="@MeshInstance3D@8" type="MeshInstance3D" parent="." unique_id=305032193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.07, 0.14)
+mesh = SubResource("SphereMesh_wqfw0")
+surface_material_override/0 = SubResource("ShaderMaterial_kd7r6")

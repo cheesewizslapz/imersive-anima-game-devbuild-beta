@@ -1,0 +1,1073 @@
+[
+  {
+    "id": "OPEN01_STATE_OFFER",
+    "beat": "OPEN01",
+    "state": "offer",
+    "speaker": "ROLE_PARENT_A",
+    "line": "Breakfast is still warm. Sit a moment, or finish your pack if you are ready.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN01_STATE_REPEAT",
+    "beat": "OPEN01",
+    "state": "repeat",
+    "speaker": "ROLE_PARENT_A",
+    "line": "Your pack is beside the door.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN01_STATE_RESUME",
+    "beat": "OPEN01",
+    "state": "resume",
+    "speaker": "ROLE_PARENT_A",
+    "line": "Sit a moment. There is no hurry.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN01_STATE_DECLINE",
+    "beat": "OPEN01",
+    "state": "decline",
+    "speaker": "ROLE_PARENT_A",
+    "line": "Sit a moment. There is no hurry.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN01_STATE_INTERRUPTED",
+    "beat": "OPEN01",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN01_STATE_PARTY_AHEAD",
+    "beat": "OPEN01",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN01_STATE_PARTY_BEHIND",
+    "beat": "OPEN01",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN02_STATE_OFFER",
+    "beat": "OPEN02",
+    "state": "offer",
+    "speaker": "ROLE_PARENT_A",
+    "line": "Food, tools, and something warm. Check the pack before you go.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN02_STATE_REPEAT",
+    "beat": "OPEN02",
+    "state": "repeat",
+    "speaker": "ROLE_PARENT_A",
+    "line": "You have what we packed. Keep it close.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN02_STATE_RESUME",
+    "beat": "OPEN02",
+    "state": "resume",
+    "speaker": "ROLE_PARENT_A",
+    "line": "Let us see what is still missing.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN02_STATE_DECLINE",
+    "beat": "OPEN02",
+    "state": "decline",
+    "speaker": "ROLE_PARENT_A",
+    "line": "Let us see what is still missing.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN02_STATE_INTERRUPTED",
+    "beat": "OPEN02",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN02_STATE_PARTY_AHEAD",
+    "beat": "OPEN02",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN02_STATE_PARTY_BEHIND",
+    "beat": "OPEN02",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN03_STATE_OFFER",
+    "beat": "OPEN03",
+    "state": "offer",
+    "speaker": "ROLE_SISTER",
+    "line": "The letter, the tool, or the token. Or leave them here; that is all right too.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN03_STATE_REPEAT",
+    "beat": "OPEN03",
+    "state": "repeat",
+    "speaker": "ROLE_SISTER",
+    "line": "I remember which you chose.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN03_STATE_RESUME",
+    "beat": "OPEN03",
+    "state": "resume",
+    "speaker": "ROLE_SISTER",
+    "line": "They will stay here until you decide.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN03_STATE_DECLINE",
+    "beat": "OPEN03",
+    "state": "decline",
+    "speaker": "ROLE_SISTER",
+    "line": "They will stay here until you decide.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN03_STATE_INTERRUPTED",
+    "beat": "OPEN03",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN03_STATE_PARTY_AHEAD",
+    "beat": "OPEN03",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN03_STATE_PARTY_BEHIND",
+    "beat": "OPEN03",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN04_STATE_OFFER",
+    "beat": "OPEN04",
+    "state": "offer",
+    "speaker": "ROLE_PARENT_B",
+    "line": "Go and see it. The path home will still be here.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN04_STATE_REPEAT",
+    "beat": "OPEN04",
+    "state": "repeat",
+    "speaker": "ROLE_PARENT_B",
+    "line": "Back for something? Come in.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN04_STATE_RESUME",
+    "beat": "OPEN04",
+    "state": "resume",
+    "speaker": "ROLE_PARENT_B",
+    "line": "Say goodbye when you are ready.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN04_STATE_DECLINE",
+    "beat": "OPEN04",
+    "state": "decline",
+    "speaker": "ROLE_PARENT_B",
+    "line": "Say goodbye when you are ready.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN04_STATE_INTERRUPTED",
+    "beat": "OPEN04",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN04_STATE_PARTY_AHEAD",
+    "beat": "OPEN04",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN04_STATE_PARTY_BEHIND",
+    "beat": "OPEN04",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN05_STATE_OFFER",
+    "beat": "OPEN05",
+    "state": "offer",
+    "speaker": "PLAYER",
+    "line": "Water there. Dry ground under that cover. This could do.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN05_STATE_REPEAT",
+    "beat": "OPEN05",
+    "state": "repeat",
+    "speaker": "PLAYER",
+    "line": "I know where the water and shelter are.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN05_STATE_RESUME",
+    "beat": "OPEN05",
+    "state": "resume",
+    "speaker": "PLAYER",
+    "line": "I should check both before settling here.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN05_STATE_DECLINE",
+    "beat": "OPEN05",
+    "state": "decline",
+    "speaker": "PLAYER",
+    "line": "I should check both before settling here.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN05_STATE_INTERRUPTED",
+    "beat": "OPEN05",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN05_STATE_PARTY_AHEAD",
+    "beat": "OPEN05",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN05_STATE_PARTY_BEHIND",
+    "beat": "OPEN05",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN06_STATE_OFFER",
+    "beat": "OPEN06",
+    "state": "offer",
+    "speaker": "PLAYER",
+    "line": "Something to eat before the light goes.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN06_STATE_REPEAT",
+    "beat": "OPEN06",
+    "state": "repeat",
+    "speaker": "PLAYER",
+    "line": "The meal is sorted.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN06_STATE_RESUME",
+    "beat": "OPEN06",
+    "state": "resume",
+    "speaker": "PLAYER",
+    "line": "I still have a way to eat without hunting.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN06_STATE_DECLINE",
+    "beat": "OPEN06",
+    "state": "decline",
+    "speaker": "PLAYER",
+    "line": "I still have a way to eat without hunting.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN06_STATE_INTERRUPTED",
+    "beat": "OPEN06",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN06_STATE_PARTY_AHEAD",
+    "beat": "OPEN06",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN06_STATE_PARTY_BEHIND",
+    "beat": "OPEN06",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN07_STATE_OFFER",
+    "beat": "OPEN07",
+    "state": "offer",
+    "speaker": "PLAYER",
+    "line": "I can rest here until evening.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN07_STATE_REPEAT",
+    "beat": "OPEN07",
+    "state": "repeat",
+    "speaker": "PLAYER",
+    "line": "The camp is ready.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN07_STATE_RESUME",
+    "beat": "OPEN07",
+    "state": "resume",
+    "speaker": "PLAYER",
+    "line": "I will settle in when I am ready.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN07_STATE_DECLINE",
+    "beat": "OPEN07",
+    "state": "decline",
+    "speaker": "PLAYER",
+    "line": "I will settle in when I am ready.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN07_STATE_INTERRUPTED",
+    "beat": "OPEN07",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN07_STATE_PARTY_AHEAD",
+    "beat": "OPEN07",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN07_STATE_PARTY_BEHIND",
+    "beat": "OPEN07",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN08_STATE_OFFER",
+    "beat": "OPEN08",
+    "state": "offer",
+    "speaker": "JOURNAL",
+    "line": "Falling branches. Reach the solid shelter.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN08_STATE_REPEAT",
+    "beat": "OPEN08",
+    "state": "repeat",
+    "speaker": "JOURNAL",
+    "line": "The noise has passed. Wait for daylight.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN08_STATE_RESUME",
+    "beat": "OPEN08",
+    "state": "resume",
+    "speaker": "JOURNAL",
+    "line": "The solid shelter is still there.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN08_STATE_DECLINE",
+    "beat": "OPEN08",
+    "state": "decline",
+    "speaker": "JOURNAL",
+    "line": "The solid shelter is still there.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN08_STATE_INTERRUPTED",
+    "beat": "OPEN08",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN08_STATE_PARTY_AHEAD",
+    "beat": "OPEN08",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN08_STATE_PARTY_BEHIND",
+    "beat": "OPEN08",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN09_STATE_OFFER",
+    "beat": "OPEN09",
+    "state": "offer",
+    "speaker": "JOURNAL",
+    "line": "My pack is here. The road is still open.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN09_STATE_REPEAT",
+    "beat": "OPEN09",
+    "state": "repeat",
+    "speaker": "JOURNAL",
+    "line": "Everything I recovered is still mine.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN09_STATE_RESUME",
+    "beat": "OPEN09",
+    "state": "resume",
+    "speaker": "JOURNAL",
+    "line": "Check the camp before leaving.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN09_STATE_DECLINE",
+    "beat": "OPEN09",
+    "state": "decline",
+    "speaker": "JOURNAL",
+    "line": "Check the camp before leaving.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN09_STATE_INTERRUPTED",
+    "beat": "OPEN09",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN09_STATE_PARTY_AHEAD",
+    "beat": "OPEN09",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN09_STATE_PARTY_BEHIND",
+    "beat": "OPEN09",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN10_STATE_OFFER",
+    "beat": "OPEN10",
+    "state": "offer",
+    "speaker": "NPC001",
+    "line": "Mind the bend. I have the animal; something is after the spilled food.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN10_STATE_REPEAT",
+    "beat": "OPEN10",
+    "state": "repeat",
+    "speaker": "NPC001",
+    "line": "You stopped when we needed help. I remember.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN10_STATE_RESUME",
+    "beat": "OPEN10",
+    "state": "resume",
+    "speaker": "NPC001",
+    "line": "Clear the approach when you are ready.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN10_STATE_DECLINE",
+    "beat": "OPEN10",
+    "state": "decline",
+    "speaker": "NPC001",
+    "line": "Clear the approach when you are ready.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN10_STATE_INTERRUPTED",
+    "beat": "OPEN10",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN10_STATE_PARTY_AHEAD",
+    "beat": "OPEN10",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN10_STATE_PARTY_BEHIND",
+    "beat": "OPEN10",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN11_STATE_OFFER",
+    "beat": "OPEN11",
+    "state": "offer",
+    "speaker": "NPC001",
+    "line": "Keep them away from this bay. We have room to move here.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN11_STATE_REPEAT",
+    "beat": "OPEN11",
+    "state": "repeat",
+    "speaker": "NPC001",
+    "line": "The approach is clear.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN11_STATE_RESUME",
+    "beat": "OPEN11",
+    "state": "resume",
+    "speaker": "NPC001",
+    "line": "We still have room by the wagon. Catch your breath.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN11_STATE_DECLINE",
+    "beat": "OPEN11",
+    "state": "decline",
+    "speaker": "NPC001",
+    "line": "We still have room by the wagon. Catch your breath.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN11_STATE_INTERRUPTED",
+    "beat": "OPEN11",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN11_STATE_PARTY_AHEAD",
+    "beat": "OPEN11",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN11_STATE_PARTY_BEHIND",
+    "beat": "OPEN11",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN12_STATE_OFFER",
+    "beat": "OPEN12",
+    "state": "offer",
+    "speaker": "NPC001",
+    "line": "Three marked loads. Lamps, food, and fittings. Leave the loose scraps.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN12_STATE_REPEAT",
+    "beat": "OPEN12",
+    "state": "repeat",
+    "speaker": "NPC001",
+    "line": "All three are accounted for.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN12_STATE_RESUME",
+    "beat": "OPEN12",
+    "state": "resume",
+    "speaker": "NPC001",
+    "line": "The marks will tell you which loads are ours.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN12_STATE_DECLINE",
+    "beat": "OPEN12",
+    "state": "decline",
+    "speaker": "NPC001",
+    "line": "The marks will tell you which loads are ours.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN12_STATE_INTERRUPTED",
+    "beat": "OPEN12",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN12_STATE_PARTY_AHEAD",
+    "beat": "OPEN12",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN12_STATE_PARTY_BEHIND",
+    "beat": "OPEN12",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN13_STATE_OFFER",
+    "beat": "OPEN13",
+    "state": "offer",
+    "speaker": "NPC001",
+    "line": "Which goes on first: the lamps, the food, or the fittings?",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN13_STATE_REPEAT",
+    "beat": "OPEN13",
+    "state": "repeat",
+    "speaker": "NPC001",
+    "line": "All loaded. We kept your order.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN13_STATE_RESUME",
+    "beat": "OPEN13",
+    "state": "resume",
+    "speaker": "NPC001",
+    "line": "Nothing is spoiling while you decide.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN13_STATE_DECLINE",
+    "beat": "OPEN13",
+    "state": "decline",
+    "speaker": "NPC001",
+    "line": "Nothing is spoiling while you decide.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN13_STATE_INTERRUPTED",
+    "beat": "OPEN13",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN13_STATE_PARTY_AHEAD",
+    "beat": "OPEN13",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN13_STATE_PARTY_BEHIND",
+    "beat": "OPEN13",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN14_STATE_OFFER",
+    "beat": "OPEN14",
+    "state": "offer",
+    "speaker": "NPC001",
+    "line": "Take the path ahead. I will bring the wagon to the next broad patch.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN14_STATE_REPEAT",
+    "beat": "OPEN14",
+    "state": "repeat",
+    "speaker": "NPC001",
+    "line": "That is the road behind us.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN14_STATE_RESUME",
+    "beat": "OPEN14",
+    "state": "resume",
+    "speaker": "NPC001",
+    "line": "I have stopped at the last safe bay. We can continue from there.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN14_STATE_DECLINE",
+    "beat": "OPEN14",
+    "state": "decline",
+    "speaker": "NPC001",
+    "line": "I have stopped at the last safe bay. We can continue from there.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN14_STATE_INTERRUPTED",
+    "beat": "OPEN14",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN14_STATE_PARTY_AHEAD",
+    "beat": "OPEN14",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN14_STATE_PARTY_BEHIND",
+    "beat": "OPEN14",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN15_STATE_OFFER",
+    "beat": "OPEN15",
+    "state": "offer",
+    "speaker": "NPC003",
+    "line": "Bartle! What have you done to that wheel?",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN15_STATE_REPEAT",
+    "beat": "OPEN15",
+    "state": "repeat",
+    "speaker": "NPC003",
+    "line": "Good to see you in the yard again.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN15_STATE_RESUME",
+    "beat": "OPEN15",
+    "state": "resume",
+    "speaker": "NPC003",
+    "line": "Leave the wagon in the yard. I will be here.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN15_STATE_DECLINE",
+    "beat": "OPEN15",
+    "state": "decline",
+    "speaker": "NPC003",
+    "line": "Leave the wagon in the yard. I will be here.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN15_STATE_INTERRUPTED",
+    "beat": "OPEN15",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN15_STATE_PARTY_AHEAD",
+    "beat": "OPEN15",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN15_STATE_PARTY_BEHIND",
+    "beat": "OPEN15",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN16_STATE_OFFER",
+    "beat": "OPEN16",
+    "state": "offer",
+    "speaker": "NPC004",
+    "line": "Tell me where the road was dangerous. Your supper can come first.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN16_STATE_REPEAT",
+    "beat": "OPEN16",
+    "state": "repeat",
+    "speaker": "NPC004",
+    "line": "The road warning is written down.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN16_STATE_RESUME",
+    "beat": "OPEN16",
+    "state": "resume",
+    "speaker": "NPC004",
+    "line": "We can leave the rest until you have eaten.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN16_STATE_DECLINE",
+    "beat": "OPEN16",
+    "state": "decline",
+    "speaker": "NPC004",
+    "line": "We can leave the rest until you have eaten.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN16_STATE_INTERRUPTED",
+    "beat": "OPEN16",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN16_STATE_PARTY_AHEAD",
+    "beat": "OPEN16",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN16_STATE_PARTY_BEHIND",
+    "beat": "OPEN16",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN17_STATE_OFFER",
+    "beat": "OPEN17",
+    "state": "offer",
+    "speaker": "NPC323",
+    "line": "There is food and a bed for you. Bartle has explained enough.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN17_STATE_REPEAT",
+    "beat": "OPEN17",
+    "state": "repeat",
+    "speaker": "NPC323",
+    "line": "Welcome back. Your corner is free.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN17_STATE_RESUME",
+    "beat": "OPEN17",
+    "state": "resume",
+    "speaker": "NPC323",
+    "line": "Your bed is still upstairs. Come back when you want to rest.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN17_STATE_DECLINE",
+    "beat": "OPEN17",
+    "state": "decline",
+    "speaker": "NPC323",
+    "line": "Your bed is still upstairs. Come back when you want to rest.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN17_STATE_INTERRUPTED",
+    "beat": "OPEN17",
+    "state": "interrupted",
+    "speaker": "JOURNAL",
+    "line": "Conversation paused.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN17_STATE_PARTY_AHEAD",
+    "beat": "OPEN17",
+    "state": "party_ahead",
+    "speaker": "JOURNAL",
+    "line": "You can help here without changing your own journey.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  },
+  {
+    "id": "OPEN17_STATE_PARTY_BEHIND",
+    "beat": "OPEN17",
+    "state": "party_behind",
+    "speaker": "JOURNAL",
+    "line": "Continue your own current objective to catch up.",
+    "cursor": "Existing authored exchange resumes at the next undelivered line; this is the short acknowledgement, not a replacement cutscene.",
+    "completion": "Never complete a beat, spend an item or grant XP from a subtitle alone."
+  }
+]

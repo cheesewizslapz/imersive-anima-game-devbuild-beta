@@ -1,0 +1,312 @@
+[
+  {
+    "id": "AGILITY01",
+    "name": "Bankside Footing",
+    "skill_level": 1,
+    "anchor": "P01",
+    "local_route": [
+      [
+        -12,
+        0,
+        0
+      ],
+      [
+        0,
+        1.5,
+        8
+      ],
+      [
+        12,
+        2,
+        14
+      ],
+      [
+        22,
+        0,
+        22
+      ]
+    ],
+    "surface": "Supported optional footholds chosen to fit the local architecture; no physics rope assumption.",
+    "failure": "Return to last safe footing, no item or XP loss.",
+    "reward": "New-route XP once; 25% for deliberate repeat practice; never a main-route gate."
+  },
+  {
+    "id": "AGILITY02",
+    "name": "Reed Balance",
+    "skill_level": 11,
+    "anchor": "P01",
+    "local_route": [
+      [
+        -12,
+        0,
+        0
+      ],
+      [
+        0,
+        1.5,
+        8
+      ],
+      [
+        12,
+        2,
+        14
+      ],
+      [
+        22,
+        0,
+        22
+      ]
+    ],
+    "surface": "Supported optional footholds chosen to fit the local architecture; no physics rope assumption.",
+    "failure": "Return to last safe footing, no item or XP loss.",
+    "reward": "New-route XP once; 25% for deliberate repeat practice; never a main-route gate."
+  },
+  {
+    "id": "AGILITY03",
+    "name": "Quarry Traverse",
+    "skill_level": 21,
+    "anchor": "D01",
+    "local_route": [
+      [
+        -12,
+        0,
+        0
+      ],
+      [
+        0,
+        1.5,
+        8
+      ],
+      [
+        12,
+        2,
+        14
+      ],
+      [
+        22,
+        0,
+        22
+      ]
+    ],
+    "surface": "Supported optional footholds chosen to fit the local architecture; no physics rope assumption.",
+    "failure": "Return to last safe footing, no item or XP loss.",
+    "reward": "New-route XP once; 25% for deliberate repeat practice; never a main-route gate."
+  },
+  {
+    "id": "AGILITY04",
+    "name": "Mist Scramble",
+    "skill_level": 31,
+    "anchor": "D02",
+    "local_route": [
+      [
+        -12,
+        0,
+        0
+      ],
+      [
+        0,
+        1.5,
+        8
+      ],
+      [
+        12,
+        2,
+        14
+      ],
+      [
+        22,
+        0,
+        22
+      ]
+    ],
+    "surface": "Supported optional footholds chosen to fit the local architecture; no physics rope assumption.",
+    "failure": "Return to last safe footing, no item or XP loss.",
+    "reward": "New-route XP once; 25% for deliberate repeat practice; never a main-route gate."
+  },
+  {
+    "id": "AGILITY05",
+    "name": "Causeway Passage",
+    "skill_level": 41,
+    "anchor": "D05",
+    "local_route": [
+      [
+        -12,
+        0,
+        0
+      ],
+      [
+        0,
+        1.5,
+        8
+      ],
+      [
+        12,
+        2,
+        14
+      ],
+      [
+        22,
+        0,
+        22
+      ]
+    ],
+    "surface": "Supported optional footholds chosen to fit the local architecture; no physics rope assumption.",
+    "failure": "Return to last safe footing, no item or XP loss.",
+    "reward": "New-route XP once; 25% for deliberate repeat practice; never a main-route gate."
+  },
+  {
+    "id": "AGILITY06",
+    "name": "Canopy Passage",
+    "skill_level": 51,
+    "anchor": "R05",
+    "local_route": [
+      [
+        -12,
+        0,
+        0
+      ],
+      [
+        0,
+        1.5,
+        8
+      ],
+      [
+        12,
+        2,
+        14
+      ],
+      [
+        22,
+        0,
+        22
+      ]
+    ],
+    "surface": "Supported optional footholds chosen to fit the local architecture; no physics rope assumption.",
+    "failure": "Return to last safe footing, no item or XP loss.",
+    "reward": "New-route XP once; 25% for deliberate repeat practice; never a main-route gate."
+  },
+  {
+    "id": "AGILITY07",
+    "name": "Vault Traverse",
+    "skill_level": 61,
+    "anchor": "D08",
+    "local_route": [
+      [
+        -12,
+        0,
+        0
+      ],
+      [
+        0,
+        1.5,
+        8
+      ],
+      [
+        12,
+        2,
+        14
+      ],
+      [
+        22,
+        0,
+        22
+      ]
+    ],
+    "surface": "Supported optional footholds chosen to fit the local architecture; no physics rope assumption.",
+    "failure": "Return to last safe footing, no item or XP loss.",
+    "reward": "New-route XP once; 25% for deliberate repeat practice; never a main-route gate."
+  },
+  {
+    "id": "AGILITY08",
+    "name": "Ash Traverse",
+    "skill_level": 71,
+    "anchor": "P08",
+    "local_route": [
+      [
+        -12,
+        0,
+        0
+      ],
+      [
+        0,
+        1.5,
+        8
+      ],
+      [
+        12,
+        2,
+        14
+      ],
+      [
+        22,
+        0,
+        22
+      ]
+    ],
+    "surface": "Supported optional footholds chosen to fit the local architecture; no physics rope assumption.",
+    "failure": "Return to last safe footing, no item or XP loss.",
+    "reward": "New-route XP once; 25% for deliberate repeat practice; never a main-route gate."
+  },
+  {
+    "id": "AGILITY09",
+    "name": "Cloud Crossing",
+    "skill_level": 81,
+    "anchor": "R10",
+    "local_route": [
+      [
+        -12,
+        0,
+        0
+      ],
+      [
+        0,
+        1.5,
+        8
+      ],
+      [
+        12,
+        2,
+        14
+      ],
+      [
+        22,
+        0,
+        22
+      ]
+    ],
+    "surface": "Supported optional footholds chosen to fit the local architecture; no physics rope assumption.",
+    "failure": "Return to last safe footing, no item or XP loss.",
+    "reward": "New-route XP once; 25% for deliberate repeat practice; never a main-route gate."
+  },
+  {
+    "id": "AGILITY10",
+    "name": "Concord Route",
+    "skill_level": 91,
+    "anchor": "P09",
+    "local_route": [
+      [
+        -12,
+        0,
+        0
+      ],
+      [
+        0,
+        1.5,
+        8
+      ],
+      [
+        12,
+        2,
+        14
+      ],
+      [
+        22,
+        0,
+        22
+      ]
+    ],
+    "surface": "Supported optional footholds chosen to fit the local architecture; no physics rope assumption.",
+    "failure": "Return to last safe footing, no item or XP loss.",
+    "reward": "New-route XP once; 25% for deliberate repeat practice; never a main-route gate."
+  }
+]

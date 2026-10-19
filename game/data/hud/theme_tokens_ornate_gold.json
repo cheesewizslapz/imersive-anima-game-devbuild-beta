@@ -1,0 +1,93 @@
+{
+ "about": "HUD look tokens (hud-build, Oct 14, 2026). The ONE place for the HUD's colours, border width, corner radius, ornament size and text sizes. themes/hud_theme.gd turns this file into the HUD's Theme; no HUD script sets a colour of its own. Colours are #RRGGBB or #RRGGBBAA. Swap this file (or one value) to reskin the whole HUD.",
+ "version": 1,
+ "style_name": "ornate gold (placeholder, from Tyler's mockup B description)",
+ "colors": {
+  "panel_bg": "#0e0b08e8",
+  "panel_bg_light": "#1b1610f2",
+  "panel_inner": "#060504f0",
+  "border_gold": "#c49a45",
+  "border_gold_bright": "#f3d482",
+  "border_dark": "#3b2a12",
+  "ornament": "#e8c56a",
+  "text": "#efe6d2",
+  "text_dim": "#a99d86",
+  "title_gold": "#f2cf78",
+  "key_label": "#e9e1cc",
+  "health": "#2fd24c",
+  "health_low": "#e2483a",
+  "health_alt": "#3fe0cf",
+  "mana": "#3a78e2",
+  "energy": "#e3c13a",
+  "rage": "#d23a2a",
+  "xp": "#9b58e0",
+  "xp_rested": "#4a80e266",
+  "cast": "#e8b23a",
+  "cast_fail": "#c23030",
+  "bar_back": "#050403f0",
+  "hostile": "#e44a3c",
+  "friendly": "#46c85c",
+  "neutral": "#e5c445",
+  "cooldown_veil": "#000000b8",
+  "gcd_veil": "#0000008c",
+  "out_of_range": "#ff3a2a80",
+  "no_resource": "#3058ff70",
+  "proc_glow": "#ffe27a",
+  "error_text": "#ff5040",
+  "chat_say": "#f0ece0",
+  "chat_system": "#f2cf78",
+  "chat_combat": "#e89a6a",
+  "chat_whisper": "#e08ae0",
+  "chat_party": "#7ab8ff",
+  "map_ring": "#c49a45",
+  "dim_overlay": "#00000080",
+  "edit_outline": "#4ad8ff",
+  "edit_outline_hot": "#ffe27a"
+ },
+ "rarity": [
+  {
+   "name": "Worn",
+   "color": "#8e8a80"
+  },
+  {
+   "name": "Common",
+   "color": "#f0ece0"
+  },
+  {
+   "name": "Fine",
+   "color": "#58d68c"
+  },
+  {
+   "name": "Rare",
+   "color": "#4aa6ff"
+  },
+  {
+   "name": "Mythic",
+   "color": "#c46cff"
+  },
+  {
+   "name": "Ascendant",
+   "color": "#ffb347"
+  }
+ ],
+ "border_width": 2,
+ "corner_radius": 4,
+ "ornament_px": 7,
+ "slot_px": 52,
+ "slot_small_px": 34,
+ "bar_height": 16,
+ "font_sizes": {
+  "title": 18,
+  "body": 15,
+  "small": 12,
+  "number": 13,
+  "big": 22,
+  "key": 12
+ },
+ "gcd_seconds": 1.2,
+ "health_style": "green",
+ "health_styles": {
+  "green": "health",
+  "palette": "health_alt"
+ }
+}

@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-18T17:46:10.7242322Z",
+  "request": "Natural terrain-led world; remove straight rows and grid placement",
+  "evidence": {
+    "original_axis_max": {
+      "x": 30,
+      "z": 77
+    },
+    "revised_axis_max": {
+      "x": 1,
+      "z": 2
+    },
+    "resource_candidates": 736,
+    "habitat_candidates": 137,
+    "clusters": 230,
+    "unresolved": [
+      {
+        "id": "CELL_68_FISHING_1",
+        "reason": "No eligible terrain after regional/exclusion filters"
+      },
+      {
+        "id": "CELL_68_FISHING_2",
+        "reason": "No eligible terrain after regional/exclusion filters"
+      },
+      {
+        "id": "CELL_68_FISHING_3",
+        "reason": "No eligible terrain after regional/exclusion filters"
+      },
+      {
+        "id": "CELL_52_FISHING_1",
+        "reason": "No eligible terrain after regional/exclusion filters"
+      },
+      {
+        "id": "CELL_52_FISHING_2",
+        "reason": "No eligible terrain after regional/exclusion filters"
+      },
+      {
+        "id": "CELL_52_FISHING_3",
+        "reason": "No eligible terrain after regional/exclusion filters"
+      }
+    ],
+    "source_grid_quotas_used": false,
+    "game_runtime": "Not run; this is an author-map revision only"
+  },
+  "spatial_checks": 874,
+  "browser_checks": 206,
+  "source_hashes_verified": 8,
+  "files": [
+    "natural_wilderness_layout.py",
+    "data/natural_wilderness_layout.json",
+    "data/natural_wilderness_layout_checks.json",
+    "world_visual_atlas_template.html",
+    "build_visual_world_atlas.py",
+    "World-Visual-Atlas.html",
+    "21-Resource-and-Habitat-Placement.md",
+    "references/world-natural-layout-overview.png"
+  ],
+  "visual_inspection": "Overview inspected: uneven terrain-conditioned gathering groups, no survey-square outlines or cell-center habitat pins. Legacy roads are optional.",
+  "limits": "2D design proposals, not engine-fitted nodes or approved runtime access. Six legacy fishing records remain unresolved and have no placement marker.",
+  "dispatch": "No game edits or build-chat dispatch",
+  "next_checkpoint": "Resolve six source/region relationships and fit named nodes, local access and actor clearances during approved blockout."
+}

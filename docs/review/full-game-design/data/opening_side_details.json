@@ -1,0 +1,667 @@
+[
+  {
+    "id": "DETAIL_S01",
+    "quest": "S01",
+    "name": "The Hermit's Borrowed Kettle",
+    "levels": [
+      10,
+      17
+    ],
+    "window": "After first town rest",
+    "stages": [
+      "Ask three nearby borrowers about the kettle",
+      "compare their accounts without accusing a thief",
+      "return the actual kettle from the last household"
+    ],
+    "character_detail": "Different borrowers remember different kindnesses from Gale; the kettle has an identifiable repaired handle, not a glowing quest aura.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S02",
+    "quest": "S02",
+    "name": "Words Before the Rain",
+    "levels": [
+      17,
+      24
+    ],
+    "window": "Before known rescue route",
+    "stages": [
+      "Inspect exposed inscription marks",
+      "set a supplied cover with Gale",
+      "copy the readable marks and leave the source intact"
+    ],
+    "character_detail": "Gale admits which marks he cannot read. Cover and copying supplies are provided; preserve the inscription rather than loot its stone.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S03",
+    "quest": "S03",
+    "name": "A Letter Kept for Someone Else",
+    "levels": [
+      10,
+      17
+    ],
+    "window": "Gathering preparation",
+    "stages": [
+      "Read the permitted address and forwarding mark",
+      "ask Bartle which route still serves it",
+      "arrange delivery to the living household"
+    ],
+    "character_detail": "Ari Vale hesitates before handing over the old envelope. Ask permission before reading its address; Bartles route makes delivery plausible.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S04",
+    "quest": "S04",
+    "name": "The Answer That Came Back",
+    "levels": [
+      31,
+      40
+    ],
+    "window": "After a natural return interval",
+    "stages": [
+      "Receive the reply with permission",
+      "deliver during the next ordinary return",
+      "let the writer choose continued distance or contact"
+    ],
+    "character_detail": "A reply is affectionate without promising the family will move back. Ari chooses how to answer; player dialogue cannot force reconciliation.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S05",
+    "quest": "S05",
+    "name": "The Two Smiths",
+    "levels": [
+      10,
+      17
+    ],
+    "window": "Gathering preparation",
+    "stages": [
+      "Inspect Ketta and Orla's replacement parts",
+      "test each under its intended load",
+      "show why the mismatch is a use problem"
+    ],
+    "character_detail": "Ketta and Orla show the intended loads for their different parts. A practical mismatch explains the disagreement without declaring either incompetent.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S06",
+    "quest": "S06",
+    "name": "Work Both Can Sign",
+    "levels": [
+      10,
+      24
+    ],
+    "window": "Later workshop visit",
+    "stages": [
+      "Bring a supplied blank to the shared bench",
+      "help finish a fitting both makers accept",
+      "place both marks on the completed repair"
+    ],
+    "character_detail": "Both marks appear on the completed fitting. Their familiar argument continues with more respect; the result is seen in use.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S07",
+    "quest": "S07",
+    "name": "Nobody Ordered the Third Pie",
+    "levels": [
+      10,
+      17
+    ],
+    "window": "Gathering preparation",
+    "stages": [
+      "Compare the extra order with the gathering list",
+      "discover the quietly included household",
+      "obtain a supplied or self-cooked meal without public exposure"
+    ],
+    "character_detail": "Jory lowers his voice when the extra meal proves deliberate. The household is not named to the whole market.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S08",
+    "quest": "S08",
+    "name": "A Seat Without a Speech",
+    "levels": [
+      31,
+      40
+    ],
+    "window": "Gathering or later shared supper",
+    "stages": [
+      "Deliver the meal discreetly",
+      "make space at the next table",
+      "return to see the household included without a gratitude speech"
+    ],
+    "character_detail": "Place the meal normally and let the household join without a public gratitude scene. A missed festival uses a later supper.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S09",
+    "quest": "S09",
+    "name": "The Longest Fish",
+    "levels": [
+      10,
+      17
+    ],
+    "window": "Leisurely outward outing",
+    "stages": [
+      "Walk the bank with both catch accounts",
+      "compare fish signs at three nearby places",
+      "identify the unusual animal without making either fisher foolish"
+    ],
+    "character_detail": "The fish-folk visitor knows the animal; the local fisher knows the bank. Their accounts become complementary rather than a joke about ignorance.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S10",
+    "quest": "S10",
+    "name": "The One That Got Away",
+    "levels": [
+      17,
+      24
+    ],
+    "window": "Later river outing",
+    "stages": [
+      "Find the animal at its actual habitat",
+      "document it or catch one lawful specimen",
+      "share the account and a meal"
+    ],
+    "character_detail": "An ordinary meal or documented sighting closes the curiosity. The animal is existing regional life, not a new transformation caused by the player.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S11",
+    "quest": "S11",
+    "name": "Tracks Beside the Garden",
+    "levels": [
+      10,
+      17
+    ],
+    "window": "Early town exploration",
+    "stages": [
+      "Inspect damaged beds and sheltered tracks",
+      "observe the young scavenger",
+      "show the gardener that it is not the dangerous vermin contract"
+    ],
+    "character_detail": "Small sheltered tracks and damage under the beds reveal a young nuisance animal. Keep it distinct from the dangerous pasture pack and OPN06 threat.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S12",
+    "quest": "S12",
+    "name": "Room Beneath the Beds",
+    "levels": [
+      17,
+      24
+    ],
+    "window": "Return to the gardener",
+    "stages": [
+      "Build a supplied garden boundary and safe alternate shelter",
+      "keep the creature's changed body unchanged",
+      "return to a usable garden"
+    ],
+    "character_detail": "A boundary protects the vegetables while alternate shelter gives the animal somewhere to go. The creatures altered body stays altered.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S13",
+    "quest": "S13",
+    "name": "The Gnome's Impossible Measure",
+    "levels": [
+      17,
+      24
+    ],
+    "window": "Regional exploration before urgent rescue",
+    "stages": [
+      "Compare the instrument against bell, bank and old post",
+      "discover which marker moved",
+      "realign the tool using a verified baseline"
+    ],
+    "character_detail": "Pem checks his instrument competently; one physical reference post has moved. No new dimensional rupture is invented.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S14",
+    "quest": "S14",
+    "name": "A Route Someone Can Use",
+    "levels": [
+      17,
+      24
+    ],
+    "window": "Next outing after S13",
+    "stages": [
+      "Walk the corrected route",
+      "place three supplied visible markers",
+      "watch a worker use the route without a lecture"
+    ],
+    "character_detail": "Place markers and see a worker follow them. The main rescue independently has a viable approach if this chain is skipped.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S15",
+    "quest": "S15",
+    "name": "An Axe Carried the Wrong Way",
+    "levels": [
+      10,
+      17
+    ],
+    "window": "Workshop visit",
+    "stages": [
+      "Inspect the damaged tool and witness route",
+      "establish why the orc carried it to repair",
+      "present the concrete account to the accuser"
+    ],
+    "character_detail": "Osk Reedhands tool needs practical work. Witnesses distinguish carrying an axe from threatening somebody; Osk has his own temper and humor.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S16",
+    "quest": "S16",
+    "name": "Finish the Job",
+    "levels": [
+      10,
+      24
+    ],
+    "window": "Safe preparation interval or after road opens",
+    "stages": [
+      "Accompany the traveler to the practical job",
+      "help finish its ordinary purpose",
+      "allow a voluntary apology without forcing forgiveness"
+    ],
+    "character_detail": "Osk finishes the ordinary job. An apology is offered, but he decides whether to accept it.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S17",
+    "quest": "S17",
+    "name": "The Dragonite's Commission",
+    "levels": [
+      17,
+      24
+    ],
+    "window": "Regional exploration",
+    "stages": [
+      "Hear the traveling craftsperson's memorial commission",
+      "collect the supplied or personally gathered material",
+      "verify the intended recipient"
+    ],
+    "character_detail": "Sirin Glassmark discusses what a memorial must withstand before speaking about the person it honors. No dragon identity reveal.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S18",
+    "quest": "S18",
+    "name": "A Name in the Finished Work",
+    "levels": [
+      31,
+      40
+    ],
+    "window": "After time for the commissioned work",
+    "stages": [
+      "Inspect the finished piece",
+      "ask where it may be displayed",
+      "include the recipient's name and leave the grief private"
+    ],
+    "character_detail": "The recipient contributes their own memory. Display happens with consent, not as a compulsory speech at Nells reunion.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S19",
+    "quest": "S19",
+    "name": "A Promise from the High Country",
+    "levels": [
+      17,
+      24
+    ],
+    "window": "Regional exploration",
+    "stages": [
+      "Inspect the courier's actual parcel",
+      "compare the recipient's expectation with written terms",
+      "trace the disrupted delivery route"
+    ],
+    "character_detail": "Tessa Highroad produces the actual terms of a delivery. Her conduct complicates prejudice while leaving the wider political dispute unresolved.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S20",
+    "quest": "S20",
+    "name": "What Was Actually Promised",
+    "levels": [
+      31,
+      40
+    ],
+    "window": "Safe later town visit",
+    "stages": [
+      "Agree a specific handover both accept",
+      "deliver the useful item",
+      "show the courier keeping a modest promise"
+    ],
+    "character_detail": "Resolve a concrete mismatch of expectation and promise. This is a personal delivery, not an international treaty.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S21",
+    "quest": "S21",
+    "name": "The Elf Who Cannot Remember a Name",
+    "levels": [
+      17,
+      24
+    ],
+    "window": "Regional exploration",
+    "stages": [
+      "Follow an old traveler's remembered path",
+      "compare a household object with an ordinary record",
+      "identify the friend's family without a lore quiz"
+    ],
+    "character_detail": "Maelin remembers a route and a song but not a human friends name. Ask about a particular household without turning memory loss into mockery.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S22",
+    "quest": "S22",
+    "name": "Someone Who Still Knows the Song",
+    "levels": [
+      38,
+      40
+    ],
+    "window": "After the road opens",
+    "stages": [
+      "Find the living relative after the road opens",
+      "hear their version of the song",
+      "preserve the relationship with consent"
+    ],
+    "character_detail": "A living descendant can now make the trip and knows another verse. They have a present life; no automatic restricted archive pass.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S23",
+    "quest": "S23",
+    "name": "A Place for the Next Traveler",
+    "levels": [
+      31,
+      38
+    ],
+    "window": "After crew_rescued",
+    "stages": [
+      "Hear two rescued workers' different wishes",
+      "inspect surface and station work options",
+      "record the choices without another rescue"
+    ],
+    "character_detail": "Lenn wants station work; Mila wants surface work. Both choices are valid. Neither must return underground to repay the player.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S24",
+    "quest": "S24",
+    "name": "Work on Their Own Terms",
+    "levels": [
+      38,
+      40
+    ],
+    "window": "After road_open",
+    "stages": [
+      "Help prepare each chosen workspace",
+      "deliver supported supplies",
+      "return later to see both livelihoods continuing"
+    ],
+    "character_detail": "Deliver practical supported supplies to their chosen workplaces. Later visits show both people contributing on their own terms.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S25",
+    "quest": "S25",
+    "name": "The Camp Above the Mist",
+    "levels": [
+      1,
+      5
+    ],
+    "window": "Before the first clash",
+    "stages": [
+      "Notice a visible detour above mist",
+      "reach it using ordinary footing",
+      "inspect the earlier camp and take a modest cache"
+    ],
+    "character_detail": "A visible safe detour leads to an old campsite and a modest cache. It frames mist and nearby forest, never the whole World Tree.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S26",
+    "quest": "S26",
+    "name": "The Locked Cupboard",
+    "levels": [
+      5,
+      17
+    ],
+    "window": "After the first inn night",
+    "stages": [
+      "Inspect the supposedly haunted cupboard",
+      "follow small physical signs",
+      "relocate the clever animal without a fight"
+    ],
+    "character_detail": "Dena has let a ghost story outgrow a bad latch and a clever animals entrance. Discover the physical explanation; no mandatory pet award.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S27",
+    "quest": "S27",
+    "name": "The Miner's Last Route",
+    "levels": [
+      14,
+      24
+    ],
+    "window": "Optional quarry visit",
+    "stages": [
+      "Follow old working marks at Lantern Quarry",
+      "clear a bounded dangerous workface",
+      "recover a named personal token beside its context"
+    ],
+    "character_detail": "The former workers token has a recognizable personal mark. Share recovery with S78 and preserve where it was found.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S28",
+    "quest": "S28",
+    "name": "A Lamp Left Burning",
+    "levels": [
+      10,
+      24
+    ],
+    "window": "Quiet interval after rescue or later return",
+    "stages": [
+      "Follow the maintained light",
+      "meet its living keeper",
+      "help replace a practical lamp fitting without a supernatural twist"
+    ],
+    "character_detail": "The lamp keeper has ordinary work and a present life beyond grief. A replacement fitting helps; it does not summon a spirit or activate a portal.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S29",
+    "quest": "S29",
+    "name": "The Empty Prize",
+    "levels": [
+      10,
+      17
+    ],
+    "window": "Gathering leisure",
+    "stages": [
+      "Inspect the empty trophy stand",
+      "trace its modest mix-up",
+      "return the prize and enter the optional contest"
+    ],
+    "character_detail": "The lost contest trophy has a proportionate comic explanation. Later arrivals encounter another contest or hear the story, not an auto-failed objective.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S30",
+    "quest": "S30",
+    "name": "The Morning After the Road Opens",
+    "levels": [
+      38,
+      40
+    ],
+    "window": "After road_open",
+    "stages": [
+      "Accompany a worker's first safe return along the reopened road",
+      "let them choose a stopping place",
+      "finish without another ambush"
+    ],
+    "character_detail": "Accompany a recovered worker on a useful independent trip. Let their decisions matter. No surprise fight erases the newly safe road.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S76",
+    "quest": "S76",
+    "name": "Marks on the Pasture Road",
+    "levels": [
+      8,
+      12
+    ],
+    "window": "Early town-region work",
+    "stages": [
+      "Follow the herder's tracks",
+      "defeat the dangerous pack off the supply path",
+      "recover the marked sack and see the path used"
+    ],
+    "character_detail": "The herder uses the path after the dangerous pack is removed. Its marked sack is recovered, and the practical payment closes a straightforward combat job.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S77",
+    "quest": "S77",
+    "name": "What Never Reached the Forge",
+    "levels": [
+      10,
+      17
+    ],
+    "window": "Before known rescue route",
+    "stages": [
+      "Find the abandoned delivery cart",
+      "fight the specific theft camp",
+      "return the identifiable load and quarry route record"
+    ],
+    "character_detail": "The abandoned cart and stamped load make the theft specific. The returned shipment completes the job before the quarry lead begins.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S78",
+    "quest": "S78",
+    "name": "The Quarry Has an Answer",
+    "levels": [
+      14,
+      20
+    ],
+    "window": "Optional level 14–20 outing",
+    "stages": [
+      "Enter Lantern Quarry",
+      "overcome its dangerous occupants and Mauler",
+      "return a work crate and personal marker with an honest reuse assessment"
+    ],
+    "character_detail": "Thieves occupy cutting tunnels; falling stone dust warns of the Mauler. Return the work crate and the S27 marker without inventing another missing crew.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S79",
+    "quest": "S79",
+    "name": "Noise Beyond the Warning Stones",
+    "levels": [
+      17,
+      24
+    ],
+    "window": "Optional scouting before rescue urgency",
+    "stages": [
+      "Observe the heavy animal's territory from safety",
+      "choose when ready to take the Tervuun hunt",
+      "report that individual threat removed"
+    ],
+    "character_detail": "A safe observation point introduces Bracken-Tusks territory. Return when ready; the hunt never gates Nells rescue and does not replace Vharok.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DETAIL_S80",
+    "quest": "S80",
+    "name": "A Debt Beneath the Ford",
+    "levels": [
+      32,
+      40
+    ],
+    "window": "Before depot operation or after its completion",
+    "stages": [
+      "Trace identified lawful cargo to the Underford Cistern",
+      "confront the smugglers",
+      "return goods with evidence of ownership"
+    ],
+    "character_detail": "Lawful cargo is traced to independent smugglers under the ford. Retain ownership evidence; do not call them Ivens secret worldwide network.",
+    "return_state": "Acknowledge the actual recorded result; once-only personal rewards do not duplicate.",
+    "urgent_behavior": "Do not issue a diversion during known trapped-crew rescue or active fire; remain available afterward.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  }
+]

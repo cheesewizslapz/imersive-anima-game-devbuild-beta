@@ -1,0 +1,16 @@
+﻿id,label,state_key,purpose,persistence,reference
+OP_OBJ01,Personal keepsake,home_keepsake_chosen,Optional personal memory selected at home; no stat or secret key.,Issued once; cannot block main progression if absent.,32-Opening-Campaign-Continuity.md
+OP_OBJ02,Bartles marked road cargo,bartle_cargo_recovered,Three identifiable cargo pieces recovered beside the stranded wagon.,Quest escrow; never interchangeable with generic crafting materials.,32-Opening-Campaign-Continuity.md
+OP_OBJ03,Scattered town deliveries,market_parcels_returned,Parcels carried during the later market escape; returned to their recipients.,Separate flags from roadside cargo and S77 shipment.,32-Opening-Campaign-Continuity.md
+OP_OBJ04,Torn harness strap,market_animal_returned,NPC story prop showing a sore shoulder and the missed check.,No player durability or paid repair service introduced.,32-Opening-Campaign-Continuity.md
+OP_OBJ05,Quarry lamp supplies,quarry_lead_heard,A town delivery prompts an optional conversation about the old quarry.,Lead only; no trapped crew or forced dungeon immediately.,32-Opening-Campaign-Continuity.md
+OP_OBJ06,Kettas stamped material load,forge_load_returned,Identifiable shipment stolen in S77.,Return once for payment; generic ore cannot satisfy its identity.,32-Opening-Campaign-Continuity.md
+OP_OBJ07,Quarry route record,quarry_route_known,Evidence from the theft camp or prior quarry exploration.,Record retained in journal; no repeat camp required.,32-Opening-Campaign-Continuity.md
+OP_OBJ08,Quarry workers personal marker,quarry_marker_returned,Personal history for S27 and S78 at the same site.,One recovery can satisfy both accounts; no duplicate physical token.,32-Opening-Campaign-Continuity.md
+OP_OBJ09,Reachable quarry work crate,quarry_crate_returned,Lawful recoverable property distinct from the marker and boss loot.,Return to claimant; cannot consume it to construct a bench.,32-Opening-Campaign-Continuity.md
+OP_OBJ10,Copied watchtower marks,gale_record_copied,Gales optional preserved record.,Source stays intact; rescue route has independent information.,32-Opening-Campaign-Continuity.md
+OP_OBJ11,Outside barricade fastening,rescue_route_known,Physical proof of deliberate closure.,Evidence persists through failed rescue attempts.,32-Opening-Campaign-Continuity.md
+OP_OBJ12,Supplied rescue braces,rescue_support_dispatched,"Essential expedition stock, not a player profession contribution.",Replenish at checkpoint; not sellable for a softlock.,32-Opening-Campaign-Continuity.md
+OP_OBJ13,Nells passage marks,nell_refuge_reached,Directions created by the recent crew in the refuge.,Do not mislabel as ancient food stores or a magic portal key.,32-Opening-Campaign-Continuity.md
+OP_OBJ14,Revoked salvage contract,iven_contract_revoked,Evidence-backed local authority for recovery.,Ivens legal status and civic dialogue change together.,32-Opening-Campaign-Continuity.md
+OP_OBJ15,Guild recommendation,guild_recommendation_received,Eldas account of completed useful deeds.,Reissuable journal credential; no world-saving title or early archive access.,32-Opening-Campaign-Continuity.md

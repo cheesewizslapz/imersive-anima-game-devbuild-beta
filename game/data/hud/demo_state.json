@@ -1,0 +1,37 @@
+{
+ "about": "Fake state for the HUD gallery and the demo scene (hud-build, Oct 14, 2026): stands in for the real game so every widget can be seen and tested. Never used in the real game.",
+ "units": {
+  "player": {"name": "Aria", "level": 12, "hp": 412, "hp_max": 520, "power": 260, "power_max": 340, "power_kind": "mana", "reaction": "friendly", "rank": "normal", "portrait": "res://assets/ui/icons/skills/magic.png"},
+  "target": {"name": "Thornback Boar", "level": 13, "hp": 700, "hp_max": 980, "power": 0, "power_max": 0, "power_kind": "energy", "reaction": "hostile", "rank": "elite", "portrait": "res://assets/ui/icons/skills/strength.png", "screen_pos": [960, 420]},
+  "focus": {"name": "Moss Shaman", "level": 12, "hp": 300, "hp_max": 610, "power": 120, "power_max": 300, "power_kind": "mana", "reaction": "hostile", "rank": "normal", "portrait": ""},
+  "party1": {"name": "Brann", "level": 12, "hp": 600, "hp_max": 640, "power": 40, "power_max": 100, "power_kind": "rage", "reaction": "friendly", "rank": "normal", "portrait": "res://assets/ui/icons/skills/defence.png"},
+  "party2": {"name": "Lio", "level": 11, "hp": 170, "hp_max": 480, "power": 200, "power_max": 300, "power_kind": "mana", "reaction": "friendly", "rank": "normal", "portrait": "res://assets/ui/icons/skills/foraging.png"},
+  "party3": {"name": "Kesh", "level": 12, "hp": 0, "hp_max": 500, "power": 0, "power_max": 100, "power_kind": "energy", "reaction": "friendly", "rank": "normal", "portrait": "res://assets/ui/icons/skills/ranged.png", "dead": true}
+ },
+ "auras": {"player": [["regrowth", 22.0], ["stone_ward", 9.0], ["well_rested", 0.0], ["burning", 6.0]], "target": [["chilled", 5.0], ["rooted", 3.0]]},
+ "xp": {"level": 12, "cur": 3420, "max": 8000, "rested": 1200},
+ "bars": {
+  "main": [["spell", "quick_strike"], ["spell", "ember_bolt"], ["spell", "frost_lance"], ["spell", "cyclone_spin"], ["spell", "thorn_bind"], ["spell", "stone_ward"], ["spell", "mend"], ["spell", "shadow_step"], ["item", "red_potion"], [], [], []],
+  "bar2": [["item", "moon_charm"], ["item", "logs"], [], [], [], [], [], [], [], [], [], []],
+  "stance": [["spell", "stone_ward"], ["spell", "shadow_step"], [], []],
+  "pet": [["spell", "quick_strike"], ["spell", "thorn_bind"], [], [], [], []]
+ },
+ "bags": ["pouch", "pouch", "", ""],
+ "item_counts": {"red_potion": 7, "logs": 23},
+ "quests": [
+  {"id": "q_boars", "title": "Thin the Herd", "objectives": [{"text": "Thornback Boars slain", "cur": 4, "max": 8}]},
+  {"id": "q_herbs", "title": "Glowcap Remedy", "objectives": [{"text": "Glowcaps gathered", "cur": 3, "max": 5}, {"text": "Return to the gazebo", "cur": 0, "max": 1}]},
+  {"id": "q_tower", "title": "The Old Signal Tower", "objectives": [{"text": "Reach the tower on the ridge", "cur": 0, "max": 1}]}
+ ],
+ "chat": [
+  ["system", "Welcome to the hub. Press F7 to switch HUD layouts, F8 to move them."],
+  ["say", "Brann: Pull the boar to the clearing, I'll hold it."],
+  ["party", "Lio: Out of mana in 10, careful."],
+  ["combat", "Your Ember Bolt hits Thornback Boar for 47."],
+  ["whisper", "Kesh whispers: meet at the signal tower after this."],
+  ["system", "Quest progress: Thornback Boars slain 4/8."]
+ ],
+ "minimap": {"image": "res://data/map/hub_map.jpg", "map_px": 4096, "map_size_m": 4096, "origin": [-2048.0, -2022.0], "player": [2.0, 40.0], "zone": "Glowcanopy Jungle", "heading_deg": 30.0},
+ "loot": {"item": "cosmic_chest", "count": 1},
+ "cast": {"spell": "ember_bolt", "elapsed": 0.9}
+}

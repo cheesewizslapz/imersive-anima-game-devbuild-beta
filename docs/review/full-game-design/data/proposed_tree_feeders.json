@@ -1,0 +1,476 @@
+[
+  {
+    "id": "FEED01",
+    "name": "Northern canopy feed",
+    "source_pass": 22,
+    "source_anchor_index": 21,
+    "source_anchor_blender": [
+      1772.4591064453125,
+      -746.5269775390625,
+      2655.679443359375
+    ],
+    "source_anchor_godot": [
+      -727.45,
+      2978.4,
+      -2775.16
+    ],
+    "island": "ISLAND_06",
+    "termination_design_godot": [
+      -553.9,
+      1920.8,
+      -3618.9
+    ],
+    "points_godot": [
+      [
+        -727.45,
+        2978.4,
+        -2775.16
+      ],
+      [
+        -715.59,
+        2921.28,
+        -2809.36
+      ],
+      [
+        -695.25,
+        2864.38,
+        -2841.82
+      ],
+      [
+        -668.65,
+        2807.93,
+        -2872.99
+      ],
+      [
+        -639.15,
+        2752.13,
+        -2903.57
+      ],
+      [
+        -610.66,
+        2697.19,
+        -2934.35
+      ],
+      [
+        -587.1,
+        2643.29,
+        -2966.15
+      ],
+      [
+        -571.75,
+        2590.6,
+        -2999.63
+      ],
+      [
+        -566.76,
+        2539.26,
+        -3035.25
+      ],
+      [
+        -572.79,
+        2489.41,
+        -3073.13
+      ],
+      [
+        -588.91,
+        2441.14,
+        -3113.09
+      ],
+      [
+        -612.72,
+        2394.52,
+        -3154.64
+      ],
+      [
+        -640.68,
+        2349.6,
+        -3197.03
+      ],
+      [
+        -668.63,
+        2306.39,
+        -3239.42
+      ],
+      [
+        -692.44,
+        2264.87,
+        -3280.96
+      ],
+      [
+        -708.57,
+        2225.01,
+        -3320.92
+      ],
+      [
+        -714.6,
+        2186.73,
+        -3358.81
+      ],
+      [
+        -709.6,
+        2149.93,
+        -3394.42
+      ],
+      [
+        -694.25,
+        2114.49,
+        -3427.91
+      ],
+      [
+        -670.69,
+        2080.26,
+        -3459.71
+      ],
+      [
+        -642.2,
+        2047.07,
+        -3490.49
+      ],
+      [
+        -612.7,
+        2014.73,
+        -3521.07
+      ],
+      [
+        -586.11,
+        1983.05,
+        -3552.24
+      ],
+      [
+        -565.76,
+        1951.81,
+        -3584.7
+      ],
+      [
+        -553.9,
+        1920.8,
+        -3618.9
+      ]
+    ],
+    "root_radius_m": [
+      6,
+      3
+    ],
+    "ordinary_and_anima": true,
+    "visual": "Irregular braided living roots with surface-hugging branching veins, forks, moss and attached growth; never a straight neon cable.",
+    "function": "Carries existing Anima and real water/sap from the tree into the installed island network.",
+    "status": "New designer route proposal. Not present in installed geometry, not a verified branch join or collision path.",
+    "inspection": "Confirm source attachment on the actual pass22 mesh and island surface termination; reroute only the proposed curve if needed, never move installed islands."
+  },
+  {
+    "id": "FEED02",
+    "name": "Central canopy feed",
+    "source_pass": 22,
+    "source_anchor_index": 9,
+    "source_anchor_blender": [
+      164.76597595214844,
+      -897.4212036132812,
+      2329.935791015625
+    ],
+    "source_anchor_godot": [
+      -947.67,
+      2652.66,
+      -1175.49
+    ],
+    "island": "ISLAND_09",
+    "termination_design_godot": [
+      -95.9,
+      2084.3,
+      -199.2
+    ],
+    "points_godot": [
+      [
+        -947.67,
+        2652.66,
+        -1175.49
+      ],
+      [
+        -915.74,
+        2615.92,
+        -1131.7
+      ],
+      [
+        -890.34,
+        2579.41,
+        -1082.22
+      ],
+      [
+        -869.74,
+        2543.34,
+        -1028.54
+      ],
+      [
+        -851.38,
+        2507.93,
+        -972.92
+      ],
+      [
+        -832.25,
+        2473.37,
+        -917.97
+      ],
+      [
+        -809.32,
+        2439.86,
+        -866.33
+      ],
+      [
+        -780.08,
+        2407.55,
+        -820.2
+      ],
+      [
+        -742.86,
+        2376.6,
+        -781.03
+      ],
+      [
+        -697.17,
+        2347.13,
+        -749.25
+      ],
+      [
+        -643.71,
+        2319.25,
+        -724.25
+      ],
+      [
+        -584.34,
+        2293.01,
+        -704.4
+      ],
+      [
+        -521.78,
+        2268.48,
+        -687.34
+      ],
+      [
+        -459.22,
+        2245.65,
+        -670.28
+      ],
+      [
+        -399.85,
+        2224.52,
+        -650.44
+      ],
+      [
+        -346.39,
+        2205.05,
+        -625.43
+      ],
+      [
+        -300.7,
+        2187.15,
+        -593.66
+      ],
+      [
+        -263.49,
+        2170.74,
+        -554.48
+      ],
+      [
+        -234.25,
+        2155.68,
+        -508.35
+      ],
+      [
+        -211.32,
+        2141.83,
+        -456.71
+      ],
+      [
+        -192.18,
+        2129.03,
+        -401.77
+      ],
+      [
+        -173.82,
+        2117.08,
+        -346.14
+      ],
+      [
+        -153.23,
+        2105.78,
+        -292.47
+      ],
+      [
+        -127.83,
+        2094.93,
+        -242.99
+      ],
+      [
+        -95.9,
+        2084.3,
+        -199.2
+      ]
+    ],
+    "root_radius_m": [
+      6,
+      3
+    ],
+    "ordinary_and_anima": true,
+    "visual": "Irregular braided living roots with surface-hugging branching veins, forks, moss and attached growth; never a straight neon cable.",
+    "function": "Carries existing Anima and real water/sap from the tree into the installed island network.",
+    "status": "New designer route proposal. Not present in installed geometry, not a verified branch join or collision path.",
+    "inspection": "Confirm source attachment on the actual pass22 mesh and island surface termination; reroute only the proposed curve if needed, never move installed islands."
+  },
+  {
+    "id": "FEED03",
+    "name": "Southern canopy feed",
+    "source_pass": 22,
+    "source_anchor_index": 20,
+    "source_anchor_blender": [
+      -1708.3057861328125,
+      -345.55804443359375,
+      1833.398681640625
+    ],
+    "source_anchor_godot": [
+      -1912.67,
+      2156.12,
+      522.08
+    ],
+    "island": "ISLAND_29",
+    "termination_design_godot": [
+      -226.4,
+      2073.8,
+      1639.4
+    ],
+    "points_godot": [
+      [
+        -1912.67,
+        2156.12,
+        522.08
+      ],
+      [
+        -1845.02,
+        2139.64,
+        572.58
+      ],
+      [
+        -1782.15,
+        2123.38,
+        630.29
+      ],
+      [
+        -1722.81,
+        2107.56,
+        693.32
+      ],
+      [
+        -1665.11,
+        2092.4,
+        758.83
+      ],
+      [
+        -1606.83,
+        2078.09,
+        823.48
+      ],
+      [
+        -1545.78,
+        2064.83,
+        883.93
+      ],
+      [
+        -1480.1,
+        2052.77,
+        937.4
+      ],
+      [
+        -1408.57,
+        2042.08,
+        982.05
+      ],
+      [
+        -1330.83,
+        2032.86,
+        1017.32
+      ],
+      [
+        -1247.4,
+        2025.23,
+        1043.99
+      ],
+      [
+        -1159.64,
+        2019.24,
+        1064.13
+      ],
+      [
+        -1069.53,
+        2014.96,
+        1080.74
+      ],
+      [
+        -979.43,
+        2012.38,
+        1097.35
+      ],
+      [
+        -891.66,
+        2011.51,
+        1117.49
+      ],
+      [
+        -808.23,
+        2012.28,
+        1144.16
+      ],
+      [
+        -730.49,
+        2014.64,
+        1179.43
+      ],
+      [
+        -658.97,
+        2018.47,
+        1224.08
+      ],
+      [
+        -593.29,
+        2023.67,
+        1277.55
+      ],
+      [
+        -532.23,
+        2030.07,
+        1338.0
+      ],
+      [
+        -473.96,
+        2037.52,
+        1402.64
+      ],
+      [
+        -416.26,
+        2045.82,
+        1468.15
+      ],
+      [
+        -356.91,
+        2054.78,
+        1531.19
+      ],
+      [
+        -294.05,
+        2064.18,
+        1588.9
+      ],
+      [
+        -226.4,
+        2073.8,
+        1639.4
+      ]
+    ],
+    "root_radius_m": [
+      6,
+      3
+    ],
+    "ordinary_and_anima": true,
+    "visual": "Irregular braided living roots with surface-hugging branching veins, forks, moss and attached growth; never a straight neon cable.",
+    "function": "Carries existing Anima and real water/sap from the tree into the installed island network.",
+    "status": "New designer route proposal. Not present in installed geometry, not a verified branch join or collision path.",
+    "inspection": "Confirm source attachment on the actual pass22 mesh and island surface termination; reroute only the proposed curve if needed, never move installed islands."
+  }
+]

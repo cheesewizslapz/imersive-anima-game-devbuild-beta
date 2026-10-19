@@ -1,0 +1,26 @@
+{
+  "checked_at_utc": "2026-10-18T13:11:30.035Z",
+  "thread_id": "01a14239-75f4-7710-bc13-6beb42ed6259",
+  "host": "local",
+  "cursor": "5760fcf9-e4dd-4aa6-b32c-9c32a4606835:3",
+  "observed_status": "active inProgress; new production_refinement sources and rendered previews",
+  "scope": "two creatures only; adventure and other commissions stay on hold",
+  "reviewed_paths": [
+    "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\cyan_bone_dragon\\production_refinement\\fly.png",
+    "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\horned_hollow\\production_refinement\\overhead_strike.png",
+    "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\horned_hollow\\production_refinement\\idle_cloth.png",
+    "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\horned_hollow\\production_refinement\\strike_cloth.png"
+  ],
+  "observed_sources": [
+    {"path": "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\cyan_bone_dragon\\production_refinement\\cyan_bone_dragon_bound.blend", "modified_utc": "2026-10-18T13:08:48.4324376Z", "bytes": 4905577},
+    {"path": "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\horned_hollow\\production_refinement\\horned_hollow_cloth_bound.blend", "modified_utc": "2026-10-18T13:10:56.3274293Z", "bytes": 4935473}
+  ],
+  "independent_visual_findings": [
+    "Dragon flight preview no longer shows the previously observed extreme wing-to-leg stretching. This is one rendered pose, not a full wingbeat or engine acceptance.",
+    "Newest demon idle_cloth and strike_cloth show overlapping ragged layers, replacing the preceding long vertical strip silhouette. Shoulder in strike pose appears connected without the previous obvious gap. Reference fidelity and deformation through complete motion remain to review."
+  ],
+  "builder_report": "Material color cleanup underway, followed by animation and effect checks. Binding repair used anatomical region separation for the dragon and continuous shoulder blending for the demon.",
+  "acceptance_limits": "Reviewed Blender stills and source file metadata only. No new GLB observed in production_refinement listing. No current Godot motion, VFX or gameplay-camera acceptance established. Tyler's final creature acceptance remains pending.",
+  "action": "No correction prompt sent: maker is actively addressing the identified defects. No active source files edited, workers launched or prior acceptance results reset.",
+  "next_checkpoint": "Review delivered exports and full motion/effect tests in isolated Godot once supplied; preserve the updated sources and do not reapply findings from superseded clothing versions."
+}

@@ -1,0 +1,50 @@
+{
+  "reviewed_utc": "2026-10-18 00:18:02 UTC",
+  "builder_acknowledged": true,
+  "build_thread": "01a14239-75f4-7710-bc13-6beb42ed6259",
+  "cursor": "2a89047b-e43e-4b9f-a739-1cbf1f5421c7:11",
+  "observed_phase": "Starting separate campaign-profile save/action integration; no campaign milestone proven yet.",
+  "reviewed_evidence": [
+    {
+      "kind": "chat-reported execution with command status",
+      "finding": "Godot boss import checker returned exit 0; actual script validates nonempty meshes, vertex color surfaces and the demon beam origin. This is import integrity only."
+    },
+    {
+      "kind": "local source inspection",
+      "path": "C:\\LocalStudio\\GameEngine\\_terrain_work\\boss_asset_import_check\\check_assets.gd",
+      "finding": "Test does not certify rigging, animation, combat, visual gameplay or performance."
+    },
+    {
+      "kind": "local file hash comparison",
+      "finding": "Both refined model source GLBs match their isolated Godot-test copies.",
+      "files": [
+        {
+          "Path": "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\cyan_bone_dragon\\detail_refinement_v03\\cyan_bone_dragon_detail.glb",
+          "Hash": "90E3ED371B64F27A2600086A82CAFFC3A3BE2AE3FF808632B744674CC4F05D92"
+        },
+        {
+          "Path": "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\horned_hollow\\surface_refinement_v02\\horned_hollow_refined.glb",
+          "Hash": "E5B58D1156E1E6B7E5038B59774BB568EB295CA63E6CB4C10B2B7233905180AD"
+        },
+        {
+          "Path": "C:\\LocalStudio\\GameEngine\\_terrain_work\\boss_asset_import_check\\dragon.glb",
+          "Hash": "90E3ED371B64F27A2600086A82CAFFC3A3BE2AE3FF808632B744674CC4F05D92"
+        },
+        {
+          "Path": "C:\\LocalStudio\\GameEngine\\_terrain_work\\boss_asset_import_check\\demon.glb",
+          "Hash": "E5B58D1156E1E6B7E5038B59774BB568EB295CA63E6CB4C10B2B7233905180AD"
+        },
+        {
+          "Path": "C:\\LocalStudio\\GameEngine\\_terrain_work\\boss_asset_import_check\\check_assets.gd",
+          "Hash": "0DB562E4FD692966358F27C5BE513D1C392FC63AB17185B51C39C939EA73AACE"
+        }
+      ]
+    }
+  ],
+  "concerns": [
+    "Rigging, animation, combat effects and gameplay appearance remain unfinished; no beta acceptance inferred from model imports.",
+    "The asset BUILD_STATUS.md retains earlier study text. Current source refinements and explicit builder acknowledgement supersede those older status statements."
+  ],
+  "action": "Recorded progress; no corrective message or edits to builder-owned files because work is active and no blocking defect is established.",
+  "next_checkpoint": "Critical campaign state, idempotent reward and real supported Warrior action all survive restart through existing HUD."
+}

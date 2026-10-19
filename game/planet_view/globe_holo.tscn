@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://planet_view/globe.tscn" id="1_globe"]
+
+[node name="GlobeHolo" instance=ExtResource("1_globe")]
+holo = true
+radius = 0.6
+spin_degrees_per_second = 10.0
+axial_tilt_degrees = 0.0
+marker_size = 0.9
+start_focus = "hub"

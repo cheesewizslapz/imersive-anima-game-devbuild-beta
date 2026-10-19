@@ -1,0 +1,9 @@
+{
+ "note": "Small, tunable effects of the adventure combat skills (skills helper, Oct 12, 2026), only while Settings > Gameplay > 'Adventure skills affect combat' is on. Per level above 1: attack raises the chance a hit lands clean (a glancing hit does glance_mult damage), strength raises damage dealt, defence lowers damage taken. Ranged and magic raise their own projectile damage.",
+ "accuracy": {"base": 0.8, "per_attack_level": 0.002, "max": 0.99, "glance_mult": 0.5},
+ "damage_per_strength_level": 0.004,
+ "taken_per_defence_level": 0.003,
+ "taken_min_mult": 0.6,
+ "damage_per_ranged_level": 0.004,
+ "damage_per_magic_level": 0.004
+}

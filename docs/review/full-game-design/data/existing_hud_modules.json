@@ -1,0 +1,336 @@
+[
+  {
+    "id": "HUD_MODULE_player_frame",
+    "module_id": "player_frame",
+    "widget_type": "unit_frame",
+    "existing_options": {
+      "unit": "player"
+    },
+    "catalogs": [
+      "classes",
+      "class_level_book"
+    ],
+    "state_route": "UiState.set_unit / set_health / set_power; unit_changed",
+    "population_rule": "Character/target/focus session projections; no invented mana bar or health.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_target_frame",
+    "module_id": "target_frame",
+    "widget_type": "unit_frame",
+    "existing_options": {
+      "unit": "target",
+      "mirrored": true
+    },
+    "catalogs": [
+      "classes",
+      "class_level_book"
+    ],
+    "state_route": "UiState.set_unit / set_health / set_power; unit_changed",
+    "population_rule": "Character/target/focus session projections; no invented mana bar or health.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_focus_frame",
+    "module_id": "focus_frame",
+    "widget_type": "unit_frame",
+    "existing_options": {
+      "unit": "focus",
+      "compact": true,
+      "mirrored": true
+    },
+    "catalogs": [
+      "classes",
+      "class_level_book"
+    ],
+    "state_route": "UiState.set_unit / set_health / set_power; unit_changed",
+    "population_rule": "Character/target/focus session projections; no invented mana bar or health.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_party_frames",
+    "module_id": "party_frames",
+    "widget_type": "party_frames",
+    "existing_options": {
+      "units": [
+        "party1",
+        "party2",
+        "party3"
+      ]
+    },
+    "catalogs": [
+      "classes",
+      "companions"
+    ],
+    "state_route": "UiState.set_unit; unit_changed",
+    "population_rule": "Real party roster, two active companions and permissioned health. Extend existing list to party4 where needed; command-bar slots are not helper slots.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_buffs",
+    "module_id": "buffs",
+    "widget_type": "aura_row",
+    "existing_options": {
+      "unit": "player",
+      "kind": "buff"
+    },
+    "catalogs": [
+      "status_effects",
+      "status_rules"
+    ],
+    "state_route": "UiState.add_aura/remove_aura; auras_changed",
+    "population_rule": "Actual instance, source, magnitude, expiry and charges; one selected aura and shared stacking rules.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_debuffs",
+    "module_id": "debuffs",
+    "widget_type": "aura_row",
+    "existing_options": {
+      "unit": "player",
+      "kind": "debuff"
+    },
+    "catalogs": [
+      "status_effects",
+      "status_rules"
+    ],
+    "state_route": "UiState.add_aura/remove_aura; auras_changed",
+    "population_rule": "Actual instance, source, magnitude, expiry and charges; one selected aura and shared stacking rules.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_minimap",
+    "module_id": "minimap",
+    "widget_type": "minimap",
+    "existing_options": {},
+    "catalogs": [
+      "placements",
+      "islands",
+      "existing_roads"
+    ],
+    "state_route": "UiState.set_minimap; minimap_changed",
+    "population_rule": "Known/discovered map projection, not the full omniscient design atlas.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_quest_tracker",
+    "module_id": "quest_tracker",
+    "widget_type": "quest_tracker",
+    "existing_options": {},
+    "catalogs": [
+      "main_quests",
+      "main_quest_stages",
+      "side_quests"
+    ],
+    "state_route": "UiState.set_quests; quests_changed",
+    "population_rule": "Only current tracked personal stages; completed rescue facts stay completed.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_loot_alert",
+    "module_id": "loot_alert",
+    "widget_type": "loot_alert",
+    "existing_options": {},
+    "catalogs": [
+      "items",
+      "loot_tables"
+    ],
+    "state_route": "UiState.push_loot; loot_event",
+    "population_rule": "Granted reward receipt and pending delivery; no toast for a merely previewed drop.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_chat",
+    "module_id": "chat",
+    "widget_type": "chat",
+    "existing_options": {},
+    "catalogs": [
+      "ui_models"
+    ],
+    "state_route": "UiState.add_chat; chat_added",
+    "population_rule": "Real chat/system notices with privacy, blocks and channel permissions.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_action_bar_1",
+    "module_id": "action_bar_1",
+    "widget_type": "action_bar",
+    "existing_options": {
+      "bar": "main",
+      "slots": 12,
+      "keys": "main"
+    },
+    "catalogs": [
+      "class_abilities",
+      "items"
+    ],
+    "state_route": "UiState.set_slot; bar_changed; UiActions.request_slot/request_bind",
+    "population_rule": "Learned actions and actual owned consumables; preserve installed slot counts.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_action_bar_2",
+    "module_id": "action_bar_2",
+    "widget_type": "action_bar",
+    "existing_options": {
+      "bar": "bar2",
+      "slots": 12,
+      "keys": "none"
+    },
+    "catalogs": [
+      "class_abilities",
+      "items"
+    ],
+    "state_route": "UiState.set_slot; bar_changed; UiActions.request_slot/request_bind",
+    "population_rule": "Learned actions and actual owned consumables; preserve installed slot counts.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_stance_bar",
+    "module_id": "stance_bar",
+    "widget_type": "action_bar",
+    "existing_options": {
+      "bar": "stance",
+      "slots": 4,
+      "small": true,
+      "keys": "none"
+    },
+    "catalogs": [
+      "class_abilities",
+      "items"
+    ],
+    "state_route": "UiState.set_slot; bar_changed; UiActions.request_slot/request_bind",
+    "population_rule": "Learned actions and actual owned consumables; preserve installed slot counts.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_pet_bar",
+    "module_id": "pet_bar",
+    "widget_type": "action_bar",
+    "existing_options": {
+      "bar": "pet",
+      "slots": 6,
+      "small": true,
+      "keys": "none"
+    },
+    "catalogs": [
+      "class_abilities",
+      "items"
+    ],
+    "state_route": "UiState.set_slot; bar_changed; UiActions.request_slot/request_bind",
+    "population_rule": "Learned actions and actual owned consumables; preserve installed slot counts.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_cast_bar",
+    "module_id": "cast_bar",
+    "widget_type": "cast_bar",
+    "existing_options": {
+      "unit": "player"
+    },
+    "catalogs": [
+      "class_abilities"
+    ],
+    "state_route": "UiState.start_cast/end_cast; cast_started/cast_ended",
+    "population_rule": "Real commitment/cancel events and server timing; display does not perform the spell.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_xp_bar",
+    "module_id": "xp_bar",
+    "widget_type": "xp_bar",
+    "existing_options": {
+      "full_width": true
+    },
+    "catalogs": [
+      "class_level_book",
+      "xp_curves"
+    ],
+    "state_route": "UiState.set_xp; xp_changed",
+    "population_rule": "Overall class track. Current XP = cumulative XP minus current level threshold; max = XP to next. At 100 show level-cap state.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_bag_bar",
+    "module_id": "bag_bar",
+    "widget_type": "bag_bar",
+    "existing_options": {},
+    "catalogs": [
+      "items"
+    ],
+    "state_route": "UiState.set_bags; bags_changed",
+    "population_rule": "Owned bags/counts; inventory contents are not the full catalog.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_micro_menu",
+    "module_id": "micro_menu",
+    "widget_type": "micro_menu",
+    "existing_options": {
+      "buttons": "windows"
+    },
+    "catalogs": [
+      "ui_screens"
+    ],
+    "state_route": "HudService.WINDOW_ACTIONS / windows.json",
+    "population_rule": "Existing window IDs, keys and icons continue opening the existing menu shells.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_tooltip",
+    "module_id": "tooltip",
+    "widget_type": "tooltip_spot",
+    "existing_options": {},
+    "catalogs": [
+      "items",
+      "class_abilities",
+      "recipes",
+      "status_effects"
+    ],
+    "state_route": "UiContent.get_def; existing shared tooltip",
+    "population_rule": "Definition plus current rank, item instance, effective stats and owned requirements.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_error_text",
+    "module_id": "error_text",
+    "widget_type": "error_text",
+    "existing_options": {},
+    "catalogs": [
+      "ui_commands"
+    ],
+    "state_route": "UiState.push_error; error_text",
+    "population_rule": "Specific blocked-action reason with recovery; never claim success before commit.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_nameplates",
+    "module_id": "nameplates",
+    "widget_type": "nameplates",
+    "existing_options": {
+      "fixed": true
+    },
+    "catalogs": [
+      "creatures",
+      "npcs"
+    ],
+    "state_route": "UiState units/screen_pos plus permissioned selection",
+    "population_rule": "Distinguish hover/selection, allow genuine click targeting, omit invisible unauthorized actors.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  },
+  {
+    "id": "HUD_MODULE_combat_text",
+    "module_id": "combat_text",
+    "widget_type": "combat_text",
+    "existing_options": {
+      "fixed": true
+    },
+    "catalogs": [
+      "class_abilities",
+      "status_effects"
+    ],
+    "state_route": "UiState.push_combat; combat_event",
+    "population_rule": "Actual acknowledged damage/heal/absorb event, not preview coefficients.",
+    "layout_rule": "Keep installed anchor, offset, scale, visibility and user override; no redesign."
+  }
+]

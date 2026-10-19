@@ -1,0 +1,165 @@
+{
+ "note": "Vendor stub (economy helper, Oct 13, 2026), no screen yet. Vendors.buy / Vendors.sell by id (scripts/economy/vendors.gd), for future town code. buy price = stock price. sell price = floor(values[item] x sell_rate), at least 1; an item with no value (and no default for its category) cannot be sold. Selling always pays less than buying, so there is no loop to farm.",
+ "default_values": {
+  "gear": 40,
+  "weapons": 70,
+  "materials": 2,
+  "keepsakes": 20
+ },
+ "values": {
+  "crystal_shard_teal": 8,
+  "crystal_shard_violet": 10,
+  "crystal_shard_amber": 9,
+  "scale_glimmer": 9,
+  "scale_ember": 8,
+  "feather_sky": 7,
+  "feather_dusk": 6,
+  "trinket_shell": 30,
+  "trinket_bead": 30,
+  "trinket_cog": 34,
+  "logs": 3,
+  "fish": 5,
+  "gold_ore": 22,
+  "crystal": 12,
+  "herbs": 4,
+  "petals": 4,
+  "scale": 5,
+  "feather": 4,
+  "moon_charm": 120,
+  "scroll": 40,
+  "red_potion": 18,
+  "lantern": 60,
+  "compass": 80,
+  "framed_picture": 50,
+  "pouch": 28,
+  "key": 45,
+  "junk_wobbly_tooth": 1,
+  "junk_cracked_mirror": 2,
+  "junk_singed_ribbon": 1,
+  "junk_giggle_bone": 2,
+  "junk_slime_rag": 1,
+  "junk_button_eye": 1,
+  "junk_glass_dust": 1,
+  "junk_wilted_husk": 1,
+  "junk_gnawed_cog": 2,
+  "junk_void_lint": 3,
+  "pigment_silver": 6,
+  "pigment_moss": 5,
+  "pigment_umber": 5,
+  "pigment_violet": 9,
+  "mat_rift_silk": 14,
+  "mat_mirror_glass": 12,
+  "mat_void_ink": 16,
+  "mat_gravity_seed": 18,
+  "mat_split_shell": 12,
+  "mat_ribbon_sinew": 13,
+  "mat_geode_heart": 20,
+  "mat_glass_quill": 15,
+  "mat_echo_pearl": 24,
+  "mat_dragon_ember": 90,
+  "mat_demon_horn": 85,
+  "keep_imp_top_hat": 150,
+  "keep_toad_burp_jar": 150,
+  "keep_split_antler": 150,
+  "keep_hollow_thimble": 150,
+  "keep_crow_monocle": 150,
+  "keep_moth_lace": 150,
+  "keep_roc_egg_shell": 150,
+  "keep_spider_bell": 150,
+  "keep_bloom_tooth": 150,
+  "keep_serpent_bow": 150,
+  "keep_bear_button": 150,
+  "keep_boar_tusk_comb": 150,
+  "keep_hound_whistle": 150,
+  "keep_crab_claw_clip": 150,
+  "keep_golem_geode": 150,
+  "keep_worm_ring": 150,
+  "keep_bulb_lamp": 150,
+  "keep_fc_shell_titan": 600,
+  "keep_fc_dragon": 600,
+  "keep_fc_demon": 600,
+  "keep_fc_dungeon": 600
+ },
+ "vendors": {
+  "gloop_scrapper": {
+   "name": "Gloop the Scrapper",
+   "sell_rate": 0.5,
+   "scrap_bonus": 1.5,
+   "note": "buys anything, pays a little extra for junk; sells cheap odds and ends",
+   "stock": [
+    {
+     "item": "red_potion",
+     "price": 30
+    },
+    {
+     "item": "pouch",
+     "price": 55
+    },
+    {
+     "item": "lantern",
+     "price": 110
+    },
+    {
+     "item": "key",
+     "price": 90
+    },
+    {
+     "item": "pigment_silver",
+     "price": 14
+    },
+    {
+     "item": "pigment_moss",
+     "price": 12
+    },
+    {
+     "item": "pigment_umber",
+     "price": 12
+    },
+    {
+     "item": "crystal_shard_teal",
+     "price": 18
+    }
+   ]
+  },
+  "madam_odds": {
+   "name": "Madam Odds & Ends",
+   "sell_rate": 0.4,
+   "scrap_bonus": 1.0,
+   "note": "fussy about what she buys, sells the strange stuff",
+   "stock": [
+    {
+     "item": "scroll",
+     "price": 80
+    },
+    {
+     "item": "compass",
+     "price": 150
+    },
+    {
+     "item": "framed_picture",
+     "price": 95
+    },
+    {
+     "item": "moon_charm",
+     "price": 260
+    },
+    {
+     "item": "mat_rift_silk",
+     "price": 30
+    },
+    {
+     "item": "mat_mirror_glass",
+     "price": 26
+    },
+    {
+     "item": "mat_void_ink",
+     "price": 34
+    },
+    {
+     "item": "pigment_violet",
+     "price": 20
+    }
+   ]
+  }
+ }
+}

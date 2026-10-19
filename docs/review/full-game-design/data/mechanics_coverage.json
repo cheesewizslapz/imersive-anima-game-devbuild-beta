@@ -1,0 +1,776 @@
+[
+  {
+    "id": "CH01",
+    "feature": "Create a personal character with race, body, face and appearance choices.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "CH02",
+    "feature": "The current seven peoples are humans, elves, dwarves, fish-folk, Dragonites, orcs and Asgardians.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "CH03",
+    "feature": "Any race can choose any class.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "CH04",
+    "feature": "Race-specific movement, resistances and trade aptitudes.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "CH05",
+    "feature": "A shared equipment skeleton within each race, with male/female fit adjustments.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "CH06",
+    "feature": "Warrior and Ninja as concrete existing development directions.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "CH07",
+    "feature": "Six-class proposal: Warrior, Ninja, Mage, Ranger, Warden and Wildcaller, each with three specializations.",
+    "disposition": "Earlier proposal superseded by latest class/skills/no-repair baseline.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "CH08",
+    "feature": "Talent trees, secondary specializations, late heroic paths and respecialization.",
+    "disposition": "Earlier proposal superseded by latest class/skills/no-repair baseline.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "CO01",
+    "feature": "Frequent fighting, substantial dungeons, minibosses and wilderness threats throughout the journey.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "04-Classes-and-Abilities.md"
+  },
+  {
+    "id": "CO02",
+    "feature": "Targeting and basic attacks.",
+    "disposition": "User selected World of Warcraft style persistent click/Tab targeting on October 17; replaces earlier reticle-first proposal.",
+    "chapter": "39-WoW-Style-Targeting.md"
+  },
+  {
+    "id": "CO03",
+    "feature": "Light/heavy attacks, combos, special attacks, blocking, dodging and interrupts.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "04-Classes-and-Abilities.md"
+  },
+  {
+    "id": "CO04",
+    "feature": "Combat resources, cooldowns, charges, cast times and channels.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "04-Classes-and-Abilities.md"
+  },
+  {
+    "id": "CO05",
+    "feature": "Status effects, elemental damage, damage-over-time, healing, control and dispels.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "04-Classes-and-Abilities.md"
+  },
+  {
+    "id": "CO06",
+    "feature": "Threat, tanking, healing and damage roles; taunts and encounter positioning.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "04-Classes-and-Abilities.md"
+  },
+  {
+    "id": "CO07",
+    "feature": "Ten-slot ability bar, spellbook and multiple presets.",
+    "disposition": "Preserve the installed HUD/UI and its bar capacities; earlier ten-slot draft does not remove existing controls.",
+    "chapter": "40-Existing-HUD-Data-Bindings.md"
+  },
+  {
+    "id": "CO08",
+    "feature": "Impact feedback: animation events, hit effects, sound, knockback, cast bars and optional damage numbers.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "04-Classes-and-Abilities.md"
+  },
+  {
+    "id": "CO09",
+    "feature": "Sparring/practice arena, reset console, damage meter, waves, movement course and range tests.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "04-Classes-and-Abilities.md"
+  },
+  {
+    "id": "CO10",
+    "feature": "Growing powerful enough to deliver the final strike.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "04-Classes-and-Abilities.md"
+  },
+  {
+    "id": "MV01",
+    "feature": "Free sprinting, dodging and climbing without a movement stamina bar.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "MV02",
+    "feature": "Climb surfaces that look climbable, rather than only marked points.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "MV03",
+    "feature": "Jumping and possible double jump, air dash, glide, wall movement, ledge grab, grapple and slide.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "MV04",
+    "feature": "Flying mounts as the first flight priority; flying machines, race movement and movement spells as later possibilities.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "MV05",
+    "feature": "Buy a basic mount after a level-20 licence, with an upgraded licence around 50.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "MV06",
+    "feature": "Swimming, underwater travel and possible aquatic mounts.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "MV07",
+    "feature": "Visited waypoints, home return, inn binding and group travel.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "MV08",
+    "feature": "Roads, caravans and memorable journeys between small towns, regional hubs and capitals.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "MV09",
+    "feature": "Tree branches, vines and floating islands as traversable places.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "MV10",
+    "feature": "Momentum flying, traversal races and airborne exploration challenges.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "PR01",
+    "feature": "A campaign planned through level 100, with milestones at 40 and the final 80–100 arc.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "02-Skills-and-Progression.md"
+  },
+  {
+    "id": "PR02",
+    "feature": "Separate character level, trained skill levels, faction rank, item tier and rarity.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "02-Skills-and-Progression.md"
+  },
+  {
+    "id": "PR03",
+    "feature": "Use-based adventure skills.",
+    "disposition": "Earlier proposal superseded by latest class/skills/no-repair baseline.",
+    "chapter": "02-Skills-and-Progression.md"
+  },
+  {
+    "id": "PR04",
+    "feature": "Skill recipes, milestones, trainers and rare skill-specific consumables.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "02-Skills-and-Progression.md"
+  },
+  {
+    "id": "PR05",
+    "feature": "Quest, combat, exploration and crafting reward balance; rested XP, level sync and catch-up.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "02-Skills-and-Progression.md"
+  },
+  {
+    "id": "PR06",
+    "feature": "Personal real-world-learning “System.”",
+    "disposition": "Owner real-world learning remains outside this fantasy release.",
+    "chapter": "02-Skills-and-Progression.md"
+  },
+  {
+    "id": "CR01",
+    "feature": "Resource nodes, gathering actions, tools and resource tiers.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "03-Items-Crafting-and-Economy.md"
+  },
+  {
+    "id": "CR02",
+    "feature": "Regional materials, rare drops and gatherable resources inside dungeons.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "03-Items-Crafting-and-Economy.md"
+  },
+  {
+    "id": "CR03",
+    "feature": "Hunting, fishing, foraging, farming and weather/time-dependent resources.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "03-Items-Crafting-and-Economy.md"
+  },
+  {
+    "id": "CR04",
+    "feature": "Recipes, blueprints, discovery and specialized stations.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "03-Items-Crafting-and-Economy.md"
+  },
+  {
+    "id": "CR05",
+    "feature": "“Words to item”: describe an item, translate its tags into authored parts and rules, preview, adjust and create it.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "03-Items-Crafting-and-Economy.md"
+  },
+  {
+    "id": "CR06",
+    "feature": "Crafting quality, rare ingredients, specializations and master stations.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "03-Items-Crafting-and-Economy.md"
+  },
+  {
+    "id": "CR07",
+    "feature": "Elemental fusion and equipment combination.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "03-Items-Crafting-and-Economy.md"
+  },
+  {
+    "id": "CR08",
+    "feature": "Refining chains, salvage, recrafting, upgrading and work orders.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "03-Items-Crafting-and-Economy.md"
+  },
+  {
+    "id": "CR09",
+    "feature": "Rare recipes and ingredients from adventure, exploration, bosses and relationships.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "03-Items-Crafting-and-Economy.md"
+  },
+  {
+    "id": "CR10",
+    "feature": "Limited wear for core gathering implements.",
+    "disposition": "Earlier proposal superseded by latest class/skills/no-repair baseline.",
+    "chapter": "03-Items-Crafting-and-Economy.md"
+  },
+  {
+    "id": "CR11",
+    "feature": "The Forge as the creation hub, with saved creations and possible later sharing/export.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "03-Items-Crafting-and-Economy.md"
+  },
+  {
+    "id": "EQ01",
+    "feature": "Gear rarity and progression tier are different.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "09-Encounters-and-Loot.md"
+  },
+  {
+    "id": "EQ02",
+    "feature": "Resource-based tier upgrades with regional and boss materials.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "09-Encounters-and-Loot.md"
+  },
+  {
+    "id": "EQ03",
+    "feature": "Starter drops, a full armour set around 40 and strong trinkets around 70.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "09-Encounters-and-Loot.md"
+  },
+  {
+    "id": "EQ04",
+    "feature": "Higher-tier armour sockets and gems; weapon decorations.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "09-Encounters-and-Loot.md"
+  },
+  {
+    "id": "EQ05",
+    "feature": "No durability or repair bills on combat gear or buildings.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "09-Encounters-and-Loot.md"
+  },
+  {
+    "id": "EQ06",
+    "feature": "Bag stacks, split/sort, equipment slots, stash and appearance collection.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "09-Encounters-and-Loot.md"
+  },
+  {
+    "id": "EQ07",
+    "feature": "Boss chests, rare loot, first-clear rewards and repeatable rewards.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "09-Encounters-and-Loot.md"
+  },
+  {
+    "id": "EQ08",
+    "feature": "Transmog, dyes, cosmetic wardrobes, item identification and visible trophies.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "09-Encounters-and-Loot.md"
+  },
+  {
+    "id": "QU01",
+    "feature": "Twenty main arcs, side adventures and regional stories with their own payoffs.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "08-Campaign-and-Side-Quests.md"
+  },
+  {
+    "id": "QU02",
+    "feature": "Seventy-five earlier side outlines plus eighteen added combat/exploration adventures.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "08-Campaign-and-Side-Quests.md"
+  },
+  {
+    "id": "QU03",
+    "feature": "Twelve dungeon briefs, ten optional wilderness bosses and twelve local-contract patterns.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "08-Campaign-and-Side-Quests.md"
+  },
+  {
+    "id": "QU04",
+    "feature": "Repeatable dungeon and wilderness encounters, including threats seen early and challenged later.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "08-Campaign-and-Side-Quests.md"
+  },
+  {
+    "id": "QU05",
+    "feature": "Bosses with readable tells, positioning, behavior changes and environmental interaction.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "08-Campaign-and-Side-Quests.md"
+  },
+  {
+    "id": "QU06",
+    "feature": "Branching cave test dungeon with gatherables, loot rooms, subbosses and a final key/chest.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "08-Campaign-and-Side-Quests.md"
+  },
+  {
+    "id": "QU07",
+    "feature": "Normal/harder modes, challenge keys, raids, small-group vaults, boss rushes and time trials.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "08-Campaign-and-Side-Quests.md"
+  },
+  {
+    "id": "QU08",
+    "feature": "Paid hunting, mob-clearing, escort, recovery, defence and investigation contracts.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "08-Campaign-and-Side-Quests.md"
+  },
+  {
+    "id": "QU09",
+    "feature": "Secrets, treasure maps, puzzles, exploration records and discoveries off the main road.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "08-Campaign-and-Side-Quests.md"
+  },
+  {
+    "id": "QU10",
+    "feature": "Local events, invasions, festivals, races, minigames and community projects.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "08-Campaign-and-Side-Quests.md"
+  },
+  {
+    "id": "QU11",
+    "feature": "Quest journal, chapter recap, markers, progress sharing and return visits.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "08-Campaign-and-Side-Quests.md"
+  },
+  {
+    "id": "QU12",
+    "feature": "Story continuity across repeat play and players at different chapters.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "08-Campaign-and-Side-Quests.md"
+  },
+  {
+    "id": "PV01",
+    "feature": "PvP killer can choose up to three single items from the defeated player.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "PV02",
+    "feature": "Defeated-player spectator option, exit and killcam.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "PV03",
+    "feature": "PvE death, revival, checkpoint and recovery consequences.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "PV04",
+    "feature": "Safe starting zones roughly 300 metres across.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "PV05",
+    "feature": "World PvP, opt-in/risk regions, duels, arenas, battlegrounds and warfronts.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "PV06",
+    "feature": "Honour ranks, PvP rewards, normalization and territory warfare.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "PV07",
+    "feature": "Player attacks on settlements, theft, law, guards and protection from griefing.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "01-Game-Rules.md"
+  },
+  {
+    "id": "CP01",
+    "feature": "A companion roster obtainable through rare world, dungeon and gathering discoveries.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "07-Creatures-and-Companions.md"
+  },
+  {
+    "id": "CP02",
+    "feature": "Companions can gather, fight, help or offer hints according to their design.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "07-Creatures-and-Companions.md"
+  },
+  {
+    "id": "CP03",
+    "feature": "Origin, backstory, personality traits and authored reactions that develop through play.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "07-Creatures-and-Companions.md"
+  },
+  {
+    "id": "CP04",
+    "feature": "Echo as the personal companion, distinct from every normal player's collectible roster.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "07-Creatures-and-Companions.md"
+  },
+  {
+    "id": "CP05",
+    "feature": "Talking weapons or other living items with a voice and an associated ability or exploration use.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "07-Creatures-and-Companions.md"
+  },
+  {
+    "id": "CP06",
+    "feature": "Creature collection, taming, breeding, egg hatching, variants and pet battles.",
+    "disposition": "Selective baseline only: Beastkeeping included; no separate pet-battle system, mandatory seasons or paid-power model.",
+    "chapter": "07-Creatures-and-Companions.md"
+  },
+  {
+    "id": "SO01",
+    "feature": "Recurring characters, remembered actions, return visits and changing relationships.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "SO02",
+    "feature": "Per-faction ranks: Initiate, Sworn, Enforcer, Champion and Exalted.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "SO03",
+    "feature": "Reputation benefits such as safer access, shops, mounts and equipment.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "SO04",
+    "feature": "Groups and guilds with chat, ranks, permissions, shared storage, identity and group activity.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "SO05",
+    "feature": "Late-game player-founded factions, towns or kingdoms.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "SO06",
+    "feature": "Secure trade, mail, friends, party finder and chat channels.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "SO07",
+    "feature": "Shared quest credit, level sync, mentor support and NPC dungeon allies.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "SO08",
+    "feature": "Account-wide mounts, looks, collections, banks, exploration and repeat-story skips.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "SO09",
+    "feature": "Gifts, schedules, support scenes, celebrations, local disputes and town chronicles.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "EC01",
+    "feature": "A deliberately valuable economy: restrained income, meaningful purchases and less disposable loot.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "14-Vendors-Factions-and-Services.md"
+  },
+  {
+    "id": "EC02",
+    "feature": "Gold, upgrade resources and possible separate PvP/event currencies.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "14-Vendors-Factions-and-Services.md"
+  },
+  {
+    "id": "EC03",
+    "feature": "Vendors, buy/sell values, receipts, item recovery and travelling merchants.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "14-Vendors-Factions-and-Services.md"
+  },
+  {
+    "id": "EC04",
+    "feature": "Player markets, commission boards, auction-style sales and direct trade.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "14-Vendors-Factions-and-Services.md"
+  },
+  {
+    "id": "EC05",
+    "feature": "Regional supply and demand, production chains and caravans.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "14-Vendors-Factions-and-Services.md"
+  },
+  {
+    "id": "EC06",
+    "feature": "Gold sinks from mounts, property, services and optional conveniences.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "14-Vendors-Factions-and-Services.md"
+  },
+  {
+    "id": "EC07",
+    "feature": "Shops, workshops and businesses owned by players or NPCs.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "14-Vendors-Factions-and-Services.md"
+  },
+  {
+    "id": "EC08",
+    "feature": "Seasons, reward tracks, weekly chests, monetization and live-service cadence.",
+    "disposition": "Selective baseline only: Beastkeeping included; no separate pet-battle system, mandatory seasons or paid-power model.",
+    "chapter": "14-Vendors-Factions-and-Services.md"
+  },
+  {
+    "id": "BU01",
+    "feature": "Build, move, rotate, replace and remove modular structures, with snap and free-placement possibilities.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "BU02",
+    "feature": "Homes, storage, stations, gardens, trophies and decoration.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "BU03",
+    "feature": "Buildable World Tree branches and platforms, excluding the elven city interior.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "BU04",
+    "feature": "Plenty of land for later settlements, with possible shared plots and instanced neighborhoods.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "BU05",
+    "feature": "Construction-linked settlement growth and protective dome.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "BU06",
+    "feature": "Siege damage, invasions, repairs and restoration quests.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "BU07",
+    "feature": "Doors, movable objects, destructible obstacles, environmental devices and interactive objectives.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "13-Remaining-Systems-and-Content-Rules.md"
+  },
+  {
+    "id": "WO01",
+    "feature": "Anima is primordial; gods master it, while Salarn's tree connects to and circulates existing Anima.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "16-Lore-Continuity-and-Knowledge.md"
+  },
+  {
+    "id": "WO02",
+    "feature": "Roots, veins, vines, ley lines, islands and waterfalls distribute Anima through land and water.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "16-Lore-Continuity-and-Knowledge.md"
+  },
+  {
+    "id": "WO03",
+    "feature": "Blockages can back up through earlier junctions and leak into environments.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "16-Lore-Continuity-and-Knowledge.md"
+  },
+  {
+    "id": "WO04",
+    "feature": "Different causes of blockage, repairs spanning a whole line, changed creatures and dangerous concentrated regions.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "16-Lore-Continuity-and-Knowledge.md"
+  },
+  {
+    "id": "WO05",
+    "feature": "Ancient gateways tap richer dimensions before the tree; overload or broken containment creates tears and escaping Anima.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "16-Lore-Continuity-and-Knowledge.md"
+  },
+  {
+    "id": "WO06",
+    "feature": "Day/night behavior, weather, migration, habitat and escalating creature danger.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "16-Lore-Continuity-and-Knowledge.md"
+  },
+  {
+    "id": "WO07",
+    "feature": "Roaming bosses, tracks, sounds, nests and creatures interacting with terrain or each other.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "16-Lore-Continuity-and-Knowledge.md"
+  },
+  {
+    "id": "WO08",
+    "feature": "Other worlds, dimensions, gods and alien civilizations remain within the creative scope.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "16-Lore-Continuity-and-Knowledge.md"
+  },
+  {
+    "id": "NP01",
+    "feature": "Individual perception and private memory.",
+    "disposition": "Future autonomous system retained as explicit integration contract, not falsely declared implemented.",
+    "chapter": "12-Engineering-and-Playtest-Acceptance.md"
+  },
+  {
+    "id": "NP02",
+    "feature": "Connected individual mind.",
+    "disposition": "Future autonomous system retained as explicit integration contract, not falsely declared implemented.",
+    "chapter": "12-Engineering-and-Playtest-Acceptance.md"
+  },
+  {
+    "id": "NP03",
+    "feature": "Learning, discovery and knowledge transfer.",
+    "disposition": "Future autonomous system retained as explicit integration contract, not falsely declared implemented.",
+    "chapter": "12-Engineering-and-Playtest-Acceptance.md"
+  },
+  {
+    "id": "NP04",
+    "feature": "Physical work, movement, materials, food, sleep and resources.",
+    "disposition": "Future autonomous system retained as explicit integration contract, not falsely declared implemented.",
+    "chapter": "12-Engineering-and-Playtest-Acceptance.md"
+  },
+  {
+    "id": "NP05",
+    "feature": "Independent jobs, trade and invention.",
+    "disposition": "Future autonomous system retained as explicit integration contract, not falsely declared implemented.",
+    "chapter": "12-Engineering-and-Playtest-Acceptance.md"
+  },
+  {
+    "id": "NP06",
+    "feature": "Relationships, families, migration and settlement formation.",
+    "disposition": "Future autonomous system retained as explicit integration contract, not falsely declared implemented.",
+    "chapter": "12-Engineering-and-Playtest-Acceptance.md"
+  },
+  {
+    "id": "NP07",
+    "feature": "Memory of player actions and town history.",
+    "disposition": "Future autonomous system retained as explicit integration contract, not falsely declared implemented.",
+    "chapter": "12-Engineering-and-Playtest-Acceptance.md"
+  },
+  {
+    "id": "NP08",
+    "feature": "Population detail, persistence and performance.",
+    "disposition": "Future autonomous system retained as explicit integration contract, not falsely declared implemented.",
+    "chapter": "12-Engineering-and-Playtest-Acceptance.md"
+  },
+  {
+    "id": "NP09",
+    "feature": "Integration with authored quests and multiplayer.",
+    "disposition": "Future autonomous system retained as explicit integration contract, not falsely declared implemented.",
+    "chapter": "12-Engineering-and-Playtest-Acceptance.md"
+  },
+  {
+    "id": "UI01",
+    "feature": "Health/resource/target frames, ability bars, quest tracker, map and inventory panels.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "11-Interface-Art-Audio-and-Cinematics.md"
+  },
+  {
+    "id": "UI02",
+    "feature": "Character, abilities, skill book, talents, journal, collections, guild, map and group screens.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "11-Interface-Art-Audio-and-Cinematics.md"
+  },
+  {
+    "id": "UI03",
+    "feature": "Search, sorting, area loot, material storage, linked items, clear requirements and tooltips.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "11-Interface-Art-Audio-and-Cinematics.md"
+  },
+  {
+    "id": "UI04",
+    "feature": "Stuck/repeated-death hints, with one global off switch.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "11-Interface-Art-Audio-and-Cinematics.md"
+  },
+  {
+    "id": "UI05",
+    "feature": "Rebindable controls, camera settings, text/UI scale, subtitles and motion comfort.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "11-Interface-Art-Audio-and-Cinematics.md"
+  },
+  {
+    "id": "UI06",
+    "feature": "Photo mode, screenshots, poses, emotes, music and collectible presentation.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "11-Interface-Art-Audio-and-Cinematics.md"
+  },
+  {
+    "id": "UI07",
+    "feature": "Manual/automatic saves, character roster, backups, versioning and recoverable settings.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "11-Interface-Art-Audio-and-Cinematics.md"
+  },
+  {
+    "id": "UI08",
+    "feature": "Single-player, friends co-op and eventual MMO-scale sharing.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "11-Interface-Art-Audio-and-Cinematics.md"
+  },
+  {
+    "id": "UI09",
+    "feature": "Server authority, protected transactions, shared-state saves, permissions and anti-cheat.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "11-Interface-Art-Audio-and-Cinematics.md"
+  },
+  {
+    "id": "UI10",
+    "feature": "Whole-game feel testing and iteration.",
+    "disposition": "Addressed by completed baseline rules and linked catalogs; detailed source options are not all independently adopted.",
+    "chapter": "11-Interface-Art-Audio-and-Cinematics.md"
+  }
+]

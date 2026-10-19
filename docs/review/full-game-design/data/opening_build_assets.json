@@ -1,0 +1,118 @@
+[
+  {
+    "id": "OPEN_ASSET_FOREST",
+    "subject": "Approved forest v02",
+    "design_reference": "references/forest-visual-target-v02.png",
+    "reference_verified": true,
+    "production_file": null,
+    "requirement": "Huge solid 3D vegetation, dense upper and hanging canopy, sunlight openings, mixed natural and unfamiliar color. Keep the wider tree concealed.",
+    "assignment_status": "Reference verified",
+    "opening_delivery_required": true
+  },
+  {
+    "id": "OPEN_ASSET_FAMILY",
+    "subject": "Four family actors per chosen origin",
+    "design_reference": null,
+    "reference_verified": false,
+    "production_file": null,
+    "requirement": "Reuse suitable bodies with origin-consistent names, apparel and four roles. Only the selected household spawns.",
+    "assignment_status": "Production source assignment required",
+    "opening_delivery_required": true
+  },
+  {
+    "id": "OPEN_ASSET_HOME",
+    "subject": "Maintained homestead and practical props",
+    "design_reference": null,
+    "reference_verified": false,
+    "production_file": null,
+    "requirement": "Occupied kitchen, shared bench, used furnishings, half-packed bag, keepsake shelf and garden gate.",
+    "assignment_status": "Production source assignment required",
+    "opening_delivery_required": true
+  },
+  {
+    "id": "OPEN_ASSET_CAMP",
+    "subject": "Camp, shelter and debris effects",
+    "design_reference": null,
+    "reference_verified": false,
+    "production_file": null,
+    "requirement": "Clear dry resting spot, readable stable shelter and ground warnings; preserve safe control and visibility.",
+    "assignment_status": "Production source assignment required",
+    "opening_delivery_required": true
+  },
+  {
+    "id": "OPEN_ASSET_DRAGON",
+    "subject": "User-approved dragon mockup/model",
+    "design_reference": null,
+    "reference_verified": false,
+    "production_file": null,
+    "requirement": "The supplied exact mockup controls appearance. Source/model path must come from the character workflow; do not invent a verified asset assignment.",
+    "assignment_status": "Exact current study located; copy to staging and finish required production work before runtime acceptance",
+    "candidate_source_file": "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\cyan_bone_dragon\\wing_repair_study\\cyan_dragon_cleanup.glb",
+    "candidate_source_sha256": "04f25f7234e2ab88e0c3a050278fc145f0a9e946417dae30a52ef1af98b27840",
+    "editable_source_file": "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\cyan_bone_dragon\\wing_repair_study\\cyan_dragon_cleanup.blend",
+    "opening_delivery_required": true
+  },
+  {
+    "id": "OPEN_ASSET_DEMON",
+    "subject": "User mask-based demon direction",
+    "design_reference": null,
+    "reference_verified": false,
+    "production_file": null,
+    "requirement": "Use the supplied mask/mockup authority and approved redesign. Track the final model/animation path when delivered.",
+    "assignment_status": "Exact current study located; copy to staging and finish required production work before runtime acceptance",
+    "candidate_source_file": "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\horned_hollow\\forward_horns_study\\horned_hollow_forward_horns.glb",
+    "candidate_source_sha256": "a40807208d923d379b9c99eb7d9545ab8c94cbecec1fbc7c0824c1f18618949c",
+    "editable_source_file": "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\horned_hollow\\forward_horns_study\\horned_hollow_forward_horns.blend",
+    "opening_delivery_required": true
+  },
+  {
+    "id": "OPEN_ASSET_BARTLE",
+    "subject": "Bartle, wagon and old pack animal",
+    "design_reference": null,
+    "reference_verified": false,
+    "production_file": null,
+    "requirement": "The animal is a recurring working companion, safe during the road fight. No automatic player mount ownership.",
+    "assignment_status": "Production source assignment required",
+    "opening_delivery_required": true
+  },
+  {
+    "id": "OPEN_ASSET_SCAVENGER",
+    "subject": "Native roadside Ruvashi variant",
+    "design_reference": null,
+    "reference_verified": false,
+    "production_file": null,
+    "requirement": "Bind an approved suitable mob model to CR001 and its early variant; preserve telegraph readability and native anatomy.",
+    "assignment_status": "Production source assignment required",
+    "opening_delivery_required": true
+  },
+  {
+    "id": "OPEN_ASSET_TOWN",
+    "subject": "Old Crown Ford trading yard and inn",
+    "design_reference": null,
+    "reference_verified": false,
+    "production_file": null,
+    "requirement": "Giant local trees, maintained timber/stone, colorful awnings, warm occupied inn and accessible bed.",
+    "assignment_status": "Production source assignment required",
+    "opening_delivery_required": true
+  },
+  {
+    "id": "OPEN_ASSET_GRAVE",
+    "subject": "Safe physical waygraves",
+    "design_reference": null,
+    "reference_verified": false,
+    "production_file": null,
+    "requirement": "Visible local memorials with traversable return routes; no implied death of the living family.",
+    "assignment_status": "Production source assignment required",
+    "opening_delivery_required": true
+  },
+  {
+    "id": "OPEN_ASSET_SOUND",
+    "subject": "Forest, home, road and town sound",
+    "design_reference": null,
+    "reference_verified": false,
+    "production_file": null,
+    "requirement": "Quiet home work, canopy movement, distinct clash warnings, cart noise and market layers. Music leaves dialogue and danger cues audible.",
+    "assignment_status": "Production source assignment required",
+    "opening_delivery_required": true
+  }
+]

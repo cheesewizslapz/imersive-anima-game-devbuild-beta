@@ -1,0 +1,33 @@
+{
+  "id": "ASSET_OPEN_ENV",
+  "title": "Opening woodland and maintained homestead kit",
+  "owner_role": "ROLE_MAKER",
+  "assigned_chat": null,
+  "dependencies": [
+    "BUILD_CONTRACT"
+  ],
+  "documents": [
+    "31-Approved-Forest-Visual-Blend.md",
+    "32-Opening-Campaign-Continuity.md"
+  ],
+  "acceptance": "Prove the selected forest material/lighting treatment in one gameplay corner; no early World Tree reveal.",
+  "purpose": "Environment pilot",
+  "status": "planned",
+  "dispatch_authorized": false,
+  "brief_revision": 1,
+  "staging_directory": "production/staging/ASSET_OPEN_ENV",
+  "allowed_writes": [
+    "production/staging/ASSET_OPEN_ENV/**"
+  ],
+  "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+  "delivery": [
+    "Editable source files",
+    "Engine export and materials/textures/audio as applicable",
+    "Preview at gameplay scale",
+    "Machine-readable file manifest with SHA256",
+    "Import/animation/collision/LOD check report",
+    "Known defects and deviations"
+  ],
+  "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+  "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+}

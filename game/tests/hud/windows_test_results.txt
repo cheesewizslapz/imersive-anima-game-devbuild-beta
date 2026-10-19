@@ -1,0 +1,54 @@
+HUD windows test, 2026-10-15T03:23:43
+
+PASS  key win_character is C  (C)
+PASS  key win_professions is K  (K)
+PASS  key win_talents is N  (N)
+PASS  key win_achievements is Y  (Y)
+PASS  key win_quests is L  (L)
+PASS  key win_housing is H  (H)
+PASS  key win_guild is J  (J)
+PASS  key win_group is I  (I)
+PASS  key win_collections is Shift+P  (Shift+P)
+PASS  key win_guide is Shift+J  (Shift+J)
+PASS  key win_bags is B  (B)
+PASS  key third_person is U  (U)
+PASS  key switch_character is O  (O)
+PASS  key night_flip is Shift+N  (Shift+N)
+PASS  key character_screen is Shift+C  (Shift+C)
+PASS  key skills_tab is Shift+K  (Shift+K)
+PASS  key skill_book is Shift+L  (Shift+L)
+PASS  no two actions share a key
+PASS  the menu has 12 window buttons (WoW's 12)  (12)
+PASS  13 windows in windows.json  (13)
+PASS  window character opens
+PASS  window character closes
+PASS  window professions opens
+PASS  window professions closes
+PASS  window talents opens
+PASS  window talents closes
+PASS  window achievements opens
+PASS  window achievements closes
+PASS  window quests opens
+PASS  window quests closes
+PASS  window housing opens
+PASS  window housing closes
+PASS  window guild opens
+PASS  window guild closes
+PASS  window group opens
+PASS  window group closes
+PASS  window collections opens
+PASS  window collections closes
+PASS  window guide opens
+PASS  window guide closes
+PASS  window shop opens
+PASS  window shop closes
+PASS  window menu opens
+PASS  window menu closes
+PASS  window bags opens
+PASS  window bags closes
+PASS  every tab builds a page  (40 of 40)
+PASS  Esc closes the window on top only
+PASS  the old 'spellbook' button opens Talents & Spellbook
+PASS  with no window open, Esc is left to the game menu
+
+RESULT PASS  50 passed, 0 failed, 3.5 s

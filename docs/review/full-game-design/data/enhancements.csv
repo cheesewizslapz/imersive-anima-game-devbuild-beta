@@ -1,0 +1,121 @@
+﻿id,type,effect,value,unit,unique_name,swappable,consumed_on_swap
+GEM_01_HEART,gem,maximum health,12,flat,Heart,True,False
+GEM_01_EDGE,gem,attack rating,2,flat,Edge,True,False
+GEM_01_VEIL,gem,armor,5,flat,Veil,True,False
+GEM_01_LENS,gem,critical chance,0.2,percentage points,Lens,True,False
+RUNE_01_TIDE,rune,"On a direct hit, apply a two-second 10% slow, once per eight seconds.",1,band increases proc shield/damage magnitude by 0.2 percentage points only,Tide,True,False
+RUNE_01_CINDER,rune,Convert 10% of direct damage to fire; no additional damage multiplier.,1,band increases proc shield/damage magnitude by 0.2 percentage points only,Cinder,True,False
+RUNE_01_ROOT,rune,"Blocking grants a shield equal to 1% maximum health, once per eight seconds.",1,band increases proc shield/damage magnitude by 0.2 percentage points only,Root,True,False
+RUNE_01_STORM,rune,"An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",1,band increases proc shield/damage magnitude by 0.2 percentage points only,Storm,True,False
+DECO_01_TRAIL_BELL,decoration,Mark a recent gathering node on your local map; no automated collection.,1,visual material grade; utility does not stack by repeated copies,Trail Bell,True,False
+DECO_01_RESCUE_CORD,decoration,Assisting a downed ally creates a 3% maximum-health shield for both.,1,visual material grade; utility does not stack by repeated copies,Rescue Cord,True,False
+DECO_01_SURVEY_WING,decoration,Display approximate distance to a player-selected waypoint.,1,visual material grade; utility does not stack by repeated copies,Survey Wing,True,False
+DECO_01_STEADY_GRIP,decoration,"Reduces incoming knockback distance by 5%, capped at 20% across gear.",1,visual material grade; utility does not stack by repeated copies,Steady Grip,True,False
+GEM_02_HEART,gem,maximum health,24,flat,Heart,True,False
+GEM_02_EDGE,gem,attack rating,4,flat,Edge,True,False
+GEM_02_VEIL,gem,armor,10,flat,Veil,True,False
+GEM_02_LENS,gem,critical chance,0.4,percentage points,Lens,True,False
+RUNE_02_TIDE,rune,"On a direct hit, apply a two-second 10% slow, once per eight seconds.",2,band increases proc shield/damage magnitude by 0.2 percentage points only,Tide,True,False
+RUNE_02_CINDER,rune,Convert 10% of direct damage to fire; no additional damage multiplier.,2,band increases proc shield/damage magnitude by 0.2 percentage points only,Cinder,True,False
+RUNE_02_ROOT,rune,"Blocking grants a shield equal to 1% maximum health, once per eight seconds.",2,band increases proc shield/damage magnitude by 0.2 percentage points only,Root,True,False
+RUNE_02_STORM,rune,"An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",2,band increases proc shield/damage magnitude by 0.2 percentage points only,Storm,True,False
+DECO_02_TRAIL_BELL,decoration,Mark a recent gathering node on your local map; no automated collection.,2,visual material grade; utility does not stack by repeated copies,Trail Bell,True,False
+DECO_02_RESCUE_CORD,decoration,Assisting a downed ally creates a 3% maximum-health shield for both.,2,visual material grade; utility does not stack by repeated copies,Rescue Cord,True,False
+DECO_02_SURVEY_WING,decoration,Display approximate distance to a player-selected waypoint.,2,visual material grade; utility does not stack by repeated copies,Survey Wing,True,False
+DECO_02_STEADY_GRIP,decoration,"Reduces incoming knockback distance by 5%, capped at 20% across gear.",2,visual material grade; utility does not stack by repeated copies,Steady Grip,True,False
+GEM_03_HEART,gem,maximum health,36,flat,Heart,True,False
+GEM_03_EDGE,gem,attack rating,6,flat,Edge,True,False
+GEM_03_VEIL,gem,armor,15,flat,Veil,True,False
+GEM_03_LENS,gem,critical chance,0.6,percentage points,Lens,True,False
+RUNE_03_TIDE,rune,"On a direct hit, apply a two-second 10% slow, once per eight seconds.",3,band increases proc shield/damage magnitude by 0.2 percentage points only,Tide,True,False
+RUNE_03_CINDER,rune,Convert 10% of direct damage to fire; no additional damage multiplier.,3,band increases proc shield/damage magnitude by 0.2 percentage points only,Cinder,True,False
+RUNE_03_ROOT,rune,"Blocking grants a shield equal to 1% maximum health, once per eight seconds.",3,band increases proc shield/damage magnitude by 0.2 percentage points only,Root,True,False
+RUNE_03_STORM,rune,"An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",3,band increases proc shield/damage magnitude by 0.2 percentage points only,Storm,True,False
+DECO_03_TRAIL_BELL,decoration,Mark a recent gathering node on your local map; no automated collection.,3,visual material grade; utility does not stack by repeated copies,Trail Bell,True,False
+DECO_03_RESCUE_CORD,decoration,Assisting a downed ally creates a 3% maximum-health shield for both.,3,visual material grade; utility does not stack by repeated copies,Rescue Cord,True,False
+DECO_03_SURVEY_WING,decoration,Display approximate distance to a player-selected waypoint.,3,visual material grade; utility does not stack by repeated copies,Survey Wing,True,False
+DECO_03_STEADY_GRIP,decoration,"Reduces incoming knockback distance by 5%, capped at 20% across gear.",3,visual material grade; utility does not stack by repeated copies,Steady Grip,True,False
+GEM_04_HEART,gem,maximum health,48,flat,Heart,True,False
+GEM_04_EDGE,gem,attack rating,8,flat,Edge,True,False
+GEM_04_VEIL,gem,armor,20,flat,Veil,True,False
+GEM_04_LENS,gem,critical chance,0.8,percentage points,Lens,True,False
+RUNE_04_TIDE,rune,"On a direct hit, apply a two-second 10% slow, once per eight seconds.",4,band increases proc shield/damage magnitude by 0.2 percentage points only,Tide,True,False
+RUNE_04_CINDER,rune,Convert 10% of direct damage to fire; no additional damage multiplier.,4,band increases proc shield/damage magnitude by 0.2 percentage points only,Cinder,True,False
+RUNE_04_ROOT,rune,"Blocking grants a shield equal to 1% maximum health, once per eight seconds.",4,band increases proc shield/damage magnitude by 0.2 percentage points only,Root,True,False
+RUNE_04_STORM,rune,"An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",4,band increases proc shield/damage magnitude by 0.2 percentage points only,Storm,True,False
+DECO_04_TRAIL_BELL,decoration,Mark a recent gathering node on your local map; no automated collection.,4,visual material grade; utility does not stack by repeated copies,Trail Bell,True,False
+DECO_04_RESCUE_CORD,decoration,Assisting a downed ally creates a 3% maximum-health shield for both.,4,visual material grade; utility does not stack by repeated copies,Rescue Cord,True,False
+DECO_04_SURVEY_WING,decoration,Display approximate distance to a player-selected waypoint.,4,visual material grade; utility does not stack by repeated copies,Survey Wing,True,False
+DECO_04_STEADY_GRIP,decoration,"Reduces incoming knockback distance by 5%, capped at 20% across gear.",4,visual material grade; utility does not stack by repeated copies,Steady Grip,True,False
+GEM_05_HEART,gem,maximum health,60,flat,Heart,True,False
+GEM_05_EDGE,gem,attack rating,10,flat,Edge,True,False
+GEM_05_VEIL,gem,armor,25,flat,Veil,True,False
+GEM_05_LENS,gem,critical chance,1.0,percentage points,Lens,True,False
+RUNE_05_TIDE,rune,"On a direct hit, apply a two-second 10% slow, once per eight seconds.",5,band increases proc shield/damage magnitude by 0.2 percentage points only,Tide,True,False
+RUNE_05_CINDER,rune,Convert 10% of direct damage to fire; no additional damage multiplier.,5,band increases proc shield/damage magnitude by 0.2 percentage points only,Cinder,True,False
+RUNE_05_ROOT,rune,"Blocking grants a shield equal to 1% maximum health, once per eight seconds.",5,band increases proc shield/damage magnitude by 0.2 percentage points only,Root,True,False
+RUNE_05_STORM,rune,"An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",5,band increases proc shield/damage magnitude by 0.2 percentage points only,Storm,True,False
+DECO_05_TRAIL_BELL,decoration,Mark a recent gathering node on your local map; no automated collection.,5,visual material grade; utility does not stack by repeated copies,Trail Bell,True,False
+DECO_05_RESCUE_CORD,decoration,Assisting a downed ally creates a 3% maximum-health shield for both.,5,visual material grade; utility does not stack by repeated copies,Rescue Cord,True,False
+DECO_05_SURVEY_WING,decoration,Display approximate distance to a player-selected waypoint.,5,visual material grade; utility does not stack by repeated copies,Survey Wing,True,False
+DECO_05_STEADY_GRIP,decoration,"Reduces incoming knockback distance by 5%, capped at 20% across gear.",5,visual material grade; utility does not stack by repeated copies,Steady Grip,True,False
+GEM_06_HEART,gem,maximum health,72,flat,Heart,True,False
+GEM_06_EDGE,gem,attack rating,12,flat,Edge,True,False
+GEM_06_VEIL,gem,armor,30,flat,Veil,True,False
+GEM_06_LENS,gem,critical chance,1.2,percentage points,Lens,True,False
+RUNE_06_TIDE,rune,"On a direct hit, apply a two-second 10% slow, once per eight seconds.",6,band increases proc shield/damage magnitude by 0.2 percentage points only,Tide,True,False
+RUNE_06_CINDER,rune,Convert 10% of direct damage to fire; no additional damage multiplier.,6,band increases proc shield/damage magnitude by 0.2 percentage points only,Cinder,True,False
+RUNE_06_ROOT,rune,"Blocking grants a shield equal to 1% maximum health, once per eight seconds.",6,band increases proc shield/damage magnitude by 0.2 percentage points only,Root,True,False
+RUNE_06_STORM,rune,"An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",6,band increases proc shield/damage magnitude by 0.2 percentage points only,Storm,True,False
+DECO_06_TRAIL_BELL,decoration,Mark a recent gathering node on your local map; no automated collection.,6,visual material grade; utility does not stack by repeated copies,Trail Bell,True,False
+DECO_06_RESCUE_CORD,decoration,Assisting a downed ally creates a 3% maximum-health shield for both.,6,visual material grade; utility does not stack by repeated copies,Rescue Cord,True,False
+DECO_06_SURVEY_WING,decoration,Display approximate distance to a player-selected waypoint.,6,visual material grade; utility does not stack by repeated copies,Survey Wing,True,False
+DECO_06_STEADY_GRIP,decoration,"Reduces incoming knockback distance by 5%, capped at 20% across gear.",6,visual material grade; utility does not stack by repeated copies,Steady Grip,True,False
+GEM_07_HEART,gem,maximum health,84,flat,Heart,True,False
+GEM_07_EDGE,gem,attack rating,14,flat,Edge,True,False
+GEM_07_VEIL,gem,armor,35,flat,Veil,True,False
+GEM_07_LENS,gem,critical chance,1.4,percentage points,Lens,True,False
+RUNE_07_TIDE,rune,"On a direct hit, apply a two-second 10% slow, once per eight seconds.",7,band increases proc shield/damage magnitude by 0.2 percentage points only,Tide,True,False
+RUNE_07_CINDER,rune,Convert 10% of direct damage to fire; no additional damage multiplier.,7,band increases proc shield/damage magnitude by 0.2 percentage points only,Cinder,True,False
+RUNE_07_ROOT,rune,"Blocking grants a shield equal to 1% maximum health, once per eight seconds.",7,band increases proc shield/damage magnitude by 0.2 percentage points only,Root,True,False
+RUNE_07_STORM,rune,"An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",7,band increases proc shield/damage magnitude by 0.2 percentage points only,Storm,True,False
+DECO_07_TRAIL_BELL,decoration,Mark a recent gathering node on your local map; no automated collection.,7,visual material grade; utility does not stack by repeated copies,Trail Bell,True,False
+DECO_07_RESCUE_CORD,decoration,Assisting a downed ally creates a 3% maximum-health shield for both.,7,visual material grade; utility does not stack by repeated copies,Rescue Cord,True,False
+DECO_07_SURVEY_WING,decoration,Display approximate distance to a player-selected waypoint.,7,visual material grade; utility does not stack by repeated copies,Survey Wing,True,False
+DECO_07_STEADY_GRIP,decoration,"Reduces incoming knockback distance by 5%, capped at 20% across gear.",7,visual material grade; utility does not stack by repeated copies,Steady Grip,True,False
+GEM_08_HEART,gem,maximum health,96,flat,Heart,True,False
+GEM_08_EDGE,gem,attack rating,16,flat,Edge,True,False
+GEM_08_VEIL,gem,armor,40,flat,Veil,True,False
+GEM_08_LENS,gem,critical chance,1.6,percentage points,Lens,True,False
+RUNE_08_TIDE,rune,"On a direct hit, apply a two-second 10% slow, once per eight seconds.",8,band increases proc shield/damage magnitude by 0.2 percentage points only,Tide,True,False
+RUNE_08_CINDER,rune,Convert 10% of direct damage to fire; no additional damage multiplier.,8,band increases proc shield/damage magnitude by 0.2 percentage points only,Cinder,True,False
+RUNE_08_ROOT,rune,"Blocking grants a shield equal to 1% maximum health, once per eight seconds.",8,band increases proc shield/damage magnitude by 0.2 percentage points only,Root,True,False
+RUNE_08_STORM,rune,"An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",8,band increases proc shield/damage magnitude by 0.2 percentage points only,Storm,True,False
+DECO_08_TRAIL_BELL,decoration,Mark a recent gathering node on your local map; no automated collection.,8,visual material grade; utility does not stack by repeated copies,Trail Bell,True,False
+DECO_08_RESCUE_CORD,decoration,Assisting a downed ally creates a 3% maximum-health shield for both.,8,visual material grade; utility does not stack by repeated copies,Rescue Cord,True,False
+DECO_08_SURVEY_WING,decoration,Display approximate distance to a player-selected waypoint.,8,visual material grade; utility does not stack by repeated copies,Survey Wing,True,False
+DECO_08_STEADY_GRIP,decoration,"Reduces incoming knockback distance by 5%, capped at 20% across gear.",8,visual material grade; utility does not stack by repeated copies,Steady Grip,True,False
+GEM_09_HEART,gem,maximum health,108,flat,Heart,True,False
+GEM_09_EDGE,gem,attack rating,18,flat,Edge,True,False
+GEM_09_VEIL,gem,armor,45,flat,Veil,True,False
+GEM_09_LENS,gem,critical chance,1.8,percentage points,Lens,True,False
+RUNE_09_TIDE,rune,"On a direct hit, apply a two-second 10% slow, once per eight seconds.",9,band increases proc shield/damage magnitude by 0.2 percentage points only,Tide,True,False
+RUNE_09_CINDER,rune,Convert 10% of direct damage to fire; no additional damage multiplier.,9,band increases proc shield/damage magnitude by 0.2 percentage points only,Cinder,True,False
+RUNE_09_ROOT,rune,"Blocking grants a shield equal to 1% maximum health, once per eight seconds.",9,band increases proc shield/damage magnitude by 0.2 percentage points only,Root,True,False
+RUNE_09_STORM,rune,"An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",9,band increases proc shield/damage magnitude by 0.2 percentage points only,Storm,True,False
+DECO_09_TRAIL_BELL,decoration,Mark a recent gathering node on your local map; no automated collection.,9,visual material grade; utility does not stack by repeated copies,Trail Bell,True,False
+DECO_09_RESCUE_CORD,decoration,Assisting a downed ally creates a 3% maximum-health shield for both.,9,visual material grade; utility does not stack by repeated copies,Rescue Cord,True,False
+DECO_09_SURVEY_WING,decoration,Display approximate distance to a player-selected waypoint.,9,visual material grade; utility does not stack by repeated copies,Survey Wing,True,False
+DECO_09_STEADY_GRIP,decoration,"Reduces incoming knockback distance by 5%, capped at 20% across gear.",9,visual material grade; utility does not stack by repeated copies,Steady Grip,True,False
+GEM_10_HEART,gem,maximum health,120,flat,Heart,True,False
+GEM_10_EDGE,gem,attack rating,20,flat,Edge,True,False
+GEM_10_VEIL,gem,armor,50,flat,Veil,True,False
+GEM_10_LENS,gem,critical chance,2.0,percentage points,Lens,True,False
+RUNE_10_TIDE,rune,"On a direct hit, apply a two-second 10% slow, once per eight seconds.",10,band increases proc shield/damage magnitude by 0.2 percentage points only,Tide,True,False
+RUNE_10_CINDER,rune,Convert 10% of direct damage to fire; no additional damage multiplier.,10,band increases proc shield/damage magnitude by 0.2 percentage points only,Cinder,True,False
+RUNE_10_ROOT,rune,"Blocking grants a shield equal to 1% maximum health, once per eight seconds.",10,band increases proc shield/damage magnitude by 0.2 percentage points only,Root,True,False
+RUNE_10_STORM,rune,"An interrupted enemy takes 5% additional damage from the next hit, once per ten seconds.",10,band increases proc shield/damage magnitude by 0.2 percentage points only,Storm,True,False
+DECO_10_TRAIL_BELL,decoration,Mark a recent gathering node on your local map; no automated collection.,10,visual material grade; utility does not stack by repeated copies,Trail Bell,True,False
+DECO_10_RESCUE_CORD,decoration,Assisting a downed ally creates a 3% maximum-health shield for both.,10,visual material grade; utility does not stack by repeated copies,Rescue Cord,True,False
+DECO_10_SURVEY_WING,decoration,Display approximate distance to a player-selected waypoint.,10,visual material grade; utility does not stack by repeated copies,Survey Wing,True,False
+DECO_10_STEADY_GRIP,decoration,"Reduces incoming knockback distance by 5%, capped at 20% across gear.",10,visual material grade; utility does not stack by repeated copies,Steady Grip,True,False

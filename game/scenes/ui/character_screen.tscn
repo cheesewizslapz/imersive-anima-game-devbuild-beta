@@ -1,0 +1,860 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/character/character_screen.gd" id="1_screen"]
+[ext_resource type="Script" path="res://scripts/character/turntable.gd" id="2_view"]
+
+[node name="CharacterScreen" type="Control"]
+script = ExtResource("1_screen")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackdropPic" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="View" type="SubViewportContainer" parent="."]
+unique_name_in_owner = true
+stretch = true
+script = ExtResource("2_view")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0.0
+offset_top = 60.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="Viewport" type="SubViewport" parent="View"]
+unique_name_in_owner = true
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1920, 1020)
+render_target_update_mode = 4
+
+[node name="Panels" type="Control" parent="."]
+unique_name_in_owner = true
+mouse_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -560.0
+offset_top = 8.0
+offset_right = 560.0
+offset_bottom = 86.0
+grow_horizontal = 2
+theme_type_variation = "CharBar"
+
+[node name="Row" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ActiveName" type="Label" parent="TopBar/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_type_variation = "CharTitle"
+text = ""
+clip_text = true
+
+[node name="Tabs" type="HBoxContainer" parent="TopBar/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="TabRoster" type="Button" parent="TopBar/Row/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = "CharTab"
+toggle_mode = true
+text = "Roster"
+
+[node name="TabGear" type="Button" parent="TopBar/Row/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = "CharTab"
+toggle_mode = true
+text = "Gear"
+
+[node name="TabLook" type="Button" parent="TopBar/Row/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = "CharTab"
+toggle_mode = true
+text = "Look"
+
+[node name="TabRecord" type="Button" parent="TopBar/Row/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = "CharTab"
+toggle_mode = true
+text = "Record"
+
+[node name="TabBag" type="Button" parent="TopBar/Row/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = "CharTab"
+toggle_mode = true
+text = "Bag"
+
+[node name="TabSkills" type="Button" parent="TopBar/Row/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = "CharTab"
+toggle_mode = true
+text = "Skills"
+
+[node name="CloseButton" type="Button" parent="TopBar/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = "CharTab"
+text = "Close"
+
+[node name="LeftColumn" type="VBoxContainer" parent="Panels"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 104.0
+offset_right = 680.0
+offset_bottom = -90.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="DetailCard" type="PanelContainer" parent="Panels/LeftColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = "CharCard"
+
+[node name="DetailBox" type="VBoxContainer" parent="Panels/LeftColumn/DetailCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RosterDetail" type="Label" parent="Panels/LeftColumn/DetailCard/DetailBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(330, 0)
+autowrap_mode = 3
+text = ""
+
+[node name="BodyButton" type="Button" parent="Panels/LeftColumn/DetailCard/DetailBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Change body…"
+
+[node name="NameBox" type="VBoxContainer" parent="Panels/LeftColumn/DetailCard/DetailBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NameBoxTitle" type="Label" parent="Panels/LeftColumn/DetailCard/DetailBox/NameBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = "CharHeading"
+text = "New character"
+
+[node name="NameLabel" type="Label" parent="Panels/LeftColumn/DetailCard/DetailBox/NameBox"]
+layout_mode = 2
+theme_type_variation = "CharDim"
+text = "Name (1-20 characters)"
+
+[node name="NameEdit" type="LineEdit" parent="Panels/LeftColumn/DetailCard/DetailBox/NameBox"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Type a name"
+max_length = 20
+
+[node name="BodyRow" type="HBoxContainer" parent="Panels/LeftColumn/DetailCard/DetailBox/NameBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BodyLabel" type="Label" parent="Panels/LeftColumn/DetailCard/DetailBox/NameBox/BodyRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+clip_text = true
+
+[node name="ChooseBodyButton" type="Button" parent="Panels/LeftColumn/DetailCard/DetailBox/NameBox/BodyRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Choose body…"
+
+[node name="NameError" type="Label" parent="Panels/LeftColumn/DetailCard/DetailBox/NameBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = "CharError"
+autowrap_mode = 3
+text = ""
+
+[node name="NameButtons" type="HBoxContainer" parent="Panels/LeftColumn/DetailCard/DetailBox/NameBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SaveNameButton" type="Button" parent="Panels/LeftColumn/DetailCard/DetailBox/NameBox/NameButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save"
+
+[node name="CancelNameButton" type="Button" parent="Panels/LeftColumn/DetailCard/DetailBox/NameBox/NameButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancel"
+
+[node name="LeftBoard" type="PanelContainer" parent="Panels/LeftColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_type_variation = "CharBoard"
+
+[node name="Left" type="VBoxContainer" parent="Panels/LeftColumn/LeftBoard"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RosterLeft" type="VBoxContainer" parent="Panels/LeftColumn/LeftBoard/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RosterCount" type="Label" parent="Panels/LeftColumn/LeftBoard/Left/RosterLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = "CharDim"
+text = ""
+horizontal_alignment = 1
+
+[node name="RosterScroll" type="ScrollContainer" parent="Panels/LeftColumn/LeftBoard/Left/RosterLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(560, 372)
+horizontal_scroll_mode = 1
+vertical_scroll_mode = 0
+
+[node name="RosterList" type="HBoxContainer" parent="Panels/LeftColumn/LeftBoard/Left/RosterLeft/RosterScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="GroupButton" type="CheckButton" parent="Panels/LeftColumn/LeftBoard/Left/RosterLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Group view: everyone on the stage"
+
+[node name="RosterButtons" type="HBoxContainer" parent="Panels/LeftColumn/LeftBoard/Left/RosterLeft"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NewButton" type="Button" parent="Panels/LeftColumn/LeftBoard/Left/RosterLeft/RosterButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "New"
+
+[node name="RenameButton" type="Button" parent="Panels/LeftColumn/LeftBoard/Left/RosterLeft/RosterButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Rename"
+
+[node name="DeleteButton" type="Button" parent="Panels/LeftColumn/LeftBoard/Left/RosterLeft/RosterButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = "CharDanger"
+text = "Delete"
+
+[node name="LookLeft" type="VBoxContainer" parent="Panels/LeftColumn/LeftBoard/Left"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Panels/LeftColumn/LeftBoard/Left/LookLeft"]
+layout_mode = 2
+theme_type_variation = "CharHeading"
+text = "Moves"
+
+[node name="AnimButtons" type="GridContainer" parent="Panels/LeftColumn/LeftBoard/Left/LookLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(500, 0)
+columns = 3
+
+[node name="PoseHeading" type="Label" parent="Panels/LeftColumn/LeftBoard/Left/LookLeft"]
+layout_mode = 2
+theme_type_variation = "CharHeading"
+text = "Stage pose"
+
+[node name="PoseRow" type="HBoxContainer" parent="Panels/LeftColumn/LeftBoard/Left/LookLeft"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PosePicker" type="OptionButton" parent="Panels/LeftColumn/LeftBoard/Left/LookLeft/PoseRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResetFacingButton" type="Button" parent="Panels/LeftColumn/LeftBoard/Left/LookLeft/PoseRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset facing"
+
+[node name="BackdropHeading" type="Label" parent="Panels/LeftColumn/LeftBoard/Left/LookLeft"]
+layout_mode = 2
+theme_type_variation = "CharHeading"
+text = "Backdrop"
+
+[node name="BackdropPicker" type="OptionButton" parent="Panels/LeftColumn/LeftBoard/Left/LookLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CompanionHeading" type="Label" parent="Panels/LeftColumn/LeftBoard/Left/LookLeft"]
+layout_mode = 2
+theme_type_variation = "CharHeading"
+text = "Companion"
+
+[node name="CompanionPicker" type="OptionButton" parent="Panels/LeftColumn/LeftBoard/Left/LookLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ViewHint" type="Label" parent="Panels/LeftColumn/LeftBoard/Left/LookLeft"]
+layout_mode = 2
+theme_type_variation = "CharDim"
+text = "Drag the character to spin it, wheel to zoom."
+autowrap_mode = 3
+
+[node name="RecordLeft" type="VBoxContainer" parent="Panels/LeftColumn/LeftBoard/Left"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Panels/LeftColumn/LeftBoard/Left/RecordLeft"]
+layout_mode = 2
+theme_type_variation = "CharHeading"
+text = "Record"
+
+[node name="RecordGrid" type="GridContainer" parent="Panels/LeftColumn/LeftBoard/Left/RecordLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(500, 0)
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="RightBoard" type="PanelContainer" parent="Panels"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -500.0
+offset_top = 104.0
+offset_right = -30.0
+offset_bottom = 180.0
+grow_horizontal = 0
+theme_type_variation = "CharBoard"
+
+[node name="Right" type="VBoxContainer" parent="Panels/RightBoard"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LookRight" type="VBoxContainer" parent="Panels/RightBoard/Right"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Panels/RightBoard/Right/LookRight"]
+layout_mode = 2
+theme_type_variation = "CharHeading"
+text = "Aura colour"
+
+[node name="AuraPresets" type="HBoxContainer" parent="Panels/RightBoard/Right/LookRight"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HueLabel" type="Label" parent="Panels/RightBoard/Right/LookRight"]
+layout_mode = 2
+theme_type_variation = "CharDim"
+text = "Any hue"
+
+[node name="HueSlider" type="HSlider" parent="Panels/RightBoard/Right/LookRight"]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.005
+
+[node name="SwatchRow" type="HBoxContainer" parent="Panels/RightBoard/Right/LookRight"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AuraSwatch" type="ColorRect" parent="Panels/RightBoard/Right/LookRight/SwatchRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+
+[node name="AuraText" type="Label" parent="Panels/RightBoard/Right/LookRight/SwatchRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = ""
+
+[node name="AuraButtons" type="HBoxContainer" parent="Panels/RightBoard/Right/LookRight"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AuraOwnButton" type="Button" parent="Panels/RightBoard/Right/LookRight/AuraButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Body's own"
+
+[node name="AuraPreviewButton" type="Button" parent="Panels/RightBoard/Right/LookRight/AuraButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Show aura"
+
+[node name="PhotoButton" type="Button" parent="Panels/RightBoard/Right/LookRight"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Photo mode"
+
+[node name="CardButton" type="Button" parent="Panels/RightBoard/Right/LookRight"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Make portrait card"
+
+[node name="CardNote" type="Label" parent="Panels/RightBoard/Right/LookRight"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = "CharDim"
+autowrap_mode = 3
+text = ""
+
+[node name="AuraNote" type="Label" parent="Panels/RightBoard/Right/LookRight"]
+layout_mode = 2
+theme_type_variation = "CharDim"
+autowrap_mode = 3
+text = "Saved for this character; the R special uses it in play."
+
+[node name="RecordRight" type="VBoxContainer" parent="Panels/RightBoard/Right"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Panels/RightBoard/Right/RecordRight"]
+layout_mode = 2
+theme_type_variation = "CharHeading"
+text = "Tags"
+
+[node name="TagsLabel" type="Label" parent="Panels/RightBoard/Right/RecordRight"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+text = ""
+
+[node name="TitleLabel" type="Label" parent="Panels/RightBoard/Right/RecordRight"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = "CharValue"
+text = ""
+
+[node name="StatsBox" type="VBoxContainer" parent="Panels/RightBoard/Right/RecordRight"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Panels/RightBoard/Right/RecordRight/StatsBox"]
+layout_mode = 2
+theme_type_variation = "CharHeading"
+text = "Stats"
+
+[node name="StatsGrid" type="GridContainer" parent="Panels/RightBoard/Right/RecordRight/StatsBox"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+
+[node name="GearLeftCol" type="VBoxContainer" parent="Panels"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 450.0
+offset_top = 96.0
+offset_right = 640.0
+offset_bottom = -12.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="SlotsLeft" type="VBoxContainer" parent="Panels/GearLeftCol"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="GearRightCol" type="VBoxContainer" parent="Panels"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = 96.0
+offset_right = -450.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="SlotsRight" type="VBoxContainer" parent="Panels/GearRightCol"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="OutfitCard" type="PanelContainer" parent="Panels"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -300.0
+offset_right = 450.0
+offset_bottom = -100.0
+grow_vertical = 0
+theme_type_variation = "CharCard"
+
+[node name="OutfitBox" type="VBoxContainer" parent="Panels/OutfitCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="OutfitHeading" type="Label" parent="Panels/OutfitCard/OutfitBox"]
+layout_mode = 2
+theme_type_variation = "CharHeading"
+text = "Outfits"
+
+[node name="OutfitRow" type="HBoxContainer" parent="Panels/OutfitCard/OutfitBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="OutfitNameRow" type="HBoxContainer" parent="Panels/OutfitCard/OutfitBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="OutfitName" type="LineEdit" parent="Panels/OutfitCard/OutfitBox/OutfitNameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_length = 16
+placeholder_text = "Outfit name"
+
+[node name="OutfitRenameButton" type="Button" parent="Panels/OutfitCard/OutfitBox/OutfitNameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Rename"
+
+[node name="ItemBox" type="PanelContainer" parent="Panels"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -440.0
+offset_top = 110.0
+offset_right = -30.0
+offset_bottom = 700.0
+grow_horizontal = 0
+theme_type_variation = "CharBoard"
+
+[node name="V" type="VBoxContainer" parent="Panels/ItemBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ItemTitle" type="Label" parent="Panels/ItemBox/V"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = "CharHeading"
+text = ""
+
+[node name="ItemScroll" type="ScrollContainer" parent="Panels/ItemBox/V"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ItemGrid" type="GridContainer" parent="Panels/ItemBox/V/ItemScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 3
+
+[node name="ItemButtons" type="HBoxContainer" parent="Panels/ItemBox/V"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EmptySlotButton" type="Button" parent="Panels/ItemBox/V/ItemButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Empty slot"
+
+[node name="ItemDoneButton" type="Button" parent="Panels/ItemBox/V/ItemButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Done"
+
+[node name="BagPreview" type="Control" parent="Panels"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 0
+offset_left = 880.0
+offset_top = 130.0
+offset_right = 1130.0
+offset_bottom = 470.0
+mouse_filter = 2
+
+[node name="BagPreviewFrame" type="TextureRect" parent="Panels/BagPreview"]
+unique_name_in_owner = true
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BagChosenPic" type="TextureRect" parent="Panels/BagPreview"]
+unique_name_in_owner = true
+layout_mode = 1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = 52.0
+offset_right = -34.0
+offset_bottom = -124.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BagChosenInfo" type="Label" parent="Panels/BagPreview"]
+unique_name_in_owner = true
+layout_mode = 1
+mouse_filter = 2
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -124.0
+offset_right = -30.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = "CharDim"
+horizontal_alignment = 1
+autowrap_mode = 3
+text = ""
+
+[node name="BagBoard" type="PanelContainer" parent="Panels"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -780.0
+offset_top = 104.0
+offset_right = -30.0
+offset_bottom = -110.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_type_variation = "CharBoard"
+
+[node name="BagLeft" type="VBoxContainer" parent="Panels/BagBoard"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BagTop" type="HBoxContainer" parent="Panels/BagBoard/BagLeft"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BagCategories" type="HFlowContainer" parent="Panels/BagBoard/BagLeft/BagTop"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+
+[node name="BagSort" type="Button" parent="Panels/BagBoard/BagLeft/BagTop"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Sort"
+
+[node name="BagCount" type="Label" parent="Panels/BagBoard/BagLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = "CharDim"
+text = ""
+
+[node name="BagScroll" type="ScrollContainer" parent="Panels/BagBoard/BagLeft"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BagGrid" type="GridContainer" parent="Panels/BagBoard/BagLeft/BagScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 5
+
+[node name="BagButtons" type="HBoxContainer" parent="Panels/BagBoard/BagLeft"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BagEquip" type="Button" parent="Panels/BagBoard/BagLeft/BagButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Equip"
+
+[node name="BagTryOn" type="Button" parent="Panels/BagBoard/BagLeft/BagButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Try on"
+
+[node name="BagDrop" type="Button" parent="Panels/BagBoard/BagLeft/BagButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Drop"
+
+[node name="BagSplit" type="Button" parent="Panels/BagBoard/BagLeft/BagButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Split"
+
+[node name="BagKeep" type="Button" parent="Panels/BagBoard/BagLeft/BagButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Keep it"
+
+[node name="BagTakeOff" type="Button" parent="Panels/BagBoard/BagLeft/BagButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Take off"
+
+[node name="BagSlotsLabel" type="Label" parent="Panels/BagBoard/BagLeft"]
+layout_mode = 2
+theme_type_variation = "CharDim"
+text = "Worn (drop a card on a slot to wear it)"
+
+[node name="BagSlots" type="HFlowContainer" parent="Panels/BagBoard/BagLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+
+[node name="BagHint" type="Label" parent="Panels/BagBoard/BagLeft"]
+layout_mode = 2
+theme_type_variation = "CharDim"
+autowrap_mode = 3
+text = "Drag a card onto a slot to wear it, drag a slot back onto the bag to take it off. Right-click a card: equip, try on, drop."
+
+[node name="Hint" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -58.0
+offset_right = 900.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_type_variation = "CharHint"
+text = ""
+
+[node name="PlayButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -98.0
+offset_right = -18.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = "CharPlay"
+text = "Play"

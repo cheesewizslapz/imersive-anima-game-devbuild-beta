@@ -1,0 +1,683 @@
+{
+ "about": "Nile landmarks (region 2: Nine Prism Tombs, guardian, floating pylons, causeway, Traveller's Landing). Godot world placements in placements.json. Blender Z up, front -Y (Godot +Z at rot_y 0).",
+ "placed_triangles_total_near_versions": 176126,
+ "files": [
+  {
+   "file": "causeway_gate.glb",
+   "kind": "landmark",
+   "what": "cliff-notch gate: two battered towers (foundations 14 m into the cliff), glyph panels, horns reaching toward each other, floating gate crystal (gate_crystal + gate_crystal_glow: group gate_float, gi off), braziers, threshold",
+   "size_m": [
+    42.02,
+    17.1,
+    34.74
+   ],
+   "tris": 3746,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -926.0,
+      38.0,
+      -141.51
+     ],
+     "rot_y": 93.09,
+     "id": "gate"
+    }
+   ],
+   "tags": "look=toon",
+   "count_placed": 1,
+   "notes": "triangles by part: {\"body\": 2002, \"crystals\": 304, \"glow\": 864, \"gate_crystals_floating\": 576}"
+  },
+  {
+   "file": "causeway_gate_far.glb",
+   "kind": "far",
+   "what": "simple far version (outline 0, a few hundred triangles) of causeway_gate",
+   "size_m": null,
+   "tris": 104,
+   "pivot": "base_centre",
+   "place": [],
+   "tags": "look=toon, outline=0",
+   "count_placed": 0,
+   "notes": ""
+  },
+  {
+   "file": "causeway_lamp.glb",
+   "kind": "prop",
+   "what": "lamp post with a hooked arm and a hanging gold crystal lantern (kit piece; arm reaches toward local -Y = the road)",
+   "size_m": [
+    1.75,
+    3.45,
+    6.28
+   ],
+   "tris": 570,
+   "pivot": "base_centre",
+   "place": "26 spots: see placements.json",
+   "tags": "look=toon",
+   "count_placed": 26,
+   "notes": ""
+  },
+  {
+   "file": "causeway_parapets.glb",
+   "kind": "ground",
+   "what": "parapet walls, coping, gold string course and a stone glacis down the embankment along both causeway edges, 20 chunk objects (~110 m each), follows the deck heights",
+   "size_m": null,
+   "tris": 16746,
+   "pivot": "world_origin (place at 0,0,0 rot 0)",
+   "place": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rot_y": 0.0,
+     "id": "parapets"
+    }
+   ],
+   "tags": "look=toon",
+   "count_placed": 1,
+   "notes": "triangles by part: {\"walls\": 14016, \"glacis\": 2730}"
+  },
+  {
+   "file": "causeway_pillar.glb",
+   "kind": "prop",
+   "what": "parapet post with a crystal finial (kit piece)",
+   "size_m": [
+    1.75,
+    1.75,
+    4.36
+   ],
+   "tris": 274,
+   "pivot": "base_centre",
+   "place": "53 spots: see placements.json",
+   "tags": "look=toon",
+   "count_placed": 53,
+   "notes": ""
+  },
+  {
+   "file": "guardian_statue.glb",
+   "kind": "landmark",
+   "what": "the plateau guardian: invented four-eyed crested lion-moth lying on a carved plinth, plumed antennae (one broken, crystals growing from the break), plated ruff, folded wing-plates with eyespots (one notched), tail with a crystal tuft, rubble and sand drifts",
+   "size_m": [
+    37.3,
+    61.9,
+    29.98
+   ],
+   "tris": 13094,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -986.63,
+      38.0,
+      -96.55
+     ],
+     "rot_y": 82.0,
+     "id": "guardian"
+    }
+   ],
+   "tags": "look=toon",
+   "count_placed": 1,
+   "notes": "triangles by part: {\"plinth\": 1318, \"body\": 9948, \"crystals\": 708, \"glow\": 1120}"
+  },
+  {
+   "file": "guardian_statue_far.glb",
+   "kind": "far",
+   "what": "simple far version (outline 0, a few hundred triangles) of guardian_statue",
+   "size_m": null,
+   "tris": 328,
+   "pivot": "base_centre",
+   "place": [],
+   "tags": "look=toon, outline=0",
+   "count_placed": 0,
+   "notes": ""
+  },
+  {
+   "file": "mastaba_a.glb",
+   "kind": "prop",
+   "what": "low bench tomb (12 x 7 m, 3.6 m): battered pearl block, rose band, gold cornice, violet false door with a glow line, glyph tiles, a teal roof crystal; fills the cemetery fields in rows (view_distance 700)",
+   "size_m": [
+    13.0,
+    8.0,
+    5.6
+   ],
+   "tris": 336,
+   "pivot": "base_centre",
+   "place": "46 spots: see placements.json",
+   "tags": "look=toon",
+   "count_placed": 46,
+   "notes": ""
+  },
+  {
+   "file": "mastaba_b.glb",
+   "kind": "prop",
+   "what": "smaller bench tomb (9 x 6 m, 3 m): cream block, coral band, two violet roof crystals; cemetery fields",
+   "size_m": [
+    10.0,
+    7.0,
+    5.0
+   ],
+   "tris": 310,
+   "pivot": "base_centre",
+   "place": "22 spots: see placements.json",
+   "tags": "look=toon",
+   "count_placed": 22,
+   "notes": ""
+  },
+  {
+   "file": "mortuary_temple_far.glb",
+   "kind": "far",
+   "what": "simple far version (outline 0, a few hundred triangles) of mortuary_temple",
+   "size_m": null,
+   "tris": 108,
+   "pivot": "base_centre",
+   "place": [],
+   "tags": "look=toon, outline=0",
+   "count_placed": 0,
+   "notes": ""
+  },
+  {
+   "file": "mortuary_temple_gold.glb",
+   "kind": "landmark",
+   "what": "mortuary temple for the gold big tomb (same build, gold crystals and glows)",
+   "size_m": [
+    30.3,
+    40.25,
+    18.0
+   ],
+   "tris": 4692,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -1114.01,
+      38.0,
+      -16.5
+     ],
+     "rot_y": 82.0,
+     "id": "temple_big_b"
+    }
+   ],
+   "tags": "body: look=toon outline_normals=centre; crystals: outline=2; glow: outline=0 shadow=off; *_col-colonly collision",
+   "count_placed": 1,
+   "notes": "triangles by part: {\"body\": 4160, \"crystals\": 160, \"glow\": 372}"
+  },
+  {
+   "file": "mortuary_temple_teal.glb",
+   "kind": "landmark",
+   "what": "mortuary temple for the great tomb: podium, pylon gate, bulb-column court with a crystal altar, side doors, domed sanctuary with a rear door toward the tomb",
+   "size_m": [
+    30.3,
+    40.25,
+    18.0
+   ],
+   "tris": 4692,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -1109.68,
+      38.0,
+      -162.31
+     ],
+     "rot_y": 82.0,
+     "id": "temple_great"
+    }
+   ],
+   "tags": "body: look=toon outline_normals=centre; crystals: outline=2; glow: outline=0 shadow=off; *_col-colonly collision",
+   "count_placed": 1,
+   "notes": "triangles by part: {\"body\": 4160, \"crystals\": 160, \"glow\": 372}"
+  },
+  {
+   "file": "mortuary_temple_violet.glb",
+   "kind": "landmark",
+   "what": "mortuary temple for the violet big tomb (same build, violet crystals and glows)",
+   "size_m": [
+    30.3,
+    40.25,
+    18.0
+   ],
+   "tris": 4692,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -1069.14,
+      38.0,
+      -307.08
+     ],
+     "rot_y": 82.0,
+     "id": "temple_big_a"
+    }
+   ],
+   "tags": "body: look=toon outline_normals=centre; crystals: outline=2; glow: outline=0 shadow=off; *_col-colonly collision",
+   "count_placed": 1,
+   "notes": "triangles by part: {\"body\": 4160, \"crystals\": 160, \"glow\": 372}"
+  },
+  {
+   "file": "plateau_paths.glb",
+   "kind": "ground",
+   "what": "all processional paths on the plateau (avenue 16 m with a teal glow line, branches 10 m, side walks 6 m), kerbs, glyph tiles; built in the plateau frame",
+   "size_m": null,
+   "tris": 4036,
+   "pivot": "plateau centre (-1150, 38, -170), rot_y -8",
+   "place": [
+    {
+     "at": [
+      -1150.0,
+      38.0,
+      -170.0
+     ],
+     "rot_y": -8.0,
+     "id": "paths"
+    }
+   ],
+   "tags": "look=toon",
+   "count_placed": 1,
+   "notes": "triangles by part: {\"paving\": 832, \"kerbs\": 480, \"glow\": 2724}"
+  },
+  {
+   "file": "pylon_a.glb",
+   "kind": "prop",
+   "what": "floating crystal pylon A: teal needle obelisk over a square stepped socket with horns; pylon_a_crystal + pylon_a_glow move together (group pylon_float, gi off): bob along Y, spin about Y",
+   "size_m": [
+    4.6,
+    4.6,
+    18.0
+   ],
+   "tris": 1204,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -950.3,
+      38.0,
+      -153.85
+     ],
+     "rot_y": 82.0,
+     "id": "pylon_plateau_0"
+    },
+    {
+     "at": [
+      -954.06,
+      38.0,
+      -127.11
+     ],
+     "rot_y": 82.0,
+     "id": "pylon_plateau_1"
+    },
+    {
+     "at": [
+      -573.7,
+      14.1,
+      -35.57
+     ],
+     "rot_y": -101.98,
+     "id": "pylon_pad_0"
+    },
+    {
+     "at": [
+      -562.98,
+      14.1,
+      -51.44
+     ],
+     "rot_y": -101.98,
+     "id": "pylon_pad_1"
+    }
+   ],
+   "tags": "socket: look=toon outline_normals=centre; crystal: outline=2 gi=off group=pylon_float; glow: outline=0 gi=off shadow=off group=pylon_float; *_col-colonly",
+   "count_placed": 4,
+   "notes": "triangles by part: {\"socket\": 904, \"crystal\": 16, \"glow\": 284}"
+  },
+  {
+   "file": "pylon_b.glb",
+   "kind": "prop",
+   "what": "floating crystal pylon B: violet hex prism with three orbiting shards over a round shell socket with petals; group pylon_float",
+   "size_m": [
+    4.9,
+    4.98,
+    14.29
+   ],
+   "tris": 1706,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -1040.87,
+      38.0,
+      -314.22
+     ],
+     "rot_y": 82.0,
+     "id": "pylon_plateau_4"
+    },
+    {
+     "at": [
+      -1043.93,
+      38.0,
+      -292.43
+     ],
+     "rot_y": 82.0,
+     "id": "pylon_plateau_5"
+    },
+    {
+     "at": [
+      -1084.75,
+      38.0,
+      -23.49
+     ],
+     "rot_y": 82.0,
+     "id": "pylon_plateau_6"
+    },
+    {
+     "at": [
+      -1087.82,
+      38.0,
+      -1.71
+     ],
+     "rot_y": 82.0,
+     "id": "pylon_plateau_7"
+    }
+   ],
+   "tags": "socket: look=toon outline_normals=centre; crystal: outline=2 gi=off group=pylon_float; glow: outline=0 gi=off shadow=off group=pylon_float; *_col-colonly",
+   "count_placed": 4,
+   "notes": "triangles by part: {\"socket\": 1162, \"crystal\": 72, \"glow\": 472}"
+  },
+  {
+   "file": "pylon_c.glb",
+   "kind": "prop",
+   "what": "floating crystal pylon C: gold stacked three-segment crown over an octagonal fluted socket; group pylon_float",
+   "size_m": [
+    4.4,
+    4.4,
+    16.25
+   ],
+   "tris": 928,
+   "pivot": "base_centre",
+   "place": "10 spots: see placements.json",
+   "tags": "socket: look=toon outline_normals=centre; crystal: outline=2 gi=off group=pylon_float; glow: outline=0 gi=off shadow=off group=pylon_float; *_col-colonly",
+   "count_placed": 10,
+   "notes": "triangles by part: {\"socket\": 544, \"crystal\": 80, \"glow\": 304}"
+  },
+  {
+   "file": "tomb_big_a.glb",
+   "kind": "landmark",
+   "what": "big Prism Tomb, violet cap, 6 tiers, stair, portal, shard halo (spin_slow)",
+   "size_m": [
+    114.6,
+    118.85,
+    64.0
+   ],
+   "tris": 9136,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -1153.31,
+      38.0,
+      -318.91
+     ],
+     "rot_y": 82.0,
+     "id": "big_a"
+    }
+   ],
+   "tags": "body: look=toon outline_normals=centre; cap: look=toon outline=2; glow: outline=0 shadow=off; ring: outline=0 gi=off shadow=off group=spin_slow; <name>_body-colonly collision",
+   "count_placed": 1,
+   "notes": "triangles by part: {\"body\": 7114, \"cap\": 894, \"glow\": 520, \"ring\": 608}"
+  },
+  {
+   "file": "tomb_big_a_far.glb",
+   "kind": "far",
+   "what": "simple far version (outline 0, a few hundred triangles) of tomb_big_a",
+   "size_m": null,
+   "tris": 236,
+   "pivot": "base_centre",
+   "place": [],
+   "tags": "look=toon, outline=0",
+   "count_placed": 0,
+   "notes": ""
+  },
+  {
+   "file": "tomb_big_b.glb",
+   "kind": "landmark",
+   "what": "big Prism Tomb, gold cap, 5 tiers, stair, portal, shard halo (spin_slow)",
+   "size_m": [
+    88.6,
+    92.3,
+    48.0
+   ],
+   "tris": 7944,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -1182.34,
+      38.0,
+      -26.1
+     ],
+     "rot_y": 82.0,
+     "id": "big_b"
+    }
+   ],
+   "tags": "body: look=toon outline_normals=centre; cap: look=toon outline=2; glow: outline=0 shadow=off; ring: outline=0 gi=off shadow=off group=spin_slow; <name>_body-colonly collision",
+   "count_placed": 1,
+   "notes": "triangles by part: {\"body\": 6034, \"cap\": 806, \"glow\": 496, \"ring\": 608}"
+  },
+  {
+   "file": "tomb_big_b_far.glb",
+   "kind": "far",
+   "what": "simple far version (outline 0, a few hundred triangles) of tomb_big_b",
+   "size_m": null,
+   "tris": 226,
+   "pivot": "base_centre",
+   "place": [],
+   "tags": "look=toon, outline=0",
+   "count_placed": 0,
+   "notes": ""
+  },
+  {
+   "file": "tomb_great.glb",
+   "kind": "landmark",
+   "what": "the great Prism Tomb: 8 stepped salt-stone tiers (pearl/cream/rose bands, teal and gold trims), corner pilasters with crystal finials, glyph band, carved portal in a frontispiece, grand stair with glowing balustrades, teal crystal cap cluster and a floating halo of shards (tomb_great_ring: group spin_slow, gi off)",
+   "size_m": [
+    158.6,
+    163.95,
+    90.0
+   ],
+   "tris": 10632,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -1215.64,
+      38.0,
+      -177.2
+     ],
+     "rot_y": 82.0,
+     "id": "great"
+    }
+   ],
+   "tags": "body: look=toon outline_normals=centre; cap: look=toon outline=2; glow: outline=0 shadow=off; ring: outline=0 gi=off shadow=off group=spin_slow; <name>_body-colonly collision",
+   "count_placed": 1,
+   "notes": "triangles by part: {\"body\": 8458, \"cap\": 1070, \"glow\": 496, \"ring\": 608}"
+  },
+  {
+   "file": "tomb_great_far.glb",
+   "kind": "far",
+   "what": "simple far version (outline 0, a few hundred triangles) of tomb_great",
+   "size_m": null,
+   "tris": 256,
+   "pivot": "base_centre",
+   "place": [],
+   "tags": "look=toon, outline=0",
+   "count_placed": 0,
+   "notes": ""
+  },
+  {
+   "file": "tomb_small_a.glb",
+   "kind": "landmark",
+   "what": "queen tomb (teal cap), 4 tiers, portal, chapel with a twin pylon gate in front",
+   "size_m": [
+    42.6,
+    58.7,
+    22.0
+   ],
+   "tris": 2870,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -993.39,
+      38.0,
+      -206.56
+     ],
+     "rot_y": -98.0,
+     "id": "queen_1"
+    },
+    {
+     "at": [
+      -1272.16,
+      38.0,
+      -33.67
+     ],
+     "rot_y": 82.0,
+     "id": "queen_6"
+    }
+   ],
+   "tags": "body: look=toon outline_normals=centre; cap: look=toon outline=2; glow: outline=0 shadow=off; ring: outline=0 gi=off shadow=off group=spin_slow; <name>_body-colonly collision",
+   "count_placed": 2,
+   "notes": "triangles by part: {\"body\": 1862, \"cap\": 476, \"glow\": 532, \"ring\": 0}"
+  },
+  {
+   "file": "tomb_small_a_far.glb",
+   "kind": "far",
+   "what": "simple far version (outline 0, a few hundred triangles) of tomb_small_a",
+   "size_m": null,
+   "tris": 86,
+   "pivot": "base_centre",
+   "place": [],
+   "tags": "look=toon, outline=0",
+   "count_placed": 0,
+   "notes": ""
+  },
+  {
+   "file": "tomb_small_b.glb",
+   "kind": "landmark",
+   "what": "queen tomb (violet cap), 4 tiers, portal, chapel",
+   "size_m": [
+    35.6,
+    50.4,
+    18.5
+   ],
+   "tris": 2704,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -986.99,
+      38.0,
+      -252.11
+     ],
+     "rot_y": -98.0,
+     "id": "queen_2"
+    },
+    {
+     "at": [
+      -1027.44,
+      38.0,
+      -7.36
+     ],
+     "rot_y": -98.0,
+     "id": "queen_5"
+    }
+   ],
+   "tags": "body: look=toon outline_normals=centre; cap: look=toon outline=2; glow: outline=0 shadow=off; ring: outline=0 gi=off shadow=off group=spin_slow; <name>_body-colonly collision",
+   "count_placed": 2,
+   "notes": "triangles by part: {\"body\": 1744, \"cap\": 476, \"glow\": 484, \"ring\": 0}"
+  },
+  {
+   "file": "tomb_small_b_far.glb",
+   "kind": "far",
+   "what": "simple far version (outline 0, a few hundred triangles) of tomb_small_b",
+   "size_m": null,
+   "tris": 86,
+   "pivot": "base_centre",
+   "place": [],
+   "tags": "look=toon, outline=0",
+   "count_placed": 0,
+   "notes": ""
+  },
+  {
+   "file": "tomb_small_c.glb",
+   "kind": "landmark",
+   "what": "queen tomb (gold cap), 3 tiers, portal, chapel",
+   "size_m": [
+    30.6,
+    44.9,
+    15.5
+   ],
+   "tris": 2574,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -985.1,
+      38.0,
+      -294.26
+     ],
+     "rot_y": -98.0,
+     "id": "queen_3"
+    },
+    {
+     "at": [
+      -1019.34,
+      38.0,
+      -50.65
+     ],
+     "rot_y": -98.0,
+     "id": "queen_4"
+    }
+   ],
+   "tags": "body: look=toon outline_normals=centre; cap: look=toon outline=2; glow: outline=0 shadow=off; ring: outline=0 gi=off shadow=off group=spin_slow; <name>_body-colonly collision",
+   "count_placed": 2,
+   "notes": "triangles by part: {\"body\": 1614, \"cap\": 476, \"glow\": 484, \"ring\": 0}"
+  },
+  {
+   "file": "tomb_small_c_far.glb",
+   "kind": "far",
+   "what": "simple far version (outline 0, a few hundred triangles) of tomb_small_c",
+   "size_m": null,
+   "tris": 76,
+   "pivot": "base_centre",
+   "place": [],
+   "tags": "look=toon, outline=0",
+   "count_placed": 0,
+   "notes": ""
+  },
+  {
+   "file": "travellers_landing.glb",
+   "kind": "landmark",
+   "what": "Traveller's Landing: round arrival pad (r 16 m) with paving rings, inlaid glow lines and an arrival sigil, kerb + balustrade + benches on the two arcs, crystal-lamp pillars at the road gaps; the travel beacon (beacon_body react=travel radius 3, beacon_ring spins (gi off, groups travel_beacon_ring, spin), beacon_glow)",
+   "size_m": [
+    32.19,
+    32.32,
+    17.38
+   ],
+   "tris": 7882,
+   "pivot": "base_centre",
+   "place": [
+    {
+     "at": [
+      -575.0,
+      14.0,
+      -48.0
+     ],
+     "rot_y": -101.98,
+     "id": "landing"
+    }
+   ],
+   "tags": "look=toon",
+   "count_placed": 1,
+   "notes": "triangles by part: {\"floor\": 1710, \"glow\": 2220, \"rim\": 2156, \"beacon_body\": 700, \"beacon_ring\": 816, \"beacon_glow\": 280}"
+  }
+ ]
+}

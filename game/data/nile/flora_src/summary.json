@@ -1,0 +1,412 @@
+{
+ "about": "Counts from src/place.py applying out/nile_scatter_rules.json (seed 20261011). Rows are [x, y, z, rot_y, scale] in Godot world coordinates.",
+ "zones_m2": {
+  "kept_empty": 716746,
+  "canal_water": 14369,
+  "harbour_edge": 1465,
+  "slow_river_edge": 51752,
+  "open_water": 1376456,
+  "reed_bank": 31267,
+  "fields": 552945,
+  "field_ditch": 38374,
+  "bank_line": 22602,
+  "cliff": 129050,
+  "spire": 5422,
+  "cliff_foot": 491477,
+  "meadow": 1147684,
+  "grove": 738890,
+  "sandbar": 23903,
+  "wadi": 19155,
+  "tableland": 1284754,
+  "desert_flat": 6976859,
+  "dunes": 3074383,
+  "salt_pan": 79663
+ },
+ "crop_colour_match": 0.9505,
+ "species": {
+  "desert_crystal_spires": {
+   "count": 28,
+   "tris_each": 1196,
+   "class": "rock",
+   "view_distance_m": 600,
+   "rejected_by_spacing": 2
+  },
+  "desert_hoodoo_rocks": {
+   "count": 224,
+   "tris_each": 511,
+   "class": "rock",
+   "view_distance_m": 600,
+   "rejected_by_spacing": 16
+  },
+  "desert_landmark_ribcage": {
+   "count": 1,
+   "tris_each": 22603,
+   "class": "landmark",
+   "view_distance_m": 2500,
+   "rejected_by_spacing": 0
+  },
+  "desert_lantern_palm": {
+   "count": 1293,
+   "tris_each": 2154,
+   "class": "tree",
+   "view_distance_m": 900,
+   "rejected_by_spacing": 124
+  },
+  "desert_mesa_chunk": {
+   "count": 30,
+   "tris_each": 1222,
+   "class": "rock",
+   "view_distance_m": 900,
+   "rejected_by_spacing": 9
+  },
+  "desert_rose_cactus": {
+   "count": 353,
+   "tris_each": 2348,
+   "class": "under",
+   "view_distance_m": 250,
+   "rejected_by_spacing": 11
+  },
+  "desert_saltcup_succulent": {
+   "count": 595,
+   "tris_each": 1604,
+   "class": "small",
+   "view_distance_m": 60,
+   "rejected_by_spacing": 120
+  },
+  "desert_saltgrass_tuft": {
+   "count": 1888,
+   "tris_each": 16,
+   "class": "grass",
+   "view_distance_m": 45,
+   "rejected_by_spacing": 13
+  },
+  "desert_starbloom": {
+   "count": 512,
+   "tris_each": 1649,
+   "class": "small",
+   "view_distance_m": 70,
+   "rejected_by_spacing": 153
+  },
+  "nile_bank_shrub_plume": {
+   "count": 811,
+   "tris_each": 368,
+   "class": "under",
+   "view_distance_m": 160,
+   "rejected_by_spacing": 25
+  },
+  "nile_bank_shrub_puff": {
+   "count": 1915,
+   "tris_each": 910,
+   "class": "under",
+   "view_distance_m": 160,
+   "rejected_by_spacing": 146
+  },
+  "nile_boulder_rose": {
+   "count": 1729,
+   "tris_each": 400,
+   "class": "rock",
+   "view_distance_m": 220,
+   "rejected_by_spacing": 88
+  },
+  "nile_crop_lime_row": {
+   "count": 1563,
+   "tris_each": 216,
+   "class": "crop",
+   "view_distance_m": 130,
+   "rejected_by_spacing": 0
+  },
+  "nile_crop_lime_row_far": {
+   "count": 1563,
+   "tris_each": 6,
+   "class": "crop_far",
+   "view_distance_m": 2500,
+   "rejected_by_spacing": 0
+  },
+  "nile_crop_mint_row": {
+   "count": 1527,
+   "tris_each": 2312,
+   "class": "crop",
+   "view_distance_m": 130,
+   "rejected_by_spacing": 0
+  },
+  "nile_crop_mint_row_far": {
+   "count": 1527,
+   "tris_each": 6,
+   "class": "crop_far",
+   "view_distance_m": 2500,
+   "rejected_by_spacing": 0
+  },
+  "nile_crop_saffron_row": {
+   "count": 756,
+   "tris_each": 132,
+   "class": "crop",
+   "view_distance_m": 130,
+   "rejected_by_spacing": 0
+  },
+  "nile_crop_saffron_row_far": {
+   "count": 756,
+   "tris_each": 6,
+   "class": "crop_far",
+   "view_distance_m": 2500,
+   "rejected_by_spacing": 0
+  },
+  "nile_crop_teal_row": {
+   "count": 2520,
+   "tris_each": 1012,
+   "class": "crop",
+   "view_distance_m": 130,
+   "rejected_by_spacing": 0
+  },
+  "nile_crop_teal_row_far": {
+   "count": 2520,
+   "tris_each": 6,
+   "class": "crop_far",
+   "view_distance_m": 2500,
+   "rejected_by_spacing": 0
+  },
+  "nile_crop_violet_row": {
+   "count": 1690,
+   "tris_each": 1475,
+   "class": "crop",
+   "view_distance_m": 130,
+   "rejected_by_spacing": 0
+  },
+  "nile_crop_violet_row_far": {
+   "count": 1690,
+   "tris_each": 6,
+   "class": "crop_far",
+   "view_distance_m": 2500,
+   "rejected_by_spacing": 0
+  },
+  "nile_dune_spikegrass": {
+   "count": 3278,
+   "tris_each": 20,
+   "class": "grass",
+   "view_distance_m": 50,
+   "rejected_by_spacing": 35
+  },
+  "nile_forked_fan_palm": {
+   "count": 1228,
+   "tris_each": 2836,
+   "class": "tree",
+   "view_distance_m": 450,
+   "rejected_by_spacing": 197
+  },
+  "nile_glow_reed_a": {
+   "count": 1754,
+   "tris_each": 806,
+   "class": "under",
+   "view_distance_m": 140,
+   "rejected_by_spacing": 615
+  },
+  "nile_glow_reed_b": {
+   "count": 1307,
+   "tris_each": 968,
+   "class": "under",
+   "view_distance_m": 140,
+   "rejected_by_spacing": 673
+  },
+  "nile_glow_reed_c": {
+   "count": 707,
+   "tris_each": 710,
+   "class": "under",
+   "view_distance_m": 140,
+   "rejected_by_spacing": 440
+  },
+  "nile_lantern_lily_a": {
+   "count": 948,
+   "tris_each": 1949,
+   "class": "small",
+   "view_distance_m": 110,
+   "rejected_by_spacing": 447
+  },
+  "nile_lantern_lily_b": {
+   "count": 698,
+   "tris_each": 1667,
+   "class": "small",
+   "view_distance_m": 110,
+   "rejected_by_spacing": 272
+  },
+  "nile_meadow_bloom_cyan": {
+   "count": 2588,
+   "tris_each": 1626,
+   "class": "small",
+   "view_distance_m": 70,
+   "rejected_by_spacing": 64
+  },
+  "nile_meadow_bloom_magenta": {
+   "count": 1854,
+   "tris_each": 1296,
+   "class": "small",
+   "view_distance_m": 70,
+   "rejected_by_spacing": 19
+  },
+  "nile_meadow_grass": {
+   "count": 12858,
+   "tris_each": 16,
+   "class": "grass",
+   "view_distance_m": 45,
+   "rejected_by_spacing": 611
+  },
+  "nile_rock_block_large": {
+   "count": 238,
+   "tris_each": 322,
+   "class": "rock",
+   "view_distance_m": 500,
+   "rejected_by_spacing": 30
+  },
+  "nile_rock_slab_mauve": {
+   "count": 1276,
+   "tris_each": 278,
+   "class": "rock",
+   "view_distance_m": 220,
+   "rejected_by_spacing": 48
+  },
+  "nile_salt_crystal_large": {
+   "count": 164,
+   "tris_each": 1152,
+   "class": "rock",
+   "view_distance_m": 600,
+   "rejected_by_spacing": 34
+  },
+  "nile_salt_crystal_medium": {
+   "count": 661,
+   "tris_each": 600,
+   "class": "rock",
+   "view_distance_m": 140,
+   "rejected_by_spacing": 72
+  },
+  "nile_salt_crystal_small": {
+   "count": 2098,
+   "tris_each": 250,
+   "class": "small",
+   "view_distance_m": 60,
+   "rejected_by_spacing": 395
+  },
+  "nile_spindle_palm": {
+   "count": 2086,
+   "tris_each": 2196,
+   "class": "tree",
+   "view_distance_m": 450,
+   "rejected_by_spacing": 416
+  },
+  "nile_talus_pile": {
+   "count": 823,
+   "tris_each": 220,
+   "class": "rock",
+   "view_distance_m": 160,
+   "rejected_by_spacing": 126
+  }
+ },
+ "total_instances_excluding_far_copies": 52001,
+ "views": {
+  "main_plaza": {
+   "at_xz": [
+    0.0,
+    0.0
+   ],
+   "instances_drawn": 11492,
+   "triangles_drawn_before_lod_millions": 1.49
+  },
+  "quay_front": {
+   "at_xz": [
+    212.9,
+    -26.7
+   ],
+   "instances_drawn": 11560,
+   "triangles_drawn_before_lod_millions": 1.7
+  },
+  "arrival_pad": {
+   "at_xz": [
+    -575.0,
+    -48.0
+   ],
+   "instances_drawn": 11138,
+   "triangles_drawn_before_lod_millions": 1.19
+  },
+  "river_at_city": {
+   "at_xz": [
+    377.0,
+    -47.4
+   ],
+   "instances_drawn": 11601,
+   "triangles_drawn_before_lod_millions": 1.84
+  },
+  "island_centre": {
+   "at_xz": [
+    627.2,
+    -1203.2
+   ],
+   "instances_drawn": 9227,
+   "triangles_drawn_before_lod_millions": 4.85
+  },
+  "west_fields_middle": {
+   "at_xz": [
+    412.0,
+    1203.0
+   ],
+   "instances_drawn": 10963,
+   "triangles_drawn_before_lod_millions": 3.11
+  },
+  "plateau_east_rim": {
+   "at_xz": [
+    -949.0,
+    -145.0
+   ],
+   "instances_drawn": 10385,
+   "triangles_drawn_before_lod_millions": 0.97
+  },
+  "escarpment_rim": {
+   "at_xz": [
+    1741.9,
+    -120.0
+   ],
+   "instances_drawn": 11652,
+   "triangles_drawn_before_lod_millions": 1.42
+  },
+  "island_south_beach": {
+   "at_xz": [
+    545.1,
+    -910.5
+   ],
+   "instances_drawn": 10681,
+   "triangles_drawn_before_lod_millions": 3.87
+  },
+  "island_north_tip": {
+   "at_xz": [
+    712.0,
+    -1470.0
+   ],
+   "instances_drawn": 7074,
+   "triangles_drawn_before_lod_millions": 4.45
+  },
+  "dune_crest_southwest": {
+   "at_xz": [
+    -1140.0,
+    906.0
+   ],
+   "instances_drawn": 9664,
+   "triangles_drawn_before_lod_millions": 0.75
+  },
+  "harbour_mole_head": {
+   "at_xz": [
+    217.7,
+    50.0
+   ],
+   "instances_drawn": 11562,
+   "triangles_drawn_before_lod_millions": 1.72
+  },
+  "citadel_terrace": {
+   "at_xz": [
+    -285.7,
+    36.2
+   ],
+   "instances_drawn": 11408,
+   "triangles_drawn_before_lod_millions": 1.35
+  }
+ },
+ "total_triangles_if_all_drawn_at_once": 40253733,
+ "plants_rocks_crystals": 43944,
+ "crop_row_segments": 8056,
+ "crop_plants_in_rows": 204865
+}

@@ -1,0 +1,78 @@
+{
+  "checks_passed": 874,
+  "metrics": {
+    "original_axis_max": {
+      "x": 30,
+      "z": 77
+    },
+    "revised_axis_max": {
+      "x": 1,
+      "z": 2
+    },
+    "resource_candidates": 736,
+    "habitat_candidates": 137,
+    "clusters": 230,
+    "unresolved": [
+      {
+        "id": "CELL_68_FISHING_1",
+        "reason": "No eligible terrain after regional/exclusion filters"
+      },
+      {
+        "id": "CELL_68_FISHING_2",
+        "reason": "No eligible terrain after regional/exclusion filters"
+      },
+      {
+        "id": "CELL_68_FISHING_3",
+        "reason": "No eligible terrain after regional/exclusion filters"
+      },
+      {
+        "id": "CELL_52_FISHING_1",
+        "reason": "No eligible terrain after regional/exclusion filters"
+      },
+      {
+        "id": "CELL_52_FISHING_2",
+        "reason": "No eligible terrain after regional/exclusion filters"
+      },
+      {
+        "id": "CELL_52_FISHING_3",
+        "reason": "No eligible terrain after regional/exclusion filters"
+      }
+    ],
+    "source_grid_quotas_used": false,
+    "game_runtime": "Not run; this is an author-map revision only"
+  },
+  "input_manifest": [
+    {
+      "path": "C:\\LocalStudio\\Docs\\review\\full-game-design\\data\\resource_patches.json",
+      "sha256": "6327b8aad16bb627dd2cc364ee5a2648c1245b569998508eb6ebbb276d7dea89"
+    },
+    {
+      "path": "C:\\LocalStudio\\Docs\\review\\full-game-design\\data\\habitat_plan.json",
+      "sha256": "9f31912effc50320b277a3565d879e6b17befa7206594366a321f06a6aa6b36c"
+    },
+    {
+      "path": "C:\\LocalStudio\\Docs\\review\\full-game-design\\data\\surface_coverage.json",
+      "sha256": "3bc7b2b0c283dcc4b5e0dfd0e31cb4a5bbb1116c31999700c1df90a7fae48b12"
+    },
+    {
+      "path": "C:\\LocalStudio\\Docs\\review\\full-game-design\\data\\settlement_extents.json",
+      "sha256": "7afbc844f383adcaaab2cafb0e9330108ba62d424f085ec4fcca477423eeca64"
+    },
+    {
+      "path": "C:\\LocalStudio\\Docs\\review\\full-game-design\\data\\existing_roads.json",
+      "sha256": "fc919043a44530581e0802f3769826e633d7485beb078d6aceab4fd4f606a725"
+    },
+    {
+      "path": "C:\\LocalStudio\\Docs\\review\\full-game-design\\data\\protected_design_zones.json",
+      "sha256": "bab1780bd00873ee9e50a3cb0df8c330d64fbd473be4de1a1f772210e5a01054"
+    },
+    {
+      "path": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\data\\world8k\\maps\\biome_8k_2048.png",
+      "sha256": "a2d264c29002f04b69e3ae8a7b5b3df8a0e4214d08cca25ee257be92e2dcd600"
+    },
+    {
+      "path": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\data\\world8k\\maps\\height_8k_2048_4cm.png",
+      "sha256": "687d53f35acc8a8feb2647354f965347b9a7c22e6bc29d73d3b669e34e122d28"
+    }
+  ]
+}

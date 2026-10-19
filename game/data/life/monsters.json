@@ -1,0 +1,3366 @@
+{
+ "about": "Monster kinds (life_v3 Oct 11; wildlife Oct 13, 2026). Made by tools/wildlife/build_wildlife_data.py (edit its KINDS table, re-run). Each kind: models (first that exists is used), size tier (small, medium, large, very_large), temper (aggressive: roars and chases, never flees; territorial: attacks when the player comes within notice range, chases only chase_leash_m from where it engaged, never flees; skittish: runs from the player; passive: ignores the player, runs when hit; defensive: ignores the player until hit, then fights, may break off below 10 %; ambush: stays still until the player is very near, never flees), rings (garage distance 1 <800 m, 2 <1800, 3 <3000, 4 farther) and biomes it lives in (null = all; biome ids in data/world8k/biome_legend_8k.json), level_band, weight (how often a zone picks it), hover_m / hover_attack_m (flyers and floaters: height while roaming / while attacking), rooted (never moves), model_scale + bar_y per model, yaw_deg (turn a model that faces the wrong way), tint + tint_any (tint any model, not only /creatures/ stand-ins). Combat contract as before (group combat_target, take_hit, is_alive, hit_radius, hit_taken, died). Zone lists live in data/life/zones_8k.json ('kinds' per zone).",
+ "_orig": {
+  "shardfang": {
+   "models": [
+    "res://assets/creatures_v3/monster_shardfang.glb",
+    "res://assets/creatures/beast_frillrunner.glb"
+   ],
+   "size": "medium",
+   "scale": 1.5,
+   "tint": [
+    1.0,
+    0.55,
+    0.6
+   ],
+   "hp": 120.0,
+   "hit_radius": 1.4,
+   "notice_m": 20.0,
+   "lose_m": 38.0,
+   "roar_s": 1.3,
+   "speed_walk": 1.4,
+   "speed_chase": 4.6,
+   "reach_m": 2.6,
+   "cone_deg": 70.0,
+   "windup_s": 0.75,
+   "recover_s": 1.1,
+   "damage": 12.0,
+   "knockback": 4.0,
+   "stagger": 0.35,
+   "flee_below": 0.25,
+   "flee_s": 6.0,
+   "stagger_s": 0.45,
+   "respawn_s": 45.0,
+   "zones": [
+    "west_jungle",
+    "south_floodplain",
+    "roam_00",
+    "roam_01",
+    "roam_02",
+    "roam_04",
+    "roam_05",
+    "roam_06",
+    "roam_08",
+    "roam_09",
+    "roam_10",
+    "roam_12",
+    "roam_13",
+    "roam_14",
+    "roam_16",
+    "roam_17",
+    "roam_18",
+    "roam_20",
+    "roam_21",
+    "roam_22",
+    "roam_24",
+    "roam_25",
+    "roam_26",
+    "roam_28",
+    "roam_29",
+    "roam_30",
+    "roam_32",
+    "roam_33",
+    "roam_34",
+    "roam_36",
+    "roam_37",
+    "roam_38",
+    "roam_40",
+    "roam_41",
+    "roam_42",
+    "roam_44",
+    "roam_45",
+    "roam_46",
+    "roam_48",
+    "roam_49",
+    "roam_50",
+    "roam_52",
+    "roam_53",
+    "roam_54",
+    "roam_56",
+    "roam_57",
+    "roam_58",
+    "roam_60",
+    "roam_61",
+    "roam_62",
+    "roam_64",
+    "roam_65",
+    "roam_66",
+    "roam_68",
+    "roam_69",
+    "roam_70",
+    "roam_72",
+    "roam_73",
+    "roam_74",
+    "roam_76",
+    "roam_77",
+    "roam_78",
+    "roam_80",
+    "roam_81",
+    "roam_82",
+    "roam_84",
+    "roam_85",
+    "roam_86",
+    "roam_88",
+    "roam_89",
+    "roam_90",
+    "roam_92",
+    "roam_93",
+    "roam_94",
+    "roam_96",
+    "roam_97",
+    "roam_98",
+    "roam_100",
+    "roam_101",
+    "roam_102"
+   ],
+   "model_scale": {
+    "res://assets/creatures_v3/monster_shardfang.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v3/monster_shardfang.glb": 2.0
+   }
+  },
+  "bramblejaw": {
+   "models": [
+    "res://assets/creatures_v3/monster_bramblejaw.glb",
+    "res://assets/creatures/beast_crystalhorn.glb"
+   ],
+   "size": "large",
+   "scale": 1.7,
+   "tint": [
+    0.7,
+    0.55,
+    1.0
+   ],
+   "hp": 260.0,
+   "hit_radius": 2.4,
+   "notice_m": 22.0,
+   "lose_m": 42.0,
+   "roar_s": 1.7,
+   "speed_walk": 1.1,
+   "speed_chase": 3.6,
+   "reach_m": 4.8,
+   "cone_deg": 80.0,
+   "windup_s": 1.1,
+   "recover_s": 1.5,
+   "damage": 22.0,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "flee_below": 0.2,
+   "flee_s": 7.0,
+   "stagger_s": 0.35,
+   "respawn_s": 90.0,
+   "zones": [
+    "east_jungle",
+    "plateau_rim",
+    "roam_03",
+    "roam_07",
+    "roam_11",
+    "roam_15",
+    "roam_19",
+    "roam_23",
+    "roam_27",
+    "roam_31",
+    "roam_35",
+    "roam_39",
+    "roam_43",
+    "roam_47",
+    "roam_51",
+    "roam_55",
+    "roam_59",
+    "roam_63",
+    "roam_67",
+    "roam_71",
+    "roam_75",
+    "roam_79",
+    "roam_83",
+    "roam_87",
+    "roam_91",
+    "roam_95",
+    "roam_99",
+    "roam_103"
+   ],
+   "model_scale": {
+    "res://assets/creatures_v3/monster_bramblejaw.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v3/monster_bramblejaw.glb": 5.9
+   }
+  }
+ },
+ "kinds": {
+  "gulpling": {
+   "name": "Gulpling",
+   "models": [
+    "res://assets/creatures_v4/gulp_toad.glb"
+   ],
+   "size": "small",
+   "temper": "skittish",
+   "rings": [
+    1,
+    3
+   ],
+   "biomes": [
+    3,
+    4,
+    5,
+    6,
+    12,
+    13,
+    14
+   ],
+   "level_band": [
+    1,
+    5
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/gulp_toad.glb": 0.8
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/gulp_toad.glb": 1.66
+   },
+   "yaw_deg": 0.0,
+   "hp": 35,
+   "hit_radius": 0.9,
+   "notice_m": 14,
+   "lose_m": 28,
+   "roar_s": 0.6,
+   "speed_walk": 1.0,
+   "speed_chase": 4.6,
+   "reach_m": 1.8,
+   "cone_deg": 90,
+   "windup_s": 0.5,
+   "recover_s": 0.9,
+   "damage": 6.0,
+   "knockback": 2.0,
+   "stagger": 0.5,
+   "flee_below": 0.2,
+   "flee_s": 5,
+   "stagger_s": 0.4,
+   "respawn_s": 40
+  },
+  "clatter_crab": {
+   "name": "Clatter Crab",
+   "models": [
+    "res://assets/creatures_v4/shard_crab.glb"
+   ],
+   "size": "small",
+   "temper": "territorial",
+   "rings": [
+    1,
+    3
+   ],
+   "biomes": [
+    3,
+    4,
+    7,
+    8,
+    9,
+    15,
+    17
+   ],
+   "level_band": [
+    2,
+    7
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/shard_crab.glb": 0.8
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/shard_crab.glb": 1.36
+   },
+   "yaw_deg": 0.0,
+   "hp": 50,
+   "hit_radius": 0.9,
+   "notice_m": 14,
+   "lose_m": 28.0,
+   "roar_s": 0.6,
+   "speed_walk": 1.0,
+   "speed_chase": 4.6,
+   "reach_m": 1.8,
+   "cone_deg": 90,
+   "windup_s": 0.5,
+   "recover_s": 0.9,
+   "damage": 7.0,
+   "knockback": 2.0,
+   "stagger": 0.5,
+   "flee_below": 0.0,
+   "flee_s": 5,
+   "stagger_s": 0.4,
+   "respawn_s": 40,
+   "chase_leash_m": 35.0
+  },
+  "grin_bloom": {
+   "name": "Grin Bloom",
+   "models": [
+    "res://assets/creatures_v4/snap_bloom.glb"
+   ],
+   "size": "small",
+   "temper": "ambush",
+   "rings": [
+    1,
+    4
+   ],
+   "biomes": [
+    4,
+    5,
+    6,
+    7,
+    12,
+    13,
+    14
+   ],
+   "level_band": [
+    3,
+    9
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/snap_bloom.glb": 0.9
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/snap_bloom.glb": 2.39
+   },
+   "yaw_deg": 0.0,
+   "hp": 60,
+   "hit_radius": 0.9,
+   "notice_m": 6,
+   "lose_m": 28,
+   "roar_s": 0.6,
+   "speed_walk": 1.0,
+   "speed_chase": 4.6,
+   "reach_m": 3.0,
+   "cone_deg": 360,
+   "windup_s": 0.45,
+   "recover_s": 0.9,
+   "damage": 11.0,
+   "knockback": 2.0,
+   "stagger": 0.5,
+   "flee_below": 0.0,
+   "flee_s": 5,
+   "stagger_s": 0.4,
+   "respawn_s": 40,
+   "rooted": true
+  },
+  "tophat_imp": {
+   "name": "Tophat Imp",
+   "models": [
+    "res://assets/creatures_v4/hat_imp.glb"
+   ],
+   "size": "small",
+   "temper": "aggressive",
+   "rings": [
+    1,
+    3
+   ],
+   "biomes": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14
+   ],
+   "level_band": [
+    3,
+    10
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/hat_imp.glb": 0.75
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/hat_imp.glb": 2.24
+   },
+   "yaw_deg": 0.0,
+   "hp": 55,
+   "hit_radius": 0.9,
+   "notice_m": 14,
+   "lose_m": 28,
+   "roar_s": 0.6,
+   "speed_walk": 1.0,
+   "speed_chase": 5.2,
+   "reach_m": 1.8,
+   "cone_deg": 90,
+   "windup_s": 0.5,
+   "recover_s": 0.9,
+   "damage": 7.0,
+   "knockback": 2.0,
+   "stagger": 0.5,
+   "flee_below": 0.0,
+   "flee_s": 5,
+   "stagger_s": 0.4,
+   "respawn_s": 40
+  },
+  "wobble_bulb": {
+   "name": "Wobble Bulb",
+   "models": [
+    "res://assets/creatures_v4/gravity_bulb.glb"
+   ],
+   "size": "small",
+   "temper": "passive",
+   "rings": [
+    1,
+    4
+   ],
+   "biomes": null,
+   "level_band": [
+    1,
+    12
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/gravity_bulb.glb": 0.8
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/gravity_bulb.glb": 2.6
+   },
+   "yaw_deg": 0.0,
+   "hp": 30,
+   "hit_radius": 0.9,
+   "notice_m": 14,
+   "lose_m": 28,
+   "roar_s": 0.6,
+   "speed_walk": 0.7,
+   "speed_chase": 4.6,
+   "reach_m": 1.8,
+   "cone_deg": 90,
+   "windup_s": 0.5,
+   "recover_s": 0.9,
+   "damage": 7.0,
+   "knockback": 2.0,
+   "stagger": 0.5,
+   "flee_below": 0.2,
+   "flee_s": 5,
+   "stagger_s": 0.4,
+   "respawn_s": 40,
+   "hover_m": 1.4
+  },
+  "glass_crow": {
+   "name": "Glass Crow",
+   "models": [
+    "res://assets/creatures_v4/glass_crow.glb"
+   ],
+   "size": "small",
+   "temper": "territorial",
+   "rings": [
+    1,
+    4
+   ],
+   "biomes": [
+    7,
+    8,
+    9,
+    13,
+    14,
+    15,
+    17
+   ],
+   "level_band": [
+    4,
+    14
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/glass_crow.glb": 0.75
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/glass_crow.glb": 1.92
+   },
+   "yaw_deg": 0.0,
+   "hp": 40,
+   "hit_radius": 0.9,
+   "notice_m": 14,
+   "lose_m": 28.0,
+   "roar_s": 0.6,
+   "speed_walk": 3.0,
+   "speed_chase": 6.0,
+   "reach_m": 1.8,
+   "cone_deg": 90,
+   "windup_s": 0.5,
+   "recover_s": 0.9,
+   "damage": 7.0,
+   "knockback": 2.0,
+   "stagger": 0.5,
+   "flee_below": 0.0,
+   "flee_s": 5,
+   "stagger_s": 0.4,
+   "respawn_s": 40,
+   "hover_m": 3.0,
+   "hover_attack_m": 0.8,
+   "chase_leash_m": 35.0
+  },
+  "prism_moth": {
+   "name": "Prism Moth",
+   "models": [
+    "res://assets/creatures_v4/mirror_moth.glb"
+   ],
+   "size": "small",
+   "temper": "passive",
+   "rings": [
+    1,
+    4
+   ],
+   "biomes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    12,
+    13,
+    14
+   ],
+   "level_band": [
+    1,
+    10
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/mirror_moth.glb": 0.8
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/mirror_moth.glb": 2.1
+   },
+   "yaw_deg": 0.0,
+   "hp": 25,
+   "hit_radius": 0.9,
+   "notice_m": 14,
+   "lose_m": 28,
+   "roar_s": 0.6,
+   "speed_walk": 1.6,
+   "speed_chase": 4.6,
+   "reach_m": 1.8,
+   "cone_deg": 90,
+   "windup_s": 0.5,
+   "recover_s": 0.9,
+   "damage": 7.0,
+   "knockback": 2.0,
+   "stagger": 0.5,
+   "flee_below": 0.2,
+   "flee_s": 5,
+   "stagger_s": 0.4,
+   "respawn_s": 40,
+   "hover_m": 1.0
+  },
+  "twintail_biter": {
+   "name": "Twintail Biter",
+   "models": [
+    "res://assets/creatures/beast_twintail.glb"
+   ],
+   "size": "small",
+   "temper": "skittish",
+   "rings": [
+    1,
+    2
+   ],
+   "biomes": [
+    3,
+    4,
+    5,
+    6,
+    12
+   ],
+   "level_band": [
+    1,
+    5
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures/beast_twintail.glb": 1.6
+   },
+   "bar_y": {
+    "res://assets/creatures/beast_twintail.glb": 1.46
+   },
+   "yaw_deg": 0.0,
+   "hp": 40,
+   "hit_radius": 0.9,
+   "notice_m": 14,
+   "lose_m": 28,
+   "roar_s": 0.6,
+   "speed_walk": 1.0,
+   "speed_chase": 4.6,
+   "reach_m": 1.8,
+   "cone_deg": 90,
+   "windup_s": 0.5,
+   "recover_s": 0.9,
+   "damage": 7.0,
+   "knockback": 2.0,
+   "stagger": 0.5,
+   "flee_below": 0.2,
+   "flee_s": 5,
+   "stagger_s": 0.4,
+   "respawn_s": 40
+  },
+  "rift_hound": {
+   "name": "Rift Hound",
+   "models": [
+    "res://assets/creatures_v4/rift_hound.glb"
+   ],
+   "size": "medium",
+   "temper": "aggressive",
+   "rings": [
+    1,
+    2
+   ],
+   "biomes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    14
+   ],
+   "level_band": [
+    4,
+    10
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/rift_hound.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/rift_hound.glb": 2.28
+   },
+   "yaw_deg": 0.0,
+   "hp": 140,
+   "hit_radius": 1.4,
+   "notice_m": 20,
+   "lose_m": 38,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 4.6,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.75,
+   "recover_s": 1.1,
+   "damage": 13.0,
+   "knockback": 4.0,
+   "stagger": 0.35,
+   "flee_below": 0.0,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 60
+  },
+  "ember_hound": {
+   "name": "Ember Hound",
+   "models": [
+    "res://assets/creatures_v4/rift_hound.glb"
+   ],
+   "size": "medium",
+   "temper": "aggressive",
+   "rings": [
+    2,
+    3
+   ],
+   "biomes": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    12,
+    14
+   ],
+   "level_band": [
+    10,
+    18
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/rift_hound.glb": 1.1
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/rift_hound.glb": 2.46
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    1.0,
+    0.55,
+    0.35
+   ],
+   "tint_any": true,
+   "hp": 224,
+   "hit_radius": 1.4,
+   "notice_m": 20,
+   "lose_m": 38,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 4.6,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.75,
+   "recover_s": 1.1,
+   "damage": 18.2,
+   "knockback": 4.0,
+   "stagger": 0.35,
+   "flee_below": 0.0,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 60
+  },
+  "gloam_hound": {
+   "name": "Gloam Hound",
+   "models": [
+    "res://assets/creatures_v4/rift_hound.glb"
+   ],
+   "size": "medium",
+   "temper": "aggressive",
+   "rings": [
+    3,
+    4
+   ],
+   "biomes": [
+    7,
+    8,
+    9,
+    13,
+    14,
+    15,
+    17
+   ],
+   "level_band": [
+    18,
+    32
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/rift_hound.glb": 1.2
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/rift_hound.glb": 2.64
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    0.55,
+    0.65,
+    1.0
+   ],
+   "tint_any": true,
+   "hp": 336,
+   "hit_radius": 1.4,
+   "notice_m": 20,
+   "lose_m": 38,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 5.0,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.75,
+   "recover_s": 1.1,
+   "damage": 24.7,
+   "knockback": 4.0,
+   "stagger": 0.35,
+   "flee_below": 0.0,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 60
+  },
+  "mirror_boar": {
+   "name": "Mirror Boar",
+   "models": [
+    "res://assets/creatures_v4/mirror_boar.glb"
+   ],
+   "size": "medium",
+   "temper": "territorial",
+   "rings": [
+    1,
+    3
+   ],
+   "biomes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12
+   ],
+   "level_band": [
+    3,
+    9
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/mirror_boar.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/mirror_boar.glb": 2.66
+   },
+   "yaw_deg": 0.0,
+   "hp": 140,
+   "hit_radius": 1.4,
+   "notice_m": 20,
+   "lose_m": 34.0,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 5.2,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.75,
+   "recover_s": 1.1,
+   "damage": 13.0,
+   "knockback": 6.0,
+   "stagger": 0.35,
+   "flee_below": 0.0,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 60,
+   "chase_leash_m": 35.0
+  },
+  "thorn_boar": {
+   "name": "Thorn Boar",
+   "models": [
+    "res://assets/creatures_v4/mirror_boar.glb"
+   ],
+   "size": "medium",
+   "temper": "territorial",
+   "rings": [
+    2,
+    4
+   ],
+   "biomes": [
+    5,
+    6,
+    7,
+    12,
+    13,
+    14
+   ],
+   "level_band": [
+    11,
+    24
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/mirror_boar.glb": 1.2
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/mirror_boar.glb": 3.09
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    0.7,
+    1.0,
+    0.6
+   ],
+   "tint_any": true,
+   "hp": 224,
+   "hit_radius": 1.4,
+   "notice_m": 20,
+   "lose_m": 34.0,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 5.4,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.75,
+   "recover_s": 1.1,
+   "damage": 18.2,
+   "knockback": 7.0,
+   "stagger": 0.35,
+   "flee_below": 0.0,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 60,
+   "chase_leash_m": 35.0
+  },
+  "ribbon_wyrm": {
+   "name": "Ribbon Wyrm",
+   "models": [
+    "res://assets/creatures_v4/ribbon_serpent.glb"
+   ],
+   "size": "medium",
+   "temper": "ambush",
+   "rings": [
+    1,
+    3
+   ],
+   "biomes": [
+    3,
+    4,
+    5,
+    12
+   ],
+   "level_band": [
+    4,
+    12
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/ribbon_serpent.glb": 0.9
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/ribbon_serpent.glb": 1.42
+   },
+   "yaw_deg": 0.0,
+   "hp": 140,
+   "hit_radius": 1.4,
+   "notice_m": 9,
+   "lose_m": 38,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 5.4,
+   "reach_m": 3.2,
+   "cone_deg": 70,
+   "windup_s": 0.75,
+   "recover_s": 1.1,
+   "damage": 13.0,
+   "knockback": 4.0,
+   "stagger": 0.35,
+   "flee_below": 0.0,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 60
+  },
+  "peek_spider": {
+   "name": "Peek Spider",
+   "models": [
+    "res://assets/creatures_v4/mirror_spider.glb"
+   ],
+   "size": "medium",
+   "temper": "ambush",
+   "rings": [
+    2,
+    4
+   ],
+   "biomes": [
+    6,
+    7,
+    8,
+    9,
+    13,
+    14,
+    15,
+    17
+   ],
+   "level_band": [
+    9,
+    22
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/mirror_spider.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/mirror_spider.glb": 2.26
+   },
+   "yaw_deg": 0.0,
+   "hp": 182,
+   "hit_radius": 1.4,
+   "notice_m": 20,
+   "lose_m": 38,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 5.0,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.75,
+   "recover_s": 1.1,
+   "damage": 13.0,
+   "knockback": 4.0,
+   "stagger": 0.35,
+   "flee_below": 0.0,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 60
+  },
+  "sunbake_spider": {
+   "name": "Sunbake Spider",
+   "models": [
+    "res://assets/creatures_v4/mirror_spider.glb"
+   ],
+   "size": "medium",
+   "temper": "aggressive",
+   "rings": [
+    1,
+    2
+   ],
+   "biomes": [
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "level_band": [
+    3,
+    8
+   ],
+   "weight": 1.5,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/mirror_spider.glb": 0.85
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/mirror_spider.glb": 2.0
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    1.0,
+    0.85,
+    0.4
+   ],
+   "tint_any": true,
+   "hp": 112,
+   "hit_radius": 1.4,
+   "notice_m": 20,
+   "lose_m": 38,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 4.6,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.75,
+   "recover_s": 1.1,
+   "damage": 13.0,
+   "knockback": 4.0,
+   "stagger": 0.35,
+   "flee_below": 0.0,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 60
+  },
+  "dreamdeer": {
+   "name": "Dreamdeer",
+   "models": [
+    "res://assets/creatures/beast_lumadeer.glb"
+   ],
+   "size": "medium",
+   "temper": "skittish",
+   "rings": [
+    1,
+    3
+   ],
+   "biomes": [
+    3,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "level_band": [
+    1,
+    8
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures/beast_lumadeer.glb": 1.2
+   },
+   "bar_y": {
+    "res://assets/creatures/beast_lumadeer.glb": 2.66
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    0.85,
+    0.7,
+    1.0
+   ],
+   "tint_any": true,
+   "hp": 90,
+   "hit_radius": 1.4,
+   "notice_m": 20,
+   "lose_m": 38,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 4.6,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.75,
+   "recover_s": 1.1,
+   "damage": 13.0,
+   "knockback": 4.0,
+   "stagger": 0.35,
+   "flee_below": 0.25,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 60
+  },
+  "stilt_stalker": {
+   "name": "Stilt Stalker",
+   "models": [
+    "res://assets/creatures/beast_stiltneck.glb"
+   ],
+   "size": "medium",
+   "temper": "skittish",
+   "rings": [
+    1,
+    3
+   ],
+   "biomes": [
+    3,
+    4,
+    5,
+    12
+   ],
+   "level_band": [
+    2,
+    9
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures/beast_stiltneck.glb": 1.2
+   },
+   "bar_y": {
+    "res://assets/creatures/beast_stiltneck.glb": 3.5
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    1.0,
+    0.8,
+    0.7
+   ],
+   "tint_any": true,
+   "hp": 100,
+   "hit_radius": 1.4,
+   "notice_m": 20,
+   "lose_m": 38,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 4.6,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.75,
+   "recover_s": 1.1,
+   "damage": 13.0,
+   "knockback": 4.0,
+   "stagger": 0.35,
+   "flee_below": 0.25,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 60
+  },
+  "shardfang": {
+   "name": "Shardfang",
+   "models": [
+    "res://assets/creatures_v3/monster_shardfang.glb",
+    "res://assets/creatures/beast_frillrunner.glb"
+   ],
+   "size": "medium",
+   "temper": "aggressive",
+   "rings": [
+    1,
+    2
+   ],
+   "biomes": [
+    4,
+    5,
+    6,
+    7,
+    12
+   ],
+   "level_band": [
+    3,
+    9
+   ],
+   "weight": 3,
+   "scale": 1.5,
+   "model_scale": {
+    "res://assets/creatures_v3/monster_shardfang.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v3/monster_shardfang.glb": 2.0
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    1.0,
+    0.55,
+    0.6
+   ],
+   "hp": 120.0,
+   "hit_radius": 1.4,
+   "notice_m": 20.0,
+   "lose_m": 38.0,
+   "roar_s": 1.3,
+   "speed_walk": 1.4,
+   "speed_chase": 4.6,
+   "reach_m": 2.6,
+   "cone_deg": 70.0,
+   "windup_s": 0.75,
+   "recover_s": 1.1,
+   "damage": 12.0,
+   "knockback": 4.0,
+   "stagger": 0.35,
+   "flee_below": 0.0,
+   "flee_s": 6.0,
+   "stagger_s": 0.45,
+   "respawn_s": 45.0,
+   "zones": [
+    "west_jungle",
+    "south_floodplain",
+    "roam_00",
+    "roam_01",
+    "roam_02",
+    "roam_04",
+    "roam_05",
+    "roam_06",
+    "roam_08",
+    "roam_09",
+    "roam_10",
+    "roam_12",
+    "roam_13",
+    "roam_14",
+    "roam_16",
+    "roam_17",
+    "roam_18",
+    "roam_20",
+    "roam_21",
+    "roam_22",
+    "roam_24",
+    "roam_25",
+    "roam_26",
+    "roam_28",
+    "roam_29",
+    "roam_30",
+    "roam_32",
+    "roam_33",
+    "roam_34",
+    "roam_36",
+    "roam_37",
+    "roam_38",
+    "roam_40",
+    "roam_41",
+    "roam_42",
+    "roam_44",
+    "roam_45",
+    "roam_46",
+    "roam_48",
+    "roam_49",
+    "roam_50",
+    "roam_52",
+    "roam_53",
+    "roam_54",
+    "roam_56",
+    "roam_57",
+    "roam_58",
+    "roam_60",
+    "roam_61",
+    "roam_62",
+    "roam_64",
+    "roam_65",
+    "roam_66",
+    "roam_68",
+    "roam_69",
+    "roam_70",
+    "roam_72",
+    "roam_73",
+    "roam_74",
+    "roam_76",
+    "roam_77",
+    "roam_78",
+    "roam_80",
+    "roam_81",
+    "roam_82",
+    "roam_84",
+    "roam_85",
+    "roam_86",
+    "roam_88",
+    "roam_89",
+    "roam_90",
+    "roam_92",
+    "roam_93",
+    "roam_94",
+    "roam_96",
+    "roam_97",
+    "roam_98",
+    "roam_100",
+    "roam_101",
+    "roam_102"
+   ]
+  },
+  "skyray_swooper": {
+   "name": "Skyray Swooper",
+   "models": [
+    "res://assets/creatures/flyer_skyray.glb"
+   ],
+   "size": "medium",
+   "temper": "aggressive",
+   "rings": [
+    2,
+    3
+   ],
+   "biomes": [
+    3,
+    4,
+    5,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "level_band": [
+    8,
+    16
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures/flyer_skyray.glb": 1.4
+   },
+   "bar_y": {
+    "res://assets/creatures/flyer_skyray.glb": 1.06
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    1.0,
+    0.6,
+    0.8
+   ],
+   "tint_any": true,
+   "hp": 140,
+   "hit_radius": 1.4,
+   "notice_m": 20,
+   "lose_m": 38,
+   "roar_s": 1.2,
+   "speed_walk": 3.5,
+   "speed_chase": 6.5,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.75,
+   "recover_s": 1.1,
+   "damage": 13.0,
+   "knockback": 4.0,
+   "stagger": 0.35,
+   "flee_below": 0.0,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 60,
+   "hover_m": 6.0,
+   "hover_attack_m": 0.9
+  },
+  "split_stag": {
+   "name": "Split Stag",
+   "models": [
+    "res://assets/creatures_v4/split_stag.glb"
+   ],
+   "size": "large",
+   "temper": "defensive",
+   "rings": [
+    2,
+    3
+   ],
+   "biomes": [
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "level_band": [
+    8,
+    16
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/split_stag.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/split_stag.glb": 3.93
+   },
+   "yaw_deg": 0.0,
+   "hp": 340,
+   "hit_radius": 2.4,
+   "notice_m": 22,
+   "lose_m": 42,
+   "roar_s": 1.6,
+   "speed_walk": 1.1,
+   "speed_chase": 3.8,
+   "reach_m": 4.4,
+   "cone_deg": 80,
+   "windup_s": 1.1,
+   "recover_s": 1.5,
+   "damage": 24.0,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "flee_below": 0.1,
+   "flee_s": 7,
+   "stagger_s": 0.35,
+   "respawn_s": 100
+  },
+  "rime_stag": {
+   "name": "Rime Stag",
+   "models": [
+    "res://assets/creatures_v4/split_stag.glb"
+   ],
+   "size": "large",
+   "temper": "defensive",
+   "rings": [
+    3,
+    4
+   ],
+   "biomes": [
+    8,
+    9,
+    13,
+    14,
+    15,
+    17
+   ],
+   "level_band": [
+    18,
+    30
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/split_stag.glb": 1.15
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/split_stag.glb": 4.44
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    0.7,
+    0.85,
+    1.0
+   ],
+   "tint_any": true,
+   "hp": 510,
+   "hit_radius": 2.4,
+   "notice_m": 22,
+   "lose_m": 42,
+   "roar_s": 1.6,
+   "speed_walk": 1.1,
+   "speed_chase": 3.8,
+   "reach_m": 4.4,
+   "cone_deg": 80,
+   "windup_s": 1.1,
+   "recover_s": 1.5,
+   "damage": 31.2,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "flee_below": 0.1,
+   "flee_s": 7,
+   "stagger_s": 0.35,
+   "respawn_s": 100
+  },
+  "burrow_worm": {
+   "name": "Burrow Worm",
+   "models": [
+    "res://assets/creatures_v4/split_worm.glb"
+   ],
+   "size": "large",
+   "temper": "ambush",
+   "rings": [
+    2,
+    4
+   ],
+   "biomes": [
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "level_band": [
+    8,
+    24
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/split_worm.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/split_worm.glb": 2.13
+   },
+   "yaw_deg": 0.0,
+   "hp": 374,
+   "hit_radius": 2.4,
+   "notice_m": 10,
+   "lose_m": 42,
+   "roar_s": 1.6,
+   "speed_walk": 1.1,
+   "speed_chase": 4.8,
+   "reach_m": 4.4,
+   "cone_deg": 80,
+   "windup_s": 1.1,
+   "recover_s": 1.5,
+   "damage": 24.0,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "flee_below": 0.0,
+   "flee_s": 7,
+   "stagger_s": 0.35,
+   "respawn_s": 100
+  },
+  "geode_golem": {
+   "name": "Geode Golem",
+   "models": [
+    "res://assets/creatures_v4/geode_golem.glb"
+   ],
+   "size": "large",
+   "temper": "territorial",
+   "rings": [
+    2,
+    4
+   ],
+   "biomes": [
+    7,
+    8,
+    9,
+    15,
+    17
+   ],
+   "level_band": [
+    10,
+    26
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/geode_golem.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/geode_golem.glb": 3.87
+   },
+   "yaw_deg": 0.0,
+   "hp": 476,
+   "hit_radius": 2.4,
+   "notice_m": 22,
+   "lose_m": 36.0,
+   "roar_s": 1.6,
+   "speed_walk": 1.1,
+   "speed_chase": 2.8,
+   "reach_m": 4.4,
+   "cone_deg": 80,
+   "windup_s": 1.1,
+   "recover_s": 1.5,
+   "damage": 24.0,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "flee_below": 0.0,
+   "flee_s": 7,
+   "stagger_s": 0.35,
+   "respawn_s": 100,
+   "chase_leash_m": 35.0
+  },
+  "mumble_golem": {
+   "name": "Mumble Golem",
+   "models": [
+    "res://assets/creatures_v4/geode_golem.glb"
+   ],
+   "size": "large",
+   "temper": "defensive",
+   "rings": [
+    2,
+    3
+   ],
+   "biomes": [
+    5,
+    6,
+    7,
+    12,
+    13,
+    14
+   ],
+   "level_band": [
+    9,
+    18
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/geode_golem.glb": 1.1
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/geode_golem.glb": 4.21
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    0.6,
+    1.0,
+    0.6
+   ],
+   "tint_any": true,
+   "hp": 408,
+   "hit_radius": 2.4,
+   "notice_m": 22,
+   "lose_m": 42,
+   "roar_s": 1.6,
+   "speed_walk": 1.1,
+   "speed_chase": 2.8,
+   "reach_m": 4.4,
+   "cone_deg": 80,
+   "windup_s": 1.1,
+   "recover_s": 1.5,
+   "damage": 24.0,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "flee_below": 0.1,
+   "flee_s": 7,
+   "stagger_s": 0.35,
+   "respawn_s": 100
+  },
+  "crystalhorn_charger": {
+   "name": "Crystalhorn Charger",
+   "models": [
+    "res://assets/creatures/beast_crystalhorn.glb"
+   ],
+   "size": "large",
+   "temper": "territorial",
+   "rings": [
+    2,
+    3
+   ],
+   "biomes": [
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "level_band": [
+    8,
+    16
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures/beast_crystalhorn.glb": 1.4
+   },
+   "bar_y": {
+    "res://assets/creatures/beast_crystalhorn.glb": 3.86
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    0.7,
+    0.55,
+    1.0
+   ],
+   "tint_any": true,
+   "hp": 340,
+   "hit_radius": 2.4,
+   "notice_m": 22,
+   "lose_m": 36.0,
+   "roar_s": 1.6,
+   "speed_walk": 1.1,
+   "speed_chase": 5.0,
+   "reach_m": 4.4,
+   "cone_deg": 80,
+   "windup_s": 1.1,
+   "recover_s": 1.5,
+   "damage": 24.0,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "flee_below": 0.0,
+   "flee_s": 7,
+   "stagger_s": 0.35,
+   "respawn_s": 100,
+   "chase_leash_m": 35.0
+  },
+  "bramblejaw": {
+   "name": "Bramblejaw",
+   "models": [
+    "res://assets/creatures_v3/monster_bramblejaw.glb",
+    "res://assets/creatures/beast_crystalhorn.glb"
+   ],
+   "size": "large",
+   "temper": "aggressive",
+   "rings": [
+    1,
+    3
+   ],
+   "biomes": [
+    4,
+    5,
+    6,
+    7,
+    12,
+    14
+   ],
+   "level_band": [
+    5,
+    14
+   ],
+   "weight": 3,
+   "scale": 1.7,
+   "model_scale": {
+    "res://assets/creatures_v3/monster_bramblejaw.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v3/monster_bramblejaw.glb": 5.9
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    0.7,
+    0.55,
+    1.0
+   ],
+   "hp": 260.0,
+   "hit_radius": 2.4,
+   "notice_m": 22.0,
+   "lose_m": 42.0,
+   "roar_s": 1.7,
+   "speed_walk": 1.1,
+   "speed_chase": 3.6,
+   "reach_m": 4.8,
+   "cone_deg": 80.0,
+   "windup_s": 1.1,
+   "recover_s": 1.5,
+   "damage": 22.0,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "flee_below": 0.0,
+   "flee_s": 7.0,
+   "stagger_s": 0.35,
+   "respawn_s": 90.0,
+   "zones": [
+    "east_jungle",
+    "plateau_rim",
+    "roam_03",
+    "roam_07",
+    "roam_11",
+    "roam_15",
+    "roam_19",
+    "roam_23",
+    "roam_27",
+    "roam_31",
+    "roam_35",
+    "roam_39",
+    "roam_43",
+    "roam_47",
+    "roam_51",
+    "roam_55",
+    "roam_59",
+    "roam_63",
+    "roam_67",
+    "roam_71",
+    "roam_75",
+    "roam_79",
+    "roam_83",
+    "roam_87",
+    "roam_91",
+    "roam_95",
+    "roam_99",
+    "roam_103"
+   ]
+  },
+  "lantern_lumber": {
+   "name": "Lantern Lumber",
+   "models": [
+    "res://assets/creatures_v3/creature_lanternback.glb"
+   ],
+   "size": "large",
+   "temper": "defensive",
+   "rings": [
+    2,
+    3
+   ],
+   "biomes": [
+    3,
+    5,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "level_band": [
+    7,
+    15
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v3/creature_lanternback.glb": 0.9
+   },
+   "bar_y": {
+    "res://assets/creatures_v3/creature_lanternback.glb": 3.74
+   },
+   "yaw_deg": 0.0,
+   "hp": 442,
+   "hit_radius": 2.4,
+   "notice_m": 22,
+   "lose_m": 42,
+   "roar_s": 1.6,
+   "speed_walk": 1.1,
+   "speed_chase": 3.8,
+   "reach_m": 4.4,
+   "cone_deg": 80,
+   "windup_s": 1.1,
+   "recover_s": 1.5,
+   "damage": 24.0,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "flee_below": 0.1,
+   "flee_s": 7,
+   "stagger_s": 0.35,
+   "respawn_s": 100
+  },
+  "rift_roc": {
+   "name": "Rift Roc",
+   "models": [
+    "res://assets/creatures_v4/rift_roc.glb"
+   ],
+   "size": "large",
+   "temper": "aggressive",
+   "rings": [
+    3,
+    4
+   ],
+   "biomes": [
+    6,
+    7,
+    8,
+    9,
+    13,
+    14,
+    15,
+    17
+   ],
+   "level_band": [
+    16,
+    30
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/rift_roc.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/rift_roc.glb": 4.86
+   },
+   "yaw_deg": 0.0,
+   "hp": 374,
+   "hit_radius": 3.0,
+   "notice_m": 22,
+   "lose_m": 42,
+   "roar_s": 1.6,
+   "speed_walk": 4.0,
+   "speed_chase": 7.0,
+   "reach_m": 4.4,
+   "cone_deg": 80,
+   "windup_s": 1.1,
+   "recover_s": 1.5,
+   "damage": 24.0,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "flee_below": 0.0,
+   "flee_s": 7,
+   "stagger_s": 0.35,
+   "respawn_s": 100,
+   "hover_m": 6.5,
+   "hover_attack_m": 0.6
+  },
+  "cinder_roc": {
+   "name": "Cinder Roc",
+   "models": [
+    "res://assets/creatures_v4/rift_roc.glb"
+   ],
+   "size": "large",
+   "temper": "aggressive",
+   "rings": [
+    4,
+    4
+   ],
+   "biomes": null,
+   "level_band": [
+    26,
+    40
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/rift_roc.glb": 1.15
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/rift_roc.glb": 5.51
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    1.0,
+    0.6,
+    0.4
+   ],
+   "tint_any": true,
+   "hp": 578,
+   "hit_radius": 3.2,
+   "notice_m": 22,
+   "lose_m": 42,
+   "roar_s": 1.6,
+   "speed_walk": 4.0,
+   "speed_chase": 7.5,
+   "reach_m": 4.4,
+   "cone_deg": 80,
+   "windup_s": 1.1,
+   "recover_s": 1.5,
+   "damage": 36.0,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "flee_below": 0.0,
+   "flee_s": 7,
+   "stagger_s": 0.35,
+   "respawn_s": 100,
+   "hover_m": 7.0,
+   "hover_attack_m": 0.6
+  },
+  "void_bear": {
+   "name": "Void Bear",
+   "models": [
+    "res://assets/creatures_v4/void_bear.glb"
+   ],
+   "size": "very_large",
+   "temper": "territorial",
+   "rings": [
+    3,
+    4
+   ],
+   "biomes": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    12,
+    13,
+    14,
+    17
+   ],
+   "level_band": [
+    18,
+    32
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/void_bear.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/void_bear.glb": 4.68
+   },
+   "yaw_deg": 0.0,
+   "hp": 900,
+   "hit_radius": 4.0,
+   "notice_m": 28,
+   "lose_m": 42.0,
+   "roar_s": 2.2,
+   "speed_walk": 1.2,
+   "speed_chase": 3.0,
+   "reach_m": 7.0,
+   "cone_deg": 90,
+   "windup_s": 1.6,
+   "recover_s": 2.0,
+   "damage": 36.0,
+   "knockback": 10.0,
+   "stagger": 0.8,
+   "flee_below": 0.0,
+   "flee_s": 8,
+   "stagger_s": 0.25,
+   "respawn_s": 180,
+   "chase_leash_m": 35.0
+  },
+  "shell_titan": {
+   "name": "Shell Titan",
+   "models": [
+    "res://assets/creatures_v4/shell_titan.glb"
+   ],
+   "size": "very_large",
+   "temper": "defensive",
+   "rings": [
+    2,
+    4
+   ],
+   "biomes": [
+    3,
+    4,
+    5,
+    6,
+    10,
+    11,
+    12,
+    14
+   ],
+   "level_band": [
+    14,
+    30
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/shell_titan.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/shell_titan.glb": 6.76
+   },
+   "yaw_deg": 0.0,
+   "hp": 1260,
+   "hit_radius": 4.0,
+   "notice_m": 28,
+   "lose_m": 52,
+   "roar_s": 2.2,
+   "speed_walk": 0.8,
+   "speed_chase": 2.4,
+   "reach_m": 7.0,
+   "cone_deg": 90,
+   "windup_s": 1.6,
+   "recover_s": 2.0,
+   "damage": 36.0,
+   "knockback": 10.0,
+   "stagger": 0.8,
+   "flee_below": 0.1,
+   "flee_s": 8,
+   "stagger_s": 0.25,
+   "respawn_s": 180
+  },
+  "hollow_giant": {
+   "name": "Hollow Giant",
+   "models": [
+    "res://assets/creatures_v4/hollow_giant.glb"
+   ],
+   "size": "very_large",
+   "temper": "aggressive",
+   "rings": [
+    3,
+    4
+   ],
+   "biomes": [
+    6,
+    7,
+    8,
+    9,
+    13,
+    14,
+    15,
+    17
+   ],
+   "level_band": [
+    22,
+    36
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/hollow_giant.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/hollow_giant.glb": 7.15
+   },
+   "yaw_deg": 0.0,
+   "hp": 1170,
+   "hit_radius": 4.0,
+   "notice_m": 28,
+   "lose_m": 52,
+   "roar_s": 2.2,
+   "speed_walk": 1.2,
+   "speed_chase": 2.6,
+   "reach_m": 8.0,
+   "cone_deg": 90,
+   "windup_s": 1.6,
+   "recover_s": 2.0,
+   "damage": 36.0,
+   "knockback": 10.0,
+   "stagger": 0.8,
+   "flee_below": 0.0,
+   "flee_s": 8,
+   "stagger_s": 0.25,
+   "respawn_s": 180
+  },
+  "hollow_elder": {
+   "name": "Hollow Elder",
+   "models": [
+    "res://assets/creatures_v4/hollow_giant.glb"
+   ],
+   "size": "very_large",
+   "temper": "aggressive",
+   "rings": [
+    4,
+    4
+   ],
+   "biomes": null,
+   "level_band": [
+    32,
+    48
+   ],
+   "weight": 1.5,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/hollow_giant.glb": 1.1
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/hollow_giant.glb": 7.82
+   },
+   "yaw_deg": 0.0,
+   "tint": [
+    0.8,
+    0.7,
+    1.0
+   ],
+   "tint_any": true,
+   "hp": 1620,
+   "hit_radius": 4.0,
+   "notice_m": 28,
+   "lose_m": 52,
+   "roar_s": 2.2,
+   "speed_walk": 1.2,
+   "speed_chase": 2.6,
+   "reach_m": 8.8,
+   "cone_deg": 90,
+   "windup_s": 1.6,
+   "recover_s": 2.0,
+   "damage": 46.8,
+   "knockback": 10.0,
+   "stagger": 0.8,
+   "flee_below": 0.0,
+   "flee_s": 8,
+   "stagger_s": 0.25,
+   "respawn_s": 180
+  },
+  "moss_behemoth": {
+   "name": "Moss Behemoth",
+   "models": [
+    "res://assets/creatures/giant_mossback.glb"
+   ],
+   "size": "very_large",
+   "temper": "defensive",
+   "rings": [
+    2,
+    4
+   ],
+   "biomes": [
+    4,
+    5,
+    6,
+    7,
+    12,
+    13,
+    14
+   ],
+   "level_band": [
+    14,
+    28
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures/giant_mossback.glb": 0.7
+   },
+   "bar_y": {
+    "res://assets/creatures/giant_mossback.glb": 5.75
+   },
+   "yaw_deg": 0.0,
+   "hp": 1080,
+   "hit_radius": 4.0,
+   "notice_m": 28,
+   "lose_m": 52,
+   "roar_s": 2.2,
+   "speed_walk": 0.8,
+   "speed_chase": 2.2,
+   "reach_m": 7.0,
+   "cone_deg": 90,
+   "windup_s": 1.6,
+   "recover_s": 2.0,
+   "damage": 36.0,
+   "knockback": 10.0,
+   "stagger": 0.8,
+   "flee_below": 0.1,
+   "flee_s": 8,
+   "stagger_s": 0.25,
+   "respawn_s": 180
+  },
+  "world_boss_dragon": {
+   "name": "Rift Wyrm, Hoard-Keeper",
+   "models": [
+    "res://assets/creatures_v4/world_boss_dragon.glb"
+   ],
+   "size": "boss",
+   "temper": "aggressive",
+   "rings": [
+    4
+   ],
+   "biomes": [
+    7,
+    8,
+    9,
+    14,
+    15,
+    17
+   ],
+   "level_band": [
+    40,
+    55
+   ],
+   "weight": 1,
+   "scale": 2.2,
+   "model_scale": {
+    "res://assets/creatures_v4/world_boss_dragon.glb": 2.2
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/world_boss_dragon.glb": 67.0
+   },
+   "yaw_deg": 0.0,
+   "hp": 12000,
+   "hit_radius": 22.0,
+   "notice_m": 110,
+   "lose_m": 200,
+   "roar_s": 3.5,
+   "speed_walk": 2.6,
+   "speed_chase": 5.4,
+   "reach_m": 34.0,
+   "cone_deg": 90,
+   "windup_s": 2.4,
+   "recover_s": 3.0,
+   "damage": 90.0,
+   "knockback": 18.0,
+   "stagger": 0.2,
+   "flee_below": 0.0,
+   "flee_s": 8,
+   "stagger_s": 0.25,
+   "respawn_s": 3600,
+   "world_boss": true,
+   "max_alive": 1,
+   "walk_steep": true,
+   "roam": "data/life/boss_roams.json",
+   "anim_speeds": {
+    "walk": 1.62,
+    "run": 1.69
+   }
+  },
+  "world_boss_demon": {
+   "name": "Cinder Colossus",
+   "models": [
+    "res://assets/creatures_v4/world_boss_demon.glb"
+   ],
+   "size": "boss",
+   "temper": "aggressive",
+   "rings": [
+    4
+   ],
+   "biomes": [
+    7,
+    8,
+    9,
+    14,
+    15,
+    17
+   ],
+   "level_band": [
+    35,
+    50
+   ],
+   "weight": 1,
+   "scale": 2.5,
+   "model_scale": {
+    "res://assets/creatures_v4/world_boss_demon.glb": 2.5
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/world_boss_demon.glb": 57.0
+   },
+   "yaw_deg": 0.0,
+   "hp": 9000,
+   "hit_radius": 15.0,
+   "notice_m": 90,
+   "lose_m": 170,
+   "roar_s": 3.5,
+   "speed_walk": 2.4,
+   "speed_chase": 5.0,
+   "reach_m": 26.0,
+   "cone_deg": 90,
+   "windup_s": 2.4,
+   "recover_s": 3.0,
+   "damage": 70.0,
+   "knockback": 18.0,
+   "stagger": 0.2,
+   "flee_below": 0.0,
+   "flee_s": 8,
+   "stagger_s": 0.25,
+   "respawn_s": 3600,
+   "world_boss": true,
+   "max_alive": 1,
+   "walk_steep": true,
+   "roam": "data/life/boss_roams.json",
+   "anim_speeds": {
+    "walk": 1.71,
+    "run": 1.79
+   }
+  },
+  "ember_gator": {
+   "name": "Ember Gator",
+   "models": [
+    "res://assets/creatures_v4/ember_gator.glb"
+   ],
+   "size": "large",
+   "temper": "ambush",
+   "rings": [
+    1,
+    2,
+    3
+   ],
+   "biomes": [
+    4,
+    5
+   ],
+   "level_band": [
+    8,
+    16
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/ember_gator.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/ember_gator.glb": 1.9
+   },
+   "yaw_deg": 0.0,
+   "hp": 320,
+   "hit_radius": 1.6,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 4.2,
+   "reach_m": 3.4,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 24.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.0
+  },
+  "ridge_ram": {
+   "name": "Ridge Ram",
+   "models": [
+    "res://assets/creatures_v4/ridge_ram.glb"
+   ],
+   "size": "medium",
+   "temper": "territorial",
+   "rings": [
+    2,
+    3
+   ],
+   "biomes": [
+    14,
+    9,
+    15
+   ],
+   "level_band": [
+    10,
+    18
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/ridge_ram.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/ridge_ram.glb": 3.7
+   },
+   "yaw_deg": 0.0,
+   "hp": 260,
+   "hit_radius": 1.2,
+   "notice_m": 22,
+   "lose_m": 36,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 5.2,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 20.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.0,
+   "chase_leash_m": 35.0
+  },
+  "crest_shrike": {
+   "name": "Crest Shrike",
+   "models": [
+    "res://assets/creatures_v4/crest_shrike.glb"
+   ],
+   "size": "medium",
+   "temper": "aggressive",
+   "rings": [
+    1,
+    2,
+    3
+   ],
+   "biomes": [
+    6,
+    12
+   ],
+   "level_band": [
+    6,
+    14
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/crest_shrike.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/crest_shrike.glb": 3.3
+   },
+   "yaw_deg": 0.0,
+   "hp": 180,
+   "hit_radius": 1.0,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 6.0,
+   "reach_m": 2.4,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 18.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.0
+  },
+  "puddle_newt": {
+   "name": "Puddle Newt",
+   "models": [
+    "res://assets/creatures_v4/puddle_newt.glb"
+   ],
+   "size": "small",
+   "temper": "skittish",
+   "rings": [
+    0,
+    1,
+    2
+   ],
+   "biomes": [
+    3,
+    4,
+    5
+   ],
+   "level_band": [
+    1,
+    6
+   ],
+   "weight": 4,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/puddle_newt.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/puddle_newt.glb": 1.3
+   },
+   "yaw_deg": 0.0,
+   "hp": 60,
+   "hit_radius": 0.7,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 3.6,
+   "reach_m": 1.4,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 6.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.2
+  },
+  "plate_tortoise": {
+   "name": "Plate Tortoise",
+   "models": [
+    "res://assets/creatures_v4/plate_tortoise.glb"
+   ],
+   "size": "large",
+   "temper": "passive",
+   "rings": [
+    1,
+    2,
+    3
+   ],
+   "biomes": [
+    12,
+    14
+   ],
+   "level_band": [
+    8,
+    15
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/plate_tortoise.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/plate_tortoise.glb": 2.4
+   },
+   "yaw_deg": 0.0,
+   "hp": 480,
+   "hit_radius": 1.6,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 0.7,
+   "speed_chase": 2.2,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 18.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.2
+  },
+  "brass_horn_beetle": {
+   "name": "Brass Horn Beetle",
+   "models": [
+    "res://assets/creatures_v4/brass_horn_beetle.glb"
+   ],
+   "size": "medium",
+   "temper": "defensive",
+   "rings": [
+    1,
+    2,
+    3
+   ],
+   "biomes": [
+    6,
+    9
+   ],
+   "level_band": [
+    7,
+    14
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/brass_horn_beetle.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/brass_horn_beetle.glb": 2.1
+   },
+   "yaw_deg": 0.0,
+   "hp": 240,
+   "hit_radius": 1.2,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 4.4,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 19.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.1
+  },
+  "ocelli_crab": {
+   "name": "Ocelli Crab",
+   "models": [
+    "res://assets/creatures_v4/ocelli_crab.glb"
+   ],
+   "size": "medium",
+   "temper": "ambush",
+   "rings": [
+    2,
+    3,
+    4
+   ],
+   "biomes": [
+    6,
+    8
+   ],
+   "level_band": [
+    14,
+    24
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/ocelli_crab.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/ocelli_crab.glb": 2.4
+   },
+   "yaw_deg": 0.0,
+   "hp": 300,
+   "hit_radius": 1.3,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 5.0,
+   "reach_m": 2.8,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 26.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.0
+  },
+  "puff_moth": {
+   "name": "Puff Moth",
+   "models": [
+    "res://assets/creatures_v4/puff_moth.glb"
+   ],
+   "size": "small",
+   "temper": "passive",
+   "rings": [
+    1,
+    2,
+    3
+   ],
+   "biomes": [
+    12,
+    6
+   ],
+   "level_band": [
+    3,
+    9
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/puff_moth.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/puff_moth.glb": 3.3
+   },
+   "yaw_deg": 0.0,
+   "hp": 80,
+   "hit_radius": 0.9,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 3.0,
+   "reach_m": 1.8,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 8.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.2,
+   "hover_m": 0.6
+  },
+  "moss_hippo": {
+   "name": "Moss Hippo",
+   "models": [
+    "res://assets/creatures_v4/moss_hippo.glb"
+   ],
+   "size": "large",
+   "temper": "territorial",
+   "rings": [
+    1,
+    2,
+    3
+   ],
+   "biomes": [
+    5,
+    12
+   ],
+   "level_band": [
+    9,
+    16
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/moss_hippo.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/moss_hippo.glb": 3.4
+   },
+   "yaw_deg": 0.0,
+   "hp": 420,
+   "hit_radius": 1.7,
+   "notice_m": 22,
+   "lose_m": 36,
+   "roar_s": 1.2,
+   "speed_walk": 0.9,
+   "speed_chase": 3.6,
+   "reach_m": 3.0,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 22.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.0,
+   "chase_leash_m": 35.0
+  },
+  "fin_drake": {
+   "name": "Fin Drake",
+   "models": [
+    "res://assets/creatures_v4/fin_drake.glb"
+   ],
+   "size": "large",
+   "temper": "aggressive",
+   "rings": [
+    2,
+    3,
+    4
+   ],
+   "biomes": [
+    3,
+    4,
+    5
+   ],
+   "level_band": [
+    12,
+    22
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/fin_drake.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/fin_drake.glb": 4.4
+   },
+   "yaw_deg": 0.0,
+   "hp": 340,
+   "hit_radius": 1.5,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 5.6,
+   "reach_m": 3.2,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 24.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.0
+  },
+  "tusk_hare": {
+   "name": "Tusk Hare",
+   "models": [
+    "res://assets/creatures_v4/tusk_hare.glb"
+   ],
+   "size": "small",
+   "temper": "defensive",
+   "rings": [
+    0,
+    1,
+    2
+   ],
+   "biomes": [
+    6,
+    14,
+    12
+   ],
+   "level_band": [
+    3,
+    9
+   ],
+   "weight": 4,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/tusk_hare.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/tusk_hare.glb": 2.6
+   },
+   "yaw_deg": 0.0,
+   "hp": 120,
+   "hit_radius": 0.8,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.4,
+   "speed_chase": 5.5,
+   "reach_m": 1.8,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 12.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.1
+  },
+  "frill_lizard": {
+   "name": "Frill Lizard",
+   "models": [
+    "res://assets/creatures_v4/frill_lizard.glb"
+   ],
+   "size": "medium",
+   "temper": "territorial",
+   "rings": [
+    1,
+    2,
+    3
+   ],
+   "biomes": [
+    6
+   ],
+   "level_band": [
+    8,
+    16
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/frill_lizard.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/frill_lizard.glb": 3.0
+   },
+   "yaw_deg": 0.0,
+   "hp": 260,
+   "hit_radius": 1.3,
+   "notice_m": 22,
+   "lose_m": 36,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 5.0,
+   "reach_m": 2.8,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 20.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.0,
+   "chase_leash_m": 35.0
+  },
+  "mask_wisp": {
+   "name": "Mask Wisp",
+   "models": [
+    "res://assets/creatures_v4/mask_wisp.glb"
+   ],
+   "size": "medium",
+   "temper": "ambush",
+   "rings": [
+    2,
+    3,
+    4
+   ],
+   "biomes": [
+    14,
+    17
+   ],
+   "level_band": [
+    14,
+    24
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/mask_wisp.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/mask_wisp.glb": 3.3
+   },
+   "yaw_deg": 0.0,
+   "hp": 220,
+   "hit_radius": 1.0,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 4.8,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 26.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.0,
+   "hover_m": 0.3
+  },
+  "razor_raptor": {
+   "name": "Razor Raptor",
+   "models": [
+    "res://assets/creatures_v4/razor_raptor.glb"
+   ],
+   "size": "medium",
+   "temper": "aggressive",
+   "rings": [
+    2,
+    3,
+    4
+   ],
+   "biomes": [
+    7,
+    12
+   ],
+   "level_band": [
+    14,
+    24
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/razor_raptor.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/razor_raptor.glb": 3.2
+   },
+   "yaw_deg": 0.0,
+   "hp": 280,
+   "hit_radius": 1.1,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 7.0,
+   "reach_m": 2.8,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 28.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.0
+  },
+  "spot_wyvern": {
+   "name": "Spotted Wyvern",
+   "models": [
+    "res://assets/creatures_v4/spot_wyvern.glb"
+   ],
+   "size": "large",
+   "temper": "aggressive",
+   "rings": [
+    3,
+    4
+   ],
+   "biomes": [
+    17,
+    8,
+    15,
+    14
+   ],
+   "level_band": [
+    18,
+    28
+   ],
+   "weight": 3,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/spot_wyvern.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/spot_wyvern.glb": 4.2
+   },
+   "yaw_deg": 0.0,
+   "hp": 420,
+   "hit_radius": 1.6,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 6.0,
+   "reach_m": 3.2,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 30.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.0
+  },
+  "sky_serpent": {
+   "name": "Sky Serpent",
+   "models": [
+    "res://assets/creatures_v4/sky_serpent.glb"
+   ],
+   "size": "large",
+   "temper": "defensive",
+   "rings": [
+    3,
+    4
+   ],
+   "biomes": [
+    14,
+    17
+   ],
+   "level_band": [
+    20,
+    30
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/sky_serpent.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/sky_serpent.glb": 4.0
+   },
+   "yaw_deg": 0.0,
+   "hp": 500,
+   "hit_radius": 1.6,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 5.0,
+   "reach_m": 3.4,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 32.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "head_beast": true,
+   "flee_below": 0.1
+  },
+  "ashborn_husk": {
+   "name": "Ashborn Husk",
+   "models": [
+    "res://assets/creatures_night/ashborn_husk.glb"
+   ],
+   "size": "large",
+   "temper": "aggressive",
+   "rings": [
+    2,
+    3,
+    4
+   ],
+   "biomes": [
+    7,
+    12
+   ],
+   "level_band": [
+    60,
+    80
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_night/ashborn_husk.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_night/ashborn_husk.glb": 3.8
+   },
+   "yaw_deg": 0.0,
+   "hp": 1400,
+   "hit_radius": 1.6,
+   "notice_m": 26,
+   "lose_m": 46,
+   "roar_s": 1.2,
+   "speed_walk": 1.0,
+   "speed_chase": 4.2,
+   "reach_m": 3.4,
+   "cone_deg": 70,
+   "windup_s": 0.9,
+   "recover_s": 1.3,
+   "damage": 70.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "flee_below": 0.0,
+   "night_mob": true,
+   "note": "night mob (world-build, Oct 14 2026): new aggressive family tied to the lore; models in assets/creatures_night",
+   "lore": "Ashkarath's curse given body, crawling out of the cracked seal"
+  },
+  "hollow_archon": {
+   "name": "Hollow Archon",
+   "models": [
+    "res://assets/creatures_night/hollow_archon.glb"
+   ],
+   "size": "medium",
+   "temper": "aggressive",
+   "rings": [
+    2,
+    3,
+    4
+   ],
+   "biomes": [
+    7,
+    12
+   ],
+   "level_band": [
+    10,
+    19
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_night/hollow_archon.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_night/hollow_archon.glb": 2.9
+   },
+   "yaw_deg": 0.0,
+   "hp": 160,
+   "hit_radius": 0.9,
+   "notice_m": 20,
+   "lose_m": 38,
+   "roar_s": 1.2,
+   "speed_walk": 1.1,
+   "speed_chase": 4.0,
+   "reach_m": 2.6,
+   "cone_deg": 70,
+   "windup_s": 0.8,
+   "recover_s": 1.1,
+   "damage": 14.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "flee_below": 0.0,
+   "night_mob": true,
+   "note": "night mob (world-build, Oct 14 2026): new aggressive family tied to the lore; models in assets/creatures_night",
+   "hover_m": 0.4,
+   "lore": "the echo of a fallen archmage of the lost kingdom, twisted when the pact broke"
+  },
+  "rimewraith": {
+   "name": "Rimewraith",
+   "models": [
+    "res://assets/creatures_night/rimewraith.glb"
+   ],
+   "size": "medium",
+   "temper": "aggressive",
+   "rings": [
+    2,
+    3,
+    4
+   ],
+   "biomes": [
+    7,
+    12
+   ],
+   "level_band": [
+    40,
+    60
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_night/rimewraith.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_night/rimewraith.glb": 3.1
+   },
+   "yaw_deg": 0.0,
+   "hp": 620,
+   "hit_radius": 1.0,
+   "notice_m": 24,
+   "lose_m": 44,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 5.2,
+   "reach_m": 3.4,
+   "cone_deg": 70,
+   "windup_s": 0.7,
+   "recover_s": 1.0,
+   "damage": 44.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "flee_below": 0.0,
+   "night_mob": true,
+   "note": "night mob (world-build, Oct 14 2026): new aggressive family tied to the lore; models in assets/creatures_night",
+   "lore": "frozen ghost of a pact soldier still holding the north"
+  },
+  "mirefang": {
+   "name": "Mirefang",
+   "models": [
+    "res://assets/creatures_night/mirefang.glb"
+   ],
+   "size": "large",
+   "temper": "aggressive",
+   "rings": [
+    2,
+    3,
+    4
+   ],
+   "biomes": [
+    7,
+    12
+   ],
+   "level_band": [
+    40,
+    60
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_night/mirefang.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_night/mirefang.glb": 2.6
+   },
+   "yaw_deg": 0.0,
+   "hp": 1000,
+   "hit_radius": 2.6,
+   "notice_m": 26,
+   "lose_m": 46,
+   "roar_s": 1.2,
+   "speed_walk": 1.6,
+   "speed_chase": 4.6,
+   "reach_m": 4.8,
+   "cone_deg": 70,
+   "windup_s": 0.55,
+   "recover_s": 1.0,
+   "damage": 52.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "flee_below": 0.0,
+   "night_mob": true,
+   "note": "night mob (world-build, Oct 14 2026): new aggressive family tied to the lore; models in assets/creatures_night",
+   "lore": "a bog predator bloated on the anima that pools in the swamp"
+  },
+  "gloamstalker": {
+   "name": "Gloamstalker",
+   "models": [
+    "res://assets/creatures_night/gloamstalker.glb"
+   ],
+   "size": "medium",
+   "temper": "aggressive",
+   "rings": [
+    2,
+    3,
+    4
+   ],
+   "biomes": [
+    7,
+    12
+   ],
+   "level_band": [
+    20,
+    29
+   ],
+   "weight": 2,
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_night/gloamstalker.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_night/gloamstalker.glb": 2.9
+   },
+   "yaw_deg": 0.0,
+   "hp": 330,
+   "hit_radius": 1.1,
+   "notice_m": 24,
+   "lose_m": 46,
+   "roar_s": 1.2,
+   "speed_walk": 1.4,
+   "speed_chase": 7.5,
+   "reach_m": 2.8,
+   "cone_deg": 70,
+   "windup_s": 0.6,
+   "recover_s": 1.0,
+   "damage": 27.0,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "flee_s": 6,
+   "stagger_s": 0.45,
+   "respawn_s": 90,
+   "flee_below": 0.0,
+   "night_mob": true,
+   "note": "night mob (world-build, Oct 14 2026): new aggressive family tied to the lore; models in assets/creatures_night",
+   "lore": "a predator starved of anima, hunting far from the World Tree (night hunter; night-only spawning is a later step)"
+  }
+ }
+}

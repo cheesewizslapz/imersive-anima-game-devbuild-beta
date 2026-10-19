@@ -1,0 +1,134 @@
+[
+  {
+    "id": "BETA01",
+    "name": "Campaign save and reward persistence",
+    "owner_role": "ROLE_LEAD",
+    "blocks": "first_playable",
+    "status": "open",
+    "evidence": "OPEN_SOURCE_01 is freshly compared; quests were empty and no campaign restore was registered at inspection.",
+    "close_when": "Versioned quest/checkpoint and reward receipts survive restart, duplicate interactions and migration of a copied existing save; no starter kit or reward duplication.",
+    "build_id": null,
+    "runtime_evidence": null
+  },
+  {
+    "id": "BETA02",
+    "name": "Existing HUD and WoW targeting execute real actions",
+    "owner_role": "ROLE_LEAD",
+    "blocks": "first_playable",
+    "status": "open",
+    "evidence": "OPEN_SOURCE_05/06 show ten-slot bridge and demonstration actions; design requires twelve main and twelve secondary slots.",
+    "close_when": "Supported bound slots execute authoritative learned abilities; click/Tab/Shift+Tab/focus use live actors, range/LOS/death checks and real cooldown, health and XP state. Preserve the installed layout.",
+    "build_id": null,
+    "runtime_evidence": null
+  },
+  {
+    "id": "BETA03",
+    "name": "Items, crafting and money commit reliably",
+    "owner_role": "ROLE_LEAD",
+    "blocks": "first_playable",
+    "status": "open",
+    "evidence": "The real inventory catalog differs from HUD projections; add can fail and the currency needs an explicit compatible adapter.",
+    "close_when": "Opening IDs load; full bags cannot lose rewards or block quest cargo; bench sample, sale and reward receipt commit once; currency migration preserves the original save.",
+    "build_id": null,
+    "runtime_evidence": null
+  },
+  {
+    "id": "BETA04",
+    "name": "Approved gravesite recovery",
+    "owner_role": "ROLE_LEAD",
+    "blocks": "first_playable",
+    "status": "open",
+    "evidence": "OPEN_SOURCE_08 still matches the full-health waypoint inspection.",
+    "close_when": "Death physically places the character at a reachable safe grave at 25% health, preserves possessions, clears active advantages and preserves original cooldown deadlines through restart.",
+    "build_id": null,
+    "runtime_evidence": null
+  },
+  {
+    "id": "BETA05",
+    "name": "Opening route, actors and cameras fit the actual map",
+    "owner_role": "ROLE_LEAD",
+    "blocks": "first_playable",
+    "status": "open",
+    "evidence": "Atlas placements and shelter/grave positions are candidate design transforms, not collision surveys.",
+    "close_when": "Walk home to inn with current character and companions; verify terrain, doors, shelter, graves, wagon, camera and no early World Tree reveal; no required flight, profession or party.",
+    "build_id": null,
+    "runtime_evidence": null
+  },
+  {
+    "id": "BETA06",
+    "name": "Dragon and demon production intake",
+    "owner_role": "ROLE_ASSETS",
+    "blocks": "first_playable",
+    "status": "open",
+    "evidence": "Current model journal calls them unrigged and not installed; demon beam VFX still to build. GLB structure is separately recorded in beta_model_intake.",
+    "close_when": "Assign current approved source versions; prove required clash animation, materials, effects, audio, collision separation and performance in the game. A static mesh preview is insufficient.",
+    "build_id": null,
+    "runtime_evidence": null
+  },
+  {
+    "id": "BETA07",
+    "name": "Complete opening acceptance run",
+    "owner_role": "ROLE_QA",
+    "blocks": "first_playable",
+    "status": "open",
+    "evidence": "24 opening game cases are recorded separately from design/browser checks.",
+    "close_when": "All 24 cases have a named build, result and reproducible evidence; complete home-to-inn playthrough and restart with no crash, lost progress, duplicate grant or soft lock.",
+    "build_id": null,
+    "runtime_evidence": null
+  },
+  {
+    "id": "BETA08",
+    "name": "Complete campaign and all progression paths",
+    "owner_role": "ROLE_LEAD",
+    "blocks": "full_campaign_beta",
+    "status": "open",
+    "evidence": "GATE_CAMPAIGN remains not_run; catalog level rows do not demonstrate playable progression.",
+    "close_when": "Every main arc and approved ending plays solo; all seven classes and seventeen skills have reachable 1-100 progression, valid unlocks and usable recipes; mounts, factions, companions and ownership function.",
+    "build_id": null,
+    "runtime_evidence": null
+  },
+  {
+    "id": "BETA09",
+    "name": "Whole-world travel and settlement safety",
+    "owner_role": "ROLE_LEAD",
+    "blocks": "full_campaign_beta",
+    "status": "open",
+    "evidence": "Lake depths, ridge defenses, city interiors, island access and final joins have unrun spatial checks.",
+    "close_when": "Survey surface/water/interior routes, grave access, public island travel and companion recovery; confirm safe homes outside dragon damage and valid returns from both lake cities.",
+    "build_id": null,
+    "runtime_evidence": null
+  },
+  {
+    "id": "BETA10",
+    "name": "Co-op and social transaction tests",
+    "owner_role": "ROLE_QA",
+    "blocks": "full_campaign_beta",
+    "status": "open",
+    "evidence": "Party progress, reconnect, ownership and trade contracts exist but no current beta result is recorded here.",
+    "close_when": "Supported multiplayer build passes mixed quest progress, host/guest restart, loot eligibility, trade atomicity, guild permissions, two-companion behavior and PvP item-count rules; no content requires grouping.",
+    "build_id": null,
+    "runtime_evidence": null
+  },
+  {
+    "id": "BETA11",
+    "name": "Measured challenge and packaged-build reliability",
+    "owner_role": "ROLE_QA",
+    "blocks": "full_campaign_beta",
+    "status": "open",
+    "evidence": "Prices, XP, cooldowns and attack values are tuning starts; no release performance report or campaign playthrough is present in this audit.",
+    "close_when": "Record hardware, frame times, memory, load/save/reconnect and long-session results on an identified export; test solo class viability, defeat recovery, economy pace and powerful but fair bosses; no blocking defects.",
+    "build_id": null,
+    "runtime_evidence": null
+  },
+  {
+    "id": "BETA12",
+    "name": "State-aware dialogue and final encounter staging",
+    "owner_role": "ROLE_REVIEW",
+    "blocks": "full_campaign_beta",
+    "status": "open",
+    "evidence": "Completion audit retains rare branches, interruption handling and exact spawn/camera/animation staging.",
+    "close_when": "Every required scene handles first/repeat/interruption/resume/party states without knowledge leaks or reward duplication; essential dialogue and all required encounter events are authored and played through. Optional polish omissions are listed.",
+    "build_id": null,
+    "runtime_evidence": null
+  }
+]

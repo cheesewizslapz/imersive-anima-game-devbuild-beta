@@ -1,0 +1,435 @@
+[
+  {
+    "id": "UI_TEST_01",
+    "command_id": "UI_CMD_character_create",
+    "scenario": "A valid name, approved people/class pair and supported appearance.",
+    "expected": "Create one character and first-level records plus class bar.",
+    "failure_case": "Do not create a partial character; preserve preview selections.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_02",
+    "command_id": "UI_CMD_appearance_apply",
+    "scenario": "Selected appearance is owned/allowed and rig compatible.",
+    "expected": "Commit appearance only, preserving stats and original saved option.",
+    "failure_case": "Show incompatible component and retain old appearance.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_03",
+    "command_id": "UI_CMD_hud_save",
+    "scenario": "All references are known widgets or skills; reachable safe-area bounds.",
+    "expected": "Save normalized anchors and every selected tracker; offer undo to previous layout.",
+    "failure_case": "Keep applied layout and mark invalid widget for correction.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_04",
+    "command_id": "UI_CMD_tree_apply",
+    "scenario": "Current class/level, required nodes and total spent <= earned.",
+    "expected": "Apply allocation atomically and mark unavailable bar actions; no silent replacement.",
+    "failure_case": "Show node-specific errors and preserve saved allocation.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_05",
+    "command_id": "UI_CMD_preset_save",
+    "scenario": "Preset belongs to owner and active class.",
+    "expected": "Store a named preview without spending or refunding points.",
+    "failure_case": "Keep unsaved preview and explain storage/name issue.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_06",
+    "command_id": "UI_CMD_loadout_apply",
+    "scenario": "Slot count matches the existing bar definition; referenced activatable techniques learned by current class.",
+    "expected": "Replace bar assignment and retain input profile.",
+    "failure_case": "Display invalid slots and do not cast or buy a missing technique.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_07",
+    "command_id": "UI_CMD_ability_activate",
+    "scenario": "Learned action, valid target/range/resource, allowed cast state and cooldown.",
+    "expected": "Reserve then commit once at defined action event; consume eligible combo once.",
+    "failure_case": "Cancel before commit releases reservation; an already committed miss still pays.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_08",
+    "command_id": "UI_CMD_aura_select",
+    "scenario": "Learned aura for current class, one selected aura per caster.",
+    "expected": "Replace old aura and recalculate actual strongest-source benefits.",
+    "failure_case": "Retain prior selection and show missing prerequisite.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_09",
+    "command_id": "UI_CMD_target_select",
+    "scenario": "Explicit visible unit/frame click or eligible forward/reverse cycle; actor handle valid.",
+    "expected": "Update selected target only; selection by itself never starts a new attack.",
+    "failure_case": "Keep prior valid selection if no cycle candidate; invalid actor clears safely without choosing a replacement.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_10",
+    "command_id": "UI_CMD_target_focus",
+    "scenario": "Explicit set/clear focus request and permitted valid actor handle.",
+    "expected": "Change focus only, leaving selected target and attack intent unchanged.",
+    "failure_case": "No focus cast redirects to another actor silently.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_11",
+    "command_id": "UI_CMD_autoattack_toggle",
+    "scenario": "Attackable selected target, legal hostility/PvP and explicit attack-start request.",
+    "expected": "Set armed state; each basic swing independently validates range, facing, sight and cadence.",
+    "failure_case": "No target or unlawful target cannot start attack; temporary range/cover prevents hits without changing selection.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_12",
+    "command_id": "UI_CMD_item_move",
+    "scenario": "Ownership, destination permission, stack limit and no active reservation.",
+    "expected": "Move/split exact quantity once and merge only compatible records.",
+    "failure_case": "Refresh conflicting slot; never silently discard overflow.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_13",
+    "command_id": "UI_CMD_equip",
+    "scenario": "Owner meets class, level and slot requirements.",
+    "expected": "Equip once, return displaced gear intact, recalculate derived values.",
+    "failure_case": "Show failing requirement and unchanged gear.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_14",
+    "command_id": "UI_CMD_enhancement_swap",
+    "scenario": "Owned compatible addition and eligible target slot.",
+    "expected": "Swap free; return removed addition intact to inventory/pending delivery.",
+    "failure_case": "No fee, cooldown, required station or destruction on rejection.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_15",
+    "command_id": "UI_CMD_craft_queue",
+    "scenario": "Known recipe, required skills/station, inputs and fewer than ten queued jobs.",
+    "expected": "Reserve exact materials, show output/time/XP and queue position.",
+    "failure_case": "Highlight missing inputs or access and link public station alternative.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_16",
+    "command_id": "UI_CMD_craft_commit",
+    "scenario": "Reserved job actually completes at valid station with output deliverable.",
+    "expected": "Consume reservation and deliver output/XP receipt together once.",
+    "failure_case": "Keep pending job/reward recoverable; do not pay XP for a cancelled preview.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_17",
+    "command_id": "UI_CMD_craft_cancel",
+    "scenario": "Queued/working job has not committed.",
+    "expected": "Cancel once, release reserved materials.",
+    "failure_case": "If already committed show actual receipt; never refund completed output twice.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_18",
+    "command_id": "UI_CMD_creation_validate",
+    "scenario": "Text maps to authored compatible components and recipe budget.",
+    "expected": "Create a bounded output preview and exact recipe requirements.",
+    "failure_case": "Return unsupported tags with available alternatives; no economic change.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_19",
+    "command_id": "UI_CMD_quest_track",
+    "scenario": "Player knows the quest and selected objective.",
+    "expected": "Set visible tracker without advancing quest facts.",
+    "failure_case": "Keep current objective and explain hidden/unavailable entry.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_20",
+    "command_id": "UI_CMD_quest_commit",
+    "scenario": "Actual objective conditions and personal chapter eligibility.",
+    "expected": "Record stage/reward once and deliver overflow to pending tray.",
+    "failure_case": "Shared repeat action never reverses an already-rescued person.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_21",
+    "command_id": "UI_CMD_map_pin",
+    "scenario": "Known place or player-selected coordinate; sharing recipients allowed.",
+    "expected": "Create/edit an owned pin, optional explicitly shared copy.",
+    "failure_case": "Keep private local pin if sharing fails; no map knowledge copied globally.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_22",
+    "command_id": "UI_CMD_companion_activate",
+    "scenario": "Owned helper, valid destination and max two active after replacement.",
+    "expected": "Replace named active slot; no third follower.",
+    "failure_case": "Ask which slot to replace, retain current pair until accepted.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_23",
+    "command_id": "UI_CMD_companion_command",
+    "scenario": "Owner/delegated command, reachable target and permitted helper ability.",
+    "expected": "Apply one follow/hold/focus/assist/interact/retreat command.",
+    "failure_case": "Show unreachable node or full pack and regroup safely; no remote gathering.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_24",
+    "command_id": "UI_CMD_vendor_buy",
+    "scenario": "Current stock quote, funds, eligibility and valid quantity.",
+    "expected": "Deduct exact quoted currency and deliver item once.",
+    "failure_case": "Changed quote requires new preview; pending delivery prevents loss.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_25",
+    "command_id": "UI_CMD_vendor_sell",
+    "scenario": "Owned sale-eligible unreserved quantity at shown price.",
+    "expected": "Move quantity, credit currency and create item recovery receipt.",
+    "failure_case": "Protected or reserved object stays owned with reason.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_26",
+    "command_id": "UI_CMD_trade_offer",
+    "scenario": "Allowed partner, owned unreserved item and permitted amount.",
+    "expected": "Reserve offer, advance offer revision, clear both confirmations.",
+    "failure_case": "No unauthorized or protected items enter exchange.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_27",
+    "command_id": "UI_CMD_trade_commit",
+    "scenario": "Both parties accept identical current offer version, funds/items reserved.",
+    "expected": "Exchange both sides atomically once.",
+    "failure_case": "Release on cancellation; retry returns original exchange receipt.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_28",
+    "command_id": "UI_CMD_market_post",
+    "scenario": "Tradable owned stock, displayed fee/duration and valid price.",
+    "expected": "Escrow item and fee with listing receipt.",
+    "failure_case": "Rejected listing retains stock and currency.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_29",
+    "command_id": "UI_CMD_mail_claim",
+    "scenario": "Recipient owns unclaimed delivery receipt.",
+    "expected": "Transfer item/currency once, use pending tray for overflow.",
+    "failure_case": "Already claimed returns same receipt; no duplicate grant.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_30",
+    "command_id": "UI_CMD_loot_choose",
+    "scenario": "Eligible snapshot, open deadline and permitted choice.",
+    "expected": "Save choice for current session; expose applicable priority and result.",
+    "failure_case": "Late choice rejected clearly; retained guaranteed rewards are unaffected.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_31",
+    "command_id": "UI_CMD_loot_claim",
+    "scenario": "Personal entitlement already resolved.",
+    "expected": "Deliver once; preserve pending delivery on full inventory or disconnect.",
+    "failure_case": "Repeated request returns same receipt.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_32",
+    "command_id": "UI_CMD_party_invite",
+    "scenario": "Target accepts invites and neither side blocked.",
+    "expected": "Create pending invitation; acceptance adds member within capacity.",
+    "failure_case": "Decline/timeout does not prevent solo content.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_33",
+    "command_id": "UI_CMD_guild_policy",
+    "scenario": "Current master/delegate has permission for the edited setting.",
+    "expected": "Apply named recruitment/role/permission edit with audit.",
+    "failure_case": "Stale or unauthorized edit leaves current policy intact.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_34",
+    "command_id": "UI_CMD_guild_join",
+    "scenario": "Open join or valid invitation and fewer than one hundred members.",
+    "expected": "Add member to explicit default role without storage withdrawal.",
+    "failure_case": "Show full/private/expired invitation reason.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_35",
+    "command_id": "UI_CMD_plot_place",
+    "scenario": "Ownership/build rights, support, collision and protected routes validated.",
+    "expected": "Commit piece and exact cost together; update contribution ledger.",
+    "failure_case": "Keep preview and identify failed check; consume nothing.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_36",
+    "command_id": "UI_CMD_plot_remove",
+    "scenario": "Remove permission and safe dependent-structure resolution.",
+    "expected": "Remove once, return normal materials with prior-XP credit markers.",
+    "failure_case": "Reject unsafe dependency deletion with highlighted supported pieces.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_37",
+    "command_id": "UI_CMD_plot_permissions",
+    "scenario": "Owner/delegate can change named permission.",
+    "expected": "Update visit/build/decorate/station/withdraw independently with audit.",
+    "failure_case": "No implied withdrawal or ownership transfer.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_38",
+    "command_id": "UI_CMD_travel",
+    "scenario": "Visited destination, applicable licence/fare and allowed travel state.",
+    "expected": "Commit fare and transit once, arrive at safe approved endpoint.",
+    "failure_case": "Rejected travel consumes nothing; interrupted committed trip resumes/reconciles.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_39",
+    "command_id": "UI_CMD_class_switch",
+    "scenario": "Specialized city trainer, stated substantial fee, eligible safe state.",
+    "expected": "Keep level/XP/skills, refund all earned tree points, change class/tree, clear old effects and primes; return incompatible gear intact.",
+    "failure_case": "Any failed check changes nothing; never sell or delete old equipment.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_40",
+    "command_id": "UI_CMD_pvp_opt_in",
+    "scenario": "Player sees exact risk and confirms intentional opt-in.",
+    "expected": "Enable declared PvP risk state under zone rules.",
+    "failure_case": "No hidden item-loss participation from an ordinary PvE action.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_41",
+    "command_id": "UI_CMD_pvp_loot",
+    "scenario": "Winner entitlement, eligible unprotected items, at most three single units.",
+    "expected": "Transfer selected single quantities and record public-to-participants loss receipt.",
+    "failure_case": "Reject protected item or fourth unit without losing original entitlement.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_42",
+    "command_id": "UI_CMD_settings_apply",
+    "scenario": "Supported values and at least one usable navigation/back binding.",
+    "expected": "Save settings independent of character and update presentation.",
+    "failure_case": "Revert unreadable display preview automatically to prior valid setting.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_43",
+    "command_id": "UI_CMD_save_restore",
+    "scenario": "Checksum/schema valid and chosen personal snapshot can reconcile shared receipts.",
+    "expected": "Restore migrated copy; retain original and authoritative shared transactions.",
+    "failure_case": "Open last verified recovery copy; never overwrite sole original on failed migration.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_44",
+    "command_id": "UI_CMD_photo_capture",
+    "scenario": "Photo feature available; capture excludes blocked private chat by default.",
+    "expected": "Save chosen composition, then restore prior HUD on exit.",
+    "failure_case": "Capture error retains view and exposes retry without losing controls.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_45",
+    "command_id": "UI_CMD_practice_reset",
+    "scenario": "Player is in isolated authorized practice session.",
+    "expected": "Reset only test targets/counters/windows; no inventory rewards or economic XP.",
+    "failure_case": "Never reset live encounter, field cooldown or shared progression.",
+    "retry": "Repeat request ID: same result and no second charge, grant, spend or effect.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_LAYOUT",
+    "screen_id": "UI_hud_edit",
+    "scenario": "Pin all seventeen skills, scale text to 200%, change resolution and input device.",
+    "expected": "All chosen trackers retained, usable scroll/arrangement and safe-area controls. No hidden hard cap.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_SPOILER",
+    "screen_id": "UI_map",
+    "scenario": "Open every map, collection, minimap and quest preview before the woodland exit and before the archive reveal.",
+    "expected": "No early World Tree panorama, identity reveal or unearned destination disclosure.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_COMBO",
+    "screen_id": "UI_status",
+    "scenario": "Trigger Aftershock, commit one Earthbreaker, duplicate the input packet, then switch class during a later unspent window.",
+    "expected": "Exactly one second pulse after one second, no duplicated resource spend, later window cleared on switch.",
+    "status": "implementation acceptance case; not executed gameplay"
+  },
+  {
+    "id": "UI_TEST_ACCESS",
+    "screen_id": "UI_settings",
+    "scenario": "Navigate every menu by keyboard/controller, pin tooltips, use reduced flash and subtitles.",
+    "expected": "Visible focus, labelled controls, meaningful reading order, no hover-only requirement and a reliable back route.",
+    "status": "implementation acceptance case; not executed gameplay"
+  }
+]

@@ -1,0 +1,101 @@
+{
+ "about": "The HUD's windows (world-build, Oct 14, 2026): every window the menu buttons and keys open, in menu order, with its tabs. Tyler asked for all the tabs World of Warcraft has (its 12 menu windows plus bags), in the void glass look, on WoW's keys. scripts/hud/window_frame.gd draws a window from one entry; scripts/hud/window_pages.gd fills a tab from its page id. status: 'real' = the tab shows the game's own data and works; 'layout' = the tab is laid out with a 'not built yet' banner, because the system behind it doesn't exist yet. Adding a window or a tab is a data change here; a new kind of page is one function in window_pages.gd. key = the default key (Settings > Controls can change it). size = the window's size in pixels at 1920x1080.",
+ "version": 1,
+ "windows": [
+  {"id": "character", "title": "Character", "action": "win_character", "key": "C", "icon": "res://assets/ui/icons/armour_b/winged_helm.png", "size": [760, 620],
+   "tabs": [
+    {"id": "gear", "label": "Gear", "page": "gear", "status": "real"},
+    {"id": "stats", "label": "Record", "page": "record", "status": "real"},
+    {"id": "reputation", "label": "Reputation", "page": "layout", "status": "layout", "layout": "reputation"},
+    {"id": "currency", "label": "Currency", "page": "currency", "status": "real"},
+    {"id": "full", "label": "Look & Roster", "page": "old_character", "status": "real"}
+   ]},
+  {"id": "professions", "title": "Professions", "action": "win_professions", "key": "K", "icon": "res://assets/ui/icons/skills/woodcutting.png", "size": [720, 560],
+   "tabs": [
+    {"id": "gathering", "label": "Gathering", "page": "skills", "group": "gathering", "status": "real"},
+    {"id": "combat", "label": "Combat skills", "page": "skills", "group": "combat", "status": "real"},
+    {"id": "crafting", "label": "Crafting", "page": "layout", "status": "layout", "layout": "crafting"}
+   ]},
+  {"id": "talents", "title": "Talents & Spellbook", "action": "win_talents", "key": "N", "icon": "res://assets/ui/icons/items/scroll.png", "size": [820, 620],
+   "tabs": [
+    {"id": "spellbook", "label": "Spellbook", "page": "spellbook", "status": "real"},
+    {"id": "specialization", "label": "Specialization", "page": "layout", "status": "layout", "layout": "specialization"},
+    {"id": "talents", "label": "Talents", "page": "layout", "status": "layout", "layout": "talent_tree"}
+   ]},
+  {"id": "achievements", "title": "Achievements", "action": "win_achievements", "key": "Y", "icon": "res://assets/ui/icons/boss_trinkets/scarab_medallion.png", "size": [780, 600],
+   "tabs": [
+    {"id": "summary", "label": "Summary", "page": "achievements", "status": "real"},
+    {"id": "statistics", "label": "Statistics", "page": "record", "status": "real"},
+    {"id": "feats", "label": "Feats", "page": "layout", "status": "layout", "layout": "achievement_list"}
+   ]},
+  {"id": "quests", "title": "Map & Quest Log", "action": "win_quests", "key": "L", "icon": "res://assets/ui/icons/items/key.png", "size": [760, 580],
+   "tabs": [
+    {"id": "log", "label": "Quest Log", "page": "quests", "status": "real"},
+    {"id": "map", "label": "Map", "page": "open_map", "status": "real"},
+    {"id": "lore", "label": "Lore Book", "page": "lore", "status": "real"}
+   ]},
+  {"id": "housing", "title": "Housing", "action": "win_housing", "key": "H", "icon": "res://assets/ui/icons/items/lantern.png", "size": [740, 560],
+   "tabs": [
+    {"id": "home", "label": "My Garage", "page": "layout", "status": "layout", "layout": "housing"},
+    {"id": "decor", "label": "Decor", "page": "layout", "status": "layout", "layout": "decor_grid"}
+   ]},
+  {"id": "guild", "title": "Guild & Communities", "action": "win_guild", "key": "J", "icon": "res://assets/ui/icons/boss_trinkets/leaf_heart.png", "size": [760, 580],
+   "tabs": [
+    {"id": "guild", "label": "Guild", "page": "layout", "status": "layout", "layout": "guild_roster"},
+    {"id": "friends", "label": "Friends", "page": "layout", "status": "layout", "layout": "friends"},
+    {"id": "finder", "label": "Guild Finder", "page": "layout", "status": "layout", "layout": "finder_list"}
+   ]},
+  {"id": "group", "title": "Group Finder", "action": "win_group", "key": "I", "icon": "res://assets/ui/icons/boss_trinkets/fang_charm.png", "size": [760, 580],
+   "tabs": [
+    {"id": "dungeons", "label": "Dungeons", "page": "dungeon_finder", "status": "real"},
+    {"id": "premade", "label": "Premade Groups", "page": "layout", "status": "layout", "layout": "finder_list"},
+    {"id": "pvp", "label": "Player vs. Player", "page": "layout", "status": "layout", "layout": "pvp"}
+   ]},
+  {"id": "collections", "title": "Collections", "action": "win_collections", "key": "Shift+P", "icon": "res://assets/ui/icons/boss_trinkets/cosmic_orb.png", "size": [820, 620],
+   "tabs": [
+    {"id": "appearances", "label": "Appearances", "page": "appearances", "status": "real"},
+    {"id": "mounts", "label": "Mounts", "page": "layout", "status": "layout", "layout": "collection_grid"},
+    {"id": "pets", "label": "Pets", "page": "layout", "status": "layout", "layout": "collection_grid"},
+    {"id": "toys", "label": "Toy Box", "page": "layout", "status": "layout", "layout": "collection_grid"},
+    {"id": "heirlooms", "label": "Heirlooms", "page": "layout", "status": "layout", "layout": "collection_grid"}
+   ]},
+  {"id": "guide", "title": "Adventure Guide", "action": "win_guide", "key": "Shift+J", "icon": "res://assets/ui/icons/items/compass.png", "size": [820, 620],
+   "tabs": [
+    {"id": "dungeons", "label": "Dungeons", "page": "dungeon_journal", "status": "real"},
+    {"id": "journeys", "label": "Journeys", "page": "layout", "status": "layout", "layout": "journeys"},
+    {"id": "log", "label": "Traveler's Log", "page": "layout", "status": "layout", "layout": "achievement_list"}
+   ]},
+  {"id": "shop", "title": "Shop", "action": "", "key": "", "icon": "res://assets/ui/icons/items/pouch.png", "size": [760, 560],
+   "tabs": [
+    {"id": "featured", "label": "Featured", "page": "layout", "status": "layout", "layout": "shop"}
+   ]},
+  {"id": "menu", "title": "Game Menu", "action": "", "key": "Esc", "icon": "res://assets/ui/icons/items/lantern.png", "size": [380, 520],
+   "tabs": [
+    {"id": "menu", "label": "Menu", "page": "game_menu", "status": "real"}
+   ]},
+  {"id": "bags", "title": "Bags", "action": "win_bags", "key": "B", "icon": "res://assets/ui/icons/items/pouch.png", "size": [560, 600], "menu": false,
+   "tabs": [
+    {"id": "all", "label": "All", "page": "bag", "cat": "", "status": "real"},
+    {"id": "gear", "label": "Gear", "page": "bag", "cat": "gear", "status": "real"},
+    {"id": "weapons", "label": "Weapons", "page": "bag", "cat": "weapons", "status": "real"},
+    {"id": "materials", "label": "Materials", "page": "bag", "cat": "materials", "status": "real"},
+    {"id": "keepsakes", "label": "Keepsakes", "page": "bag", "cat": "keepsakes", "status": "real"}
+   ]}
+ ],
+ "layouts": {
+  "reputation": {"note": "Standing with each people of the planet (elves, dwarves, orcs, Asgard...). Needs a reputation system.", "blocks": [["list", "Factions", 0.42], ["detail", "Standing, rewards and next rank", 0.58]]},
+  "crafting": {"note": "Recipes from gathered materials at a bench. The crafting bench is planned, not built.", "blocks": [["list", "Recipes", 0.38], ["detail", "Reagents, result and Craft button", 0.62]]},
+  "specialization": {"note": "Pick a role for the class (fighting styles exist; specs don't yet).", "blocks": [["cards", "3 specialization cards", 1.0]]},
+  "talent_tree": {"note": "A node tree of passive and active talents. Needs a talent system.", "blocks": [["tree", "Talent tree", 1.0]]},
+  "achievement_list": {"note": "Categories on the left, achievements with progress on the right. Needs an achievement list (data).", "blocks": [["list", "Categories", 0.3], ["rows", "Achievements and progress", 0.7]]},
+  "housing": {"note": "Your garage as a home: rooms, upkeep, visitors. The garage exists; the housing system doesn't.", "blocks": [["detail", "Your garage", 0.55], ["list", "Rooms and upgrades", 0.45]]},
+  "decor_grid": {"note": "Decor you own, to place in the garage.", "blocks": [["grid", "Decor", 1.0]]},
+  "guild_roster": {"note": "Members, ranks and news. Needs multiplayer.", "blocks": [["rows", "Members", 0.65], ["detail", "News and info", 0.35]]},
+  "friends": {"note": "Friends online and their location. Needs multiplayer.", "blocks": [["rows", "Friends", 1.0]]},
+  "finder_list": {"note": "A searchable list of groups or guilds to join. Needs multiplayer.", "blocks": [["list", "Filters", 0.3], ["rows", "Results", 0.7]]},
+  "pvp": {"note": "Arenas and battlegrounds. Needs multiplayer.", "blocks": [["cards", "Modes", 1.0]]},
+  "collection_grid": {"note": "Everything of this kind you've found, grey where you haven't yet. Needs the collection data.", "blocks": [["grid", "Collection", 0.7], ["detail", "Preview", 0.3]]},
+  "journeys": {"note": "Long story paths with rewards at each step.", "blocks": [["rows", "Journeys", 1.0]]},
+  "shop": {"note": "Layout only. No payments of any kind are built or planned without Tyler's say-so.", "blocks": [["cards", "Featured items", 1.0]]}
+ }
+}

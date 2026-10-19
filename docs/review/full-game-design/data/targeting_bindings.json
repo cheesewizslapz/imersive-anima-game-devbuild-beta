@@ -1,0 +1,98 @@
+[
+  {
+    "id": "TARGET_BIND_select",
+    "input": "Left mouse",
+    "action": "Select unit/nameplate/frame; no new attack",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_enemy_next",
+    "input": "Tab",
+    "action": "Cycle eligible enemies forward",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_enemy_previous",
+    "input": "Shift+Tab",
+    "action": "Cycle eligible enemies backward",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_friendly_next",
+    "input": "Ctrl+Tab",
+    "action": "Cycle eligible friendly units forward",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_friendly_previous",
+    "input": "Ctrl+Shift+Tab",
+    "action": "Cycle eligible friendly units backward",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_self",
+    "input": "F1",
+    "action": "Select self",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_party",
+    "input": "F2–F5",
+    "action": "Select party member in stable displayed order",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_autoattack",
+    "input": "T",
+    "action": "Toggle basic auto-attack",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_last_hostile",
+    "input": "G",
+    "action": "Select last valid hostile",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_target_of_target",
+    "input": "F",
+    "action": "Select current targets target",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_nameplates",
+    "input": "V",
+    "action": "Toggle nameplates",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_context",
+    "input": "Right mouse click",
+    "action": "Start attack on enemy or permitted interaction with service/object",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_camera",
+    "input": "Right mouse drag",
+    "action": "Steer camera/character; never count drag release as attack click",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_clear",
+    "input": "Escape",
+    "action": "Resolve placement/modal/target/menu in priority order",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_focus",
+    "input": "Player assigned",
+    "action": "Set/clear focus or explicitly cast at focus",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  },
+  {
+    "id": "TARGET_BIND_companions",
+    "input": "Player assigned",
+    "action": "Select or command either active helper without replacing party key slots",
+    "rule": "Remappable; resolve actual existing input conflicts visibly. F is target-of-target in the WoW preset; move any existing interact binding rather than activating both."
+  }
+]

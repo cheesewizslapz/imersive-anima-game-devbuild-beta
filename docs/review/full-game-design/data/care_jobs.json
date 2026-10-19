@@ -1,0 +1,30 @@
+[
+  {
+    "id": "CARE_BREED_BRUSH",
+    "family": "Ruvashi",
+    "skill_level": 11,
+    "parent_requirements": "Two unrelated willing domestic adult instance records; one active litter per family.",
+    "inputs": {
+      "M_BEASTKEEPING_02": 1,
+      "M_FARMING_02": 2
+    },
+    "duration_real_minutes": 60,
+    "offline_progress": true,
+    "offspring": 1,
+    "inheritance": "One visible coat/pattern choice from each parent plus cosmetic temperament; fixed family support strength."
+  },
+  {
+    "id": "CARE_BREED_NEWT",
+    "family": "Ilurin",
+    "skill_level": 21,
+    "parent_requirements": "Two unrelated willing domestic adult records and a suitable water enclosure.",
+    "inputs": {
+      "M_BEASTKEEPING_02": 1,
+      "M_FISHING_02": 1
+    },
+    "duration_real_minutes": 60,
+    "offline_progress": true,
+    "offspring": 1,
+    "inheritance": "Visible family color/pattern only; no compulsory combat-gene grind."
+  }
+]

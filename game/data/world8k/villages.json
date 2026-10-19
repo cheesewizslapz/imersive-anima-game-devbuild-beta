@@ -1,0 +1,1854 @@
+{
+ "about": "Village layouts (world-build, Oct 13 2026). Made by tools/villages/make_villages.py. Placed in the world by scripts/props/villages_world.gd (hub_main) using scripts/props/village.gd. centre null = layout only.",
+ "villages": [
+  {
+   "id": "village_01",
+   "name": "First village (test layout)",
+   "centre": null,
+   "rot_y": 0.0,
+   "radius_m": 15.5,
+   "note": "Layout preview only (tests/village/village_test.tscn). Not placed in the world.",
+   "pieces": [
+    {
+     "kit": "kit_firepit",
+     "pos": [
+      0,
+      0
+     ],
+     "rot_y": 209.2
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      -0.6,
+      9.34
+     ],
+     "rot_y": 183.1
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      7.76,
+      4.55
+     ],
+     "rot_y": -125.0
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      7.64,
+      -3.83
+     ],
+     "rot_y": -60.3
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      -7.81,
+      -5.16
+     ],
+     "rot_y": 49.7
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      -7.45,
+      3.68
+     ],
+     "rot_y": 120.6
+    },
+    {
+     "kit": "kit_stall",
+     "pos": [
+      3.18,
+      -5.98
+     ],
+     "rot_y": -28.0
+    },
+    {
+     "kit": "kit_stall",
+     "pos": [
+      -3.18,
+      -5.98
+     ],
+     "rot_y": 28.0
+    },
+    {
+     "kit": "kit_awning",
+     "pos": [
+      5.98,
+      0.0
+     ],
+     "rot_y": -90.0
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      6.58,
+      -0.5
+     ],
+     "rot_y": -6.7
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      5.28,
+      0.4
+     ],
+     "rot_y": -1.4
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      6.18,
+      0.9
+     ],
+     "rot_y": -8.7
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      3.04,
+      3.04
+     ],
+     "rot_y": -135.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      3.04,
+      -3.04
+     ],
+     "rot_y": -45.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -3.04,
+      -3.04
+     ],
+     "rot_y": 45.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -3.04,
+      3.04
+     ],
+     "rot_y": 135.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -2.6,
+      -12.5
+     ],
+     "rot_y": -90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -2.6,
+      -15.5
+     ],
+     "rot_y": -90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      2.6,
+      -12.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      2.6,
+      -15.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "kit": "kit_signpost",
+     "pos": [
+      3.4,
+      -21.0
+     ],
+     "rot_y": 180
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      -2.95,
+      -8.1
+     ],
+     "rot_y": 229.5
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      -2.05,
+      -7.7
+     ],
+     "rot_y": -3.8
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      2.95,
+      -8.1
+     ],
+     "rot_y": 75.0
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      3.85,
+      -7.7
+     ],
+     "rot_y": -2.8
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      -5.7,
+      9.87
+     ],
+     "rot_y": 109.5
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      5.7,
+      9.87
+     ],
+     "rot_y": 39.9
+    },
+    {
+     "kit": "kit_platform",
+     "pos": [
+      -12.2,
+      -0.0
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "kit": "kit_stairs",
+     "pos": [
+      -10.1,
+      -0.0
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -13.27,
+      0.93
+     ],
+     "rot_y": 94.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      1.26,
+      14.44
+     ],
+     "rot_y": 5.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      4.15,
+      13.89
+     ],
+     "rot_y": 16.6
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      6.86,
+      12.78
+     ],
+     "rot_y": 28.2
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      9.29,
+      11.13
+     ],
+     "rot_y": 39.8
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      11.34,
+      9.04
+     ],
+     "rot_y": 51.5
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      12.93,
+      6.57
+     ],
+     "rot_y": 63.1
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      13.98,
+      3.83
+     ],
+     "rot_y": 74.7
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      14.47,
+      0.94
+     ],
+     "rot_y": 86.3
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      14.36,
+      -1.99
+     ],
+     "rot_y": 97.9
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      13.67,
+      -4.84
+     ],
+     "rot_y": 109.5
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      12.41,
+      -7.5
+     ],
+     "rot_y": 121.1
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      10.65,
+      -9.84
+     ],
+     "rot_y": 132.7
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      8.45,
+      -11.78
+     ],
+     "rot_y": 144.4
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      5.91,
+      -13.24
+     ],
+     "rot_y": 156.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -5.53,
+      -13.4
+     ],
+     "rot_y": 202.4
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -8.12,
+      -12.02
+     ],
+     "rot_y": 214.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -10.37,
+      -10.14
+     ],
+     "rot_y": 225.6
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -12.2,
+      -7.84
+     ],
+     "rot_y": 237.3
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -13.53,
+      -5.23
+     ],
+     "rot_y": 248.9
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -14.3,
+      -2.4
+     ],
+     "rot_y": 260.5
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -14.09,
+      3.44
+     ],
+     "rot_y": 283.7
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -13.11,
+      6.2
+     ],
+     "rot_y": 295.3
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -11.59,
+      8.71
+     ],
+     "rot_y": 306.9
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -9.6,
+      10.87
+     ],
+     "rot_y": 318.5
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -7.21,
+      12.58
+     ],
+     "rot_y": 330.2
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -4.54,
+      13.77
+     ],
+     "rot_y": 341.8
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -1.67,
+      14.4
+     ],
+     "rot_y": 353.4
+    }
+   ]
+  },
+  {
+   "id": "village_glade",
+   "name": "Glade Hollow (starter tribe)",
+   "centre": [
+    -290.0,
+    110.0
+   ],
+   "rot_y": -69.2,
+   "radius_m": 15.5,
+   "note": "Easy, safe first find, about 310 m west of the garage in the glade (biome 12). | Oct 14 road walk: gate gaps opened in the fence where the roads arrive.",
+   "pieces": [
+    {
+     "kit": "kit_firepit",
+     "pos": [
+      0,
+      0
+     ],
+     "rot_y": 203.4
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      1.83,
+      8.02
+     ],
+     "rot_y": -161.0
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      8.52,
+      2.84
+     ],
+     "rot_y": -102.9
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      7.21,
+      -5.65
+     ],
+     "rot_y": -49.0
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      -6.46,
+      -6.33
+     ],
+     "rot_y": 47.1
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      -8.41,
+      3.72
+     ],
+     "rot_y": 116.4
+    },
+    {
+     "kit": "kit_stall",
+     "pos": [
+      3.18,
+      -5.98
+     ],
+     "rot_y": -28.0
+    },
+    {
+     "kit": "kit_stall",
+     "pos": [
+      -3.18,
+      -5.98
+     ],
+     "rot_y": 28.0
+    },
+    {
+     "kit": "kit_awning",
+     "pos": [
+      5.98,
+      0.0
+     ],
+     "rot_y": -90.0
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      6.58,
+      -0.5
+     ],
+     "rot_y": 5.5
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      5.28,
+      0.4
+     ],
+     "rot_y": 21.4
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      6.18,
+      0.9
+     ],
+     "rot_y": -16.1
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      3.04,
+      3.04
+     ],
+     "rot_y": -135.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      3.04,
+      -3.04
+     ],
+     "rot_y": -45.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -3.04,
+      -3.04
+     ],
+     "rot_y": 45.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -3.04,
+      3.04
+     ],
+     "rot_y": 135.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -2.6,
+      -12.5
+     ],
+     "rot_y": -90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -2.6,
+      -15.5
+     ],
+     "rot_y": -90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -2.6,
+      -18.5
+     ],
+     "rot_y": -90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      2.6,
+      -12.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      2.6,
+      -15.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      2.6,
+      -18.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "kit": "kit_signpost",
+     "pos": [
+      3.4,
+      -21.0
+     ],
+     "rot_y": 180
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      -2.95,
+      -8.1
+     ],
+     "rot_y": 59.3
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      -2.05,
+      -7.7
+     ],
+     "rot_y": 6.2
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      2.95,
+      -8.1
+     ],
+     "rot_y": 242.8
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      3.85,
+      -7.7
+     ],
+     "rot_y": 18.6
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      -5.7,
+      9.87
+     ],
+     "rot_y": 258.0
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      5.7,
+      9.87
+     ],
+     "rot_y": 194.2
+    },
+    {
+     "kit": "kit_platform",
+     "pos": [
+      -12.2,
+      -0.0
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "kit": "kit_stairs",
+     "pos": [
+      -10.1,
+      -0.0
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -13.27,
+      0.93
+     ],
+     "rot_y": 94.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      1.26,
+      14.44
+     ],
+     "rot_y": 5.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      4.15,
+      13.89
+     ],
+     "rot_y": 16.6
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      6.86,
+      12.78
+     ],
+     "rot_y": 28.2
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      9.29,
+      11.13
+     ],
+     "rot_y": 39.8
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      11.34,
+      9.04
+     ],
+     "rot_y": 51.5
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      14.36,
+      -1.99
+     ],
+     "rot_y": 97.9
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      13.67,
+      -4.84
+     ],
+     "rot_y": 109.5
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      12.41,
+      -7.5
+     ],
+     "rot_y": 121.1
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      10.65,
+      -9.84
+     ],
+     "rot_y": 132.7
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      8.45,
+      -11.78
+     ],
+     "rot_y": 144.4
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      5.91,
+      -13.24
+     ],
+     "rot_y": 156.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -5.53,
+      -13.4
+     ],
+     "rot_y": 202.4
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -8.12,
+      -12.02
+     ],
+     "rot_y": 214.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -14.3,
+      -2.4
+     ],
+     "rot_y": 260.5
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -14.09,
+      3.44
+     ],
+     "rot_y": 283.7
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -13.11,
+      6.2
+     ],
+     "rot_y": 295.3
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -11.59,
+      8.71
+     ],
+     "rot_y": 306.9
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -9.6,
+      10.87
+     ],
+     "rot_y": 318.5
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -7.21,
+      12.58
+     ],
+     "rot_y": 330.2
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -4.54,
+      13.77
+     ],
+     "rot_y": 341.8
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -1.67,
+      14.4
+     ],
+     "rot_y": 353.4
+    }
+   ]
+  },
+  {
+   "id": "village_floodplain",
+   "name": "Reedwater Camp (starter tribe)",
+   "centre": [
+    -346.0,
+    778.0
+   ],
+   "rot_y": -24.0,
+   "radius_m": 16.5,
+   "note": "Middle distance, floodplain jungle (biome 5) about 850 m north-west, near the river. Six huts, two goods corners. | Oct 14 road walk: gate gaps opened in the fence where the roads arrive.",
+   "pieces": [
+    {
+     "kit": "kit_firepit",
+     "pos": [
+      0,
+      0
+     ],
+     "rot_y": 166.4
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      0.41,
+      9.45
+     ],
+     "rot_y": -182.3
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      7.62,
+      6.24
+     ],
+     "rot_y": -130.3
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      9.32,
+      -1.21
+     ],
+     "rot_y": -86.4
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      -9.86,
+      -1.76
+     ],
+     "rot_y": 86.6
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      -6.42,
+      6.42
+     ],
+     "rot_y": 135.0
+    },
+    {
+     "kit": "kit_stall",
+     "pos": [
+      3.47,
+      -6.53
+     ],
+     "rot_y": -28.0
+    },
+    {
+     "kit": "kit_stall",
+     "pos": [
+      -3.47,
+      -6.53
+     ],
+     "rot_y": 28.0
+    },
+    {
+     "kit": "kit_awning",
+     "pos": [
+      6.31,
+      1.69
+     ],
+     "rot_y": -105.0
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      6.91,
+      1.19
+     ],
+     "rot_y": -15.2
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      5.61,
+      2.09
+     ],
+     "rot_y": -23.9
+    },
+    {
+     "kit": "kit_awning",
+     "pos": [
+      -6.31,
+      1.69
+     ],
+     "rot_y": 105.0
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      -5.71,
+      1.19
+     ],
+     "rot_y": 23.3
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      -7.01,
+      2.09
+     ],
+     "rot_y": 12.6
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      3.04,
+      3.04
+     ],
+     "rot_y": -135.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      3.04,
+      -3.04
+     ],
+     "rot_y": -45.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -3.04,
+      -3.04
+     ],
+     "rot_y": 45.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -3.04,
+      3.04
+     ],
+     "rot_y": 135.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -2.6,
+      -13.5
+     ],
+     "rot_y": -90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -2.6,
+      -16.5
+     ],
+     "rot_y": -90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      2.6,
+      -13.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      2.6,
+      -16.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "kit": "kit_signpost",
+     "pos": [
+      3.4,
+      -22.0
+     ],
+     "rot_y": 180
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      -3.22,
+      -8.84
+     ],
+     "rot_y": 276.5
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      -2.32,
+      -8.44
+     ],
+     "rot_y": 10.8
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      3.22,
+      -8.84
+     ],
+     "rot_y": 311.8
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      4.12,
+      -8.44
+     ],
+     "rot_y": -16.8
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      -6.1,
+      10.57
+     ],
+     "rot_y": 13.0
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      6.1,
+      10.57
+     ],
+     "rot_y": 58.0
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      12.2,
+      0.0
+     ],
+     "rot_y": 214.2
+    },
+    {
+     "kit": "kit_platform",
+     "pos": [
+      -13.2,
+      -0.0
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "kit": "kit_stairs",
+     "pos": [
+      -11.1,
+      -0.0
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -14.27,
+      1.0
+     ],
+     "rot_y": 94.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      1.35,
+      15.44
+     ],
+     "rot_y": 5.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      4.17,
+      14.93
+     ],
+     "rot_y": 15.6
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      6.84,
+      13.91
+     ],
+     "rot_y": 26.2
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      9.28,
+      12.42
+     ],
+     "rot_y": 36.8
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      11.4,
+      10.5
+     ],
+     "rot_y": 47.4
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      13.14,
+      8.23
+     ],
+     "rot_y": 57.9
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      14.42,
+      5.67
+     ],
+     "rot_y": 68.5
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      15.22,
+      2.93
+     ],
+     "rot_y": 79.1
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      15.5,
+      0.08
+     ],
+     "rot_y": 89.7
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      15.25,
+      -2.77
+     ],
+     "rot_y": 100.3
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      14.48,
+      -5.52
+     ],
+     "rot_y": 110.9
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      13.22,
+      -8.09
+     ],
+     "rot_y": 121.5
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      11.51,
+      -10.38
+     ],
+     "rot_y": 132.1
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      9.4,
+      -12.32
+     ],
+     "rot_y": 142.6
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -4.17,
+      -14.93
+     ],
+     "rot_y": 195.6
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -6.84,
+      -13.91
+     ],
+     "rot_y": 206.2
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -9.28,
+      -12.42
+     ],
+     "rot_y": 216.8
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -11.4,
+      -10.5
+     ],
+     "rot_y": 227.4
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -15.25,
+      2.77
+     ],
+     "rot_y": 280.3
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -14.48,
+      5.52
+     ],
+     "rot_y": 290.9
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -13.22,
+      8.09
+     ],
+     "rot_y": 301.5
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -11.51,
+      10.38
+     ],
+     "rot_y": 312.1
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -9.4,
+      12.32
+     ],
+     "rot_y": 322.6
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -6.98,
+      13.84
+     ],
+     "rot_y": 333.2
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -4.32,
+      14.89
+     ],
+     "rot_y": 343.8
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -1.51,
+      15.43
+     ],
+     "rot_y": 354.4
+    }
+   ]
+  },
+  {
+   "id": "village_mistwood",
+   "name": "Mistwood Watch (starter tribe)",
+   "centre": [
+    1310.0,
+    -2050.0
+   ],
+   "rot_y": 147.4,
+   "radius_m": 14.5,
+   "note": "Hard to reach reward, plateau mistwood (biome 14) about 2.4 km north-east. Four huts, two lookout decks. | Oct 14 road walk: gate gaps opened in the fence where the roads arrive.",
+   "pieces": [
+    {
+     "kit": "kit_firepit",
+     "pos": [
+      0,
+      0
+     ],
+     "rot_y": 235.6
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      3.07,
+      7.86
+     ],
+     "rot_y": -158.8
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      7.67,
+      -1.33
+     ],
+     "rot_y": -74.5
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      -7.98,
+      -1.5
+     ],
+     "rot_y": 77.4
+    },
+    {
+     "kit": "kit_hut",
+     "pos": [
+      -3.54,
+      7.76
+     ],
+     "rot_y": 147.9
+    },
+    {
+     "kit": "kit_stall",
+     "pos": [
+      2.89,
+      -5.44
+     ],
+     "rot_y": -28.0
+    },
+    {
+     "kit": "kit_stall",
+     "pos": [
+      -2.89,
+      -5.44
+     ],
+     "rot_y": 28.0
+    },
+    {
+     "kit": "kit_awning",
+     "pos": [
+      5.44,
+      0.0
+     ],
+     "rot_y": -90.0
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      6.04,
+      -0.5
+     ],
+     "rot_y": 13.9
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      4.74,
+      0.4
+     ],
+     "rot_y": 6.4
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      5.64,
+      0.9
+     ],
+     "rot_y": 14.7
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      3.04,
+      3.04
+     ],
+     "rot_y": -135.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      3.04,
+      -3.04
+     ],
+     "rot_y": -45.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -3.04,
+      -3.04
+     ],
+     "rot_y": 45.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -3.04,
+      3.04
+     ],
+     "rot_y": 135.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -2.6,
+      -11.5
+     ],
+     "rot_y": -90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -2.6,
+      -14.5
+     ],
+     "rot_y": -90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -2.6,
+      -17.5
+     ],
+     "rot_y": -90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      2.6,
+      -11.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      2.6,
+      -14.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      2.6,
+      -17.5
+     ],
+     "rot_y": 90
+    },
+    {
+     "kit": "kit_signpost",
+     "pos": [
+      3.4,
+      -20.0
+     ],
+     "rot_y": 180
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      -2.68,
+      -7.37
+     ],
+     "rot_y": 189.6
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      -1.78,
+      -6.97
+     ],
+     "rot_y": -2.2
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      2.68,
+      -7.37
+     ],
+     "rot_y": 113.2
+    },
+    {
+     "kit": "kit_crate",
+     "pos": [
+      3.58,
+      -6.97
+     ],
+     "rot_y": 5.6
+    },
+    {
+     "kit": "kit_barrel",
+     "pos": [
+      -5.3,
+      9.18
+     ],
+     "rot_y": 4.7
+    },
+    {
+     "kit": "kit_platform",
+     "pos": [
+      -11.2,
+      -0.0
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "kit": "kit_stairs",
+     "pos": [
+      -9.1,
+      -0.0
+     ],
+     "rot_y": 90.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      -12.27,
+      0.86
+     ],
+     "rot_y": 94.0
+    },
+    {
+     "kit": "kit_platform",
+     "pos": [
+      9.7,
+      5.6
+     ],
+     "rot_y": -120.0
+    },
+    {
+     "kit": "kit_stairs",
+     "pos": [
+      7.88,
+      4.55
+     ],
+     "rot_y": 240.0
+    },
+    {
+     "kit": "kit_lantern_post",
+     "pos": [
+      11.06,
+      5.39
+     ],
+     "rot_y": -116.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      1.18,
+      13.45
+     ],
+     "rot_y": 5.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      4.04,
+      12.88
+     ],
+     "rot_y": 17.4
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      6.71,
+      11.71
+     ],
+     "rot_y": 29.8
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      9.08,
+      9.99
+     ],
+     "rot_y": 42.2
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      13.27,
+      2.46
+     ],
+     "rot_y": 79.5
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      13.49,
+      -0.45
+     ],
+     "rot_y": 91.9
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      13.08,
+      -3.34
+     ],
+     "rot_y": 104.3
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      12.06,
+      -6.07
+     ],
+     "rot_y": 116.7
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      10.47,
+      -8.52
+     ],
+     "rot_y": 129.1
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      8.39,
+      -10.57
+     ],
+     "rot_y": 141.6
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      5.93,
+      -12.13
+     ],
+     "rot_y": 154.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -5.41,
+      -12.37
+     ],
+     "rot_y": 203.6
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -7.94,
+      -10.92
+     ],
+     "rot_y": 216.0
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -10.1,
+      -8.95
+     ],
+     "rot_y": 228.4
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -11.79,
+      -6.57
+     ],
+     "rot_y": 240.9
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -12.93,
+      -3.88
+     ],
+     "rot_y": 253.3
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -13.37,
+      1.9
+     ],
+     "rot_y": 278.1
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -12.64,
+      4.73
+     ],
+     "rot_y": 290.5
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -11.33,
+      7.34
+     ],
+     "rot_y": 302.9
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -9.49,
+      9.6
+     ],
+     "rot_y": 315.3
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -7.2,
+      11.42
+     ],
+     "rot_y": 327.8
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -4.58,
+      12.7
+     ],
+     "rot_y": 340.2
+    },
+    {
+     "kit": "kit_fence",
+     "pos": [
+      -1.74,
+      13.39
+     ],
+     "rot_y": 352.6
+    }
+   ]
+  }
+ ]
+}

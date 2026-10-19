@@ -1,0 +1,167 @@
+[
+  {
+    "id": "LEVELS_R01",
+    "region": "R01",
+    "band": [
+      1,
+      17
+    ],
+    "policy": "Authored regional levels; no automatic world-wide level matching.",
+    "ordinary_population": "Each spawn archetype has an explicit level inside the region's band. Higher-level marked territories have their own advertised level; entering the region does not reroll enemies to the player.",
+    "revisit": "Outleveled ordinary encounters stay weaker. Improved performance comes from player progression, builds and learned patterns.",
+    "group": "Use the existing participant-count scaling at encounter start; do not replace the creature's level with the highest party member mid-fight.",
+    "story": "Keep the existing supported story encounter range. Once an attempt starts, freeze level and participant scaling until the attempt ends.",
+    "reward": "Use existing below-level XP adjustments and level-appropriate loot; harder optional variants declare their own reward band.",
+    "authority": "User confirmed this regional progression was already intended. Numerical encounter tuning remains a playtest default."
+  },
+  {
+    "id": "LEVELS_R02",
+    "region": "R02",
+    "band": [
+      14,
+      40
+    ],
+    "policy": "Authored regional levels; no automatic world-wide level matching.",
+    "ordinary_population": "Each spawn archetype has an explicit level inside the region's band. Higher-level marked territories have their own advertised level; entering the region does not reroll enemies to the player.",
+    "revisit": "Outleveled ordinary encounters stay weaker. Improved performance comes from player progression, builds and learned patterns.",
+    "group": "Use the existing participant-count scaling at encounter start; do not replace the creature's level with the highest party member mid-fight.",
+    "story": "Keep the existing supported story encounter range. Once an attempt starts, freeze level and participant scaling until the attempt ends.",
+    "reward": "Use existing below-level XP adjustments and level-appropriate loot; harder optional variants declare their own reward band.",
+    "authority": "User confirmed this regional progression was already intended. Numerical encounter tuning remains a playtest default."
+  },
+  {
+    "id": "LEVELS_R03",
+    "region": "R03",
+    "band": [
+      40,
+      45
+    ],
+    "policy": "Authored regional levels; no automatic world-wide level matching.",
+    "ordinary_population": "Each spawn archetype has an explicit level inside the region's band. Higher-level marked territories have their own advertised level; entering the region does not reroll enemies to the player.",
+    "revisit": "Outleveled ordinary encounters stay weaker. Improved performance comes from player progression, builds and learned patterns.",
+    "group": "Use the existing participant-count scaling at encounter start; do not replace the creature's level with the highest party member mid-fight.",
+    "story": "Keep the existing supported story encounter range. Once an attempt starts, freeze level and participant scaling until the attempt ends.",
+    "reward": "Use existing below-level XP adjustments and level-appropriate loot; harder optional variants declare their own reward band.",
+    "authority": "User confirmed this regional progression was already intended. Numerical encounter tuning remains a playtest default."
+  },
+  {
+    "id": "LEVELS_R04",
+    "region": "R04",
+    "band": [
+      45,
+      51
+    ],
+    "policy": "Authored regional levels; no automatic world-wide level matching.",
+    "ordinary_population": "Each spawn archetype has an explicit level inside the region's band. Higher-level marked territories have their own advertised level; entering the region does not reroll enemies to the player.",
+    "revisit": "Outleveled ordinary encounters stay weaker. Improved performance comes from player progression, builds and learned patterns.",
+    "group": "Use the existing participant-count scaling at encounter start; do not replace the creature's level with the highest party member mid-fight.",
+    "story": "Keep the existing supported story encounter range. Once an attempt starts, freeze level and participant scaling until the attempt ends.",
+    "reward": "Use existing below-level XP adjustments and level-appropriate loot; harder optional variants declare their own reward band.",
+    "authority": "User confirmed this regional progression was already intended. Numerical encounter tuning remains a playtest default."
+  },
+  {
+    "id": "LEVELS_R05",
+    "region": "R05",
+    "band": [
+      51,
+      60
+    ],
+    "policy": "Authored regional levels; no automatic world-wide level matching.",
+    "ordinary_population": "Each spawn archetype has an explicit level inside the region's band. Higher-level marked territories have their own advertised level; entering the region does not reroll enemies to the player.",
+    "revisit": "Outleveled ordinary encounters stay weaker. Improved performance comes from player progression, builds and learned patterns.",
+    "group": "Use the existing participant-count scaling at encounter start; do not replace the creature's level with the highest party member mid-fight.",
+    "story": "Keep the existing supported story encounter range. Once an attempt starts, freeze level and participant scaling until the attempt ends.",
+    "reward": "Use existing below-level XP adjustments and level-appropriate loot; harder optional variants declare their own reward band.",
+    "authority": "User confirmed this regional progression was already intended. Numerical encounter tuning remains a playtest default."
+  },
+  {
+    "id": "LEVELS_R06",
+    "region": "R06",
+    "band": [
+      60,
+      65
+    ],
+    "policy": "Authored regional levels; no automatic world-wide level matching.",
+    "ordinary_population": "Each spawn archetype has an explicit level inside the region's band. Higher-level marked territories have their own advertised level; entering the region does not reroll enemies to the player.",
+    "revisit": "Outleveled ordinary encounters stay weaker. Improved performance comes from player progression, builds and learned patterns.",
+    "group": "Use the existing participant-count scaling at encounter start; do not replace the creature's level with the highest party member mid-fight.",
+    "story": "Keep the existing supported story encounter range. Once an attempt starts, freeze level and participant scaling until the attempt ends.",
+    "reward": "Use existing below-level XP adjustments and level-appropriate loot; harder optional variants declare their own reward band.",
+    "authority": "User confirmed this regional progression was already intended. Numerical encounter tuning remains a playtest default."
+  },
+  {
+    "id": "LEVELS_R07",
+    "region": "R07",
+    "band": [
+      65,
+      70
+    ],
+    "policy": "Authored regional levels; no automatic world-wide level matching.",
+    "ordinary_population": "Each spawn archetype has an explicit level inside the region's band. Higher-level marked territories have their own advertised level; entering the region does not reroll enemies to the player.",
+    "revisit": "Outleveled ordinary encounters stay weaker. Improved performance comes from player progression, builds and learned patterns.",
+    "group": "Use the existing participant-count scaling at encounter start; do not replace the creature's level with the highest party member mid-fight.",
+    "story": "Keep the existing supported story encounter range. Once an attempt starts, freeze level and participant scaling until the attempt ends.",
+    "reward": "Use existing below-level XP adjustments and level-appropriate loot; harder optional variants declare their own reward band.",
+    "authority": "User confirmed this regional progression was already intended. Numerical encounter tuning remains a playtest default."
+  },
+  {
+    "id": "LEVELS_R08",
+    "region": "R08",
+    "band": [
+      70,
+      89
+    ],
+    "policy": "Authored regional levels; no automatic world-wide level matching.",
+    "ordinary_population": "Each spawn archetype has an explicit level inside the region's band. Higher-level marked territories have their own advertised level; entering the region does not reroll enemies to the player.",
+    "revisit": "Outleveled ordinary encounters stay weaker. Improved performance comes from player progression, builds and learned patterns.",
+    "group": "Use the existing participant-count scaling at encounter start; do not replace the creature's level with the highest party member mid-fight.",
+    "story": "Keep the existing supported story encounter range. Once an attempt starts, freeze level and participant scaling until the attempt ends.",
+    "reward": "Use existing below-level XP adjustments and level-appropriate loot; harder optional variants declare their own reward band.",
+    "authority": "User confirmed this regional progression was already intended. Numerical encounter tuning remains a playtest default."
+  },
+  {
+    "id": "LEVELS_R09",
+    "region": "R09",
+    "band": [
+      71,
+      96
+    ],
+    "policy": "Authored regional levels; no automatic world-wide level matching.",
+    "ordinary_population": "Each spawn archetype has an explicit level inside the region's band. Higher-level marked territories have their own advertised level; entering the region does not reroll enemies to the player.",
+    "revisit": "Outleveled ordinary encounters stay weaker. Improved performance comes from player progression, builds and learned patterns.",
+    "group": "Use the existing participant-count scaling at encounter start; do not replace the creature's level with the highest party member mid-fight.",
+    "story": "Keep the existing supported story encounter range. Once an attempt starts, freeze level and participant scaling until the attempt ends.",
+    "reward": "Use existing below-level XP adjustments and level-appropriate loot; harder optional variants declare their own reward band.",
+    "authority": "User confirmed this regional progression was already intended. Numerical encounter tuning remains a playtest default."
+  },
+  {
+    "id": "LEVELS_R10",
+    "region": "R10",
+    "band": [
+      74,
+      90
+    ],
+    "policy": "Authored regional levels; no automatic world-wide level matching.",
+    "ordinary_population": "Each spawn archetype has an explicit level inside the region's band. Higher-level marked territories have their own advertised level; entering the region does not reroll enemies to the player.",
+    "revisit": "Outleveled ordinary encounters stay weaker. Improved performance comes from player progression, builds and learned patterns.",
+    "group": "Use the existing participant-count scaling at encounter start; do not replace the creature's level with the highest party member mid-fight.",
+    "story": "Keep the existing supported story encounter range. Once an attempt starts, freeze level and participant scaling until the attempt ends.",
+    "reward": "Use existing below-level XP adjustments and level-appropriate loot; harder optional variants declare their own reward band.",
+    "authority": "User confirmed this regional progression was already intended. Numerical encounter tuning remains a playtest default."
+  },
+  {
+    "id": "LEVELS_R11",
+    "region": "R11",
+    "band": [
+      94,
+      100
+    ],
+    "policy": "Authored regional levels; no automatic world-wide level matching.",
+    "ordinary_population": "Each spawn archetype has an explicit level inside the region's band. Higher-level marked territories have their own advertised level; entering the region does not reroll enemies to the player.",
+    "revisit": "Outleveled ordinary encounters stay weaker. Improved performance comes from player progression, builds and learned patterns.",
+    "group": "Use the existing participant-count scaling at encounter start; do not replace the creature's level with the highest party member mid-fight.",
+    "story": "Keep the existing supported story encounter range. Once an attempt starts, freeze level and participant scaling until the attempt ends.",
+    "reward": "Use existing below-level XP adjustments and level-appropriate loot; harder optional variants declare their own reward band.",
+    "authority": "User confirmed this regional progression was already intended. Numerical encounter tuning remains a playtest default."
+  }
+]

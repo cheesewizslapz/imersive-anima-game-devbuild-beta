@@ -1,0 +1,6 @@
+﻿id,name,level,actor,region,prerequisites,main_gate,skill_gate,purpose,reward_flag,purchase_rule
+QRIDE01,A Road Shared,20,NPC322,R01,[],False,,"Qualify for a first ground mount through care, controlled handling and a short practical delivery.",ground_qualified,MOUNT_ACQUIRE_FIRST
+QRIDE02,Steady at Speed,45,NPC322,R01,"[""QRIDE01""]",False,,Teach faster ground handling with a safe braking and turning route.,advanced_handling_qualified,LICENSE_ADVANCED
+QFLY01,Where the Canopy Ends,65,NPC_FLIGHT01,R05,[],False,,Meet the people living on the islands and reach training without already owning a flyer.,aerie_introduction_complete,
+QFLY02,A Willing Pair of Wings,65,NPC_FLIGHT01,R05,"[""QFLY01""]",False,,"Learn takeoff, controlled travel, approach and safe landing on a supervised loaned mount.",flight_basics_complete,
+QFLY03,Between Living Shores,65,NPC_FLIGHT02,R05,"[""QFLY02""]",False,,Deliver household supplies between inhabited island landings and earn first-flight purchase eligibility.,flight_qualified,MOUNT_ACQUIRE_FIRST_FLIGHT

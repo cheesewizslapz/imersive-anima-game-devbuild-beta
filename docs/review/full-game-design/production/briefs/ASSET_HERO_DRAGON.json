@@ -1,0 +1,32 @@
+{
+  "id": "ASSET_HERO_DRAGON",
+  "title": "Approved dragon source intake and production pass",
+  "owner_role": "ROLE_MAKER",
+  "assigned_chat": null,
+  "dependencies": [
+    "BUILD_CONTRACT"
+  ],
+  "documents": [
+    "11-Interface-Art-Audio-and-Cinematics.md"
+  ],
+  "acceptance": "Preserve exact user mockups; intake the current asset from its existing owner without duplicate sculpting. Check wings, joints, mesh artifacts, rig, texture and gameplay scale.",
+  "purpose": "Existing work intake; no restart",
+  "status": "planned",
+  "dispatch_authorized": false,
+  "brief_revision": 1,
+  "staging_directory": "production/staging/ASSET_HERO_DRAGON",
+  "allowed_writes": [
+    "production/staging/ASSET_HERO_DRAGON/**"
+  ],
+  "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+  "delivery": [
+    "Editable source files",
+    "Engine export and materials/textures/audio as applicable",
+    "Preview at gameplay scale",
+    "Machine-readable file manifest with SHA256",
+    "Import/animation/collision/LOD check report",
+    "Known defects and deviations"
+  ],
+  "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+  "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "TARGET_REF_MANUAL",
+    "url": "https://bnetcmsus-a.akamaihd.net/cms/template_resource/263A8NGR8HLZ1556919642368.pdf",
+    "source": "Blizzard original World of Warcraft manual, interaction and keybinding sections",
+    "application": "Click selection, contextual right-click, enemy/friendly cycles, self/party selection, attack and target-of-target input pattern.",
+    "limit": "Historical control reference, not current exact target scoring or every retail option."
+  },
+  {
+    "id": "TARGET_REF_BASICS",
+    "url": "https://worldofwarcraft.blizzard.com/en-us/news/20151231",
+    "source": "Blizzard Basic Movement and Combat guide",
+    "application": "Selected-unit combat, right-click auto-attack, action bar and friendly/self-cast pattern.",
+    "limit": "Our classes, statistics and geometric abilities remain authored for Anima."
+  },
+  {
+    "id": "TARGET_REF_ACTION",
+    "url": "https://worldofwarcraft.blizzard.com/en-gb/news/23876525",
+    "source": "Blizzard Accessibility Updates in Dragonflight",
+    "application": "Action targeting is optional and does not prevent explicit Tab selection; keep it disabled by default for this request.",
+    "limit": "No claim that our deterministic cycle algorithm is identical to Blizzard internals."
+  }
+]

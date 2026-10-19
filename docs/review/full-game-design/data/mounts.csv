@@ -1,0 +1,9 @@
+﻿id,name,region,type,license_level,description,price_gold,account_collection,combat,acquisition_rule,requires_quest_completion,first_purchase_vendor,qualification_quest
+MOUNT01,Tharuun,R01,ground,20,Broad-footed grazer; sure-footed and calm around wagons.,60,True,False,,,,
+MOUNT02,Orushai,R04,aquatic,20,Amphibious long-bodied mount with a stable surface harness.,60,True,False,,,,
+MOUNT03,Aelruun,R05,ground,20,"Light forest mount with branch-clearing antler silhouette, not flight.",60,True,False,,,,
+MOUNT04,Kharuun,R07,ground,20,Heavy climbing grazer bred around broad mountain trails.,60,True,False,,,,
+MOUNT05,Ilyvar,R08,ground,20,Strong terrestrial mount whose short wing display assists balance only.,60,True,False,,,,
+MOUNT06,Zharukai,R09,ground,20,Heat-country runner with protected feet and a shaded saddle.,60,True,False,,,,
+MOUNT07,Eshavorn,R10,flying,65,"Large willing aerial mount; flight qualification quest, substantial payment and flight license required.",60,True,False,MOUNT_ACQUIRE_FIRST_FLIGHT,True,VENDOR_FLIGHT_ELVEN,QFLY03
+MOUNT08,Varushi,R01,ground,20,An ordinary sure-footed riding animal; no faction rank required. Broad saddle fits all seven peoples.,18,True,False,MOUNT_ACQUIRE_FIRST,True,,

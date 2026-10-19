@@ -1,0 +1,2615 @@
+{
+ "id": "void_glass_dungeon",
+ "name": "The Glass Below",
+ "note": "Data for the void glass dungeon (dungeon helper, Oct 13, 2026). Everything the runner (scripts/dungeon/dungeon_runner.gd) builds comes from here: rooms (4 m grid pieces with sockets), passages, doors, slots (what stands where), creatures, traps, loot tables, story props, colour journey. Coordinates are metres, world space of the dungeon scene: x east, z south (north is -z), y up. Rooms list size [width x, depth z]; a room's y is its floor top. Sockets sit on a wall: side N/E/S/W and an offset along the wall from the room centre; an opening is 4 m wide and 4 m high. An edge joins two sockets by a passage (straight, a Z through the middle, or an explicit path).",
+ "grid": 4.0,
+ "spawn": {
+  "room": "threshold",
+  "at": [
+   -3.0,
+   0.0
+  ],
+  "yaw_deg": -90.0
+ },
+ "start_room": "threshold",
+ "boss_room": "boss",
+ "boss_id": "shatterwarden",
+ "tiers": [
+  "common",
+  "uncommon",
+  "rare",
+  "epic",
+  "legendary"
+ ],
+ "tier_alias": {
+  "fine": "uncommon"
+ },
+ "mimic_rate": 0.125,
+ "fall": {
+  "cost_fraction": 0.05,
+  "below_floor": 3.5,
+  "hard_floor_y": -30.0,
+  "probe": 1.0
+ },
+ "lights": {
+  "max_live": 12,
+  "refresh_s": 0.25
+ },
+ "lamp": {
+  "color": [
+   1.0,
+   0.72,
+   0.35
+  ],
+  "energy": 1.1,
+  "range": 7.5
+ },
+ "keys": {
+  "glass_key": {
+   "label": "Glass Key",
+   "note": "cold and thin as a window pane"
+  },
+  "warden_key": {
+   "label": "Warden's Key",
+   "note": "heavy, with a shard of the Shatterwarden's own colour"
+  }
+ },
+ "debug_keys": {
+  "give_keys": "F7",
+  "skip_to_camp": "F8",
+  "toggle_split": "X"
+ },
+ "colour_journey": [
+  "threshold",
+  "hall_a",
+  "hub",
+  "gallery",
+  "hall_c",
+  "hall_b",
+  "store",
+  "lamp_hall",
+  "camp",
+  "boss"
+ ],
+ "rooms": [
+  {
+   "id": "threshold",
+   "name": "The Threshold",
+   "kind": "threshold",
+   "c": [
+    0,
+    0
+   ],
+   "s": [
+    12,
+    8
+   ],
+   "y": 0,
+   "h": 5,
+   "mat": "indigo",
+   "light": {
+    "off": [
+     0,
+     4.0,
+     0
+    ],
+    "color": [
+     0.55,
+     0.65,
+     1.0
+    ],
+    "energy": 1.6,
+    "range": 12,
+    "shadow": false
+   },
+   "ambient": [
+    0.25,
+    0.3,
+    0.55,
+    0.3
+   ],
+   "fog": [
+    0.05,
+    0.06,
+    0.16,
+    0.012
+   ],
+   "sockets": [
+    {
+     "id": "E",
+     "side": "E",
+     "off": 0
+    }
+   ],
+   "slots": [
+    {
+     "id": "thr_lamp",
+     "type": "lamp",
+     "at": [
+      4.5,
+      -3.0
+     ]
+    },
+    {
+     "id": "thr_story",
+     "type": "story",
+     "story": "threshold_chalk",
+     "at": [
+      -1.0,
+      3.2
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "id": "hall_a",
+   "name": "Shard Hall",
+   "kind": "hall",
+   "c": [
+    18,
+    0
+   ],
+   "s": [
+    16,
+    10
+   ],
+   "y": 0,
+   "h": 5,
+   "mat": "indigo",
+   "light": {
+    "off": [
+     0,
+     4.0,
+     0
+    ],
+    "color": [
+     0.55,
+     0.65,
+     1.0
+    ],
+    "energy": 2.0,
+    "range": 14,
+    "shadow": false
+   },
+   "ambient": [
+    0.28,
+    0.3,
+    0.58,
+    0.3
+   ],
+   "fog": [
+    0.05,
+    0.06,
+    0.17,
+    0.014
+   ],
+   "sockets": [
+    {
+     "id": "W",
+     "side": "W",
+     "off": 0
+    },
+    {
+     "id": "E",
+     "side": "E",
+     "off": -3
+    },
+    {
+     "id": "N",
+     "side": "N",
+     "off": 0
+    }
+   ],
+   "slots": [
+    {
+     "id": "a_spikes",
+     "type": "trap",
+     "trap": "shard_spikes",
+     "at": [
+      -1.5,
+      0.5
+     ],
+     "size": [
+      3.0,
+      3.0
+     ]
+    },
+    {
+     "id": "a_glassfall",
+     "type": "trap",
+     "trap": "falling_glass",
+     "at": [
+      3.5,
+      -1.5
+     ]
+    },
+    {
+     "id": "a_mite1",
+     "type": "creature",
+     "kind": "pane_mite",
+     "at": [
+      -4.0,
+      3.0
+     ],
+     "leash": 5
+    },
+    {
+     "id": "a_mite2",
+     "type": "creature",
+     "kind": "pane_mite",
+     "at": [
+      4.5,
+      3.2
+     ],
+     "leash": 5
+    },
+    {
+     "id": "a_chest",
+     "type": "chest",
+     "at": [
+      6.4,
+      -3.6
+     ],
+     "yaw": 180,
+     "table": "chest_common",
+     "mimic": "roll"
+    },
+    {
+     "id": "a_lamp",
+     "type": "lamp",
+     "at": [
+      -6.8,
+      -4.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hub",
+   "name": "The Hub Void",
+   "kind": "hub",
+   "c": [
+    46,
+    0
+   ],
+   "s": [
+    30,
+    28
+   ],
+   "y": 0,
+   "h": 14,
+   "mat": "room",
+   "light": {
+    "off": [
+     -2,
+     12.0,
+     0
+    ],
+    "color": [
+     0.6,
+     0.62,
+     1.0
+    ],
+    "energy": 3.2,
+    "range": 24,
+    "shadow": false
+   },
+   "ambient": [
+    0.3,
+    0.28,
+    0.6,
+    0.35
+   ],
+   "fog": [
+    0.06,
+    0.04,
+    0.16,
+    0.01
+   ],
+   "sockets": [
+    {
+     "id": "W",
+     "side": "W",
+     "off": -7
+    },
+    {
+     "id": "S",
+     "side": "S",
+     "off": -10
+    },
+    {
+     "id": "N",
+     "side": "N",
+     "off": 10
+    },
+    {
+     "id": "E",
+     "side": "E",
+     "off": -7
+    },
+    {
+     "id": "E2",
+     "side": "E",
+     "off": 10,
+     "y": 6.0
+    }
+   ],
+   "slots": [
+    {
+     "id": "h_gh1",
+     "type": "creature",
+     "kind": "shardling",
+     "at": [
+      -3.0,
+      -12.0
+     ],
+     "leash": 7
+    },
+    {
+     "id": "h_gh2",
+     "type": "creature",
+     "kind": "shardling",
+     "at": [
+      12.0,
+      4.0
+     ],
+     "leash": 5
+    },
+    {
+     "id": "h_view",
+     "type": "viewpoint",
+     "at": [
+      -12.0,
+      10.5
+     ],
+     "y": 6.0,
+     "text": "Far below, a pool of slow light. Something large turned over in its sleep."
+    },
+    {
+     "id": "h_lamp1",
+     "type": "lamp",
+     "at": [
+      -13.5,
+      -12.5
+     ]
+    },
+    {
+     "id": "h_lamp2",
+     "type": "lamp",
+     "at": [
+      -12.5,
+      11.0
+     ],
+     "y": 6.0
+    },
+    {
+     "id": "h_lamp3",
+     "type": "lamp",
+     "at": [
+      13.5,
+      12.0
+     ],
+     "y": 6.0
+    },
+    {
+     "id": "h_chest",
+     "type": "chest",
+     "at": [
+      13.5,
+      8.0
+     ],
+     "y": 0.0,
+     "yaw": 270,
+     "table": "chest_common",
+     "mimic": "roll"
+    }
+   ],
+   "floors": [
+    [
+     31,
+     -14,
+     61,
+     -10,
+     0.0
+    ],
+    [
+     31,
+     -10,
+     38,
+     14,
+     0.0
+    ],
+    [
+     56,
+     -10,
+     61,
+     14,
+     0.0
+    ],
+    [
+     31,
+     7,
+     40,
+     14,
+     6.0
+    ],
+    [
+     56,
+     4,
+     61,
+     14,
+     6.0
+    ]
+   ],
+   "pits": [
+    [
+     38,
+     -10,
+     56,
+     14
+    ]
+   ],
+   "pit_bottom": -9.0,
+   "ramps": [
+    {
+     "a": [
+      32.5,
+      -3.0,
+      0.0
+     ],
+     "b": [
+      32.5,
+      7.0,
+      6.0
+     ],
+     "w": 3.0
+    }
+   ],
+   "bridges": [
+    {
+     "id": "glass_bridge",
+     "kind": "glass",
+     "from": [
+      40.0,
+      10.0
+     ],
+     "to": [
+      56.0,
+      10.0
+     ],
+     "y": 6.0,
+     "w": 2.4,
+     "segments": 4,
+     "crack_after_s": 1.6,
+     "fall_stagger_s": 0.5,
+     "cross_trigger": true
+    },
+    {
+     "id": "stone_span",
+     "kind": "stone",
+     "from": [
+      40.0,
+      13.2
+     ],
+     "to": [
+      56.0,
+      13.2
+     ],
+     "y": 6.0,
+     "w": 1.4,
+     "segments": 1
+    }
+   ]
+  },
+  {
+   "id": "gallery",
+   "name": "The Fungus Gallery",
+   "kind": "gallery",
+   "c": [
+    40,
+    26
+   ],
+   "s": [
+    18,
+    12
+   ],
+   "y": 0,
+   "h": 6,
+   "mat": "teal",
+   "light": {
+    "off": [
+     0,
+     4.5,
+     0
+    ],
+    "color": [
+     0.4,
+     0.95,
+     0.85
+    ],
+    "energy": 1.6,
+    "range": 14,
+    "shadow": false
+   },
+   "ambient": [
+    0.2,
+    0.45,
+    0.45,
+    0.35
+   ],
+   "fog": [
+    0.02,
+    0.1,
+    0.1,
+    0.02
+   ],
+   "sockets": [
+    {
+     "id": "N",
+     "side": "N",
+     "off": -4
+    },
+    {
+     "id": "E",
+     "side": "E",
+     "off": 0
+    }
+   ],
+   "slots": [
+    {
+     "id": "g_n1",
+     "type": "gather",
+     "kind": "crystal_teal",
+     "at": [
+      -5.5,
+      1.0
+     ]
+    },
+    {
+     "id": "g_n2",
+     "type": "gather",
+     "kind": "crystal_teal",
+     "at": [
+      -2.5,
+      -3.5
+     ]
+    },
+    {
+     "id": "g_n3",
+     "type": "gather",
+     "kind": "crystal_teal",
+     "at": [
+      5.5,
+      2.5
+     ]
+    },
+    {
+     "id": "g_n4",
+     "type": "gather",
+     "kind": "glowcap",
+     "at": [
+      1.0,
+      3.2
+     ]
+    },
+    {
+     "id": "g_n5",
+     "type": "gather",
+     "kind": "glowcap",
+     "at": [
+      7.0,
+      -3.0
+     ]
+    },
+    {
+     "id": "g_mite1",
+     "type": "creature",
+     "kind": "pane_mite",
+     "at": [
+      3.0,
+      0.0
+     ],
+     "leash": 5
+    },
+    {
+     "id": "g_mite2",
+     "type": "creature",
+     "kind": "pane_mite",
+     "at": [
+      -1.0,
+      2.0
+     ],
+     "leash": 5
+    },
+    {
+     "id": "g_hound",
+     "type": "creature",
+     "kind": "gloomhound",
+     "at": [
+      5.0,
+      -1.0
+     ],
+     "leash": 6
+    },
+    {
+     "id": "g_key",
+     "type": "key",
+     "key": "glass_key",
+     "at": [
+      7.2,
+      0.0
+     ],
+     "label": "Glass Key"
+    },
+    {
+     "id": "g_lamp",
+     "type": "lamp",
+     "at": [
+      -7.8,
+      -4.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hall_c",
+   "name": "The Split Hall",
+   "kind": "split",
+   "c": [
+    46,
+    -26
+   ],
+   "s": [
+    36,
+    10
+   ],
+   "y": 0,
+   "h": 6,
+   "mat": "violet",
+   "light": {
+    "off": [
+     0,
+     5.0,
+     0
+    ],
+    "color": [
+     0.75,
+     0.55,
+     1.0
+    ],
+    "energy": 2.2,
+    "range": 22,
+    "shadow": false
+   },
+   "ambient": [
+    0.34,
+    0.26,
+    0.58,
+    0.3
+   ],
+   "fog": [
+    0.08,
+    0.04,
+    0.14,
+    0.014
+   ],
+   "sockets": [
+    {
+     "id": "S",
+     "side": "S",
+     "off": 10
+    },
+    {
+     "id": "W",
+     "side": "W",
+     "off": 0
+    }
+   ],
+   "slots": [
+    {
+     "id": "c_swap_s",
+     "type": "swap_stone",
+     "at": [
+      14.0,
+      3.5
+     ]
+    },
+    {
+     "id": "c_swap_1",
+     "type": "swap_stone",
+     "at": [
+      0.0,
+      3.5
+     ]
+    },
+    {
+     "id": "c_swap_w",
+     "type": "swap_stone",
+     "at": [
+      -14.0,
+      3.5
+     ]
+    },
+    {
+     "id": "c_mite",
+     "type": "creature",
+     "kind": "pane_mite",
+     "at": [
+      14.0,
+      -2.0
+     ],
+     "leash": 4
+    },
+    {
+     "id": "c_hound",
+     "type": "creature",
+     "kind": "gloomhound",
+     "at": [
+      -14.0,
+      -1.0
+     ],
+     "leash": 4
+    },
+    {
+     "id": "c_chest",
+     "type": "chest",
+     "at": [
+      0.0,
+      -3.8
+     ],
+     "yaw": 0,
+     "table": "chest_common",
+     "mimic": "roll"
+    },
+    {
+     "id": "c_lamp",
+     "type": "lamp",
+     "at": [
+      16.5,
+      -4.2
+     ]
+    },
+    {
+     "id": "c_story",
+     "type": "story",
+     "story": "split_scratches",
+     "at": [
+      -16.5,
+      3.8
+     ],
+     "yaw": 90
+    }
+   ],
+   "floors": [
+    [
+     56,
+     -31,
+     64,
+     -21,
+     0.0
+    ],
+    [
+     43,
+     -31,
+     49,
+     -21,
+     0.0
+    ],
+    [
+     28,
+     -31,
+     36,
+     -21,
+     0.0
+    ]
+   ],
+   "split": {
+    "mode": "A",
+    "tiles": [
+     {
+      "id": "tileA",
+      "layer": "A",
+      "rect": [
+       49,
+       -31,
+       56,
+       -21
+      ]
+     },
+     {
+      "id": "tileB",
+      "layer": "B",
+      "rect": [
+       36,
+       -31,
+       43,
+       -21
+      ]
+     }
+    ],
+    "bottom": -6.0,
+    "stable": [
+     [
+      56,
+      -31,
+      64,
+      -21
+     ],
+     [
+      43,
+      -31,
+      49,
+      -21
+     ],
+     [
+      28,
+      -31,
+      36,
+      -21
+     ]
+    ],
+    "cooldown_s": 0.7
+   }
+  },
+  {
+   "id": "hall_b",
+   "name": "The Switch Hall",
+   "kind": "puzzle",
+   "c": [
+    72,
+    -7
+   ],
+   "s": [
+    14,
+    10
+   ],
+   "y": 0,
+   "h": 5,
+   "mat": "indigo",
+   "light": {
+    "off": [
+     0,
+     4.0,
+     0
+    ],
+    "color": [
+     0.55,
+     0.65,
+     1.0
+    ],
+    "energy": 2.0,
+    "range": 14,
+    "shadow": false
+   },
+   "ambient": [
+    0.28,
+    0.3,
+    0.58,
+    0.3
+   ],
+   "fog": [
+    0.05,
+    0.06,
+    0.17,
+    0.014
+   ],
+   "sockets": [
+    {
+     "id": "W",
+     "side": "W",
+     "off": 0
+    },
+    {
+     "id": "N",
+     "side": "N",
+     "off": 0
+    }
+   ],
+   "slots": [
+    {
+     "id": "b_plate_a",
+     "type": "plate",
+     "at": [
+      -3.2,
+      1.5
+     ],
+     "size": [
+      2.0,
+      2.0
+     ]
+    },
+    {
+     "id": "b_plate_b",
+     "type": "plate",
+     "at": [
+      3.2,
+      1.5
+     ],
+     "size": [
+      2.0,
+      2.0
+     ]
+    },
+    {
+     "id": "b_pil_1",
+     "type": "pillar",
+     "at": [
+      -3.0,
+      -2.6
+     ],
+     "start": 0
+    },
+    {
+     "id": "b_pil_2",
+     "type": "pillar",
+     "at": [
+      0.0,
+      -2.6
+     ],
+     "start": 0
+    },
+    {
+     "id": "b_pil_3",
+     "type": "pillar",
+     "at": [
+      3.0,
+      -2.6
+     ],
+     "start": 0
+    },
+    {
+     "id": "b_glyphs",
+     "type": "glyphs",
+     "at": [
+      0.0,
+      4.7
+     ],
+     "yaw": 180
+    },
+    {
+     "id": "b_hound",
+     "type": "creature",
+     "kind": "gloomhound",
+     "at": [
+      0.0,
+      2.5
+     ],
+     "leash": 5
+    },
+    {
+     "id": "b_mite",
+     "type": "creature",
+     "kind": "pane_mite",
+     "at": [
+      -5.0,
+      3.0
+     ],
+     "leash": 3
+    },
+    {
+     "id": "b_lamp",
+     "type": "lamp",
+     "at": [
+      6.0,
+      4.0
+     ]
+    }
+   ],
+   "puzzle": {
+    "id": "puzzle_b",
+    "plates": [
+     "b_plate_a",
+     "b_plate_b"
+    ],
+    "pillars": [
+     "b_pil_1",
+     "b_pil_2",
+     "b_pil_3"
+    ],
+    "target": [
+     1,
+     2,
+     0
+    ],
+    "opens": "e_b_store",
+    "colours": [
+     "teal",
+     "violet",
+     "amber"
+    ]
+   }
+  },
+  {
+   "id": "store",
+   "name": "The Store Room",
+   "kind": "store",
+   "c": [
+    72,
+    -22
+   ],
+   "s": [
+    12,
+    10
+   ],
+   "y": 0,
+   "h": 5,
+   "mat": "violet",
+   "light": {
+    "off": [
+     0,
+     4.0,
+     0
+    ],
+    "color": [
+     0.75,
+     0.55,
+     1.0
+    ],
+    "energy": 1.8,
+    "range": 12,
+    "shadow": false
+   },
+   "ambient": [
+    0.3,
+    0.24,
+    0.5,
+    0.3
+   ],
+   "fog": [
+    0.07,
+    0.04,
+    0.12,
+    0.016
+   ],
+   "sockets": [
+    {
+     "id": "S",
+     "side": "S",
+     "off": 0
+    }
+   ],
+   "slots": [
+    {
+     "id": "s_mimic",
+     "type": "chest",
+     "at": [
+      -3.2,
+      -2.5
+     ],
+     "yaw": 20,
+     "table": "chest_common",
+     "mimic": "always"
+    },
+    {
+     "id": "s_chest",
+     "type": "chest",
+     "at": [
+      3.4,
+      -2.8
+     ],
+     "yaw": -15,
+     "table": "chest_common",
+     "mimic": "never",
+     "give_key": "warden_key"
+    },
+    {
+     "id": "s_crate1",
+     "type": "prop",
+     "prop": "crate",
+     "at": [
+      -4.6,
+      3.0
+     ]
+    },
+    {
+     "id": "s_crate2",
+     "type": "prop",
+     "prop": "crate",
+     "at": [
+      4.8,
+      3.4
+     ]
+    },
+    {
+     "id": "s_lamp",
+     "type": "lamp",
+     "at": [
+      0.0,
+      -4.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lamp_hall",
+   "name": "The Lamp Hall",
+   "kind": "lamp_hall",
+   "c": [
+    80,
+    10
+   ],
+   "s": [
+    16,
+    10
+   ],
+   "y": 6,
+   "h": 5,
+   "mat": "indigo",
+   "light": {
+    "off": [
+     0,
+     4.0,
+     0
+    ],
+    "color": [
+     1.0,
+     0.72,
+     0.35
+    ],
+    "energy": 2.4,
+    "range": 15,
+    "shadow": false
+   },
+   "ambient": [
+    0.4,
+    0.3,
+    0.25,
+    0.4
+   ],
+   "fog": [
+    0.1,
+    0.06,
+    0.04,
+    0.016
+   ],
+   "sockets": [
+    {
+     "id": "W",
+     "side": "W",
+     "off": 0
+    },
+    {
+     "id": "S",
+     "side": "S",
+     "off": -4
+    },
+    {
+     "id": "N",
+     "side": "N",
+     "off": 5
+    },
+    {
+     "id": "E",
+     "side": "E",
+     "off": 0
+    }
+   ],
+   "slots": [
+    {
+     "id": "l_bedroll",
+     "type": "story",
+     "story": "bedroll",
+     "at": [
+      -5.5,
+      -3.0
+     ],
+     "yaw": 40
+    },
+    {
+     "id": "l_letter",
+     "type": "story",
+     "story": "letter",
+     "at": [
+      -1.5,
+      -4.2
+     ],
+     "yaw": 180
+    },
+    {
+     "id": "l_duck",
+     "type": "story",
+     "story": "glass_duck",
+     "at": [
+      2.5,
+      3.6
+     ],
+     "yaw": 200
+    },
+    {
+     "id": "l_tools",
+     "type": "story",
+     "story": "tool_roll",
+     "at": [
+      -6.2,
+      3.2
+     ],
+     "yaw": 90
+    },
+    {
+     "id": "l_lamp1",
+     "type": "lamp",
+     "at": [
+      -7.2,
+      -4.2
+     ]
+    },
+    {
+     "id": "l_lamp2",
+     "type": "lamp",
+     "at": [
+      7.0,
+      -4.2
+     ]
+    },
+    {
+     "id": "l_lamp3",
+     "type": "lamp",
+     "at": [
+      0.0,
+      4.4
+     ]
+    },
+    {
+     "id": "l_lever",
+     "type": "lever",
+     "at": [
+      -4.0,
+      4.4
+     ],
+     "opens": "e_short",
+     "text": "A lever behind a bent lantern. It faces the old way down."
+    },
+    {
+     "id": "l_claw",
+     "type": "tell",
+     "tell": "claw_marks",
+     "at": [
+      7.4,
+      1.0
+     ],
+     "yaw": 270
+    },
+    {
+     "id": "l_hound",
+     "type": "creature",
+     "kind": "gloomhound",
+     "at": [
+      3.5,
+      -1.0
+     ],
+     "leash": 5
+    },
+    {
+     "id": "l_mite",
+     "type": "creature",
+     "kind": "pane_mite",
+     "at": [
+      -2.0,
+      1.5
+     ],
+     "leash": 4
+    }
+   ]
+  },
+  {
+   "id": "alcove",
+   "name": "The Hush Alcove",
+   "kind": "secret",
+   "c": [
+    85,
+    -3
+   ],
+   "s": [
+    8,
+    6
+   ],
+   "y": 6,
+   "h": 4,
+   "mat": "violet",
+   "light": {
+    "off": [
+     0,
+     3.0,
+     0
+    ],
+    "color": [
+     1.0,
+     0.72,
+     0.35
+    ],
+    "energy": 1.3,
+    "range": 7,
+    "shadow": false
+   },
+   "ambient": [
+    0.35,
+    0.28,
+    0.3,
+    0.3
+   ],
+   "fog": [
+    0.08,
+    0.05,
+    0.08,
+    0.014
+   ],
+   "sockets": [
+    {
+     "id": "S",
+     "side": "S",
+     "off": 0
+    }
+   ],
+   "slots": [
+    {
+     "id": "x_chest",
+     "type": "chest",
+     "at": [
+      0.0,
+      -1.8
+     ],
+     "yaw": 0,
+     "table": "chest_secret",
+     "mimic": "never",
+     "secret": true
+    },
+    {
+     "id": "x_story",
+     "type": "story",
+     "story": "alcove_note",
+     "at": [
+      -2.8,
+      0.8
+     ],
+     "yaw": 90
+    }
+   ]
+  },
+  {
+   "id": "camp",
+   "name": "The Quiet Camp",
+   "kind": "camp",
+   "c": [
+    104,
+    10
+   ],
+   "s": [
+    14,
+    10
+   ],
+   "y": 6,
+   "h": 5,
+   "mat": "indigo",
+   "light": {
+    "off": [
+     0,
+     4.0,
+     0
+    ],
+    "color": [
+     1.0,
+     0.72,
+     0.35
+    ],
+    "energy": 2.2,
+    "range": 14,
+    "shadow": false
+   },
+   "ambient": [
+    0.38,
+    0.3,
+    0.26,
+    0.4
+   ],
+   "fog": [
+    0.09,
+    0.06,
+    0.05,
+    0.018
+   ],
+   "sockets": [
+    {
+     "id": "W",
+     "side": "W",
+     "off": 0
+    },
+    {
+     "id": "E",
+     "side": "E",
+     "off": 0
+    }
+   ],
+   "slots": [
+    {
+     "id": "k_rest",
+     "type": "rest",
+     "at": [
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "id": "k_bones",
+     "type": "tell",
+     "tell": "bone_pile",
+     "at": [
+      -5.0,
+      -3.0
+     ],
+     "yaw": 30
+    },
+    {
+     "id": "k_nest",
+     "type": "tell",
+     "tell": "nest",
+     "at": [
+      5.4,
+      3.0
+     ],
+     "yaw": 0
+    },
+    {
+     "id": "k_story",
+     "type": "story",
+     "story": "camp_banner",
+     "at": [
+      -3.0,
+      4.4
+     ],
+     "yaw": 180
+    }
+   ]
+  },
+  {
+   "id": "boss",
+   "name": "The Shatterwarden's Ring",
+   "kind": "boss",
+   "c": [
+    134,
+    10
+   ],
+   "s": [
+    36,
+    36
+   ],
+   "y": 6,
+   "h": 12,
+   "mat": "room",
+   "light": {
+    "off": [
+     0,
+     10.5,
+     0
+    ],
+    "color": [
+     0.62,
+     0.7,
+     1.0
+    ],
+    "energy": 4.0,
+    "range": 30,
+    "shadow": false
+   },
+   "ambient": [
+    0.3,
+    0.26,
+    0.55,
+    0.35
+   ],
+   "fog": [
+    0.05,
+    0.03,
+    0.12,
+    0.01
+   ],
+   "sockets": [
+    {
+     "id": "W",
+     "side": "W",
+     "off": 0
+    }
+   ],
+   "slots": [
+    {
+     "id": "z_boss",
+     "type": "boss",
+     "boss": "shatterwarden",
+     "at": [
+      6.0,
+      0.0
+     ]
+    }
+   ],
+   "floors": [
+    [
+     116,
+     8,
+     122,
+     12,
+     6.0
+    ]
+   ],
+   "ring": {
+    "c": [
+     134,
+     10
+    ],
+    "r0": 4.5,
+    "r1": 18.0,
+    "corner": [
+     6.0,
+     18.0
+    ],
+    "pit_bottom": -8.0
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e_thr_a",
+   "a": "threshold.E",
+   "b": "hall_a.W",
+   "kind": "open"
+  },
+  {
+   "id": "e_a_hub",
+   "a": "hall_a.E",
+   "b": "hub.W",
+   "kind": "open"
+  },
+  {
+   "id": "e_hub_gal",
+   "a": "hub.S",
+   "b": "gallery.N",
+   "kind": "open"
+  },
+  {
+   "id": "e_hub_c",
+   "a": "hub.N",
+   "b": "hall_c.S",
+   "kind": "open"
+  },
+  {
+   "id": "e_loop",
+   "a": "hall_c.W",
+   "b": "hall_a.N",
+   "kind": "open",
+   "path": [
+    [
+     28,
+     -26
+    ],
+    [
+     18,
+     -26
+    ],
+    [
+     18,
+     -5
+    ]
+   ],
+   "loop": true
+  },
+  {
+   "id": "e_hub_b",
+   "a": "hub.E",
+   "b": "hall_b.W",
+   "kind": "locked",
+   "key": "glass_key",
+   "consume": true
+  },
+  {
+   "id": "e_b_store",
+   "a": "hall_b.N",
+   "b": "store.S",
+   "kind": "switch",
+   "puzzle": "puzzle_b"
+  },
+  {
+   "id": "e_hub_lamp",
+   "a": "hub.E2",
+   "b": "lamp_hall.W",
+   "kind": "open"
+  },
+  {
+   "id": "e_short",
+   "a": "gallery.E",
+   "b": "lamp_hall.S",
+   "kind": "oneway",
+   "open_from": "lamp_hall",
+   "path": [
+    [
+     49,
+     26
+    ],
+    [
+     76,
+     26
+    ],
+    [
+     76,
+     15
+    ]
+   ],
+   "hint_near": "Sealed. There is a handle on the other side."
+  },
+  {
+   "id": "e_secret",
+   "a": "lamp_hall.N",
+   "b": "alcove.S",
+   "kind": "secret",
+   "find_text": "The panel is hollow. It slides."
+  },
+  {
+   "id": "e_lamp_camp",
+   "a": "lamp_hall.E",
+   "b": "camp.W",
+   "kind": "open"
+  },
+  {
+   "id": "e_camp_boss",
+   "a": "camp.E",
+   "b": "boss.W",
+   "kind": "locked",
+   "key": "warden_key",
+   "consume": true,
+   "boss_door": true
+  }
+ ],
+ "creatures": {
+  "pane_mite": {
+   "label": "Pane Mite",
+   "hp": 28,
+   "speed": 4.8,
+   "aggro": 11,
+   "reach": 1.4,
+   "damage": 4,
+   "windup": 0.35,
+   "recover": 0.6,
+   "hit_radius": 0.55,
+   "height": 0.9,
+   "scale": 0.6,
+   "colour": [
+    0.62,
+    0.78,
+    0.95
+   ],
+   "drop": "creature_small",
+   "xp": 6
+  },
+  "shardling": {
+   "label": "Shardling",
+   "hp": 75,
+   "speed": 3.4,
+   "aggro": 13,
+   "reach": 2.0,
+   "damage": 9,
+   "windup": 0.6,
+   "recover": 0.9,
+   "hit_radius": 0.9,
+   "height": 1.7,
+   "scale": 1.0,
+   "colour": [
+    0.55,
+    0.45,
+    0.9
+   ],
+   "drop": "creature_small",
+   "xp": 14
+  },
+  "gloomhound": {
+   "label": "Gloomhound",
+   "hp": 120,
+   "speed": 5.0,
+   "aggro": 14,
+   "reach": 2.2,
+   "damage": 11,
+   "windup": 0.5,
+   "recover": 0.9,
+   "hit_radius": 1.0,
+   "height": 1.4,
+   "scale": 1.15,
+   "colour": [
+    0.3,
+    0.28,
+    0.5
+   ],
+   "drop": "creature_small",
+   "xp": 22
+  },
+  "mimic": {
+   "label": "Mimic Chest",
+   "hp": 150,
+   "speed": 3.8,
+   "aggro": 20,
+   "reach": 2.2,
+   "damage": 12,
+   "windup": 0.5,
+   "recover": 0.8,
+   "hit_radius": 1.0,
+   "height": 1.0,
+   "scale": 1.0,
+   "colour": [
+    0.45,
+    0.25,
+    0.14
+   ],
+   "drop": "",
+   "xp": 40
+  }
+ },
+ "boss": {
+  "shatterwarden": {
+   "label": "The Shatterwarden",
+   "hp": 1400,
+   "height": 7.0,
+   "hit_radius": 2.8,
+   "speed": 2.4,
+   "speed_p2": 3.3,
+   "phase2_at": 0.5,
+   "aggro": 40,
+   "xp": 400,
+   "slam": {
+    "windup": 1.1,
+    "reach": 4.5,
+    "radius": 4.6,
+    "damage": 22,
+    "recover": 1.1,
+    "windup_p2": 0.85
+   },
+   "sweep": {
+    "windup": 1.0,
+    "reach": 8.0,
+    "arc_deg": 150.0,
+    "damage": 16,
+    "recover": 1.0
+   },
+   "crack_burst": {
+    "windup": 1.4,
+    "rings": [
+     6.0,
+     11.0
+    ],
+    "damage": 20,
+    "recover": 1.4,
+    "width": 2.4
+   },
+   "shard_rain": {
+    "windup": 1.0,
+    "spots": 4,
+    "radius": 2.0,
+    "damage": 13,
+    "recover": 1.0
+   },
+   "gap_s": [
+    1.0,
+    1.9
+   ],
+   "drop": "boss_clear",
+   "first_clear_keepsake": "lantern",
+   "pull_p2": 0.55
+  }
+ },
+ "traps": {
+  "shard_spikes": {
+   "label": "Shard spikes",
+   "period_s": 3.2,
+   "tell_s": 1.0,
+   "up_s": 0.6,
+   "damage": 10,
+   "tell_colour": [
+    1.0,
+    0.72,
+    0.35
+   ]
+  },
+  "falling_glass": {
+   "label": "Falling glass",
+   "tell_s": 1.1,
+   "damage": 14,
+   "radius": 1.7,
+   "rearm_s": 6.0,
+   "trigger_radius": 2.0
+  }
+ },
+ "gather": {
+  "crystal_teal": {
+   "skill": "mining",
+   "label": "Teal crystals",
+   "level": 1,
+   "xp": 12.0,
+   "item": "crystal",
+   "logs": [
+    1,
+    3
+   ],
+   "respawn_s": 16.0,
+   "reach_m": 2.5,
+   "colour": [
+    0.25,
+    0.9,
+    0.82
+   ]
+  },
+  "glowcap": {
+   "skill": "foraging",
+   "label": "Glowcaps",
+   "level": 1,
+   "xp": 10.0,
+   "item": "herbs",
+   "logs": [
+    1,
+    2
+   ],
+   "respawn_s": 12.0,
+   "reach_m": 2.5,
+   "colour": [
+    0.5,
+    0.95,
+    0.7
+   ]
+  }
+ },
+ "story": {
+  "threshold_chalk": {
+   "label": "Chalk tally",
+   "lines": [
+    "Chalk marks on the glass: forty-one days. Then a drawing of a door with a smile."
+   ]
+  },
+  "bedroll": {
+   "label": "A lamplighter's bedroll",
+   "lines": [
+    "A bedroll, still warm in the middle. Nobody has slept here for a very long time."
+   ]
+  },
+  "letter": {
+   "label": "Half-written letter",
+   "lines": [
+    "'Dear Pane, the third lamp leans. Do not push the hollow wall. Or do. We ran out of candles and ideas.'"
+   ]
+  },
+  "glass_duck": {
+   "label": "A tiny glass duck",
+   "lines": [
+    "Someone carved a glass duck and set it facing the door. It wears a lamplighter's hat."
+   ]
+  },
+  "tool_roll": {
+   "label": "Open tool roll",
+   "lines": [
+    "Wicks, tongs, a very small ladder. Everything laid out in order, as if they meant to be back."
+   ]
+  },
+  "split_scratches": {
+   "label": "Scratches on the glass",
+   "lines": [
+    "Two sets of footprints, one set walking on air. The air must have been the other layer."
+   ]
+  },
+  "alcove_note": {
+   "label": "Folded note",
+   "lines": [
+    "If you found this, you were curious. Good. The Warden was too, once."
+   ]
+  },
+  "camp_banner": {
+   "label": "Lamplighters' banner",
+   "lines": [
+    "The Lamplighters of the Seventh Pane. Motto: keep one light on."
+   ]
+  }
+ },
+ "tells": {
+  "claw_marks": {
+   "label": "Claw marks",
+   "line": "Deep claw marks in the glass, taller than you. Fresh."
+  },
+  "bone_pile": {
+   "label": "Bone pile",
+   "line": "A tidy pile of bones. Someone is a neat eater."
+  },
+  "nest": {
+   "label": "A nest of shards",
+   "line": "A nest of glass shards, big as a house. Still warm. Something very large sleeps near."
+  }
+ },
+ "ecosystem": [
+  {
+   "kind": "pane_mite",
+   "rooms": [
+    "hall_a",
+    "gallery",
+    "hall_c",
+    "hall_b",
+    "lamp_hall"
+   ],
+   "diet": "lamp crumbs and stray light",
+   "note": "swarm near warm lamps"
+  },
+  {
+   "kind": "shardling",
+   "rooms": [
+    "hub"
+   ],
+   "diet": "falling glass dust",
+   "note": "grazes the hub ledges, shy of the abyss"
+  },
+  {
+   "kind": "gloomhound",
+   "rooms": [
+    "gallery",
+    "hall_c",
+    "hall_b",
+    "lamp_hall"
+   ],
+   "diet": "pane mites and anything that glows",
+   "note": "patrols between lamps; the Shatterwarden's pack"
+  }
+ ],
+ "loot": {
+  "chest_common": {
+   "rolls": 2,
+   "curve": {
+    "common": 0.68,
+    "uncommon": 0.22,
+    "rare": 0.08,
+    "epic": 0.02
+   },
+   "entries": [
+    {
+     "item": "crystal",
+     "tier": "common",
+     "weight": 25,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "gold_ore",
+     "tier": "common",
+     "weight": 22,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "herbs",
+     "tier": "common",
+     "weight": 18,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "scale",
+     "tier": "common",
+     "weight": 20,
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "feather",
+     "tier": "common",
+     "weight": 20,
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "logs",
+     "tier": "common",
+     "weight": 10,
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "red_potion",
+     "tier": "common",
+     "weight": 10,
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "pouch",
+     "tier": "common",
+     "weight": 4,
+     "count": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "leather_bracer",
+     "tier": "uncommon",
+     "weight": 10
+    },
+    {
+     "item": "trail_boots",
+     "tier": "uncommon",
+     "weight": 10
+    },
+    {
+     "item": "wanderer_sash",
+     "tier": "uncommon",
+     "weight": 10
+    },
+    {
+     "item": "crystal_shard_violet",
+     "tier": "uncommon",
+     "weight": 14,
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "trinket_cog",
+     "tier": "uncommon",
+     "weight": 8
+    },
+    {
+     "item": "ember_gauntlet",
+     "tier": "rare",
+     "weight": 8
+    },
+    {
+     "item": "feather_mantle",
+     "tier": "rare",
+     "weight": 8
+    },
+    {
+     "item": "leaf_pauldron",
+     "tier": "rare",
+     "weight": 8
+    },
+    {
+     "item": "star_ring",
+     "tier": "rare",
+     "weight": 8
+    },
+    {
+     "item": "cosmic_orb",
+     "tier": "epic",
+     "weight": 5
+    },
+    {
+     "item": "fang_charm",
+     "tier": "epic",
+     "weight": 5
+    },
+    {
+     "item": "leaf_heart",
+     "tier": "epic",
+     "weight": 5
+    },
+    {
+     "item": "phoenix_vial",
+     "tier": "epic",
+     "weight": 5
+    },
+    {
+     "item": "winged_helm",
+     "tier": "epic",
+     "weight": 4
+    },
+    {
+     "item": "scarab_medallion",
+     "tier": "epic",
+     "weight": 4
+    },
+    {
+     "item": "void_crystal",
+     "tier": "epic",
+     "weight": 4
+    },
+    {
+     "item": "storm_bow",
+     "tier": "legendary",
+     "weight": 3
+    },
+    {
+     "item": "cosmic_blade",
+     "tier": "legendary",
+     "weight": 3
+    },
+    {
+     "item": "tide_trident",
+     "tier": "legendary",
+     "weight": 3
+    },
+    {
+     "item": "abyss_scythe",
+     "tier": "legendary",
+     "weight": 2
+    }
+   ],
+   "coins": [
+    10,
+    40
+   ]
+  },
+  "chest_secret": {
+   "rolls": 3,
+   "min_tier": "uncommon",
+   "curve": {
+    "uncommon": 0.5,
+    "rare": 0.33,
+    "epic": 0.14,
+    "legendary": 0.03
+   },
+   "entries": [
+    {
+     "item": "crystal",
+     "tier": "common",
+     "weight": 25,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "gold_ore",
+     "tier": "common",
+     "weight": 22,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "herbs",
+     "tier": "common",
+     "weight": 18,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "scale",
+     "tier": "common",
+     "weight": 20,
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "feather",
+     "tier": "common",
+     "weight": 20,
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "logs",
+     "tier": "common",
+     "weight": 10,
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "red_potion",
+     "tier": "common",
+     "weight": 10,
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "pouch",
+     "tier": "common",
+     "weight": 4,
+     "count": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "leather_bracer",
+     "tier": "uncommon",
+     "weight": 10
+    },
+    {
+     "item": "trail_boots",
+     "tier": "uncommon",
+     "weight": 10
+    },
+    {
+     "item": "wanderer_sash",
+     "tier": "uncommon",
+     "weight": 10
+    },
+    {
+     "item": "crystal_shard_violet",
+     "tier": "uncommon",
+     "weight": 14,
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "trinket_cog",
+     "tier": "uncommon",
+     "weight": 8
+    },
+    {
+     "item": "ember_gauntlet",
+     "tier": "rare",
+     "weight": 8
+    },
+    {
+     "item": "feather_mantle",
+     "tier": "rare",
+     "weight": 8
+    },
+    {
+     "item": "leaf_pauldron",
+     "tier": "rare",
+     "weight": 8
+    },
+    {
+     "item": "star_ring",
+     "tier": "rare",
+     "weight": 8
+    },
+    {
+     "item": "cosmic_orb",
+     "tier": "epic",
+     "weight": 5
+    },
+    {
+     "item": "fang_charm",
+     "tier": "epic",
+     "weight": 5
+    },
+    {
+     "item": "leaf_heart",
+     "tier": "epic",
+     "weight": 5
+    },
+    {
+     "item": "phoenix_vial",
+     "tier": "epic",
+     "weight": 5
+    },
+    {
+     "item": "winged_helm",
+     "tier": "epic",
+     "weight": 4
+    },
+    {
+     "item": "scarab_medallion",
+     "tier": "epic",
+     "weight": 4
+    },
+    {
+     "item": "void_crystal",
+     "tier": "epic",
+     "weight": 4
+    },
+    {
+     "item": "storm_bow",
+     "tier": "legendary",
+     "weight": 3
+    },
+    {
+     "item": "cosmic_blade",
+     "tier": "legendary",
+     "weight": 3
+    },
+    {
+     "item": "tide_trident",
+     "tier": "legendary",
+     "weight": 3
+    },
+    {
+     "item": "abyss_scythe",
+     "tier": "legendary",
+     "weight": 2
+    }
+   ],
+   "coins": [
+    60,
+    140
+   ]
+  },
+  "creature_small": {
+   "rolls": 1,
+   "chance": 0.5,
+   "curve": {
+    "common": 1.0
+   },
+   "entries": [
+    {
+     "item": "crystal",
+     "tier": "common",
+     "weight": 25,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "gold_ore",
+     "tier": "common",
+     "weight": 22,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "herbs",
+     "tier": "common",
+     "weight": 18,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "scale",
+     "tier": "common",
+     "weight": 20,
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "feather",
+     "tier": "common",
+     "weight": 20,
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "logs",
+     "tier": "common",
+     "weight": 10,
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "red_potion",
+     "tier": "common",
+     "weight": 10,
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "pouch",
+     "tier": "common",
+     "weight": 4,
+     "count": [
+      1,
+      1
+     ]
+    }
+   ],
+   "coins": [
+    1,
+    6
+   ]
+  },
+  "boss_clear": {
+   "rolls": 3,
+   "guaranteed_min_tier": "uncommon",
+   "curve": {
+    "common": 0.3,
+    "uncommon": 0.3,
+    "rare": 0.24,
+    "epic": 0.13,
+    "legendary": 0.03
+   },
+   "entries": [
+    {
+     "item": "crystal",
+     "tier": "common",
+     "weight": 25,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "gold_ore",
+     "tier": "common",
+     "weight": 22,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "herbs",
+     "tier": "common",
+     "weight": 18,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "scale",
+     "tier": "common",
+     "weight": 20,
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "feather",
+     "tier": "common",
+     "weight": 20,
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "logs",
+     "tier": "common",
+     "weight": 10,
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "red_potion",
+     "tier": "common",
+     "weight": 10,
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "pouch",
+     "tier": "common",
+     "weight": 4,
+     "count": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "leather_bracer",
+     "tier": "uncommon",
+     "weight": 10
+    },
+    {
+     "item": "trail_boots",
+     "tier": "uncommon",
+     "weight": 10
+    },
+    {
+     "item": "wanderer_sash",
+     "tier": "uncommon",
+     "weight": 10
+    },
+    {
+     "item": "crystal_shard_violet",
+     "tier": "uncommon",
+     "weight": 14,
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "trinket_cog",
+     "tier": "uncommon",
+     "weight": 8
+    },
+    {
+     "item": "ember_gauntlet",
+     "tier": "rare",
+     "weight": 8
+    },
+    {
+     "item": "feather_mantle",
+     "tier": "rare",
+     "weight": 8
+    },
+    {
+     "item": "leaf_pauldron",
+     "tier": "rare",
+     "weight": 8
+    },
+    {
+     "item": "star_ring",
+     "tier": "rare",
+     "weight": 8
+    },
+    {
+     "item": "cosmic_orb",
+     "tier": "epic",
+     "weight": 5
+    },
+    {
+     "item": "fang_charm",
+     "tier": "epic",
+     "weight": 5
+    },
+    {
+     "item": "leaf_heart",
+     "tier": "epic",
+     "weight": 5
+    },
+    {
+     "item": "phoenix_vial",
+     "tier": "epic",
+     "weight": 5
+    },
+    {
+     "item": "winged_helm",
+     "tier": "epic",
+     "weight": 4
+    },
+    {
+     "item": "scarab_medallion",
+     "tier": "epic",
+     "weight": 4
+    },
+    {
+     "item": "void_crystal",
+     "tier": "epic",
+     "weight": 4
+    },
+    {
+     "item": "storm_bow",
+     "tier": "legendary",
+     "weight": 3
+    },
+    {
+     "item": "cosmic_blade",
+     "tier": "legendary",
+     "weight": 3
+    },
+    {
+     "item": "tide_trident",
+     "tier": "legendary",
+     "weight": 3
+    },
+    {
+     "item": "abyss_scythe",
+     "tier": "legendary",
+     "weight": 2
+    }
+   ],
+   "coins": [
+    250,
+    450
+   ]
+  }
+ },
+ "mimic_tier_shift": 1
+}

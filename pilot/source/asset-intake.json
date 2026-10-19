@@ -1,0 +1,769 @@
+{
+  "created_utc": "2026-10-18T21:31:31.051565+00:00",
+  "files": [
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\island_tree_02\\island_tree_02.bin",
+      "destination": "assets/catalogue/island_tree_02/island_tree_02.bin",
+      "sha256": "427d69ccc1ea12d1fb9c6af89691563b4a097f39a6f34c15be6e45ef5e5fd4ce",
+      "bytes": 40686576,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\island_tree_02\\island_tree_02_2k.gltf",
+      "destination": "assets/catalogue/island_tree_02/island_tree_02_2k.gltf",
+      "sha256": "134b85d69f89fa6ad84555999ea02ae28ddf4713d4672e18e03d5917fd43ae62",
+      "bytes": 8545,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\island_tree_02\\textures\\island_tree_02_arm_2k.jpg",
+      "destination": "assets/catalogue/island_tree_02/textures/island_tree_02_arm_2k.jpg",
+      "sha256": "89e20810f614231578314846acff92821249f4124f4aa6e2f630df45d7acb6b2",
+      "bytes": 2347246,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\island_tree_02\\textures\\island_tree_02_branches_arm_2k.jpg",
+      "destination": "assets/catalogue/island_tree_02/textures/island_tree_02_branches_arm_2k.jpg",
+      "sha256": "a39d8291ba54adf1ca42f15abe2f622d0ac59fb13c87087a0fabc755b91dfee8",
+      "bytes": 1523257,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\island_tree_02\\textures\\island_tree_02_branches_diff_2k.jpg",
+      "destination": "assets/catalogue/island_tree_02/textures/island_tree_02_branches_diff_2k.jpg",
+      "sha256": "52cb2c660983836249e3f31ad286ca1bab8033e93070569b23e1867e3ae70b4d",
+      "bytes": 1476655,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\island_tree_02\\textures\\island_tree_02_branches_nor_gl_2k.jpg",
+      "destination": "assets/catalogue/island_tree_02/textures/island_tree_02_branches_nor_gl_2k.jpg",
+      "sha256": "e4cac77b4f35ad47ba4fcdb9061f91acf3318d9889dd259cb5e6e132b0ab60c7",
+      "bytes": 2437750,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\island_tree_02\\textures\\island_tree_02_diff_2k.jpg",
+      "destination": "assets/catalogue/island_tree_02/textures/island_tree_02_diff_2k.jpg",
+      "sha256": "2ca2706adc5bde6bc46fa4a4680041a1797cf6684a31629259559935a97e0057",
+      "bytes": 2684467,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\island_tree_02\\textures\\island_tree_02_leaves_arm_2k.jpg",
+      "destination": "assets/catalogue/island_tree_02/textures/island_tree_02_leaves_arm_2k.jpg",
+      "sha256": "cf4d604711d955d74a13b656bdbf840015ac38a71e24821849efade730634cc6",
+      "bytes": 1645169,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\island_tree_02\\textures\\island_tree_02_leaves_diff_2k.jpg",
+      "destination": "assets/catalogue/island_tree_02/textures/island_tree_02_leaves_diff_2k.jpg",
+      "sha256": "e5c56ca13525aed76572852da5f69ae87cbee9e15abe2e1eff23adf92975f14a",
+      "bytes": 661175,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\island_tree_02\\textures\\island_tree_02_leaves_nor_gl_2k.jpg",
+      "destination": "assets/catalogue/island_tree_02/textures/island_tree_02_leaves_nor_gl_2k.jpg",
+      "sha256": "efa74b8b59a7466a295bf210505560002990183817b6c33663f3ec0dd438dd73",
+      "bytes": 1378585,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\island_tree_02\\textures\\island_tree_02_nor_gl_2k.jpg",
+      "destination": "assets/catalogue/island_tree_02/textures/island_tree_02_nor_gl_2k.jpg",
+      "sha256": "3b088058cd9c8759f1ee223fad90f860257f574ae2ba7401cd4982c687b853cf",
+      "bytes": 4339456,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\fern_02\\fern_02.bin",
+      "destination": "assets/catalogue/fern_02/fern_02.bin",
+      "sha256": "fe1abb762bcbbc7ad9e86925c8080437a62add257d9280e9142fdc85c226e64c",
+      "bytes": 176176,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\fern_02\\fern_02_1k.gltf",
+      "destination": "assets/catalogue/fern_02/fern_02_1k.gltf",
+      "sha256": "33974295ee19670af4877705fc7d91f33f42d6302f0d44a625e072271223031f",
+      "bytes": 6899,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\fern_02\\info.json",
+      "destination": "assets/catalogue/fern_02/info.json",
+      "sha256": "6a56e4763edcfa366455b30b89655743282d4a6ce4f693913ec0c6079554748b",
+      "bytes": 524,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\fern_02\\textures\\fern_02_arm_1k.jpg",
+      "destination": "assets/catalogue/fern_02/textures/fern_02_arm_1k.jpg",
+      "sha256": "ebfb5d76ce9cbdaec20bcd22dce9b755f0b1b8650ef29ca13555e3e6961025d7",
+      "bytes": 280359,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\fern_02\\textures\\fern_02_diff_1k.jpg",
+      "destination": "assets/catalogue/fern_02/textures/fern_02_diff_1k.jpg",
+      "sha256": "a828a6e7b4c01c826911e2eac4b3afc7457dab7b3b392a31c681ed88b7d50029",
+      "bytes": 315705,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\fern_02\\textures\\fern_02_nor_gl_1k.jpg",
+      "destination": "assets/catalogue/fern_02/textures/fern_02_nor_gl_1k.jpg",
+      "sha256": "45bce132c6e96a0864bc89ab5da51361ab3f4afa83a6669ae499ab5ca811f621",
+      "bytes": 367222,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\coast_land_rocks_02\\coast_land_rocks_02.bin",
+      "destination": "assets/catalogue/coast_land_rocks_02/coast_land_rocks_02.bin",
+      "sha256": "e981af395c1a546c2244d95954b8d4406bd11e26047975772b88418f3728adc6",
+      "bytes": 36700376,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\coast_land_rocks_02\\coast_land_rocks_02_2k.gltf",
+      "destination": "assets/catalogue/coast_land_rocks_02/coast_land_rocks_02_2k.gltf",
+      "sha256": "976262bd7e645710ae85d94b76f5c84538684a0fede22ccfcdda5c49a6e21c4b",
+      "bytes": 2851,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\coast_land_rocks_02\\textures\\coast_land_rocks_02_arm_2k.jpg",
+      "destination": "assets/catalogue/coast_land_rocks_02/textures/coast_land_rocks_02_arm_2k.jpg",
+      "sha256": "e2271f9b0db4646b5d38586495c7ecba627d880f80706048751e5a61ec7736bd",
+      "bytes": 2946981,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\coast_land_rocks_02\\textures\\coast_land_rocks_02_diff_2k.jpg",
+      "destination": "assets/catalogue/coast_land_rocks_02/textures/coast_land_rocks_02_diff_2k.jpg",
+      "sha256": "a8561f7a988646fb76d2d837c11fa76dbc88c52c7d9ed615ac6eb094cf47a666",
+      "bytes": 3236496,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\coast_land_rocks_02\\textures\\coast_land_rocks_02_nor_gl_2k.jpg",
+      "destination": "assets/catalogue/coast_land_rocks_02/textures/coast_land_rocks_02_nor_gl_2k.jpg",
+      "sha256": "cd2090efca0ec0faa94d67bd1c1e188b6452910d67a756244ef91fc19066b56d",
+      "bytes": 4651001,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\dining_table\\dining_table.bin",
+      "destination": "assets/catalogue/dining_table/dining_table.bin",
+      "sha256": "63a493a0bf2eeea4ecc94e5e4cb90c7780fd6cb79e82feed1d3db89ed2b63305",
+      "bytes": 30992,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\dining_table\\dining_table_2k.gltf",
+      "destination": "assets/catalogue/dining_table/dining_table_2k.gltf",
+      "sha256": "694264f7637b0bb68e1f54483a43d95d1ac41c26993b5b8f63ed8a5fc4e9e366",
+      "bytes": 4165,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\dining_table\\textures\\dining_table_arm_2k.jpg",
+      "destination": "assets/catalogue/dining_table/textures/dining_table_arm_2k.jpg",
+      "sha256": "68e05c23755446328d9cb85d017ce55626ad847ec989908dedb4002f74b4404f",
+      "bytes": 2386874,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\dining_table\\textures\\dining_table_diff_2k.jpg",
+      "destination": "assets/catalogue/dining_table/textures/dining_table_diff_2k.jpg",
+      "sha256": "47dc7c58b5c37193195cbf91068134562bc6becbd0a2ab5da44bed858b841110",
+      "bytes": 3345927,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\dining_table\\textures\\dining_table_nor_gl_2k.jpg",
+      "destination": "assets/catalogue/dining_table/textures/dining_table_nor_gl_2k.jpg",
+      "sha256": "1c3a85fce0878216bd28e33afaf8305d674489486c0a78396ce0bd3d45c3c74f",
+      "bytes": 3225592,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\Barrel_02\\Barrel_02.bin",
+      "destination": "assets/catalogue/Barrel_02/Barrel_02.bin",
+      "sha256": "a9a848743a7616710e2b3aee0b61c6fb69abc3910a150856ad21776a6089f29a",
+      "bytes": 77440,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\Barrel_02\\Barrel_02_2k.gltf",
+      "destination": "assets/catalogue/Barrel_02/Barrel_02_2k.gltf",
+      "sha256": "0d00b79165c402b0f02f01722c1c22be50e1d3d1b0e2baddfe3df67e25c05b9c",
+      "bytes": 2639,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\Barrel_02\\textures\\Barrel_02_arm_2k.jpg",
+      "destination": "assets/catalogue/Barrel_02/textures/Barrel_02_arm_2k.jpg",
+      "sha256": "cf2b67d9f544473c459a873b828839374477a195b84249700ecdfdec88561366",
+      "bytes": 503023,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\Barrel_02\\textures\\Barrel_02_diff_2k.jpg",
+      "destination": "assets/catalogue/Barrel_02/textures/Barrel_02_diff_2k.jpg",
+      "sha256": "c182b0ddd05c96f25d94205bf75fd272b2ed0178c63ced5aef84514068e5c5f1",
+      "bytes": 240072,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\Barrel_02\\textures\\Barrel_02_nor_gl_2k.jpg",
+      "destination": "assets/catalogue/Barrel_02/textures/Barrel_02_nor_gl_2k.jpg",
+      "sha256": "cd00fe0fda91ed8019f40dbe055b444f6aa5817023a5408bddc9707ac0e3d419",
+      "bytes": 358609,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copy for pilot. Native tree/fern silhouette, scale and palette adapted in wrapper; originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\forest_floor\\forest_floor_arm_2k.jpg",
+      "destination": "assets/materials/forest_floor/forest_floor_arm_2k.jpg",
+      "sha256": "c5d7ae6d2f6a5b801235b0592e62e67c05f25d41d3f5abd8a68565fdec52fbe9",
+      "bytes": 3926636,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\forest_floor\\forest_floor_diff_2k.jpg",
+      "destination": "assets/materials/forest_floor/forest_floor_diff_2k.jpg",
+      "sha256": "308bc5f916dcc113bf276cbfdc411bed48b6a9ce5e3bc0c228faa3d54acf125d",
+      "bytes": 5452936,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\forest_floor\\forest_floor_nor_gl_2k.jpg",
+      "destination": "assets/materials/forest_floor/forest_floor_nor_gl_2k.jpg",
+      "sha256": "27ea9cf7778fd3f5eacc24159d2cfc040878125c2289c3bccc49be5806e87bd1",
+      "bytes": 5367757,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\bark_brown_02\\bark_brown_02_arm_2k.jpg",
+      "destination": "assets/materials/bark_brown_02/bark_brown_02_arm_2k.jpg",
+      "sha256": "d04abcb75755426cb9ae4f3190d5149f631ac35d100b921caeb565e44cd7365a",
+      "bytes": 849538,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\bark_brown_02\\bark_brown_02_diff_2k.jpg",
+      "destination": "assets/materials/bark_brown_02/bark_brown_02_diff_2k.jpg",
+      "sha256": "285051e34826ace29f4ab438ad35cc1201b2aae0a6157a5f3c0bf6667bbc539e",
+      "bytes": 2356592,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\bark_brown_02\\bark_brown_02_nor_gl_2k.jpg",
+      "destination": "assets/materials/bark_brown_02/bark_brown_02_nor_gl_2k.jpg",
+      "sha256": "aaba4529c3167a7811b4dbf5b4327d054a166c2fc8ea08ebd249a2692adace41",
+      "bytes": 3707907,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\dark_wood\\dark_wood_arm_2k.jpg",
+      "destination": "assets/materials/dark_wood/dark_wood_arm_2k.jpg",
+      "sha256": "92583d92c722eb58db4c5e32e35041898f7fee1ce9eca2ae63250ffb7a286fdb",
+      "bytes": 2604559,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\dark_wood\\dark_wood_diff_2k.jpg",
+      "destination": "assets/materials/dark_wood/dark_wood_diff_2k.jpg",
+      "sha256": "ff811f97ab46f1148f2753451fd9d64abf0ab9101e85922ed9f45fc3595a3cf2",
+      "bytes": 2894186,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\dark_wood\\dark_wood_nor_gl_2k.jpg",
+      "destination": "assets/materials/dark_wood/dark_wood_nor_gl_2k.jpg",
+      "sha256": "624c7262c726cbc7da8ad02941dc6c95dec104fdc20e2804560ea112814b1d5d",
+      "bytes": 1603278,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\brown_mud_leaves_01\\brown_mud_leaves_01_arm_2k.jpg",
+      "destination": "assets/materials/brown_mud_leaves_01/brown_mud_leaves_01_arm_2k.jpg",
+      "sha256": "a80135a30b7ea0f29f093269acae10f83d327dcc0a20bc10083da59843988c15",
+      "bytes": 3697743,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\brown_mud_leaves_01\\brown_mud_leaves_01_diff_2k.jpg",
+      "destination": "assets/materials/brown_mud_leaves_01/brown_mud_leaves_01_diff_2k.jpg",
+      "sha256": "29c997d77f56e4ea16d3e998a306be0c17fddb28ab4822657c7cd8249040ffda",
+      "bytes": 4539452,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\brown_mud_leaves_01\\brown_mud_leaves_01_nor_gl_2k.jpg",
+      "destination": "assets/materials/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_2k.jpg",
+      "sha256": "b6ec386e00d9d2a1c3a1da6a98a67066b0dfaa88ddb779341df29700cf081bdf",
+      "bytes": 5688696,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\brown_planks_03\\brown_planks_03_arm_2k.jpg",
+      "destination": "assets/materials/brown_planks_03/brown_planks_03_arm_2k.jpg",
+      "sha256": "ee1e6f626913af7b56268ac396d887b941f27efc85006f0ec22b416e5d50e570",
+      "bytes": 600422,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\brown_planks_03\\brown_planks_03_diff_2k.jpg",
+      "destination": "assets/materials/brown_planks_03/brown_planks_03_diff_2k.jpg",
+      "sha256": "1140ceac531c2dfe2e714357e34cd81cce62878ced24fa711b87c4ca24416058",
+      "bytes": 2411538,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\brown_planks_03\\brown_planks_03_nor_gl_2k.jpg",
+      "destination": "assets/materials/brown_planks_03/brown_planks_03_nor_gl_2k.jpg",
+      "sha256": "4aa94e511dda5ed998194debaf6049806f44a0afd3b750168efcd7a35bc0ff4a",
+      "bytes": 2425492,
+      "provenance": "Poly Haven CC0",
+      "adaptation": "Physically based source texture, shared material palette and consistent metre scale."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\SOURCES.md",
+      "destination": "source/Poly-Haven-SOURCES.md",
+      "sha256": "66f31d23dc9aad356833e2f99f9fe78c22f8419c9d88145b997a507e3d21a213",
+      "bytes": 11984,
+      "provenance": "Local licence/source ledger",
+      "adaptation": "Unmodified provenance copy"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\plant_broadleaf.glb",
+      "destination": "assets/native/plant_broadleaf.glb",
+      "sha256": "bf672290946a60f89156e592f54c09d2b0944a65d91c5249bfb3126e6840a7c5",
+      "bytes": 81072,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\plant_broadleaf_leaf_broad_magenta.png",
+      "destination": "assets/native/plant_broadleaf_leaf_broad_magenta.png",
+      "sha256": "f876b4aa8720f6b94dbcf89fccbd0472b5def005563323e9580011ddb3bfea0c",
+      "bytes": 55373,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\plant_broadleaf_tall.glb",
+      "destination": "assets/native/plant_broadleaf_tall.glb",
+      "sha256": "2d413c7e4a89c7749dae0fd99c2bbbd5ddec256c9f88dd414005c03672307206",
+      "bytes": 83180,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\plant_broadleaf_tall_leaf_broad_magenta.png",
+      "destination": "assets/native/plant_broadleaf_tall_leaf_broad_magenta.png",
+      "sha256": "f876b4aa8720f6b94dbcf89fccbd0472b5def005563323e9580011ddb3bfea0c",
+      "bytes": 55373,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\plant_broadleaf_tall.glb",
+      "destination": "assets/native/plant_broadleaf_tall.glb",
+      "sha256": "2d413c7e4a89c7749dae0fd99c2bbbd5ddec256c9f88dd414005c03672307206",
+      "bytes": 83180,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\plant_broadleaf_tall_leaf_broad_magenta.png",
+      "destination": "assets/native/plant_broadleaf_tall_leaf_broad_magenta.png",
+      "sha256": "f876b4aa8720f6b94dbcf89fccbd0472b5def005563323e9580011ddb3bfea0c",
+      "bytes": 55373,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\flower_trumpet.glb",
+      "destination": "assets/native/flower_trumpet.glb",
+      "sha256": "7d174bc273bb42571baaf89004ca97e840caa9c987caa2e958f2e487b9c2c928",
+      "bytes": 111192,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\flower_trumpet_blue.glb",
+      "destination": "assets/native/flower_trumpet_blue.glb",
+      "sha256": "a1b66f1c5862d4903f15541f03a068b1281fe310950255ec29177e12c9930550",
+      "bytes": 111240,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\flower_trumpet_blue_leaf_broad_magenta.png",
+      "destination": "assets/native/flower_trumpet_blue_leaf_broad_magenta.png",
+      "sha256": "f876b4aa8720f6b94dbcf89fccbd0472b5def005563323e9580011ddb3bfea0c",
+      "bytes": 55373,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\flower_trumpet_leaf_broad_magenta.png",
+      "destination": "assets/native/flower_trumpet_leaf_broad_magenta.png",
+      "sha256": "f876b4aa8720f6b94dbcf89fccbd0472b5def005563323e9580011ddb3bfea0c",
+      "bytes": 55373,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\fern_giant_blue.glb",
+      "destination": "assets/native/fern_giant_blue.glb",
+      "sha256": "3b224f12118e7890a52241266d6090d0a4cdd73937e57166d5479ad66abc8dea",
+      "bytes": 222680,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\fern_giant_blue_leaf_fern_blue.png",
+      "destination": "assets/native/fern_giant_blue_leaf_fern_blue.png",
+      "sha256": "9316085ead8c77c321152a6baf4adc5f61620c29bfea742d731380507fea350f",
+      "bytes": 185689,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\curtain_vines.glb",
+      "destination": "assets/native/curtain_vines.glb",
+      "sha256": "de94561996db640962ebf48099e2490c4f7a587d9af1bd6618550820c184f983",
+      "bytes": 193768,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\curtain_vines_leaf_hanging_moss.png",
+      "destination": "assets/native/curtain_vines_leaf_hanging_moss.png",
+      "sha256": "e19bb611d129018d9511468e429312d9a5338d025f08dfc9056e400bd8a23bf2",
+      "bytes": 159619,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\curtain_hanging_moss.glb",
+      "destination": "assets/native/curtain_hanging_moss.glb",
+      "sha256": "91801128b823e21578de55111a24f8c875746abb3777446593c1826032968910",
+      "bytes": 179904,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\flora\\curtain_hanging_moss_leaf_hanging_moss.png",
+      "destination": "assets/native/curtain_hanging_moss_leaf_hanging_moss.png",
+      "sha256": "e19bb611d129018d9511468e429312d9a5338d025f08dfc9056e400bd8a23bf2",
+      "bytes": 159619,
+      "provenance": "Existing Immersive Anima original flora",
+      "adaptation": "Pilot material and scale review; not certified approved final foliage"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\characters\\standin\\license_ubc.txt",
+      "destination": "assets/character/license_ubc.txt",
+      "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+      "bytes": 806,
+      "provenance": "Quaternius Universal Base Characters FREE / CC0 local licence",
+      "adaptation": "Scale/motion reference only; not final character artwork"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\characters\\standin\\standin_body.glb",
+      "destination": "assets/character/standin_body.glb",
+      "sha256": "ca2662375afe2ab9bf30f0e99d9e4b66df81d935ba03c57442194bf8404ccc79",
+      "bytes": 741596,
+      "provenance": "Quaternius Universal Base Characters FREE / CC0 local licence",
+      "adaptation": "Scale/motion reference only; not final character artwork"
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\characters\\ual\\ual1_lib.res",
+      "destination": "assets/character/ual1_lib.res",
+      "sha256": "6e32308b8841c0095ee15a2307f7ff02a23b3e2d33c9bcc1a508a821375d5e60",
+      "bytes": 1264156,
+      "provenance": "Existing CC0 animation library/retarget map",
+      "adaptation": "Read-only source copy; retargeted and reviewed in isolated pilot."
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\characters\\ual\\license_ual1.txt",
+      "destination": "assets/character/license_ual1.txt",
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+      "bytes": 332,
+      "provenance": "Existing CC0 animation library/retarget map",
+      "adaptation": "Read-only source copy; retargeted and reviewed in isolated pilot."
+    },
+    {
+      "source": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\assets\\characters\\ual\\ual_bone_map.tres",
+      "destination": "assets/character/ual_bone_map.tres",
+      "sha256": "a26b8b9506241de1e5db506d2dc76ea1e0ba82fc3d8dcc780aa95303cb10176c",
+      "bytes": 2330,
+      "provenance": "Existing CC0 animation library/retarget map",
+      "adaptation": "Read-only source copy; retargeted and reviewed in isolated pilot."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\forest_ground_04\\forest_ground_04_arm_2k.jpg",
+      "destination": "assets/materials/forest_ground_04/forest_ground_04_arm_2k.jpg",
+      "sha256": "a6086cb5611fabcc3dd4c9ac74bcf6cf8ed5d07e136ebe51255a5a3bea9e42c6",
+      "bytes": 3418726,
+      "provenance": "Poly Haven CC0 / source ledger retained",
+      "adaptation": "Read-only source copy; retargeted and reviewed in isolated pilot."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\forest_ground_04\\forest_ground_04_diff_2k.jpg",
+      "destination": "assets/materials/forest_ground_04/forest_ground_04_diff_2k.jpg",
+      "sha256": "24b8aaf4c8547305d80b0e029ec365219ab1b90748d4ca5651bdc9e75bfde5e6",
+      "bytes": 4529321,
+      "provenance": "Poly Haven CC0 / source ledger retained",
+      "adaptation": "Read-only source copy; retargeted and reviewed in isolated pilot."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\textures\\forest_ground_04\\forest_ground_04_nor_gl_2k.jpg",
+      "destination": "assets/materials/forest_ground_04/forest_ground_04_nor_gl_2k.jpg",
+      "sha256": "b37ac799ed410976541e0011c246fca254e74eaa3f096ae7a7d74178db5a6d9b",
+      "bytes": 5288849,
+      "provenance": "Poly Haven CC0 / source ledger retained",
+      "adaptation": "Read-only source copy; retargeted and reviewed in isolated pilot."
+    },
+    {
+      "source": "C:\\LocalStudio\\Audio\\sonniss-gdc2026\\Epic Stock Media - Synthesized Nature Loops and Sounds\\AMBTrop_Loop Ambience Jungle Night Humid Birds Bug Chirps 01_ESM_SNLS.wav",
+      "destination": "assets/audio/forest_ambience.wav",
+      "sha256": "28fab4f3a74fae6dbe9ad81484f4a44d43a223a23798d23b57d0863e33189d01",
+      "bytes": 23966210,
+      "provenance": "Sonniss GDC 2026 / Epic Stock Media; local licence/readme retained. Embedded project use; do not redistribute raw sounds separately; no AI sound tooling or training.",
+      "adaptation": "Unchanged source copy. Runtime quiet playback/pitch/filter only; art pilot candidate, not listening acceptance.",
+      "duration_seconds": 41.574416666666664
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\rock_moss_set_01\\rock_moss_set_01.bin",
+      "destination": "assets/catalogue/rock_moss_set_01/rock_moss_set_01.bin",
+      "sha256": "de8360e6175879aaf02c171911069cf5f1852547f9ca7f10e440085dbcc3315e",
+      "bytes": 1466380,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copied source; derived individual base-centered boulders retain source UV/PBR maps, originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\rock_moss_set_01\\rock_moss_set_01_2k.gltf",
+      "destination": "assets/catalogue/rock_moss_set_01/rock_moss_set_01_2k.gltf",
+      "sha256": "794beaf2f4dc0ab155114f286049dc912a8f3287520965ca8bf6bb0d821ae3e2",
+      "bytes": 9987,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copied source; derived individual base-centered boulders retain source UV/PBR maps, originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\rock_moss_set_01\\textures\\rock_moss_set_01_diff_2k.jpg",
+      "destination": "assets/catalogue/rock_moss_set_01/textures/rock_moss_set_01_diff_2k.jpg",
+      "sha256": "bdee6da8baba67bd7e85e414e669cd46aab9afaf755114fb5163f0e68775c3d6",
+      "bytes": 649415,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copied source; derived individual base-centered boulders retain source UV/PBR maps, originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\rock_moss_set_01\\textures\\rock_moss_set_01_nor_gl_2k.jpg",
+      "destination": "assets/catalogue/rock_moss_set_01/textures/rock_moss_set_01_nor_gl_2k.jpg",
+      "sha256": "f11c238a203eebd5e82da3a50468040a78d25fd2e46783c4ad79b1022b144c0d",
+      "bytes": 840957,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copied source; derived individual base-centered boulders retain source UV/PBR maps, originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\rock_moss_set_01\\textures\\rock_moss_set_01_rough_2k.jpg",
+      "destination": "assets/catalogue/rock_moss_set_01/textures/rock_moss_set_01_rough_2k.jpg",
+      "sha256": "a05a8bd9f2563cf55b738484b894671df7b2391aa02d66451366c5ad38077cd2",
+      "bytes": 293827,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copied source; derived individual base-centered boulders retain source UV/PBR maps, originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\boulder_01\\boulder_01.bin",
+      "destination": "assets/catalogue/boulder_01/boulder_01.bin",
+      "sha256": "7f5b06503d62bd95bfe9c6b8a354a5cc8ff04a4d271a8cf87a3e3125db4232d7",
+      "bytes": 2938808,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copied source; derived individual base-centered boulders retain source UV/PBR maps, originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\boulder_01\\boulder_01_2k.gltf",
+      "destination": "assets/catalogue/boulder_01/boulder_01_2k.gltf",
+      "sha256": "52d118b56748a18509e4ec0075d07b254d72a0401793f22363c0bb3a682e7361",
+      "bytes": 2773,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copied source; derived individual base-centered boulders retain source UV/PBR maps, originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\boulder_01\\textures\\boulder_01_arm_2k.jpg",
+      "destination": "assets/catalogue/boulder_01/textures/boulder_01_arm_2k.jpg",
+      "sha256": "ab52859dde519b4822111aa60916b6d21f8a6966c67b6cec44d1cd0775b8a86a",
+      "bytes": 2273068,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copied source; derived individual base-centered boulders retain source UV/PBR maps, originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\boulder_01\\textures\\boulder_01_diff_2k.jpg",
+      "destination": "assets/catalogue/boulder_01/textures/boulder_01_diff_2k.jpg",
+      "sha256": "90bbaa17c1fe0254d2b0b6e5148264fa834953a72724d566f14af029eebe3ca3",
+      "bytes": 3672483,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copied source; derived individual base-centered boulders retain source UV/PBR maps, originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\polyhaven\\models\\boulder_01\\textures\\boulder_01_nor_gl_2k.jpg",
+      "destination": "assets/catalogue/boulder_01/textures/boulder_01_nor_gl_2k.jpg",
+      "sha256": "5174b318712ac7725cbcb55d422607f9c66d7f8d035c5412ab897b5939e2db6b",
+      "bytes": 4649207,
+      "provenance": "Poly Haven CC0; local SOURCES.md retained",
+      "adaptation": "Copied source; derived individual base-centered boulders retain source UV/PBR maps, originals unchanged."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\quaternius\\fantasypropsmegakit\\glTF\\Axe_Bronze.gltf",
+      "destination": "assets/catalogue/quaternius/fantasypropsmegakit/glTF/Axe_Bronze.gltf",
+      "sha256": "338ce6e6947b8849774aac2deb9d2bf3a1cb14dc869effb7be0a91053e67b64f",
+      "bytes": 2591,
+      "provenance": "Quaternius CC0 1.0, catalogue source; license copied.",
+      "adaptation": "Source copied unchanged; smaller reskinned working derivative exported separately."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\quaternius\\fantasypropsmegakit\\glTF\\Axe_Bronze.bin",
+      "destination": "assets/catalogue/quaternius/fantasypropsmegakit/glTF/Axe_Bronze.bin",
+      "sha256": "d608e8dea796ae8a200cd78bb1836d2705944f628abb6ac2e03c76e6637187b2",
+      "bytes": 31156,
+      "provenance": "Quaternius CC0 1.0, catalogue source; license copied.",
+      "adaptation": "Source copied unchanged; smaller reskinned working derivative exported separately."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\quaternius\\fantasypropsmegakit\\glTF\\T_Trim_Props_Normal.png",
+      "destination": "assets/catalogue/quaternius/fantasypropsmegakit/glTF/T_Trim_Props_Normal.png",
+      "sha256": "c4b28a8ba8efe3108cd11356ecab67e8bf75a10cebf29c78ee7724552c305a3e",
+      "bytes": 4441458,
+      "provenance": "Quaternius CC0 1.0, catalogue source; license copied.",
+      "adaptation": "Source copied unchanged; smaller reskinned working derivative exported separately."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\quaternius\\fantasypropsmegakit\\glTF\\T_Trim_Props_BaseColor.png",
+      "destination": "assets/catalogue/quaternius/fantasypropsmegakit/glTF/T_Trim_Props_BaseColor.png",
+      "sha256": "75225a4ccfd8cc358c871de7a7a3cab7118ef197419a88464e807b81716215c8",
+      "bytes": 2263132,
+      "provenance": "Quaternius CC0 1.0, catalogue source; license copied.",
+      "adaptation": "Source copied unchanged; smaller reskinned working derivative exported separately."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\quaternius\\fantasypropsmegakit\\glTF\\T_Trim_Props_ORM.png",
+      "destination": "assets/catalogue/quaternius/fantasypropsmegakit/glTF/T_Trim_Props_ORM.png",
+      "sha256": "2d83d8df79aca2c8f630d389b43f09113afee98e746dfd42ddc3ce3302a136a2",
+      "bytes": 3017151,
+      "provenance": "Quaternius CC0 1.0, catalogue source; license copied.",
+      "adaptation": "Source copied unchanged; smaller reskinned working derivative exported separately."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\quaternius\\fantasypropsmegakit\\glTF\\Pickaxe_Bronze.gltf",
+      "destination": "assets/catalogue/quaternius/fantasypropsmegakit/glTF/Pickaxe_Bronze.gltf",
+      "sha256": "2a934389f82610fc7702e45dcac859b75181633befad409de238932f5f8f2c7f",
+      "bytes": 2425,
+      "provenance": "Quaternius CC0 1.0, catalogue source; license copied.",
+      "adaptation": "Source copied unchanged; smaller reskinned working derivative exported separately."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\quaternius\\fantasypropsmegakit\\glTF\\Pickaxe_Bronze.bin",
+      "destination": "assets/catalogue/quaternius/fantasypropsmegakit/glTF/Pickaxe_Bronze.bin",
+      "sha256": "df51d6075a9d1a8c44ed1b1596796c1b301546c8c2607ddbc88c82d691121bef",
+      "bytes": 30736,
+      "provenance": "Quaternius CC0 1.0, catalogue source; license copied.",
+      "adaptation": "Source copied unchanged; smaller reskinned working derivative exported separately."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\quaternius\\fantasypropsmegakit\\License_Standard.txt",
+      "destination": "assets/catalogue/quaternius/fantasypropsmegakit/License_Standard.txt",
+      "sha256": "edad12240087a33e08fc031e4e66c2b2b4b2a6d4f086339bde04f741b385fbda",
+      "bytes": 837,
+      "provenance": "Quaternius CC0 1.0, catalogue source; license copied.",
+      "adaptation": "Source copied unchanged; smaller reskinned working derivative exported separately."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\quaternius\\cutefish\\FBX\\FishingRod_Lvl1.fbx",
+      "destination": "assets/catalogue/quaternius/cutefish/FishingRod_Lvl1.fbx",
+      "sha256": "820f77cb51c3a436f1849908826aff4e815a5a63497dd1af6216483f91b6f655",
+      "bytes": 20796,
+      "provenance": "Quaternius CC0 1.0, catalogue source; license copied.",
+      "adaptation": "Source copied unchanged; smaller reskinned working derivative exported separately."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\quaternius\\cutefish\\License.txt",
+      "destination": "assets/catalogue/quaternius/cutefish/License.txt",
+      "sha256": "83d8959f9fc56353ed571fbe2dc52e4bcd64508e2399501cd45ac2ce3df0bf8c",
+      "bytes": 364,
+      "provenance": "Quaternius CC0 1.0, catalogue source; license copied.",
+      "adaptation": "Source copied unchanged; smaller reskinned working derivative exported separately."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\kenney\\rpg-audio\\Audio\\chop.ogg",
+      "destination": "assets/audio/wood_chop_cc0.ogg",
+      "sha256": "d00c2b3c9fff07e376145c8c8c45c90e5084ec192f6ce0387db233f7b86f1486",
+      "bytes": 9370,
+      "provenance": "Kenney RPG Audio, CC0; local licence retained.",
+      "adaptation": "Unchanged source copy; quiet positional playback only."
+    },
+    {
+      "source": "C:\\LocalStudio\\Assets\\THIRDPARTY\\kenney\\rpg-audio\\License.txt",
+      "destination": "assets/audio/kenney-rpg-license.txt",
+      "sha256": "5735dfd72cb64cbbceda4ebc00c380c41ca680edb82ff153aa7c9ab97614c539",
+      "bytes": 478,
+      "provenance": "Kenney RPG Audio, CC0; local licence retained.",
+      "adaptation": "Unchanged source copy; quiet positional playback only."
+    }
+  ],
+  "catalogue_path_note": "Database paths containing Assets/third_party resolve to the actual Assets/THIRDPARTY folder on this workstation; no database edits made.",
+  "quality_status": "Candidate intake, not visual acceptance",
+  "original_sources_unchanged_at_checkpoint": true
+}

@@ -1,0 +1,576 @@
+{
+ "about": "Creature placements (Godot coords). Made by tools/make_placements.py.",
+ "pets": [
+  {
+   "file": "res://assets/creatures/pet_scalepup.glb",
+   "pos": [
+    -4.0,
+    0.0,
+    3.0
+   ],
+   "rot_y": 200,
+   "follow": true,
+   "home": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "home_radius": 18.0,
+   "note": "follows you around the ground floor"
+  },
+  {
+   "file": "res://assets/creatures/pet_finnub.glb",
+   "pos": [
+    -2.6,
+    0.0,
+    -2.8
+   ],
+   "rot_y": 30,
+   "follow": true,
+   "home": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "home_radius": 18.0,
+   "note": "floats near the pit and the terminal"
+  },
+  {
+   "file": "res://assets/creatures/pet_mossmuff.glb",
+   "pos": [
+    -9.2,
+    4.02,
+    -10.4
+   ],
+   "rot_y": 160,
+   "follow": false,
+   "home": [
+    -8.0,
+    4.0,
+    -10.0
+   ],
+   "home_radius": 3.6,
+   "note": "the loft lounge pet: naps on the rug and its bed"
+  }
+ ],
+ "bots": [
+  {
+   "file": "res://assets/creatures/bot_sweeper.glb",
+   "kind": "cleaner_bot",
+   "pad": 0,
+   "pos": [
+    -9.4,
+    0.17,
+    -11.65
+   ],
+   "rot_y": 0
+  },
+  {
+   "file": "res://assets/creatures/bot_mopper.glb",
+   "kind": "mop_bot",
+   "pad": 2,
+   "pos": [
+    -7.4,
+    0.17,
+    -11.65
+   ],
+   "rot_y": 0
+  }
+ ],
+ "flyers": [
+  {
+   "file": "res://assets/creatures/flyer_driftjelly.glb",
+   "style": "jelly",
+   "count": 3,
+   "centre": [
+    2.0,
+    6.4,
+    3.0
+   ],
+   "size": [
+    18.0,
+    2.6,
+    11.0
+   ],
+   "speed": 0.35,
+   "note": "indoor jellies over the pit"
+  },
+  {
+   "file": "res://assets/creatures/flyer_driftjelly.glb",
+   "style": "jelly",
+   "count": 3,
+   "centre": [
+    8.0,
+    11.0,
+    30.0
+   ],
+   "size": [
+    30.0,
+    5.0,
+    26.0
+   ],
+   "speed": 0.4,
+   "note": "sky jellies over the clearing"
+  },
+  {
+   "file": "res://assets/creatures/flyer_quillwing.glb",
+   "style": "glider",
+   "count": 5,
+   "centre": [
+    0.0,
+    17.0,
+    28.0
+   ],
+   "size": [
+    56.0,
+    8.0,
+    50.0
+   ],
+   "speed": 4.2
+  },
+  {
+   "file": "res://assets/creatures/flyer_skyray.glb",
+   "style": "glider",
+   "count": 2,
+   "centre": [
+    0.0,
+    24.0,
+    30.0
+   ],
+   "size": [
+    70.0,
+    8.0,
+    60.0
+   ],
+   "speed": 2.6
+  }
+ ],
+ "herds": [
+  {
+   "file": "res://assets/creatures/critter_beetlecrab.glb",
+   "count": 5,
+   "centre": [
+    9.0,
+    0.0,
+    33.0
+   ],
+   "radius": 5.0,
+   "speed": [
+    0.15,
+    0.35
+   ],
+   "anim": "walk"
+  },
+  {
+   "file": "res://assets/creatures/critter_spikepuff.glb",
+   "count": 4,
+   "centre": [
+    -4.0,
+    0.0,
+    40.5
+   ],
+   "radius": 4.0,
+   "speed": [
+    0.3,
+    0.6
+   ],
+   "anim": "walk"
+  },
+  {
+   "file": "res://assets/creatures/critter_glowcap.glb",
+   "count": 6,
+   "centre": [
+    -30.0,
+    0.0,
+    41.0
+   ],
+   "radius": 4.5,
+   "speed": [
+    0.3,
+    0.6
+   ],
+   "anim": "walk"
+  },
+  {
+   "file": "res://assets/creatures/critter_glowcap.glb",
+   "count": 5,
+   "centre": [
+    -30.0,
+    0.0,
+    41.0
+   ],
+   "radius": 3.5,
+   "speed": [
+    0.3,
+    0.6
+   ],
+   "anim": "walk"
+  }
+ ],
+ "beasts": [
+  {
+   "file": "res://assets/creatures/beast_lumadeer.glb",
+   "count": 4,
+   "home": [
+    14.0,
+    0.0,
+    40.0
+   ],
+   "radius": 7.0,
+   "walk": 0.9,
+   "run": 4.5,
+   "flee": 5.0
+  },
+  {
+   "file": "res://assets/creatures/beast_stiltneck.glb",
+   "count": 2,
+   "home": [
+    -25.0,
+    0.0,
+    50.0
+   ],
+   "radius": 6.0,
+   "walk": 0.94,
+   "run": 5.0,
+   "flee": 4.0
+  },
+  {
+   "file": "res://assets/creatures/beast_crystalhorn.glb",
+   "count": 2,
+   "home": [
+    22.0,
+    0.0,
+    20.0
+   ],
+   "radius": 5.0,
+   "walk": 0.79,
+   "run": 3.5,
+   "flee": 0.0
+  },
+  {
+   "file": "res://assets/creatures/beast_twintail.glb",
+   "count": 2,
+   "home": [
+    -25.0,
+    0.0,
+    22.0
+   ],
+   "radius": 5.0,
+   "walk": 0.59,
+   "run": 2.0,
+   "flee": 4.0
+  },
+  {
+   "file": "res://assets/creatures/beast_frillrunner.glb",
+   "count": 2,
+   "home": [
+    -38.0,
+    0.0,
+    31.0
+   ],
+   "radius": 6.0,
+   "walk": 1.5,
+   "run": 4.0,
+   "flee": 6.0
+  }
+ ],
+ "giant": {
+  "file": "res://assets/creatures/giant_mossback.glb",
+  "home": [
+   40.0,
+   0.0,
+   28.0
+  ],
+  "radius": 7.0,
+  "walk": 1.19,
+  "rot_y": 250,
+  "note": "wanders in its own glade at the east trail mouth, in view of the clearing"
+ },
+ "visitors": [
+  {
+   "file": "res://assets/creatures/npc_ommo.glb",
+   "home": [
+    -9.6,
+    0.0,
+    24.0
+   ],
+   "radius": 2.8,
+   "walk": 0.97
+  },
+  {
+   "file": "res://assets/creatures/npc_pipwa.glb",
+   "home": [
+    -10.0,
+    0.0,
+    29.5
+   ],
+   "radius": 3.0,
+   "walk": 1.07
+  },
+  {
+   "file": "res://assets/creatures/npc_mossel_elder.glb",
+   "home": [
+    -17.5,
+    0.0,
+    22.5
+   ],
+   "radius": 2.0,
+   "walk": 0.9
+  }
+ ],
+ "night_spawns": [
+  {
+   "pos": [
+    -13.0,
+    0.02,
+    2.0
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    -12.0,
+    0.02,
+    5.0
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    -10.5,
+    0.02,
+    7.5
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    -13.0,
+    0.02,
+    9.0
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    -4.5,
+    0.02,
+    12.4
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    -2.5,
+    0.02,
+    12.6
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    -7.5,
+    0.02,
+    12.2
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    -6.0,
+    0.02,
+    11.0
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "pos": [
+    -13.9,
+    1.6,
+    4.1
+   ],
+   "up": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "pos": [
+    -13.9,
+    2.2,
+    3.4
+   ],
+   "up": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "pos": [
+    20.68,
+    0.0,
+    29.65
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ],
+   "snap": true
+  },
+  {
+   "pos": [
+    14.59,
+    0.0,
+    41.11
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ],
+   "snap": true
+  },
+  {
+   "pos": [
+    2.92,
+    0.0,
+    46.8
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ],
+   "snap": true
+  },
+  {
+   "pos": [
+    -9.86,
+    0.0,
+    44.54
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ],
+   "snap": true
+  },
+  {
+   "pos": [
+    -18.87,
+    0.0,
+    35.21
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ],
+   "snap": true
+  },
+  {
+   "pos": [
+    -20.68,
+    0.0,
+    22.35
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ],
+   "snap": true
+  },
+  {
+   "pos": [
+    18.87,
+    0.0,
+    16.79
+   ],
+   "up": [
+    0,
+    1,
+    0
+   ],
+   "snap": true
+  }
+ ],
+ "dirty_spots": [
+  [
+   0,
+   0,
+   10.5
+  ],
+  [
+   6,
+   0,
+   -1.5
+  ],
+  [
+   8,
+   0,
+   -9
+  ],
+  [
+   -12.3,
+   0,
+   -1
+  ],
+  [
+   -12.3,
+   0,
+   8
+  ],
+  [
+   9,
+   0,
+   0.5
+  ],
+  [
+   -8.5,
+   0,
+   -4
+  ],
+  [
+   -3,
+   0,
+   9.5
+  ]
+ ]
+}

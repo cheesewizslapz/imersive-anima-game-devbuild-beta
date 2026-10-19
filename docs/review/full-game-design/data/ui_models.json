@@ -1,0 +1,1020 @@
+[
+  {
+    "id": "UI_MODEL_Character",
+    "name": "Character identity and progression",
+    "fields": [
+      {
+        "name": "character_id",
+        "type": "uuid"
+      },
+      {
+        "name": "people_id",
+        "type": "catalog(peoples)"
+      },
+      {
+        "name": "class_id",
+        "type": "catalog(classes)"
+      },
+      {
+        "name": "level",
+        "type": "int[1..100]"
+      },
+      {
+        "name": "class_xp",
+        "type": "int>=0"
+      },
+      {
+        "name": "appearance_id",
+        "type": "uuid"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Character owner reads full record; public observers receive name, approved appearance and permitted level only.",
+    "invariant": "Class XP follows the overall level track. A paid class switch retains level and XP. No duplicate combat-skill tracks.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_Appearance",
+    "name": "Editable character appearance",
+    "fields": [
+      {
+        "name": "appearance_id",
+        "type": "uuid"
+      },
+      {
+        "name": "body_preset_id",
+        "type": "string"
+      },
+      {
+        "name": "face_parameters",
+        "type": "map<string,float>"
+      },
+      {
+        "name": "body_parameters",
+        "type": "map<string,float>"
+      },
+      {
+        "name": "hair_id",
+        "type": "string"
+      },
+      {
+        "name": "palette",
+        "type": "map<string,color>"
+      },
+      {
+        "name": "markings",
+        "type": "list<string>"
+      },
+      {
+        "name": "equipment_appearance",
+        "type": "map<slot,string>"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner edits; public receives approved rendered selections.",
+    "invariant": "Parameters must fit the selected people and equipped rig; supported ranges come from actual assets. Existing orange Warrior is a personal choice, never a forced default.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_Build",
+    "name": "Active class tree and saved build",
+    "fields": [
+      {
+        "name": "build_id",
+        "type": "uuid"
+      },
+      {
+        "name": "class_id",
+        "type": "catalog(classes)"
+      },
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "allocations",
+        "type": "map<node_id,int>"
+      },
+      {
+        "name": "earned_points",
+        "type": "int[0..50]"
+      },
+      {
+        "name": "active_aura_id",
+        "type": "nullable<ability_id>"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner edits; party inspection requires permission.",
+    "invariant": "Each rank must satisfy level, prerequisite and point budget. Saved examples do not grant points or lock a specialization.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_Loadout",
+    "name": "Existing action bars and saved bindings",
+    "fields": [
+      {
+        "name": "loadout_id",
+        "type": "uuid"
+      },
+      {
+        "name": "class_id",
+        "type": "catalog(classes)"
+      },
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "bar_id",
+        "type": "string"
+      },
+      {
+        "name": "slot_count",
+        "type": "int>=1"
+      },
+      {
+        "name": "slots",
+        "type": "list<nullable<action_reference>>"
+      },
+      {
+        "name": "input_profile_id",
+        "type": "uuid"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner settings; server validates action eligibility.",
+    "invariant": "Preserve installed Layout A capacities: main 12, bar2 12, stance 4 and pet 6. Slot count must match its bar; command slots never create extra companions. Unlearned actions cannot activate.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_SkillProgress",
+    "name": "Seventeen independent general skills",
+    "fields": [
+      {
+        "name": "character_id",
+        "type": "uuid"
+      },
+      {
+        "name": "skill_id",
+        "type": "catalog(skills)"
+      },
+      {
+        "name": "level",
+        "type": "int[1..100]"
+      },
+      {
+        "name": "xp",
+        "type": "int>=0"
+      },
+      {
+        "name": "recent_activity",
+        "type": "list<activity_receipt>"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner reads; server credits useful completed activity.",
+    "invariant": "Exactly one record per general skill; every class can train all seventeen. Replaying an activity receipt never grants XP twice.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_HudLayout",
+    "name": "HUD positions and pinned trackers",
+    "fields": [
+      {
+        "name": "profile_id",
+        "type": "uuid"
+      },
+      {
+        "name": "viewport_reference",
+        "type": "vec2"
+      },
+      {
+        "name": "widgets",
+        "type": "map<widget_id,layout>"
+      },
+      {
+        "name": "pinned_skill_ids",
+        "type": "list<skill_id>"
+      },
+      {
+        "name": "hidden_widgets",
+        "type": "list<string>"
+      },
+      {
+        "name": "scale",
+        "type": "float[1..2]"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner local settings, optionally synced to their account.",
+    "invariant": "No arbitrary limit on chosen skill trackers. Widgets are anchored with normalized coordinates, clamped to the safe area and reachable after resolution changes.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_TargetSelection",
+    "name": "Persistent unit selection focus and attack intent",
+    "fields": [
+      {
+        "name": "owner_id",
+        "type": "uuid"
+      },
+      {
+        "name": "selected_handle",
+        "type": "nullable<actor_handle>"
+      },
+      {
+        "name": "focus_handle",
+        "type": "nullable<actor_handle>"
+      },
+      {
+        "name": "last_hostile_handle",
+        "type": "nullable<actor_handle>"
+      },
+      {
+        "name": "hover_handle",
+        "type": "nullable<actor_handle>"
+      },
+      {
+        "name": "autoattack_enabled",
+        "type": "bool"
+      },
+      {
+        "name": "cycle_handles",
+        "type": "list<actor_handle>"
+      },
+      {
+        "name": "cycle_expires_at",
+        "type": "server_time"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner session state; actor data limited to permitted server projections.",
+    "invariant": "Click/Tab selection persists independently of camera, range and temporary obstruction. Hover does not retarget; focus is separate. Auto-attack starts off on reconnect/save load.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_CombatView",
+    "name": "Authoritative combat presentation",
+    "fields": [
+      {
+        "name": "actor_id",
+        "type": "uuid"
+      },
+      {
+        "name": "health",
+        "type": "number"
+      },
+      {
+        "name": "max_health",
+        "type": "number"
+      },
+      {
+        "name": "resource",
+        "type": "number"
+      },
+      {
+        "name": "max_resource",
+        "type": "number"
+      },
+      {
+        "name": "dodge_charges",
+        "type": "int[0..2]"
+      },
+      {
+        "name": "target_id",
+        "type": "nullable<uuid>"
+      },
+      {
+        "name": "cast",
+        "type": "nullable<cast_view>"
+      },
+      {
+        "name": "server_tick",
+        "type": "int"
+      }
+    ],
+    "privacy": "Owner, visible target and party receive permitted combat projections.",
+    "invariant": "This is a projection, not authority to set health or outcomes. No movement stamina bar is added.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_StatusInstance",
+    "name": "Buff aura and debuff display",
+    "fields": [
+      {
+        "name": "instance_id",
+        "type": "uuid"
+      },
+      {
+        "name": "definition_id",
+        "type": "catalog(status_effects)"
+      },
+      {
+        "name": "source_actor_id",
+        "type": "uuid"
+      },
+      {
+        "name": "target_actor_id",
+        "type": "uuid"
+      },
+      {
+        "name": "magnitude",
+        "type": "number"
+      },
+      {
+        "name": "expires_at",
+        "type": "nullable<server_time>"
+      },
+      {
+        "name": "charges",
+        "type": "int>=0"
+      },
+      {
+        "name": "stack_key",
+        "type": "string"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Affected player reads source, actual magnitude, expiry and dispel category.",
+    "invariant": "Identical-stat auras use strongest source. Client clock does not extend effects. Source loss and range exit update actual benefit.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_ComboWindow",
+    "name": "Visible single-use combo opportunity",
+    "fields": [
+      {
+        "name": "window_id",
+        "type": "uuid"
+      },
+      {
+        "name": "contract_id",
+        "type": "catalog(class_interaction_contracts)"
+      },
+      {
+        "name": "owner_id",
+        "type": "uuid"
+      },
+      {
+        "name": "target_id",
+        "type": "nullable<uuid>"
+      },
+      {
+        "name": "trigger_event_id",
+        "type": "uuid"
+      },
+      {
+        "name": "eligible_action_ids",
+        "type": "list<ability_id>"
+      },
+      {
+        "name": "expires_at",
+        "type": "server_time"
+      },
+      {
+        "name": "state",
+        "type": "enum[ready,reserved,consumed,expired]"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner sees their opportunity; others see only allowed effects.",
+    "invariant": "One qualifying event creates one window. Commit consumes once; expiry, death and class switch clear it. A repeated input cannot create a second pulse.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_ItemInstance",
+    "name": "Owned equipment and material stack",
+    "fields": [
+      {
+        "name": "instance_id",
+        "type": "uuid"
+      },
+      {
+        "name": "definition_id",
+        "type": "catalog(items)"
+      },
+      {
+        "name": "owner_id",
+        "type": "uuid"
+      },
+      {
+        "name": "quantity",
+        "type": "int>=1"
+      },
+      {
+        "name": "rarity_id",
+        "type": "catalog(rarity_rules)"
+      },
+      {
+        "name": "tier",
+        "type": "int[1..10]"
+      },
+      {
+        "name": "affixes",
+        "type": "list<affix>"
+      },
+      {
+        "name": "enhancements",
+        "type": "map<slot,instance_id>"
+      },
+      {
+        "name": "appearance_id",
+        "type": "nullable<string>"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner and permissioned storage; trade counterpart sees offered snapshot only.",
+    "invariant": "Definition, rarity and upgrade tier remain separate. Inventory filters never change ownership. Functional additions return intact when swapped.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_Inventory",
+    "name": "Bags storage and pending rewards",
+    "fields": [
+      {
+        "name": "inventory_id",
+        "type": "uuid"
+      },
+      {
+        "name": "owner_id",
+        "type": "uuid"
+      },
+      {
+        "name": "slots",
+        "type": "list<nullable<instance_id>>"
+      },
+      {
+        "name": "pending_reward_ids",
+        "type": "list<uuid>"
+      },
+      {
+        "name": "capacity",
+        "type": "int>=0"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner or explicit storage permission.",
+    "invariant": "Overflow becomes a visible pending delivery; it never silently deletes rewards. Quest objects are protected and cannot be offered as ordinary loot.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_CraftJob",
+    "name": "Recipe preview and attended work queue",
+    "fields": [
+      {
+        "name": "job_id",
+        "type": "uuid"
+      },
+      {
+        "name": "recipe_id",
+        "type": "catalog(recipes)"
+      },
+      {
+        "name": "owner_id",
+        "type": "uuid"
+      },
+      {
+        "name": "station_id",
+        "type": "uuid"
+      },
+      {
+        "name": "batch_count",
+        "type": "int>=1"
+      },
+      {
+        "name": "state",
+        "type": "enum[preview,queued,working,committed,cancelled]"
+      },
+      {
+        "name": "request_id",
+        "type": "uuid"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner; observers see only public station activity.",
+    "invariant": "Maximum ten queued jobs. Reserve inputs once; consume on successful output commit. Cancellation before commit releases reservation; committed jobs cannot be refunded twice.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_QuestProgress",
+    "name": "Personal campaign and side story state",
+    "fields": [
+      {
+        "name": "character_id",
+        "type": "uuid"
+      },
+      {
+        "name": "quest_id",
+        "type": "string"
+      },
+      {
+        "name": "stage_id",
+        "type": "string"
+      },
+      {
+        "name": "facts",
+        "type": "set<string>"
+      },
+      {
+        "name": "reward_receipt_ids",
+        "type": "set<uuid>"
+      },
+      {
+        "name": "knowledge_level",
+        "type": "int[1..100]"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner; party gets only safe shared objective projection.",
+    "invariant": "Shared combat credit never copies unreached reveals. Canonical rescues stay completed during repeat encounters.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_MapKnowledge",
+    "name": "Discovered map layers and pins",
+    "fields": [
+      {
+        "name": "character_id",
+        "type": "uuid"
+      },
+      {
+        "name": "visited_waypoint_ids",
+        "type": "set<string>"
+      },
+      {
+        "name": "discovery_ids",
+        "type": "set<string>"
+      },
+      {
+        "name": "pins",
+        "type": "list<map_pin>"
+      },
+      {
+        "name": "enabled_layers",
+        "type": "set<string>"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner; sharing a pin is explicit.",
+    "invariant": "Undiscovered lore and the concealed early World Tree stay hidden in UI too. A shopping-list resource marker reflects known sources, not omniscient coordinates.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_CompanionRoster",
+    "name": "Owned roster and two active helpers",
+    "fields": [
+      {
+        "name": "character_id",
+        "type": "uuid"
+      },
+      {
+        "name": "roster_ids",
+        "type": "list<catalog(companions)>"
+      },
+      {
+        "name": "active_ids",
+        "type": "list<companion_id>[0..2]"
+      },
+      {
+        "name": "commands",
+        "type": "map<companion_id,command>"
+      },
+      {
+        "name": "priority",
+        "type": "map<companion_id,role>"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner commands; party sees active helpers and health.",
+    "invariant": "Duplicate activation cannot create a third helper. Collection priority does not enable offline owner XP or remote map-wide gathering.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_SocialMembership",
+    "name": "Friends party guild and faction membership",
+    "fields": [
+      {
+        "name": "character_id",
+        "type": "uuid"
+      },
+      {
+        "name": "friend_ids",
+        "type": "set<uuid>"
+      },
+      {
+        "name": "blocked_ids",
+        "type": "set<uuid>"
+      },
+      {
+        "name": "party_id",
+        "type": "nullable<uuid>"
+      },
+      {
+        "name": "guild_id",
+        "type": "nullable<uuid>"
+      },
+      {
+        "name": "faction_ranks",
+        "type": "map<faction_id,int[0..5]>"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner; explicit public/presence privacy projection.",
+    "invariant": "Guild maximum one hundred members, guild master controls custom ranks/permissions and open versus invite-only recruitment.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_GuildPolicy",
+    "name": "Guild identity roles and permissions",
+    "fields": [
+      {
+        "name": "guild_id",
+        "type": "uuid"
+      },
+      {
+        "name": "master_id",
+        "type": "uuid"
+      },
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "name": "emblem",
+        "type": "string"
+      },
+      {
+        "name": "join_policy",
+        "type": "enum[open,invite]"
+      },
+      {
+        "name": "roles",
+        "type": "map<role_id,permissions>"
+      },
+      {
+        "name": "member_roles",
+        "type": "map<character_id,role_id>"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Members read relevant permissions; guild master or delegated authorized role edits.",
+    "invariant": "Inviting, building, using stations and withdrawing storage are independent permissions. No invitation silently grants withdrawal rights.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_TradeSession",
+    "name": "Direct trade and confirmed offer versions",
+    "fields": [
+      {
+        "name": "trade_id",
+        "type": "uuid"
+      },
+      {
+        "name": "participants",
+        "type": "list<character_id>[2]"
+      },
+      {
+        "name": "offers",
+        "type": "map<character_id,offer>"
+      },
+      {
+        "name": "accepted_offer_revision",
+        "type": "map<character_id,int>"
+      },
+      {
+        "name": "state",
+        "type": "enum[open,committed,cancelled]"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Participants only; authoritative audit retained.",
+    "invariant": "Any offer change clears both confirmations. Range loss, blocked player or disconnect cancels uncommitted exchange and releases reservations.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_LootSession",
+    "name": "Eligibility rolls and delivery receipts",
+    "fields": [
+      {
+        "name": "loot_id",
+        "type": "uuid"
+      },
+      {
+        "name": "encounter_id",
+        "type": "string"
+      },
+      {
+        "name": "mode",
+        "type": "enum[personal,group_roll]"
+      },
+      {
+        "name": "eligible_snapshot",
+        "type": "list<eligibility>"
+      },
+      {
+        "name": "deadline",
+        "type": "server_time"
+      },
+      {
+        "name": "choices",
+        "type": "map<character_id,roll_choice>"
+      },
+      {
+        "name": "receipt_ids",
+        "type": "list<uuid>"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Eligible players see choices, eligibility reasons and final result.",
+    "invariant": "Boss useful materials and base equipment remain guaranteed. Rare quality is a roll. Need/Appearance/Greed/pass use the entry mode; timeout passes, reconnect preserves the receipt.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_Plot",
+    "name": "Construction ownership and placement",
+    "fields": [
+      {
+        "name": "plot_id",
+        "type": "uuid"
+      },
+      {
+        "name": "owner_id",
+        "type": "uuid"
+      },
+      {
+        "name": "permissions",
+        "type": "map<actor_or_role,permissions>"
+      },
+      {
+        "name": "piece_ids",
+        "type": "list<uuid>"
+      },
+      {
+        "name": "protected_volume_version",
+        "type": "string"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner/delegates edit; visitors see allowed interactions.",
+    "invariant": "Preview checks public route, protection, collision and support before materials are spent. Personal homes first; group halls later use same permissions.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_TravelOwnership",
+    "name": "Mount licences transit and binding",
+    "fields": [
+      {
+        "name": "character_id",
+        "type": "uuid"
+      },
+      {
+        "name": "mount_ids",
+        "type": "set<catalog(mounts)>"
+      },
+      {
+        "name": "licence_ids",
+        "type": "set<string>"
+      },
+      {
+        "name": "visited_waypoints",
+        "type": "set<string>"
+      },
+      {
+        "name": "inn_binding",
+        "type": "nullable<string>"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner; public sees the currently manifested mount.",
+    "invariant": "No automatic flight from owning a ground mount. Display each actual licence, visited-route and story requirement with its source.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_JournalContact",
+    "name": "People conversation history and evidence",
+    "fields": [
+      {
+        "name": "character_id",
+        "type": "uuid"
+      },
+      {
+        "name": "actor_id",
+        "type": "catalog(npcs)"
+      },
+      {
+        "name": "known_facts",
+        "type": "set<string>"
+      },
+      {
+        "name": "relationship_events",
+        "type": "list<event_id>"
+      },
+      {
+        "name": "evidence",
+        "type": "list<evidence_record>"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner; facts are not global NPC omniscience.",
+    "invariant": "Direct sight, inference and reported rumor remain distinct. A returning person acknowledges actual saved outcomes.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_SaveManifest",
+    "name": "Recoverable character and world versions",
+    "fields": [
+      {
+        "name": "save_id",
+        "type": "uuid"
+      },
+      {
+        "name": "schema_version",
+        "type": "int>=1"
+      },
+      {
+        "name": "character_id",
+        "type": "uuid"
+      },
+      {
+        "name": "world_version",
+        "type": "string"
+      },
+      {
+        "name": "last_commit_sequence",
+        "type": "int>=0"
+      },
+      {
+        "name": "checksum",
+        "type": "string"
+      },
+      {
+        "name": "previous_good_id",
+        "type": "nullable<uuid>"
+      },
+      {
+        "name": "saved_at",
+        "type": "timestamp"
+      }
+    ],
+    "privacy": "Owner may list/restore their permitted snapshots.",
+    "invariant": "Validate a migration copy before replacing original. An older personal snapshot cannot roll back committed shared-world trade or ownership.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_UiPreferences",
+    "name": "Accessibility inputs privacy and sound",
+    "fields": [
+      {
+        "name": "profile_id",
+        "type": "uuid"
+      },
+      {
+        "name": "bindings",
+        "type": "map<input,action>"
+      },
+      {
+        "name": "text_scale",
+        "type": "float[1..2]"
+      },
+      {
+        "name": "contrast_mode",
+        "type": "string"
+      },
+      {
+        "name": "subtitles",
+        "type": "bool"
+      },
+      {
+        "name": "reduced_flash",
+        "type": "bool"
+      },
+      {
+        "name": "camera_shake",
+        "type": "float[0..1]"
+      },
+      {
+        "name": "channel_volumes",
+        "type": "map<string,float[0..1]>"
+      },
+      {
+        "name": "global_hints",
+        "type": "bool"
+      },
+      {
+        "name": "revision",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Owner account preferences, independent of character save.",
+    "invariant": "Hide unsolicited hints globally while retaining explicitly requested controls and critical safety. Color always has a text, icon or shape equivalent.",
+    "version": 1
+  },
+  {
+    "id": "UI_MODEL_TransactionReceipt",
+    "name": "Idempotent action result",
+    "fields": [
+      {
+        "name": "request_id",
+        "type": "uuid"
+      },
+      {
+        "name": "actor_id",
+        "type": "uuid"
+      },
+      {
+        "name": "action",
+        "type": "string"
+      },
+      {
+        "name": "expected_revisions",
+        "type": "map<entity_id,int>"
+      },
+      {
+        "name": "state",
+        "type": "enum[committed,rejected,pending]"
+      },
+      {
+        "name": "result_refs",
+        "type": "list<string>"
+      },
+      {
+        "name": "error_code",
+        "type": "nullable<string>"
+      },
+      {
+        "name": "server_sequence",
+        "type": "int>=0"
+      }
+    ],
+    "privacy": "Actor receives their result; authoritative audit is permissioned.",
+    "invariant": "Same request ID returns the original result. A stale revision refreshes preview before further spending. Never show success until commit is acknowledged.",
+    "version": 1
+  }
+]

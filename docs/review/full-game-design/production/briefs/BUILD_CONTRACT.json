@@ -1,0 +1,31 @@
+{
+  "id": "BUILD_CONTRACT",
+  "title": "Freeze opening interfaces and isolated integration copy",
+  "owner_role": "ROLE_LEAD",
+  "assigned_chat": null,
+  "dependencies": [],
+  "documents": [
+    "44-Opening-Adventure-Build-Handoff.md",
+    "40-Existing-HUD-Data-Bindings.md"
+  ],
+  "acceptance": "Stable IDs, action/quest event contract, save version, source manifest and tested rollback point.",
+  "purpose": "Design lock and source intake",
+  "status": "planned",
+  "dispatch_authorized": false,
+  "brief_revision": 1,
+  "staging_directory": "production/staging/BUILD_CONTRACT",
+  "allowed_writes": [
+    "production/staging/BUILD_CONTRACT/**"
+  ],
+  "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+  "delivery": [
+    "Editable source files",
+    "Engine export and materials/textures/audio as applicable",
+    "Preview at gameplay scale",
+    "Machine-readable file manifest with SHA256",
+    "Import/animation/collision/LOD check report",
+    "Known defects and deviations"
+  ],
+  "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+  "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+}

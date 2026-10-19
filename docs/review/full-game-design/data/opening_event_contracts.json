@@ -1,0 +1,238 @@
+[
+  {
+    "id": "CONTRACT_OPEN01",
+    "beat": "OPEN01",
+    "event": "family_morning_finished",
+    "requires_all": [],
+    "acceptance_guard": "breakfast conversation reaches its farewell or Ready to pack is selected",
+    "persists": "dialogue_branch=breakfast|brief",
+    "failure_and_return": "Standing up closes the exchange and retains its cursor; no reward is attached.",
+    "stage_receipt": null,
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN02",
+    "beat": "OPEN02",
+    "event": "starter_pack_committed",
+    "requires_all": [
+      "home_morning_seen"
+    ],
+    "acceptance_guard": "OPEN_PACK interaction and one selected loadout can be committed or placed in pending kit escrow",
+    "persists": "starter_receipt=character:run:starter; selected_class_id",
+    "failure_and_return": "Do not merge old roster inventory into the fresh campaign. Reopen the same pending kit instead of granting another.",
+    "stage_receipt": null,
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN03",
+    "beat": "OPEN03",
+    "event": "keepsake_decision_committed",
+    "requires_all": [
+      "home_packed"
+    ],
+    "acceptance_guard": "keepsake enum is letter, tool, token or none",
+    "persists": "keepsake_choice; keepsake_instance_id or null",
+    "failure_and_return": "Dismissal is not none. Keep the choice prompt until the player explicitly chooses or declines. Keepsakes use personal quest storage if ordinary bags are full.",
+    "stage_receipt": null,
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN04",
+    "beat": "OPEN04",
+    "event": "homestead_gate_crossed",
+    "requires_all": [
+      "keepsake_decided"
+    ],
+    "acceptance_guard": "brief or full goodbye resolved and player crosses OPEN_HOME_GATE toward the trail",
+    "persists": "farewell_seen; home_departed",
+    "failure_and_return": "Crossing early offers Ready to leave? with a short farewell; packing and keepsake choice must finish first. Returning later never revokes departure.",
+    "stage_receipt": "OPEN_XP_MQ01_01",
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN05",
+    "beat": "OPEN05",
+    "event": "camp_site_inspected",
+    "requires_all": [
+      "MQ01_01_complete"
+    ],
+    "acceptance_guard": "both OPEN_CAMP_WATER and OPEN_CAMP_SHELTER inspected, in either order",
+    "persists": "camp_water_known; camp_shelter_known",
+    "failure_and_return": "Each inspection persists immediately. A trail-side shelter marker indicates the actual sheltered camp route; it is not the later damage-proof volume.",
+    "stage_receipt": "OPEN_XP_MQ01_02",
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN06",
+    "beat": "OPEN06",
+    "event": "camp_food_resolved",
+    "requires_all": [
+      "MQ01_02_complete"
+    ],
+    "acceptance_guard": "one supplied meal is consumed, cooking output is eaten, or the non-transferable packed-meal cache is used",
+    "persists": "meal_route=supplied|cooked|cache; meal_receipt",
+    "failure_and_return": "If ordinary food was lost or eaten early, the camp cache resolves this one meal once, with no item output, sale value, extra XP or repeatable buff. Optional hunting never gates progress.",
+    "stage_receipt": "OPEN_XP_MQ01_03",
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN07",
+    "beat": "OPEN07",
+    "event": "camp_evening_confirmed",
+    "requires_all": [
+      "MQ01_03_complete"
+    ],
+    "acceptance_guard": "prepared camp and player explicitly confirms Rest until evening while controls are available",
+    "persists": "evening_confirmed; time_segment=evening",
+    "failure_and_return": "Do not start the warning behind menus or during an unresolved transaction. No real-time wait for sunset.",
+    "stage_receipt": "OPEN_XP_MQ01_04",
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN08",
+    "beat": "OPEN08",
+    "event": "clash_shelter_secured",
+    "requires_all": [
+      "MQ01_04_complete"
+    ],
+    "acceptance_guard": "three debris passes finish and player remains inside OPEN_CLASH_SAFE for the final uninterrupted four seconds",
+    "persists": "clash_phase; attempt_id; final_shelter_hold",
+    "failure_and_return": "After the three passes, wait for shelter without spawning more debris. Leaving during the last hold resets that four-second hold only. Death restarts this encounter at warning after explicit camp interaction.",
+    "stage_receipt": "OPEN_XP_MQ01_05",
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN09",
+    "beat": "OPEN09",
+    "event": "dawn_recovery_finished",
+    "requires_all": [
+      "MQ01_05_complete"
+    ],
+    "acceptance_guard": "damaged camp inspected and owned pack prop acknowledged",
+    "persists": "dawn_inspected; pack_recovered; time_segment=dawn",
+    "failure_and_return": "No second inventory grant. Any pending MQ01 gear remains claimable. Daylight transition can be skipped without skipping the recovery interaction.",
+    "stage_receipt": "OPEN_XP_MQ01_06",
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN10",
+    "beat": "OPEN10",
+    "event": "bartle_road_offer_accepted",
+    "requires_all": [
+      "MQ01_06_complete"
+    ],
+    "acceptance_guard": "Bartle offer explicitly accepted within range in the safe wagon bay",
+    "persists": "bartle_offer_accepted",
+    "failure_and_return": "Refusal closes the conversation; no chase starts until acceptance. Bartle and animal cannot be killed or captured.",
+    "stage_receipt": "OPEN_XP_MQ02_01",
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN11",
+    "beat": "OPEN11",
+    "event": "road_scavenger_group_resolved",
+    "requires_all": [
+      "MQ02_01_complete"
+    ],
+    "acceptance_guard": "A, B and C each have a committed defeated or retreated outcome",
+    "persists": "scavenger_resolutions[A,B,C]; encounter_attempt",
+    "failure_and_return": "Defeated or retreated members stay resolved across death/reload. Retreat requires health <=20%, successful travel to its escape boundary and no immediate reaggro. Only defeated members yield ordinary combat loot/XP, once each.",
+    "stage_receipt": "OPEN_XP_MQ02_02",
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN12",
+    "beat": "OPEN12",
+    "event": "bartle_three_cargo_secured",
+    "requires_all": [
+      "MQ02_02_complete"
+    ],
+    "acceptance_guard": "A, B and C cargo IDs are in personal quest escrow",
+    "persists": "cargo_ids[A,B,C]",
+    "failure_and_return": "Before this beat props can be inspected but not removed. Duplicate interaction returns the prior result. Never spawn cargo as sellable bags or shared exclusive pickups.",
+    "stage_receipt": "OPEN_XP_MQ02_03",
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN13",
+    "beat": "OPEN13",
+    "event": "bartle_load_order_committed",
+    "requires_all": [
+      "MQ02_03_complete"
+    ],
+    "acceptance_guard": "load choice is lamps, food or fittings and all three cargo entries exist",
+    "persists": "load_order; cargo_state=loaded",
+    "failure_and_return": "All loads are marked aboard atomically. Consume neither ordinary food nor materials. Cancel keeps the prompt open without choosing for the player.",
+    "stage_receipt": "OPEN_XP_MQ02_04",
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN14",
+    "beat": "OPEN14",
+    "event": "bartle_two_road_legs_finished",
+    "requires_all": [
+      "MQ02_04_complete"
+    ],
+    "acceptance_guard": "player and wagon reach bay A then bay B, with stable leg flags",
+    "persists": "wagon_leg=0|1|2; safe_bay_id",
+    "failure_and_return": "Follow at 2.2 m/s; wait if player is more than 18 m ahead or behind. If blocked for 8 s, show Regroup wagon; reposition to the last reached safe bay only while off camera, out of combat and not occupied.",
+    "stage_receipt": "OPEN_XP_MQ02_05",
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN15",
+    "beat": "OPEN15",
+    "event": "ford_trading_yard_entered",
+    "requires_all": [
+      "MQ02_05_complete"
+    ],
+    "acceptance_guard": "player enters trading-yard arrival volume after wagon leg B",
+    "persists": "ford_arrived; arrival_cursor",
+    "failure_and_return": "First three seconds emphasize local canopy with player camera control; market layer fades in over the next four. No giant World Tree skyline or late-capital exposition.",
+    "stage_receipt": null,
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN16",
+    "beat": "OPEN16",
+    "event": "wagon_introductions_finished",
+    "requires_all": [
+      "ford_arrived"
+    ],
+    "acceptance_guard": "Ketta wheel exchange and brief or full Elda road response resolved",
+    "persists": "ketta_met; road_report=brief|full; inn_invitation_received",
+    "failure_and_return": "Bench and traveler talk optional. Ketta keeps inspecting the wagon if player walks away. No personal skill, faction or fee check on the inn invitation.",
+    "stage_receipt": null,
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  },
+  {
+    "id": "CONTRACT_OPEN17",
+    "beat": "OPEN17",
+    "event": "first_inn_rest_finished",
+    "requires_all": [
+      "inn_invitation_received"
+    ],
+    "acceptance_guard": "supper or short toast acknowledgement completed, then bed explicitly used",
+    "persists": "toast_seen; first_inn_rest; opening_slice_complete; time_segment=town_morning",
+    "failure_and_return": "Bed first offers the brief acknowledgement and then rest. Rest restores health and normal class resources but never resets cooldown deadlines or replays rewards. MQ03 is offered on morning, not automatically accepted or completed.",
+    "stage_receipt": "OPEN_XP_MQ02_06",
+    "save": "Immediate critical checkpoint, not a throttled periodic autosave; see OPEN_SAVE_CRITICAL.",
+    "authority": "Validate character/run/entity, active beat, range or trigger containment, and unique event before commit."
+  }
+]

@@ -1,0 +1,74 @@
+{
+ "about": "The planet view of the M map (planet_map helper, Oct 11, 2026). Zoom out past a region's whole map (or press PLANET VIEW, or P) and the map becomes the planet, with a pin for every region. Read by scripts/map/planet_view.gd. The pins themselves come from AnimaTravelPoints.list_regions() (planet_view/travel_points.gd): a region whose \"planet\" record has no \"world\" key sits on the first planet below, so a new region on this world is one record there (plus data/map/<id>_places.json, which gives its look-closer picture). A new planet is one record in \"planets\": give it an image (equirectangular, lon -180..180 left to right, lat 90..-90 top to bottom) and set enabled to true, then give its regions \"world\": \"<planet id>\" in their planet record.",
+ "version": 1,
+ "planets": [
+  {
+   "id": "anima",
+   "name": "ANIMA",
+   "subtitle": "the alien Earth, your home world",
+   "enabled": true,
+   "image": "res://planet_view/textures/planet_colour_4096x2048.png",
+   "projection": "equirectangular",
+   "places_file": "res://planet_view/textures/places.json",
+   "show_places": true,
+   "radius_km": 6371.0,
+   "colour": "#3ff0d8",
+   "rings": false,
+   "pins": {
+    "hub": {"label": "below", "short": "Home"},
+    "nile": {"label": "left"},
+    "skyspine": {"label": "right"},
+    "hollowmaw": {"label": "left"}
+   }
+  },
+  {
+   "id": "thalorr",
+   "name": "THALORR",
+   "subtitle": "the ringed giant in the hub's sky",
+   "enabled": false,
+   "image": "",
+   "colour": "#ffb36b",
+   "rings": true,
+   "note": "Not open yet: needs a planet picture and its first region."
+  },
+  {
+   "id": "mirelune",
+   "name": "MIRELUNE",
+   "subtitle": "the violet moon",
+   "enabled": false,
+   "image": "",
+   "colour": "#b45cff",
+   "rings": false,
+   "note": "Not open yet: a small world of glass forests, reached later."
+  },
+  {
+   "id": "the_rift",
+   "name": "THE RIFT",
+   "subtitle": "the world behind the violet cracks",
+   "enabled": false,
+   "image": "",
+   "colour": "#ff6bd5",
+   "rings": false,
+   "note": "Not open yet: where the energy in the garage's cracks comes from."
+  }
+ ],
+ "pin_style": {
+  "here": "#ffd46b",
+  "home": "#b45cff",
+  "region": "#3ff0d8",
+  "settlement": "#3ff0d8",
+  "natural_wonder": "#ffb84d",
+  "pin_radius": 11.0,
+  "pulse_seconds": 1.6
+ },
+ "arcs": {
+  "from": "here",
+  "colour": "#3ff0d8",
+  "samples": 56,
+  "show_distance": true
+ },
+ "fly": {
+  "seconds": 0.45,
+  "zoom": 5.0
+ }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "QUALITY_WORLD_20261018",
+  "date": "2026-10-18",
+  "authority": "Tyler selected the finish shown in his TikTok screenshots as the quality target for characters and the whole world.",
+  "scope": [
+    "player characters",
+    "NPCs",
+    "mobs",
+    "bosses",
+    "mounts",
+    "equipment",
+    "buildings and interiors",
+    "terrain and rocks",
+    "vegetation",
+    "water",
+    "lighting",
+    "animation",
+    "VFX"
+  ],
+  "reference_url": "https://vt.tiktok.com/ZSgMXx6mt/",
+  "reference_evidence": "The supplied screenshots were inspected. Their caption identifies Aion 2 mounts; the TikTok URL could not be opened by the research tool. The full video, live gameplay, animation and world rendering have not been verified.",
+  "images": [
+    {
+      "path": "references/aion2-quality-user-reference-01.jpg",
+      "description": "Layered rocky armor, strong massive silhouette, fine surface variation and selective molten-looking fissures in a showcase view."
+    },
+    {
+      "path": "references/aion2-quality-user-reference-02.jpg",
+      "description": "Small flying creature with contrasting pale mane and darker body, clear facial forms and layered appendages in a showcase view."
+    }
+  ],
+  "meaning": "Use this as a target for sculptural, material and presentation finish across Immersive Anima. Retain approved original designs, cinematic forest v02, cultural architecture and existing map layout. This does not select the depicted species or replace the dragon, demon or Warrior Orange mask.",
+  "finish_checks": [
+    {
+      "area": "Form",
+      "construction": "Finish anatomy, silhouette, joints, face and layered major forms before microdetail. Use geometry where silhouette or deformation needs it; bake appropriate sculpt detail into the game mesh.",
+      "acceptance": "Inspect all sides including above and below, first in neutral light and then in poses. No hidden torso/wrist gaps, stretched wings, floating attachments or important shape lost at the gameplay camera."
+    },
+    {
+      "area": "Materials",
+      "construction": "Separate skin, scale, fur/hair, cloth, bone, rock and metal by their surface response. Use controlled color, normal detail, roughness, metal response and masks through textures or an explicitly tested equivalent shader workflow.",
+      "acceptance": "Materials remain distinguishable in neutral and world light. No universal plastic gloss, uniform flat color, visible UV seams, fake noise substituting for form or tiny detail that disappears at normal distance."
+    },
+    {
+      "area": "Hair, fur and fabric",
+      "construction": "Choose sculpted clumps, cards or a measured hybrid suited to the actual camera and design. Layer torn fabric with readable thickness and motion; avoid automatically simulating every strand or garment.",
+      "acceptance": "Check silhouette and transparency from all angles and in motion. No broad smooth strips replacing approved shredded layers, obvious sorting, vanishing edges or clipping at the face, waist and hands."
+    },
+    {
+      "area": "Animation",
+      "construction": "Build skinning and corrective shapes for required actions, then author weight shifts, anticipation, contact and recovery. Give wings, tails, hair and cloth controlled secondary motion.",
+      "acceptance": "Inspect idle, locomotion, turns, combat, hit/death and required flight/landing transitions in Godot. Check feet, seams, wing roots and attachments through the entire motion, not only a selected pose."
+    },
+    {
+      "area": "World surfaces",
+      "construction": "Author local rock/ground/wood/stone material families, large-to-small detail, natural edge breaks and transitions between terrain and built surfaces. Give buildings modeled depth at openings, roofs and key stonework.",
+      "acceptance": "Walk from terrain to threshold and interior at ordinary camera height. No floating moss, stretched cliff textures, arbitrary seams, paper-thin hero features or repeated identical facade damage."
+    },
+    {
+      "area": "Vegetation and water",
+      "construction": "Build native plant families in multiple scales and growth states, grounded attachments, layered canopy and bounded wind. Water needs source, movement, receiving pool, shoreline and coherent downstream purpose.",
+      "acceptance": "Compare close and distant views in motion. Preserve readable routes, the dense approved forest and delayed World Tree reveal; avoid detached foliage, obvious card sorting and unsupported waterfall endings."
+    },
+    {
+      "area": "Lighting and effects",
+      "construction": "Develop readable directional/sky light, contact and indirect-light support, reflections, local atmosphere and restrained color grading. Give glow explicit masks, causes and falloff; use sparks, mist and magic as designed effects.",
+      "acceptance": "Compare neutral review light, daylight, night and the actual combat lighting. Faces and attack tells remain readable; reflective Asgard and magical creatures retain detail without eye-searing bloom."
+    },
+    {
+      "area": "Living-world polish",
+      "construction": "Use the atlas lifestyle profiles for connected work, supply, home and rest activity. Make props, clothing wear, lighting and sound support those activities.",
+      "acceptance": "Observe one household, one work scene and one evening scene. NPCs use believable routes, handle appropriate objects and respond to weather/story state without blocking services."
+    },
+    {
+      "area": "Performance",
+      "construction": "Budget detail by camera importance and measured cost. Use distance detail, appropriate repeated-mesh batching, streaming and visibility control where supported. Record actual texture, mesh, shadow, transparency and effects costs.",
+      "acceptance": "Measure the representative scene on the target machine at the agreed resolution, including moving actors, companions and effects. Set the quality/performance preset from that evidence; screenshot quality is not a performance result."
+    }
+  ],
+  "proof_milestone": {
+    "status": "Proposed validation milestone; not dispatched or implemented here",
+    "content": [
+      "One completed representative animated character or creature using its current approved source",
+      "One compact forest-to-village corner with ground, rock, dense canopy, a complete doorway/interior and water",
+      "One representative material-driven magic or elemental effect"
+    ],
+    "capture": [
+      "Neutral-light full rotation",
+      "Real gameplay-camera close, medium and distant views",
+      "Daylight and night comparison",
+      "Movement, combat and effect playback",
+      "Frame-time and memory measurements"
+    ],
+    "gate": "Tyler approves the in-engine visual sample and measured quality preset before the technique is repeated across large batches. Keep source, material, export and wrapper versions traceable."
+  },
+  "technical_sources": [
+    {
+      "url": "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html",
+      "use": "Material controls and transparency choices; renderer/material capabilities do not demonstrate this project's final quality."
+    },
+    {
+      "url": "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/introduction_to_global_illumination.html",
+      "use": "Choose indirect lighting according to scene type, supported renderer and measured cost."
+    },
+    {
+      "url": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+      "use": "Environment, reflections, atmosphere and controlled post-processing."
+    },
+    {
+      "url": "https://docs.godotengine.org/en/stable/tutorials/performance/optimizing_3d_performance.html",
+      "use": "Distance detail, visibility and measured rendering costs."
+    }
+  ],
+  "runtime_status": "No asset production, game setting changes, implementation dispatch or new game acceptance performed by recording this target.",
+  "saved_reference_checks": [
+    {
+      "path": "references/aion2-quality-user-reference-01.jpg",
+      "dimensions": [
+        574,
+        1280
+      ],
+      "sha256": "b842dcde5ecec5e9a3eefbec5dcc7ce25ace6ad77f7cce98a9dcd0abedffded5"
+    },
+    {
+      "path": "references/aion2-quality-user-reference-02.jpg",
+      "dimensions": [
+        574,
+        1280
+      ],
+      "sha256": "6d331458f757888e8b225872a856feb72938741eb890f0be08d19bbfa4f10d7b"
+    }
+  ]
+}

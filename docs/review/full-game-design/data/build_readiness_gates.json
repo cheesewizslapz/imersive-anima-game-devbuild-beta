@@ -1,0 +1,54 @@
+[
+  {
+    "id": "GATE_DESIGN",
+    "name": "Design handoff",
+    "owner": "ROLE_REVIEW",
+    "requires": [
+      "Validated package hash",
+      "User visual map review",
+      "Unresolved design exceptions listed"
+    ],
+    "status": "awaiting user review",
+    "claim": "Does not certify runtime readiness."
+  },
+  {
+    "id": "GATE_PILOT",
+    "name": "Representative pipeline proof",
+    "owner": "ROLE_ASSETS",
+    "requires": [
+      "One creature in combat",
+      "One environment corner in gameplay",
+      "One effect in motion",
+      "Source/export reimport check"
+    ],
+    "status": "not_run",
+    "claim": "Pass before large batches use the same pipeline."
+  },
+  {
+    "id": "GATE_FIRST_PLAY",
+    "name": "First complete opening",
+    "owner": "ROLE_QA",
+    "requires": [
+      "All applicable original opening cases and 18 closure cases passed for advertised scope",
+      "Per-origin/class/mode coverage and explicit solo-only exception for co-op case 24",
+      "Playable identified build, save/reload/recovery evidence and no blocking defects"
+    ],
+    "status": "not_run",
+    "claim": "Complete first adventure, not the full 1-100 beta."
+  },
+  {
+    "id": "GATE_CAMPAIGN",
+    "name": "Full campaign beta",
+    "owner": "ROLE_QA",
+    "requires": [
+      "All main arcs playable solo",
+      "Co-op progression and failure cases",
+      "Every class/skill has reachable progression",
+      "Whole-map route and recovery survey",
+      "Ending and postwar state",
+      "Known-issues/performance report"
+    ],
+    "status": "not_run",
+    "claim": "A catalog validation cannot stand in for campaign playthroughs."
+  }
+]

@@ -1,0 +1,2925 @@
+{
+ "about": "Where the Nile creatures live in region 2 (Sefarrun on the Lumen River). Made by the nile_creatures agent (Claude), Oct 11 2026, from region_nile/out/maps (read only).",
+ "coords": "Godot world: x east, y up, z south (-Z north); origin = main plaza; metres. Ground y = terrain metres - 112 (bilinear from region_height_4096.r16); water surface y = -8. rot_y = Godot rotation.y in degrees (0 = the creature's front faces +Z south, 90 = +X east).",
+ "fields": "habitat (words) + habitat_biomes (region_biome_4096 class ids), group_size [min, max], count_region (how many in the whole region), groups_suggested (= number of spots), spread_m (scatter a group's members within this radius of the spot), speeds in m/s, anchor (ground | water_surface | under_water | air_low | air_high | hang: what the spot's y means; a spot may override it with its own anchor), default_clip, spots [{at, rot_y, group, clip, note, check}], routes (paths for walkers/flyers).",
+ "checks": "Every spot was checked against the maps (biome, water, ground height, roads); `check` on each spot shows what is under it.",
+ "issues": [],
+ "creatures": [
+  {
+   "file": "nile_orbroller.glb",
+   "kind": "creature",
+   "habitat": "Hard-pan desert, salt dunes, wadi floors and the plateau around the Prism Tombs (sacred ball-rollers).",
+   "habitat_biomes": [
+    {
+     "id": 13,
+     "key": "desert_flat"
+    },
+    {
+     "id": 14,
+     "key": "coral_dunes"
+    },
+    {
+     "id": 16,
+     "key": "wadi"
+    },
+    {
+     "id": 11,
+     "key": "plateau_top"
+    }
+   ],
+   "group_size": [
+    1,
+    3
+   ],
+   "count_region": 40,
+   "groups_suggested": 14,
+   "spread_m": 6,
+   "walk_speed": 0.19,
+   "anchor": "ground",
+   "default_clip": "walk-loop",
+   "spots": [
+    {
+     "at": [
+      -459.0,
+      6.49,
+      265.0
+     ],
+     "rot_y": -166.5,
+     "group": 1,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 6.49,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -597.0,
+      12.02,
+      -605.0
+     ],
+     "rot_y": -96.9,
+     "group": 2,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 12.02,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -471.0,
+      7.16,
+      -405.0
+     ],
+     "rot_y": 126.4,
+     "group": 3,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 7.16,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -589.0,
+      12.06,
+      -373.0
+     ],
+     "rot_y": 177.6,
+     "group": 1,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 12.06,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -455.0,
+      7.56,
+      -593.0
+     ],
+     "rot_y": 55.8,
+     "group": 2,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 7.56,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -443.0,
+      12.27,
+      775.0
+     ],
+     "rot_y": 18.2,
+     "group": 3,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "coral_dunes",
+      "ground_y": 12.27,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      141.0,
+      0.86,
+      1575.0
+     ],
+     "rot_y": 112.3,
+     "group": 1,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 0.86,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -121.0,
+      8.53,
+      1843.0
+     ],
+     "rot_y": -65.7,
+     "group": 2,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 8.53,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1091.0,
+      12.41,
+      1167.0
+     ],
+     "rot_y": -28.9,
+     "group": 3,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "coral_dunes",
+      "ground_y": 12.41,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1385.0,
+      13.52,
+      1883.0
+     ],
+     "rot_y": -137.2,
+     "group": 1,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 13.52,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      1255.0,
+      3.11,
+      145.0
+     ],
+     "rot_y": -28.6,
+     "group": 2,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 3.11,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -561.0,
+      10.39,
+      -1735.0
+     ],
+     "rot_y": -71.8,
+     "group": 3,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 10.39,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      1127.0,
+      1.02,
+      157.0
+     ],
+     "rot_y": 136.1,
+     "group": 1,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 1.02,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1127.0,
+      15.51,
+      1437.0
+     ],
+     "rot_y": 174.7,
+     "group": 2,
+     "clip": "walk-loop",
+     "check": {
+      "biome": "coral_dunes",
+      "ground_y": 15.51,
+      "water": "dry"
+     }
+    }
+   ],
+   "notes": "Rolls its glowing ball along slowly (the ball turns exactly once per 4 s loop, so 0.19 m/s keeps it from skating). Good near the plateau and the causeway edges."
+  },
+  {
+   "file": "nile_dunehopper.glb",
+   "kind": "creature",
+   "habitat": "Salt dunes, hard-pan desert and salt pans; small groups that scatter by hopping (run-loop) when the player comes close.",
+   "habitat_biomes": [
+    {
+     "id": 14,
+     "key": "coral_dunes"
+    },
+    {
+     "id": 13,
+     "key": "desert_flat"
+    },
+    {
+     "id": 17,
+     "key": "salt_pan"
+    }
+   ],
+   "group_size": [
+    3,
+    6
+   ],
+   "count_region": 60,
+   "groups_suggested": 14,
+   "spread_m": 8,
+   "walk_speed": 0.47,
+   "run_speed": 1.5,
+   "anchor": "ground",
+   "default_clip": "idle-loop",
+   "spots": [
+    {
+     "at": [
+      -739.0,
+      16.2,
+      -415.0
+     ],
+     "rot_y": -166.2,
+     "group": 3,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 16.2,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -625.0,
+      12.01,
+      119.0
+     ],
+     "rot_y": 110.6,
+     "group": 4,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 12.01,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -75.0,
+      -1.54,
+      -807.0
+     ],
+     "rot_y": -71.6,
+     "group": 5,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": -1.54,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -475.0,
+      7.16,
+      293.0
+     ],
+     "rot_y": -13.6,
+     "group": 6,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 7.16,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -347.0,
+      3.82,
+      -729.0
+     ],
+     "rot_y": -48.9,
+     "group": 3,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 3.82,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -469.0,
+      9.31,
+      699.0
+     ],
+     "rot_y": -165.4,
+     "group": 4,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 9.31,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -637.0,
+      10.99,
+      865.0
+     ],
+     "rot_y": 50.3,
+     "group": 5,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 10.99,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1773.0,
+      16.51,
+      -1939.0
+     ],
+     "rot_y": -45.6,
+     "group": 6,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 16.51,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      47.0,
+      -4.45,
+      977.0
+     ],
+     "rot_y": -136.6,
+     "group": 3,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": -4.45,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1903.0,
+      16.06,
+      1477.0
+     ],
+     "rot_y": 98.5,
+     "group": 4,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 16.06,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1363.0,
+      13.03,
+      1725.0
+     ],
+     "rot_y": -52.6,
+     "group": 5,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 13.03,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      1423.0,
+      0.88,
+      827.0
+     ],
+     "rot_y": 104.2,
+     "group": 6,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 0.88,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1413.0,
+      25.28,
+      573.0
+     ],
+     "rot_y": 142.1,
+     "group": 3,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "coral_dunes",
+      "ground_y": 25.28,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      1319.0,
+      2.14,
+      603.0
+     ],
+     "rot_y": -41.7,
+     "group": 4,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "coral_dunes",
+      "ground_y": 2.14,
+      "water": "dry"
+     }
+    }
+   ],
+   "notes": "walk-loop and run-loop are one hop per loop; move the creature only while a hop is in the air if you want no foot slide."
+  },
+  {
+   "file": "nile_glassfin.glb",
+   "kind": "creature",
+   "habitat": "River (near the banks), harbour basin and the irrigation canal: schools under the surface.",
+   "habitat_biomes": [
+    {
+     "id": 0,
+     "key": "river"
+    },
+    {
+     "id": 1,
+     "key": "harbour"
+    },
+    {
+     "id": 2,
+     "key": "canal"
+    }
+   ],
+   "group_size": [
+    8,
+    20
+   ],
+   "count_region": 320,
+   "groups_suggested": 20,
+   "spread_m": 4,
+   "walk_speed": 0.6,
+   "swim_speed": 0.9,
+   "anchor": "under_water",
+   "default_clip": "swim-loop",
+   "spots": [
+    {
+     "at": [
+      159.0,
+      -9.4,
+      133.0
+     ],
+     "rot_y": -137.9,
+     "group": 10,
+     "clip": "swim-loop",
+     "water_depth_m": 4.0,
+     "check": {
+      "biome": "harbour",
+      "ground_y": -12.0,
+      "water": "harbour"
+     }
+    },
+    {
+     "at": [
+      299.0,
+      -8.78,
+      -627.0
+     ],
+     "rot_y": 17.7,
+     "group": 17,
+     "clip": "swim-loop",
+     "water_depth_m": 2.22,
+     "check": {
+      "biome": "river",
+      "ground_y": -10.33,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      263.0,
+      -9.5,
+      85.0
+     ],
+     "rot_y": 160.7,
+     "group": 13,
+     "clip": "swim-loop",
+     "water_depth_m": 4.7,
+     "check": {
+      "biome": "harbour",
+      "ground_y": -12.7,
+      "water": "harbour"
+     }
+    },
+    {
+     "at": [
+      579.0,
+      -9.0,
+      -645.0
+     ],
+     "rot_y": 166.3,
+     "group": 20,
+     "clip": "swim-loop",
+     "water_depth_m": 2.86,
+     "check": {
+      "biome": "river",
+      "ground_y": -10.77,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      395.0,
+      -8.98,
+      457.0
+     ],
+     "rot_y": -55.3,
+     "group": 16,
+     "clip": "swim-loop",
+     "water_depth_m": 2.8,
+     "check": {
+      "biome": "river",
+      "ground_y": -10.84,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      515.0,
+      -8.62,
+      65.0
+     ],
+     "rot_y": 77.0,
+     "group": 12,
+     "clip": "swim-loop",
+     "water_depth_m": 1.77,
+     "check": {
+      "biome": "river",
+      "ground_y": -9.72,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      659.0,
+      -9.32,
+      517.0
+     ],
+     "rot_y": -64.3,
+     "group": 19,
+     "clip": "swim-loop",
+     "water_depth_m": 3.77,
+     "check": {
+      "biome": "river",
+      "ground_y": -11.74,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      499.0,
+      -9.5,
+      -479.0
+     ],
+     "rot_y": -108.1,
+     "group": 15,
+     "clip": "swim-loop",
+     "water_depth_m": 4.35,
+     "check": {
+      "biome": "river",
+      "ground_y": -12.27,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      485.0,
+      -9.11,
+      671.0
+     ],
+     "rot_y": 117.1,
+     "group": 11,
+     "clip": "swim-loop",
+     "water_depth_m": 3.18,
+     "check": {
+      "biome": "river",
+      "ground_y": -11.22,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      451.0,
+      -9.5,
+      -223.0
+     ],
+     "rot_y": -101.9,
+     "group": 18,
+     "clip": "swim-loop",
+     "water_depth_m": 4.53,
+     "check": {
+      "biome": "river",
+      "ground_y": -12.48,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      873.0,
+      -9.5,
+      939.0
+     ],
+     "rot_y": 0.5,
+     "group": 14,
+     "clip": "swim-loop",
+     "water_depth_m": 5.21,
+     "check": {
+      "biome": "river",
+      "ground_y": -13.19,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      867.0,
+      -9.5,
+      -1525.0
+     ],
+     "rot_y": 107.6,
+     "group": 10,
+     "clip": "swim-loop",
+     "water_depth_m": 4.68,
+     "check": {
+      "biome": "river",
+      "ground_y": -12.66,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      843.0,
+      -9.5,
+      1347.0
+     ],
+     "rot_y": 76.1,
+     "group": 17,
+     "clip": "swim-loop",
+     "water_depth_m": 4.53,
+     "check": {
+      "biome": "river",
+      "ground_y": -12.56,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      667.0,
+      -8.9,
+      -759.0
+     ],
+     "rot_y": 136.8,
+     "group": 13,
+     "clip": "swim-loop",
+     "water_depth_m": 2.57,
+     "check": {
+      "biome": "river",
+      "ground_y": -10.5,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      597.0,
+      -9.5,
+      847.0
+     ],
+     "rot_y": -12.8,
+     "group": 20,
+     "clip": "swim-loop",
+     "water_depth_m": 4.98,
+     "check": {
+      "biome": "river",
+      "ground_y": -13.01,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      755.0,
+      -9.5,
+      -1221.0
+     ],
+     "rot_y": 113.2,
+     "group": 16,
+     "clip": "swim-loop",
+     "water_depth_m": 4.66,
+     "check": {
+      "biome": "river",
+      "ground_y": -12.74,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      605.0,
+      -8.91,
+      -1665.0
+     ],
+     "rot_y": 98.9,
+     "group": 12,
+     "clip": "swim-loop",
+     "water_depth_m": 2.6,
+     "check": {
+      "biome": "river",
+      "ground_y": -10.71,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      1241.0,
+      -8.73,
+      1857.0
+     ],
+     "rot_y": 111.1,
+     "group": 19,
+     "clip": "swim-loop",
+     "water_depth_m": 2.08,
+     "check": {
+      "biome": "river",
+      "ground_y": -10.01,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      911.0,
+      -8.96,
+      1623.0
+     ],
+     "rot_y": -19.6,
+     "group": 15,
+     "clip": "swim-loop",
+     "water_depth_m": 2.74,
+     "check": {
+      "biome": "river",
+      "ground_y": -10.8,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      459.0,
+      -9.12,
+      -1381.0
+     ],
+     "rot_y": -125.2,
+     "group": 11,
+     "clip": "swim-loop",
+     "water_depth_m": 3.19,
+     "check": {
+      "biome": "river",
+      "ground_y": -11.3,
+      "water": "river"
+     }
+    }
+   ],
+   "notes": "Spots are school centres 0.5-1.5 m under the surface (y below -8). Swim the school in loose circles; idle-loop is a hover."
+  },
+  {
+   "file": "nile_reeddarter.glb",
+   "kind": "creature",
+   "habitat": "Reed banks, the floodplain meadow and the strip fields close to the water; hovers 0.5-2.5 m up.",
+   "habitat_biomes": [
+    {
+     "id": 4,
+     "key": "reed_bank"
+    },
+    {
+     "id": 5,
+     "key": "floodplain_meadow"
+    },
+    {
+     "id": 7,
+     "key": "fields"
+    }
+   ],
+   "group_size": [
+    3,
+    8
+   ],
+   "count_region": 80,
+   "groups_suggested": 14,
+   "spread_m": 5,
+   "walk_speed": 1.5,
+   "fly_speed": 4.0,
+   "anchor": "air_low",
+   "default_clip": "idle-loop",
+   "spots": [
+    {
+     "at": [
+      531.0,
+      -5.61,
+      -75.0
+     ],
+     "rot_y": -131.3,
+     "group": 3,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "floodplain_meadow",
+      "ground_y": -6.81,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      349.0,
+      -8.0,
+      615.0
+     ],
+     "rot_y": 89.5,
+     "group": 4,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "canal",
+      "ground_y": -9.2,
+      "water": "canal"
+     }
+    },
+    {
+     "at": [
+      695.0,
+      -5.87,
+      449.0
+     ],
+     "rot_y": -177.8,
+     "group": 5,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "floodplain_meadow",
+      "ground_y": -7.07,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      551.0,
+      -5.49,
+      -265.0
+     ],
+     "rot_y": -26.1,
+     "group": 6,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "floodplain_meadow",
+      "ground_y": -6.69,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      413.0,
+      -4.2,
+      763.0
+     ],
+     "rot_y": -101.7,
+     "group": 7,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "reed_bank",
+      "ground_y": -5.4,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      299.0,
+      -5.07,
+      -809.0
+     ],
+     "rot_y": 122.3,
+     "group": 8,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "floodplain_meadow",
+      "ground_y": -6.27,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      615.0,
+      -4.43,
+      -539.0
+     ],
+     "rot_y": -100.6,
+     "group": 3,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "floodplain_meadow",
+      "ground_y": -5.63,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      761.0,
+      -5.59,
+      1335.0
+     ],
+     "rot_y": 83.2,
+     "group": 4,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "floodplain_meadow",
+      "ground_y": -6.79,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      533.0,
+      -4.2,
+      973.0
+     ],
+     "rot_y": 164.5,
+     "group": 5,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "reed_bank",
+      "ground_y": -5.4,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      865.0,
+      -6.14,
+      -1139.0
+     ],
+     "rot_y": -63.6,
+     "group": 6,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "floodplain_meadow",
+      "ground_y": -7.34,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      765.0,
+      -4.78,
+      1609.0
+     ],
+     "rot_y": 177.2,
+     "group": 7,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "fields",
+      "ground_y": -5.98,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      851.0,
+      -4.57,
+      715.0
+     ],
+     "rot_y": 158.4,
+     "group": 8,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "floodplain_meadow",
+      "ground_y": -5.77,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      745.0,
+      -6.55,
+      571.0
+     ],
+     "rot_y": 8.9,
+     "group": 3,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "reed_bank",
+      "ground_y": -7.75,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      441.0,
+      -5.78,
+      -1431.0
+     ],
+     "rot_y": 35.6,
+     "group": 4,
+     "clip": "idle-loop",
+     "check": {
+      "biome": "floodplain_meadow",
+      "ground_y": -6.98,
+      "water": "dry"
+     }
+    }
+   ],
+   "notes": "Spot y is 1.2 m above the ground; bob each darter between 0.5 and 2.5 m and dart (swim-loop) between reeds."
+  },
+  {
+   "file": "nile_stiltwader.glb",
+   "kind": "creature",
+   "habitat": "Reed banks, sandbars and the shallows (water under 0.45 m deep), probing for food.",
+   "habitat_biomes": [
+    {
+     "id": 4,
+     "key": "reed_bank"
+    },
+    {
+     "id": 3,
+     "key": "sandbar"
+    },
+    {
+     "id": 0,
+     "key": "river"
+    }
+   ],
+   "group_size": [
+    2,
+    7
+   ],
+   "count_region": 50,
+   "groups_suggested": 14,
+   "spread_m": 6,
+   "walk_speed": 0.76,
+   "anchor": "ground",
+   "default_clip": "eat-loop",
+   "spots": [
+    {
+     "at": [
+      597.0,
+      -7.75,
+      199.0
+     ],
+     "rot_y": -71.1,
+     "group": 2,
+     "clip": "walk-loop",
+     "in_shallows": false,
+     "check": {
+      "biome": "sandbar",
+      "ground_y": -7.75,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      513.0,
+      -8.3,
+      -275.0
+     ],
+     "rot_y": 82.6,
+     "group": 3,
+     "clip": "eat-loop",
+     "in_shallows": true,
+     "check": {
+      "biome": "river",
+      "ground_y": -8.3,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      587.0,
+      -7.71,
+      -527.0
+     ],
+     "rot_y": -116.2,
+     "group": 4,
+     "clip": "walk-loop",
+     "in_shallows": false,
+     "check": {
+      "biome": "sandbar",
+      "ground_y": -7.71,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      325.0,
+      -5.4,
+      513.0
+     ],
+     "rot_y": -83.3,
+     "group": 5,
+     "clip": "walk-loop",
+     "in_shallows": false,
+     "check": {
+      "biome": "reed_bank",
+      "ground_y": -5.4,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      531.0,
+      -7.75,
+      21.0
+     ],
+     "rot_y": -51.0,
+     "group": 6,
+     "clip": "walk-loop",
+     "in_shallows": false,
+     "check": {
+      "biome": "sandbar",
+      "ground_y": -7.75,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      553.0,
+      -7.31,
+      -413.0
+     ],
+     "rot_y": -108.9,
+     "group": 7,
+     "clip": "walk-loop",
+     "in_shallows": false,
+     "check": {
+      "biome": "sandbar",
+      "ground_y": -7.31,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      725.0,
+      -7.49,
+      519.0
+     ],
+     "rot_y": -63.0,
+     "group": 2,
+     "clip": "walk-loop",
+     "in_shallows": false,
+     "check": {
+      "biome": "floodplain_meadow",
+      "ground_y": -7.49,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      827.0,
+      -8.3,
+      739.0
+     ],
+     "rot_y": -126.0,
+     "group": 3,
+     "clip": "eat-loop",
+     "in_shallows": true,
+     "check": {
+      "biome": "river",
+      "ground_y": -8.3,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      731.0,
+      -8.3,
+      1229.0
+     ],
+     "rot_y": -38.4,
+     "group": 4,
+     "clip": "eat-loop",
+     "in_shallows": true,
+     "check": {
+      "biome": "river",
+      "ground_y": -8.3,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      497.0,
+      -8.64,
+      -1543.0
+     ],
+     "rot_y": 49.8,
+     "group": 5,
+     "clip": "eat-loop",
+     "in_shallows": true,
+     "check": {
+      "biome": "river",
+      "ground_y": -8.64,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      855.0,
+      -7.75,
+      1561.0
+     ],
+     "rot_y": 129.0,
+     "group": 6,
+     "clip": "walk-loop",
+     "in_shallows": false,
+     "check": {
+      "biome": "sandbar",
+      "ground_y": -7.75,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      953.0,
+      -8.42,
+      1909.0
+     ],
+     "rot_y": 78.5,
+     "group": 7,
+     "clip": "eat-loop",
+     "in_shallows": true,
+     "check": {
+      "biome": "river",
+      "ground_y": -8.42,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      831.0,
+      -8.3,
+      -1019.0
+     ],
+     "rot_y": -102.4,
+     "group": 2,
+     "clip": "eat-loop",
+     "in_shallows": true,
+     "check": {
+      "biome": "river",
+      "ground_y": -8.3,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      495.0,
+      -8.4,
+      767.0
+     ],
+     "rot_y": 132.7,
+     "group": 3,
+     "clip": "eat-loop",
+     "in_shallows": true,
+     "check": {
+      "biome": "river",
+      "ground_y": -8.4,
+      "water": "river"
+     }
+    }
+   ],
+   "notes": "In the shallows the spot y is the river bed (the feet stand on it, the body stays above the -8 surface). Faces the water on the banks."
+  },
+  {
+   "file": "nile_templecat.glb",
+   "kind": "creature",
+   "habitat": "The city: lounging on terrace walls and roofs, the plaza edge, temple courts on the Prism Tombs plateau.",
+   "habitat_biomes": [
+    {
+     "id": 8,
+     "key": "terrace"
+    },
+    {
+     "id": 9,
+     "key": "paving"
+    },
+    {
+     "id": 11,
+     "key": "plateau_top"
+    }
+   ],
+   "group_size": [
+    1,
+    2
+   ],
+   "count_region": 30,
+   "groups_suggested": 19,
+   "spread_m": 3,
+   "walk_speed": 0.43,
+   "run_speed": 1.9,
+   "anchor": "ground",
+   "default_clip": "sleep-loop",
+   "spots": [
+    {
+     "at": [
+      -131.4,
+      0.0,
+      534.1
+     ],
+     "rot_y": -91.2,
+     "group": 1,
+     "clip": "sleep-loop",
+     "note": "on the terrace_1 retaining wall top (y = the upper terrace level; snap to the wall mesh)",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": -0.26,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -198.2,
+      0.0,
+      330.7
+     ],
+     "rot_y": 56.7,
+     "group": 2,
+     "clip": "sleep-loop",
+     "note": "on the terrace_1 retaining wall top (y = the upper terrace level; snap to the wall mesh)",
+     "check": {
+      "biome": "terrace",
+      "ground_y": 5.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -244.8,
+      0.0,
+      125.4
+     ],
+     "rot_y": -64.1,
+     "group": 1,
+     "clip": "sleep-loop",
+     "note": "on the terrace_1 retaining wall top (y = the upper terrace level; snap to the wall mesh)",
+     "check": {
+      "biome": "terrace",
+      "ground_y": 10.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -268.7,
+      0.0,
+      -126.5
+     ],
+     "rot_y": 73.2,
+     "group": 2,
+     "clip": "sleep-loop",
+     "note": "on the terrace_1 retaining wall top (y = the upper terrace level; snap to the wall mesh)",
+     "check": {
+      "biome": "terrace",
+      "ground_y": 10.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -228.9,
+      5.0,
+      431.0
+     ],
+     "rot_y": -125.9,
+     "group": 1,
+     "clip": "sleep-loop",
+     "note": "on the terrace_2 retaining wall top (y = the upper terrace level; snap to the wall mesh)",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 1.51,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -273.3,
+      5.0,
+      283.6
+     ],
+     "rot_y": 150.5,
+     "group": 2,
+     "clip": "sleep-loop",
+     "note": "on the terrace_2 retaining wall top (y = the upper terrace level; snap to the wall mesh)",
+     "check": {
+      "biome": "terrace",
+      "ground_y": 10.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -308.6,
+      5.0,
+      108.7
+     ],
+     "rot_y": 63.7,
+     "group": 1,
+     "clip": "sleep-loop",
+     "note": "on the terrace_2 retaining wall top (y = the upper terrace level; snap to the wall mesh)",
+     "check": {
+      "biome": "terrace",
+      "ground_y": 10.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -328.0,
+      5.0,
+      -99.5
+     ],
+     "rot_y": 135.8,
+     "group": 2,
+     "clip": "sleep-loop",
+     "note": "on the terrace_2 retaining wall top (y = the upper terrace level; snap to the wall mesh)",
+     "check": {
+      "biome": "terrace",
+      "ground_y": 10.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -292.9,
+      10.0,
+      307.1
+     ],
+     "rot_y": 33.5,
+     "group": 1,
+     "clip": "sleep-loop",
+     "note": "on the citadel retaining wall top (y = the upper terrace level; snap to the wall mesh)",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 7.35,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -322.0,
+      10.0,
+      177.5
+     ],
+     "rot_y": 115.5,
+     "group": 2,
+     "clip": "sleep-loop",
+     "note": "on the citadel retaining wall top (y = the upper terrace level; snap to the wall mesh)",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 10.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -340.0,
+      10.0,
+      63.9
+     ],
+     "rot_y": -11.2,
+     "group": 1,
+     "clip": "sleep-loop",
+     "note": "on the citadel retaining wall top (y = the upper terrace level; snap to the wall mesh)",
+     "check": {
+      "biome": "terrace",
+      "ground_y": 10.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -351.3,
+      10.0,
+      -45.8
+     ],
+     "rot_y": -36.2,
+     "group": 2,
+     "clip": "sleep-loop",
+     "note": "on the citadel retaining wall top (y = the upper terrace level; snap to the wall mesh)",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 9.98,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      12.38,
+      0.0,
+      31.67
+     ],
+     "rot_y": -101.8,
+     "group": 1,
+     "clip": "idle-loop",
+     "note": "main plaza edge",
+     "check": {
+      "biome": "paving",
+      "ground_y": 0.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -31.67,
+      0.0,
+      12.38
+     ],
+     "rot_y": 7.9,
+     "group": 1,
+     "clip": "idle-loop",
+     "note": "main plaza edge",
+     "check": {
+      "biome": "paving",
+      "ground_y": 0.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -12.38,
+      0.0,
+      -31.67
+     ],
+     "rot_y": -37.8,
+     "group": 1,
+     "clip": "idle-loop",
+     "note": "main plaza edge",
+     "check": {
+      "biome": "paving",
+      "ground_y": 0.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      31.67,
+      0.0,
+      -12.38
+     ],
+     "rot_y": -108.2,
+     "group": 1,
+     "clip": "idle-loop",
+     "note": "main plaza edge",
+     "check": {
+      "biome": "paving",
+      "ground_y": 0.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1020.1,
+      38.0,
+      -95.0
+     ],
+     "rot_y": -98.1,
+     "group": 2,
+     "clip": "sit-loop",
+     "note": "Prism Tombs plateau: temple guardians",
+     "check": {
+      "biome": "plateau_top",
+      "ground_y": 38.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1279.9,
+      38.0,
+      -95.0
+     ],
+     "rot_y": -141.7,
+     "group": 2,
+     "clip": "sit-loop",
+     "note": "Prism Tombs plateau: temple guardians",
+     "check": {
+      "biome": "plateau_top",
+      "ground_y": 38.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1150.0,
+      38.0,
+      -320.0
+     ],
+     "rot_y": -117.0,
+     "group": 2,
+     "clip": "sit-loop",
+     "note": "Prism Tombs plateau: temple guardians",
+     "check": {
+      "biome": "plateau_top",
+      "ground_y": 38.0,
+      "water": "dry"
+     }
+    }
+   ],
+   "notes": "Wall spots sit on the terrace outlines at the upper terrace's level; snap them onto the retaining-wall or roof meshes when the city is built (they lounge on top)."
+  },
+  {
+   "file": "nile_skyhunter.glb",
+   "kind": "creature",
+   "habitat": "The air over the plateau, the crystal spire fields, the escarpment and the dunes; perches on spire tops.",
+   "habitat_biomes": [
+    {
+     "id": 11,
+     "key": "plateau_top"
+    },
+    {
+     "id": 12,
+     "key": "cliff_rock"
+    },
+    {
+     "id": 15,
+     "key": "crystal_spire"
+    },
+    {
+     "id": 18,
+     "key": "stone_tableland"
+    },
+    {
+     "id": 14,
+     "key": "coral_dunes"
+    }
+   ],
+   "group_size": [
+    1,
+    2
+   ],
+   "count_region": 10,
+   "groups_suggested": 9,
+   "spread_m": 40,
+   "walk_speed": 6.0,
+   "glide_speed": 9.0,
+   "anchor": "air_high",
+   "default_clip": "idle-loop",
+   "spots": [
+    {
+     "at": [
+      -1478.0,
+      90.35,
+      -1327.2
+     ],
+     "rot_y": -104.3,
+     "group": 1,
+     "clip": "idle-loop",
+     "perch": true,
+     "note": "perch on the top of a crystal spire (36 m tall); circle 40-120 m above it",
+     "check": {
+      "biome": "crystal_spire",
+      "ground_y": 54.35,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1701.3,
+      84.57,
+      -1594.9
+     ],
+     "rot_y": 44.1,
+     "group": 1,
+     "clip": "idle-loop",
+     "perch": true,
+     "note": "perch on the top of a crystal spire (34 m tall); circle 40-120 m above it",
+     "check": {
+      "biome": "crystal_spire",
+      "ground_y": 50.07,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -965.9,
+      83.03,
+      1075.9
+     ],
+     "rot_y": -159.6,
+     "group": 1,
+     "clip": "idle-loop",
+     "perch": true,
+     "note": "perch on the top of a crystal spire (34 m tall); circle 40-120 m above it",
+     "check": {
+      "biome": "crystal_spire",
+      "ground_y": 49.33,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -957.1,
+      76.67,
+      1281.9
+     ],
+     "rot_y": -135.9,
+     "group": 1,
+     "clip": "idle-loop",
+     "perch": true,
+     "note": "perch on the top of a crystal spire (33 m tall); circle 40-120 m above it",
+     "check": {
+      "biome": "crystal_spire",
+      "ground_y": 43.67,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1550.1,
+      86.15,
+      -1368.2
+     ],
+     "rot_y": 165.5,
+     "group": 1,
+     "clip": "idle-loop",
+     "perch": true,
+     "note": "perch on the top of a crystal spire (33 m tall); circle 40-120 m above it",
+     "check": {
+      "biome": "crystal_spire",
+      "ground_y": 53.25,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -292.9,
+      67.88,
+      1801.8
+     ],
+     "rot_y": 176.6,
+     "group": 1,
+     "clip": "idle-loop",
+     "perch": true,
+     "note": "perch on the top of a crystal spire (28 m tall); circle 40-120 m above it",
+     "check": {
+      "biome": "crystal_spire",
+      "ground_y": 39.68,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1150.0,
+      118.0,
+      -170.0
+     ],
+     "rot_y": -54.2,
+     "group": 1,
+     "clip": "idle-loop",
+     "perch": false,
+     "note": "circling centre, 80 m above the ground (plateau, east escarpment, southern dunes)",
+     "check": {
+      "biome": "plateau_top",
+      "ground_y": 38.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      1500.0,
+      90.26,
+      -300.0
+     ],
+     "rot_y": -36.1,
+     "group": 2,
+     "clip": "idle-loop",
+     "perch": false,
+     "note": "circling centre, 80 m above the ground (plateau, east escarpment, southern dunes)",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 10.26,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -300.0,
+      86.07,
+      1200.0
+     ],
+     "rot_y": 83.8,
+     "group": 1,
+     "clip": "idle-loop",
+     "perch": false,
+     "note": "circling centre, 80 m above the ground (plateau, east escarpment, southern dunes)",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 6.07,
+      "water": "dry"
+     }
+    }
+   ],
+   "notes": "idle-loop is a glide (circle it), swim-loop is flapping (climbing). Origin is the lowest rest point; set the height in script."
+  },
+  {
+   "file": "nile_lanternback.glb",
+   "kind": "creature",
+   "habitat": "Caravans: the causeway, the processional road and the river quay, plus desert routes; never left standing on a road.",
+   "habitat_biomes": [
+    {
+     "id": 10,
+     "key": "road"
+    },
+    {
+     "id": 9,
+     "key": "paving"
+    },
+    {
+     "id": 13,
+     "key": "desert_flat"
+    },
+    {
+     "id": 14,
+     "key": "coral_dunes"
+    }
+   ],
+   "group_size": [
+    3,
+    8
+   ],
+   "count_region": 24,
+   "groups_suggested": 10,
+   "spread_m": 7,
+   "walk_speed": 0.56,
+   "run_speed": 1.97,
+   "anchor": "ground",
+   "default_clip": "walk-loop",
+   "spots": [
+    {
+     "at": [
+      -459.05,
+      6.33,
+      -2.86
+     ],
+     "rot_y": -50.8,
+     "group": 4,
+     "clip": "sit-loop",
+     "note": "caravan resting beside the causeway",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 6.33,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -711.55,
+      14.62,
+      -118.7
+     ],
+     "rot_y": -170.4,
+     "group": 5,
+     "clip": "sit-loop",
+     "note": "caravan resting beside the causeway",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 14.62,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -915.58,
+      17.62,
+      -96.26
+     ],
+     "rot_y": -167.9,
+     "group": 6,
+     "clip": "sit-loop",
+     "note": "caravan resting beside the causeway",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 17.62,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -591.0,
+      10.91,
+      -81.0
+     ],
+     "rot_y": -111.6,
+     "group": 5,
+     "clip": "idle-loop",
+     "note": "caravan camp near the city",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 10.91,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -357.0,
+      3.06,
+      111.0
+     ],
+     "rot_y": 60.6,
+     "group": 5,
+     "clip": "idle-loop",
+     "note": "caravan camp near the city",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 3.06,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -887.0,
+      17.31,
+      -199.0
+     ],
+     "rot_y": -174.1,
+     "group": 5,
+     "clip": "idle-loop",
+     "note": "caravan camp near the city",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 17.31,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -535.0,
+      10.11,
+      933.0
+     ],
+     "rot_y": 20.3,
+     "group": 6,
+     "clip": "walk-loop",
+     "note": "caravan out in the desert",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 10.11,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      75.0,
+      -4.49,
+      -1229.0
+     ],
+     "rot_y": -128.3,
+     "group": 6,
+     "clip": "walk-loop",
+     "note": "caravan out in the desert",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": -4.49,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1815.0,
+      15.54,
+      1597.0
+     ],
+     "rot_y": 158.4,
+     "group": 6,
+     "clip": "walk-loop",
+     "note": "caravan out in the desert",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 15.54,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      192.92,
+      -5.0,
+      -66.69
+     ],
+     "rot_y": 90.0,
+     "group": 3,
+     "clip": "sit-loop",
+     "note": "being loaded on the river quay",
+     "check": {
+      "biome": "paving",
+      "ground_y": -5.0,
+      "water": "dry"
+     }
+    }
+   ],
+   "notes": "Its humps glow: lovely at night. sit-loop = kneeling to rest or be loaded (camel style). Spots are rest stops beside roads; walk caravans along `routes`.",
+   "routes": [
+    {
+     "name": "causeway",
+     "points": [
+      [
+       -352.2,
+       10.0,
+       44.6
+      ],
+      [
+       -469.8,
+       11.94,
+       23.0
+      ],
+      [
+       -575.0,
+       14.0,
+       -48.0
+      ],
+      [
+       -720.0,
+       24.33,
+       -92.0
+      ],
+      [
+       -850.0,
+       33.67,
+       -135.0
+      ],
+      [
+       -913.2,
+       37.99,
+       -142.2
+      ],
+      [
+       -950.2,
+       38.0,
+       -140.2
+      ]
+     ],
+     "note": "walk caravans along this line (Godot world, y from the terrain)"
+    },
+    {
+     "name": "processional_road",
+     "points": [
+      [
+       218.9,
+       -5.0,
+       -27.4
+      ],
+      [
+       -352.2,
+       10.0,
+       44.6
+      ]
+     ],
+     "note": "walk caravans along this line (Godot world, y from the terrain)"
+    }
+   ]
+  },
+  {
+   "file": "nile_wallowgiant.glb",
+   "kind": "creature",
+   "habitat": "The river in 2.4-5 m of water near the banks (pods wallowing), grazing the floodplain meadow at night.",
+   "habitat_biomes": [
+    {
+     "id": 0,
+     "key": "river"
+    },
+    {
+     "id": 5,
+     "key": "floodplain_meadow"
+    }
+   ],
+   "group_size": [
+    2,
+    6
+   ],
+   "count_region": 20,
+   "groups_suggested": 11,
+   "spread_m": 10,
+   "walk_speed": 0.52,
+   "swim_speed": 0.8,
+   "anchor": "water_surface",
+   "default_clip": "wallow-loop",
+   "spots": [
+    {
+     "at": [
+      381.0,
+      -8.0,
+      431.0
+     ],
+     "rot_y": -22.7,
+     "group": 2,
+     "clip": "wallow-loop",
+     "water_depth_m": 2.58,
+     "check": {
+      "biome": "river",
+      "ground_y": -10.62,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      325.0,
+      -8.0,
+      -619.0
+     ],
+     "rot_y": -64.6,
+     "group": 3,
+     "clip": "wallow-loop",
+     "water_depth_m": 4.34,
+     "check": {
+      "biome": "river",
+      "ground_y": -12.43,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      469.0,
+      -8.0,
+      -303.0
+     ],
+     "rot_y": -67.7,
+     "group": 4,
+     "clip": "wallow-loop",
+     "water_depth_m": 3.73,
+     "check": {
+      "biome": "river",
+      "ground_y": -11.66,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      245.0,
+      -8.0,
+      37.0
+     ],
+     "rot_y": 90.4,
+     "group": 5,
+     "clip": "wallow-loop",
+     "water_depth_m": 4.12,
+     "check": {
+      "biome": "river",
+      "ground_y": -12.2,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      701.0,
+      -8.0,
+      -1095.0
+     ],
+     "rot_y": 137.4,
+     "group": 6,
+     "clip": "wallow-loop",
+     "water_depth_m": 3.63,
+     "check": {
+      "biome": "river",
+      "ground_y": -11.74,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      405.0,
+      -8.0,
+      -1183.0
+     ],
+     "rot_y": 87.6,
+     "group": 2,
+     "clip": "wallow-loop",
+     "water_depth_m": 4.06,
+     "check": {
+      "biome": "river",
+      "ground_y": -12.15,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      779.0,
+      -8.0,
+      1169.0
+     ],
+     "rot_y": 92.1,
+     "group": 3,
+     "clip": "wallow-loop",
+     "water_depth_m": 4.82,
+     "check": {
+      "biome": "river",
+      "ground_y": -12.85,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      783.0,
+      -8.0,
+      -1437.0
+     ],
+     "rot_y": 177.0,
+     "group": 4,
+     "clip": "wallow-loop",
+     "water_depth_m": 4.34,
+     "check": {
+      "biome": "river",
+      "ground_y": -12.36,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      629.0,
+      -5.7,
+      235.0
+     ],
+     "rot_y": -74.1,
+     "group": 2,
+     "clip": "idle-loop",
+     "anchor": "ground",
+     "note": "night grazing on the floodplain (walk back into the river by day)",
+     "check": {
+      "biome": "floodplain_meadow",
+      "ground_y": -5.7,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      599.0,
+      -5.54,
+      -517.0
+     ],
+     "rot_y": -109.9,
+     "group": 2,
+     "clip": "idle-loop",
+     "anchor": "ground",
+     "note": "night grazing on the floodplain (walk back into the river by day)",
+     "check": {
+      "biome": "floodplain_meadow",
+      "ground_y": -5.54,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      885.0,
+      -5.82,
+      -1065.0
+     ],
+     "rot_y": -101.3,
+     "group": 2,
+     "clip": "idle-loop",
+     "anchor": "ground",
+     "note": "night grazing on the floodplain (walk back into the river by day)",
+     "check": {
+      "biome": "floodplain_meadow",
+      "ground_y": -5.82,
+      "water": "dry"
+     }
+    }
+   ],
+   "notes": "Water spots have y = -8: the origin sits on the water surface in wallow-loop, swim-loop and yawn. yawn is a one-shot (5 s) from the wallow pose; play it now and then."
+  },
+  {
+   "file": "nile_shoallurker.glb",
+   "kind": "creature",
+   "habitat": "Sandbars and beaches right at the water's edge (basking), and the river near the banks.",
+   "habitat_biomes": [
+    {
+     "id": 3,
+     "key": "sandbar"
+    },
+    {
+     "id": 0,
+     "key": "river"
+    }
+   ],
+   "group_size": [
+    1,
+    4
+   ],
+   "count_region": 14,
+   "groups_suggested": 11,
+   "spread_m": 8,
+   "walk_speed": 0.31,
+   "swim_speed": 1.6,
+   "anchor": "ground",
+   "default_clip": "idle-loop",
+   "spots": [
+    {
+     "at": [
+      593.0,
+      -7.75,
+      215.0
+     ],
+     "rot_y": -54.7,
+     "group": 1,
+     "clip": "idle-loop",
+     "note": "basking on a sandbar, facing the water (slide goes 2 m forward into it)",
+     "check": {
+      "biome": "sandbar",
+      "ground_y": -7.75,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      599.0,
+      -7.6,
+      -569.0
+     ],
+     "rot_y": -115.4,
+     "group": 2,
+     "clip": "idle-loop",
+     "note": "basking on a sandbar, facing the water (slide goes 2 m forward into it)",
+     "check": {
+      "biome": "sandbar",
+      "ground_y": -7.6,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      519.0,
+      -7.59,
+      -61.0
+     ],
+     "rot_y": -90.0,
+     "group": 3,
+     "clip": "idle-loop",
+     "note": "basking on a sandbar, facing the water (slide goes 2 m forward into it)",
+     "check": {
+      "biome": "sandbar",
+      "ground_y": -7.59,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      529.0,
+      -7.49,
+      -317.0
+     ],
+     "rot_y": -90.0,
+     "group": 1,
+     "clip": "idle-loop",
+     "note": "basking on a sandbar, facing the water (slide goes 2 m forward into it)",
+     "check": {
+      "biome": "sandbar",
+      "ground_y": -7.49,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      323.0,
+      -7.65,
+      -997.0
+     ],
+     "rot_y": 63.0,
+     "group": 2,
+     "clip": "idle-loop",
+     "note": "basking on a sandbar, facing the water (slide goes 2 m forward into it)",
+     "check": {
+      "biome": "sandbar",
+      "ground_y": -7.65,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      539.0,
+      -7.66,
+      -867.0
+     ],
+     "rot_y": 64.6,
+     "group": 3,
+     "clip": "idle-loop",
+     "note": "basking on a sandbar, facing the water (slide goes 2 m forward into it)",
+     "check": {
+      "biome": "sandbar",
+      "ground_y": -7.66,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      831.0,
+      -7.74,
+      1503.0
+     ],
+     "rot_y": 115.4,
+     "group": 1,
+     "clip": "idle-loop",
+     "note": "basking on a sandbar, facing the water (slide goes 2 m forward into it)",
+     "check": {
+      "biome": "sandbar",
+      "ground_y": -7.74,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      625.0,
+      -8.0,
+      399.0
+     ],
+     "rot_y": 46.0,
+     "group": 1,
+     "clip": "swim-loop",
+     "anchor": "water_surface",
+     "note": "lurking at the surface",
+     "check": {
+      "biome": "river",
+      "ground_y": -10.8,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      283.0,
+      -8.0,
+      -489.0
+     ],
+     "rot_y": 94.9,
+     "group": 1,
+     "clip": "swim-loop",
+     "anchor": "water_surface",
+     "note": "lurking at the surface",
+     "check": {
+      "biome": "river",
+      "ground_y": -11.85,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      515.0,
+      -8.0,
+      -1539.0
+     ],
+     "rot_y": -105.3,
+     "group": 1,
+     "clip": "swim-loop",
+     "anchor": "water_surface",
+     "note": "lurking at the surface",
+     "check": {
+      "biome": "river",
+      "ground_y": -10.16,
+      "water": "river"
+     }
+    },
+    {
+     "at": [
+      717.0,
+      -8.0,
+      -1887.0
+     ],
+     "rot_y": 118.4,
+     "group": 1,
+     "clip": "swim-loop",
+     "anchor": "water_surface",
+     "note": "lurking at the surface",
+     "check": {
+      "biome": "river",
+      "ground_y": -10.97,
+      "water": "river"
+     }
+    }
+   ],
+   "notes": "Basking spots face the water. slide (one-shot, 2.4 s) moves the body 2 m forward and down to the swim depth: when it ends, move the node 2 m forward (Godot +Z of the creature) and play swim-loop with the origin on the water surface (y = -8)."
+  },
+  {
+   "file": "nile_skyleviathan.glb",
+   "kind": "creature",
+   "habitat": "High over the coral salt dunes west and south-west of the city, in view of the plateau; never low over the city.",
+   "habitat_biomes": [
+    {
+     "id": 14,
+     "key": "coral_dunes"
+    },
+    {
+     "id": 13,
+     "key": "desert_flat"
+    },
+    {
+     "id": 17,
+     "key": "salt_pan"
+    }
+   ],
+   "group_size": [
+    1,
+    1
+   ],
+   "count_region": 3,
+   "groups_suggested": 3,
+   "spread_m": 0,
+   "walk_speed": 5.0,
+   "swim_speed": 5.0,
+   "idle_drift": 0.5,
+   "anchor": "air_high",
+   "default_clip": "swim-loop",
+   "spots": [
+    {
+     "at": [
+      -630.0,
+      212.57,
+      450.0
+     ],
+     "rot_y": -17.7,
+     "group": 1,
+     "clip": "swim-loop",
+     "note": "on the drift loop; origin = tendril tips, about 200 m above the dune tops (body ~225 m)",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 11.18,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1560.0,
+      214.36,
+      900.33
+     ],
+     "rot_y": -130.0,
+     "group": 1,
+     "clip": "swim-loop",
+     "note": "on the drift loop; origin = tendril tips, about 200 m above the dune tops (body ~225 m)",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 13.85,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -1560.0,
+      220.01,
+      -0.33
+     ],
+     "rot_y": 102.7,
+     "group": 1,
+     "clip": "swim-loop",
+     "note": "on the drift loop; origin = tendril tips, about 200 m above the dune tops (body ~225 m)",
+     "check": {
+      "biome": "desert_flat",
+      "ground_y": 19.68,
+      "water": "dry"
+     }
+    }
+   ],
+   "notes": "Follow the `routes` loop slowly (5 m/s takes ~12 min per lap). Hidden only by distance: give it no view_distance limit.",
+   "routes": [
+    {
+     "name": "leviathan_drift_loop",
+     "points": [
+      [
+       -630.0,
+       212.57,
+       450.0
+      ],
+      [
+       -713.06,
+       217.03,
+       710.0
+      ],
+      [
+       -940.0,
+       217.73,
+       900.33
+      ],
+      [
+       -1250.0,
+       220.21,
+       970.0
+      ],
+      [
+       -1560.0,
+       214.36,
+       900.33
+      ],
+      [
+       -1786.94,
+       227.68,
+       710.0
+      ],
+      [
+       -1870.0,
+       228.93,
+       450.0
+      ],
+      [
+       -1786.94,
+       227.08,
+       190.0
+      ],
+      [
+       -1560.0,
+       220.01,
+       -0.33
+      ],
+      [
+       -1250.0,
+       238.0,
+       -70.0
+      ],
+      [
+       -940.0,
+       238.0,
+       -0.33
+      ],
+      [
+       -713.06,
+       215.82,
+       190.0
+      ]
+     ],
+     "note": "closed loop, Godot world; y = highest ground nearby + 200 m"
+    }
+   ]
+  },
+  {
+   "file": "nile_palmbat.glb",
+   "kind": "creature",
+   "habitat": "Palm groves (and the palm island): colonies roost in the palm crowns by day; at dusk they fly out over the river and the fields; also the citadel's eaves.",
+   "habitat_biomes": [
+    {
+     "id": 6,
+     "key": "palm_grove"
+    },
+    {
+     "id": 8,
+     "key": "terrace"
+    }
+   ],
+   "group_size": [
+    4,
+    12
+   ],
+   "count_region": 60,
+   "groups_suggested": 12,
+   "spread_m": 4,
+   "walk_speed": 3.0,
+   "fly_speed": 6.0,
+   "anchor": "hang",
+   "default_clip": "sleep-loop",
+   "spots": [
+    {
+     "at": [
+      101.0,
+      4.13,
+      -701.0
+     ],
+     "rot_y": -0.2,
+     "group": 4,
+     "clip": "sleep-loop",
+     "note": "roost: hang under a palm crown (spindle palm crown ~12-14 m, forked fan palm ~9-11 m up); snap to the frond underside",
+     "check": {
+      "biome": "palm_grove",
+      "ground_y": -6.37,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      257.0,
+      4.48,
+      473.0
+     ],
+     "rot_y": -120.1,
+     "group": 7,
+     "clip": "sleep-loop",
+     "note": "roost: hang under a palm crown (spindle palm crown ~12-14 m, forked fan palm ~9-11 m up); snap to the frond underside",
+     "check": {
+      "biome": "palm_grove",
+      "ground_y": -6.02,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      405.0,
+      4.83,
+      643.0
+     ],
+     "rot_y": 21.2,
+     "group": 10,
+     "clip": "sleep-loop",
+     "note": "roost: hang under a palm crown (spindle palm crown ~12-14 m, forked fan palm ~9-11 m up); snap to the frond underside",
+     "check": {
+      "biome": "palm_grove",
+      "ground_y": -5.67,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      845.0,
+      4.26,
+      227.0
+     ],
+     "rot_y": 92.1,
+     "group": 4,
+     "clip": "sleep-loop",
+     "note": "roost: hang under a palm crown (spindle palm crown ~12-14 m, forked fan palm ~9-11 m up); snap to the frond underside",
+     "check": {
+      "biome": "palm_grove",
+      "ground_y": -6.24,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      267.0,
+      4.75,
+      -641.0
+     ],
+     "rot_y": 5.8,
+     "group": 7,
+     "clip": "sleep-loop",
+     "note": "roost: hang under a palm crown (spindle palm crown ~12-14 m, forked fan palm ~9-11 m up); snap to the frond underside",
+     "check": {
+      "biome": "palm_grove",
+      "ground_y": -5.75,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      909.0,
+      5.12,
+      1823.0
+     ],
+     "rot_y": 96.0,
+     "group": 10,
+     "clip": "sleep-loop",
+     "note": "roost: hang under a palm crown (spindle palm crown ~12-14 m, forked fan palm ~9-11 m up); snap to the frond underside",
+     "check": {
+      "biome": "palm_grove",
+      "ground_y": -5.38,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      895.0,
+      4.2,
+      -683.0
+     ],
+     "rot_y": 54.3,
+     "group": 4,
+     "clip": "sleep-loop",
+     "note": "roost: hang under a palm crown (spindle palm crown ~12-14 m, forked fan palm ~9-11 m up); snap to the frond underside",
+     "check": {
+      "biome": "palm_grove",
+      "ground_y": -6.3,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      1169.0,
+      4.21,
+      -1755.0
+     ],
+     "rot_y": 54.3,
+     "group": 7,
+     "clip": "sleep-loop",
+     "note": "roost: hang under a palm crown (spindle palm crown ~12-14 m, forked fan palm ~9-11 m up); snap to the frond underside",
+     "check": {
+      "biome": "palm_grove",
+      "ground_y": -6.29,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      1415.0,
+      4.06,
+      1557.0
+     ],
+     "rot_y": -142.3,
+     "group": 10,
+     "clip": "sleep-loop",
+     "note": "roost: hang under a palm crown (spindle palm crown ~12-14 m, forked fan palm ~9-11 m up); snap to the frond underside",
+     "check": {
+      "biome": "palm_grove",
+      "ground_y": -6.44,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      1037.0,
+      4.31,
+      -1409.0
+     ],
+     "rot_y": 116.8,
+     "group": 4,
+     "clip": "sleep-loop",
+     "note": "roost: hang under a palm crown (spindle palm crown ~12-14 m, forked fan palm ~9-11 m up); snap to the frond underside",
+     "check": {
+      "biome": "palm_grove",
+      "ground_y": -6.19,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -315.72,
+      16.0,
+      61.2
+     ],
+     "rot_y": -161.9,
+     "group": 6,
+     "clip": "sleep-loop",
+     "note": "roost under the citadel's roof eaves (snap to the eave when the city is built)",
+     "check": {
+      "biome": "terrace",
+      "ground_y": 10.0,
+      "water": "dry"
+     }
+    },
+    {
+     "at": [
+      -255.72,
+      16.0,
+      61.2
+     ],
+     "rot_y": 98.3,
+     "group": 6,
+     "clip": "sleep-loop",
+     "note": "roost under the citadel's roof eaves (snap to the eave when the city is built)",
+     "check": {
+      "biome": "terrace",
+      "ground_y": 10.0,
+      "water": "dry"
+     }
+    }
+   ],
+   "notes": "Origin = the gripping feet in idle-loop and sleep-loop (the bat hangs below it). By day sleep-loop, at dusk idle-loop then swim-loop (flight) circling 5-30 m up over the river."
+  }
+ ]
+}

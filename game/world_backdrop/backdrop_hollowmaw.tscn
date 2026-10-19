@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world_backdrop/world_backdrop.gd" id="1_kxpf4"]
+[ext_resource type="Material" path="res://world_backdrop/materials/backdrop_hollowmaw.tres" id="2_c0e0x"]
+[ext_resource type="ArrayMesh" path="res://world_backdrop/meshes/backdrop_hollowmaw.res" id="3_ryc1w"]
+
+[node name="WorldBackdrop_hollowmaw" type="Node3D" unique_id=815892475]
+script = ExtResource("1_kxpf4")
+metadata/region = "hollowmaw"
+metadata/about = "Distant world ring around the region (world_backdrop helper, Oct 11 2026): 52318 triangles, one draw call, outer radius 50000.0 m"
+
+[node name="Far" type="MeshInstance3D" parent="." unique_id=489900429]
+material_override = ExtResource("2_c0e0x")
+cast_shadow = 0
+ignore_occlusion_culling = true
+gi_mode = 0
+mesh = ExtResource("3_ryc1w")

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "DESIGN_CLOSED_OPEN_SAVE_CRITICAL",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Add a campaign checkpoint write route using SaveManager save_slot/atomic SafeFile handling. autosave_soon currently drops requests inside its 60-second minimum gap; it cannot be the durability guarantee. Serialize campaign, inventory, economy, rewards and cooldown state at one revision. A successful acknowledgement follows durable write; failed writes remain visibly pending and retry without repeated grants.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_OPEN_SAVE_TRANSACTION",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Key each command by character UID, campaign run UUID and request UUID, with expected revision. Validate then stage the complete snapshot; commit it atomically before publishing completion. Duplicate requests return their stored result; stale unrelated requests are rejected with refresh. Unclaimed gear is an entitlement, not a lost output.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_OPEN_PROFILE",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Clone the selected character appearance and identity into a separate named campaign test profile with level 1, zero class XP/copper and level-one general skills. Preserve the original roster/save/gear unchanged. Never import the old high-level loadout into opening balance or overwrite it. Resume campaign does not reset these fields. If an older character lacks an origin identifier, choose that origin once through the existing character setup rather than guessing Human or changing the body.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_OPEN_SCHEMA",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Use quests.campaign with schema_version=1, run_id, character_uid, world_instance_id, revision, content_revision, active_beat, flags, choices, dialogue_cursors, encounter, cargo, wagon, receipts, pending_rewards, time_segment, cooldown_ready_utc_ms, recovery and checkpoint_site. Pair it with matching-revision inventory/economy/player sections. Refuse a mixed revision; offer the verified backup.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_OPEN_CLOCK",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Persist long cooldown deadlines in authoritative UTC milliseconds and convert to a local monotonic clock after loading. Offline time counts toward cooldown completion; client clock changes do not alter host deadlines. Scene elapsed time pauses while its owning solo scene is paused; an online world is not paused by one player menu. Clear transient attack timers before recreating an attempt.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_OPEN_SCENE_RESUME",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Home/town exchanges resume their next undelivered line. Reload during clash restarts its warning from a safe camp-ready checkpoint with health, retained possessions and original cooldown deadlines; it never restores a mid-impact hitbox. Completed clash reloads at dawn. Camera/menu state is reconstructed and never persisted as locked input.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_OPEN_GRAVE_REST",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Respawn at the nearest safe eligible grave with 25% health. An optional eight-second uninterrupted Rest interaction heals to full, costs nothing and stops if damage/combat begins. It grants no XP, resource bonus, buff or cooldown reset. The return route remains available without resting.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_OPEN_PAUSE",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Before the clash, menus defer its start. During the active solo clash/combat, the pause menu freezes local simulation; bags and target panels do not grant immunity. Online, opening a menu does not stop threats; shelter and safe bays remain available. Focus loss must not leave held attack/guard input stuck.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_OPEN_LOOT",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Only an individually defeated scavenger awards its ordinary material/drop roll and existing level-three combat XP entitlement once per campaign individual. Retreated members resolve the objective without corpse loot or kill XP. Reset unresolved actors only; no new attempt ID reissues an already committed individual reward.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_OPEN_COOP",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Keep one encounter authority per session and personal quest eligibility per character. Only opted-in eligible characters present at the objective earn its credit; helpers ahead receive no duplicate story reward. Cargo and keepsakes are personal. Late join reconstructs resolved actors and stage visibility. Host departure checkpoints and returns guests safely; no independent client writes to the authoritative economy. Solo release is labelled solo until this path passes.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_OPEN_UI",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Preserve Layout A, 12 main +12 secondary slots, four stances and six companion commands. Commands target real owned abilities/items; disabled slots show level/point/resource/range/cooldown reasons. Health, class XP, quest flags, bags, focus and target frames read authority projections. Catalog tabs remain available; unimplemented actions must be visibly unavailable, never fake a successful effect.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_OPEN_SCOPE",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Current chosen Warrior and selected origin receive the first certification; all seven origin casts and seven starter definitions remain authored. Warrior abilities available through level 10 and the optional two recipes are the executable minimum. No mount, hunt, housing, guild, PvP or endgame completion is required to finish home-to-inn. These remain in the full design and are not advertised as tested here.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_DIALOGUE",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Seven state responses per approved beat plus original dialogue; no knowledge leaks or dialogue-triggered rewards.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_BLOCKING",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Thirty local actor/prop/hazard marks plus the seven site roots and three graves; exact terrain fit is a builder measurement, not an unresolved story decision.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_WARRIOR",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Six opening-range action contracts define hit timing, cadence, costs, counter use, charge geometry and healing.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_GEAR",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Fourteen precise class/stage reward menus stay within imported starter definitions and preserve existing budgets.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_MODEL_INTAKE",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Exact current dragon/demon study GLBs and editable sources are identified with hashes; production completion remains assigned to the maker.",
+    "runtime_status": "implementation_and_test_required"
+  },
+  {
+    "id": "DESIGN_CLOSED_DELIVERY",
+    "scope": "first_playable_opening",
+    "status": "closed_design",
+    "resolution": "Eleven minimum asset briefs, eighteen extra game cases, save schema and a concise build message are attached.",
+    "runtime_status": "implementation_and_test_required"
+  }
+]

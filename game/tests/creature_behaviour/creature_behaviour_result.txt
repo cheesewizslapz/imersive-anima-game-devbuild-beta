@@ -1,0 +1,34 @@
+CB PASS  the test zone (west_jungle) exists  
+CB PASS  every aggressive / territorial / ambush kind has flee_below 0 in monsters.json  40 kinds; bad []
+CB PASS  none of them flees at 5 % health after a hit  40 kinds; fled []
+CB PASS  asked straight out to flee, a never-flee kind refuses (the FLEE guard)  []
+CB FAIL  an aggressive razor_raptor at 5 % health keeps attacking a near player (never FLEE)  attacks 0 -> 0, hp 14 / 280
+CB PASS  a defensive kind (split_stag) fights at 50 % and breaks off at 5 %  state 6
+CB PASS  a passive kind (wobble_bulb) runs when hit  state 6
+CB PASS  the Drops autoload is running  
+CB PASS  a grazer pack with one member (the stand-in model)  
+CB PASS  a passive ambient critter is a combat target  critter_grazer
+CB PASS  the Drops autoload listens for its death  
+CB PASS  its drop table is its material table  critter_hide
+CB PASS  hit, it runs off  flee 4.0 s
+CB PASS  it can be killed (died sent)  
+CB PASS  killed, a passive critter drops a crafting material (40 rolls of critter_hide)  {"mat_hide":26,"mat_leather":26}
+CB PASS  the amounts stay modest  52 items in 40 kills
+CB PASS  a docile monster (dreamdeer) drops crafting materials  dreamdeer {"mat_hide":10,"mat_leather":36}
+CB PASS  every material item has a record (name, picture)  []
+CB FAIL  a far monster (0.3 s beat) moves every frame with an even speed over 60 frames  moving frames 0 / 60, max/median speed 0.00, 0.00 m
+CB PASS  it counts as a cheap far animation, not a full one  
+CB PASS  pack members think on staggered beats (no group lurch)  [0.186, 0.07, 0.123]
+CB FAIL  a far pack member (0.3 s beat) moves every frame with an even speed over 60 frames  moving frames 0 / 60, max/median speed 0.00, 0.00 m
+CB FAIL  its walk clip keeps looping far away (cheap advance, not frozen)  1 distinct poses
+CB PASS  world_boss_dragon is aggressive with no flee  
+CB PASS  world_boss_dragon loads its roam loop (6 waypoints, ground-snapped)  
+CB PASS  world_boss_dragon never drops to the slow beat (thinks every frame)  
+CB FAIL  world_boss_dragon walks off toward its first waypoint  600.0 -> 599.8 m
+CB PASS  world_boss_demon is aggressive with no flee  
+CB PASS  world_boss_demon loads its roam loop (10 waypoints, ground-snapped)  
+CB PASS  world_boss_demon never drops to the slow beat (thinks every frame)  
+CB PASS  the demon's loop (home -> waypoints -> home) keeps out of the quest-trail circle  []
+CB FAIL  world_boss_demon walks off toward its first waypoint  361.4 -> 361.2 m
+CB PASS  the spawner: boss at 500 m and monster at 30 m every frame, monster at 200 m on the slow beat with its clip on  boss true near true far false (0.30 s)
+CB RESULT FAIL (6 failed)

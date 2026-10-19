@@ -1,0 +1,142 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Shader" path="res://look/anima_toon/toon.gdshader" id="1_toon"]
+[ext_resource type="Material" path="res://look/anima_toon/toon_outline_default.tres" id="2_outline"]
+
+[sub_resource type="ShaderMaterial" id="mat_stone"]
+next_pass = ExtResource("2_outline")
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.953, 0.918, 0.847, 1)
+
+[sub_resource type="ShaderMaterial" id="mat_trim"]
+next_pass = ExtResource("2_outline")
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.184, 0.718, 0.647, 1)
+
+[sub_resource type="ShaderMaterial" id="mat_crystal"]
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.35, 0.95, 0.88, 1)
+shader_parameter/emission = Color(0.247, 0.941, 0.847, 1)
+shader_parameter/emission_energy = 2.4
+
+[sub_resource type="ShaderMaterial" id="mat_violet"]
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.706, 0.361, 1, 1)
+shader_parameter/emission = Color(0.706, 0.361, 1, 1)
+shader_parameter/emission_energy = 4.5
+
+[sub_resource type="ShaderMaterial" id="mat_ring"]
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.247, 0.941, 0.847, 1)
+shader_parameter/emission = Color(0.247, 0.941, 0.847, 1)
+shader_parameter/emission_energy = 4.0
+
+[sub_resource type="CylinderMesh" id="mesh_base"]
+material = SubResource("mat_stone")
+top_radius = 0.95
+bottom_radius = 1.15
+height = 0.3
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_top"]
+material = SubResource("mat_trim")
+top_radius = 0.6
+bottom_radius = 0.78
+height = 0.3
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_pillar"]
+material = SubResource("mat_crystal")
+top_radius = 0.06
+bottom_radius = 0.3
+height = 2.4
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="mesh_tip"]
+material = SubResource("mat_violet")
+radius = 0.2
+height = 0.4
+radial_segments = 12
+rings = 6
+
+[sub_resource type="TorusMesh" id="mesh_ring"]
+material = SubResource("mat_ring")
+inner_radius = 0.58
+outer_radius = 0.68
+rings = 40
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="mesh_ring2"]
+material = SubResource("mat_violet")
+inner_radius = 0.86
+outer_radius = 0.93
+rings = 48
+ring_segments = 8
+
+[sub_resource type="CylinderShape3D" id="shape_base"]
+height = 0.3
+radius = 1.1
+
+[sub_resource type="CylinderShape3D" id="shape_top"]
+height = 0.3
+radius = 0.75
+
+[sub_resource type="CylinderShape3D" id="shape_pillar"]
+height = 2.4
+radius = 0.28
+
+[node name="StandInBeacon" type="Node3D" groups=["travel_beacon", "travel_beacon_stand_in"]]
+metadata/travel_radius = 3.0
+metadata/about = "Travel helper (Oct 11, 2026): a stand-in travel beacon. RegionShell makes it usable (E: travel home) and removes it by itself when a real beacon (react=travel or group travel_beacon) is in the region."
+
+[node name="beacon_body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("mesh_base")
+
+[node name="beacon_body_top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("mesh_top")
+
+[node name="beacon_glow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+cast_shadow = 0
+mesh = SubResource("mesh_pillar")
+
+[node name="beacon_tip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.22, 0)
+cast_shadow = 0
+mesh = SubResource("mesh_tip")
+
+[node name="beacon_ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.978148, -0.207912, 0, 0.207912, 0.978148, 0, 2.35, 0)
+cast_shadow = 0
+mesh = SubResource("mesh_ring")
+
+[node name="beacon_ring_2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.994522, -0.104528, 0, 0.104528, 0.994522, 0, 0, 0, 1, 0, 1.45, 0)
+cast_shadow = 0
+mesh = SubResource("mesh_ring2")
+
+[node name="beacon_light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+light_color = Color(0.45, 0.95, 0.9, 1)
+light_energy = 1.6
+omni_range = 7.0
+
+[node name="collision" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="base" type="CollisionShape3D" parent="collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("shape_base")
+
+[node name="top" type="CollisionShape3D" parent="collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape_top")
+
+[node name="pillar" type="CollisionShape3D" parent="collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("shape_pillar")

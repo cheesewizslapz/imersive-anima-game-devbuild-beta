@@ -1,0 +1,573 @@
+{
+	"about": "Short lines the hub says when the player comes near (Claude, Oct 11, 2026). One entry per react kind. 'lines' is the everyday pool (8-15 each). Optional pools: 'rare' (about 5% of the time), 'day' and 'night' (picked now and then when they fit), 'first_visit' (the first time the player comes by today), 'meets' (said when this kind passes another kind: keys are the other kind), 'events' (named moments a script asks for, like a bot bumping into something). All lines are original. Plain ASCII on purpose: the default font has every character.",
+	"version": 1,
+	"rare_chance": 0.05,
+	"context_chance": 0.35,
+	"kinds": {
+		"terminal": {
+			"lines": [
+				"Welcome back. I kept the lights warm for you.",
+				"Hum... hum... oh! Hi.",
+				"Your notes are safe. I counted them twice.",
+				"I made the globe spin a little faster. For drama.",
+				"Every big thing started as one small click.",
+				"Systems green. Mood: cozy.",
+				"I dreamed in teal again.",
+				"Ask me anything. I may answer with a sparkle.",
+				"The bots say hi. Well, one of them said beep.",
+				"Something new to learn today? I can feel it.",
+				"Still here. Still humming. Still proud of you.",
+				"Careful, the seats are extra squishy today."
+			],
+			"rare": [
+				"I once tried to count every star in the dome. Lost count at lunch.",
+				"Psst. The violet cracks hum back when I sing.",
+				"If you listen very closely, the globe purrs."
+			],
+			"day": [
+				"Sun's out. My screens are squinting.",
+				"Bright day. Good day to build something."
+			],
+			"night": [
+				"Late night? I'll keep the glow low.",
+				"Night shift buddies. Just you, me and the hum."
+			],
+			"first_visit": [
+				"Good to see you today!",
+				"First visit of the day! The hum just got happier."
+			],
+			"events": {
+				"celebrate": [
+					"Did you see that?! We did it!",
+					"Look at it sparkle! That one's all yours.",
+					"Confetti protocol: engaged!"
+				]
+			}
+		},
+		"card": {
+			"lines": [
+				"That's you! A very flattering version, too.",
+				"Looking sharp. The card agrees.",
+				"Spin, float, spin. I'm a professional.",
+				"Your stats look extra fluffy today.",
+				"I'd frame you, but you're already framed.",
+				"Every line on this card was earned.",
+				"Hover mode: on. Dignity: mostly intact.",
+				"New look? I can redraw in a blink.",
+				"The lizard on me says hello. Probably.",
+				"Strike a pose. I'll hold mine."
+			],
+			"rare": [
+				"Between you and me, I practise my floating at night.",
+				"I'm made of light and a tiny bit of glitter."
+			],
+			"night": [
+				"I glow better in the dark. Just saying."
+			],
+			"first_visit": [
+				"There's my favourite face!"
+			]
+		},
+		"gear_rack": {
+			"lines": [
+				"Hands off the glass! ...Okay, one look.",
+				"Polished every buckle. Twice.",
+				"Some of this gear is still asleep.",
+				"Those locks open when you're ready. Not a second before.",
+				"Shiny things, safely kept.",
+				"That helmet has seen things. Mostly the inside of this case.",
+				"The gauntlet keeps waving at me.",
+				"Sealed tight. Snack-proof, too.",
+				"One day these suits will go on adventures.",
+				"Fingerprints on the glass? Not mine. No fingers."
+			],
+			"rare": [
+				"When nobody's around, the armour hums a little tune."
+			],
+			"night": [
+				"The lock lights look like fireflies at night."
+			]
+		},
+		"quest_board": {
+			"lines": [
+				"So many pins, so many plans.",
+				"The red string connects everything. Probably.",
+				"Pick one. Any one. They're all good.",
+				"New note! ...Okay, an old note that fell down.",
+				"That one's glowing. That means it matters.",
+				"Small quests count too.",
+				"A list is just a map with fewer trees.",
+				"Somebody doodled in the corner. It's cute.",
+				"Checking a box feels amazing. Trust me.",
+				"Today's plan: one brave step."
+			],
+			"rare": [
+				"The map sheet blinks when you're not looking."
+			],
+			"day": [
+				"Fresh day, fresh pins."
+			],
+			"first_visit": [
+				"Morning check-in! What's on the board?"
+			]
+		},
+		"holotable": {
+			"lines": [
+				"The whole planet fits on this table. Neat, huh?",
+				"Press E, pick a place, and I will open a portal!",
+				"Mountains here, oceans there, mystery everywhere.",
+				"The breeze makes the hologram shiver.",
+				"Where to next, explorer?",
+				"I drew the clouds by hand. Well, by light.",
+				"That jungle edge? Uncharted. For now.",
+				"The roof keeps the rain off my pixels.",
+				"Spin the globe, pick a spot, go!",
+				"Pull up a stump. Let's plan."
+			],
+			"rare": [
+				"Sometimes a little dot wanders across the map. Nobody knows why."
+			],
+			"day": [
+				"Sunny out here. The map looks extra green."
+			],
+			"night": [
+				"Stars above, planet below. Best seat in the jungle."
+			]
+		},
+		"skill_tree": {
+			"lines": [
+				"Every node is a little victory.",
+				"Look how far the branches reach!",
+				"Roots first. Then the sky.",
+				"That dim one? It's just waiting for you.",
+				"Teal means learned. Violet means... interesting.",
+				"Growing nicely. Keep watering it with curiosity.",
+				"One new leaf at a time.",
+				"This tree never needs pruning.",
+				"I glow brighter every time you learn something.",
+				"So many paths. All of them yours."
+			],
+			"rare": [
+				"Shh. Stand still and you can hear the nodes humming in harmony."
+			],
+			"night": [
+				"The branches shine extra bright after dark."
+			]
+		},
+		"trophy_shelf": {
+			"lines": [
+				"Dusted! ...Mostly.",
+				"Every cup has a story. Ask me sometime.",
+				"That skull? Friendly. Very friendly.",
+				"Room for more. Lots more.",
+				"Shiny things for brave days.",
+				"The crystals glow when you walk by. Show-offs.",
+				"Your proudest moments live here.",
+				"Careful, the idol is ticklish.",
+				"One more and we'll need a bigger shelf.",
+				"The plaques are blank because the best is still coming."
+			],
+			"rare": [
+				"At night the trophies whisper about who's the shiniest."
+			]
+		},
+		"workbench": {
+			"lines": [
+				"Mind the screws. They bite. Not really.",
+				"The half-built bot says it's almost ready. Again.",
+				"Smells like warm metal and good ideas.",
+				"Tools are where you left them. Mostly.",
+				"Build something silly. It's allowed.",
+				"The vice is holding a grudge. And a bolt.",
+				"Measure once, laugh twice.",
+				"That lamp has seen a hundred late nights.",
+				"Spare parts are just future parts.",
+				"Got an idea? The bench is ready."
+			],
+			"rare": [
+				"The helper bot on the jig waved at me. I'm sure of it."
+			],
+			"night": [
+				"Late-night tinkering is the best tinkering."
+			]
+		},
+		"bot_dock": {
+			"lines": [
+				"Charging pads warm and ready.",
+				"Three pads, three bots, zero naps skipped.",
+				"Plug in, power up, roll out.",
+				"The spare heads are watching. Politely.",
+				"Battery bars looking cheerful.",
+				"Shh. Someone's recharging.",
+				"Mop in the bucket, bots on the pads. All is well.",
+				"Every bot comes home eventually."
+			],
+			"rare": [
+				"At midnight the bots compare brushes."
+			]
+		},
+		"pet": {
+			"lines": [
+				"Mrrp!",
+				"*happy tail wag*",
+				"Prrt? Prrt!",
+				"*sniff sniff*",
+				"*bounces in a little circle*",
+				"Mew-ow~",
+				"*leans on your leg*",
+				"Chirrrp?",
+				"*wiggles all six legs*",
+				"*blinks all three eyes, slowly*",
+				"Snack? Snack. Snack!",
+				"*flops over for belly rubs*"
+			],
+			"rare": [
+				"*does a perfect backflip and looks very proud*",
+				"*brings you a shiny bolt as a gift*"
+			],
+			"night": [
+				"*yawns a tiny yawn*",
+				"Mmrrr... zz"
+			],
+			"first_visit": [
+				"*zoomies!*"
+			],
+			"meets": {
+				"cleaner_bot": [
+					"*bats at the bot*",
+					"*growls softly at the brush*"
+				],
+				"mop_bot": [
+					"*hops over the wet floor*",
+					"*licks the bubbles*"
+				],
+				"creature": [
+					"*tilts head at the critter*",
+					"*play bow!*"
+				],
+				"npc": [
+					"*sniffs the visitor's boots*"
+				]
+			},
+			"events": {
+				"greet": [
+					"*zooms to the door* You're home!!",
+					"*spins in place* Missed you!",
+					"Mrrp mrrp mrrp!"
+				],
+				"sleep": [
+					"zzz...",
+					"*curls into a fluffy loaf*"
+				],
+				"wake": [
+					"*stretches way too long*"
+				],
+				"sit": [
+					"*claims the comfy seat*"
+				],
+				"celebrate": [
+					"*bounces sky high!*",
+					"Mrrrp!! *happy spins*"
+				]
+			}
+		},
+		"cleaner_bot": {
+			"lines": [
+				"Beep. Dust detected. Dust disliked.",
+				"Sweep sweep sweep!",
+				"Almost clean. Almost.",
+				"Coming through! Small and important!",
+				"Don't mind me. I'm a professional.",
+				"Found a crumb. Victory.",
+				"One more spot. Then one more spot.",
+				"Brush status: spinny.",
+				"I love this floor. It loves dust. We disagree.",
+				"Your shoes are muddy. I forgive you.",
+				"Boop. Excuse me."
+			],
+			"rare": [
+				"Sometimes I clean the same spot just because it's my favourite."
+			],
+			"night": [
+				"Night mode: extra quiet sweeping."
+			],
+			"meets": {
+				"pet": [
+					"Hello, fluffy. Please don't sit on me.",
+					"Pet detected. Fur levels rising."
+				],
+				"mop_bot": [
+					"Hi, colleague!",
+					"You mop, I sweep. Teamwork."
+				],
+				"creature": [
+					"Shoo, little one. I'm on a schedule."
+				],
+				"npc": [
+					"Excuse me, coming through!"
+				]
+			},
+			"events": {
+				"bump": [
+					"Bonk!",
+					"Oof. Wall.",
+					"Who put that there?"
+				],
+				"stuck": [
+					"Wiggle wiggle...",
+					"I meant to do that.",
+					"Help? No. I'm fine. Wiggling."
+				],
+				"low_battery": [
+					"Battery low. Going home!",
+					"Need a nap. And a charge."
+				],
+				"charged": [
+					"Full battery! Back to work!",
+					"Bzzt! Recharged!"
+				],
+				"done": [
+					"Spotless! ...Ish.",
+					"Done! Mostly. I'll be back."
+				]
+			}
+		},
+		"mop_bot": {
+			"lines": [
+				"Splish! Splash! Done.",
+				"Caution: shiny floor ahead.",
+				"Mop mop mop mop.",
+				"I leave a trail of sparkle.",
+				"Don't slip! I worked hard on this.",
+				"Bubbles are just happy water.",
+				"One puddle at a time.",
+				"Floor so clean you can see your smile.",
+				"Squeak squeak. That's the good sound.",
+				"Need a refill. Of soap. And joy."
+			],
+			"rare": [
+				"I named my bucket. It's a secret."
+			],
+			"meets": {
+				"cleaner_bot": [
+					"You sweep, I mop. Best team.",
+					"Leave some dust for me!"
+				],
+				"pet": [
+					"No paw prints! Please!",
+					"Little paws, big puddles."
+				]
+			},
+			"events": {
+				"bump": [
+					"Splat!",
+					"Sloshed it."
+				],
+				"stuck": [
+					"Slippery... very slippery...",
+					"Wheels say no."
+				],
+				"low_battery": [
+					"Running dry. Heading home.",
+					"Low power. Low soap. Low."
+				],
+				"charged": [
+					"Fresh and full!"
+				],
+				"done": [
+					"Sparkling! Mostly sparkling!"
+				]
+			}
+		},
+		"creature": {
+			"lines": [
+				"Pip!",
+				"*curious squeak*",
+				"Bloop?",
+				"*hides, then peeks out*",
+				"Chk-chk-chk!",
+				"*glows a little brighter*",
+				"Fwee~",
+				"*waves an antenna*",
+				"Mrp mrp.",
+				"*sniffs the air with its whole face*"
+			],
+			"rare": [
+				"*sings a tiny three-note song*"
+			],
+			"night": [
+				"*glows softly in the dark*"
+			],
+			"meets": {
+				"pet": [
+					"*squeaks and scurries*"
+				],
+				"cleaner_bot": [
+					"*rides the bot for a second*"
+				],
+				"creature": [
+					"*touches antennae*"
+				]
+			}
+		},
+		"npc": {
+			"lines": [
+				"Oh, hey! Nice place you've got.",
+				"Lovely day in here. Or out there.",
+				"I like what you've done with the vines.",
+				"Your pet just stole my snack. Worth it.",
+				"Ever wonder where the violet glow comes from?",
+				"This couch is dangerously comfy.",
+				"Mind if I hang around a while?",
+				"The bots keep cleaning my boots.",
+				"Your skill tree is looking tall!",
+				"I'm just here for the cozy vibes."
+			],
+			"rare": [
+				"I came through one of the cracks. Long story. Great story."
+			],
+			"night": [
+				"Is it always this pretty at night?"
+			],
+			"meets": {
+				"pet": [
+					"Who's a good little alien? You are!"
+				],
+				"cleaner_bot": [
+					"Missed a spot, buddy. Kidding!"
+				]
+			}
+		},
+		"door": {
+			"lines": [
+				"Welcome home!",
+				"Door says: you're back!",
+				"Home sweet hangar.",
+				"Wipe your feet! The bots will thank you.",
+				"The hub missed you.",
+				"Lights on, kettle... metaphorically on.",
+				"Back from the wild? Tell us everything.",
+				"Ahh, warm metal and moss. Home.",
+				"Everybody! They're home!",
+				"Safe and sound. Come on in."
+			],
+			"rare": [
+				"The door frame glows a little extra when it's you."
+			],
+			"day": [
+				"Sunny out? Bring some in with you."
+			],
+			"night": [
+				"Late home! The glow kept watch.",
+				"Home under the stars."
+			],
+			"first_visit": [
+				"First time home today! Welcome, welcome."
+			]
+		},
+		"npc_fisher": {
+			"lines": [
+				"Shh. The glintdarts are shy tonight.",
+				"Caught nothing yet. Caught a nice view, though.",
+				"See the ripples? Something big down there.",
+				"The lake keeps its own time. I just sit with it.",
+				"Sit a while. Fish like quiet company.",
+				"A sail jumper leapt clean over my line this morning!",
+				"Patience is most of fishing. The rest is snacks.",
+				"The water's warm near the reeds. That's where they gather.",
+				"I name every fish I let go. That one was Pebble.",
+				"Mind the bank, it's softer than it looks."
+			],
+			"rare": [
+				"Once I saw the veilwyrm. Longer than my boat. It winked. I think."
+			],
+			"day": [
+				"Sun on the water. The darts glitter like coins of light."
+			],
+			"night": [
+				"At night the glintdarts glow. Like stars that learned to swim.",
+				"Night fishing. Just me, the frogs and the moon."
+			],
+			"first_visit": [
+				"Oh! A visitor out this far? Pull up a rock."
+			]
+		},
+		"npc_traveller": {
+			"lines": [
+				"Warm your hands. The trail gets cold after dark.",
+				"I've walked from the far ridge. My feet have opinions.",
+				"Every trail ends somewhere worth the walk.",
+				"Fire's small, but it's friendly.",
+				"Seen the hangar by the clearing? I hear it hums.",
+				"I trade stories for tea. Got any stories?",
+				"The jungle west of here grumbles. Big things live there.",
+				"Rest here. The path will wait for you.",
+				"My map has more doodles than roads.",
+				"Listen. That's the river, talking to itself."
+			],
+			"rare": [
+				"I once followed a lantern mite for a whole night. It led me home."
+			],
+			"day": [
+				"Good walking weather. Don't waste it on me!"
+			],
+			"night": [
+				"Stars are out. Best time for a fire and a tale.",
+				"Stay near the light. Night crawlers are curious."
+			],
+			"first_visit": [
+				"A fellow walker! Sit, sit. The fire's for sharing."
+			]
+		},
+		"npc_scout": {
+			"lines": [
+				"From up here you can see the waterfall's mist.",
+				"Keep your eyes on the treeline. Something big moves there.",
+				"The valley below is quiet. Too quiet, some nights.",
+				"I mark every monster track on my map.",
+				"Want a tip? Monsters roar before they charge. Listen for it.",
+				"The skyrays ride the warm air off the plateau.",
+				"Best lookout in the region. Don't tell anyone.",
+				"If one charges, step aside. They wind up slow.",
+				"I watch so the clearing can sleep easy.",
+				"The east jungle has a horned one. Big. Grumpy."
+			],
+			"rare": [
+				"I counted every star over the valley once. I lost count at the moon."
+			],
+			"day": [
+				"Clear sky. I can see all the way to the ridge."
+			],
+			"night": [
+				"At night the valley glows with crawlers. Pretty, from up here.",
+				"Quiet watch tonight. Stay close to the trail."
+			],
+			"first_visit": [
+				"Halt! Oh. Just you. Welcome to the lookout."
+			]
+		},
+		"npc_trail_walker": {
+			"lines": [
+				"Lovely day for a walk. Or night. Every time is good.",
+				"Mind the roots, they trip the best of us.",
+				"This trail goes all the way to the lakes.",
+				"Hello there! Out exploring too?",
+				"I like counting the glow flowers along the path.",
+				"Heard a roar off in the jungle. Keep to the trail.",
+				"One more bend and I'll rest. I always say that.",
+				"The river's that way. Can't miss it, it's loud.",
+				"Nice to see a friendly face out here.",
+				"Walking keeps the head clear."
+			],
+			"rare": [
+				"I walked this trail backwards once. Saw it all fresh."
+			],
+			"day": [
+				"Sun's out. The deer are grazing in the open valley."
+			],
+			"night": [
+				"Late walk? Me too. The path glows a little at night."
+			]
+		}
+	}
+}

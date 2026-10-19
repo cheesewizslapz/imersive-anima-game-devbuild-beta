@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-18",
+  "status": "Authored lifestyle design for review; no production dispatch or runtime acceptance",
+  "authority": "Tyler requested architecture and lifestyle research for every place, from starting villages to kingdoms. Newly authored routines below extend existing site functions without changing quest order or settled lore.",
+  "user_directions": {
+    "elf": "Flowing carved stone, living wood, hanging gardens and soft Anima light accepted in conversation.",
+    "orc": "Heavy fortifications, huge gates, ominous martial presence; Lord of the Rings references. Preserve existing ancestry and individual motives.",
+    "asgard": "Marvel movie grandeur and glamorous divine lifestyles; preserve large approved footprint and controlled shine.",
+    "all_places": "Research homes, work, food, clothing, customs and daily activity as well as architecture. Small settlements receive individual attention."
+  },
+  "shared_rules": [
+    "Each inhabited place needs food and clean water, shelter, work, supply and waste routes, rest, social life and public access suited to its environment.",
+    "Use approved native item and resource identities for actual meals and crafting. Descriptive food terms here do not create new recipe IDs or Earth species.",
+    "Use dawn, working day, evening and night phases. These are design phases, not a new time-scale decision.",
+    "Quest commitments take precedence over ambient schedules; a necessary service has an attendant, interaction point or readable return arrangement. Do not make players wait out a whole night.",
+    "Rain, wind, heat and danger move people into appropriate shelter. Citizens do not continue a picnic through an active attack.",
+    "Keep one-off family departures, rescue urgency, secrets and postwar changes consistent with saved quest facts. Ambient loops cannot award repeat quest rewards.",
+    "NPCs finish tasks, carry actual props between plausible places and acknowledge selected familiar faces. Avoid identical synchronized loops or constant quest markers.",
+    "Architecture follows terrain-shaped streets and districts. No return to small repeated circular settlements.",
+    "Do not populate quiet wilderness, sacred spaces or hostile arenas with invented towns merely to fill coverage.",
+    "Detailed nearby activity and cheaper distant simulation must share persistent state. NPC counts, timings and performance budgets require later measurement.",
+    "All proposed routes still need terrain, doorway, navigation, collision and gameplay-camera checks. Adventure implementation remains on user hold."
+  ],
+  "sources": [
+    {"id":"SRC_AC_LIFE","url":"https://www.ubisoft.com/en-us/game/assassins-creed/discovery-tour","evidence":"Official description of history and daily-life exploration; supports studying households and work as well as monuments.","use":"Cross-world research method; do not import historical Earth culture wholesale."},
+    {"id":"SRC_AC_TOURS","url":"https://static2.cdn.ubi.com/gamesites/assassinscreed/discoverytour/DTAG_Tours_List_Overview_English.pdf","evidence":"Official tour overview inspected; separates topics including daily life and food/economy.","use":"Checklist for domestic and civic research, not proof of our fictional routines."},
+    {"id":"SRC_EDDA","url":"https://www.gutenberg.org/cache/epub/18947/pg18947-images.html","evidence":"Selected passages consulted, including divine halls, council, workshops and household wealth; whole book not read.","use":"Asgard ceremonial and domestic inspiration. Mythology remains separate from game canon."},
+    {"id":"SRC_MARVEL_BOOK","url":"https://dk.com/products/9780241429464-marvel-studios-visual-dictionary","evidence":"Publisher description verified: film imagery and explanatory entries include Asgard. Full book not accessed.","use":"Identified book reference for further accessible previews; do not attribute unseen interiors to it."},
+    {"id":"SRC_DWARF","url":"https://www.wetafx.co.nz/articles/our-work-on-the-rings-of-power","evidence":"Production account inspected: occupied cavern community, dwellings, water and animated inhabitants.","use":"Dwarven inhabited scale; retain chapter 53 art direction."},
+    {"id":"SRC_FISH","url":"https://www.starwars.com/databank/otoh-gunga","evidence":"Official city entry inspected: submerged atmosphere enclosures, organic forms and civic chamber.","use":"Fish-folk wet/dry transitions and civic scale. Our lake cities keep their own engineering and lore."},
+    {"id":"SRC_DRAGON_BOOK","url":"https://georgerrmartin.com/world-of-ice-and-fire-sample/","evidence":"Official book sample consulted with existing chapter 51; mountain-seat reference.","use":"Connected inhabited mountain spaces; original Dragonite history remains authoritative."},
+    {"id":"SRC_ORC","url":"https://wetaworkshopdesignstudio.artstation.com/projects/2BQE4y","evidence":"Creator gallery indexed description identifies a formidable early Isengard fortress; individual images require visual comparison before asset approval.","use":"Fortress reference candidate. Do not copy its circular plan or infer all orcs share one morality."}
+  ],
+  "profiles": [
+    {
+      "id":"LIFE_HOME","sites":["SITE_OPEN_HOME"],"identity":"Family woodland homestead; warmth and curiosity before departure.",
+      "architecture":"Maintained native timber, practical stone footings, covered threshold, garden and family bench under the approved enormous forest.",
+      "routines":{"dawn":"Breakfast preparation, packing and sibling teasing follow the authored family scene.","day":"Garden care, preparing provisions, tool work and household errands after the departure scene permits ambient behavior.","evening":"Shared table, putting tools away and lamps at occupied windows.","night":"Sleeping household; distant forest calls and low kitchen embers."},
+      "domestic":"Different family possessions, worn chairs, patched travel clothes, keepsake shelf, drying provisions and covered water storage.",
+      "social":"Parents, brother and sister retain their established roles; departure is hopeful and home remains returnable.",
+      "reaction":"Rain draws work under the eaves; return dialogue reflects recorded travels without replaying the first goodbye.",
+      "player":"Packing, keepsake and bench access use existing opening contracts; no added chore gate.",
+      "sound":"Kitchen work, low family conversation, leaves and unfamiliar wildlife.","sources":["SRC_AC_LIFE"]
+    },
+    {
+      "id":"LIFE_FORD","sites":["SET01"],"identity":"Welcoming woodland trading town dwarfed by giant local trees.",
+      "architecture":"Uneven ford streets, timber homes, patched stone workshops, awnings, gardens and the existing inn.",
+      "routines":{"dawn":"Cooks set out provisions; traders uncover stock; a stable worker brings feed.","day":"Ketta and Orla work, carriers move deliveries, households tend plots and people stop to exchange road news.","evening":"Stalls pack down; the inn fills; neighbors bring food to shared tables.","night":"Quiet watch, a lit inn service point, household windows gradually darken."},
+      "domestic":"Practical patched clothing, carved family objects, shaded provisions, washing and household storage visible off the trading frontage.",
+      "social":"Bartle is recognized; the player earns welcome through the existing journey. News varies with actual rescue and road state.",
+      "reaction":"Rain gathers shoppers beneath awnings; later successful work changes cargo flow and conversation.",
+      "player":"Inn, meals, services and optional local work; existing pack-animal and gathering stories supply personal connections.",
+      "sound":"Canopy first on arrival, then market voices, wheels, workshop impacts and water.","sources":["SRC_AC_LIFE","SRC_AC_TOURS"]
+    },
+    {
+      "id":"LIFE_DEPOT","sites":["SET02"],"identity":"Working route stop with a history of endangered crews.",
+      "architecture":"Long supply road, separate shelter and cargo yards, bunkrooms and authored lower halls.",
+      "routines":{"dawn":"Route teams check loads, lamps and crew lists.","day":"Stores are counted, fittings repaired and provisions handed to departing crews.","evening":"Returning workers wash, eat and compare route conditions.","night":"A small duty crew minds the waystation and keeps the return lane clear."},
+      "domestic":"Personal hooks beside bunks, shared drying space, packed meals and repaired workwear.",
+      "social":"Workers recognize one another by crew and route; rescue survivors do not repeatedly go missing.",
+      "reaction":"Missing-worker urgency suppresses relaxed chatter; rescue/reopening unlocks the established safer work state.",
+      "player":"Contracts and supply services stay accessible through a duty attendant; rescue cannot be delayed by shop hours.",
+      "sound":"Cargo creak, counted loads, low crew talk, rain on roofs.","sources":["SRC_AC_TOURS"]
+    },
+    {
+      "id":"LIFE_CONFLUENCE","sites":["SET03"],"identity":"Diverse working city where peoples share useful streets.",
+      "architecture":"Irregular waterfront, market, civic and domestic quarters; courtyards link services without theme-park racial segregation.",
+      "routines":{"dawn":"Quays unload goods; kitchens serve early workers; workshops receive materials.","day":"Guild applicants train, traders negotiate, craftspeople work and residents use civic services.","evening":"Workers meet, kitchens fill and street performances collect a small audience.","night":"Duty services, late arrivals and a quieter waterfront; homes remain visibly occupied."},
+      "domestic":"Mixed household furnishings and travel clothing; leases, storage, food stalls and public washing support ordinary life.",
+      "social":"Different foods, greetings and work techniques coexist; arguments concern actual trade, crews and local commitments.",
+      "reaction":"Rain moves trade under cover; shortages appear only when supported by authored story/economy state.",
+      "player":"Existing guild, training, exchange and market interactions; crowds never block doors or service access.",
+      "sound":"Water, tools, multilingual texture without unintelligible essential instructions, cooking and distant rehearsal.","sources":["SRC_AC_LIFE","SRC_AC_TOURS"]
+    },
+    {
+      "id":"LIFE_STILLWATER","sites":["SET04"],"identity":"Modest visible stilt community above a concealed, much larger inhabited lake city.",
+      "architecture":"Surface walkways and cargo platforms; below, branching wet routes and maintained dry visitor chambers.",
+      "routines":{"dawn":"Surface crews check moorings and sort supplies; underwater households begin their own work shift.","day":"Cargo passes between wet galleries and dry stores; residents tend living spaces and water systems.","evening":"Pellow household meals and Ooli performance spaces gather small groups.","night":"Reduced traffic and enclosure maintenance; inhabited light gives depth without revealing the city prematurely."},
+      "domestic":"Wet-compatible household tools; dry furniture where visitors need it; distinct food preparation and storage spaces.",
+      "social":"Trust governs the existing discovery. Public surface gossip cannot casually name the secret city before the reveal.",
+      "reaction":"Surface weather changes boats and walkways; below-water rhythms follow work and safety, not an impossible underwater rain effect.",
+      "player":"Trusted descent and return follow chapter 47; optional meals, records and performances use existing characters.",
+      "sound":"Surface lapping and deck steps; filtered exterior water, interior voices and cargo sounds below.","sources":["SRC_FISH","SRC_AC_TOURS"]
+    },
+    {
+      "id":"LIFE_ELF","sites":["SET05"],"identity":"Older stone city grown into monumental living tree levels.",
+      "architecture":"Flowing stone arches, living wood, hanging gardens, softly lit Anima details, root markets and later branch homes; preserve installed tree geometry.",
+      "routines":{"dawn":"Gardeners inspect channels; lift attendants open routes; courtyard kitchens prepare food.","day":"Craft and market work below; caretakers and carriers travel between inhabited levels; records are maintained.","evening":"Household terraces and small public performances fill with people returning from work.","night":"Soft wayfinding light and duty attendants; canopy homes remain calm and inhabited."},
+      "domestic":"Light cloth, weatherproof travel layers, planted balconies, personal carved pieces, supported furniture and practical household storage.",
+      "social":"Old-city residents and canopy workers have different routines without inventing new racial powers or rewriting historical witnesses.",
+      "reaction":"Wind closes exposed optional routes while public safe access remains; preserve the approved first World Tree reveal.",
+      "player":"Public lifts, garden/work opportunities and existing history spaces; archives retain established restrictions.",
+      "sound":"Leaves at different heights, lift mechanisms, water channels and close household conversation.","sources":["SRC_AC_LIFE"]
+    },
+    {
+      "id":"LIFE_CRADLE","sites":["SET06"],"identity":"Mother Sentinel's working cavern and partnership spaces.",
+      "architecture":"Asymmetric void-glass service wings, overlooks and controlled lower spaces.",
+      "routines":{"dawn":"Service teams compare overnight diagnostics and prepare safe circuits.","day":"Tilli handles existing commissions; repair and observation work happens within approved capabilities.","evening":"Tools are checked back in and damaged units receive attention.","night":"Reduced service activity and quiet regulation checks; no invented human sleep requirement for Sentinel units."},
+      "domestic":"Human/other visitor rest areas are separate from unit servicing; equipment carries use and maintenance history.",
+      "social":"Mother and Lilt retain their existing agency; work shows care and limitations rather than endless disposable drones.",
+      "reaction":"Damaged-state behavior and deployment availability follow actual main-story state.",
+      "player":"Existing commissions and partnership interactions; no access to external computer or personal data.",
+      "sound":"Controlled mechanism rhythm, small answering unit sounds and clear spoken work instructions.","sources":["SRC_AC_TOURS"]
+    },
+    {
+      "id":"LIFE_DWARF","sites":["SET07"],"identity":"Immense inhabited mountain kingdom; precision craft and deep civic life.",
+      "architecture":"Approved Rings of Power inhabited cavern scale and Hobbit monumental gate/statues; engineered avenues, lifts, water and household galleries.",
+      "routines":{"dawn":"Crews exchange shift reports; cooks provision work floors; ventilation and lift attendants check routes.","day":"Forge teams, gem workers, engineers and couriers use distinct connected work areas.","evening":"Household meals and smaller gatherings occupy warm side galleries away from industrial noise.","night":"Selected work shifts continue while domestic galleries quieten; shielded light marks safe circulation."},
+      "domestic":"Personal carved objects, durable workwear, softer home layers, wash rooms and food storage distinct from forge floors.",
+      "social":"Mastery includes teaching, shared ancestral craft and mixed histories; residents disagree as individuals.",
+      "reaction":"Unsafe work halts locally with visible barriers; heat, smoke and heavy loads do not pass through unprotected homes.",
+      "player":"Existing public forge market and engineering records; optional work does not require using hazardous industrial paths.",
+      "sound":"Distant stone resonance, water, measured workshop rhythms and quieter domestic passages.","sources":["SRC_DWARF","SRC_AC_TOURS"]
+    },
+    {
+      "id":"LIFE_DRAGONITE","sites":["SET08"],"identity":"Ridge homeland of Anima-transformed people living near a hostile dragon valley.",
+      "architecture":"Approved Valyrian/Dragonstone sculptural stone; mountain homes, protected terraces and sheltered lower refuges joined by grounded routes.",
+      "routines":{"dawn":"Route watchers assess conditions; households secure shutters; carriers prepare sheltered paths.","day":"Gem/carving work, household trade and route maintenance occupy safe ridge levels.","evening":"Shared sheltered courts and the memorial receive residents after work.","night":"Shielded lights and lookout shifts; domestic rooms remain protected inside the ridge."},
+      "domestic":"Furniture and clothing accommodate established anatomy; warm recessed rooms, secure stores and personal memorial objects.",
+      "social":"Vesk and Skarra retain existing roles. Dragon-linked ancestry does not make residents biological offspring or worshipful allies.",
+      "reaction":"Confirmed valley danger triggers sheltered routes/refuge behavior; altitude alone is not proof that a flying dragon cannot reach homes.",
+      "player":"Public switchbacks, existing depot and carving work; no personal flight requirement to reach ordinary homes.",
+      "sound":"Wind outside, sheltered interior voices, carving taps and sparse distant warning signals.","sources":["SRC_DRAGON_BOOK","SRC_AC_TOURS"]
+    },
+    {
+      "id":"LIFE_ORC","sites":["SET09"],"identity":"Ominous martial plateau city, visibly prepared for conflict and destructive force.",
+      "architecture":"Enormous layered gates, heavy walls, dark volcanic stone, tall watch positions, broad supply streets and sheltered domestic courts. LOTR fortress references inform mass and silhouette, not a copied ring plan.",
+      "routines":{"dawn":"Watch changes, supply checks and training preparations accompany kitchen activity.","day":"Military drills, equipment work and caravan loading coexist with market trade, household care and refuge administration.","evening":"Public meals, accounts of patrols and personal arguments replace constant marching.","night":"Gate watch and limited workshop shifts continue; residents rest behind protected streets."},
+      "domestic":"Heat-suited work layers, banners and personal decorations, protected provisions, practical seating and inhabited refuge rooms.",
+      "social":"Gorrum's force-first faction is prominent; Mazka's protection of residents and Rusk's supply accountability remain. Human-warband transformation does not determine every descendant's choices.",
+      "reaction":"Heat and ash draw work under shelter. Alarm behavior is driven by actual threat and never fabricates an attack on a rescued settlement.",
+      "player":"Existing command, market, stable and workshop interactions; visible drills are optional to watch.",
+      "sound":"Gate mechanisms, disciplined calls, forge impacts and domestic life behind the frontage.","sources":["SRC_ORC","SRC_AC_TOURS"]
+    },
+    {
+      "id":"LIFE_ASGARD","sites":["SET10"],"identity":"Vast magical City of Gods with glamorous public and private life.",
+      "architecture":"Marvel-inspired palace grandeur, monumental bridges, pale stone, luminous inlay and controlled gold/crystal reflections within the approved river-to-north and western-ridge footprint.",
+      "routines":{"dawn":"Garden and water attendants prepare terraces; kitchens provision households and ceremonial halls.","day":"Fine crafts, trade, civic hearings and training give the city ordinary purpose beneath its grandeur.","evening":"Banquets, music and illuminated promenades coexist with family meals and quiet gardens.","night":"Warm occupied windows, watch and discreet service crews; reflected light remains readable without overpowering bloom."},
+      "domestic":"Rich textiles, finely made vessels, baths and gardens as authored proposals; working storage, household stairs and laundry make luxury believable.",
+      "social":"Ceremony, hospitality, status and skilled work supply social detail. Ordinary Asgardian residents are not automatically gods; Salarn's established history remains.",
+      "reaction":"Rain shifts social life to sheltered arcades; any ceremony follows current story authority and does not invent a new ruler.",
+      "player":"Existing market, equipment arcade and civic spaces remain usable; spectacles do not create compulsory waiting or wealth gates.",
+      "sound":"Water gardens, distant music, restrained ceremonial accents and clear local conversation.","sources":["SRC_EDDA","SRC_MARVEL_BOOK","SRC_AC_TOURS"]
+    },
+    {
+      "id":"LIFE_COALITION","sites":["SET11"],"identity":"Temporary joint working camp, with cooperation visible through practical labor.",
+      "architecture":"Offset sheltered lanes, separate kitchen and medical space, marked stores and controlled machinery access.",
+      "routines":{"dawn":"Crews receive assignments and meals; dispatch verifies equipment and rest.","day":"Rehearsals, fabrication and care proceed in separate safe areas.","evening":"Joint meals, repairs and personal rest follow completed assignments.","night":"Small duty team and medical cover; sleeping areas remain quiet."},
+      "domestic":"Bedrolls, personal effects, drying clothes, cooking gear and labeled stores carry each crew's travel history.",
+      "social":"Different work methods meet through shared tasks rather than repetitive speeches about unity.",
+      "reaction":"Active finale stages override idle camp loops; dangerous carriers remain separated from ordinary water and residents.",
+      "player":"Existing dispatch and preparation contracts; no new diversion during an urgent final operation.",
+      "sound":"Tools in working lanes, low conversation and quiet rest areas with no constant martial soundtrack.","sources":["SRC_AC_TOURS"]
+    },
+    {
+      "id":"LIFE_NERAVEL","sites":["SET12"],"identity":"Second distinct Fish-folk city beneath the northern lake west of Asgard's second ridge.",
+      "architecture":"Shore/stilt households above a separate branching submerged civic and domestic network; retain user-selected lake.",
+      "routines":{"dawn":"Shore households prepare crossings; crews inspect descent access and waterside stores.","day":"Living gardens, cargo galleries and household craft support local life; dry visitor rooms receive supplied goods.","evening":"Neighborhood meals and civic exchanges gather small groups below; surface crews tie up boats.","night":"Quiet wet routes and duty attendants maintain safe visitor return."},
+      "domestic":"Local garden cultivation and provisioning differ from Stillwater's stronger visitor/performance frontage; no new named commodity or species is implied.",
+      "social":"Surface and submerged residents share kinship and work. Discovery knowledge uses chapter 47; proximity to Asgard does not make this an Asgardian district.",
+      "reaction":"Shore weather changes deck traffic; local water safety controls below-water activity.",
+      "player":"Existing discovery, shore trade and visitor access; no invented cross-lake tunnel or mandatory swimming ability.",
+      "sound":"Shoreline wind and timber, quieter garden channels below, clear voices in dry rooms.","sources":["SRC_FISH","SRC_AC_TOURS"]
+    },
+    {
+      "id":"LIFE_FOREIGN","sites":["R06"],"identity":"Old human foundations interrupted by foreign forms and war history.",
+      "architecture":"Preserve existing impossible vertical structures and domestic remnants; distinguish restricted ruins from functioning cradle services.",
+      "routines":{"dawn":"Authorized teams assess safe approaches and log conditions.","day":"Context recording, bounded salvage and supervised maintenance where story permits.","evening":"Teams return to safe bases; small surviving household traces become easier to notice.","night":"Limited watch and wildlife; no invented bustling civilian city in a dangerous ruin."},
+      "domestic":"Damaged thresholds, abandoned storage and recovered personal objects tell prior lives; provenance governs what may be taken.",
+      "social":"Accounts retain witness-versus-inference distinctions. No generic idle chatter reveals the central mystery early.",
+      "reaction":"Unsafe or story-locked spaces remain restricted; cleared areas change only through recorded quest state.",
+      "player":"Existing contextual recovery and investigation, not unrestricted looting of civic records.",
+      "sound":"Wind through broken forms, sparse mechanisms and interrupted domestic echoes used without false spoken memories.","sources":["SRC_AC_LIFE"]
+    },
+    {
+      "id":"LIFE_FIELD","sites":[],"identity":"Wilderness, active work sites, dungeon approaches and story battle spaces retain distinct purposes.",
+      "architecture":"Use existing habitat, route, dungeon and encounter designs; old work spaces show intended uses through surviving fittings.",
+      "routines":{"dawn":"Wildlife and lawful field crews appear only where the existing habitat and story permit.","day":"Existing gathering, tracking, work or quiet observation supplies activity appropriate to the site.","evening":"Travelers return or prepare established shelters; wildlife follows habitat rather than town schedules.","night":"Local wildlife, weather and readable travel cues; no universal random ambush or compulsory darkness penalty."},
+      "domestic":"Temporary supplies, marked work areas and abandoned personal traces only where justified by the local record.",
+      "social":"No universal quest-giver or village copied into every place. Unique dead people and bosses follow established replay rules.",
+      "reaction":"Encounter state and rescue urgency override ambient behavior; use the existing safe bypass and return rules.",
+      "player":"Use the site's existing activity and optionality. Do not add settlement services to hostile arenas.",
+      "sound":"Site-specific water, terrain, creatures and surviving work mechanisms; preserve intentional quiet.","sources":["SRC_AC_TOURS"]
+    }
+  ],
+  "review_requirements": [
+    "Every current location record must resolve to a profile or explicit non-settlement treatment; reassess after catalogs change.",
+    "Every district needs at least one distinctive local task beyond a service counter; inherited profiles are a baseline, not completed individual staging.",
+    "Inspect one representative household, work scene and evening scene for each inhabited culture before mass production.",
+    "Validate weather transitions, service availability, save/reload, quest priority, navigation and audible dialogue in the game later.",
+    "Keep evidence labels: user-selected direction, researched source, authored proposal, visual approval and runtime acceptance are different."
+  ]
+}

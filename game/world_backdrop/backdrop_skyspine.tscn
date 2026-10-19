@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world_backdrop/world_backdrop.gd" id="1_naoef"]
+[ext_resource type="Material" path="res://world_backdrop/materials/backdrop_skyspine.tres" id="2_ecko6"]
+[ext_resource type="ArrayMesh" path="res://world_backdrop/meshes/backdrop_skyspine.res" id="3_45p7x"]
+
+[node name="WorldBackdrop_skyspine" type="Node3D" unique_id=14611524]
+script = ExtResource("1_naoef")
+metadata/region = "skyspine"
+metadata/about = "Distant world ring around the region (world_backdrop helper, Oct 11 2026): 81408 triangles, one draw call, outer radius 50000.0 m"
+
+[node name="Far" type="MeshInstance3D" parent="." unique_id=1609204403]
+material_override = ExtResource("2_ecko6")
+cast_shadow = 0
+ignore_occlusion_culling = true
+gi_mode = 0
+mesh = ExtResource("3_45p7x")

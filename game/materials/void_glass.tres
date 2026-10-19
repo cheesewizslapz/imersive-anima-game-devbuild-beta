@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://shaders/materials/void_glass.gdshader" id="1_void"]
+[ext_resource type="Material" path="res://look/anima_toon/toon_outline_default.tres" id="2_ink"]
+
+[resource]
+resource_name = "void_glass"
+next_pass = ExtResource("2_ink")
+shader = ExtResource("1_void")
+shader_parameter/toon_spec_amount = 1.4
+shader_parameter/toon_spec_size = 0.06
+shader_parameter/toon_rim_amount = 0.2
+shader_parameter/node_color = Color(1, 0.62, 0.25, 1)
+shader_parameter/core_line_color = Color(0.55, 0.42, 0.32, 1)

@@ -1,0 +1,369 @@
+{
+ "about": "Data for tests/test_terrain8k.gd (terrain8k, Oct 12, 2026). new_points: world x, z (integers) and the exact height the region files hold. seam_threshold_m: the old ground's own change of slope one row inside its edge.",
+ "old_region_sha256": {
+  "terrain3d-01-01.res": "44d53b4c24df2ea27c03daf3f623e5c609b655c68ceec188243464c70e983ece",
+  "terrain3d-01-02.res": "bb4595d93779864fdf7ab771aae8df8727650f2b8c5d62d11013de6016e35c71",
+  "terrain3d-01_00.res": "86fadf02c9d996a5bd6ac698b986814d4eb3ec3db20c2a4ff4fc918315598648",
+  "terrain3d-01_01.res": "6016eb5c089017d0d146a069613e30fde229a087ea25aaca34de73e0d9a1a1c2",
+  "terrain3d-02-01.res": "2d956aaec227e77082f744fa15d2da1fa685c80ccacc7318f6a0498885caadda",
+  "terrain3d-02-02.res": "6ecb7cfa0c0e1ac97c5265cdce919dd04958318039f0e2dd9e94201b77be130d",
+  "terrain3d-02_00.res": "95cbbe3324dd0381fc6c299183d62e50798f344ea909b7c434c636807a45a39c",
+  "terrain3d-02_01.res": "090ac42c6203810fb65ccd348af0b5446512c4bf165cbae85999e6de05831e39",
+  "terrain3d_00-01.res": "efb13eeaf90f00cab58dc21195541df8c9bdcf97b25a55119d85b8fb79a5f84a",
+  "terrain3d_00-02.res": "8420ee64712da70fb3f4d36c44f0e3a621e068606369e3ae4f55121342a27667",
+  "terrain3d_00_00.res": "d85e309f51b97f95832bc8cbb16ddf87950decc66f11b994910e2b7627f91a63",
+  "terrain3d_00_01.res": "4760edec1fcaf87a6241e3adb0d359643d6663430f24776ecde790249d688c90",
+  "terrain3d_01-01.res": "91cdfb67f4a5e7c3452ee828791f49453b33a070f486fd6f96f6116d196e9b6b",
+  "terrain3d_01-02.res": "db91eddbad215119a8c50297e6764f00becb3e8579715d89ff24cd6fd01ff137",
+  "terrain3d_01_00.res": "2469f694329f8b9a204aa8685a0119b31f671051e67acfb025a61e4cef3e8572",
+  "terrain3d_01_01.res": "cdb01f2ad3d141fdc8c6f4ea333424b48a636b3da336e288ebcc55900ab01ffb"
+ },
+ "new_points": [
+  {
+   "name": "high_peak",
+   "x": 3306,
+   "z": -2911,
+   "y": 1110.052001953125
+  },
+  {
+   "name": "pass",
+   "x": 3010,
+   "z": -2010,
+   "y": 591.8218994140625
+  },
+  {
+   "name": "south_summit",
+   "x": 2761,
+   "z": -1577,
+   "y": 808.7806396484375
+  },
+  {
+   "name": "north_summit",
+   "x": 3854,
+   "z": -3923,
+   "y": 908.3977661132812
+  },
+  {
+   "name": "summit_2",
+   "x": 3188,
+   "z": -2500,
+   "y": 899.9739379882812
+  },
+  {
+   "name": "summit_4",
+   "x": 3579,
+   "z": -3504,
+   "y": 999.475830078125
+  },
+  {
+   "name": "west_horn",
+   "x": 3080,
+   "z": -3030,
+   "y": 783.3379516601562
+  },
+  {
+   "name": "tepui_1_top",
+   "x": -650,
+   "z": -3250,
+   "y": 482.0177917480469
+  },
+  {
+   "name": "tepui_1_ledge_top",
+   "x": -359,
+   "z": -2746,
+   "y": 421.4054870605469
+  },
+  {
+   "name": "tepui_2_top",
+   "x": 950,
+   "z": -3450,
+   "y": 555.2593383789062
+  },
+  {
+   "name": "tepui_2_ledge_top",
+   "x": 1394,
+   "z": -3193,
+   "y": 307.4104919433594
+  },
+  {
+   "name": "tepui_3_top",
+   "x": -2050,
+   "z": -3450,
+   "y": 399.9412536621094
+  },
+  {
+   "name": "tepui_3_ledge_top",
+   "x": -1617,
+   "z": -3292,
+   "y": 238.9060821533203
+  },
+  {
+   "name": "nw_top_step",
+   "x": -3700,
+   "z": -3200,
+   "y": 331.05841064453125
+  },
+  {
+   "name": "south_ridge",
+   "x": 0,
+   "z": 3900,
+   "y": 253.63194274902344
+  },
+  {
+   "name": "gorge_floor",
+   "x": 3500,
+   "z": 1060,
+   "y": -47.60300064086914
+  },
+  {
+   "name": "sw_lake_bed",
+   "x": -3050,
+   "z": 2750,
+   "y": -44.208736419677734
+  },
+  {
+   "name": "river_west_exit",
+   "x": -4090,
+   "z": 1180,
+   "y": -49.23427200317383
+  },
+  {
+   "name": "river_east_exit",
+   "x": 4090,
+   "z": 990,
+   "y": -49.04166793823242
+  },
+  {
+   "name": "stream_north",
+   "x": 700,
+   "z": -2600,
+   "y": 146.6312255859375
+  },
+  {
+   "name": "corner_nw",
+   "x": -4090,
+   "z": -4090,
+   "y": 329.552490234375
+  },
+  {
+   "name": "corner_ne",
+   "x": 4090,
+   "z": -4090,
+   "y": 598.46728515625
+  },
+  {
+   "name": "corner_sw",
+   "x": -4090,
+   "z": 4090,
+   "y": 296.7972106933594
+  },
+  {
+   "name": "corner_se",
+   "x": 4090,
+   "z": 4090,
+   "y": 284.5623474121094
+  },
+  {
+   "name": "escarpment_west",
+   "x": -2600,
+   "z": -1270,
+   "y": 106.31244659423828
+  },
+  {
+   "name": "escarpment_east",
+   "x": 2600,
+   "z": -1258,
+   "y": 428.64202880859375
+  },
+  {
+   "name": "tower_hill_1",
+   "x": 2411,
+   "z": 2798,
+   "y": 86.93353271484375
+  },
+  {
+   "name": "tower_hill_2",
+   "x": 3577,
+   "z": 3518,
+   "y": 241.0410919189453
+  }
+ ],
+ "seam_threshold_m": {
+  "mean": 0.01512,
+  "p99": 0.09
+ },
+ "seam_generator_m": {
+  "mean": 0.001779636717401445,
+  "p99": 0.00592041015625,
+  "max": 0.01020050048828125
+ },
+ "edge_walks": [
+  {
+   "name": "north edge",
+   "from": [
+    -927.0,
+    -2027.0
+   ],
+   "to": [
+    -927.0,
+    -2072.0
+   ],
+   "max_grade": 0.012
+  },
+  {
+   "name": "south edge",
+   "from": [
+    -1606.0,
+    2027.0
+   ],
+   "to": [
+    -1606.0,
+    2072.0
+   ],
+   "max_grade": 0.06
+  },
+  {
+   "name": "west edge",
+   "from": [
+    -2027.0,
+    819.0
+   ],
+   "to": [
+    -2072.0,
+    819.0
+   ],
+   "max_grade": 0.045
+  },
+  {
+   "name": "east edge",
+   "from": [
+    2027.0,
+    625.0
+   ],
+   "to": [
+    2072.0,
+    625.0
+   ],
+   "max_grade": 0.036
+  }
+ ],
+ "summit_rule": {
+  "box_x": [
+   2150,
+   4090
+  ],
+  "box_z": [
+   -4090,
+   -690
+  ],
+  "grid_m": 16,
+  "window_cells": 17,
+  "min_y": 700.0,
+  "expected": [
+   {
+    "x": 3862,
+    "z": -3930,
+    "y": 907.145
+   },
+   {
+    "x": 3590,
+    "z": -3498,
+    "y": 998.455
+   },
+   {
+    "x": 2918,
+    "z": -3194,
+    "y": 776.851
+   },
+   {
+    "x": 3302,
+    "z": -2906,
+    "y": 1109.182
+   },
+   {
+    "x": 3174,
+    "z": -2474,
+    "y": 897.008
+   },
+   {
+    "x": 2774,
+    "z": -1578,
+    "y": 807.772
+   }
+  ]
+ },
+ "south_crest": [
+  {
+   "x": -2600,
+   "z_from": 3300,
+   "z_to": 3800,
+   "z_step": 4,
+   "crest_y": 302.356,
+   "crest_z": 3740
+  },
+  {
+   "x": -1600,
+   "z_from": 3300,
+   "z_to": 3800,
+   "z_step": 4,
+   "crest_y": 327.654,
+   "crest_z": 3772
+  },
+  {
+   "x": -600,
+   "z_from": 3300,
+   "z_to": 3800,
+   "z_step": 4,
+   "crest_y": 335.961,
+   "crest_z": 3488
+  },
+  {
+   "x": 400,
+   "z_from": 3300,
+   "z_to": 3800,
+   "z_step": 4,
+   "crest_y": 333.483,
+   "crest_z": 3620
+  },
+  {
+   "x": 1400,
+   "z_from": 3300,
+   "z_to": 3800,
+   "z_step": 4,
+   "crest_y": 363.597,
+   "crest_z": 3712
+  }
+ ],
+ "flight_targets": [
+  {
+   "name": "high_peak",
+   "x": 3292,
+   "z": -2903,
+   "y": 1103.83984375
+  },
+  {
+   "name": "corner_ne",
+   "x": 4037,
+   "z": -3941,
+   "y": 660.08984375
+  },
+  {
+   "name": "corner_se",
+   "x": 4063,
+   "z": 3940,
+   "y": 289.8907165527344
+  },
+  {
+   "name": "corner_sw",
+   "x": -3934,
+   "z": 3934,
+   "y": 340.23883056640625
+  },
+  {
+   "name": "corner_nw",
+   "x": -4066,
+   "z": -4034,
+   "y": 329.0356140136719
+  }
+ ]
+}

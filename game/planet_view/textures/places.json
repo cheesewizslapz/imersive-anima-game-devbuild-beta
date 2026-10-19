@@ -1,0 +1,1733 @@
+{
+ "about": "Alien Earth places. lat/lon are positions on the ALIEN planet maps (equirectangular, lon -180..180 left to right, lat 90..-90 top to bottom). earth_lat/earth_lon are the real-Earth analogue. uv = (x/width, y/height) works for every map size; pixel_* are integer pixel coords.",
+ "counts": {
+  "settlements": 38,
+  "natural_wonders": 15,
+  "hub": 1
+ },
+ "places": [
+  {
+   "id": "hub",
+   "kind": "hub",
+   "alien_name": "Anima Hub",
+   "earth_analogue": "Manaus / Meeting of the Waters, central Amazon basin, Brazil",
+   "description": "The player's home: a moss-buried futuristic garage in a sunny clearing of the Glowcanopy Jungle, about a kilometre north of the great Lumen River.",
+   "landmark": "The garage's big glowing arched door, the tiki gazebo holotable, and violet cracks where other dimensions leak in.",
+   "region": "region_hub/ (4096 m x 4096 m walkable region centred on the clearing)",
+   "river_flow_direction_deg_from_north": 59.9,
+   "lat": -2.6488,
+   "lon": -60.0044,
+   "uv": [
+    0.333321,
+    0.514716
+   ],
+   "pixel_8192": [
+    2730,
+    2108
+   ],
+   "pixel_4096": [
+    1365,
+    1054
+   ],
+   "pixel_2048": [
+    682,
+    527
+   ],
+   "height_m": 46.0,
+   "biome_id": 17,
+   "biome": "Glowcanopy Jungle",
+   "biome_earth_analogue": "Tropical rainforest",
+   "nearby_biomes": [
+    "Glimmer Marsh",
+    "Lumen Rivers",
+    "Glowcanopy Jungle"
+   ],
+   "map_pixel_biome": "Lumen Rivers"
+  },
+  {
+   "id": "sefarrun",
+   "kind": "settlement",
+   "alien_name": "Sefarrun",
+   "earth_analogue": "Giza / Cairo, Egypt",
+   "earth_lat": 29.98,
+   "earth_lon": 31.13,
+   "description": "Terraced salt-stone city at the river's last great bend before the delta.",
+   "landmark": "The Nine Prism Tombs: crystal pyramids that hum at noon and fold sunlight into rainbows across the dunes.",
+   "lat": 28.9917,
+   "lon": 31.0073,
+   "uv": [
+    0.586131,
+    0.338935
+   ],
+   "pixel_8192": [
+    4801,
+    1388
+   ],
+   "pixel_4096": [
+    2400,
+    694
+   ],
+   "pixel_2048": [
+    1200,
+    347
+   ],
+   "height_m": 131.7,
+   "biome_id": 13,
+   "biome": "Coral Salt Dunes",
+   "biome_earth_analogue": "Hot desert"
+  },
+  {
+   "id": "valcorre",
+   "kind": "settlement",
+   "alien_name": "Valcorre",
+   "earth_analogue": "Rome, Italy",
+   "earth_lat": 41.9,
+   "earth_lon": 12.5,
+   "description": "Hill city of seven domed mounds linked by arched aqueducts that carry glowing water.",
+   "landmark": "The Ringed Colosseum: a stone bowl whose upper arches float a metre apart, held up by violet light.",
+   "lat": 42.0472,
+   "lon": 12.1021,
+   "uv": [
+    0.533617,
+    0.266404
+   ],
+   "pixel_8192": [
+    4371,
+    1091
+   ],
+   "pixel_4096": [
+    2185,
+    545
+   ],
+   "pixel_2048": [
+    1092,
+    272
+   ],
+   "height_m": 29.7,
+   "biome_id": 10,
+   "biome": "Mistcoil Rainwood",
+   "biome_earth_analogue": "Temperate rainforest"
+  },
+  {
+   "id": "theluma",
+   "kind": "settlement",
+   "alien_name": "Theluma",
+   "earth_analogue": "Athens, Greece",
+   "earth_lat": 37.98,
+   "earth_lon": 23.73,
+   "description": "White-stone harbour town of debaters who argue with the tides.",
+   "landmark": "A temple of twelve crystal columns on a rock that slowly turns to face the sun.",
+   "lat": 37.5513,
+   "lon": 23.7964,
+   "uv": [
+    0.566101,
+    0.291382
+   ],
+   "pixel_8192": [
+    4637,
+    1193
+   ],
+   "pixel_4096": [
+    2318,
+    596
+   ],
+   "pixel_2048": [
+    1159,
+    298
+   ],
+   "height_m": 197.8,
+   "biome_id": 12,
+   "biome": "Sagebloom Coast",
+   "biome_earth_analogue": "Mediterranean scrub",
+   "note": "nudged 6 km onto the alien coastline"
+  },
+  {
+   "id": "henvassa",
+   "kind": "settlement",
+   "alien_name": "Henvassa",
+   "earth_analogue": "Stonehenge, England",
+   "earth_lat": 51.18,
+   "earth_lon": -1.83,
+   "description": "Shepherd village on the chalk downs around an ancient ring.",
+   "landmark": "A ring of standing monoliths that drift a hand's breadth above the grass on clear nights.",
+   "lat": 51.577,
+   "lon": -0.9997,
+   "uv": [
+    0.497223,
+    0.213461
+   ],
+   "pixel_8192": [
+    4073,
+    874
+   ],
+   "pixel_4096": [
+    2036,
+    437
+   ],
+   "pixel_2048": [
+    1018,
+    218
+   ],
+   "height_m": 73.5,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "myrrowen",
+   "kind": "settlement",
+   "alien_name": "Myrrowen",
+   "earth_analogue": "London, England",
+   "earth_lat": 51.5,
+   "earth_lon": -0.13,
+   "description": "Foggy river city of tall clock spires and moss-roofed bridges.",
+   "landmark": "The Tidelock Tower: a clock whose two hands are tiny orbiting moons.",
+   "lat": 51.3612,
+   "lon": 0.931,
+   "uv": [
+    0.502586,
+    0.21466
+   ],
+   "pixel_8192": [
+    4117,
+    879
+   ],
+   "pixel_4096": [
+    2058,
+    439
+   ],
+   "pixel_2048": [
+    1029,
+    219
+   ],
+   "height_m": 100.6,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "quillaire",
+   "kind": "settlement",
+   "alien_name": "Quillaire",
+   "earth_analogue": "Paris, France",
+   "earth_lat": 48.86,
+   "earth_lon": 2.35,
+   "description": "Riverside city of lantern boulevards and glasshouse gardens.",
+   "landmark": "A lattice spire of living vines grown into an iron-hard tower, blooming every spring.",
+   "lat": 48.3463,
+   "lon": 3.0692,
+   "uv": [
+    0.508526,
+    0.231409
+   ],
+   "pixel_8192": [
+    4165,
+    947
+   ],
+   "pixel_4096": [
+    2082,
+    473
+   ],
+   "pixel_2048": [
+    1041,
+    236
+   ],
+   "height_m": 133.8,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "bosvarra",
+   "kind": "settlement",
+   "alien_name": "Bosvarra",
+   "earth_analogue": "Istanbul, Turkey",
+   "earth_lat": 41.01,
+   "earth_lon": 28.98,
+   "description": "Twin city straddling the narrow strait between two seas.",
+   "landmark": "The Great Dome, which rings like a bell when the strait winds blow.",
+   "lat": 41.5942,
+   "lon": 29.1138,
+   "uv": [
+    0.580872,
+    0.268921
+   ],
+   "pixel_8192": [
+    4758,
+    1101
+   ],
+   "pixel_4096": [
+    2379,
+    550
+   ],
+   "pixel_2048": [
+    1189,
+    275
+   ],
+   "height_m": 6.5,
+   "biome_id": 12,
+   "biome": "Sagebloom Coast",
+   "biome_earth_analogue": "Mediterranean scrub",
+   "note": "nudged 4 km onto the alien coastline"
+  },
+  {
+   "id": "krasmyr",
+   "kind": "settlement",
+   "alien_name": "Krasmyr",
+   "earth_analogue": "Moscow, Russia",
+   "earth_lat": 55.75,
+   "earth_lon": 37.62,
+   "description": "Fortress city of onion-shaped dwelling domes painted in spiral stripes.",
+   "landmark": "Spiral domes that rotate a quarter turn each season.",
+   "lat": 55.9308,
+   "lon": 37.2945,
+   "uv": [
+    0.603596,
+    0.189274
+   ],
+   "pixel_8192": [
+    4944,
+    775
+   ],
+   "pixel_4096": [
+    2472,
+    387
+   ],
+   "pixel_2048": [
+    1236,
+    193
+   ],
+   "height_m": 190.8,
+   "biome_id": 8,
+   "biome": "Blue Needle Forest",
+   "biome_earth_analogue": "Boreal forest (taiga)"
+  },
+  {
+   "id": "ysvalgr",
+   "kind": "settlement",
+   "alien_name": "Ysvalgr",
+   "earth_analogue": "Reykjavik, Iceland",
+   "earth_lat": 64.15,
+   "earth_lon": -21.94,
+   "description": "Geothermal outpost on black basalt where steam vents sing.",
+   "landmark": "Aurora Wells: open shafts that pull the sky lights down to the ground.",
+   "lat": 64.2195,
+   "lon": -22.6431,
+   "uv": [
+    0.437102,
+    0.143225
+   ],
+   "pixel_8192": [
+    3580,
+    586
+   ],
+   "pixel_4096": [
+    1790,
+    293
+   ],
+   "pixel_2048": [
+    895,
+    146
+   ],
+   "height_m": 619.8,
+   "biome_id": 7,
+   "biome": "Mint Lichen Plains",
+   "biome_earth_analogue": "Tundra"
+  },
+  {
+   "id": "rosk_ethra",
+   "kind": "settlement",
+   "alien_name": "Rosk Ethra",
+   "earth_analogue": "Petra, Jordan",
+   "earth_lat": 30.33,
+   "earth_lon": 35.44,
+   "description": "Rose-rock city carved into the walls of a narrow canyon.",
+   "landmark": "Carved facades that glow from within as the canyon fills with evening light.",
+   "lat": 29.6841,
+   "lon": 35.0801,
+   "uv": [
+    0.597445,
+    0.335089
+   ],
+   "pixel_8192": [
+    4894,
+    1372
+   ],
+   "pixel_4096": [
+    2447,
+    686
+   ],
+   "pixel_2048": [
+    1223,
+    343
+   ],
+   "height_m": 147.0,
+   "biome_id": 13,
+   "biome": "Coral Salt Dunes",
+   "biome_earth_analogue": "Hot desert"
+  },
+  {
+   "id": "ishkaval",
+   "kind": "settlement",
+   "alien_name": "Ishkaval",
+   "earth_analogue": "Babylon, Iraq",
+   "earth_lat": 32.54,
+   "earth_lon": 44.42,
+   "description": "River-plain city of stepped ziggurat gardens between the two great rivers.",
+   "landmark": "Hanging gardens that float on rafts of warm air above the terraces.",
+   "lat": 33.237,
+   "lon": 43.5427,
+   "uv": [
+    0.620952,
+    0.31535
+   ],
+   "pixel_8192": [
+    5086,
+    1291
+   ],
+   "pixel_4096": [
+    2543,
+    645
+   ],
+   "pixel_2048": [
+    1271,
+    322
+   ],
+   "height_m": 314.7,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "persaryn",
+   "kind": "settlement",
+   "alien_name": "Persaryn",
+   "earth_analogue": "Persepolis, Iran",
+   "earth_lat": 29.93,
+   "earth_lon": 52.89,
+   "description": "Highland palace city of tall columned halls.",
+   "landmark": "A hall of a hundred crystal pillars that hold up nothing at all.",
+   "lat": 31.8548,
+   "lon": 52.713,
+   "uv": [
+    0.646425,
+    0.323029
+   ],
+   "pixel_8192": [
+    5295,
+    1323
+   ],
+   "pixel_4096": [
+    2647,
+    661
+   ],
+   "pixel_2048": [
+    1323,
+    330
+   ],
+   "height_m": 1591.4,
+   "biome_id": 14,
+   "biome": "Ashrose Stonewaste",
+   "biome_earth_analogue": "Cold desert"
+  },
+  {
+   "id": "zamareth",
+   "kind": "settlement",
+   "alien_name": "Zamareth",
+   "earth_analogue": "Samarkand, Uzbekistan",
+   "earth_lat": 39.65,
+   "earth_lon": 66.97,
+   "description": "Caravan crossroads of turquoise-tiled domes.",
+   "landmark": "The Blue Courts: three tiled gates that each open onto a different sky.",
+   "lat": 40.1347,
+   "lon": 67.8134,
+   "uv": [
+    0.688371,
+    0.27703
+   ],
+   "pixel_8192": [
+    5639,
+    1134
+   ],
+   "pixel_4096": [
+    2819,
+    567
+   ],
+   "pixel_2048": [
+    1409,
+    283
+   ],
+   "height_m": 381.8,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "ummavel",
+   "kind": "settlement",
+   "alien_name": "Ummavel",
+   "earth_analogue": "Agra (Taj Mahal), India",
+   "earth_lat": 27.17,
+   "earth_lon": 78.04,
+   "description": "Garden city on a slow river with long mirror pools.",
+   "landmark": "A white marble tomb that reflects a different moon in each of its pools.",
+   "lat": 27.8223,
+   "lon": 78.1503,
+   "uv": [
+    0.717084,
+    0.345432
+   ],
+   "pixel_8192": [
+    5874,
+    1414
+   ],
+   "pixel_4096": [
+    2937,
+    707
+   ],
+   "pixel_2048": [
+    1468,
+    353
+   ],
+   "height_m": 122.0,
+   "biome_id": 15,
+   "biome": "Amberstalk Savanna",
+   "biome_earth_analogue": "Savanna"
+  },
+  {
+   "id": "morwhanti",
+   "kind": "settlement",
+   "alien_name": "Morwhanti",
+   "earth_analogue": "Mumbai, India",
+   "earth_lat": 19.08,
+   "earth_lon": 72.88,
+   "description": "Crowded harbour city built on stilts, causeways and reclaimed islands.",
+   "landmark": "The Gateway Arch, whose shadow points to where the monsoon will arrive.",
+   "lat": 19.6186,
+   "lon": 72.8969,
+   "uv": [
+    0.702491,
+    0.391008
+   ],
+   "pixel_8192": [
+    5754,
+    1601
+   ],
+   "pixel_4096": [
+    2877,
+    800
+   ],
+   "pixel_2048": [
+    1438,
+    400
+   ],
+   "height_m": 212.5,
+   "biome_id": 16,
+   "biome": "Rustfrond Thornwood",
+   "biome_earth_analogue": "Tropical dry forest and thorn scrub"
+  },
+  {
+   "id": "lhuvaan",
+   "kind": "settlement",
+   "alien_name": "Lhuvaan",
+   "earth_analogue": "Lhasa, Tibet",
+   "earth_lat": 29.65,
+   "earth_lon": 91.11,
+   "description": "High-plateau monastery city in thin, bright air.",
+   "landmark": "A thousand-room palace climbing a cliff, its windows lit by wind crystals.",
+   "lat": 29.6768,
+   "lon": 91.2957,
+   "uv": [
+    0.753599,
+    0.335129
+   ],
+   "pixel_8192": [
+    6173,
+    1372
+   ],
+   "pixel_4096": [
+    3086,
+    686
+   ],
+   "pixel_2048": [
+    1543,
+    343
+   ],
+   "height_m": 4630.5,
+   "biome_id": 20,
+   "biome": "Slatebloom Highlands",
+   "biome_earth_analogue": "Mountains, montane and alpine zones"
+  },
+  {
+   "id": "jhaolun",
+   "kind": "settlement",
+   "alien_name": "Jhaolun",
+   "earth_analogue": "Beijing / the Great Wall, China",
+   "earth_lat": 39.9,
+   "earth_lon": 116.4,
+   "description": "Walled capital on the northern plain below the mountain passes.",
+   "landmark": "The Serpent Wall: a wall that coils over the mountains and shifts a little each night.",
+   "lat": 39.8082,
+   "lon": 116.3568,
+   "uv": [
+    0.823213,
+    0.278843
+   ],
+   "pixel_8192": [
+    6743,
+    1142
+   ],
+   "pixel_4096": [
+    3371,
+    571
+   ],
+   "pixel_2048": [
+    1685,
+    285
+   ],
+   "height_m": 94.7,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "xiveth",
+   "kind": "settlement",
+   "alien_name": "Xiveth",
+   "earth_analogue": "Shanghai, China",
+   "earth_lat": 31.23,
+   "earth_lon": 121.47,
+   "description": "River-mouth megacity of stacked glowing towers.",
+   "landmark": "Twin towers that lean together into an arch over the delta at dusk.",
+   "lat": 31.3806,
+   "lon": 121.6233,
+   "uv": [
+    0.837842,
+    0.325663
+   ],
+   "pixel_8192": [
+    6863,
+    1333
+   ],
+   "pixel_4096": [
+    3431,
+    666
+   ],
+   "pixel_2048": [
+    1715,
+    333
+   ],
+   "height_m": 34.0,
+   "biome_id": 15,
+   "biome": "Amberstalk Savanna",
+   "biome_earth_analogue": "Savanna"
+  },
+  {
+   "id": "kirevai",
+   "kind": "settlement",
+   "alien_name": "Kirevai",
+   "earth_analogue": "Kyoto, Japan",
+   "earth_lat": 35.01,
+   "earth_lon": 135.77,
+   "description": "Valley city of quiet shrines and red-lacquer gates.",
+   "landmark": "A tunnel of ten thousand gates, each one a step further into tomorrow.",
+   "lat": 34.851,
+   "lon": 135.8296,
+   "uv": [
+    0.877304,
+    0.306384
+   ],
+   "pixel_8192": [
+    7186,
+    1254
+   ],
+   "pixel_4096": [
+    3593,
+    627
+   ],
+   "pixel_2048": [
+    1796,
+    313
+   ],
+   "height_m": 2353.0,
+   "biome_id": 20,
+   "biome": "Slatebloom Highlands",
+   "biome_earth_analogue": "Mountains, montane and alpine zones"
+  },
+  {
+   "id": "tessuroh",
+   "kind": "settlement",
+   "alien_name": "Tessuroh",
+   "earth_analogue": "Tokyo, Japan",
+   "earth_lat": 35.69,
+   "earth_lon": 139.69,
+   "description": "Bay megacity of neon terraces under a sleeping volcano.",
+   "landmark": "Skyways strung between towers like spider silk, glowing teal at night.",
+   "lat": 35.1126,
+   "lon": 139.675,
+   "uv": [
+    0.887986,
+    0.30493
+   ],
+   "pixel_8192": [
+    7274,
+    1248
+   ],
+   "pixel_4096": [
+    3637,
+    624
+   ],
+   "pixel_2048": [
+    1818,
+    312
+   ],
+   "height_m": 386.8,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "varmothe",
+   "kind": "settlement",
+   "alien_name": "Varmothe",
+   "earth_analogue": "Angkor, Cambodia",
+   "earth_lat": 13.41,
+   "earth_lon": 103.87,
+   "description": "Jungle temple city of moats, causeways and carved stone faces.",
+   "landmark": "Stone towers whose carved faces open their eyes at dusk.",
+   "lat": 13.7256,
+   "lon": 103.4613,
+   "uv": [
+    0.787392,
+    0.423747
+   ],
+   "pixel_8192": [
+    6450,
+    1735
+   ],
+   "pixel_4096": [
+    3225,
+    867
+   ],
+   "pixel_2048": [
+    1612,
+    433
+   ],
+   "height_m": 203.0,
+   "biome_id": 17,
+   "biome": "Glowcanopy Jungle",
+   "biome_earth_analogue": "Tropical rainforest"
+  },
+  {
+   "id": "bhorrasu",
+   "kind": "settlement",
+   "alien_name": "Bhorrasu",
+   "earth_analogue": "Borobudur, Java",
+   "earth_lat": -7.61,
+   "earth_lon": 110.2,
+   "description": "Volcanic-plain town around a stepped shrine mountain.",
+   "landmark": "A terraced mound of seventy-two bell shrines that chime in the rain.",
+   "lat": -7.8592,
+   "lon": 110.0446,
+   "uv": [
+    0.80568,
+    0.543662
+   ],
+   "pixel_8192": [
+    6600,
+    2226
+   ],
+   "pixel_4096": [
+    3300,
+    1113
+   ],
+   "pixel_2048": [
+    1650,
+    556
+   ],
+   "height_m": 1711.6,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "wyrrabel",
+   "kind": "settlement",
+   "alien_name": "Wyrrabel",
+   "earth_analogue": "Sydney, Australia",
+   "earth_lat": -33.87,
+   "earth_lon": 151.21,
+   "description": "Harbour city of sail-shaped halls and ferry docks.",
+   "landmark": "Shell halls that open and close like flowers with the tide.",
+   "lat": -33.728,
+   "lon": 151.1938,
+   "uv": [
+    0.919983,
+    0.687378
+   ],
+   "pixel_8192": [
+    7536,
+    2815
+   ],
+   "pixel_4096": [
+    3768,
+    1407
+   ],
+   "pixel_2048": [
+    1884,
+    703
+   ],
+   "height_m": 740.9,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest",
+   "note": "nudged 6 km onto the alien coastline"
+  },
+  {
+   "id": "tumbrakai",
+   "kind": "settlement",
+   "alien_name": "Tumbrakai",
+   "earth_analogue": "Timbuktu, Mali",
+   "earth_lat": 16.77,
+   "earth_lon": -3.0,
+   "description": "Desert-edge library city of mud brick and salt caravans.",
+   "landmark": "Mud towers bristling with wooden spikes that store sunlight and glow all night.",
+   "lat": 16.2832,
+   "lon": -3.8123,
+   "uv": [
+    0.48941,
+    0.409538
+   ],
+   "pixel_8192": [
+    4009,
+    1677
+   ],
+   "pixel_4096": [
+    2004,
+    838
+   ],
+   "pixel_2048": [
+    1002,
+    419
+   ],
+   "height_m": 337.2,
+   "biome_id": 13,
+   "biome": "Coral Salt Dunes",
+   "biome_earth_analogue": "Hot desert"
+  },
+  {
+   "id": "lalumbre",
+   "kind": "settlement",
+   "alien_name": "Lalumbre",
+   "earth_analogue": "Lalibela, Ethiopia",
+   "earth_lat": 12.03,
+   "earth_lon": 39.04,
+   "description": "Highland town of halls cut down into the living rock, beside the Veilrift.",
+   "landmark": "Cross-shaped chambers sunk into the rock, lit violet by the rift below.",
+   "lat": 12.6673,
+   "lon": 38.2457,
+   "uv": [
+    0.606238,
+    0.429626
+   ],
+   "pixel_8192": [
+    4966,
+    1759
+   ],
+   "pixel_4096": [
+    2483,
+    879
+   ],
+   "pixel_2048": [
+    1241,
+    439
+   ],
+   "height_m": 3452.8,
+   "biome_id": 20,
+   "biome": "Slatebloom Highlands",
+   "biome_earth_analogue": "Mountains, montane and alpine zones"
+  },
+  {
+   "id": "zambrovu",
+   "kind": "settlement",
+   "alien_name": "Zambrovu",
+   "earth_analogue": "Great Zimbabwe",
+   "earth_lat": -20.27,
+   "earth_lon": 30.93,
+   "description": "Granite-walled hill city on the high plateau.",
+   "landmark": "Curved dry-stone walls that echo voices from far away.",
+   "lat": -21.1895,
+   "lon": 30.6643,
+   "uv": [
+    0.585179,
+    0.61772
+   ],
+   "pixel_8192": [
+    4793,
+    2530
+   ],
+   "pixel_4096": [
+    2396,
+    1265
+   ],
+   "pixel_2048": [
+    1198,
+    632
+   ],
+   "height_m": 1278.3,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "orrilan",
+   "kind": "settlement",
+   "alien_name": "Orrilan",
+   "earth_analogue": "Cape Town, South Africa",
+   "earth_lat": -33.92,
+   "earth_lon": 18.42,
+   "description": "Port at the stormy southern cape below a flat-topped mountain.",
+   "landmark": "A table mountain whose cloud cloth is woven every morning by sky creatures.",
+   "lat": -34.0481,
+   "lon": 18.8048,
+   "uv": [
+    0.552236,
+    0.689156
+   ],
+   "pixel_8192": [
+    4523,
+    2822
+   ],
+   "pixel_4096": [
+    2261,
+    1411
+   ],
+   "pixel_2048": [
+    1130,
+    705
+   ],
+   "height_m": 61.8,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "lagunel",
+   "kind": "settlement",
+   "alien_name": "Lagunel",
+   "earth_analogue": "Lagos, Nigeria",
+   "earth_lat": 6.52,
+   "earth_lon": 3.38,
+   "description": "Lagoon city of floating markets and stilt quarters.",
+   "landmark": "Market rafts that drift between the islands on a slow daily loop.",
+   "lat": 6.3183,
+   "lon": 3.4668,
+   "uv": [
+    0.50963,
+    0.464898
+   ],
+   "pixel_8192": [
+    4174,
+    1904
+   ],
+   "pixel_4096": [
+    2087,
+    952
+   ],
+   "pixel_2048": [
+    1043,
+    476
+   ],
+   "height_m": 22.6,
+   "biome_id": 17,
+   "biome": "Glowcanopy Jungle",
+   "biome_earth_analogue": "Tropical rainforest"
+  },
+  {
+   "id": "nyvhallis",
+   "kind": "settlement",
+   "alien_name": "Nyvhallis",
+   "earth_analogue": "New York, USA",
+   "earth_lat": 40.71,
+   "earth_lon": -74.01,
+   "description": "Island city of colossal towers at a river mouth.",
+   "landmark": "A giant statue holding a lamp that is a tiny captive star.",
+   "lat": 40.8514,
+   "lon": -74.3656,
+   "uv": [
+    0.293429,
+    0.273048
+   ],
+   "pixel_8192": [
+    2403,
+    1118
+   ],
+   "pixel_4096": [
+    1201,
+    559
+   ],
+   "pixel_2048": [
+    600,
+    279
+   ],
+   "height_m": 354.2,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "kahomund",
+   "kind": "settlement",
+   "alien_name": "Kahomund",
+   "earth_analogue": "Cahokia, USA",
+   "earth_lat": 38.66,
+   "earth_lon": -90.06,
+   "description": "Mound city on the great river's floodplain.",
+   "landmark": "Flat-topped earth mounds that rise a little higher every spring.",
+   "lat": 38.469,
+   "lon": -89.7113,
+   "uv": [
+    0.250802,
+    0.286283
+   ],
+   "pixel_8192": [
+    2054,
+    1172
+   ],
+   "pixel_4096": [
+    1027,
+    586
+   ],
+   "pixel_2048": [
+    513,
+    293
+   ],
+   "height_m": 228.1,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "fenhallow",
+   "kind": "settlement",
+   "alien_name": "Fenhallow",
+   "earth_analogue": "San Francisco, USA",
+   "earth_lat": 37.77,
+   "earth_lon": -122.42,
+   "description": "Foggy hill city on a narrow strait.",
+   "landmark": "A red suspension bridge that floats in the fog with no visible towers.",
+   "lat": 38.802,
+   "lon": -121.3765,
+   "uv": [
+    0.162843,
+    0.284433
+   ],
+   "pixel_8192": [
+    1334,
+    1165
+   ],
+   "pixel_4096": [
+    667,
+    582
+   ],
+   "pixel_2048": [
+    333,
+    291
+   ],
+   "height_m": 48.2,
+   "biome_id": 10,
+   "biome": "Mistcoil Rainwood",
+   "biome_earth_analogue": "Temperate rainforest"
+  },
+  {
+   "id": "tecolhuan",
+   "kind": "settlement",
+   "alien_name": "Tecolhuan",
+   "earth_analogue": "Teotihuacan, Mexico",
+   "earth_lat": 19.69,
+   "earth_lon": -98.84,
+   "description": "Highland valley city along a wide ceremonial avenue.",
+   "landmark": "Twin pyramids of sun and moon that trade places at each equinox.",
+   "lat": 19.8524,
+   "lon": -98.7022,
+   "uv": [
+    0.225827,
+    0.389709
+   ],
+   "pixel_8192": [
+    1849,
+    1596
+   ],
+   "pixel_4096": [
+    924,
+    798
+   ],
+   "pixel_2048": [
+    462,
+    399
+   ],
+   "height_m": 761.7,
+   "biome_id": 16,
+   "biome": "Rustfrond Thornwood",
+   "biome_earth_analogue": "Tropical dry forest and thorn scrub"
+  },
+  {
+   "id": "itzaqel",
+   "kind": "settlement",
+   "alien_name": "Itzaqel",
+   "earth_analogue": "Chichen Itza, Mexico",
+   "earth_lat": 20.68,
+   "earth_lon": -88.57,
+   "description": "Limestone-plain city beside giant sinkhole wells.",
+   "landmark": "A step pyramid whose shadow serpent crawls down the stairs to drink at a glowing cenote.",
+   "lat": 20.5545,
+   "lon": -89.1528,
+   "uv": [
+    0.252353,
+    0.385808
+   ],
+   "pixel_8192": [
+    2067,
+    1580
+   ],
+   "pixel_4096": [
+    1033,
+    790
+   ],
+   "pixel_2048": [
+    516,
+    395
+   ],
+   "height_m": 112.2,
+   "biome_id": 16,
+   "biome": "Rustfrond Thornwood",
+   "biome_earth_analogue": "Tropical dry forest and thorn scrub"
+  },
+  {
+   "id": "machuvel",
+   "kind": "settlement",
+   "alien_name": "Machuvel",
+   "earth_analogue": "Machu Picchu, Peru",
+   "earth_lat": -13.16,
+   "earth_lon": -72.55,
+   "description": "Cloud-forest citadel on a knife-edge ridge.",
+   "landmark": "Terraces that hang in the clouds with no ground visible beneath them.",
+   "lat": -12.9153,
+   "lon": -72.6955,
+   "uv": [
+    0.298068,
+    0.571752
+   ],
+   "pixel_8192": [
+    2441,
+    2341
+   ],
+   "pixel_4096": [
+    1220,
+    1170
+   ],
+   "pixel_2048": [
+    610,
+    585
+   ],
+   "height_m": 1812.2,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "riovanne",
+   "kind": "settlement",
+   "alien_name": "Riovanne",
+   "earth_analogue": "Rio de Janeiro, Brazil",
+   "earth_lat": -22.91,
+   "earth_lon": -43.21,
+   "description": "Bay city between green sugarloaf domes and long beaches.",
+   "landmark": "A giant open-armed figure of living vines on the highest peak.",
+   "lat": -23.4995,
+   "lon": -42.8927,
+   "uv": [
+    0.380854,
+    0.630553
+   ],
+   "pixel_8192": [
+    3119,
+    2582
+   ],
+   "pixel_4096": [
+    1559,
+    1291
+   ],
+   "pixel_2048": [
+    779,
+    645
+   ],
+   "height_m": 903.1,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "platheira",
+   "kind": "settlement",
+   "alien_name": "Platheira",
+   "earth_analogue": "Buenos Aires, Argentina",
+   "earth_lat": -34.6,
+   "earth_lon": -58.38,
+   "description": "Wide-avenue city on a silver estuary.",
+   "landmark": "A white obelisk that rings out the hours across the estuary.",
+   "lat": -33.9917,
+   "lon": -58.9087,
+   "uv": [
+    0.336365,
+    0.688843
+   ],
+   "pixel_8192": [
+    2755,
+    2821
+   ],
+   "pixel_4096": [
+    1377,
+    1410
+   ],
+   "pixel_2048": [
+    688,
+    705
+   ],
+   "height_m": 18.8,
+   "biome_id": 15,
+   "biome": "Amberstalk Savanna",
+   "biome_earth_analogue": "Savanna",
+   "note": "nudged 8 km onto the alien coastline"
+  },
+  {
+   "id": "rapuvai",
+   "kind": "settlement",
+   "alien_name": "Rapuvai",
+   "earth_analogue": "Rapa Nui (Easter Island)",
+   "earth_lat": -27.11,
+   "earth_lon": -109.35,
+   "description": "Lonely island village among giant stone heads.",
+   "landmark": "Stone heads that turn slowly, all night, to watch the horizon.",
+   "lat": -26.7262,
+   "lon": -110.0192,
+   "uv": [
+    0.194391,
+    0.648479
+   ],
+   "pixel_8192": [
+    1592,
+    2656
+   ],
+   "pixel_4096": [
+    796,
+    1328
+   ],
+   "pixel_2048": [
+    398,
+    664
+   ],
+   "height_m": 4.6,
+   "biome_id": 19,
+   "biome": "Stiltroot Tangle",
+   "biome_earth_analogue": "Mangrove coasts"
+  },
+  {
+   "id": "kharavoon",
+   "kind": "settlement",
+   "alien_name": "Kharavoon",
+   "earth_analogue": "Karakorum, Mongolia",
+   "earth_lat": 47.2,
+   "earth_lon": 102.83,
+   "description": "Felt-tent city of the steppe riders.",
+   "landmark": "Domed tents that roll across the steppe on giant wheels when the season turns.",
+   "lat": 47.8689,
+   "lon": 104.1736,
+   "uv": [
+    0.789371,
+    0.234062
+   ],
+   "pixel_8192": [
+    6466,
+    958
+   ],
+   "pixel_4096": [
+    3233,
+    479
+   ],
+   "pixel_2048": [
+    1616,
+    239
+   ],
+   "height_m": 1579.0,
+   "biome_id": 7,
+   "biome": "Mint Lichen Plains",
+   "biome_earth_analogue": "Tundra"
+  },
+  {
+   "id": "hollowmaw",
+   "kind": "natural_wonder",
+   "alien_name": "The Hollowmaw",
+   "earth_analogue": "Grand Canyon, USA",
+   "earth_lat": 36.1,
+   "earth_lon": -112.11,
+   "description": "A mile-deep canyon of banded rock whose stripes light up one after another at night.",
+   "lat": 36.9246,
+   "lon": -111.7951,
+   "uv": [
+    0.189458,
+    0.294864
+   ],
+   "pixel_8192": [
+    1552,
+    1207
+   ],
+   "pixel_4096": [
+    776,
+    603
+   ],
+   "pixel_2048": [
+    388,
+    301
+   ],
+   "height_m": 1768.6,
+   "biome_id": 11,
+   "biome": "Saffron Whisper Steppe",
+   "biome_earth_analogue": "Temperate grassland, steppe, prairie"
+  },
+  {
+   "id": "thunderveil",
+   "kind": "natural_wonder",
+   "alien_name": "Thunderveil",
+   "earth_analogue": "Victoria Falls, Zambezi",
+   "earth_lat": -17.92,
+   "earth_lon": 25.86,
+   "description": "A kilometre-wide waterfall whose spray hangs in the air as drops that never land.",
+   "lat": -18.0671,
+   "lon": 26.1593,
+   "uv": [
+    0.572665,
+    0.600373
+   ],
+   "pixel_8192": [
+    4691,
+    2459
+   ],
+   "pixel_4096": [
+    2345,
+    1229
+   ],
+   "pixel_2048": [
+    1172,
+    614
+   ],
+   "height_m": 987.8,
+   "biome_id": 15,
+   "biome": "Amberstalk Savanna",
+   "biome_earth_analogue": "Savanna"
+  },
+  {
+   "id": "skyspine",
+   "kind": "natural_wonder",
+   "alien_name": "Skyspine",
+   "earth_analogue": "Mount Everest, Himalaya",
+   "earth_lat": 27.99,
+   "earth_lon": 86.92,
+   "description": "The planet's tallest spire: a pearl ice needle that pierces the cloud sea.",
+   "lat": 27.8039,
+   "lon": 87.2678,
+   "uv": [
+    0.742411,
+    0.345534
+   ],
+   "pixel_8192": [
+    6081,
+    1415
+   ],
+   "pixel_4096": [
+    3040,
+    707
+   ],
+   "pixel_2048": [
+    1520,
+    353
+   ],
+   "height_m": 7406.2,
+   "biome_id": 21,
+   "biome": "Pearl Spire Peaks",
+   "biome_earth_analogue": "High peaks and glaciers"
+  },
+  {
+   "id": "hundred_mouths",
+   "kind": "natural_wonder",
+   "alien_name": "The Hundred Mouths",
+   "earth_analogue": "Iguazu Falls",
+   "earth_lat": -25.69,
+   "earth_lon": -54.44,
+   "description": "A horseshoe of hundreds of falls; the central throat glows teal from below.",
+   "lat": -26.203,
+   "lon": -54.9036,
+   "uv": [
+    0.34749,
+    0.645572
+   ],
+   "pixel_8192": [
+    2846,
+    2644
+   ],
+   "pixel_4096": [
+    1423,
+    1322
+   ],
+   "pixel_2048": [
+    711,
+    661
+   ],
+   "height_m": 396.1,
+   "biome_id": 15,
+   "biome": "Amberstalk Savanna",
+   "biome_earth_analogue": "Savanna"
+  },
+  {
+   "id": "pillarsea",
+   "kind": "natural_wonder",
+   "alien_name": "Pillarsea",
+   "earth_analogue": "Ha Long Bay, Vietnam",
+   "earth_lat": 20.9,
+   "earth_lon": 107.1,
+   "description": "Thousands of stone pillars rising from emerald water; some float loose above the waves.",
+   "lat": 20.4053,
+   "lon": 106.648,
+   "uv": [
+    0.796245,
+    0.386637
+   ],
+   "pixel_8192": [
+    6522,
+    1583
+   ],
+   "pixel_4096": [
+    3261,
+    791
+   ],
+   "pixel_2048": [
+    1630,
+    395
+   ],
+   "height_m": -12.4,
+   "biome_id": 3,
+   "biome": "Candyreef Shallows",
+   "biome_earth_analogue": "Tropical coral shallows"
+  },
+  {
+   "id": "frostcrown",
+   "kind": "natural_wonder",
+   "alien_name": "Frostcrown",
+   "earth_analogue": "Kilimanjaro, Tanzania",
+   "earth_lat": -3.07,
+   "earth_lon": 37.35,
+   "description": "A lone volcano wearing a ring of ice that orbits its summit like a halo.",
+   "lat": -2.8831,
+   "lon": 37.4487,
+   "uv": [
+    0.604024,
+    0.516017
+   ],
+   "pixel_8192": [
+    4948,
+    2113
+   ],
+   "pixel_4096": [
+    2474,
+    1056
+   ],
+   "pixel_2048": [
+    1237,
+    528
+   ],
+   "height_m": 4588.1,
+   "biome_id": 20,
+   "biome": "Slatebloom Highlands",
+   "biome_earth_analogue": "Mountains, montane and alpine zones"
+  },
+  {
+   "id": "mirrorcone",
+   "kind": "natural_wonder",
+   "alien_name": "Mirrorcone",
+   "earth_analogue": "Mount Fuji, Japan",
+   "earth_lat": 35.36,
+   "earth_lon": 138.73,
+   "description": "A perfect cone that appears doubled, upright and upside down, in the lakes around it.",
+   "lat": 34.5586,
+   "lon": 138.8504,
+   "uv": [
+    0.885696,
+    0.308008
+   ],
+   "pixel_8192": [
+    7255,
+    1261
+   ],
+   "pixel_4096": [
+    3627,
+    630
+   ],
+   "pixel_2048": [
+    1813,
+    315
+   ],
+   "height_m": 1703.4,
+   "biome_id": 9,
+   "biome": "Lanternleaf Woods",
+   "biome_earth_analogue": "Temperate broadleaf forest"
+  },
+  {
+   "id": "skymirror_flats",
+   "kind": "natural_wonder",
+   "alien_name": "Skymirror Flats",
+   "earth_analogue": "Salar de Uyuni, Bolivia",
+   "earth_lat": -20.13,
+   "earth_lon": -67.49,
+   "description": "A salt flat so smooth it becomes a second sky; walkers seem to float in clouds.",
+   "lat": -20.4207,
+   "lon": -67.8058,
+   "uv": [
+    0.31165,
+    0.613448
+   ],
+   "pixel_8192": [
+    2553,
+    2512
+   ],
+   "pixel_4096": [
+    1276,
+    1256
+   ],
+   "pixel_2048": [
+    638,
+    628
+   ],
+   "height_m": 3953.6,
+   "biome_id": 20,
+   "biome": "Slatebloom Highlands",
+   "biome_earth_analogue": "Mountains, montane and alpine zones"
+  },
+  {
+   "id": "deepglass_lake",
+   "kind": "natural_wonder",
+   "alien_name": "Deepglass Lake",
+   "earth_analogue": "Lake Baikal, Siberia",
+   "earth_lat": 53.5,
+   "earth_lon": 108.1,
+   "description": "The deepest lake, clear for a hundred metres down; winter ice grows into crystal towers.",
+   "lat": 53.3325,
+   "lon": 107.8404,
+   "uv": [
+    0.799557,
+    0.203708
+   ],
+   "pixel_8192": [
+    6549,
+    834
+   ],
+   "pixel_4096": [
+    3274,
+    417
+   ],
+   "pixel_2048": [
+    1637,
+    208
+   ],
+   "height_m": -253.5,
+   "biome_id": 22,
+   "biome": "Mirror Lakes",
+   "biome_earth_analogue": "Lakes"
+  },
+  {
+   "id": "prismatic_cauldron",
+   "kind": "natural_wonder",
+   "alien_name": "Prismatic Cauldron",
+   "earth_analogue": "Yellowstone, USA",
+   "earth_lat": 44.6,
+   "earth_lon": -110.59,
+   "description": "Hot springs in rings of violent colour; geysers fire glowing spheres into the air.",
+   "lat": 45.131,
+   "lon": -110.2836,
+   "uv": [
+    0.193657,
+    0.249272
+   ],
+   "pixel_8192": [
+    1586,
+    1021
+   ],
+   "pixel_4096": [
+    793,
+    510
+   ],
+   "pixel_2048": [
+    396,
+    255
+   ],
+   "height_m": 1784.1,
+   "biome_id": 11,
+   "biome": "Saffron Whisper Steppe",
+   "biome_earth_analogue": "Temperate grassland, steppe, prairie"
+  },
+  {
+   "id": "prism_reef",
+   "kind": "natural_wonder",
+   "alien_name": "Prism Reef",
+   "earth_analogue": "Great Barrier Reef (alien crystal reef)",
+   "earth_lat": -18.3,
+   "earth_lon": 146.8,
+   "description": "Two thousand kilometres of living crystal reef that throws rainbows across the sea.",
+   "lat": -18.9433,
+   "lon": 147.1625,
+   "uv": [
+    0.908785,
+    0.605241
+   ],
+   "pixel_8192": [
+    7444,
+    2479
+   ],
+   "pixel_4096": [
+    3722,
+    1239
+   ],
+   "pixel_2048": [
+    1861,
+    619
+   ],
+   "height_m": -14.6,
+   "biome_id": 3,
+   "biome": "Candyreef Shallows",
+   "biome_earth_analogue": "Tropical coral shallows"
+  },
+  {
+   "id": "skyshoal_drift",
+   "kind": "natural_wonder",
+   "alien_name": "Skyshoal Drift",
+   "earth_analogue": "Angel Falls / tepuis (alien floating islands)",
+   "earth_lat": 5.97,
+   "earth_lon": -62.53,
+   "description": "Floating islands drift above sheer mesas; their waterfalls pour into mist and never reach the ground.",
+   "lat": 5.97,
+   "lon": -62.53,
+   "uv": [
+    0.326306,
+    0.466833
+   ],
+   "pixel_8192": [
+    2673,
+    1912
+   ],
+   "pixel_4096": [
+    1336,
+    956
+   ],
+   "pixel_2048": [
+    668,
+    478
+   ],
+   "height_m": 2143.5,
+   "biome_id": 24,
+   "biome": "Skyshoal Drift",
+   "biome_earth_analogue": "Tepui highlands (alien floating islands above)"
+  },
+  {
+   "id": "halo_atoll",
+   "kind": "natural_wonder",
+   "alien_name": "Halo Atoll",
+   "earth_analogue": "Central Pacific atolls (alien ring archipelago)",
+   "earth_lat": 2.5,
+   "earth_lon": -160.0,
+   "description": "A broken ring of islands 900 km across around a shallow, glowing lagoon.",
+   "lat": 2.5,
+   "lon": -160.0,
+   "uv": [
+    0.055556,
+    0.486111
+   ],
+   "pixel_8192": [
+    455,
+    1991
+   ],
+   "pixel_4096": [
+    227,
+    995
+   ],
+   "pixel_2048": [
+    113,
+    497
+   ],
+   "height_m": -34.0,
+   "biome_id": 27,
+   "biome": "Halo Atoll",
+   "biome_earth_analogue": "Atolls and lagoons (alien ring archipelago)"
+  },
+  {
+   "id": "starwell_eye",
+   "kind": "natural_wonder",
+   "alien_name": "Starwell Eye",
+   "earth_analogue": "Australian outback (alien impact crater)",
+   "earth_lat": -24.3,
+   "earth_lon": 128.2,
+   "description": "A 500 km impact crater holding a violet lake with an island peak at its heart.",
+   "lat": -24.3,
+   "lon": 128.2,
+   "uv": [
+    0.856111,
+    0.635
+   ],
+   "pixel_8192": [
+    7013,
+    2600
+   ],
+   "pixel_4096": [
+    3506,
+    1300
+   ],
+   "pixel_2048": [
+    1753,
+    650
+   ],
+   "height_m": 1291.0,
+   "biome_id": 13,
+   "biome": "Coral Salt Dunes",
+   "biome_earth_analogue": "Hot desert"
+  },
+  {
+   "id": "veilrift",
+   "kind": "natural_wonder",
+   "alien_name": "The Veilrift",
+   "earth_analogue": "Afar / East African Rift (alien violet rift)",
+   "earth_lat": 11.2,
+   "earth_lon": 40.6,
+   "description": "A glowing violet canyon tearing across the continent, where other worlds leak through.",
+   "lat": 11.4848,
+   "lon": 39.4263,
+   "uv": [
+    0.609518,
+    0.436195
+   ],
+   "pixel_8192": [
+    4993,
+    1786
+   ],
+   "pixel_4096": [
+    2496,
+    893
+   ],
+   "pixel_2048": [
+    1248,
+    446
+   ],
+   "height_m": 2263.5,
+   "biome_id": 20,
+   "biome": "Slatebloom Highlands",
+   "biome_earth_analogue": "Mountains, montane and alpine zones"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "DELIVERY_FAMILY",
+    "asset": "OPEN_ASSET_FAMILY",
+    "brief": "Four selected-origin relatives with readable faces, idle/talk/turn/walk clips, subtitles and home markers. Reuse compatible existing race bodies; no need to sculpt 28 unique actors for one chosen origin.",
+    "output": "Editable source, GLB/wrapper scene as appropriate, textures/materials, animation event table, collision/LOD report, in-game capture and measured frame-time result.",
+    "owner": "Existing maker retains current model work; asset manager reserves other files; one build lead integrates.",
+    "status": "build_requirement_not_delivered"
+  },
+  {
+    "id": "DELIVERY_HOME",
+    "asset": "OPEN_ASSET_HOME",
+    "brief": "Maintained kitchen/home facade, garden gate, furniture, pack and keepsake props; collision on floors/roof/stairs, no dark ruined-city styling.",
+    "output": "Editable source, GLB/wrapper scene as appropriate, textures/materials, animation event table, collision/LOD report, in-game capture and measured frame-time result.",
+    "owner": "Existing maker retains current model work; asset manager reserves other files; one build lead integrates.",
+    "status": "build_requirement_not_delivered"
+  },
+  {
+    "id": "DELIVERY_FOREST",
+    "asset": "OPEN_ASSET_FOREST",
+    "brief": "One approved-v02 trail/camp treatment with huge native foliage, dense upper and hanging canopy, sun openings, collision only on traversable obstacles and distant-tree concealment.",
+    "output": "Editable source, GLB/wrapper scene as appropriate, textures/materials, animation event table, collision/LOD report, in-game capture and measured frame-time result.",
+    "owner": "Existing maker retains current model work; asset manager reserves other files; one build lead integrates.",
+    "status": "build_requirement_not_delivered"
+  },
+  {
+    "id": "DELIVERY_CAMP",
+    "asset": "OPEN_ASSET_CAMP",
+    "brief": "Camp hearth, supplied meal/cache, pack, structural shelter, debris warnings and three impacts; shelter roof actually occludes the scene hazard and path stays clear.",
+    "output": "Editable source, GLB/wrapper scene as appropriate, textures/materials, animation event table, collision/LOD report, in-game capture and measured frame-time result.",
+    "owner": "Existing maker retains current model work; asset manager reserves other files; one build lead integrates.",
+    "status": "build_requirement_not_delivered"
+  },
+  {
+    "id": "DELIVERY_DRAGON",
+    "asset": "OPEN_ASSET_DRAGON",
+    "brief": "Use current cyan dragon source and exact mockup. For this opening deliver one readable fly pass, wingbeat, clash recoil and exit; final later boss move set is a separate milestone. Preserve source topology work and avoid dummy root motion through player shelter.",
+    "output": "Editable source, GLB/wrapper scene as appropriate, textures/materials, animation event table, collision/LOD report, in-game capture and measured frame-time result.",
+    "owner": "Existing maker retains current model work; asset manager reserves other files; one build lead integrates.",
+    "status": "build_requirement_not_delivered"
+  },
+  {
+    "id": "DELIVERY_DEMON",
+    "asset": "OPEN_ASSET_DEMON",
+    "brief": "Use current forward-horn mask source. Opening deliver approach/clash recoil and exit plus a readable horn-energy build/release if used by this shot plan; beam attaches to HornBeamOrigin and never becomes an extra player damage source beyond authored debris.",
+    "output": "Editable source, GLB/wrapper scene as appropriate, textures/materials, animation event table, collision/LOD report, in-game capture and measured frame-time result.",
+    "owner": "Existing maker retains current model work; asset manager reserves other files; one build lead integrates.",
+    "status": "build_requirement_not_delivered"
+  },
+  {
+    "id": "DELIVERY_BARTLE",
+    "asset": "OPEN_ASSET_BARTLE",
+    "brief": "Bartle idle/talk/walk, safe recurring native pack animal and damaged wagon. Separate wheel repair pose and animal calm/idle; ground-following wagon collision must not block the public path.",
+    "output": "Editable source, GLB/wrapper scene as appropriate, textures/materials, animation event table, collision/LOD report, in-game capture and measured frame-time result.",
+    "owner": "Existing maker retains current model work; asset manager reserves other files; one build lead integrates.",
+    "status": "build_requirement_not_delivered"
+  },
+  {
+    "id": "DELIVERY_SCAVENGER",
+    "asset": "OPEN_ASSET_SCAVENGER",
+    "brief": "One native Ruvashi body reused for A/B/C with idle, threat/lunge tell, lunge, recovery, hit, retreat and death. One hit event per lunge; warning is readable from gameplay camera.",
+    "output": "Editable source, GLB/wrapper scene as appropriate, textures/materials, animation event table, collision/LOD report, in-game capture and measured frame-time result.",
+    "owner": "Existing maker retains current model work; asset manager reserves other files; one build lead integrates.",
+    "status": "build_requirement_not_delivered"
+  },
+  {
+    "id": "DELIVERY_TOWN",
+    "asset": "OPEN_ASSET_TOWN",
+    "brief": "Ketta, Elda, Dena using compatible bodies, giant local trees, wheel yard, active public bench and warm occupied inn with reachable upstairs bed; no later capital skyline.",
+    "output": "Editable source, GLB/wrapper scene as appropriate, textures/materials, animation event table, collision/LOD report, in-game capture and measured frame-time result.",
+    "owner": "Existing maker retains current model work; asset manager reserves other files; one build lead integrates.",
+    "status": "build_requirement_not_delivered"
+  },
+  {
+    "id": "DELIVERY_GRAVE",
+    "asset": "OPEN_ASSET_GRAVE",
+    "brief": "Three ordinary local memorials with safe spawn marker, rest interaction, clear return path and no implication the living family died.",
+    "output": "Editable source, GLB/wrapper scene as appropriate, textures/materials, animation event table, collision/LOD report, in-game capture and measured frame-time result.",
+    "owner": "Existing maker retains current model work; asset manager reserves other files; one build lead integrates.",
+    "status": "build_requirement_not_delivered"
+  },
+  {
+    "id": "DELIVERY_SOUND",
+    "asset": "OPEN_ASSET_SOUND",
+    "brief": "Required minimum: subtle forest/home/town loops, lunge call, debris warning/impact, dragon/demon calls, wheel and footstep sounds. Subtitle all required dialogue; do not wait for voice recording to play the opening.",
+    "output": "Editable source, GLB/wrapper scene as appropriate, textures/materials, animation event table, collision/LOD report, in-game capture and measured frame-time result.",
+    "owner": "Existing maker retains current model work; asset manager reserves other files; one build lead integrates.",
+    "status": "build_requirement_not_delivered"
+  }
+]

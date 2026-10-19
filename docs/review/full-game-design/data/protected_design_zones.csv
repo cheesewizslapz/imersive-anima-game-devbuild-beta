@@ -1,0 +1,4 @@
+﻿id,shape,x,z,radius,rule,polygon_xz,width
+PROTECT_HOME,circle,0,0,250,Existing keep-free area: no new cave mouths or big features.,,
+PROTECT_ELF,candidate inhabited footprint,-1859,-1220,,Protect surveyed inhabited ground and vertical city volumes and public routes. This asymmetric planning footprint replaces the old city circle; final tree geometry governs the actual policy.,"[[-1229.0, -980.0], [-1549.0, -850.0], [-1819.0, -910.0], [-2069.0, -780.0], [-2349.0, -920.0], [-2429.0, -1170.0], [-2339.0, -1540.0], [-2039.0, -1640.0], [-1719.0, -1530.0], [-1409.0, -1520.0], [-1289.0, -1300.0]]",
+PROTECT_ROUTE,corridor rule,,,,All public route centreline segments retain six metres clear each side; assess entrances individually.,,12

@@ -1,0 +1,311 @@
+[
+  {
+    "id": "DIA_MQ01",
+    "quest": "MQ01",
+    "speaker": "NPC251",
+    "offer": "You wanted to see what the world has to offer. Write when you reach town, and come back with a story.",
+    "completion": "You have seen something enormous. You still need water, shelter and a road. Begin with those.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "The impossible creatures are a personal memory, not identified as Salarn.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle.",
+    "speaker_override": "Selected origin parent at the woodland family homestead; existing origin actor is a binding placeholder, not a replacement for both parents and siblings.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DIA_MQ02",
+    "quest": "MQ02",
+    "speaker": "NPC001",
+    "offer": "You look as though you have had a difficult night. I would offer a ride if the wagon had not formed its own opinion.",
+    "completion": "A fair share for the work. Come into town with me; I know who will pretend not to need another pair of hands.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "Bartle becomes a recurring friend; no automatic chosen-one commission.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DIA_MQ03",
+    "quest": "MQ03",
+    "speaker": "NPC004",
+    "offer": "We are trying to make a gathering happen before the weather makes a decision for us. There is room at the table.",
+    "completion": "You noticed who was missing. I need someone willing to ask a less convenient question about the road.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "The town matters before its workers become an objective.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DIA_MQ04",
+    "quest": "MQ04",
+    "speaker": "NPC003",
+    "offer": "The marks will get you as far as the old work line. Beyond it, look before trusting the report.",
+    "completion": "That was fastened from outside. I will send the rescue support. Do not take another outing while we know where they are.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "An animal does not explain the barricade; the rescue starts only once a route is known.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DIA_MQ05",
+    "quest": "MQ05",
+    "speaker": "NPC007",
+    "offer": "We counted this morning. I would like to give you the same number at the surface.",
+    "completion": "They are all here. Let me see the lamp before we discuss what it means.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "Rescue completed; Iven's abandonment is evidenced; inactive gateway remains inactive.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DIA_MQ06",
+    "quest": "MQ06",
+    "speaker": "NPC004",
+    "offer": "I have ended his contract. Now we need to make the site safe enough that the order means something.",
+    "completion": "Count the workers. Secure the exit. Then, if you must, you may announce that the road is open.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "Iven loses the site; no new divine conspiracy is invented.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DIA_MQ07",
+    "quest": "MQ07",
+    "speaker": "NPC001",
+    "offer": "The first convoy leaves in daylight. You have earned the chance to travel it without something falling on you.",
+    "completion": "This recommendation names work you did. The Guild can decide what to offer; you can decide what comes next.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "The regional arc has its own ending; the job starts at forty, not twenty.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "DIA_MQ08",
+    "quest": "MQ08",
+    "speaker": "NPC014",
+    "offer": "The accounts disagree because they describe different things. Establish what happened and which routes remain unsafe.",
+    "completion": "The outlet explains the surge. Your report does not pretend it explains every mark. That makes it useful.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "Hal's surge has a physical explanation; scale and crossing traces suggest a clash, not identities.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle."
+  },
+  {
+    "id": "DIA_MQ09",
+    "quest": "MQ09",
+    "speaker": "NPC015",
+    "offer": "We have prepared a refuge. The district needs its regulated supply restored, and you should see the place we mean to keep.",
+    "completion": "Stay for the meal. The introduction to Nimra can wait until you have seen why people wanted to come home.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "The enclosure is reliable again; transformed ecology remains transformed.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle.",
+    "detail_reference": "47-Fishfolk-Hidden-Lake-Cities.md"
+  },
+  {
+    "id": "DIA_MQ10",
+    "quest": "MQ10",
+    "speaker": "NPC017",
+    "offer": "You brought observations from people who live downstream. Help us make the channel safe before asking it to tell us more.",
+    "completion": "The record and the witnesses agree: those are Salarn's divided soul. We have a possibility to test, not permission to promise a miracle.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "The identity reveal occurs around sixty; restoration is a testable possibility, not a proven miracle.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle."
+  },
+  {
+    "id": "DIA_MQ11",
+    "quest": "MQ11",
+    "speaker": "NPC002",
+    "offer": "He can call me whatever he likes. He does not get to decide those people have no place in their own street.",
+    "completion": "We have testimony, a hearing and a voice that can answer for itself. Mother has given us the next practical question.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "Human representation gains a concrete foothold; Mother's full combat body remains dormant.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle."
+  },
+  {
+    "id": "DIA_MQ12",
+    "quest": "MQ12",
+    "speaker": "NPC008",
+    "offer": "We will go below with a crew and return with readings. I have heard enough brave accounts without receipts.",
+    "completion": "The engineers have names and departure orders. Their arrival will be your evidence that this promise is different.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "The kill opening and restoration method gain early evidence, not a late artifact.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle."
+  },
+  {
+    "id": "DIA_MQ13",
+    "quest": "MQ13",
+    "speaker": "NPC024",
+    "offer": "We know the origin. We live with the damage. Show us how your plan intends to care about both.",
+    "completion": "Both communities have agreed to a tested approach. We have not agreed to be somebody else's acceptable loss.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "Dragonites and orcs retain agency; neither homeland exists merely to supply a key.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle."
+  },
+  {
+    "id": "DIA_MQ14",
+    "quest": "MQ14",
+    "speaker": "NPC022",
+    "offer": "I can show you the order. I cannot make a council act merely by laying it on a table.",
+    "completion": "Joint custody is recorded, inspectors have access and the immediate seizure has ended. Now we have to keep it true.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "Documents matter because authorities and crews act on them; the whole war does not vanish overnight.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle."
+  },
+  {
+    "id": "DIA_MQ15",
+    "quest": "MQ15",
+    "speaker": "NPC004",
+    "offer": "Put every commitment beside the people who can authorize it. Then choose one operation we can actually finish.",
+    "completion": "The crews arrived. The goods arrived. We can build on that without pretending every old quarrel has ended.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "A provisional operational coalition exists; player choices still matter within it.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle."
+  },
+  {
+    "id": "DIA_MQ16",
+    "quest": "MQ16",
+    "speaker": "NPC018",
+    "offer": "The circuit can support the next test. Mother must choose whether she is ready to make it.",
+    "completion": "She held the route and brought her young back. Record the cost as carefully as the success.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "Mother returns as intelligent combat partner, not an invulnerable solution or a loot dispenser.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle."
+  },
+  {
+    "id": "DIA_MQ17",
+    "quest": "MQ17",
+    "speaker": "NPC024",
+    "offer": "The refuge is ready. The restraints have been tested. I still want you to look at the people before the creature.",
+    "completion": "That was him, for a moment. Keep the soul safe and the displaced chaos away from ordinary water.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "The dragon confrontation is an enormous rescue; no dragon corpse or permanent biological reversal.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle."
+  },
+  {
+    "id": "DIA_MQ18",
+    "quest": "MQ18",
+    "speaker": "NPC026",
+    "offer": "My residents are moving first. Your crews may use the route we have agreed. Keep that promise when the fighting begins.",
+    "completion": "The second half is preserved. Our people are still here. You may take both facts to the council.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "Second soul half is preserved; Gorrum's fighters and residents have meaningful protective roles.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle."
+  },
+  {
+    "id": "DIA_MQ19",
+    "quest": "MQ19",
+    "speaker": "NPC019",
+    "offer": "Check what arrives, test what can fail and decide where we go if it does. Hope is not a substitute for that work.",
+    "completion": "The rehearsal is complete. Every station has an answer to a failure. We can begin without calling it certainty.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "No essential technique is invented while the prison is already collapsing.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle."
+  },
+  {
+    "id": "DIA_MQ20",
+    "quest": "MQ20",
+    "speaker": "NPC019",
+    "offer": "The prison is failing. Stay with the working; I am sending my children to the approach.",
+    "completion": "There is no retreat on this channel. Ashkarath is dead. Salarn is with us. Report the living.",
+    "choices": [
+      "Continue the agreed task",
+      "Ask the journal to recap the known evidence",
+      "Return when ready at a safe pause"
+    ],
+    "essential_truth": "Ashkarath dies, Salarn lives whole, Mother survives with costs, and the world keeps its permanent scars.",
+    "knowledge_gate": "No Salarn split identity before MQ10; after revelation acknowledge rather than re-hide it.",
+    "urgent_rule": "Do not offer unrelated work during an active rescue or escaped-god battle."
+  }
+]

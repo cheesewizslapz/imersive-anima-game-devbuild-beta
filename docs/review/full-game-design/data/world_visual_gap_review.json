@@ -1,0 +1,229 @@
+{
+  "date": "2026-10-18",
+  "findings": [
+    {
+      "id": "ATLAS01",
+      "state": "needs visual review",
+      "title": "Present terrain appearance is not the new art target",
+      "detail": "The current terrain image preserves geography only. Palette, architecture, vegetation, lighting and routines in these dossiers define the proposed visual rebuild. Review representative art before production batches."
+    },
+    {
+      "id": "ATLAS02",
+      "state": "proposed borders",
+      "title": "Regional borders are new planning envelopes",
+      "detail": "Settlement and district extents come from revised design records; broader region envelopes are new terrain-corridor proposals. They are not measured political frontiers, walls or approved travel restrictions. Unclaimed/interstitial terrain remains visible."
+    },
+    {
+      "id": "ATLAS03",
+      "state": "design resolved",
+      "title": "Foreign Quarter remote approach is explicit",
+      "detail": "D07 remains the southern surface approach. After MQ11 permission, supervised freight transit reaches the R06 public platform and optional D16 spur. Return is free; later Mother access remains gated. See geography_resolution.json; exact transit staging is a build task."
+    },
+    {
+      "id": "ATLAS04",
+      "state": "production gate",
+      "title": "Scene recovery contracts supplied; staging still needs the game",
+      "detail": "All 113 quests now have offer, active, interruption, mixed-party, pending reward, return and postwar contracts. Existing authored lines remain; neutral topic-menu fallback avoids invented lore. Bespoke performance, camera fit and exact spawn transforms require production and gameplay evidence."
+    },
+    {
+      "id": "ATLAS05",
+      "state": "construction gate",
+      "title": "Installed terrain fitting is recorded; final structures and navigation remain build gates",
+      "detail": "The terrain review supplies measured ground, lake-city floors, resource replacements and opening corridors from installed geometry resources. Bridges, stairs, lifts, tree attachments, interior meshes, door clearance and safe actor navigation still need construction and engine checks. See Terrain-Fit-Review.html and chapter 58."
+    },
+    {
+      "id": "ATLAS06",
+      "state": "preserved player mystery",
+      "title": "This author map intentionally exposes the whole campaign",
+      "detail": "Underwater cities, all islands and later revelations are visible here for Tyler’s review. The player map must retain discovery flags and the deferred World Tree reveal."
+    },
+    {
+      "id": "ATLAS07",
+      "state": "scope held",
+      "title": "Full-game design view; implementation still starts in sections",
+      "detail": "This atlas does not launch makers or begin adventure/map implementation. Existing creature production remains separate. After Tyler’s review and go-ahead, build the opening beta first and improve later scenes through playtests."
+    },
+    {
+      "id": "ATLAS08",
+      "state": "reference limit",
+      "title": "Book research uses accessible passages and verified descriptions",
+      "detail": "The Hobbit publisher excerpt, selected Edda passages and Martin’s official sample were consulted. The full Marvel visual dictionary and every referenced novel were not read. Source entries label this explicitly."
+    }
+  ],
+  "preserved_gap_ledger": [
+    {
+      "id": "GAP01",
+      "problem": "First and second underwater cities were on the wrong candidate sites",
+      "status": "closed_design",
+      "resolution": "Screenshot-selected northern lake and southern lake below western hold; stages and site bindings now point to the revised hubs.",
+      "reference": "47-Fishfolk-Hidden-Lake-Cities.md",
+      "owner_role": "ROLE_REVIEW",
+      "evidence_status": "Design inspected; gameplay not executed"
+    },
+    {
+      "id": "GAP02",
+      "problem": "Tiny ring template across all towns",
+      "status": "closed_design",
+      "resolution": "Twelve distinct street/district plans replace the template. Exact ridge, shore and terrain fit remains a measured blockout task. Chapter 50 further replaces the western lake-side hold with the screenshot-selected mountain homeland; safe housing and public bypasses exclude the dragon reserve.",
+      "reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+      "owner_role": "ROLE_LEAD",
+      "evidence_status": "Design inspected; gameplay not executed"
+    },
+    {
+      "id": "GAP03",
+      "problem": "Underwater city secret, knowledge and return route not explicit",
+      "status": "closed_design",
+      "resolution": "Personal discovery flags, invitation/skip/retry rules, public dry access, regional knowledge gates and postwar return specified.",
+      "reference": "47-Fishfolk-Hidden-Lake-Cities.md",
+      "owner_role": "ROLE_REVIEW",
+      "evidence_status": "Design inspected; gameplay not executed"
+    },
+    {
+      "id": "GAP04",
+      "problem": "Opening inn used an old local position",
+      "status": "closed_design",
+      "resolution": "Opening inn root is derived from the revised Dena service-building record rather than the superseded ring offset.",
+      "reference": "44-Opening-Adventure-Build-Handoff.md",
+      "owner_role": "ROLE_LEAD",
+      "evidence_status": "Design inspected; gameplay not executed"
+    },
+    {
+      "id": "GAP05",
+      "problem": "Concurrent makers could overwrite shared files or duplicate current dragon work",
+      "status": "closed_design",
+      "resolution": "Role ownership, isolated staging, reservation and single integration writer specified; current asset owner retains work until intake.",
+      "reference": "48-Build-Orchestration-and-Asset-Management.md",
+      "owner_role": "ROLE_ASSETS",
+      "evidence_status": "Design inspected; gameplay not executed"
+    },
+    {
+      "id": "GAP06",
+      "problem": "Existing HUD data execution, real inventory definitions and quest saves",
+      "status": "implementation_gate",
+      "resolution": "Explicit source-inspected adapters and opening acceptance cases already exist; execute and prove them in the first playable.",
+      "reference": "44-Opening-Adventure-Build-Handoff.md",
+      "owner_role": "ROLE_LEAD",
+      "evidence_status": "Design inspected; gameplay not executed",
+      "opening_design_status": "closed; chapter 55 supplies actionable contracts",
+      "opening_runtime_status": "unrun; implementation/production/terrain checks remain"
+    },
+    {
+      "id": "GAP07",
+      "problem": "Every rare dialogue/party interruption is not fully scripted",
+      "status": "closed_design",
+      "resolution": "All 113 quests have explicit seven-state recovery and presentation contracts. Existing spoken lines remain; neutral topic menus handle incidental unvoiced states. Bespoke performance/localization is production polish.",
+      "reference": "57-Consolidated-World-and-Production-Design.md",
+      "owner_role": "ROLE_REVIEW",
+      "evidence_status": "Design inspected; gameplay not executed",
+      "opening_design_status": "closed; chapter 55 supplies actionable contracts",
+      "opening_runtime_status": "unrun; implementation/production/terrain checks remain"
+    },
+    {
+      "id": "GAP08",
+      "problem": "Exact attack, camera, spawn and animation staging",
+      "status": "blockout_gate",
+      "resolution": "Use existing attack timelines and scene contracts; prove each encounter at gameplay camera distance before choreography polish.",
+      "reference": "30-Cinematic-Blocking-and-Playable-Scenes.md",
+      "owner_role": "ROLE_LEAD",
+      "evidence_status": "Design inspected; gameplay not executed",
+      "opening_design_status": "closed; chapter 55 supplies actionable contracts",
+      "opening_runtime_status": "unrun; implementation/production/terrain checks remain"
+    },
+    {
+      "id": "GAP09",
+      "problem": "Models, animation, materials, sound and visual approval",
+      "status": "production_gate",
+      "resolution": "Requirements are cataloged but not accepted source assets. Prove representative deliveries before batches; track every file and runtime evidence.",
+      "reference": "48-Build-Orchestration-and-Asset-Management.md",
+      "owner_role": "ROLE_ASSETS",
+      "evidence_status": "Design inspected; gameplay not executed",
+      "opening_design_status": "closed; chapter 55 supplies actionable contracts",
+      "opening_runtime_status": "unrun; implementation/production/terrain checks remain"
+    },
+    {
+      "id": "GAP10",
+      "problem": "Solo balance, economy pace, class viability and hardware performance",
+      "status": "playtest_gate",
+      "resolution": "Numbers remain starting values. Record clear times, deaths, resource use, income/spend, FPS/frame-time and regression evidence; adjust in one revision queue.",
+      "reference": "12-Engineering-and-Playtest-Acceptance.md",
+      "owner_role": "ROLE_QA",
+      "evidence_status": "Design inspected; gameplay not executed"
+    },
+    {
+      "id": "GAP11",
+      "problem": "Terrain coverage mistaken for finished world placement",
+      "status": "blockout_gate",
+      "resolution": "Every planning cell has a role, but final paths, doors, water/depth and sightlines need actual survey. Empty breathing space is intentional where habitat/travel warrants it.",
+      "reference": "05-World-and-Map-Placement.md",
+      "owner_role": "ROLE_LEAD",
+      "evidence_status": "Design inspected; gameplay not executed",
+      "opening_design_status": "closed; chapter 55 supplies actionable contracts",
+      "opening_runtime_status": "unrun; implementation/production/terrain checks remain"
+    },
+    {
+      "id": "GAP12",
+      "problem": "Scope and completion claims drifted",
+      "status": "closed_design",
+      "resolution": "Design-reviewed, source-delivered, integrated, runtime-tested and player-accepted are separate states. Never promote a generated catalog to a beta claim.",
+      "reference": "49-Design-Readiness-and-Gap-Ledger.md",
+      "owner_role": "ROLE_REVIEW",
+      "evidence_status": "Design inspected; gameplay not executed"
+    }
+  ],
+  "runtime_tests": "Not performed or reset by this authoring review",
+  "source_counts": {
+    "regions": 11,
+    "settlements": 12,
+    "settlement_extents": 12,
+    "settlement_districts": 47,
+    "settlement_blocks": 104,
+    "settlement_streets": 34,
+    "placements": 54,
+    "islands": 31,
+    "island_connections": 30,
+    "existing_roads": 35,
+    "campaign_routes": 16,
+    "dungeons": 16,
+    "dungeon_rooms": 64,
+    "dungeon_room_connections": 52,
+    "wilderness_bosses": 10,
+    "creatures": 25,
+    "npcs": 108,
+    "main_quests": 20,
+    "main_quest_stages": 120,
+    "side_quests": 93,
+    "quest_placement_bindings": 213,
+    "quest_interactables": 39,
+    "surface_coverage": 64,
+    "resource_patches": 742,
+    "habitat_plan": 137,
+    "gravesite_candidates": 27,
+    "opening_build_sites": 7,
+    "opening_local_blocking": 30,
+    "opening_build_beats": 17,
+    "opening_build_dialogue": 43,
+    "flight_training_landings": 3,
+    "flight_training_routes": 3,
+    "underwater_cities": 2,
+    "native_resource_names": 300,
+    "native_creature_names": 25,
+    "classes": 7,
+    "skills": 17,
+    "items": 1145,
+    "recipes": 968,
+    "class_abilities": 168,
+    "vendors": 34,
+    "mounts": 8,
+    "companions": 9,
+    "factions": 7,
+    "design_gap_ledger": 12,
+    "riding_quests": 5,
+    "riding_quest_stages": 19,
+    "lake_city_missions": 3,
+    "special_discoveries": 3,
+    "local_contracts": 12,
+    "agility_routes": 10,
+    "opening_grave_candidates": 3,
+    "protected_design_zones": 3
+  }
+}

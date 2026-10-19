@@ -1,0 +1,166 @@
+{
+ "note": "Drop tables (charscreen, Oct 12, 2026). Each kind: items = [[item id, chance 0-1], ...], each rolled once per defeat. Chances live here so they are easy to tune. Nothing drops inside the home safe zone, except the sparring targets. Skills helper (Oct 12): a table per monster kind (monster_<kind>) and per sparring target type (sparring_<type>), matching what each is: scaly beasts drop scales, crystal things crystals, the dummy splinters; the shared tables stay as the fallback. Bosses come later with the dungeon (data/inventory/boss_loot.json has the test table).",
+ "safe_zone": {
+  "region": "hub",
+  "centre": [
+   0.0,
+   0.0,
+   26.0
+  ],
+  "radius_m": 160.0,
+  "note": "the clearing keep-out of data/life/ambient_budget.json"
+ },
+ "pickup_life_s": 120.0,
+ "pickup_radius_m": 1.4,
+ "kinds": {
+  "ambient_monster": {
+   "items": [
+    [
+     "crystal_shard_violet",
+     0.5
+    ],
+    [
+     "scale_ember",
+     0.4
+    ],
+    [
+     "scale_glimmer",
+     0.3
+    ],
+    [
+     "trinket_bead",
+     0.15
+    ]
+   ]
+  },
+  "sparring": {
+   "items": [
+    [
+     "crystal_shard_teal",
+     0.6
+    ],
+    [
+     "feather_sky",
+     0.35
+    ],
+    [
+     "trinket_cog",
+     0.2
+    ]
+   ],
+   "safe_zone_ok": true
+  },
+  "default": {
+   "items": [
+    [
+     "crystal_shard_amber",
+     0.4
+    ],
+    [
+     "feather_dusk",
+     0.25
+    ],
+    [
+     "trinket_shell",
+     0.1
+    ]
+   ]
+  },
+  "monster_shardfang": {
+   "items": [
+    [
+     "scale",
+     0.7
+    ],
+    [
+     "crystal",
+     0.4
+    ],
+    [
+     "crystal_shard_violet",
+     0.3
+    ],
+    [
+     "moon_charm",
+     0.04
+    ]
+   ],
+   "note": "a scaly, crystal-spined runner: scales and shards"
+  },
+  "monster_bramblejaw": {
+   "items": [
+    [
+     "scale",
+     0.8
+    ],
+    [
+     "scale_ember",
+     0.4
+    ],
+    [
+     "herbs",
+     0.35
+    ],
+    [
+     "pouch",
+     0.05
+    ]
+   ],
+   "note": "a thorny horned beast: thick scales and the brambles it grows"
+  },
+  "sparring_dummy": {
+   "items": [
+    [
+     "logs",
+     0.5
+    ],
+    [
+     "feather",
+     0.25
+    ],
+    [
+     "scroll",
+     0.05
+    ]
+   ],
+   "safe_zone_ok": true,
+   "note": "a straw-and-wood dummy: splinters and stuffing"
+  },
+  "sparring_construct": {
+   "items": [
+    [
+     "crystal",
+     0.6
+    ],
+    [
+     "crystal_shard_teal",
+     0.5
+    ],
+    [
+     "key",
+     0.04
+    ]
+   ],
+   "safe_zone_ok": true,
+   "note": "a crystal construct: crystals"
+  },
+  "sparring_brawler": {
+   "items": [
+    [
+     "scale",
+     0.5
+    ],
+    [
+     "feather",
+     0.4
+    ],
+    [
+     "compass",
+     0.04
+    ]
+   ],
+   "safe_zone_ok": true,
+   "note": "wild brawlers (crystalhorns and frill runners): scales and feathers"
+  }
+ }
+}

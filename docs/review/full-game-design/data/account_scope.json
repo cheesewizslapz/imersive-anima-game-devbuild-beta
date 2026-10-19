@@ -1,0 +1,33 @@
+[
+  {
+    "id": "ACCOUNT_COLLECTION",
+    "shared": [
+      "mount ownership",
+      "appearance unlocks",
+      "photos",
+      "collectible record copies"
+    ],
+    "personal": [
+      "overall class level and XP",
+      "class tree",
+      "all seventeen skill levels",
+      "quest completion",
+      "relationships",
+      "faction reputation",
+      "riding/flight licenses"
+    ],
+    "rule": "An account-owned mount does not bypass a new character's license or level."
+  },
+  {
+    "id": "ACCOUNT_OWNERSHIP",
+    "shared": [
+      "account recovery identity"
+    ],
+    "personal": [
+      "inventory item instances",
+      "house ownership grants",
+      "companion partnerships"
+    ],
+    "rule": "Transfers are explicit server transactions; no duplication through an account collection."
+  }
+]

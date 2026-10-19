@@ -1,0 +1,15 @@
+# Status (2026-10-19)
+
+## Builds
+- game v4.3 (`game/`): canonical main game; last change 2026-10-17, pass 22, about 70% visual completion, 166 checks passing.
+- pilot (`pilot/`): checkpoint 26. Verified: 41 resource/equipment cases, 130 approaches swept (worst 0.0683 m), strike contact under 3 cm in two captured encounters, 17-target walk, 17–19 ms GPU frame time.
+  Not accepted yet: art, listening, animation. Next: wrist/finger grip and arcs, ore audio, the rod.
+- sim (`sim/`, herds-wip): land and animals run (`--nature-only`); people model is being rebuilt (memory, body, action) with no production mind yet. 142 tests pass, 1 skipped.
+  Open realism issue: seed 1 killed 586k animals in 5 years.
+- design (`docs/review/full-game-design/`): chapters 00–60, 1,145 items, 968 recipes, 20 main and 93 side quests, 16 dungeons. Paper only.
+
+## Not in this repo yet (Phase 2)
+Heavy assets (~535 MB), world data (~550 MB), pilot models/evidence/.blend files. Large-file storage decision pending.
+
+## Log
+- 2026-10-19: repo created; Phase 1 upload (code, data, design docs, sim).

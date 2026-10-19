@@ -1,0 +1,19 @@
+{
+ "about": "Layout B (hud-build, Oct 14, 2026): Tyler's ornate gold HUD mockup, from its text description (images not attached yet). Each module: type (which widget), anchor (one of 9 screen points), offset [x, y] in 1920x1080 pixels from that point, scale, visible, options. A player's moved copy is saved to user://layouts/layout_b.json; this file is the default that Reset goes back to.",
+ "version": 1,
+ "name": "Layout B",
+ "tooltip_mode": "anchored",
+ "modules": {
+  "player_frame":  {"type": "unit_frame", "anchor": "top_left", "offset": [24, 24], "scale": 1.0, "visible": true, "options": {"unit": "player"}},
+  "target_frame":  {"type": "unit_frame", "anchor": "top_left", "offset": [352, 24], "scale": 1.0, "visible": true, "options": {"unit": "target", "mirrored": true}},
+  "minimap":       {"type": "minimap", "anchor": "top_right", "offset": [-24, 20], "scale": 1.0, "visible": true, "options": {}},
+  "quest_tracker": {"type": "quest_tracker", "anchor": "top_right", "offset": [-24, 292], "scale": 1.0, "visible": true, "options": {}},
+  "chat":          {"type": "chat", "anchor": "bottom_left", "offset": [24, -40], "scale": 1.0, "visible": true, "options": {}},
+  "action_bar_1":  {"type": "action_bar", "anchor": "bottom_center", "offset": [0, -30], "scale": 1.0, "visible": true, "options": {"bar": "main", "slots": 12, "keys": "main"}},
+  "cast_bar":      {"type": "cast_bar", "anchor": "bottom_center", "offset": [0, -132], "scale": 1.0, "visible": true, "options": {"unit": "player"}},
+  "xp_bar":        {"type": "xp_bar", "anchor": "bottom_center", "offset": [0, -4], "scale": 1.0, "visible": true, "options": {"full_width": true}},
+  "micro_menu":    {"type": "micro_menu", "anchor": "bottom_right", "offset": [-24, -30], "scale": 1.0, "visible": true, "options": {"buttons": "windows"}},
+  "tooltip":       {"type": "tooltip_spot", "anchor": "bottom_right", "offset": [-24, -100], "scale": 1.0, "visible": true, "options": {}},
+  "error_text":    {"type": "error_text", "anchor": "top_center", "offset": [0, 190], "scale": 1.0, "visible": true, "options": {}}
+ }
+}

@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/regions/region_shell.tscn" id="1_shell"]
+[ext_resource type="Script" path="res://scripts/nile/nile_main.gd" id="2_main"]
+[ext_resource type="Environment" path="res://world_data_nile/nile_environment.tres" id="3_env"]
+[ext_resource type="PackedScene" path="res://world_data_nile/region_nile.tscn" id="4_region"]
+[ext_resource type="PackedScene" path="res://scenes/regions/sefarrun_world.scn" id="5_world"]
+
+[node name="NileMain" instance=ExtResource("1_shell")]
+script = ExtResource("2_main")
+region_id = "nile"
+sun_yaw_offset_deg = -125.0
+metadata/region_id = "nile"
+metadata/about = "Region 2, Sefarrun on the Lumen River (nile assembly, Oct 11, 2026): the region shell + terrain and water (world_data_nile/region_nile.tscn) + the assembled world (scenes/regions/sefarrun_world.scn, made by tools/build_nile.gd). Written by tools/build_nile.gd."
+
+[node name="WorldEnvironment" parent="Sky"]
+environment = ExtResource("3_env")
+
+[node name="Sun" parent="Sky/SunPivot"]
+light_color = Color(1, 0.96, 0.9, 1)
+directional_shadow_split_1 = 0.07
+directional_shadow_split_2 = 0.2
+directional_shadow_split_3 = 0.45
+directional_shadow_max_distance = 180.0
+
+[node name="DayNight" parent="Sky"]
+day_sun_color = Color(1, 0.96, 0.9, 1)
+day_sun_pitch = -38.0
+
+[node name="NileRegion" parent="World" instance=ExtResource("4_region")]
+
+[node name="Sefarrun" parent="World" instance=ExtResource("5_world")]

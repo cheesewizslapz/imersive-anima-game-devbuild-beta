@@ -1,0 +1,1690 @@
+{
+ "about": "Hub placements in Godot coordinates (x, y, z), rot_y in degrees. Made by tools/make_placements.py.",
+ "building": [
+  {
+   "file": "res://assets/hub/hub_shell.glb",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0
+  },
+  {
+   "file": "res://assets/hub/hub_floor.glb",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0
+  },
+  {
+   "file": "res://assets/hub/hub_loft.glb",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0
+  },
+  {
+   "file": "res://assets/hub/hub_stairs.glb",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0
+  },
+  {
+   "file": "res://assets/hub/hub_door.glb",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0
+  },
+  {
+   "file": "res://assets/hub/hub_mound.glb",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0
+  },
+  {
+   "file": "res://assets/hub/hub_details.glb",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0
+  }
+ ],
+ "stations": [
+  {
+   "file": "res://assets/stations/gazebo_holotable.glb",
+   "pos": [
+    -16.0,
+    0.0,
+    38.0
+   ],
+   "rot_y": 126.87,
+   "area": "",
+   "note": "gazebo v2 (Oct 12): octagonal, 13 m across, front stair faces the clearing centre",
+   "collision": "trimesh"
+  },
+  {
+   "file": "res://assets/stations/station_bot_dock.glb",
+   "pos": [
+    -8.04,
+    0.0,
+    -11.48
+   ],
+   "rot_y": 0,
+   "area": "",
+   "note": "",
+   "collision": "trimesh"
+  },
+  {
+   "file": "res://assets/stations/station_card.glb",
+   "pos": [
+    7,
+    0,
+    -3.5
+   ],
+   "rot_y": 0,
+   "area": "",
+   "note": "",
+   "collision": "trimesh"
+  },
+  {
+   "file": "res://assets/stations/station_gear_rack.glb",
+   "pos": [
+    -13.58,
+    0.0,
+    -1.0
+   ],
+   "rot_y": 90,
+   "area": "",
+   "note": "",
+   "collision": "trimesh"
+  },
+  {
+   "file": "res://assets/stations/station_progress_rail.glb",
+   "pos": [
+    1.0306,
+    0.0,
+    0.0
+   ],
+   "rot_y": 0,
+   "area": "",
+   "note": "squeezed 0.915 in X so the stair exit at x -11.9..-10.1 stays open",
+   "collision": "none",
+   "scale": [
+    0.915,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "res://assets/stations/station_quest_board.glb",
+   "pos": [
+    -13.83,
+    0.0,
+    8.0
+   ],
+   "rot_y": 90,
+   "area": "",
+   "note": "",
+   "collision": "trimesh"
+  },
+  {
+   "file": "res://assets/stations/station_skill_tree.glb",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot_y": 0,
+   "area": "",
+   "note": "",
+   "collision": "trimesh"
+  },
+  {
+   "file": "res://assets/stations/station_terminal.glb",
+   "pos": [
+    0,
+    -0.9,
+    1
+   ],
+   "rot_y": 0,
+   "area": "",
+   "note": "",
+   "collision": "trimesh"
+  },
+  {
+   "file": "res://assets/stations/station_trophy_shelf.glb",
+   "pos": [
+    8.5,
+    4.0,
+    -12.72
+   ],
+   "rot_y": 0,
+   "area": "",
+   "note": "",
+   "collision": "trimesh"
+  },
+  {
+   "file": "res://assets/stations/station_workbench.glb",
+   "pos": [
+    8.13,
+    0.0,
+    -11.64
+   ],
+   "rot_y": 0,
+   "area": "",
+   "note": "",
+   "collision": "trimesh"
+  }
+ ],
+ "props": [
+  {
+   "file": "res://assets/props/prop_alien_instrument.glb",
+   "pos": [
+    -7.05,
+    4.0,
+    -12.25
+   ],
+   "rot_y": -10,
+   "area": "lounge",
+   "note": "on its stand by the couch's right end",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_barrel.glb",
+   "pos": [
+    0.1,
+    0.0,
+    -12.35
+   ],
+   "rot_y": 0,
+   "area": "storage",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_barrel.glb",
+   "pos": [
+    0.8,
+    0.0,
+    -12.25
+   ],
+   "rot_y": 40,
+   "area": "storage",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_barrel.glb",
+   "pos": [
+    12.3,
+    0.0,
+    -10.4
+   ],
+   "rot_y": 0,
+   "area": "workbench",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_beanbag.glb",
+   "pos": [
+    -6.45,
+    4.0,
+    -10.55
+   ],
+   "rot_y": -70,
+   "area": "lounge",
+   "note": "turned toward the table",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_blanket.glb",
+   "pos": [
+    -9.61,
+    4.0,
+    -11.95
+   ],
+   "rot_y": 0,
+   "area": "lounge",
+   "note": "draped over the couch's left arm",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_bookshelf.glb",
+   "pos": [
+    -6.1,
+    4.0,
+    -12.3
+   ],
+   "rot_y": 0,
+   "area": "lounge",
+   "note": "back against the wall",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_box_closed.glb",
+   "pos": [
+    -1.55,
+    1.4,
+    -12.35
+   ],
+   "rot_y": 20,
+   "area": "storage",
+   "note": "on the wood crate stack",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_box_closed.glb",
+   "pos": [
+    4.4,
+    0.0,
+    -11.3
+   ],
+   "rot_y": -15,
+   "area": "workbench",
+   "note": "",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_box_closed.glb",
+   "pos": [
+    12.4,
+    0.7,
+    -8.9
+   ],
+   "rot_y": 5,
+   "area": "workbench",
+   "note": "on the crate",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_box_open.glb",
+   "pos": [
+    -0.6,
+    0.0,
+    -11.3
+   ],
+   "rot_y": 20,
+   "area": "storage",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_box_open.glb",
+   "pos": [
+    -12.85,
+    0.0,
+    -4.65
+   ],
+   "rot_y": 80,
+   "area": "left_wall",
+   "note": "past the gear rack's end",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_cable_spool.glb",
+   "pos": [
+    2.0,
+    0.0,
+    -11.8
+   ],
+   "rot_y": 80,
+   "area": "storage",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_cans_bottles.glb",
+   "pos": [
+    -7.3,
+    4.0,
+    -11.05
+   ],
+   "rot_y": 30,
+   "area": "lounge",
+   "note": "",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_cans_bottles.glb",
+   "pos": [
+    -2.5,
+    -0.9,
+    -0.9
+   ],
+   "rot_y": -40,
+   "area": "pit",
+   "note": "on the pit floor by the console",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_cans_bottles.glb",
+   "pos": [
+    6.4,
+    0.0,
+    -11.0
+   ],
+   "rot_y": 0,
+   "area": "workbench",
+   "note": "",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_couch.glb",
+   "pos": [
+    -8.6,
+    4.0,
+    -11.95
+   ],
+   "rot_y": 0,
+   "area": "lounge",
+   "note": "back to the loft back wall, facing the room",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_crate_metal.glb",
+   "pos": [
+    -3.0,
+    0.0,
+    -12.15
+   ],
+   "rot_y": 0,
+   "area": "storage",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_crate_metal.glb",
+   "pos": [
+    -3.0,
+    0.822,
+    -12.15
+   ],
+   "rot_y": 7,
+   "area": "storage",
+   "note": "stacked",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_crate_wood.glb",
+   "pos": [
+    -8.6,
+    4.0,
+    -8.55
+   ],
+   "rot_y": 4,
+   "area": "lounge",
+   "note": "TV stand facing the couch",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_crate_wood.glb",
+   "pos": [
+    -1.6,
+    0.0,
+    -12.4
+   ],
+   "rot_y": 12,
+   "area": "storage",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_crate_wood.glb",
+   "pos": [
+    -1.6,
+    0.7,
+    -12.4
+   ],
+   "rot_y": -6,
+   "area": "storage",
+   "note": "stacked",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_crate_wood.glb",
+   "pos": [
+    -12.95,
+    0.0,
+    10.85
+   ],
+   "rot_y": 10,
+   "area": "left_wall",
+   "note": "past the quest board's end",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_crate_wood.glb",
+   "pos": [
+    12.2,
+    0.0,
+    -9.0
+   ],
+   "rot_y": -8,
+   "area": "workbench",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_cushion_round.glb",
+   "pos": [
+    -9.95,
+    4.015,
+    -9.75
+   ],
+   "rot_y": 0,
+   "area": "lounge",
+   "note": "on the rug corner, a floor seat",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_cushion_square.glb",
+   "pos": [
+    -8.0,
+    4.5,
+    -11.78
+   ],
+   "rot_y": 28,
+   "area": "lounge",
+   "note": "lying on the right seat",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_cushion_square.glb",
+   "pos": [
+    -7.55,
+    4.015,
+    -10.55
+   ],
+   "rot_y": -20,
+   "area": "lounge",
+   "note": "tossed on the rug",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_floor_fan.glb",
+   "pos": [
+    10.6,
+    0.0,
+    -10.5
+   ],
+   "rot_y": -150,
+   "area": "workbench",
+   "note": "aimed at the bench",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_floor_lamp.glb",
+   "pos": [
+    -10.3,
+    4.0,
+    -12.1
+   ],
+   "rot_y": 0,
+   "area": "lounge",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_food_bowls.glb",
+   "pos": [
+    -5.45,
+    4.0,
+    -8.55
+   ],
+   "rot_y": 15,
+   "area": "lounge",
+   "note": "",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_hammock_chair.glb",
+   "pos": [
+    -10.9,
+    4.0,
+    -9.05
+   ],
+   "rot_y": 117,
+   "area": "lounge",
+   "note": "turned toward the table; keeps the stair landing (x -11, y 6.5..8) clear",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_low_table.glb",
+   "pos": [
+    -8.6,
+    4.015,
+    -10.25
+   ],
+   "rot_y": 0,
+   "area": "lounge",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_mini_fridge.glb",
+   "pos": [
+    -11.2,
+    4.0,
+    -12.15
+   ],
+   "rot_y": 0,
+   "area": "lounge",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_pet_bed.glb",
+   "pos": [
+    -6.3,
+    4.0,
+    -9.0
+   ],
+   "rot_y": 0,
+   "area": "lounge",
+   "note": "",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_pet_bed.glb",
+   "pos": [
+    -5.9,
+    0.0,
+    -0.6
+   ],
+   "rot_y": 0,
+   "area": "pit",
+   "note": "a second bed by the pit, pets nap near the warm terminal",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_plant_fleshy.glb",
+   "pos": [
+    -11.7,
+    4.0,
+    -10.45
+   ],
+   "rot_y": 20,
+   "area": "lounge",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_plant_fleshy.glb",
+   "pos": [
+    -5.6,
+    0.0,
+    6.0
+   ],
+   "rot_y": 0,
+   "area": "pit",
+   "note": "outside the pit lip, toward the door",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_plant_glowpods.glb",
+   "pos": [
+    -5.15,
+    4.0,
+    -12.2
+   ],
+   "rot_y": 0,
+   "area": "lounge",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_plant_glowpods.glb",
+   "pos": [
+    -6.2,
+    0.0,
+    12.2
+   ],
+   "rot_y": 30,
+   "area": "door",
+   "note": "inside the front wall, left of the door",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_plant_tentacle.glb",
+   "pos": [
+    -5.7,
+    0.0,
+    -3.0
+   ],
+   "rot_y": 0,
+   "area": "pit",
+   "note": "outside the pit lip",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_plant_tentacle.glb",
+   "pos": [
+    -13.0,
+    0.0,
+    -5.65
+   ],
+   "rot_y": 0,
+   "area": "left_wall",
+   "note": "beside the gear rack",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_poster_creature.glb",
+   "pos": [
+    -8.0,
+    5.45,
+    -12.98
+   ],
+   "rot_y": 0,
+   "area": "lounge",
+   "note": "on the back wall above the couch",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_poster_planet.glb",
+   "pos": [
+    -9.4,
+    5.35,
+    -12.98
+   ],
+   "rot_y": 0,
+   "area": "lounge",
+   "note": "on the back wall above the couch",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_poster_shapes.glb",
+   "pos": [
+    -0.4,
+    1.35,
+    -12.98
+   ],
+   "rot_y": 0,
+   "area": "storage",
+   "note": "on the back wall under the loft",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_retro_tv.glb",
+   "pos": [
+    -8.6,
+    4.7,
+    -8.55
+   ],
+   "rot_y": 180,
+   "area": "lounge",
+   "note": "on the crate, screen facing the couch",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_rug.glb",
+   "pos": [
+    -8.6,
+    4.0,
+    -10.2
+   ],
+   "rot_y": 0,
+   "area": "lounge",
+   "note": "",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_speaker_tall.glb",
+   "pos": [
+    -9.45,
+    4.0,
+    -8.5
+   ],
+   "rot_y": 180,
+   "area": "lounge",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_speaker_tall.glb",
+   "pos": [
+    -7.75,
+    4.0,
+    -8.5
+   ],
+   "rot_y": 180,
+   "area": "lounge",
+   "note": "",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_stool.glb",
+   "pos": [
+    1.9,
+    -0.9,
+    -0.3
+   ],
+   "rot_y": 30,
+   "area": "pit",
+   "note": "pit floor, at the console",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_stool.glb",
+   "pos": [
+    -1.9,
+    -0.9,
+    2.6
+   ],
+   "rot_y": -20,
+   "area": "pit",
+   "note": "pit floor, at the console",
+   "collision": "convex"
+  },
+  {
+   "file": "res://assets/props/prop_toolbox.glb",
+   "pos": [
+    -3.0,
+    1.644,
+    -12.1
+   ],
+   "rot_y": -12,
+   "area": "storage",
+   "note": "on the crate stack",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_toolbox.glb",
+   "pos": [
+    4.6,
+    0.0,
+    -10.6
+   ],
+   "rot_y": 20,
+   "area": "workbench",
+   "note": "",
+   "collision": "none"
+  },
+  {
+   "file": "res://assets/props/prop_trashcan.glb",
+   "pos": [
+    -11.05,
+    4.0,
+    -11.45
+   ],
+   "rot_y": 15,
+   "area": "lounge",
+   "note": "",
+   "collision": "convex"
+  }
+ ],
+ "lights": [
+  {
+   "type": "omni",
+   "pos": [
+    -6.85,
+    6.6,
+    9.1
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    6.85,
+    6.6,
+    9.1
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -6.85,
+    6.6,
+    5.2
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    6.85,
+    6.6,
+    5.2
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -6.85,
+    6.6,
+    1.3
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    6.85,
+    6.6,
+    1.3
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    0.0,
+    6.9,
+    1.3
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": true,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -6.85,
+    6.6,
+    -2.6
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    6.85,
+    6.6,
+    -2.6
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    0.0,
+    6.9,
+    -2.6
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -6.85,
+    7.1,
+    -6.5
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    6.85,
+    7.1,
+    -6.5
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -6.85,
+    7.1,
+    -10.4
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": true,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    6.85,
+    7.1,
+    -10.4
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": true,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    13.64,
+    2.65,
+    7.15
+   ],
+   "color": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "energy": 1.2,
+   "range": 6.0,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "wall lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    13.64,
+    2.65,
+    3.25
+   ],
+   "color": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "energy": 1.2,
+   "range": 6.0,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "wall lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    13.64,
+    2.65,
+    -0.65
+   ],
+   "color": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "energy": 1.2,
+   "range": 6.0,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "wall lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -13.64,
+    2.65,
+    12.1
+   ],
+   "color": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "energy": 1.2,
+   "range": 6.0,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "wall lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -9.2,
+    5.45,
+    12.64
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    9.2,
+    5.45,
+    12.64
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "energy": 2.0,
+   "range": 9.5,
+   "attenuation": 0.75,
+   "shadow": false,
+   "group": "lamps",
+   "what": "hanging lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    0.0,
+    6.8,
+    -11.6
+   ],
+   "color": [
+    0.25,
+    0.94,
+    0.85
+   ],
+   "energy": 1.2,
+   "range": 7.0,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "lamps",
+   "what": "skill tree glow"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -11.6,
+    0.4,
+    5.0
+   ],
+   "color": [
+    0.7,
+    0.36,
+    1.0
+   ],
+   "energy": 0.8,
+   "range": 3.6,
+   "attenuation": 1.6,
+   "shadow": false,
+   "group": "lamps",
+   "what": "violet floor crack, left wall"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -13.4,
+    1.8,
+    4.1
+   ],
+   "color": [
+    0.7,
+    0.36,
+    1.0
+   ],
+   "energy": 0.6,
+   "range": 3.0,
+   "attenuation": 1.6,
+   "shadow": false,
+   "group": "lamps",
+   "what": "violet wall crack"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -5.6,
+    0.4,
+    12.2
+   ],
+   "color": [
+    0.7,
+    0.36,
+    1.0
+   ],
+   "energy": 0.6,
+   "range": 3.0,
+   "attenuation": 1.6,
+   "shadow": false,
+   "group": "lamps",
+   "what": "violet crack by the door"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -12.6,
+    2.2,
+    -1.0
+   ],
+   "color": [
+    0.3,
+    0.9,
+    0.85
+   ],
+   "energy": 0.5,
+   "range": 3.4,
+   "attenuation": 1.6,
+   "shadow": false,
+   "group": "lamps",
+   "what": "gear rack teal wash"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    7.0,
+    1.4,
+    -3.5
+   ],
+   "color": [
+    0.55,
+    0.45,
+    1.0
+   ],
+   "energy": 0.8,
+   "range": 4.5,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "lamps",
+   "what": "card emitter"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -10.3,
+    5.6,
+    -12.1
+   ],
+   "color": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "energy": 1.3,
+   "range": 6.5,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "lamps",
+   "what": "lounge floor lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -8.6,
+    5.0,
+    -8.9
+   ],
+   "color": [
+    0.4,
+    0.85,
+    1.0
+   ],
+   "energy": 0.5,
+   "range": 3.0,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "lamps",
+   "what": "retro TV glow"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    8.0,
+    1.6,
+    -10.6
+   ],
+   "color": [
+    1.0,
+    0.82,
+    0.6
+   ],
+   "energy": 1.2,
+   "range": 5.0,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "lamps",
+   "what": "workbench task lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    8.5,
+    6.6,
+    -11.9
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.55
+   ],
+   "energy": 1.0,
+   "range": 5.0,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "lamps",
+   "what": "trophy shelf spots"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -12.8,
+    3.0,
+    8.0
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.55
+   ],
+   "energy": 0.9,
+   "range": 4.5,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "lamps",
+   "what": "quest board lamps"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    0.0,
+    4.6,
+    -6.0
+   ],
+   "color": [
+    0.3,
+    0.95,
+    0.85
+   ],
+   "energy": 0.6,
+   "range": 6.0,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "lamps",
+   "what": "progress rail glow"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -8.4,
+    0.6,
+    -11.0
+   ],
+   "color": [
+    0.3,
+    0.95,
+    0.85
+   ],
+   "energy": 0.6,
+   "range": 3.5,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "lamps",
+   "what": "bot dock pads"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    0.0,
+    3.2,
+    15.6
+   ],
+   "color": [
+    0.35,
+    0.9,
+    0.95
+   ],
+   "energy": 0.75,
+   "range": 9.0,
+   "attenuation": 0.2,
+   "shadow": false,
+   "group": "night_lights",
+   "what": "door ring glow"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -9.6,
+    4.3,
+    14.4
+   ],
+   "color": [
+    1.0,
+    0.75,
+    0.45
+   ],
+   "energy": 0.6,
+   "range": 7.0,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "night_lights",
+   "what": "facade lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    9.6,
+    4.3,
+    14.4
+   ],
+   "color": [
+    1.0,
+    0.75,
+    0.45
+   ],
+   "energy": 0.6,
+   "range": 7.0,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "night_lights",
+   "what": "facade lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -4.6,
+    9.75,
+    14.4
+   ],
+   "color": [
+    1.0,
+    0.75,
+    0.45
+   ],
+   "energy": 0.6,
+   "range": 7.0,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "night_lights",
+   "what": "facade lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    4.6,
+    9.75,
+    14.4
+   ],
+   "color": [
+    1.0,
+    0.75,
+    0.45
+   ],
+   "energy": 0.6,
+   "range": 7.0,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "night_lights",
+   "what": "facade lamp"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -16.0,
+    1.3,
+    38.0
+   ],
+   "color": [
+    0.3,
+    0.95,
+    0.9
+   ],
+   "energy": 0.7,
+   "range": 5.0,
+   "attenuation": 0.8,
+   "shadow": false,
+   "group": "lamps",
+   "what": "holotable glow"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -16.0,
+    3.9,
+    38.0
+   ],
+   "color": [
+    1.0,
+    0.72,
+    0.42
+   ],
+   "energy": 1.5,
+   "range": 12.0,
+   "attenuation": 0.15,
+   "shadow": false,
+   "group": "night_lights",
+   "what": "gazebo lanterns"
+  },
+  {
+   "type": "omni",
+   "pos": [
+    -9.756,
+    1.6,
+    33.317
+   ],
+   "color": [
+    0.45,
+    0.95,
+    0.9
+   ],
+   "energy": 1.1,
+   "range": 6.5,
+   "attenuation": 0.2,
+   "shadow": false,
+   "group": "night_lights",
+   "what": "gazebo braziers"
+  }
+ ],
+ "markers": {
+  "player_spawn": {
+   "pos": [
+    0.0,
+    0.0,
+    10.6
+   ],
+   "rot_y": 180.0,
+   "note": "inside the door, facing the room (Godot -Z)"
+  },
+  "door_trigger": {
+   "pos": [
+    0.0,
+    0.0,
+    12.0
+   ]
+  },
+  "voxelgi": {
+   "pos": [
+    0.0,
+    5.6,
+    0.0
+   ],
+   "size": [
+    29.6,
+    12.6,
+    27.4
+   ]
+  },
+  "pet_perch": [
+   [
+    4.0,
+    -0.15,
+    1.0
+   ],
+   [
+    2.5712,
+    -0.15,
+    -2.0642
+   ],
+   [
+    -0.6946,
+    -0.15,
+    -2.9392
+   ],
+   [
+    -3.0642,
+    -0.15,
+    -1.5712
+   ],
+   [
+    -4.0,
+    -0.15,
+    1.0
+   ],
+   [
+    -3.0642,
+    -0.15,
+    3.5712
+   ]
+  ]
+ },
+ "bench": {
+  "centre": [
+   0.0,
+   -0.6,
+   1.0
+  ],
+  "r_in": 3.62,
+  "r_out": 4.38,
+  "seat_top": -0.17,
+  "back_top": 0.22,
+  "gap_centre_deg": -90.0,
+  "gap_deg": 64.0,
+  "note": "Blender angles: 0 = +X, -90 = toward the door (-Y). Built by the builder as a toon mesh."
+ }
+}

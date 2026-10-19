@@ -1,0 +1,1136 @@
+[
+ {
+  "file": "nile_orbroller.glb",
+  "kind": "creature",
+  "role": "small",
+  "what": "Orb roller (scarab idea): teal domed beetle with a gold rim, glowing sun-dots, a crown of five gold horns with glowing tips and eyes on stalks; its front legs push a pearl-gold ball wound with glowing teal bands.",
+  "size_m": [
+   0.47,
+   0.61,
+   0.31
+  ],
+  "size_rest_m": [
+   0.47,
+   0.61,
+   0.31
+  ],
+  "idle_z_range_m": [
+   0.0,
+   0.31
+  ],
+  "size_note": "x (width), y (length; front faces -Y in Blender / +Z in Godot), height from the origin to the top; size_m in the first frame of idle-loop, size_rest_m in the rest pose; idle_z_range_m = lowest and highest point in idle-loop relative to the origin (a hanging bat is below its origin)",
+  "tris": 5774,
+  "animations": [
+   "idle-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 4.0,
+   "walk-loop": 4.0
+  },
+  "one_shot_clips": [],
+  "walk_speed": 0.19,
+  "run_speed": null,
+  "habitat": "Hard-pan desert, salt dunes, wadi floors and the plateau around the Prism Tombs (sacred ball-rollers).",
+  "habitat_biomes": [
+   13,
+   14,
+   16,
+   11
+  ],
+  "group_size": [
+   1,
+   3
+  ],
+  "count_region": 40,
+  "pivot": "base_centre",
+  "place_coords": "godot_world (x east, y up, z south; rot_y degrees); full list in spawns.json",
+  "place": [
+   {
+    "at": [
+     -459.0,
+     6.49,
+     265.0
+    ],
+    "rot_y": -166.5,
+    "note": "walk-loop"
+   },
+   {
+    "at": [
+     -597.0,
+     12.02,
+     -605.0
+    ],
+    "rot_y": -96.9,
+    "note": "walk-loop"
+   },
+   {
+    "at": [
+     -471.0,
+     7.16,
+     -405.0
+    ],
+    "rot_y": 126.4,
+    "note": "walk-loop"
+   }
+  ],
+  "tags": {
+   "nile_orbroller_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 1.5,
+    "view_distance": 80
+   }
+  },
+  "joints": 18,
+  "materials": 8,
+  "notes": "walk-loop: rolls the ball (turns exactly once per 4 s loop); idle-loop: polishes the ball, looks around."
+ },
+ {
+  "file": "nile_dunehopper.glb",
+  "kind": "creature",
+  "role": "small",
+  "what": "Dune hopper: round cream hopper with a saffron back and violet stripes, two big spring legs, huge lilac fan-ears with glowing veins, three eyes, glowing feelers and a tail tuft.",
+  "size_m": [
+   0.27,
+   0.62,
+   0.44
+  ],
+  "size_rest_m": [
+   0.27,
+   0.63,
+   0.43
+  ],
+  "idle_z_range_m": [
+   0.03,
+   0.44
+  ],
+  "size_note": "x (width), y (length; front faces -Y in Blender / +Z in Godot), height from the origin to the top; size_m in the first frame of idle-loop, size_rest_m in the rest pose; idle_z_range_m = lowest and highest point in idle-loop relative to the origin (a hanging bat is below its origin)",
+  "tris": 3296,
+  "animations": [
+   "idle-loop",
+   "run-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "run",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 4.0,
+   "run-loop": 0.4,
+   "walk-loop": 0.533
+  },
+  "one_shot_clips": [],
+  "walk_speed": 0.47,
+  "run_speed": 1.5,
+  "habitat": "Salt dunes, hard-pan desert and salt pans; small groups that scatter by hopping (run-loop) when the player comes close.",
+  "habitat_biomes": [
+   14,
+   13,
+   17
+  ],
+  "group_size": [
+   3,
+   6
+  ],
+  "count_region": 60,
+  "pivot": "base_centre",
+  "place_coords": "godot_world (x east, y up, z south; rot_y degrees); full list in spawns.json",
+  "place": [
+   {
+    "at": [
+     -739.0,
+     16.2,
+     -415.0
+    ],
+    "rot_y": -166.2,
+    "note": "idle-loop"
+   },
+   {
+    "at": [
+     -625.0,
+     12.01,
+     119.0
+    ],
+    "rot_y": 110.6,
+    "note": "idle-loop"
+   },
+   {
+    "at": [
+     -75.0,
+     -1.54,
+     -807.0
+    ],
+    "rot_y": -71.6,
+    "note": "idle-loop"
+   }
+  ],
+  "tags": {
+   "nile_dunehopper_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 1.5,
+    "view_distance": 90
+   }
+  },
+  "joints": 16,
+  "materials": 8,
+  "notes": "walk-loop and run-loop are one hop per loop; idle-loop sniffs and flicks an ear."
+ },
+ {
+  "file": "nile_glassfin.glb",
+  "kind": "creature",
+  "role": "small",
+  "what": "Glassfin (school fish for the river): saffron body with magenta saddle stripes, a glowing teal lateral line, mint glass fins with glowing tips, big eyes.",
+  "size_m": [
+   0.15,
+   0.47,
+   0.25
+  ],
+  "size_rest_m": [
+   0.16,
+   0.48,
+   0.25
+  ],
+  "idle_z_range_m": [
+   0.0,
+   0.25
+  ],
+  "size_note": "x (width), y (length; front faces -Y in Blender / +Z in Godot), height from the origin to the top; size_m in the first frame of idle-loop, size_rest_m in the rest pose; idle_z_range_m = lowest and highest point in idle-loop relative to the origin (a hanging bat is below its origin)",
+  "tris": 1632,
+  "animations": [
+   "idle-loop",
+   "swim-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "swim"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 2.0,
+   "swim-loop": 0.667
+  },
+  "one_shot_clips": [],
+  "walk_speed": 0.6,
+  "run_speed": null,
+  "swim_speed": 0.9,
+  "habitat": "River (near the banks), harbour basin and the irrigation canal: schools under the surface.",
+  "habitat_biomes": [
+   0,
+   1,
+   2
+  ],
+  "group_size": [
+   8,
+   20
+  ],
+  "count_region": 320,
+  "pivot": "base_centre",
+  "place_coords": "godot_world (x east, y up, z south; rot_y degrees); full list in spawns.json",
+  "place": [
+   {
+    "at": [
+     159.0,
+     -9.4,
+     133.0
+    ],
+    "rot_y": -137.9,
+    "note": "swim-loop"
+   },
+   {
+    "at": [
+     299.0,
+     -8.78,
+     -627.0
+    ],
+    "rot_y": 17.7,
+    "note": "swim-loop"
+   },
+   {
+    "at": [
+     263.0,
+     -9.5,
+     85.0
+    ],
+    "rot_y": 160.7,
+    "note": "swim-loop"
+   }
+  ],
+  "tags": {
+   "nile_glassfin_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 1.5,
+    "view_distance": 60
+   }
+  },
+  "joints": 7,
+  "materials": 7,
+  "notes": "swim-loop: travelling body wave; idle-loop: hover with fin flutter. Origin under the belly; place schools under the water surface."
+ },
+ {
+  "file": "nile_reeddarter.glb",
+  "kind": "creature",
+  "role": "small",
+  "what": "Reed darter (hovering insect): violet body with lime bands, one big glowing teal lens eye with three pupils, six mint wings beating in a ripple, feathered antennae, a gold lantern tail.",
+  "size_m": [
+   0.24,
+   0.33,
+   0.19
+  ],
+  "size_rest_m": [
+   0.32,
+   0.33,
+   0.15
+  ],
+  "idle_z_range_m": [
+   -0.0,
+   0.19
+  ],
+  "size_note": "x (width), y (length; front faces -Y in Blender / +Z in Godot), height from the origin to the top; size_m in the first frame of idle-loop, size_rest_m in the rest pose; idle_z_range_m = lowest and highest point in idle-loop relative to the origin (a hanging bat is below its origin)",
+  "tris": 2172,
+  "animations": [
+   "idle-loop",
+   "swim-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "swim"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 1.0,
+   "swim-loop": 1.0
+  },
+  "one_shot_clips": [],
+  "walk_speed": 1.5,
+  "run_speed": null,
+  "fly_speed": 4.0,
+  "habitat": "Reed banks, the floodplain meadow and the strip fields close to the water; hovers 0.5-2.5 m up.",
+  "habitat_biomes": [
+   4,
+   5,
+   7
+  ],
+  "group_size": [
+   3,
+   8
+  ],
+  "count_region": 80,
+  "pivot": "base_centre",
+  "place_coords": "godot_world (x east, y up, z south; rot_y degrees); full list in spawns.json",
+  "place": [
+   {
+    "at": [
+     531.0,
+     -5.61,
+     -75.0
+    ],
+    "rot_y": -131.3,
+    "note": "idle-loop"
+   },
+   {
+    "at": [
+     349.0,
+     -8.0,
+     615.0
+    ],
+    "rot_y": 89.5,
+    "note": "idle-loop"
+   },
+   {
+    "at": [
+     695.0,
+     -5.87,
+     449.0
+    ],
+    "rot_y": -177.8,
+    "note": "idle-loop"
+   }
+  ],
+  "tags": {
+   "nile_reeddarter_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 1.5,
+    "view_distance": 60
+   }
+  },
+  "joints": 12,
+  "materials": 7,
+  "notes": "idle-loop: hovering; swim-loop: darting forward (the flying clip, named swim like the hub flyers). Origin under its tucked legs; it hovers: keep it 0.5-2.5 m above the ground in script."
+ },
+ {
+  "file": "nile_stiltwader.glb",
+  "kind": "creature",
+  "role": "medium",
+  "what": "Stilt wader (ibis idea): rose body, cream S-neck, violet wing plates with magenta tips, a forked gold sickle bill, four eyes, a fan crest of violet quills with glowing tips, two tail ribbons.",
+  "size_m": [
+   0.41,
+   1.48,
+   1.83
+  ],
+  "size_rest_m": [
+   0.41,
+   1.46,
+   1.83
+  ],
+  "idle_z_range_m": [
+   -0.0,
+   1.83
+  ],
+  "size_note": "x (width), y (length; front faces -Y in Blender / +Z in Godot), height from the origin to the top; size_m in the first frame of idle-loop, size_rest_m in the rest pose; idle_z_range_m = lowest and highest point in idle-loop relative to the origin (a hanging bat is below its origin)",
+  "tris": 4540,
+  "animations": [
+   "eat-loop",
+   "idle-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "eat",
+   "idle",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "eat-loop": 4.0,
+   "idle-loop": 5.0,
+   "walk-loop": 1.2
+  },
+  "one_shot_clips": [],
+  "walk_speed": 0.76,
+  "run_speed": null,
+  "habitat": "Reed banks, sandbars and the shallows (water under 0.45 m deep), probing for food.",
+  "habitat_biomes": [
+   4,
+   3,
+   0
+  ],
+  "group_size": [
+   2,
+   7
+  ],
+  "count_region": 50,
+  "pivot": "base_centre",
+  "place_coords": "godot_world (x east, y up, z south; rot_y degrees); full list in spawns.json",
+  "place": [
+   {
+    "at": [
+     597.0,
+     -7.75,
+     199.0
+    ],
+    "rot_y": -71.1,
+    "note": "walk-loop"
+   },
+   {
+    "at": [
+     513.0,
+     -8.3,
+     -275.0
+    ],
+    "rot_y": 82.6,
+    "note": "eat-loop"
+   },
+   {
+    "at": [
+     587.0,
+     -7.71,
+     -527.0
+    ],
+    "rot_y": -116.2,
+    "note": "walk-loop"
+   }
+  ],
+  "tags": {
+   "nile_stiltwader_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2,
+    "view_distance": 160
+   }
+  },
+  "joints": 18,
+  "materials": 9,
+  "notes": "eat-loop: probes the shallows and gulps; idle-loop: looks around, flares the crest; walk-loop: stilt walk."
+ },
+ {
+  "file": "nile_templecat.glb",
+  "kind": "creature",
+  "role": "medium",
+  "what": "Temple cat (sacred city cat idea): violet cat with gold markings, long horn-ears with gold rings and glowing tips, a glowing third eye, gold collar with teal gem drops, two tails with glowing tassels.",
+  "size_m": [
+   0.55,
+   1.43,
+   0.6
+  ],
+  "size_rest_m": [
+   0.31,
+   1.37,
+   0.88
+  ],
+  "idle_z_range_m": [
+   0.01,
+   0.6
+  ],
+  "size_note": "x (width), y (length; front faces -Y in Blender / +Z in Godot), height from the origin to the top; size_m in the first frame of idle-loop, size_rest_m in the rest pose; idle_z_range_m = lowest and highest point in idle-loop relative to the origin (a hanging bat is below its origin)",
+  "tris": 6462,
+  "animations": [
+   "idle-loop",
+   "run-loop",
+   "sit-loop",
+   "sleep-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "run",
+   "sit",
+   "sleep",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 5.0,
+   "run-loop": 0.533,
+   "sit-loop": 5.0,
+   "sleep-loop": 4.0,
+   "walk-loop": 1.0
+  },
+  "one_shot_clips": [],
+  "walk_speed": 0.43,
+  "run_speed": 1.9,
+  "habitat": "The city: lounging on terrace walls and roofs, the plaza edge, temple courts on the Prism Tombs plateau.",
+  "habitat_biomes": [
+   8,
+   9,
+   11
+  ],
+  "group_size": [
+   1,
+   2
+  ],
+  "count_region": 30,
+  "pivot": "base_centre",
+  "place_coords": "godot_world (x east, y up, z south; rot_y degrees); full list in spawns.json",
+  "place": [
+   {
+    "at": [
+     -131.4,
+     0.0,
+     534.1
+    ],
+    "rot_y": -91.2,
+    "note": "on the terrace_1 retaining wall top (y = the upper terrace level; snap to the wall mesh)"
+   },
+   {
+    "at": [
+     -198.2,
+     0.0,
+     330.7
+    ],
+    "rot_y": 56.7,
+    "note": "on the terrace_1 retaining wall top (y = the upper terrace level; snap to the wall mesh)"
+   },
+   {
+    "at": [
+     -244.8,
+     0.0,
+     125.4
+    ],
+    "rot_y": -64.1,
+    "note": "on the terrace_1 retaining wall top (y = the upper terrace level; snap to the wall mesh)"
+   }
+  ],
+  "tags": {
+   "nile_templecat_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2,
+    "view_distance": 120
+   }
+  },
+  "joints": 29,
+  "materials": 9,
+  "notes": "idle-loop: lounging sphinx-style (alert, blinks, ear flick); sleep-loop: curled flat, eyes shut; sit-loop: upright statue pose; walk-loop, run-loop. Lounging clips (idle, sleep) lower the body to the ground: place the origin on the wall or roof top it lounges on."
+ },
+ {
+  "file": "nile_skyhunter.glb",
+  "kind": "creature",
+  "role": "medium",
+  "what": "Sky hunter (bird of prey idea): slate-violet hunter, cream belly, broad wings with magenta fingered tips and glowing eyespots, split hooked gold beak, three gold eyes per side, swept horn crest, fan tail with streamers. ~3.2 m wingspan.",
+  "size_m": [
+   3.62,
+   1.7,
+   0.45
+  ],
+  "size_rest_m": [
+   3.65,
+   1.7,
+   0.35
+  ],
+  "idle_z_range_m": [
+   0.0,
+   0.45
+  ],
+  "size_note": "x (width), y (length; front faces -Y in Blender / +Z in Godot), height from the origin to the top; size_m in the first frame of idle-loop, size_rest_m in the rest pose; idle_z_range_m = lowest and highest point in idle-loop relative to the origin (a hanging bat is below its origin)",
+  "tris": 4052,
+  "animations": [
+   "idle-loop",
+   "swim-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "swim"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 4.0,
+   "swim-loop": 0.8
+  },
+  "one_shot_clips": [],
+  "walk_speed": 6.0,
+  "run_speed": null,
+  "glide_speed": 9.0,
+  "habitat": "The air over the plateau, the crystal spire fields, the escarpment and the dunes; perches on spire tops.",
+  "habitat_biomes": [
+   11,
+   12,
+   15,
+   18,
+   14
+  ],
+  "group_size": [
+   1,
+   2
+  ],
+  "count_region": 10,
+  "pivot": "base_centre",
+  "place_coords": "godot_world (x east, y up, z south; rot_y degrees); full list in spawns.json",
+  "place": [
+   {
+    "at": [
+     -1478.0,
+     90.35,
+     -1327.2
+    ],
+    "rot_y": -104.3,
+    "note": "perch on the top of a crystal spire (36 m tall); circle 40-120 m above it"
+   },
+   {
+    "at": [
+     -1701.3,
+     84.57,
+     -1594.9
+    ],
+    "rot_y": 44.1,
+    "note": "perch on the top of a crystal spire (34 m tall); circle 40-120 m above it"
+   },
+   {
+    "at": [
+     -965.9,
+     83.03,
+     1075.9
+    ],
+    "rot_y": -159.6,
+    "note": "perch on the top of a crystal spire (34 m tall); circle 40-120 m above it"
+   }
+  ],
+  "tags": {
+   "nile_skyhunter_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2,
+    "view_distance": 500
+   }
+  },
+  "joints": 9,
+  "materials": 7,
+  "notes": "idle-loop: glide (bank and look); swim-loop: flapping flight (named swim like the hub flyers). Origin = lowest rest point (tucked talons); set the flight height in script."
+ },
+ {
+  "file": "nile_lanternback.glb",
+  "kind": "creature",
+  "role": "medium",
+  "what": "Lanternback pack beast (camel idea): six-legged periwinkle caravan animal whose two humps are glowing gold lantern sacs ribbed like paper lanterns; S-neck, droopy fan ears, four eyes (two glow), knee calluses, sand-pad feet; carries a striped saddle blanket, side bags, clay jars and a rolled carpet.",
+  "size_m": [
+   1.54,
+   3.47,
+   2.49
+  ],
+  "size_rest_m": [
+   1.54,
+   3.46,
+   2.49
+  ],
+  "idle_z_range_m": [
+   -0.0,
+   2.49
+  ],
+  "size_note": "x (width), y (length; front faces -Y in Blender / +Z in Godot), height from the origin to the top; size_m in the first frame of idle-loop, size_rest_m in the rest pose; idle_z_range_m = lowest and highest point in idle-loop relative to the origin (a hanging bat is below its origin)",
+  "tris": 11292,
+  "animations": [
+   "idle-loop",
+   "run-loop",
+   "sit-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "run",
+   "sit",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 6.0,
+   "run-loop": 0.667,
+   "sit-loop": 5.0,
+   "walk-loop": 1.4
+  },
+  "one_shot_clips": [],
+  "walk_speed": 0.56,
+  "run_speed": 1.97,
+  "habitat": "Caravans: the causeway, the processional road and the river quay, plus desert routes; never left standing on a road.",
+  "habitat_biomes": [
+   10,
+   9,
+   13,
+   14
+  ],
+  "group_size": [
+   3,
+   8
+  ],
+  "count_region": 24,
+  "pivot": "base_centre",
+  "place_coords": "godot_world (x east, y up, z south; rot_y degrees); full list in spawns.json",
+  "place": [
+   {
+    "at": [
+     -459.05,
+     6.33,
+     -2.86
+    ],
+    "rot_y": -50.8,
+    "note": "caravan resting beside the causeway"
+   },
+   {
+    "at": [
+     -711.55,
+     14.62,
+     -118.7
+    ],
+    "rot_y": -170.4,
+    "note": "caravan resting beside the causeway"
+   },
+   {
+    "at": [
+     -915.58,
+     17.62,
+     -96.26
+    ],
+    "rot_y": -167.9,
+    "note": "caravan resting beside the causeway"
+   }
+  ],
+  "tags": {
+   "nile_lanternback_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2.5,
+    "view_distance": 350
+   }
+  },
+  "joints": 34,
+  "materials": 11,
+  "notes": "idle-loop: chews, flicks ears, blinks; walk-loop: six-leg ripple walk with wobbling humps; run-loop: tripod trot; sit-loop: kneels down to rest or be loaded."
+ },
+ {
+  "file": "nile_wallowgiant.glb",
+  "kind": "creature",
+  "role": "large",
+  "what": "Wallow giant (river giant, hippo idea): 6.9 m indigo river grazer with a garden of lily pads, glowing lantern lilies and reeds on its back, eyes on turrets, glowing nostril rims, rose-crystal tusks, teal gill frills and a glowing gold throat for its huge yawn.",
+  "size_m": [
+   2.5,
+   6.88,
+   3.82
+  ],
+  "size_rest_m": [
+   2.5,
+   6.88,
+   3.82
+  ],
+  "idle_z_range_m": [
+   0.0,
+   3.82
+  ],
+  "size_note": "x (width), y (length; front faces -Y in Blender / +Z in Godot), height from the origin to the top; size_m in the first frame of idle-loop, size_rest_m in the rest pose; idle_z_range_m = lowest and highest point in idle-loop relative to the origin (a hanging bat is below its origin)",
+  "tris": 10456,
+  "animations": [
+   "idle-loop",
+   "swim-loop",
+   "walk-loop",
+   "wallow-loop",
+   "yawn"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "swim",
+   "walk",
+   "wallow",
+   "yawn"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 6.0,
+   "swim-loop": 2.4,
+   "walk-loop": 1.6,
+   "wallow-loop": 6.0,
+   "yawn": 5.0
+  },
+  "one_shot_clips": [
+   "yawn"
+  ],
+  "walk_speed": 0.52,
+  "run_speed": null,
+  "swim_speed": 0.8,
+  "wallow_depth_m": 1.9,
+  "habitat": "The river in 2.4-5 m of water near the banks (pods wallowing), grazing the floodplain meadow at night.",
+  "habitat_biomes": [
+   0,
+   5
+  ],
+  "group_size": [
+   2,
+   6
+  ],
+  "count_region": 20,
+  "pivot": "base_centre",
+  "place_coords": "godot_world (x east, y up, z south; rot_y degrees); full list in spawns.json",
+  "place": [
+   {
+    "at": [
+     381.0,
+     -8.0,
+     431.0
+    ],
+    "rot_y": -22.7,
+    "note": "wallow-loop"
+   },
+   {
+    "at": [
+     325.0,
+     -8.0,
+     -619.0
+    ],
+    "rot_y": -64.6,
+    "note": "wallow-loop"
+   },
+   {
+    "at": [
+     469.0,
+     -8.0,
+     -303.0
+    ],
+    "rot_y": -67.7,
+    "note": "wallow-loop"
+   }
+  ],
+  "tags": {
+   "nile_wallowgiant_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3,
+    "view_distance": 450
+   }
+  },
+  "joints": 25,
+  "materials": 12,
+  "notes": "idle-loop and walk-loop on land; wallow-loop (floating, ears flick, blinks) and swim-loop (paddling) are half-submerged with the origin on the water surface; yawn (one-shot, 5 s, from the wallow pose): rears its head out of the water, jaws gape, frills flare, snaps shut. Water clips: put the origin on the water surface (Godot y = -8); the standing body sits 1.9 m lower there (wallow_depth_m), so eyes, ears, nostrils and the back garden stay dry."
+ },
+ {
+  "file": "nile_shoallurker.glb",
+  "kind": "creature",
+  "role": "large",
+  "what": "Shoal lurker (armoured river lurker, crocodile idea): 6.7 m six-legged plum ambusher with a broad spoon snout, a glowing gold lure on a forehead stalk, three gold eyes per side, pearl teeth, violet crystal scutes and a glowing two-lobed tail paddle.",
+  "size_m": [
+   2.77,
+   6.43,
+   1.15
+  ],
+  "size_rest_m": [
+   2.19,
+   6.6,
+   1.13
+  ],
+  "idle_z_range_m": [
+   -0.05,
+   1.15
+  ],
+  "size_note": "x (width), y (length; front faces -Y in Blender / +Z in Godot), height from the origin to the top; size_m in the first frame of idle-loop, size_rest_m in the rest pose; idle_z_range_m = lowest and highest point in idle-loop relative to the origin (a hanging bat is below its origin)",
+  "tris": 6638,
+  "animations": [
+   "idle-loop",
+   "slide",
+   "swim-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "slide",
+   "swim",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 6.0,
+   "slide": 2.4,
+   "swim-loop": 2.0,
+   "walk-loop": 1.6
+  },
+  "one_shot_clips": [
+   "slide"
+  ],
+  "walk_speed": 0.31,
+  "run_speed": null,
+  "swim_speed": 1.6,
+  "swim_depth_m": 0.62,
+  "slide_forward_m": 2.0,
+  "habitat": "Sandbars and beaches right at the water's edge (basking), and the river near the banks.",
+  "habitat_biomes": [
+   3,
+   0
+  ],
+  "group_size": [
+   1,
+   4
+  ],
+  "count_region": 14,
+  "pivot": "base_centre",
+  "place_coords": "godot_world (x east, y up, z south; rot_y degrees); full list in spawns.json",
+  "place": [
+   {
+    "at": [
+     593.0,
+     -7.75,
+     215.0
+    ],
+    "rot_y": -54.7,
+    "note": "basking on a sandbar, facing the water (slide goes 2 m forward into it)"
+   },
+   {
+    "at": [
+     599.0,
+     -7.6,
+     -569.0
+    ],
+    "rot_y": -115.4,
+    "note": "basking on a sandbar, facing the water (slide goes 2 m forward into it)"
+   },
+   {
+    "at": [
+     519.0,
+     -7.59,
+     -61.0
+    ],
+    "rot_y": -90.0,
+    "note": "basking on a sandbar, facing the water (slide goes 2 m forward into it)"
+   }
+  ],
+  "tags": {
+   "nile_shoallurker_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 2.5,
+    "view_distance": 300
+   }
+  },
+  "joints": 24,
+  "materials": 8,
+  "notes": "idle-loop: basking flat with jaws gaping and the lure bobbing; walk-loop: high walk; swim-loop: legs tucked, tail sculls, origin on the water surface; slide (one-shot, 2.4 s): from basking it slides 2 m forward and down into the swim pose (the origin ends on the water surface). swim-loop: origin on the water surface (y = -8), the standing body 0.62 m lower. After slide ends, move the node 2 m forward (its +Z) and play swim-loop."
+ },
+ {
+  "file": "nile_palmbat.glb",
+  "kind": "creature",
+  "role": "small",
+  "what": "Palm bat (Egyptian fruit bat idea): saffron fox-faced roosting flyer with a cream ruff, two big gold eyes and two small glowing ones, tall ears with magenta insides, violet wing membranes with glowing gold finger-veins. 0.92 m wingspan; roosts in colonies in the palm crowns.",
+  "size_m": [
+   0.14,
+   0.2,
+   0.01
+  ],
+  "size_rest_m": [
+   0.92,
+   0.32,
+   0.14
+  ],
+  "idle_z_range_m": [
+   -0.29,
+   0.01
+  ],
+  "size_note": "x (width), y (length; front faces -Y in Blender / +Z in Godot), height from the origin to the top; size_m in the first frame of idle-loop, size_rest_m in the rest pose; idle_z_range_m = lowest and highest point in idle-loop relative to the origin (a hanging bat is below its origin)",
+  "tris": 2200,
+  "animations": [
+   "idle-loop",
+   "sleep-loop",
+   "swim-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "sleep",
+   "swim"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 4.0,
+   "sleep-loop": 4.0,
+   "swim-loop": 0.333
+  },
+  "one_shot_clips": [],
+  "walk_speed": 3.0,
+  "run_speed": null,
+  "fly_speed": 6.0,
+  "habitat": "Palm groves (and the palm island): colonies roost in the palm crowns by day; at dusk they fly out over the river and the fields; also the citadel's eaves.",
+  "habitat_biomes": [
+   6,
+   8
+  ],
+  "group_size": [
+   4,
+   12
+  ],
+  "count_region": 60,
+  "pivot": "base_centre",
+  "place_coords": "godot_world (x east, y up, z south; rot_y degrees); full list in spawns.json",
+  "place": [
+   {
+    "at": [
+     101.0,
+     4.13,
+     -701.0
+    ],
+    "rot_y": -0.2,
+    "note": "roost: hang under a palm crown (spindle palm crown ~12-14 m, forked fan palm ~9-11 m up); snap to the frond underside"
+   },
+   {
+    "at": [
+     257.0,
+     4.48,
+     473.0
+    ],
+    "rot_y": -120.1,
+    "note": "roost: hang under a palm crown (spindle palm crown ~12-14 m, forked fan palm ~9-11 m up); snap to the frond underside"
+   },
+   {
+    "at": [
+     405.0,
+     4.83,
+     643.0
+    ],
+    "rot_y": 21.2,
+    "note": "roost: hang under a palm crown (spindle palm crown ~12-14 m, forked fan palm ~9-11 m up); snap to the frond underside"
+   }
+  ],
+  "tags": {
+   "nile_palmbat_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 1.5,
+    "view_distance": 70
+   }
+  },
+  "joints": 11,
+  "materials": 8,
+  "notes": "idle-loop: hangs upside down, wings wrapped across the chest, looks around, ear twitch; sleep-loop: hangs with the head tucked; swim-loop: flapping flight (named swim like the hub flyers). Origin = the gripping feet in idle-loop and sleep-loop (it hangs below the origin: place the origin under a palm frond or eave). In swim-loop the body flies just below the origin."
+ },
+ {
+  "file": "nile_skyleviathan.glb",
+  "kind": "creature",
+  "role": "huge",
+  "what": "Sky leviathan: 68 m violet sky-whale (body 62 m) drifting over the dunes, with a ridge of pearl-rose crystal prisms with glowing gold caps on its back (a small flying Prism Tomb field), gold chevron light-bands, six glowing eyes, mint glass fin-wings (48 m span) with glowing rims, a wide fluke and six hanging glowing tendrils.",
+  "size_m": [
+   47.96,
+   68.07,
+   33.3
+  ],
+  "size_rest_m": [
+   48.15,
+   68.1,
+   33.84
+  ],
+  "idle_z_range_m": [
+   -0.24,
+   33.3
+  ],
+  "size_note": "x (width), y (length; front faces -Y in Blender / +Z in Godot), height from the origin to the top; size_m in the first frame of idle-loop, size_rest_m in the rest pose; idle_z_range_m = lowest and highest point in idle-loop relative to the origin (a hanging bat is below its origin)",
+  "tris": 11972,
+  "animations": [
+   "idle-loop",
+   "swim-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "swim"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 12.0,
+   "swim-loop": 8.0
+  },
+  "one_shot_clips": [],
+  "walk_speed": 5.0,
+  "run_speed": null,
+  "swim_speed": 5.0,
+  "idle_drift": 0.5,
+  "habitat": "High over the coral salt dunes west and south-west of the city, in view of the plateau; never low over the city.",
+  "habitat_biomes": [
+   14,
+   13,
+   17
+  ],
+  "group_size": [
+   1,
+   1
+  ],
+  "count_region": 3,
+  "pivot": "base_centre",
+  "place_coords": "godot_world (x east, y up, z south; rot_y degrees); full list in spawns.json",
+  "place": [
+   {
+    "at": [
+     -630.0,
+     212.57,
+     450.0
+    ],
+    "rot_y": -17.7,
+    "note": "on the drift loop; origin = tendril tips, about 200 m above the dune tops (body ~225 m)"
+   },
+   {
+    "at": [
+     -1560.0,
+     214.36,
+     900.33
+    ],
+    "rot_y": -130.0,
+    "note": "on the drift loop; origin = tendril tips, about 200 m above the dune tops (body ~225 m)"
+   },
+   {
+    "at": [
+     -1560.0,
+     220.01,
+     -0.33
+    ],
+    "rot_y": 102.7,
+    "note": "on the drift loop; origin = tendril tips, about 200 m above the dune tops (body ~225 m)"
+   }
+  ],
+  "tags": {
+   "nile_skyleviathan_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 4
+   }
+  },
+  "joints": 42,
+  "materials": 9,
+  "notes": "swim-loop (8 s): body wave, fin-wings row front to back, tendrils trail; idle-loop (12 s): slow hover. Origin = lowest rest point (the tendril tips); the body centre is ~19 m above it. No view_distance limit: it is meant to be seen from far away."
+ }
+]

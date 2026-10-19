@@ -1,0 +1,8 @@
+{
+ "note": "Projectiles (skills helper, Oct 12, 2026): real physics shots. Launched at a fixed speed (m/s); the launch angle is solved so the shot reaches a targeted thing when it can (low arc), otherwise it flies at 45 degrees and falls short. gravity in m/s^2 (thrown shots ~9.8; magic bolts much less, so they drop only over long distances). lifetime in s, radius in m (the hit test). damage per hit (lands on impact, not on firing). skill gets the XP. look: bolt (glowing orb, aura colour), star (spinning throwing star), knife (thrown knife). colour 'aura' = the character's aura colour.",
+ "magic_bolt": {"speed": 30.0, "gravity": 1.2, "lifetime": 3.5, "radius": 0.3, "damage": 18.0, "skill": "magic", "look": "bolt", "colour": "aura", "size": 0.22},
+ "magic_bolt_big": {"speed": 22.0, "gravity": 1.0, "lifetime": 4.0, "radius": 0.5, "damage": 34.0, "skill": "magic", "look": "bolt", "colour": "aura", "size": 0.38},
+ "ranged_shot": {"speed": 26.0, "gravity": 9.8, "lifetime": 5.0, "radius": 0.2, "damage": 14.0, "skill": "ranged", "look": "star", "colour": [0.6, 1.0, 0.85], "size": 0.18},
+ "quick_throw": {"speed": 32.0, "gravity": 9.8, "lifetime": 4.0, "radius": 0.18, "damage": 9.0, "skill": "ranged", "look": "knife", "colour": [0.7, 1.0, 0.55], "size": 0.2},
+ "default_aura": [1.0, 0.78, 0.25]
+}

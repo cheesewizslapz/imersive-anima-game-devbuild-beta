@@ -1,0 +1,1 @@
+{"id": "ember_bolt", "name": "Ember Bolt", "icon": "res://assets/ui/icons/abilities/star_burst.png", "school": "fire", "cast_time": 1.8, "cooldown": 0.0, "gcd": true, "cost": {"resource": "mana", "amount": 30}, "range": 35, "tooltip": "Hurls a ball of embers at the target for {damage} fire damage.", "values": {"damage": "42-50"}, "combat": {"amount": 46, "kind": "damage"}}

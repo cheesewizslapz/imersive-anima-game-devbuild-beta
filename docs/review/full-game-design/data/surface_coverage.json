@@ -1,0 +1,3390 @@
+[
+  {
+    "id": "CELL_11",
+    "x_min": -4096,
+    "x_max": -3072,
+    "z_min": -4096,
+    "z_max": -3072,
+    "region": "R10",
+    "primary_role": "habitat and resource circuit",
+    "terrain_y": 326.8,
+    "resource_bands": [
+      1,
+      8,
+      9
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 76.85
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 11.42
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 5.97
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 3.71
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 2.04
+      }
+    ]
+  },
+  {
+    "id": "CELL_12",
+    "x_min": -3072,
+    "x_max": -2048,
+    "z_min": -4096,
+    "z_max": -3072,
+    "region": "R10",
+    "primary_role": "quiet scenic traversal",
+    "terrain_y": 310.3,
+    "resource_bands": [
+      1,
+      8,
+      9
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 53.63
+      },
+      {
+        "id": 17,
+        "key": "tepui_top",
+        "share_percent": 13.62
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 10.3
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 9.58
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 8.16
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 4.71
+      }
+    ]
+  },
+  {
+    "id": "CELL_13",
+    "x_min": -2048,
+    "x_max": -1024,
+    "z_min": -4096,
+    "z_max": -3072,
+    "region": "R10",
+    "primary_role": "optional survey and small discovery",
+    "terrain_y": 232.9,
+    "resource_bands": [
+      1,
+      8,
+      9
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 37.83
+      },
+      {
+        "id": 17,
+        "key": "tepui_top",
+        "share_percent": 28.96
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 11.44
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 9.1
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 7.41
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 5.25
+      }
+    ]
+  },
+  {
+    "id": "CELL_14",
+    "x_min": -1024,
+    "x_max": 0,
+    "z_min": -4096,
+    "z_max": -3072,
+    "region": "R09",
+    "primary_role": "licensed building clearings",
+    "terrain_y": 453.3,
+    "resource_bands": [
+      1,
+      8,
+      9,
+      10
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 17,
+        "key": "tepui_top",
+        "share_percent": 40.65
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 24.62
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 13.92
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 10.11
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 5.67
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 5.02
+      }
+    ]
+  },
+  {
+    "id": "CELL_15",
+    "x_min": 0,
+    "x_max": 1024,
+    "z_min": -4096,
+    "z_max": -3072,
+    "region": "R09",
+    "primary_role": "patrol or local work route",
+    "terrain_y": 427.7,
+    "resource_bands": [
+      1,
+      8,
+      9,
+      10
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 38.64
+      },
+      {
+        "id": 17,
+        "key": "tepui_top",
+        "share_percent": 20.96
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 13.24
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 12.61
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 8.76
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 5.8
+      }
+    ]
+  },
+  {
+    "id": "CELL_16",
+    "x_min": 1024,
+    "x_max": 2048,
+    "z_min": -4096,
+    "z_max": -3072,
+    "region": "R11",
+    "primary_role": "watershed stewardship",
+    "terrain_y": 337.2,
+    "resource_bands": [
+      1,
+      9,
+      10
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 42.99
+      },
+      {
+        "id": 17,
+        "key": "tepui_top",
+        "share_percent": 18.57
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 13.99
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 11.84
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 7.29
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 5.31
+      }
+    ]
+  },
+  {
+    "id": "CELL_17",
+    "x_min": 2048,
+    "x_max": 3072,
+    "z_min": -4096,
+    "z_max": -3072,
+    "region": "R11",
+    "primary_role": "predator territory with bypass",
+    "terrain_y": 716.9,
+    "resource_bands": [
+      1,
+      9,
+      10
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 61.13
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 13.53
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 9.37
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 8.59
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 5.83
+      },
+      {
+        "id": 15,
+        "key": "summit_rock",
+        "share_percent": 1.55
+      }
+    ]
+  },
+  {
+    "id": "CELL_18",
+    "x_min": 3072,
+    "x_max": 4096,
+    "z_min": -4096,
+    "z_max": -3072,
+    "region": "R11",
+    "primary_role": "camp and return route",
+    "terrain_y": 960.4,
+    "resource_bands": [
+      1,
+      9,
+      10
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 34.28
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 25.85
+      },
+      {
+        "id": 15,
+        "key": "summit_rock",
+        "share_percent": 21.73
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 10.03
+      },
+      {
+        "id": 16,
+        "key": "snow",
+        "share_percent": 3.01
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 2.98
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 2.11
+      }
+    ]
+  },
+  {
+    "id": "CELL_21",
+    "x_min": -4096,
+    "x_max": -3072,
+    "z_min": -3072,
+    "z_max": -2048,
+    "region": "R10",
+    "primary_role": "licensed building clearings",
+    "terrain_y": 341.0,
+    "resource_bands": [
+      1,
+      8,
+      9
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 69.13
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 12.55
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 6.79
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 6.5
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 5.03
+      }
+    ]
+  },
+  {
+    "id": "CELL_22",
+    "x_min": -3072,
+    "x_max": -2048,
+    "z_min": -3072,
+    "z_max": -2048,
+    "region": "R10",
+    "primary_role": "patrol or local work route",
+    "terrain_y": 270.6,
+    "resource_bands": [
+      1,
+      8,
+      9
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 43.83
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 20.95
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 17.53
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 9.08
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 8.61
+      }
+    ]
+  },
+  {
+    "id": "CELL_23",
+    "x_min": -2048,
+    "x_max": -1024,
+    "z_min": -3072,
+    "z_max": -2048,
+    "region": "R10",
+    "primary_role": "watershed stewardship",
+    "terrain_y": 252.4,
+    "resource_bands": [
+      1,
+      8,
+      9
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 59.03
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 17.75
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 11.62
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 8.65
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 2.76
+      },
+      {
+        "id": 17,
+        "key": "tepui_top",
+        "share_percent": 0.19
+      }
+    ]
+  },
+  {
+    "id": "CELL_24",
+    "x_min": -1024,
+    "x_max": 0,
+    "z_min": -3072,
+    "z_max": -2048,
+    "region": "R09",
+    "primary_role": "predator territory with bypass",
+    "terrain_y": 200.1,
+    "resource_bands": [
+      1,
+      8,
+      9,
+      10
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 53.15
+      },
+      {
+        "id": 17,
+        "key": "tepui_top",
+        "share_percent": 16.5
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 13.0
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 8.84
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 5.37
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 3.14
+      }
+    ]
+  },
+  {
+    "id": "CELL_25",
+    "x_min": 0,
+    "x_max": 1024,
+    "z_min": -3072,
+    "z_max": -2048,
+    "region": "R09",
+    "primary_role": "camp and return route",
+    "terrain_y": 168.7,
+    "resource_bands": [
+      1,
+      8,
+      9,
+      10
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 57.23
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 17.68
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 10.15
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 10.07
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 3.72
+      },
+      {
+        "id": 2,
+        "key": "stream_pool",
+        "share_percent": 0.78
+      },
+      {
+        "id": 17,
+        "key": "tepui_top",
+        "share_percent": 0.37
+      }
+    ]
+  },
+  {
+    "id": "CELL_26",
+    "x_min": 1024,
+    "x_max": 2048,
+    "z_min": -3072,
+    "z_max": -2048,
+    "region": "R07",
+    "primary_role": "habitat and resource circuit",
+    "terrain_y": 192.2,
+    "resource_bands": [
+      1,
+      7
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 47.4
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 26.11
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 15.12
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 7.31
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 4.06
+      }
+    ]
+  },
+  {
+    "id": "CELL_27",
+    "x_min": 2048,
+    "x_max": 3072,
+    "z_min": -3072,
+    "z_max": -2048,
+    "region": "R11",
+    "primary_role": "quiet scenic traversal",
+    "terrain_y": 755.2,
+    "resource_bands": [
+      1,
+      9,
+      10
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 41.25
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 20.15
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 20.11
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 13.16
+      },
+      {
+        "id": 15,
+        "key": "summit_rock",
+        "share_percent": 2.88
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 2.14
+      },
+      {
+        "id": 16,
+        "key": "snow",
+        "share_percent": 0.31
+      }
+    ]
+  },
+  {
+    "id": "CELL_28",
+    "x_min": 3072,
+    "x_max": 4096,
+    "z_min": -3072,
+    "z_max": -2048,
+    "region": "R11",
+    "primary_role": "optional survey and small discovery",
+    "terrain_y": 979.3,
+    "resource_bands": [
+      1,
+      9,
+      10
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 30.31
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 28.43
+      },
+      {
+        "id": 15,
+        "key": "summit_rock",
+        "share_percent": 21.63
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 8.17
+      },
+      {
+        "id": 16,
+        "key": "snow",
+        "share_percent": 5.51
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 3.59
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 2.36
+      }
+    ]
+  },
+  {
+    "id": "CELL_31",
+    "x_min": -4096,
+    "x_max": -3072,
+    "z_min": -2048,
+    "z_max": -1024,
+    "region": "R05",
+    "primary_role": "predator territory with bypass",
+    "terrain_y": 415.0,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 58.08
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 12.91
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 11.38
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 9.94
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 6.86
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 0.83
+      }
+    ]
+  },
+  {
+    "id": "CELL_32",
+    "x_min": -3072,
+    "x_max": -2048,
+    "z_min": -2048,
+    "z_max": -1024,
+    "region": "R05",
+    "primary_role": "camp and return route",
+    "terrain_y": 397.5,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 48.94
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 16.49
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 11.33
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 10.92
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 8.29
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 4.03
+      }
+    ]
+  },
+  {
+    "id": "CELL_33",
+    "x_min": -2048,
+    "x_max": -1024,
+    "z_min": -2048,
+    "z_max": -1024,
+    "region": "R05",
+    "primary_role": "habitat and resource circuit",
+    "terrain_y": 297.4,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 72.86
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 25.49
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.97
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.48
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.1
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 0.1
+      }
+    ]
+  },
+  {
+    "id": "CELL_34",
+    "x_min": -1024,
+    "x_max": 0,
+    "z_min": -2048,
+    "z_max": -1024,
+    "region": "R05",
+    "primary_role": "quiet scenic traversal",
+    "terrain_y": 162.1,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 90.36
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 6.11
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 2.06
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 1.01
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.42
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 0.04
+      }
+    ]
+  },
+  {
+    "id": "CELL_35",
+    "x_min": 0,
+    "x_max": 1024,
+    "z_min": -2048,
+    "z_max": -1024,
+    "region": "R03",
+    "primary_role": "optional survey and small discovery",
+    "terrain_y": 57.6,
+    "resource_bands": [
+      1,
+      4,
+      5
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 97.66
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.76
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.72
+      },
+      {
+        "id": 2,
+        "key": "stream_pool",
+        "share_percent": 0.69
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.16
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 0.01
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 0.01
+      }
+    ]
+  },
+  {
+    "id": "CELL_36",
+    "x_min": 1024,
+    "x_max": 2048,
+    "z_min": -2048,
+    "z_max": -1024,
+    "region": "R07",
+    "primary_role": "licensed building clearings",
+    "terrain_y": 121.6,
+    "resource_bands": [
+      1,
+      7
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 90.95
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 6.64
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 1.41
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.52
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.44
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 0.04
+      }
+    ]
+  },
+  {
+    "id": "CELL_37",
+    "x_min": 2048,
+    "x_max": 3072,
+    "z_min": -2048,
+    "z_max": -1024,
+    "region": "R07",
+    "primary_role": "patrol or local work route",
+    "terrain_y": 587.7,
+    "resource_bands": [
+      1,
+      7
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 65.27
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 15.88
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 7.92
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 6.1
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 2.7
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 1.69
+      },
+      {
+        "id": 15,
+        "key": "summit_rock",
+        "share_percent": 0.44
+      }
+    ]
+  },
+  {
+    "id": "CELL_38",
+    "x_min": 3072,
+    "x_max": 4096,
+    "z_min": -2048,
+    "z_max": -1024,
+    "region": "R07",
+    "primary_role": "watershed stewardship",
+    "terrain_y": 493.8,
+    "resource_bands": [
+      1,
+      7
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 45.46
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 22.92
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 19.49
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 5.42
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 4.76
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 1.94
+      }
+    ]
+  },
+  {
+    "id": "CELL_41",
+    "x_min": -4096,
+    "x_max": -3072,
+    "z_min": -1024,
+    "z_max": 0,
+    "region": "R08",
+    "primary_role": "quiet scenic traversal",
+    "terrain_y": 43.7,
+    "resource_bands": [
+      1,
+      7,
+      8,
+      9
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 25.83
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 22.92
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 18.49
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 17.56
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 9.23
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 5.96
+      }
+    ]
+  },
+  {
+    "id": "CELL_42",
+    "x_min": -3072,
+    "x_max": -2048,
+    "z_min": -1024,
+    "z_max": 0,
+    "region": "R05",
+    "primary_role": "optional survey and small discovery",
+    "terrain_y": 71.6,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 79.21
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 11.78
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 4.58
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 3.07
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 1.37
+      }
+    ]
+  },
+  {
+    "id": "CELL_43",
+    "x_min": -2048,
+    "x_max": -1024,
+    "z_min": -1024,
+    "z_max": 0,
+    "region": "R05",
+    "primary_role": "licensed building clearings",
+    "terrain_y": 277.3,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 99.46
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.54
+      }
+    ]
+  },
+  {
+    "id": "CELL_44",
+    "x_min": -1024,
+    "x_max": 0,
+    "z_min": -1024,
+    "z_max": 0,
+    "region": "R03",
+    "primary_role": "patrol or local work route",
+    "terrain_y": 71.5,
+    "resource_bands": [
+      1,
+      4,
+      5
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 99.07
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.74
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.08
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.05
+      },
+      {
+        "id": 10,
+        "key": "clearing",
+        "share_percent": 0.04
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 0.01
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 0.0
+      }
+    ]
+  },
+  {
+    "id": "CELL_45",
+    "x_min": 0,
+    "x_max": 1024,
+    "z_min": -1024,
+    "z_max": 0,
+    "region": "R03",
+    "primary_role": "watershed stewardship",
+    "terrain_y": -18.3,
+    "resource_bands": [
+      1,
+      4,
+      5
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 87.53
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 7.12
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 1.38
+      },
+      {
+        "id": 2,
+        "key": "stream_pool",
+        "share_percent": 1.09
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.98
+      },
+      {
+        "id": 13,
+        "key": "spray_moss",
+        "share_percent": 0.8
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.59
+      },
+      {
+        "id": 11,
+        "key": "trail",
+        "share_percent": 0.38
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 0.08
+      },
+      {
+        "id": 10,
+        "key": "clearing",
+        "share_percent": 0.05
+      }
+    ]
+  },
+  {
+    "id": "CELL_46",
+    "x_min": 1024,
+    "x_max": 2048,
+    "z_min": -1024,
+    "z_max": 0,
+    "region": "R03",
+    "primary_role": "predator territory with bypass",
+    "terrain_y": -13.0,
+    "resource_bands": [
+      1,
+      4,
+      5
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 97.46
+      },
+      {
+        "id": 14,
+        "key": "plateau_mistwood",
+        "share_percent": 1.33
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.6
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.38
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.23
+      }
+    ]
+  },
+  {
+    "id": "CELL_47",
+    "x_min": 2048,
+    "x_max": 3072,
+    "z_min": -1024,
+    "z_max": 0,
+    "region": "R07",
+    "primary_role": "camp and return route",
+    "terrain_y": 92.1,
+    "resource_bands": [
+      1,
+      7
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 72.72
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 14.83
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 6.7
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 3.84
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 1.91
+      }
+    ]
+  },
+  {
+    "id": "CELL_48",
+    "x_min": 3072,
+    "x_max": 4096,
+    "z_min": -1024,
+    "z_max": 0,
+    "region": "R07",
+    "primary_role": "habitat and resource circuit",
+    "terrain_y": 186.1,
+    "resource_bands": [
+      1,
+      7
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 36.18
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 29.33
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 24.96
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 6.3
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 3.25
+      }
+    ]
+  },
+  {
+    "id": "CELL_51",
+    "x_min": -4096,
+    "x_max": -3072,
+    "z_min": 0,
+    "z_max": 1024,
+    "region": "R08",
+    "primary_role": "patrol or local work route",
+    "terrain_y": -0.8,
+    "resource_bands": [
+      1,
+      7,
+      8,
+      9
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 33.01
+      },
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 32.92
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 14.35
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 13.98
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 3.74
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 0.72
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.63
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 0.62
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 0.02
+      }
+    ]
+  },
+  {
+    "id": "CELL_52",
+    "x_min": -3072,
+    "x_max": -2048,
+    "z_min": 0,
+    "z_max": 1024,
+    "region": "R08",
+    "primary_role": "watershed stewardship",
+    "terrain_y": -27.8,
+    "resource_bands": [
+      1,
+      7,
+      8,
+      9
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 50.0
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 26.99
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 19.41
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 2.41
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.58
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 0.4
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.21
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.0
+      }
+    ]
+  },
+  {
+    "id": "CELL_53",
+    "x_min": -2048,
+    "x_max": -1024,
+    "z_min": 0,
+    "z_max": 1024,
+    "region": "R01",
+    "primary_role": "predator territory with bypass",
+    "terrain_y": 43.2,
+    "resource_bands": [
+      1,
+      2
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 45.9
+      },
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 39.53
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 8.07
+      },
+      {
+        "id": 1,
+        "key": "oxbow_lake",
+        "share_percent": 3.03
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 2.27
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 0.5
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.21
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.2
+      },
+      {
+        "id": 11,
+        "key": "trail",
+        "share_percent": 0.2
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.08
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 0.01
+      }
+    ]
+  },
+  {
+    "id": "CELL_54",
+    "x_min": -1024,
+    "x_max": 0,
+    "z_min": 0,
+    "z_max": 1024,
+    "region": "R01",
+    "primary_role": "camp and return route",
+    "terrain_y": -25.1,
+    "resource_bands": [
+      1,
+      2
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 47.84
+      },
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 32.32
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 14.26
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 3.37
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.78
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 0.43
+      },
+      {
+        "id": 11,
+        "key": "trail",
+        "share_percent": 0.34
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.29
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.21
+      },
+      {
+        "id": 10,
+        "key": "clearing",
+        "share_percent": 0.16
+      }
+    ]
+  },
+  {
+    "id": "CELL_55",
+    "x_min": 0,
+    "x_max": 1024,
+    "z_min": 0,
+    "z_max": 1024,
+    "region": "R03",
+    "primary_role": "habitat and resource circuit",
+    "terrain_y": -22.9,
+    "resource_bands": [
+      1,
+      4,
+      5
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 54.93
+      },
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 25.69
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 14.29
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 2.35
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 1.01
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 0.45
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.36
+      },
+      {
+        "id": 2,
+        "key": "stream_pool",
+        "share_percent": 0.27
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 0.25
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.2
+      },
+      {
+        "id": 10,
+        "key": "clearing",
+        "share_percent": 0.18
+      },
+      {
+        "id": 11,
+        "key": "trail",
+        "share_percent": 0.04
+      }
+    ]
+  },
+  {
+    "id": "CELL_56",
+    "x_min": 1024,
+    "x_max": 2048,
+    "z_min": 0,
+    "z_max": 1024,
+    "region": "R03",
+    "primary_role": "quiet scenic traversal",
+    "terrain_y": -12.5,
+    "resource_bands": [
+      1,
+      4,
+      5
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 62.89
+      },
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 31.49
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 1.82
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 1.64
+      },
+      {
+        "id": 2,
+        "key": "stream_pool",
+        "share_percent": 0.85
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.72
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 0.49
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.09
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 0.02
+      }
+    ]
+  },
+  {
+    "id": "CELL_57",
+    "x_min": 2048,
+    "x_max": 3072,
+    "z_min": 0,
+    "z_max": 1024,
+    "region": "R02",
+    "primary_role": "optional survey and small discovery",
+    "terrain_y": -48.0,
+    "resource_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 48.2
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 26.09
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 23.27
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 0.83
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.76
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.62
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 0.24
+      }
+    ]
+  },
+  {
+    "id": "CELL_58",
+    "x_min": 3072,
+    "x_max": 4096,
+    "z_min": 0,
+    "z_max": 1024,
+    "region": "R02",
+    "primary_role": "licensed building clearings",
+    "terrain_y": 70.2,
+    "resource_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 25.51
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 22.44
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 20.84
+      },
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 14.31
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 6.92
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 5.94
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 2.63
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 1.23
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 0.19
+      }
+    ]
+  },
+  {
+    "id": "CELL_61",
+    "x_min": -4096,
+    "x_max": -3072,
+    "z_min": 1024,
+    "z_max": 2048,
+    "region": "R04",
+    "primary_role": "camp and return route",
+    "terrain_y": -57.0,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 50.52
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 29.22
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 8.11
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 6.77
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 2.06
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 1.73
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 1.18
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 0.21
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.2
+      }
+    ]
+  },
+  {
+    "id": "CELL_62",
+    "x_min": -3072,
+    "x_max": -2048,
+    "z_min": 1024,
+    "z_max": 2048,
+    "region": "R04",
+    "primary_role": "habitat and resource circuit",
+    "terrain_y": -16.2,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 51.11
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 37.65
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 9.05
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 1.13
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.67
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 0.26
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.13
+      }
+    ]
+  },
+  {
+    "id": "CELL_63",
+    "x_min": -2048,
+    "x_max": -1024,
+    "z_min": 1024,
+    "z_max": 2048,
+    "region": "R01",
+    "primary_role": "quiet scenic traversal",
+    "terrain_y": -45.7,
+    "resource_bands": [
+      1,
+      2
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 40.95
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 33.86
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 19.76
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 3.59
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 1.13
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.34
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.3
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.08
+      }
+    ]
+  },
+  {
+    "id": "CELL_64",
+    "x_min": -1024,
+    "x_max": 0,
+    "z_min": 1024,
+    "z_max": 2048,
+    "region": "R01",
+    "primary_role": "optional survey and small discovery",
+    "terrain_y": -25.8,
+    "resource_bands": [
+      1,
+      2
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 52.29
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 24.87
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 17.79
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 3.18
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 0.99
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.56
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.29
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.02
+      }
+    ]
+  },
+  {
+    "id": "CELL_65",
+    "x_min": 0,
+    "x_max": 1024,
+    "z_min": 1024,
+    "z_max": 2048,
+    "region": "R01",
+    "primary_role": "licensed building clearings",
+    "terrain_y": -23.2,
+    "resource_bands": [
+      1,
+      2
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 47.72
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 29.98
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 14.95
+      },
+      {
+        "id": 1,
+        "key": "oxbow_lake",
+        "share_percent": 3.02
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 2.04
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 1.66
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.26
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.26
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.11
+      }
+    ]
+  },
+  {
+    "id": "CELL_66",
+    "x_min": 1024,
+    "x_max": 2048,
+    "z_min": 1024,
+    "z_max": 2048,
+    "region": "R02",
+    "primary_role": "patrol or local work route",
+    "terrain_y": -62.6,
+    "resource_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 50.98
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 31.23
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 9.66
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 5.25
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 1.6
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 0.6
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.51
+      },
+      {
+        "id": 2,
+        "key": "stream_pool",
+        "share_percent": 0.16
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 0.01
+      }
+    ]
+  },
+  {
+    "id": "CELL_67",
+    "x_min": 2048,
+    "x_max": 3072,
+    "z_min": 1024,
+    "z_max": 2048,
+    "region": "R02",
+    "primary_role": "watershed stewardship",
+    "terrain_y": -38.8,
+    "resource_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 46.39
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 40.81
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 5.41
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 4.58
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 1.44
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 0.9
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 0.33
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 0.12
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.01
+      }
+    ]
+  },
+  {
+    "id": "CELL_68",
+    "x_min": 3072,
+    "x_max": 4096,
+    "z_min": 1024,
+    "z_max": 2048,
+    "region": "R06",
+    "primary_role": "predator territory with bypass",
+    "terrain_y": 73.7,
+    "resource_bands": [
+      1,
+      6,
+      7
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 22.67
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 20.05
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 19.95
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 11.55
+      },
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 10.81
+      },
+      {
+        "id": 0,
+        "key": "river",
+        "share_percent": 9.92
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 2.19
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 1.76
+      },
+      {
+        "id": 3,
+        "key": "sandbar",
+        "share_percent": 1.1
+      }
+    ]
+  },
+  {
+    "id": "CELL_71",
+    "x_min": -4096,
+    "x_max": -3072,
+    "z_min": 2048,
+    "z_max": 3072,
+    "region": "R04",
+    "primary_role": "optional survey and small discovery",
+    "terrain_y": -58.5,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 18,
+        "key": "basin_lake",
+        "share_percent": 43.98
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 20.67
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 14.27
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 8.37
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 7.57
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 4.33
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.81
+      }
+    ]
+  },
+  {
+    "id": "CELL_72",
+    "x_min": -3072,
+    "x_max": -2048,
+    "z_min": 2048,
+    "z_max": 3072,
+    "region": "R04",
+    "primary_role": "licensed building clearings",
+    "terrain_y": -63.6,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 64.99
+      },
+      {
+        "id": 18,
+        "key": "basin_lake",
+        "share_percent": 25.35
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 4.77
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 2.48
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 2.36
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 0.03
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.02
+      }
+    ]
+  },
+  {
+    "id": "CELL_73",
+    "x_min": -2048,
+    "x_max": -1024,
+    "z_min": 2048,
+    "z_max": 3072,
+    "region": "R04",
+    "primary_role": "patrol or local work route",
+    "terrain_y": 4.3,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 84.47
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 7.8
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 7.14
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.46
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 0.13
+      }
+    ]
+  },
+  {
+    "id": "CELL_74",
+    "x_min": -1024,
+    "x_max": 0,
+    "z_min": 2048,
+    "z_max": 3072,
+    "region": "R01",
+    "primary_role": "watershed stewardship",
+    "terrain_y": 50.8,
+    "resource_bands": [
+      1,
+      2
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 84.41
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 9.57
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 5.57
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.4
+      },
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 0.06
+      }
+    ]
+  },
+  {
+    "id": "CELL_75",
+    "x_min": 0,
+    "x_max": 1024,
+    "z_min": 2048,
+    "z_max": 3072,
+    "region": "R02",
+    "primary_role": "predator territory with bypass",
+    "terrain_y": 35.5,
+    "resource_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 88.88
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 8.49
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 2.31
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.32
+      }
+    ]
+  },
+  {
+    "id": "CELL_76",
+    "x_min": 1024,
+    "x_max": 2048,
+    "z_min": 2048,
+    "z_max": 3072,
+    "region": "R02",
+    "primary_role": "camp and return route",
+    "terrain_y": 37.9,
+    "resource_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 84.68
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 7.33
+      },
+      {
+        "id": 5,
+        "key": "floodplain_jungle",
+        "share_percent": 5.79
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 1.92
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 0.28
+      }
+    ]
+  },
+  {
+    "id": "CELL_77",
+    "x_min": 2048,
+    "x_max": 3072,
+    "z_min": 2048,
+    "z_max": 3072,
+    "region": "R02",
+    "primary_role": "habitat and resource circuit",
+    "terrain_y": 50.8,
+    "resource_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 62.55
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 23.31
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 9.08
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 2.54
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 2.52
+      }
+    ]
+  },
+  {
+    "id": "CELL_78",
+    "x_min": 3072,
+    "x_max": 4096,
+    "z_min": 2048,
+    "z_max": 3072,
+    "region": "R06",
+    "primary_role": "quiet scenic traversal",
+    "terrain_y": 114.5,
+    "resource_bands": [
+      1,
+      6,
+      7
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 32.2
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 30.91
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 17.54
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 14.23
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 5.12
+      }
+    ]
+  },
+  {
+    "id": "CELL_81",
+    "x_min": -4096,
+    "x_max": -3072,
+    "z_min": 3072,
+    "z_max": 4096,
+    "region": "R04",
+    "primary_role": "watershed stewardship",
+    "terrain_y": 234.7,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 30.81
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 27.21
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 19.64
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 15.05
+      },
+      {
+        "id": 18,
+        "key": "basin_lake",
+        "share_percent": 3.81
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 2.3
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 1.18
+      }
+    ]
+  },
+  {
+    "id": "CELL_82",
+    "x_min": -3072,
+    "x_max": -2048,
+    "z_min": 3072,
+    "z_max": 4096,
+    "region": "R04",
+    "primary_role": "predator territory with bypass",
+    "terrain_y": 158.1,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 30.85
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 30.29
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 17.22
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 14.74
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 4.48
+      },
+      {
+        "id": 18,
+        "key": "basin_lake",
+        "share_percent": 1.47
+      },
+      {
+        "id": 4,
+        "key": "mud_reeds",
+        "share_percent": 0.94
+      }
+    ]
+  },
+  {
+    "id": "CELL_83",
+    "x_min": -2048,
+    "x_max": -1024,
+    "z_min": 3072,
+    "z_max": 4096,
+    "region": "R04",
+    "primary_role": "camp and return route",
+    "terrain_y": 211.9,
+    "resource_bands": [
+      1,
+      5,
+      6
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 32.09
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 31.44
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 20.77
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 13.04
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 2.65
+      }
+    ]
+  },
+  {
+    "id": "CELL_84",
+    "x_min": -1024,
+    "x_max": 0,
+    "z_min": 3072,
+    "z_max": 4096,
+    "region": "R01",
+    "primary_role": "habitat and resource circuit",
+    "terrain_y": 244.6,
+    "resource_bands": [
+      1,
+      2
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 36.52
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 31.28
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 15.85
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 13.42
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 2.93
+      }
+    ]
+  },
+  {
+    "id": "CELL_85",
+    "x_min": 0,
+    "x_max": 1024,
+    "z_min": 3072,
+    "z_max": 4096,
+    "region": "R02",
+    "primary_role": "quiet scenic traversal",
+    "terrain_y": 355.8,
+    "resource_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 34.87
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 32.73
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 15.8
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 12.29
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 4.3
+      }
+    ]
+  },
+  {
+    "id": "CELL_86",
+    "x_min": 1024,
+    "x_max": 2048,
+    "z_min": 3072,
+    "z_max": 4096,
+    "region": "R02",
+    "primary_role": "optional survey and small discovery",
+    "terrain_y": 255.8,
+    "resource_bands": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 36.49
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 23.47
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 22.51
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 14.86
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 2.67
+      }
+    ]
+  },
+  {
+    "id": "CELL_87",
+    "x_min": 2048,
+    "x_max": 3072,
+    "z_min": 3072,
+    "z_max": 4096,
+    "region": "R06",
+    "primary_role": "licensed building clearings",
+    "terrain_y": 202.0,
+    "resource_bands": [
+      1,
+      6,
+      7
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 30.84
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 29.14
+      },
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 24.72
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 11.5
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 3.8
+      }
+    ]
+  },
+  {
+    "id": "CELL_88",
+    "x_min": 3072,
+    "x_max": 4096,
+    "z_min": 3072,
+    "z_max": 4096,
+    "region": "R06",
+    "primary_role": "patrol or local work route",
+    "terrain_y": 257.5,
+    "resource_bands": [
+      1,
+      6,
+      7
+    ],
+    "placement_intent": "Keep habitat/travel continuous; inspect slope and water before placing any node.",
+    "quiet_share_percent": 60,
+    "collision_verified": false,
+    "biomes": [
+      {
+        "id": 7,
+        "key": "hill_crest",
+        "share_percent": 38.22
+      },
+      {
+        "id": 9,
+        "key": "scree",
+        "share_percent": 26.61
+      },
+      {
+        "id": 6,
+        "key": "glowcanopy_jungle",
+        "share_percent": 17.33
+      },
+      {
+        "id": 8,
+        "key": "cliff",
+        "share_percent": 12.18
+      },
+      {
+        "id": 12,
+        "key": "glade",
+        "share_percent": 5.65
+      }
+    ]
+  }
+]

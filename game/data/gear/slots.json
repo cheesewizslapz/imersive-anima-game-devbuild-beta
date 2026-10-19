@@ -1,0 +1,121 @@
+{
+ "note": "Character screen paper-doll slots (charscreen, Oct 12, 2026). side = which column of the paper doll; accepts = the item 'slot' values it holds. Data-driven: the screen builds its slots from this list. Skills helper (Oct 12, Tyler): shoulder, waist and wrist slots (the leaf pauldron, the wanderer sash and the leather bracer).",
+ "slots": [
+  {
+   "id": "head",
+   "label": "Head",
+   "side": "left",
+   "accepts": [
+    "head"
+   ]
+  },
+  {
+   "id": "shoulder",
+   "label": "Shoulders",
+   "side": "left",
+   "accepts": [
+    "shoulder"
+   ]
+  },
+  {
+   "id": "chest",
+   "label": "Chest",
+   "side": "left",
+   "accepts": [
+    "chest"
+   ]
+  },
+  {
+   "id": "hands",
+   "label": "Hands",
+   "side": "left",
+   "accepts": [
+    "hands"
+   ]
+  },
+  {
+   "id": "legs",
+   "label": "Legs",
+   "side": "left",
+   "accepts": [
+    "legs"
+   ]
+  },
+  {
+   "id": "feet",
+   "label": "Feet",
+   "side": "left",
+   "accepts": [
+    "feet"
+   ]
+  },
+  {
+   "id": "back",
+   "label": "Back",
+   "side": "right",
+   "accepts": [
+    "back"
+   ]
+  },
+  {
+   "id": "waist",
+   "label": "Waist",
+   "side": "right",
+   "accepts": [
+    "waist"
+   ]
+  },
+  {
+   "id": "wrist",
+   "label": "Wrists",
+   "side": "right",
+   "accepts": [
+    "wrist"
+   ]
+  },
+  {
+   "id": "main_hand",
+   "label": "Main hand",
+   "side": "right",
+   "accepts": [
+    "main_hand",
+    "off_hand"
+   ],
+   "hand": "right"
+  },
+  {
+   "id": "off_hand",
+   "label": "Off hand",
+   "side": "right",
+   "accepts": [
+    "main_hand",
+    "off_hand"
+   ],
+   "hand": "left"
+  },
+  {
+   "id": "movement",
+   "label": "Movement",
+   "side": "right",
+   "accepts": [
+    "movement"
+   ]
+  },
+  {
+   "id": "trinket_1",
+   "label": "Trinket",
+   "side": "right",
+   "accepts": [
+    "trinket"
+   ]
+  },
+  {
+   "id": "trinket_2",
+   "label": "Trinket",
+   "side": "right",
+   "accepts": [
+    "trinket"
+   ]
+  }
+ ]
+}

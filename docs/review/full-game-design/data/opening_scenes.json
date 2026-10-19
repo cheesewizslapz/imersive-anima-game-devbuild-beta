@@ -1,0 +1,362 @@
+[
+  {
+    "id": "OPN01",
+    "name": "Home morning",
+    "quest": "MQ01",
+    "cast": [
+      "ROLE_PARENT_A",
+      "ROLE_PARENT_B",
+      "ROLE_BROTHER",
+      "ROLE_SISTER"
+    ],
+    "location": "homestead",
+    "completion_flag": "home_morning_seen",
+    "action": "Explore the occupied home, share breakfast, finish the pack and hear why the family wants news.",
+    "sample_dialogue": "Parent: Find out for yourself. Come home and tell us.",
+    "return_behavior": "Family talks about the coming journey; do not replay the first greeting.",
+    "guard": "Player decides when to leave; packing has no mandatory profession quota.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 1
+  },
+  {
+    "id": "OPN02",
+    "name": "Garden gate",
+    "quest": "MQ01",
+    "cast": [
+      "ROLE_PARENT_B"
+    ],
+    "location": "homestead gate",
+    "completion_flag": "home_departed",
+    "action": "Choose or decline a personal keepsake, finish the goodbye and walk into the woodland.",
+    "sample_dialogue": "Parent: Write when you reach town.",
+    "return_behavior": "Return visits recognize a journey underway; family is alive.",
+    "guard": "Keepsake and essentials issued once; all origins share the motive.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 2
+  },
+  {
+    "id": "OPN03",
+    "name": "First camp",
+    "quest": "MQ01",
+    "cast": [],
+    "location": "woodland camp",
+    "completion_flag": "camp_ready",
+    "action": "Find usable water and shelter; supplied food or optional local activity allows a quiet evening.",
+    "sample_dialogue": "Player optional: I wonder how far the road goes.",
+    "return_behavior": "The journal remembers the chosen camp; ordinary resting stays possible.",
+    "guard": "S25 is optional and never reveals the World Tree.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 3
+  },
+  {
+    "id": "OPN04",
+    "name": "Clash and dawn",
+    "quest": "MQ01",
+    "cast": [],
+    "location": "woodland camp",
+    "completion_flag": "clash_survived",
+    "action": "React to the collision, reach stable shelter, then recover reachable belongings at dawn.",
+    "sample_dialogue": "Journal: Two enormous creatures collided above the camp. Their identities are unknown.",
+    "return_behavior": "The camp shows damage; no repeated first survival reward.",
+    "guard": "Player never fights the manifestations; save at the safe encounter boundary.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 4
+  },
+  {
+    "id": "OPN05",
+    "name": "Road help and first arrival",
+    "quest": "MQ02",
+    "cast": [
+      "NPC001",
+      "NPC003",
+      "NPC004"
+    ],
+    "location": "road and Old Crown Ford",
+    "completion_flag": "ford_arrived",
+    "action": "Secure Bartle and cargo, accompany short wagon stages, see giant local trees, then enter the trading yard.",
+    "sample_dialogue": "Bartle: This is the one who got us moving again.",
+    "return_behavior": "Bartle recalls the recovery; Ketta remembers examining the wagon.",
+    "guard": "The animal is safe before cargo recovery; cinematic framing cannot remove necessary input.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 5
+  },
+  {
+    "id": "OPN07",
+    "name": "First supper",
+    "quest": "MQ02",
+    "cast": [
+      "NPC001",
+      "NPC323"
+    ],
+    "location": "Denas inn",
+    "completion_flag": "first_inn_rest",
+    "action": "Eat, hear a modest toast, speak to travelers or retire; leave space for pride and anxiety.",
+    "sample_dialogue": "Dena: Wanted to see the world? Decent place to start.",
+    "return_behavior": "Later stays offer ordinary greetings; first toast is not compulsory again.",
+    "guard": "Chronologically before OPN06; stable scene IDs do not specify chronological order. Safe bed without an unrelated grind.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 6
+  },
+  {
+    "id": "OPN06",
+    "name": "Bartles dependable animal",
+    "quest": "MQ03",
+    "cast": [
+      "NPC001",
+      "NPC003",
+      "NPC323"
+    ],
+    "location": "town courtyards and stream",
+    "completion_flag": "market_animal_returned",
+    "action": "Follow the escaped animal through the market, resolve the contained outer-edge danger, return deliveries and inspect the torn strap.",
+    "sample_dialogue": "Bartle: I checked every box. Did not check what was carrying them.",
+    "return_behavior": "Animal remains settled; returned parcels are not reissued.",
+    "guard": "A short town vignette after the first inn night, not another numbered main quest; no repair bill.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 7
+  },
+  {
+    "id": "OPN08",
+    "name": "Hands for the gathering",
+    "quest": "MQ03",
+    "cast": [
+      "NPC004",
+      "NPC002",
+      "NPC003"
+    ],
+    "location": "gathering green",
+    "completion_flag": "gathering_prepared",
+    "action": "Compare Jory and Kettas support ideas, test the joint and see a combined solution carry the table.",
+    "sample_dialogue": "Ketta: It will hold the weight. Jory: And leave room for people to sit.",
+    "return_behavior": "The completed support remains visible and later pays off during evacuation.",
+    "guard": "Public supplies support every essential action; no mandatory crafting threshold.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 8
+  },
+  {
+    "id": "OPN09",
+    "name": "Nells place",
+    "quest": "MQ03",
+    "cast": [
+      "NPC203",
+      "NPC004"
+    ],
+    "location": "gathering table",
+    "completion_flag": "crew_inquiry_accepted",
+    "action": "Notice the kept meal and lamp; compare Ivens dates with the familys last message and accept the inquiry.",
+    "sample_dialogue": "Eris: She said not to save the good bowl. I saved it anyway.",
+    "return_behavior": "Before rescue Eris asks about useful news; after rescue she acknowledges Nells return.",
+    "guard": "Concern becomes an inquiry, not a hidden timer; avoid exposing private side-story recipients.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 9
+  },
+  {
+    "id": "OPN10",
+    "name": "Stolen material load",
+    "quest": "S77",
+    "cast": [
+      "NPC003"
+    ],
+    "location": "cart and theft camp",
+    "completion_flag": "forge_load_returned",
+    "action": "Recover the marked load, collect the route record and finish the paid theft job.",
+    "sample_dialogue": "Ketta: Those are the right marks. Now we can stop arguing with the delivery date.",
+    "return_behavior": "Evidence found at the quarry first is accepted; no duplicate load payment.",
+    "guard": "Separate from scattered market deliveries and Ivens expedition.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 10
+  },
+  {
+    "id": "OPN11",
+    "name": "Quarry assessment",
+    "quest": "S78",
+    "cast": [
+      "NPC003"
+    ],
+    "location": "D01 Lantern Quarry",
+    "completion_flag": "quarry_assessed",
+    "action": "Hear the former workers account, pass thieves, confront the Mauler, return work crate and personal marker.",
+    "sample_dialogue": "Former worker: Tell me whether it is usable. Not whether you were brave.",
+    "return_behavior": "Reuse report and returned marker stay recorded; later combat uses an explicit replay context.",
+    "guard": "S27 shares marker recovery instead of duplicating it. Khorvask is not Vharok.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 11
+  },
+  {
+    "id": "OPN12",
+    "name": "Gales records",
+    "quest": "S02",
+    "cast": [
+      "NPC005"
+    ],
+    "location": "Gales tower",
+    "completion_flag": "gale_record_copied",
+    "action": "After the borrowed kettle, protect exposed marks and copy readable evidence without removing the source.",
+    "sample_dialogue": "Gale: I can read that much. The rest, I would be guessing.",
+    "return_behavior": "Gale acknowledges the preserved record, not an unfulfilled demand.",
+    "guard": "Optional context; he neither identifies Salarn nor grants mandatory climbing access.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 12
+  },
+  {
+    "id": "OPN13",
+    "name": "Barricade evidence",
+    "quest": "MQ04",
+    "cast": [
+      "NPC003"
+    ],
+    "location": "waystation outer camp",
+    "completion_flag": "rescue_route_known",
+    "action": "Compare abandoned work, removed recovery tools and a fastening made from outside; summon the supplied rescue team.",
+    "sample_dialogue": "Ketta: An animal did not fasten that. We go in with support.",
+    "return_behavior": "The crew advances to the rescue threshold; no new unrelated invitation.",
+    "guard": "Once this flag is set proceed to MQ05 without optional quotas.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 13
+  },
+  {
+    "id": "OPN14",
+    "name": "Reach Nells refuge",
+    "quest": "MQ05",
+    "cast": [
+      "NPC007"
+    ],
+    "location": "D02 lower halls",
+    "completion_flag": "nell_refuge_reached",
+    "action": "Secure the braced approach, overcome the Oruveth hazard and reach the accounted-for refuge.",
+    "sample_dialogue": "Nell: We counted this morning. I want the same number at the surface.",
+    "return_behavior": "Refuge conversation recalls known facts without resetting water or provisions.",
+    "guard": "Recent expedition stores and accessible water explain survival.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 14
+  },
+  {
+    "id": "OPN15",
+    "name": "Everybody at the surface",
+    "quest": "MQ05",
+    "cast": [
+      "NPC007",
+      "NPC203",
+      "NPC204",
+      "NPC205"
+    ],
+    "location": "surface return threshold",
+    "completion_flag": "crew_rescued",
+    "action": "Protect the marked escape, let Nell lead, count survivors at the surface and reunite households.",
+    "sample_dialogue": "Eris: Sit down first. You can tell me after.",
+    "return_behavior": "Nell and workers remain safe; family meal and optional follow-ups now change state.",
+    "guard": "No later event silently re-traps Lenn or Mila; old hall exploration waits until this is complete.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 15
+  },
+  {
+    "id": "OPN16",
+    "name": "Contract revoked",
+    "quest": "MQ06",
+    "cast": [
+      "NPC004",
+      "NPC007"
+    ],
+    "location": "town civic worktable",
+    "completion_flag": "iven_contract_revoked",
+    "action": "Compare testimony and physical evidence, revoke Ivens control and assign a supported reclamation crew.",
+    "sample_dialogue": "Elda: A claim does not give him the right to abandon people.",
+    "return_behavior": "Iven is never described as the lawful site owner again.",
+    "guard": "Paper supplies authority; it does not remove armed resistance by magic.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 16
+  },
+  {
+    "id": "OPN17",
+    "name": "Depot recovery",
+    "quest": "MQ06",
+    "cast": [
+      "NPC001",
+      "NPC002",
+      "NPC003",
+      "NPC006"
+    ],
+    "location": "waystation upper depot",
+    "completion_flag": "depot_secured",
+    "action": "Face enforcers, allow surrender, respond to Ivens fire and keep the Vharok away from the escape lane.",
+    "sample_dialogue": "Jory: This way. Ketta, the brace. I will hold the opening.",
+    "return_behavior": "The dispatched crew is accounted for and the cleared depot awaits inspection.",
+    "guard": "Fire and beast escape run continuously. Already rescued workers are home, not trapped a second time.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 17
+  },
+  {
+    "id": "OPN18",
+    "name": "Road in use",
+    "quest": "MQ07",
+    "cast": [
+      "NPC001",
+      "NPC003",
+      "NPC204",
+      "NPC205"
+    ],
+    "location": "reopened route",
+    "completion_flag": "road_open",
+    "action": "See the scheduled convoy use repaired space and allow chosen livelihoods to continue.",
+    "sample_dialogue": "Bartle: Listen. Wheels. That is what we were trying to get back.",
+    "return_behavior": "Traffic and worker schedules reflect the reopening.",
+    "guard": "Inspection precedes opening; no ambush in S30 just to cancel the result.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 18
+  },
+  {
+    "id": "OPN19",
+    "name": "The kept place",
+    "quest": "MQ07",
+    "cast": [
+      "NPC004",
+      "NPC007",
+      "NPC001",
+      "NPC203"
+    ],
+    "location": "gathering green",
+    "completion_flag": "guild_recommendation_received",
+    "action": "Share the regional celebration, receive a deed-based recommendation and settle the equipment choice.",
+    "sample_dialogue": "Nell: There is a place here. You do not have to stand in the doorway.",
+    "return_behavior": "Optional guests reflect completed stories; incomplete side work remains available.",
+    "guard": "Reward once; inventory overflow remains claimable.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 19
+  },
+  {
+    "id": "OPN20",
+    "name": "World beyond the woodland",
+    "quest": "MQ07",
+    "cast": [
+      "NPC001"
+    ],
+    "location": "woodland exit and Confluence approach",
+    "completion_flag": "confluence_arrived",
+    "action": "Take in the earned World Tree vista, then arrive at the regional city with time before the Guild job.",
+    "sample_dialogue": "Bartle: Take your time. The road is still here when you finish looking.",
+    "return_behavior": "The vista can be revisited; Guild contract remains available.",
+    "guard": "Preserve actual Tree/island positions and future capital reveals; no mandatory fly-through.",
+    "interruption": "Resume the active safe scene step; preserve committed evidence and completed rewards.",
+    "reference": "32-Opening-Campaign-Continuity.md",
+    "sequence_order": 20
+  }
+]

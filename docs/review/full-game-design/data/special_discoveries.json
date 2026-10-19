@@ -1,0 +1,44 @@
+[
+  {
+    "id": "DISC_LANTERN",
+    "name": "A Light with an Opinion",
+    "region": "R02",
+    "prerequisite": "MQ05",
+    "steps": [
+      "Visit the safe older watchtower room after the rescue.",
+      "Record the lantern context and let Gale identify its limits.",
+      "Repair the contact with supplied assistance or Relic Recovery fifteen.",
+      "Ask the lantern whether it wants to travel and accept its condition of accurate records."
+    ],
+    "reward": "ITEM_FIELD_LANTERN",
+    "main_gate": false
+  },
+  {
+    "id": "DISC_LILT",
+    "name": "A Field Partnership",
+    "region": "R06",
+    "prerequisite": "MQ12",
+    "steps": [
+      "Complete one requested safe network circuit with Tilli.",
+      "Hear Lilt's field preference and choose a support routine.",
+      "Practice follow, hold, interact and retreat in a bounded service space.",
+      "Accept a partnership rather than ownership of the rescued S86 unit."
+    ],
+    "reward": "COMP09",
+    "main_gate": false
+  },
+  {
+    "id": "DISC_KEEPER",
+    "name": "The First Quiet Approach",
+    "region": "R01",
+    "prerequisite": "MQ03",
+    "steps": [
+      "Meet Nalo and observe a domestic Ruvashi without pursuing it.",
+      "Prepare and offer approved feed, then wait for the animal's response.",
+      "Practice follow and retreat with a willing ordinary helper.",
+      "At Beastkeeping eleven, arrange a suitable stable and meet two unrelated adult family records for optional care/breeding."
+    ],
+    "reward": "Common helper partnership and care curriculum; not automatic capture of S11's animal.",
+    "main_gate": false
+  }
+]

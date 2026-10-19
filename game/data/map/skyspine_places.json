@@ -1,0 +1,242 @@
+{
+ "about": "M map for SKYSPINE (map helper, Oct 11, 2026). Godot world coordinates. type = icon; tier 0 shows always, 1 when zoomed in, 2 up close. Outdoor places take their height from Terrain3D when you arrive.",
+ "region": "skyspine",
+ "title": "SKYSPINE",
+ "subtitle": "above Stillglass Tarn  \u00b7  Pearl Spire Peaks",
+ "map_image": "res://data/map/skyspine_map.jpg",
+ "map_px": 2048,
+ "map_size_m": 4096,
+ "map_origin_godot": [
+  -2048.0,
+  -2048.0
+ ],
+ "meters_per_pixel": 2.0,
+ "places": [
+  {
+   "id": "monastery_pad",
+   "name": "The Landing",
+   "note": "the monastery's travel pad",
+   "type": "pad",
+   "tier": 0,
+   "x": -540.0,
+   "z": 900.0,
+   "look": [
+    260,
+    1600,
+    -1640
+   ],
+   "ground_y": 200.0
+  },
+  {
+   "id": "village_square",
+   "name": "Village square",
+   "note": "monastery-village terrace",
+   "type": "plaza",
+   "tier": 0,
+   "x": -673.0,
+   "z": 899.0,
+   "look": [
+    260,
+    1600,
+    -1640
+   ],
+   "ground_y": 214.0
+  },
+  {
+   "id": "west_ridge_knife",
+   "name": "West knife ridge",
+   "note": "up the crest to the summit",
+   "type": "view",
+   "tier": 0,
+   "x": -1096.1,
+   "z": -638.9,
+   "look": [
+    260,
+    1600,
+    -1640
+   ],
+   "ground_y": 719.6
+  },
+  {
+   "id": "lake_south_shore",
+   "name": "Stillglass Tarn shore",
+   "note": "the frozen lake's south shore",
+   "type": "water",
+   "tier": 0,
+   "x": -40.0,
+   "z": 285.0,
+   "look": [
+    260,
+    1600,
+    -1640
+   ],
+   "ground_y": 2.12
+  },
+  {
+   "id": "moraine_crest",
+   "name": "Moraine crest",
+   "note": "above the glacier's snout",
+   "type": "view",
+   "tier": 1,
+   "x": -238.0,
+   "z": -250.0,
+   "look": [
+    260,
+    1600,
+    -1640
+   ],
+   "ground_y": 13.4
+  },
+  {
+   "id": "falls_alcove",
+   "name": "Frozen falls alcove",
+   "note": "under the ice curtain",
+   "type": "falls",
+   "tier": 0,
+   "x": 558.4,
+   "z": -60.2,
+   "look": [
+    260,
+    1600,
+    -1640
+   ],
+   "ground_y": 52.12
+  },
+  {
+   "id": "gorge_rim",
+   "name": "Gorge rim",
+   "note": "the slot gorge and the cloud sea",
+   "type": "view",
+   "tier": 1,
+   "x": -40.0,
+   "z": 1420.0,
+   "look": [
+    260,
+    1600,
+    -1640
+   ],
+   "ground_y": -56.12
+  },
+  {
+   "id": "hanging_valley",
+   "name": "Hanging valley",
+   "note": "above the frozen waterfall",
+   "type": "view",
+   "tier": 1,
+   "x": 901.6,
+   "z": -92.2,
+   "look": [
+    260,
+    1600,
+    -1640
+   ],
+   "ground_y": 269.2
+  },
+  {
+   "id": "lake_ice",
+   "name": "On the ice",
+   "note": "middle of the frozen tarn",
+   "type": "water",
+   "tier": 1,
+   "x": 0.0,
+   "z": 0.0,
+   "look": [
+    260,
+    1600,
+    -1640
+   ],
+   "y": 0.05,
+   "interior": true
+  }
+ ],
+ "labels": [
+  {
+   "text": "THE SKYSPINE",
+   "x": 260.0,
+   "z": -1500.0,
+   "kind": "region",
+   "tier": 0,
+   "size": 1.5
+  },
+  {
+   "text": "Stillglass Tarn",
+   "x": 234.0,
+   "z": -42.0,
+   "kind": "water",
+   "tier": 0,
+   "size": 1.2
+  },
+  {
+   "text": "Pearl Spire Peaks",
+   "x": -900.0,
+   "z": -1300.0,
+   "kind": "area",
+   "tier": 0,
+   "size": 1.1
+  },
+  {
+   "text": "Glacier",
+   "x": 120.0,
+   "z": -560.0,
+   "kind": "feature",
+   "tier": 0,
+   "size": 1.0
+  },
+  {
+   "text": "Icefall",
+   "x": 200.0,
+   "z": -700.0,
+   "kind": "feature",
+   "tier": 1,
+   "size": 0.85
+  },
+  {
+   "text": "Monastery village",
+   "x": -680.0,
+   "z": 960.0,
+   "kind": "feature",
+   "tier": 0,
+   "size": 0.95
+  },
+  {
+   "text": "Slot gorge",
+   "x": -150.0,
+   "z": 1500.0,
+   "kind": "feature",
+   "tier": 1,
+   "size": 0.85
+  },
+  {
+   "text": "Summit",
+   "x": 260.0,
+   "z": -1700.0,
+   "kind": "feature",
+   "tier": 1,
+   "size": 0.9
+  },
+  {
+   "text": "Pilgrim Stair",
+   "x": -483.0,
+   "z": 1087.2,
+   "kind": "trail",
+   "tier": 1,
+   "size": 0.75
+  },
+  {
+   "text": "Lake Trail",
+   "x": 248.2,
+   "z": 255.5,
+   "kind": "trail",
+   "tier": 1,
+   "size": 0.75
+  },
+  {
+   "text": "Moraine Trail",
+   "x": -259.9,
+   "z": -110.2,
+   "kind": "trail",
+   "tier": 1,
+   "size": 0.75
+  }
+ ]
+}

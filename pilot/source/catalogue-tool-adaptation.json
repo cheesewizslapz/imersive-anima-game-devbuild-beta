@@ -1,0 +1,44 @@
+{
+  "authorship": "Adapted Quaternius CC0 catalogue copies; originals unchanged. Runtime reskin retains UV textures and normal/roughness maps. Rod staged only, not a fishing-system implementation.",
+  "tools": [
+    {
+      "family": "axe",
+      "source": "assets/catalogue/quaternius/fantasypropsmegakit/glTF/Axe_Bronze.gltf",
+      "source_dimensions_xyz": [
+        0.2944630980491638,
+        0.04601511359214783,
+        0.8269259929656982
+      ],
+      "handle_axis_source": 2,
+      "length_m": 0.65,
+      "grip_from_base_m": 0.12,
+      "triangles": 826
+    },
+    {
+      "family": "pick",
+      "source": "assets/catalogue/quaternius/fantasypropsmegakit/glTF/Pickaxe_Bronze.gltf",
+      "source_dimensions_xyz": [
+        0.8128515481948853,
+        0.13565810024738312,
+        1.197621464729309
+      ],
+      "handle_axis_source": 2,
+      "length_m": 0.75,
+      "grip_from_base_m": 0.12,
+      "triangles": 776
+    },
+    {
+      "family": "rod",
+      "source": "assets/catalogue/quaternius/cutefish/FishingRod_Lvl1.fbx",
+      "source_dimensions_xyz": [
+        0.20837348699569702,
+        0.5768750905990601,
+        6.304801940917969
+      ],
+      "handle_axis_source": 2,
+      "length_m": 1.7,
+      "grip_from_base_m": 0.16,
+      "triangles": 308
+    }
+  ]
+}

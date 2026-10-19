@@ -1,0 +1,143 @@
+[
+  {
+    "id": "NQ01",
+    "name": "The Landing with No Skyline",
+    "levels": [
+      65,
+      90
+    ],
+    "prerequisite": null,
+    "entry": "Level 65 and local public arrival; MQ09 introduction is helpful but not a gate.",
+    "stages": [
+      {
+        "id": "NQ01_01",
+        "objective": "Read Ooli's optional introduction after MQ09; or meet the local quaykeeper independently after reaching level 65.",
+        "anchor": "P16",
+        "completion": "Authoritative success event saved once; dialogue may be replayed without reward.",
+        "retry": "Return to last safe dry refuge; retain earlier evidence and completed stages."
+      },
+      {
+        "id": "NQ01_02",
+        "objective": "Help match an ordinary delayed household delivery to the correct stilt home; inspect its cargo seal with permission.",
+        "anchor": "P16",
+        "completion": "Authoritative success event saved once; dialogue may be replayed without reward.",
+        "retry": "Return to last safe dry refuge; retain earlier evidence and completed stages."
+      },
+      {
+        "id": "NQ01_03",
+        "objective": "Accept a local invitation and descend with the supplied public host. Reveal Neravel's hidden receiving halls and the larger lake network.",
+        "anchor": "P13",
+        "completion": "Authoritative success event saved once; dialogue may be replayed without reward.",
+        "retry": "Return to last safe dry refuge; retain earlier evidence and completed stages."
+      }
+    ],
+    "outcome": "Neravel discovered; ordinary visitor access remains available.",
+    "host_contact": "NPC015",
+    "local_speaker": "Named quaykeeper/caretaker cast in local scene; established southern contacts provide letters and return responses rather than teleporting into the north.",
+    "urgency": "Optional at safe pauses only; never during a known rescue or divine battle.",
+    "reward": {
+      "copper": 1800,
+      "class_xp": 0,
+      "items": [],
+      "first_clear_only": true,
+      "meaning": "Modest discretionary payment and discovery; no exclusive power, flight license or campaign key."
+    },
+    "co_op": "Personal invitation/discovery flags. Host can accompany mixed-progress guests; only eligible players receive their own one-time receipt.",
+    "world_change": "Personal discovery and household acknowledgment; later arrivals do not erase another player's discovery.",
+    "scope": "Additional optional city story; not a replacement for or gate on the existing campaign."
+  },
+  {
+    "id": "NQ02",
+    "name": "Names Along the Water",
+    "levels": [
+      65,
+      90
+    ],
+    "prerequisite": "NQ01",
+    "entry": "Previous local mission complete; NQ03 additionally follows MQ15.",
+    "stages": [
+      {
+        "id": "NQ02_01",
+        "objective": "Follow three local addresses across household, garden and civic galleries.",
+        "anchor": "P13",
+        "completion": "Authoritative success event saved once; dialogue may be replayed without reward.",
+        "retry": "Return to last safe dry refuge; retain earlier evidence and completed stages."
+      },
+      {
+        "id": "NQ02_02",
+        "objective": "Return a permitted copy of a household water ledger; compare north and south practices without exposing private records.",
+        "anchor": "P13",
+        "completion": "Authoritative success event saved once; dialogue may be replayed without reward.",
+        "retry": "Return to last safe dry refuge; retain earlier evidence and completed stages."
+      },
+      {
+        "id": "NQ02_03",
+        "objective": "Join a meal with the receiving household; choose whether to send a factual greeting to Pellow.",
+        "anchor": "P13",
+        "completion": "Authoritative success event saved once; dialogue may be replayed without reward.",
+        "retry": "Return to last safe dry refuge; retain earlier evidence and completed stages."
+      }
+    ],
+    "outcome": "Northern and southern families become known contacts; no magical or physical tunnel is invented.",
+    "host_contact": "NPC016",
+    "local_speaker": "Named quaykeeper/caretaker cast in local scene; established southern contacts provide letters and return responses rather than teleporting into the north.",
+    "urgency": "Optional at safe pauses only; never during a known rescue or divine battle.",
+    "reward": {
+      "copper": 2400,
+      "class_xp": 0,
+      "items": [],
+      "first_clear_only": true,
+      "meaning": "Modest discretionary payment and discovery; no exclusive power, flight license or campaign key."
+    },
+    "co_op": "Personal invitation/discovery flags. Host can accompany mixed-progress guests; only eligible players receive their own one-time receipt.",
+    "world_change": "Personal discovery and household acknowledgment; later arrivals do not erase another player's discovery.",
+    "scope": "Additional optional city story; not a replacement for or gate on the existing campaign."
+  },
+  {
+    "id": "NQ03",
+    "name": "A Quiet Route Home",
+    "levels": [
+      74,
+      100
+    ],
+    "prerequisite": "NQ02",
+    "entry": "Previous local mission complete; NQ03 additionally follows MQ15.",
+    "stages": [
+      {
+        "id": "NQ03_01",
+        "objective": "At a safe pause after MQ15, ask whether local crews wish to join the coalition supply effort.",
+        "anchor": "P13",
+        "completion": "Authoritative success event saved once; dialogue may be replayed without reward.",
+        "retry": "Return to last safe dry refuge; retain earlier evidence and completed stages."
+      },
+      {
+        "id": "NQ03_02",
+        "objective": "Escort an ordinary cargo transfer between Neravel's stilt town and the existing Asgard road connection; clear a bypassable ambush only if encountered.",
+        "anchor": "P16",
+        "completion": "Authoritative success event saved once; dialogue may be replayed without reward.",
+        "retry": "Return to last safe dry refuge; retain earlier evidence and completed stages."
+      },
+      {
+        "id": "NQ03_03",
+        "objective": "Confirm delivery and return to the household gallery; afterward its board records the crew's actual contribution.",
+        "anchor": "P13",
+        "completion": "Authoritative success event saved once; dialogue may be replayed without reward.",
+        "retry": "Return to last safe dry refuge; retain earlier evidence and completed stages."
+      }
+    ],
+    "outcome": "Optional material delivery and a later homecoming acknowledgment; the final operation never waits for this branch.",
+    "host_contact": "NPC015",
+    "local_speaker": "Named quaykeeper/caretaker cast in local scene; established southern contacts provide letters and return responses rather than teleporting into the north.",
+    "urgency": "Optional at safe pauses only; never during a known rescue or divine battle.",
+    "reward": {
+      "copper": 3200,
+      "class_xp": 0,
+      "items": [],
+      "first_clear_only": true,
+      "meaning": "Modest discretionary payment and discovery; no exclusive power, flight license or campaign key."
+    },
+    "co_op": "Personal invitation/discovery flags. Host can accompany mixed-progress guests; only eligible players receive their own one-time receipt.",
+    "world_change": "Personal discovery and household acknowledgment; later arrivals do not erase another player's discovery.",
+    "scope": "Additional optional city story; not a replacement for or gate on the existing campaign."
+  }
+]

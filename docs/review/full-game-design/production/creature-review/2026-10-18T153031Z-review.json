@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-10-18T15:30:31.447Z",
+  "thread_id": "01a14239-75f4-7710-bc13-6beb42ed6259",
+  "host": "local",
+  "cursor": "5760fcf9-e4dd-4aa6-b32c-9c32a4606835:12",
+  "observed_status": "active inProgress; new concept-face and Orange Warrior horn branch",
+  "latest_user_override": "Tyler supplied a crop of the original demon face and explicitly said to keep that face, adding horns the same way as Orange Warrior. This supersedes the entire-mask replacement and its fit correction; do not restore the full source mask.",
+  "independently_viewed_reference": "%USERPROFILE%\\AppData\\Local\\Temp\\codex-clipboard-d043e26c-e592-4243-aee3-e3af3406f1fe.png",
+  "observed_source_from_builder_log": "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\horned_hollow\\production_refinement\\concept_face_orange_horns\\horned_hollow_concept_face.blend",
+  "log_read": "C:\\LocalStudio\\GameEngine\\_terrain_work\\reference_builds\\demon-concept-face.log",
+  "evidence": "Log reports three turn previews and a saved concept-face source. This is source/render progress only; no corrected final model or Godot acceptance established at this checkpoint.",
+  "action": "Updated existing monitor to remove obsolete entire-mask requirement and follow latest explicit face/horn override. No repeated mask-fit correction sent because that full-mask branch is superseded. Builder already acknowledged new direction; no interruption or additional workers.",
+  "pending": "Review new face/horn silhouette against approved crop and original sheets, full-axis waist/hip/wrist continuity, motion, effects and current Godot delivery. Adventure remains on hold.",
+  "next_checkpoint": "Inspect stable concept_face_orange_horns delivery and corresponding engine motion evidence; use saved cursor and respect any newer Tyler direction."
+}

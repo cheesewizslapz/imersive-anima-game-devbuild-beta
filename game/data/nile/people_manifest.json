@@ -1,0 +1,1200 @@
+[
+ {
+  "file": "nile_stall_keeper.glb",
+  "kind": "creature",
+  "role": "npc",
+  "species": "sefri",
+  "species_note": "Sefri: slender, tall, long swept-back skulls with a sail-fin crest (like the river boats' sails), two big eyes and two small glowing brow eyes, ear fins",
+  "what": "Sefri stall keeper (~1.87 m): coral skin, long swept-back head with a short sail-fin crest, two big eyes and two small glowing brow eyes, ear fins; saffron tunic, pearl trousers, apron, turquoise headwrap with a river gem and sash; hip basket of glowing fruit, coin pouch; holds out a glowing fruit to sell.",
+  "size_m": [
+   0.8,
+   0.7,
+   1.87
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top INCLUDING held props, first frame of idle-loop",
+  "height_m": 1.87,
+  "height_note": "top of the head, props excluded",
+  "tris": 9174,
+  "animations": [
+   "idle-loop",
+   "sell-loop",
+   "sit-loop",
+   "talk-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "sell",
+   "sit",
+   "talk",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 2.5,
+   "sell-loop": 2,
+   "sit-loop": 1.667,
+   "talk-loop": 2.933,
+   "walk-loop": 1.333
+  },
+  "role_clip": "sell-loop",
+  "walk_speed": 0.96,
+  "run_speed": null,
+  "habitat": "bazaar, quay market",
+  "group_size": [
+   1,
+   2
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "nile_stall_keeper_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 65,
+  "materials": 9,
+  "material_names": [
+   "skin",
+   "cloth_main",
+   "cloth_accent",
+   "glow_river_bead",
+   "glow_fruit",
+   "glow_fruit_lime",
+   "skin_shade",
+   "glow_teal",
+   "palette"
+  ],
+  "tint_materials": [
+   "cloth_main",
+   "cloth_accent",
+   "skin"
+  ],
+  "palettes": [
+   {
+    "cloth_main": "#f2a531",
+    "cloth_accent": "#2fb7a5",
+    "skin": "#e98a72"
+   },
+   {
+    "cloth_main": "#d6337a",
+    "cloth_accent": "#9be04a",
+    "skin": "#86d7d0"
+   },
+   {
+    "cloth_main": "#2fb7a5",
+    "cloth_accent": "#f2a531",
+    "skin": "#b59be0"
+   }
+  ],
+  "palettes_note": "palette 1 is the built colour; apply with godot/nile_tint.gd (NileTint.tint_palette(copy, palette))",
+  "palette_merged": [
+   "M_Main",
+   "M_Joints",
+   "leather",
+   "cloth_dark",
+   "pearl_wrap",
+   "gold",
+   "straw",
+   "eye_white",
+   "eye_iris",
+   "eye_pupil",
+   "crest_membrane",
+   "crest_spine"
+  ],
+  "sayings_kind": "nile_stall_keeper",
+  "sit": {
+   "seat_height_m": 0.45,
+   "hip_back_m": 0.34,
+   "measured_seat_m": 0.404,
+   "note": "sit-loop fits nile_prop_bench (seat 0.45 m): put the origin hip_back_m in front of the seat's middle, facing away from it"
+  },
+  "prop_bones": [],
+  "notes": "Body: Quaternius Universal Animation Library mannequin (CC0), slimmed, head replaced. sell-loop built on the kit's Interact reach. Stand at a stall facing the lane."
+ },
+ {
+  "file": "nile_fisher.glb",
+  "kind": "creature",
+  "role": "npc",
+  "species": "pallu",
+  "species_note": "Pallu: squat, neckless and long-armed river-folk (1.2-1.5 m) with a flat lily-pad crest, two big lidded eyes and a small glowing middle eye, drooping barbels and coral gill frills",
+  "what": "Pallu fisher (~1.47 m): squat, long-armed river-folk with a lily-pad crest (glowing rim dots), two big lidded eyes and a small glowing middle eye, drooping glow-tipped barbels, coral gill frills; saffron wrap shorts, turquoise head-band and sash, net bundle on the back, creel with a glowing fish tail; a long rod (own bone) on the shoulder, held out over the water in fish-loop with a 4.8 m line and float.",
+  "size_m": [
+   1.62,
+   1.41,
+   2.87
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top INCLUDING held props, first frame of idle-loop",
+  "height_m": 1.47,
+  "height_note": "top of the head, props excluded",
+  "tris": 9078,
+  "animations": [
+   "fish-loop",
+   "idle-loop",
+   "sit-loop",
+   "talk-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "fish",
+   "idle",
+   "sit",
+   "talk",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "fish-loop": 5,
+   "idle-loop": 1.667,
+   "sit-loop": 4,
+   "talk-loop": 3,
+   "walk-loop": 1.267
+  },
+  "role_clip": "fish-loop",
+  "walk_speed": 1.16,
+  "run_speed": null,
+  "habitat": "quay edge, harbour mole, river beach",
+  "group_size": [
+   1,
+   2
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "nile_fisher_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 50,
+  "materials": 9,
+  "material_names": [
+   "skin",
+   "skin_belly",
+   "cloth_accent",
+   "glow_lure",
+   "cloth_main",
+   "glow_river_bead",
+   "glow_fish",
+   "glow_teal",
+   "palette"
+  ],
+  "tint_materials": [
+   "cloth_main",
+   "cloth_accent",
+   "skin"
+  ],
+  "palettes": [
+   {
+    "cloth_main": "#f2a531",
+    "cloth_accent": "#2fb7a5",
+    "skin": "#3fa7c4"
+   },
+   {
+    "cloth_main": "#e2786a",
+    "cloth_accent": "#f3ead8",
+    "skin": "#4fc4a0"
+   },
+   {
+    "cloth_main": "#6b4bd6",
+    "cloth_accent": "#9be04a",
+    "skin": "#a993d6"
+   }
+  ],
+  "palettes_note": "palette 1 is the built colour; apply with godot/nile_tint.gd (NileTint.tint_palette(copy, palette))",
+  "palette_merged": [
+   "wood",
+   "gold",
+   "leather",
+   "rope",
+   "float_red",
+   "straw",
+   "shade_skin",
+   "eye_white",
+   "eye_iris",
+   "eye_pupil",
+   "gill_frill",
+   "pad_crest",
+   "pad_rim"
+  ],
+  "sayings_kind": "nile_fisher",
+  "sit": {
+   "seat_height_m": 0.45,
+   "hip_back_m": 0.34,
+   "measured_seat_m": 0.351,
+   "note": "sit-loop fits nile_prop_bench (seat 0.45 m): put the origin hip_back_m in front of the seat's middle, facing away from it"
+  },
+  "prop_bones": [
+   "pole_l",
+   "pole_r",
+   "rod",
+   "grip_r",
+   "grip_l",
+   "gest_l",
+   "line"
+  ],
+  "notes": "Body: Quaternius Ultimate Monsters 'Big' Fish body (CC0), head, teeth and back fins removed, new head. Rod and line are parentless prop bones keyed in every clip; hands follow by baked IK. fish-loop: stand on a fishing spot (routines.json areas.fishing_quay/fishing_mole) facing the water; the line hangs 4.8 m from the rod tip (about 2.8 m below the feet), the quay wall is 3 m. The rest pose includes the long line: give the MeshInstance3D extra_cull_margin ~3 or a custom AABB so the rod is not culled when it swings forward."
+ },
+ {
+  "file": "nile_city_guard.glb",
+  "kind": "creature",
+  "role": "npc",
+  "species": "ghaddun",
+  "species_note": "Ghaddun: big and broad (2.1-2.35 m), a domed shell over the head with four small eyes under its rim, horns, jaw plates, shell plates and a short thick tail",
+  "what": "Ghaddun city guard (~2.33 m, spear tip 2.7 m): big, broad shell-headed folk with a domed carapace, four small eyes under its rim, a tall ivory horn, jaw plates, shell plates on shoulders and back, short thick tail; turquoise tabard, gold breastplate, pearl plate skirt and greaves, saffron plume and belt; glowing crystal spear with a pennant, round shield with a glowing boss.",
+  "size_m": [
+   1.16,
+   0.98,
+   2.7
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top INCLUDING held props, first frame of idle-loop",
+  "height_m": 2.33,
+  "height_note": "top of the head, props excluded",
+  "tris": 9946,
+  "animations": [
+   "guard-loop",
+   "idle-loop",
+   "sit-loop",
+   "talk-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "guard",
+   "idle",
+   "sit",
+   "talk",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "guard-loop": 5,
+   "idle-loop": 2.5,
+   "sit-loop": 1.667,
+   "talk-loop": 3,
+   "walk-loop": 1.333
+  },
+  "role_clip": "guard-loop",
+  "walk_speed": 1.23,
+  "run_speed": null,
+  "habitat": "plaza, citadel, quay landing, arrival pad, processional road",
+  "group_size": [
+   1,
+   2
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "nile_city_guard_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 65,
+  "materials": 6,
+  "material_names": [
+   "skin",
+   "cloth_main",
+   "cloth_accent",
+   "glow_river_bead",
+   "glow_crystal",
+   "palette"
+  ],
+  "tint_materials": [
+   "cloth_main",
+   "cloth_accent",
+   "skin"
+  ],
+  "palettes": [
+   {
+    "cloth_main": "#2fb7a5",
+    "cloth_accent": "#f2a531",
+    "skin": "#7f9be8"
+   },
+   {
+    "cloth_main": "#2fb7a5",
+    "cloth_accent": "#d6337a",
+    "skin": "#9fc25a"
+   },
+   {
+    "cloth_main": "#4b2a6b",
+    "cloth_accent": "#e9b949",
+    "skin": "#b07fc0"
+   }
+  ],
+  "palettes_note": "palette 1 is the built colour; apply with godot/nile_tint.gd (NileTint.tint_palette(copy, palette))",
+  "palette_merged": [
+   "M_Main",
+   "M_Joints",
+   "cloth_dark",
+   "gold",
+   "pearl_wrap",
+   "carapace",
+   "shade_skin",
+   "eye_white",
+   "eye_iris",
+   "eye_pupil",
+   "horn_ivory",
+   "spear_shaft",
+   "leather",
+   "shield_face"
+  ],
+  "sayings_kind": "nile_city_guard",
+  "sit": {
+   "seat_height_m": 0.45,
+   "hip_back_m": 0.44,
+   "measured_seat_m": 0.513,
+   "note": "sit-loop fits nile_prop_bench (seat 0.45 m): put the origin hip_back_m in front of the seat's middle, facing away from it"
+  },
+  "prop_bones": [],
+  "notes": "Body: UAL mannequin (CC0), bulked out, head replaced. guard-loop: at attention with a slow head scan. Stand on a post (routines.json posts.guard) with the post's rot_y."
+ },
+ {
+  "file": "nile_scholar.glb",
+  "kind": "creature",
+  "role": "npc",
+  "species": "sefri",
+  "species_note": "Sefri: slender, tall, long swept-back skulls with a sail-fin crest (like the river boats' sails), two big eyes and two small glowing brow eyes, ear fins",
+  "what": "Sefri scholar (~2.25 m): mint skin, tall full sail-fin crest with glowing glyph tips and gold rings; violet robe and wide robe-skirt with gold bands, gold stoles, high collar, scroll tubes at the belt; a floating glowing tablet (own bone) that bobs in front of the chest and rises in read-loop.",
+  "size_m": [
+   0.8,
+   0.98,
+   2.25
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top INCLUDING held props, first frame of idle-loop",
+  "height_m": 2.25,
+  "height_note": "top of the head, props excluded",
+  "tris": 8354,
+  "animations": [
+   "idle-loop",
+   "read-loop",
+   "sit-loop",
+   "talk-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "read",
+   "sit",
+   "talk",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 2.5,
+   "read-loop": 3,
+   "sit-loop": 1.667,
+   "talk-loop": 2.933,
+   "walk-loop": 1.333
+  },
+  "role_clip": "read-loop",
+  "walk_speed": 1.08,
+  "run_speed": null,
+  "habitat": "temple, citadel, plaza, arrival pad",
+  "group_size": [
+   1,
+   2
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "nile_scholar_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 66,
+  "materials": 9,
+  "material_names": [
+   "skin",
+   "cloth_main",
+   "cloth_accent",
+   "glow_river_bead",
+   "skin_shade",
+   "glow_teal",
+   "glow_glyph",
+   "glow_tablet",
+   "palette"
+  ],
+  "tint_materials": [
+   "cloth_main",
+   "cloth_accent",
+   "skin"
+  ],
+  "palettes": [
+   {
+    "cloth_main": "#6b4bd6",
+    "cloth_accent": "#e9b949",
+    "skin": "#86d7d0"
+   },
+   {
+    "cloth_main": "#1f8f8a",
+    "cloth_accent": "#f3ead8",
+    "skin": "#e98a72"
+   },
+   {
+    "cloth_main": "#b8326e",
+    "cloth_accent": "#e9b949",
+    "skin": "#8fc3ef"
+   }
+  ],
+  "palettes_note": "palette 1 is the built colour; apply with godot/nile_tint.gd (NileTint.tint_palette(copy, palette))",
+  "palette_merged": [
+   "M_Main",
+   "M_Joints",
+   "cloth_dark",
+   "gold",
+   "pearl_wrap",
+   "eye_white",
+   "eye_iris",
+   "eye_pupil",
+   "crest_membrane",
+   "crest_spine",
+   "tablet_slate"
+  ],
+  "sayings_kind": "nile_scholar",
+  "sit": {
+   "seat_height_m": 0.45,
+   "hip_back_m": 0.39,
+   "measured_seat_m": 0.489,
+   "note": "sit-loop fits nile_prop_bench (seat 0.45 m): put the origin hip_back_m in front of the seat's middle, facing away from it"
+  },
+  "prop_bones": [
+   "tablet"
+  ],
+  "notes": "Body: UAL mannequin (CC0), slimmed, head replaced. The tablet is on its own bone ('tablet') and floats in every clip. read-loop built on the kit's spell idle pose."
+ },
+ {
+  "file": "nile_child.glb",
+  "kind": "creature",
+  "role": "npc",
+  "species": "pallu",
+  "species_note": "Pallu: squat, neckless and long-armed river-folk (1.2-1.5 m) with a flat lily-pad crest, two big lidded eyes and a small glowing middle eye, drooping barbels and coral gill frills",
+  "what": "Pallu child (~1.23 m): pink, big-headed and playful, lily-pad crest, big eyes, short barbels; lime tunic with magenta bands and sash, bead bracelets, little satchel; a glowing pinwheel (own bones) that stays upright in the hand and spins in every clip.",
+  "size_m": [
+   1.64,
+   0.92,
+   1.23
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top INCLUDING held props, first frame of idle-loop",
+  "height_m": 1.23,
+  "height_note": "top of the head, props excluded",
+  "tris": 8899,
+  "animations": [
+   "idle-loop",
+   "play-loop",
+   "run-loop",
+   "sit-loop",
+   "talk-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "play",
+   "run",
+   "sit",
+   "talk",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 1.267,
+   "play-loop": 2,
+   "run-loop": 0.567,
+   "sit-loop": 4,
+   "talk-loop": 1.667,
+   "walk-loop": 0.833
+  },
+  "role_clip": "play-loop",
+  "walk_speed": 1.4,
+  "run_speed": 3.0,
+  "habitat": "plaza, bazaar, quay front",
+  "group_size": [
+   2,
+   4
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "nile_child_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 49,
+  "materials": 9,
+  "material_names": [
+   "skin",
+   "skin_belly",
+   "glow_toy",
+   "glow_toy_lime",
+   "cloth_main",
+   "cloth_accent",
+   "glow_river_bead",
+   "glow_teal",
+   "palette"
+  ],
+  "tint_materials": [
+   "cloth_main",
+   "cloth_accent",
+   "skin"
+  ],
+  "palettes": [
+   {
+    "cloth_main": "#9be04a",
+    "cloth_accent": "#e0408a",
+    "skin": "#f2899f"
+   },
+   {
+    "cloth_main": "#f2a531",
+    "cloth_accent": "#2fb7a5",
+    "skin": "#3fa7c4"
+   },
+   {
+    "cloth_main": "#2fb7a5",
+    "cloth_accent": "#f2a531",
+    "skin": "#a993d6"
+   }
+  ],
+  "palettes_note": "palette 1 is the built colour; apply with godot/nile_tint.gd (NileTint.tint_palette(copy, palette))",
+  "palette_merged": [
+   "wood",
+   "gold",
+   "leather",
+   "shade_skin",
+   "eye_white",
+   "eye_iris",
+   "eye_pupil",
+   "gill_frill",
+   "pad_crest",
+   "pad_rim"
+  ],
+  "sayings_kind": "nile_child",
+  "sit": {
+   "seat_height_m": 0.45,
+   "hip_back_m": 0.34,
+   "measured_seat_m": 0.4,
+   "note": "sit-loop fits nile_prop_bench (seat 0.45 m): put the origin hip_back_m in front of the seat's middle, facing away from it"
+  },
+  "prop_bones": [
+   "pole_l",
+   "pole_r",
+   "tgt_r",
+   "tgt_l",
+   "toy",
+   "toy_spin"
+  ],
+  "notes": "Body: Big Fish body (CC0) as for the fisher, larger head. play-loop hops twice and twirls once in place (2 s); run-loop is the kit run (for chasing). The pinwheel follows the right hand but stays upright (bone 'toy', blades on 'toy_spin')."
+ },
+ {
+  "file": "nile_elder.glb",
+  "kind": "creature",
+  "role": "npc",
+  "species": "pallu",
+  "species_note": "Pallu: squat, neckless and long-armed river-folk (1.2-1.5 m) with a flat lily-pad crest, two big lidded eyes and a small glowing middle eye, drooping barbels and coral gill frills",
+  "what": "Pallu elder (~1.29 m, stooped; staff top ~1.6 m): pale blue-grey, sleepy heavy lids, white brow tufts, long drooping barbels; cream robe to the ankles, magenta shawl with a gold band, gold sash; tall staff with a gold crescent and a glowing orb, planted on the ground when idle, leaning and walking.",
+  "size_m": [
+   1.66,
+   1.16,
+   1.62
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top INCLUDING held props, first frame of idle-loop",
+  "height_m": 1.29,
+  "height_note": "top of the head, props excluded",
+  "tris": 9458,
+  "animations": [
+   "idle-loop",
+   "lean-loop",
+   "sit-loop",
+   "talk-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "idle",
+   "lean",
+   "sit",
+   "talk",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "idle-loop": 2.233,
+   "lean-loop": 5,
+   "sit-loop": 5,
+   "talk-loop": 4,
+   "walk-loop": 1.733
+  },
+  "role_clip": "lean-loop",
+  "walk_speed": 0.83,
+  "run_speed": null,
+  "habitat": "plaza benches, temple, bazaar, quay front",
+  "group_size": [
+   1,
+   2
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "nile_elder_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 49,
+  "materials": 8,
+  "material_names": [
+   "skin",
+   "skin_belly",
+   "cloth_accent",
+   "glow_orb",
+   "cloth_main",
+   "glow_river_bead",
+   "glow_teal",
+   "palette"
+  ],
+  "tint_materials": [
+   "cloth_main",
+   "cloth_accent",
+   "skin"
+  ],
+  "palettes": [
+   {
+    "cloth_main": "#efd9b4",
+    "cloth_accent": "#d6337a",
+    "skin": "#8fb3c9"
+   },
+   {
+    "cloth_main": "#f3ead8",
+    "cloth_accent": "#2fb7a5",
+    "skin": "#a993d6"
+   },
+   {
+    "cloth_main": "#d9b98a",
+    "cloth_accent": "#6b4bd6",
+    "skin": "#4fc4a0"
+   }
+  ],
+  "palettes_note": "palette 1 is the built colour; apply with godot/nile_tint.gd (NileTint.tint_palette(copy, palette))",
+  "palette_merged": [
+   "staff_wood",
+   "gold",
+   "shade_skin",
+   "eye_white",
+   "eye_iris",
+   "eye_pupil",
+   "brow_tuft",
+   "gill_frill",
+   "pad_crest",
+   "pad_rim"
+  ],
+  "sayings_kind": "nile_elder",
+  "sit": {
+   "seat_height_m": 0.45,
+   "hip_back_m": 0.34,
+   "measured_seat_m": 0.386,
+   "note": "sit-loop fits nile_prop_bench (seat 0.45 m): put the origin hip_back_m in front of the seat's middle, facing away from it"
+  },
+  "prop_bones": [
+   "pole_l",
+   "pole_r",
+   "staff",
+   "grip_r",
+   "grip_l",
+   "gest_l"
+  ],
+  "notes": "Body: Big Fish body (CC0), stooped on every clip. The staff is a parentless bone: planted on the ground in idle, talk, lean and sit, and in walk-loop planted for 60% of the step cycle then swung forward (it slides back at the walk speed, so it stays put when the elder walks at walk_speed)."
+ },
+ {
+  "file": "nile_caravan_driver.glb",
+  "kind": "creature",
+  "role": "npc",
+  "species": "sefri",
+  "species_note": "Sefri: slender, tall, long swept-back skulls with a sail-fin crest (like the river boats' sails), two big eyes and two small glowing brow eyes, ear fins",
+  "what": "Sefri caravan driver (~1.84 m): lilac skin, crest tips poking out of a sand-coloured desert wrap, gold goggles with amber lenses, magenta face scarf with a long tail; rust duster with split coat tails, boots, chest sash, pack and bedroll on the back, water gourd; goad stick with a glowing tassel.",
+  "size_m": [
+   0.78,
+   0.82,
+   1.84
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top INCLUDING held props, first frame of idle-loop",
+  "height_m": 1.84,
+  "height_note": "top of the head, props excluded",
+  "tris": 9784,
+  "animations": [
+   "drive-loop",
+   "idle-loop",
+   "sit-loop",
+   "talk-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "drive",
+   "idle",
+   "sit",
+   "talk",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "drive-loop": 1.667,
+   "idle-loop": 2.5,
+   "sit-loop": 1.667,
+   "talk-loop": 2.933,
+   "walk-loop": 1.333
+  },
+  "role_clip": "drive-loop",
+  "walk_speed": 1.0,
+  "run_speed": null,
+  "habitat": "arrival pad, causeway, quay front, bazaar",
+  "group_size": [
+   1,
+   2
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "nile_caravan_driver_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 65,
+  "materials": 9,
+  "material_names": [
+   "skin",
+   "cloth_main",
+   "glow_river_bead",
+   "cloth_accent",
+   "skin_shade",
+   "glow_teal",
+   "goggle_lens",
+   "glow_tassel",
+   "palette"
+  ],
+  "tint_materials": [
+   "cloth_main",
+   "cloth_accent",
+   "skin"
+  ],
+  "palettes": [
+   {
+    "cloth_main": "#c8704a",
+    "cloth_accent": "#d6337a",
+    "skin": "#b59be0"
+   },
+   {
+    "cloth_main": "#d9b98a",
+    "cloth_accent": "#2fb7a5",
+    "skin": "#e98a72"
+   },
+   {
+    "cloth_main": "#6b4bd6",
+    "cloth_accent": "#f2a531",
+    "skin": "#86d7d0"
+   }
+  ],
+  "palettes_note": "palette 1 is the built colour; apply with godot/nile_tint.gd (NileTint.tint_palette(copy, palette))",
+  "palette_merged": [
+   "M_Main",
+   "M_Joints",
+   "leather",
+   "cloth_dark",
+   "sand_wrap",
+   "gold",
+   "eye_white",
+   "eye_iris",
+   "eye_pupil",
+   "crest_membrane",
+   "crest_spine",
+   "wood"
+  ],
+  "sayings_kind": "nile_caravan_driver",
+  "sit": {
+   "seat_height_m": 0.45,
+   "hip_back_m": 0.36,
+   "measured_seat_m": 0.427,
+   "note": "sit-loop fits nile_prop_bench (seat 0.45 m): put the origin hip_back_m in front of the seat's middle, facing away from it"
+  },
+  "prop_bones": [],
+  "notes": "Body: UAL mannequin (CC0), slimmed, head replaced. drive-loop is the kit's seated driving pose: sit the driver on a cart bench or on a lanternback (nile_creatures) with the hips ~0.36 m behind the origin, like sit-loop."
+ },
+ {
+  "file": "nile_water_carrier.glb",
+  "kind": "creature",
+  "role": "npc",
+  "species": "ghaddun",
+  "species_note": "Ghaddun: big and broad (2.1-2.35 m), a domed shell over the head with four small eyes under its rim, horns, jaw plates, shell plates and a short thick tail",
+  "what": "Ghaddun water carrier (~2.1 m, 1.75 m wide with the yoke): olive-green, twin ivory horns, rolled head cloth, shell plates and tail; magenta wrap skirt, pearl vest, saffron sash; a wooden yoke on the shoulders with two clay jars of glowing river water on ropes that swing as it walks.",
+  "size_m": [
+   1.75,
+   1.01,
+   2.1
+  ],
+  "size_note": "x, y (front faces -Y in Blender / +Z in Godot), height from the origin to the top INCLUDING held props, first frame of idle-loop",
+  "height_m": 2.1,
+  "height_note": "top of the head, props excluded",
+  "tris": 9751,
+  "animations": [
+   "carry-loop",
+   "idle-loop",
+   "sit-loop",
+   "talk-loop",
+   "walk-loop"
+  ],
+  "godot_animation_names": [
+   "carry",
+   "idle",
+   "sit",
+   "talk",
+   "walk"
+  ],
+  "anim_lengths_s": {
+   "carry-loop": 2.667,
+   "idle-loop": 2.5,
+   "sit-loop": 1.667,
+   "talk-loop": 2.933,
+   "walk-loop": 1.333
+  },
+  "role_clip": "carry-loop",
+  "walk_speed": 1.16,
+  "run_speed": null,
+  "habitat": "quay to plaza to bazaar (water route), strip fields",
+  "group_size": [
+   1,
+   2
+  ],
+  "pivot": "base_centre",
+  "place": [],
+  "tags": {
+   "nile_water_carrier_body": {
+    "look": "toon",
+    "gi": "off",
+    "outline": 3
+   }
+  },
+  "joints": 71,
+  "materials": 6,
+  "material_names": [
+   "skin",
+   "cloth_main",
+   "cloth_accent",
+   "glow_river_bead",
+   "glow_water",
+   "palette"
+  ],
+  "tint_materials": [
+   "cloth_main",
+   "cloth_accent",
+   "skin"
+  ],
+  "palettes": [
+   {
+    "cloth_main": "#d6337a",
+    "cloth_accent": "#f2a531",
+    "skin": "#9fc25a"
+   },
+   {
+    "cloth_main": "#2fb7a5",
+    "cloth_accent": "#f3ead8",
+    "skin": "#7f9be8"
+   },
+   {
+    "cloth_main": "#9be04a",
+    "cloth_accent": "#6b4bd6",
+    "skin": "#b07fc0"
+   }
+  ],
+  "palettes_note": "palette 1 is the built colour; apply with godot/nile_tint.gd (NileTint.tint_palette(copy, palette))",
+  "palette_merged": [
+   "M_Main",
+   "M_Joints",
+   "cloth_dark",
+   "pearl_wrap",
+   "gold",
+   "carapace",
+   "wood",
+   "jar_clay",
+   "rope",
+   "shade_skin",
+   "eye_white",
+   "eye_iris",
+   "eye_pupil",
+   "horn_ivory"
+  ],
+  "sayings_kind": "nile_water_carrier",
+  "sit": {
+   "seat_height_m": 0.45,
+   "hip_back_m": 0.41,
+   "measured_seat_m": 0.498,
+   "note": "sit-loop fits nile_prop_bench (seat 0.45 m): put the origin hip_back_m in front of the seat's middle, facing away from it"
+  },
+  "prop_bones": [
+   "grip_l",
+   "pole_l",
+   "grip_r",
+   "pole_r",
+   "jar_l",
+   "jar_r"
+  ],
+  "notes": "Body: UAL mannequin (CC0), bulked out. Both hands hold the yoke through IK baked into every clip; the jars hang from their own bones (jar_l, jar_r) and swing like pendulums (more when walking)."
+ },
+ {
+  "file": "nile_prop_basket_fruit.glb",
+  "kind": "prop",
+  "what": "Round woven basket (two straw tones, teal band, leather handles) heaped with glowing magenta and lime fruit.",
+  "size_m": [
+   0.459,
+   0.452,
+   0.53
+  ],
+  "tris": 1436,
+  "pivot": "base_centre",
+  "tags": {
+   "nile_prop_basket_fruit": {
+    "look": "toon",
+    "outline": 2,
+    "view_distance": 70
+   }
+  },
+  "colliders": [],
+  "materials": [
+   "straw",
+   "straw_dark",
+   "leather",
+   "trim_teal",
+   "glow_fruit_lime",
+   "glow_fruit",
+   "cloth_lime"
+  ],
+  "place": [],
+  "notes": "static prop, origin at the base centre; no collider (small)"
+ },
+ {
+  "file": "nile_prop_basket_tray.glb",
+  "kind": "prop",
+  "what": "Wide flat woven tray with five river fish (some glowing) and three blue crystals: a fish-stall or bazaar display basket.",
+  "size_m": [
+   0.776,
+   0.776,
+   0.167
+  ],
+  "tris": 1062,
+  "pivot": "base_centre",
+  "tags": {
+   "nile_prop_basket_tray": {
+    "look": "toon",
+    "outline": 2,
+    "view_distance": 70
+   }
+  },
+  "colliders": [],
+  "materials": [
+   "straw_dark",
+   "straw",
+   "trim_teal",
+   "glow_fish",
+   "glow_water"
+  ],
+  "place": [],
+  "notes": "static prop, origin at the base centre; no collider (small)"
+ },
+ {
+  "file": "nile_prop_bench.glb",
+  "kind": "prop",
+  "what": "Salt-stone bench (pearl slab, rose legs with gold bands, teal inlay) with a saffron-and-magenta cushion. Seat top 0.45 m (stone) / 0.465 m (cushion): every townsperson's sit-loop fits it.",
+  "size_m": [
+   1.7,
+   0.432,
+   0.466
+  ],
+  "tris": 720,
+  "pivot": "base_centre",
+  "tags": {
+   "nile_prop_bench": {
+    "look": "toon",
+    "outline": 2,
+    "view_distance": 90
+   }
+  },
+  "colliders": [
+   "bench_col-colonly"
+  ],
+  "materials": [
+   "salt_stone",
+   "trim_teal",
+   "rose_stone",
+   "trim_gold",
+   "cloth_saffron",
+   "cloth_magenta"
+  ],
+  "place": [],
+  "notes": "static prop, origin at the base centre, front -Y Blender / +Z Godot; '-colonly' boxes are collision only"
+ },
+ {
+  "file": "nile_prop_hand_cart.glb",
+  "kind": "prop",
+  "what": "Two-wheeled wooden hand cart (spoked wheels, teal rail trims) loaded with sacks, clay jars and a crate of glowing fruit under a saffron-and-magenta striped cloth; pull handles at the front (-Y Blender / +Z Godot).",
+  "size_m": [
+   1.24,
+   2.217,
+   1.09
+  ],
+  "tris": 1986,
+  "pivot": "base_centre",
+  "tags": {
+   "nile_prop_hand_cart": {
+    "look": "toon",
+    "outline": 2,
+    "view_distance": 140
+   }
+  },
+  "colliders": [
+   "cart_col-colonly"
+  ],
+  "materials": [
+   "wood",
+   "wood_dark",
+   "trim_teal",
+   "leather",
+   "trim_gold",
+   "sand_stone",
+   "rope",
+   "jar_clay",
+   "cloth_turquoise",
+   "glow_fruit_lime",
+   "glow_fruit",
+   "cloth_saffron",
+   "cloth_magenta",
+   "glow_gold"
+  ],
+  "place": [],
+  "notes": "static prop, origin at the base centre, front -Y Blender / +Z Godot; '-colonly' boxes are collision only"
+ },
+ {
+  "file": "nile_prop_jar_squat.glb",
+  "kind": "prop",
+  "what": "Squat storage pot (pale clay, violet band) with a saffron cloth tied over its mouth.",
+  "size_m": [
+   0.48,
+   0.473,
+   0.395
+  ],
+  "tris": 706,
+  "pivot": "base_centre",
+  "tags": {
+   "nile_prop_jar_squat": {
+    "look": "toon",
+    "outline": 2,
+    "view_distance": 80
+   }
+  },
+  "colliders": [
+   "jar_squat_col-colonly"
+  ],
+  "materials": [
+   "jar_clay_light",
+   "jar_clay",
+   "deep_violet",
+   "cloth_saffron",
+   "rope"
+  ],
+  "place": [],
+  "notes": "static prop, origin at the base centre, front -Y Blender / +Z Godot; '-colonly' boxes are collision only"
+ },
+ {
+  "file": "nile_prop_jar_tall.glb",
+  "kind": "prop",
+  "what": "Tall clay water jar (coral clay, teal belly band, two loop handles, gold dots) with glowing river water at the neck.",
+  "size_m": [
+   0.448,
+   0.434,
+   0.675
+  ],
+  "tris": 808,
+  "pivot": "base_centre",
+  "tags": {
+   "nile_prop_jar_tall": {
+    "look": "toon",
+    "outline": 2,
+    "view_distance": 80
+   }
+  },
+  "colliders": [
+   "jar_tall_col-colonly"
+  ],
+  "materials": [
+   "jar_clay",
+   "jar_clay_light",
+   "trim_teal",
+   "glow_water",
+   "trim_gold"
+  ],
+  "place": [],
+  "notes": "static prop, origin at the base centre, front -Y Blender / +Z Godot; '-colonly' boxes are collision only"
+ },
+ {
+  "file": "nile_prop_net_bundle.glb",
+  "kind": "prop",
+  "what": "Heap of rolled fishing net (three rope-coloured rolls with leather ties), red and glowing teal floats, a mooring stake with a rope coil.",
+  "size_m": [
+   0.987,
+   0.914,
+   0.627
+  ],
+  "tris": 1492,
+  "pivot": "base_centre",
+  "tags": {
+   "nile_prop_net_bundle": {
+    "look": "toon",
+    "outline": 2,
+    "view_distance": 70
+   }
+  },
+  "colliders": [],
+  "materials": [
+   "rope",
+   "leather",
+   "glow_river_bead",
+   "float_red",
+   "wood_dark",
+   "trim_gold"
+  ],
+  "place": [],
+  "notes": "static prop, origin at the base centre; no collider (small)"
+ },
+ {
+  "file": "nile_prop_sunshade.glb",
+  "kind": "prop",
+  "what": "Stall sunshade: six scalloped petals (magenta and saffron) that curl up at the tips, gold ribs with tassels, a glowing crystal finial, wooden pole on a weighted salt-stone base. 2.8 m tall, 2.5 m across.",
+  "size_m": [
+   2.514,
+   2.222,
+   2.77
+  ],
+  "tris": 1274,
+  "pivot": "base_centre",
+  "tags": {
+   "nile_prop_sunshade": {
+    "look": "toon",
+    "outline": 2,
+    "view_distance": 160
+   }
+  },
+  "colliders": [
+   "sunshade_col-colonly"
+  ],
+  "materials": [
+   "cream_stone",
+   "trim_teal",
+   "wood",
+   "trim_gold",
+   "cloth_magenta",
+   "cloth_saffron",
+   "cloth_turquoise",
+   "glow_gold",
+   "glow_river_bead"
+  ],
+  "place": [],
+  "notes": "static prop, origin at the base centre, front -Y Blender / +Z Godot; '-colonly' boxes are collision only"
+ }
+]

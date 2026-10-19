@@ -1,0 +1,21 @@
+﻿id,scenario,expected,status
+TARGET_TEST_select_no_attack,Left-click a hostile while idle.,Its frame appears; health is unchanged and auto-attack remains off.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_tab_enemy_only,"Put an enemy, friend, gather node and corpse within the same forward view.",Tab/Shift+Tab cycle only eligible enemies.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_reverse_cycle,Press Tab three times then Shift+Tab within the stable cycle.,Return to the previous valid entry without sorting jitter.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_blocked,Move a selected unit behind solid cover.,Keep selection; display obstruction and reject illegal hits.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_camera,Rotate the camera away and drag across another enemy.,Same selected actor; no new attack on drag release.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_empty_click,Right-click empty ground beside an enemy.,No proximity fallback selects or attacks that enemy.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_right_attack,Deliberately right-click an attackable hostile then move out of reach.,"Auto-attack starts only when valid, visibly waits out of range and never auto-walks.",specified for implementation; no live game targeting test claimed
+TARGET_TEST_death,Kill the selected enemy near another pack.,"Auto-attack stops; corpse can be looted, no fresh pull.",specified for implementation; no live game targeting test claimed
+TARGET_TEST_neutral,Left-click an unengaged attackable neutral.,Inspection alone does not aggro it; an explicit attack may.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_ui,"Click an action icon, scroll list or type Tab in a text field.",UI processes it once; no world ray pick or hostile cycle.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_heal,Select a friendly party frame then heal; select enemy then use a self-eligible heal.,First heals the ally; second follows the explicit self fallback; an ally-only action fails without one.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_focus,"Set focus A, select B and cast a normal attack.",Attack B; only an explicit focus binding addresses A.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_ground,Preview a ground spell then cancel with Escape.,Placement cancels without consuming cost or changing selected enemy.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_cast,Commit Tide Bolt at A then Tab to B.,Committed bolt remains assigned to A; no retargeted impact or extra resource spend.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_swap_before_commit,Begin a unit-target cast at A and deliberately select B before commitment.,Initial cast cancels before cost commitment; next input explicitly casts at B.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_pvp,Select a non-participating protected player and press attack.,Selection may inspect permitted information; no illegal damage.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_range3d,Select an aquatic actor above/below the player or across a wall.,"Full 3D range, sight and effect footprint validate; no horizontal-distance-only bypass.",specified for implementation; no live game targeting test claimed
+TARGET_TEST_rebind,Apply WoW preset while F already means interact.,Show conflict and move/unbind the old action; one input never performs both.,specified for implementation; no live game targeting test claimed
+TARGET_TEST_combo,"Prime Aftershock, select a unit, commit Earthbreaker then Tab.","Cone stays geometric; exactly one follow-up pulse at the committed footprint, no homing pulse.",specified for implementation; no live game targeting test claimed
+TARGET_TEST_stale_actor,Despawn selected actor and reuse a network entity slot.,Generation-safe handle rejects reuse; no hit on the unrelated replacement.,specified for implementation; no live game targeting test claimed

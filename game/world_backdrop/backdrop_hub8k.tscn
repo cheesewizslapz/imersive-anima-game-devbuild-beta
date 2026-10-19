@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world_backdrop/world_backdrop.gd" id="1_46xek"]
+[ext_resource type="Material" path="res://world_backdrop/materials/backdrop_hub8k.tres" id="2_vd1ip"]
+[ext_resource type="ArrayMesh" path="res://world_backdrop/meshes/backdrop_hub8k.res" id="3_m4jqs"]
+
+[node name="WorldBackdrop_hub8k" type="Node3D" unique_id=690699443]
+script = ExtResource("1_46xek")
+camera_far_m = 12500.0
+terrain_rect = Rect2(-4096, -4096, 8191, 8191)
+metadata/region = "hub8k"
+metadata/about = "Distant world ring around the region (world_backdrop helper, Oct 11 2026): 22329 triangles, one draw call, outer radius 50000.0 m"
+
+[node name="Far" type="MeshInstance3D" parent="." unique_id=754571376]
+material_override = ExtResource("2_vd1ip")
+cast_shadow = 0
+ignore_occlusion_culling = true
+gi_mode = 0
+mesh = ExtResource("3_m4jqs")

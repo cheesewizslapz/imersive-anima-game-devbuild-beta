@@ -1,0 +1,23 @@
+{
+ "note": "Adventure skills (skills helper, Oct 12, 2026): RuneScape-style skills you level by doing, for testing mechanics. Separate from the real System skills (the skills branch). curve 'runescape': XP(L) = floor(1/4 * sum_{l=1}^{L-1} floor(l + 300 * 2^(l/7))), levels 1-99. The test speed setting (Settings > Gameplay) multiplies XP when it is earned; the stored XP is the real XP. Icons are Tyler's (assets/ui/icons/skills).",
+ "curve": "runescape",
+ "max_level": 99,
+ "skills": [
+  {"id": "woodcutting", "label": "Woodcutting", "group": "gathering", "icon": "res://assets/ui/icons/skills/woodcutting.png", "colour": [0.55, 0.36, 0.18]},
+  {"id": "fishing", "label": "Fishing", "group": "gathering", "icon": "res://assets/ui/icons/skills/fishing.png", "colour": [0.25, 0.6, 0.85]},
+  {"id": "mining", "label": "Mining", "group": "gathering", "icon": "res://assets/ui/icons/skills/mining.png", "colour": [0.6, 0.6, 0.65]},
+  {"id": "foraging", "label": "Foraging", "group": "gathering", "icon": "res://assets/ui/icons/skills/foraging.png", "colour": [0.35, 0.7, 0.3]},
+  {"id": "attack", "label": "Attack", "group": "combat", "icon": "res://assets/ui/icons/skills/attack.png", "colour": [0.85, 0.25, 0.2]},
+  {"id": "strength", "label": "Strength", "group": "combat", "icon": "res://assets/ui/icons/skills/strength.png", "colour": [0.95, 0.6, 0.2]},
+  {"id": "defence", "label": "Defence", "group": "combat", "icon": "res://assets/ui/icons/skills/defence.png", "colour": [0.3, 0.45, 0.85]},
+  {"id": "magic", "label": "Magic", "group": "combat", "icon": "res://assets/ui/icons/skills/magic.png", "colour": [0.55, 0.35, 0.95]},
+  {"id": "ranged", "label": "Ranged", "group": "combat", "icon": "res://assets/ui/icons/skills/ranged.png", "colour": [0.3, 0.75, 0.4]}
+ ],
+ "combat_styles": {"accurate": "attack", "aggressive": "strength", "defensive": "defence"},
+ "combat_style_names": {"accurate": "Accurate", "aggressive": "Aggressive", "defensive": "Defensive"},
+ "xp_per_damage": {"melee": 4.0, "ranged": 4.0, "magic": 2.0},
+ "magic_base_xp": 5.0,
+ "big_levels": [10, 50, 99],
+ "xp_multiplier_options": [1, 2, 5, 10, 50],
+ "xp_multiplier_default": 10
+}

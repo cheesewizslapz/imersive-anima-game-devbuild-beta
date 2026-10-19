@@ -1,0 +1,564 @@
+{
+ "about": "M map for ANIMA HUB (map helper, Oct 11, 2026). Godot world coordinates. type = icon; tier 0 shows always, 1 when zoomed in, 2 up close. Outdoor places take their height from Terrain3D when you arrive. | Oct 14, 2026 (world-build): picture swapped to the 8 km world (hub_map_8k.jpg, 2 m/px); stale old-jungle labels and places kept under retired_*_oct14; boss homes, world tree hill and the starter villages added.",
+ "region": "hub",
+ "title": "IMMERSIVE ANIMA",
+ "subtitle": "8 km x 8 km  \u00b7  the whole world (Oct 14, 2026)",
+ "map_image": "res://data/map/hub_map_8k.jpg",
+ "map_px": 4096,
+ "map_size_m": 8192,
+ "map_origin_godot": [
+  -4096.0,
+  -4096.0
+ ],
+ "meters_per_pixel": 2.0,
+ "places": [
+  {
+   "id": "garage",
+   "name": "Garage",
+   "note": "inside the big door",
+   "type": "home",
+   "tier": 0,
+   "x": 0.0,
+   "y": 0.05,
+   "z": 10.6,
+   "look": [
+    0,
+    1,
+    0
+   ],
+   "interior": true
+  },
+  {
+   "id": "loft",
+   "name": "Loft lounge",
+   "note": "up the spiral stair",
+   "type": "home",
+   "tier": 1,
+   "x": -2.6,
+   "y": 4.05,
+   "z": -7.6,
+   "look": [
+    -9.2,
+    4.5,
+    -11.2
+   ],
+   "interior": true
+  },
+  {
+   "id": "clearing",
+   "name": "Clearing",
+   "note": "in front of the garage",
+   "type": "plaza",
+   "tier": 0,
+   "x": 2.0,
+   "z": 40.0,
+   "look": [
+    -1,
+    4.4,
+    8
+   ],
+   "ground_y": 0.0
+  },
+  {
+   "id": "gazebo",
+   "name": "Gazebo & holotable",
+   "note": "E at the holo projector: travel the planet",
+   "type": "pad",
+   "tier": 1,
+   "x": -8.476,
+   "z": 32.357,
+   "look": [
+    -16.0,
+    2.0,
+    38.0
+   ],
+   "ground_y": 0.0
+  },
+  {
+   "id": "sparring",
+   "name": "Sparring Grounds",
+   "note": "dummies, crystal constructs and wild brawlers to fight",
+   "type": "landmark",
+   "tier": 0,
+   "x": -5.3,
+   "z": 47.6,
+   "look": [
+    -10.0,
+    1.6,
+    67.0
+   ]
+  },
+  {
+   "id": "shardfang_grounds",
+   "name": "Shardfang grounds",
+   "note": "monster zone just outside home: quick shardfangs (more far west)",
+   "type": "creature",
+   "tier": 0,
+   "x": 0.0,
+   "z": 150.0,
+   "look": [
+    0.0,
+    1.6,
+    210.0
+   ]
+  },
+  {
+   "id": "bramblejaw_lair",
+   "name": "Bramblejaw lair",
+   "note": "monster zone just outside home: the big bramblejaw (more far east)",
+   "type": "creature",
+   "tier": 0,
+   "x": 106.0,
+   "z": 106.0,
+   "look": [
+    148.0,
+    1.6,
+    148.0
+   ]
+  },
+  {
+   "id": "traveller_fire",
+   "name": "Traveller's fire",
+   "note": "a camp on the west trail; say hello",
+   "type": "trail",
+   "tier": 1,
+   "x": -596.2,
+   "z": 110.9,
+   "look": [
+    -594.0,
+    -6.4,
+    116.5
+   ]
+  },
+  {
+   "id": "scout_lookout",
+   "name": "Scout's lookout",
+   "note": "Orrin watches the falls from here",
+   "type": "view",
+   "tier": 1,
+   "x": 444.0,
+   "z": -415.2,
+   "look": [
+    441.0,
+    9.9,
+    -410.0
+   ]
+  },
+  {
+   "id": "dragon_home",
+   "name": "Dragon home (world boss)",
+   "note": "west snow massif, the dragon's territory. It spawns 45-85 m from you, out of sight: look around",
+   "type": "danger",
+   "tier": 0,
+   "x": -3250.0,
+   "z": -760.0,
+   "look": [
+    -3380.0,
+    110.0,
+    -760.0
+   ]
+  },
+  {
+   "id": "demon_home",
+   "name": "Demon home (world boss)",
+   "note": "north-east burned foothills, the demon's territory. It spawns 45-85 m from you, out of sight: look around",
+   "type": "danger",
+   "tier": 0,
+   "x": 2580.0,
+   "z": -3060.0,
+   "look": [
+    2700.0,
+    470.0,
+    -3092.0
+   ]
+  },
+  {
+   "id": "world_tree_hill",
+   "name": "World tree hill",
+   "note": "the tree's hill (the tree model is not built yet)",
+   "type": "view",
+   "tier": 0,
+   "x": -1700.0,
+   "z": -1100.0,
+   "look": [
+    -1859.0,
+    200.0,
+    -1220.0
+   ]
+  },
+  {
+   "id": "village_village_glade",
+   "name": "Glade Hollow",
+   "note": "starter village",
+   "type": "plaza",
+   "tier": 0,
+   "x": -278.0,
+   "z": 122.0
+  },
+  {
+   "id": "village_village_floodplain",
+   "name": "Reedwater Camp",
+   "note": "starter village",
+   "type": "plaza",
+   "tier": 0,
+   "x": -334.0,
+   "z": 790.0
+  },
+  {
+   "id": "village_village_mistwood",
+   "name": "Mistwood Watch",
+   "note": "starter village",
+   "type": "plaza",
+   "tier": 0,
+   "x": 1322.0,
+   "z": -2038.0
+  }
+ ],
+ "labels": [
+  {
+   "text": "EAST RANGE",
+   "x": 2900.0,
+   "z": -2300.0,
+   "kind": "region",
+   "tier": 0,
+   "size": 1.5
+  },
+  {
+   "text": "West snow massif",
+   "x": -3000.0,
+   "z": -1500.0,
+   "kind": "area",
+   "tier": 0,
+   "size": 1.2
+  },
+  {
+   "text": "Central plains",
+   "x": 300.0,
+   "z": 300.0,
+   "kind": "area",
+   "tier": 0,
+   "size": 1.2
+  },
+  {
+   "text": "SW swamp",
+   "x": -3300.0,
+   "z": 2700.0,
+   "kind": "water",
+   "tier": 0,
+   "size": 1.2
+  },
+  {
+   "text": "World tree",
+   "x": -1859.0,
+   "z": -1300.0,
+   "kind": "feature",
+   "tier": 0,
+   "size": 1.0
+  },
+  {
+   "text": "Anima Garage",
+   "x": 0.0,
+   "z": -22.0,
+   "kind": "feature",
+   "tier": 1,
+   "size": 0.9
+  },
+  {
+   "text": "Gazebo",
+   "x": -16.0,
+   "z": 48.5,
+   "kind": "feature",
+   "tier": 2,
+   "size": 0.75
+  }
+ ],
+ "near_image": "res://data/map/hub_map_near.jpg",
+ "near_origin_godot": [
+  -128.0,
+  -118.0
+ ],
+ "near_size_m": 256,
+ "retired_labels_oct14": [
+  {
+   "text": "GLOWCANOPY JUNGLE",
+   "x": 0.0,
+   "z": -260.0,
+   "kind": "region",
+   "tier": 0,
+   "size": 1.6
+  },
+  {
+   "text": "Lumen River",
+   "x": -200.0,
+   "z": 860.0,
+   "kind": "water",
+   "tier": 0,
+   "size": 1.3
+  },
+  {
+   "text": "Lumen River",
+   "x": -1450.0,
+   "z": 1100.0,
+   "kind": "water",
+   "tier": 1,
+   "size": 1.1
+  },
+  {
+   "text": "Mirrorgreen Oxbow",
+   "x": -1560.0,
+   "z": 656.0,
+   "kind": "water",
+   "tier": 0,
+   "size": 1.0
+  },
+  {
+   "text": "Veilstep Plateau",
+   "x": 760.0,
+   "z": -1350.0,
+   "kind": "area",
+   "tier": 0,
+   "size": 1.3
+  },
+  {
+   "text": "Shimmerfall",
+   "x": 745.0,
+   "z": -838.0,
+   "kind": "feature",
+   "tier": 1,
+   "size": 0.9
+  },
+  {
+   "text": "Plunge pool",
+   "x": 695.0,
+   "z": -818.0,
+   "kind": "feature",
+   "tier": 2,
+   "size": 0.75
+  },
+  {
+   "text": "the cliff",
+   "x": 527.5,
+   "z": -906.8,
+   "kind": "feature",
+   "tier": 2,
+   "size": 0.75
+  },
+  {
+   "text": "Anima Garage",
+   "x": 0.0,
+   "z": -22.0,
+   "kind": "feature",
+   "tier": 1,
+   "size": 0.9
+  },
+  {
+   "text": "Gazebo",
+   "x": -16.0,
+   "z": 48.5,
+   "kind": "feature",
+   "tier": 2,
+   "size": 0.75
+  },
+  {
+   "text": "stone path",
+   "x": 3.0,
+   "z": 54.0,
+   "kind": "feature",
+   "tier": 2,
+   "size": 0.7
+  },
+  {
+   "text": "East trail",
+   "x": 340.0,
+   "z": -420.0,
+   "kind": "feature",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "West trail",
+   "x": -800.0,
+   "z": 120.0,
+   "kind": "feature",
+   "tier": 1,
+   "size": 0.8
+  },
+  {
+   "text": "Titanroot Deeps",
+   "x": -128.0,
+   "z": 384.0,
+   "kind": "district",
+   "tier": 1,
+   "size": 1.0
+  },
+  {
+   "text": "Lanternwood",
+   "x": -384.0,
+   "z": -128.0,
+   "kind": "district",
+   "tier": 1,
+   "size": 1.0
+  },
+  {
+   "text": "Fanpalm Reach",
+   "x": 128.0,
+   "z": 896.0,
+   "kind": "district",
+   "tier": 1,
+   "size": 1.0
+  },
+  {
+   "text": "Mushveil Hollow",
+   "x": 128.0,
+   "z": -384.0,
+   "kind": "district",
+   "tier": 1,
+   "size": 1.0
+  },
+  {
+   "text": "Crystalfrond Grove",
+   "x": 128.0,
+   "z": -1152.0,
+   "kind": "district",
+   "tier": 1,
+   "size": 1.0
+  }
+ ],
+ "retired_places_oct14": [
+  {
+   "id": "glade",
+   "name": "Giant's glade",
+   "note": "the mossback lives here",
+   "type": "creature",
+   "tier": 1,
+   "x": 28.0,
+   "z": 31.0,
+   "look": [
+    40,
+    3,
+    28
+   ],
+   "ground_y": 0.0
+  },
+  {
+   "id": "root_arches",
+   "name": "Root arches",
+   "note": "roots arching out of the ground by the glade",
+   "type": "landmark",
+   "tier": 2,
+   "x": 35.9,
+   "z": 26.2,
+   "look": [
+    -120,
+    0,
+    60
+   ],
+   "ground_y": 0.03
+  },
+  {
+   "id": "river",
+   "name": "River bank",
+   "note": "the Lumen River, the alien Amazon",
+   "type": "water",
+   "tier": 0,
+   "x": -540.0,
+   "z": 590.0,
+   "look": [
+    -660,
+    -38,
+    800
+   ],
+   "ground_y": -33.41
+  },
+  {
+   "id": "sandbar",
+   "name": "Peach sandbar",
+   "note": "a beach on the river's inner bend",
+   "type": "view",
+   "tier": 1,
+   "x": -707.8,
+   "z": 834.8,
+   "look": [
+    0,
+    -38,
+    0
+   ],
+   "ground_y": -37.89
+  },
+  {
+   "id": "waterfall",
+   "name": "Waterfall",
+   "note": "plunge pool view",
+   "type": "falls",
+   "tier": 0,
+   "x": 700.0,
+   "z": -770.0,
+   "look": [
+    707,
+    45,
+    -905
+   ],
+   "ground_y": 21.65
+  },
+  {
+   "id": "falls_top",
+   "name": "Top of the falls",
+   "note": "plateau above the cliff",
+   "type": "view",
+   "tier": 0,
+   "x": 667.5,
+   "z": -946.8,
+   "look": [
+    0,
+    0,
+    26
+   ],
+   "ground_y": 76.01
+  },
+  {
+   "id": "east_trail",
+   "name": "East trail end",
+   "note": "1.2 km trail to the falls",
+   "type": "trail",
+   "tier": 1,
+   "x": 687.7,
+   "z": -799.0,
+   "look": [
+    705.0,
+    0,
+    -858.0
+   ],
+   "ground_y": 22.99
+  },
+  {
+   "id": "lake",
+   "name": "Oxbow lake",
+   "note": "far west",
+   "type": "water",
+   "tier": 0,
+   "x": -1412.0,
+   "z": 738.0,
+   "look": [
+    -1560.0,
+    -37,
+    806.0
+   ],
+   "ground_y": -36.62
+  },
+  {
+   "id": "west_trail",
+   "name": "West trail end",
+   "note": "1.6 km trail from the clearing",
+   "type": "trail",
+   "tier": 1,
+   "x": -1518.3,
+   "z": 545.0,
+   "look": [
+    0,
+    0,
+    26
+   ],
+   "ground_y": -22.85
+  }
+ ]
+}

@@ -1,0 +1,521 @@
+{
+ "created": "2026-10-15",
+ "count": 103,
+ "files": [
+  {
+   "path": "handoffs/2026-10-12-heads-up-world-build-to-sentinel-evening-2.md",
+   "bytes": 1293,
+   "sha256": "14490c8552f1df154c72ae7bd31cd7f650a550022a2cfe2b28d700cdc810bf82"
+  },
+  {
+   "path": "handoffs/2026-10-12-reply-sentinel-to-world-build-evening.md",
+   "bytes": 4036,
+   "sha256": "137b4a483c7a58b038468b618c32ba9dbf10ca0328bd980d9aa8f3c1a1e23f66"
+  },
+  {
+   "path": "handoffs/2026-10-12-heads-up-world-build-to-sentinel-evening.md",
+   "bytes": 3395,
+   "sha256": "f0d038444c6044389a2498189c079eab94ca14d5a3ead69d697b8cf8cbc79846"
+  },
+  {
+   "path": "handoffs/2026-10-12-world-build-afternoon-status.md",
+   "bytes": 8062,
+   "sha256": "29ec9a788c98944e48e6bf089b723f2b796db542daf85d46f250aa36e7d06048"
+  },
+  {
+   "path": "handoffs/2026-10-12-reply-to-world-build.md",
+   "bytes": 2317,
+   "sha256": "18884734c4c8c5a52668901c19a16983ca8952fd61a85a21c29bb4ac44464d05"
+  },
+  {
+   "path": "handoffs/2026-10-12-heads-up-from-world-build.md",
+   "bytes": 5306,
+   "sha256": "598fa505d90e40bf93357518e329c6e2b77d2df9a71e6b0b523e35a8b4dc5428"
+  },
+  {
+   "path": "handoffs/2026-10-12-heads-up-for-model-chat.md",
+   "bytes": 2956,
+   "sha256": "e36a8f3f08ec755b8069c1e9e68e68914c1c3a1764293cb32e6f24feefb62613"
+  },
+  {
+   "path": "handoffs/2026-10-12-mother-sentinel-v2-results.md",
+   "bytes": 5806,
+   "sha256": "b4a547152353b6153093ab5a611ed49efac169194032d5faa132f1f9137a9f5f"
+  },
+  {
+   "path": "handoffs/2026-10-12-world-build-paste-message.md",
+   "bytes": 2060,
+   "sha256": "22872a5a9fa38bbe2a3049fc9e97ebdf53d4affaa9980319636d845f0f9b22cc"
+  },
+  {
+   "path": "handoffs/2026-10-12-world-build-handoff.md",
+   "bytes": 13017,
+   "sha256": "f3c5caf37026459b28fedca72f51ec7ddc5122e5cf5495130637b3d32fc1ba7d"
+  },
+  {
+   "path": "handoffs/2026-10-12-where-everything-stands.md",
+   "bytes": 5995,
+   "sha256": "9a811b937ebd32e2468f60c723202ea552b922543350ea34babace1634b53916"
+  },
+  {
+   "path": "handoffs/2026-10-11-mother-sentinel-v1-results.md",
+   "bytes": 5761,
+   "sha256": "c705da43ac2ad8bbfcf42159d96bfe429959b42c1bdace50fcc4afde1680a447"
+  },
+  {
+   "path": "handoffs/2026-10-11-mother-sentinel-build-handoff.md",
+   "bytes": 21646,
+   "sha256": "9c1cce1cd9639eb41b15a1d6ebd4a5faee32196f1686038656ed9fc1a23203bd"
+  },
+  {
+   "path": "handoffs/2026-10-11-overnight-hub-build-handoff.md",
+   "bytes": 8948,
+   "sha256": "283f028384d4837937ce58d77ee160f370131af632cdfeb6df820e0de343dec0"
+  },
+  {
+   "path": "handoffs/2026-10-11-tool-tricks-research-paste-message.md",
+   "bytes": 4684,
+   "sha256": "4e049ab0203e40c7203498c4c217a53603254e58572c4d2aafaeedd581686b56"
+  },
+  {
+   "path": "handoffs/2026-10-11-catalogue-build-handoff.md",
+   "bytes": 7280,
+   "sha256": "24e3a4a2187c4edee162145161ad4ab6b468b23248abbd3d3c6b478c3070e98f"
+  },
+  {
+   "path": "handoffs/2026-10-10-next-list.md",
+   "bytes": 10027,
+   "sha256": "986275a416516c72eb6f6a2f1cada9e7b020165f6be1550771a8bbefb37c845e"
+  },
+  {
+   "path": "handoffs/2026-10-09-p0-present-handoff.md",
+   "bytes": 2893,
+   "sha256": "2805797978e84318967bc96a42c5e8f8ac65868a77c79c1f302435e0abcfba9e"
+  },
+  {
+   "path": "handoffs/2026-10-09-garage-p0-claude-code-prompt.md",
+   "bytes": 27921,
+   "sha256": "5ed442eb13db2bf5aa31883c9a5af617e3c059fc80f0c6f0d980400fdb713813"
+  },
+  {
+   "path": "handoffs/2026-10-09-attention-list.md",
+   "bytes": 4817,
+   "sha256": "405b331584d3028d4302dcf9a2ad37a942a3026e3eb2f8f5e33dd0d89883f9e3"
+  },
+  {
+   "path": "handoffs/2026-10-08-research-walkthrough-handoff.md",
+   "bytes": 4203,
+   "sha256": "15257a947273e978e423bd989503e81e5aa916957448d0a92389d2afc4bc4e7e"
+  },
+  {
+   "path": "handoffs/2026-10-08-research-round4-paste-message.md",
+   "bytes": 6458,
+   "sha256": "778578914789d4df8e980c12bd242950e1d4d1cf8751623782fe59937f343709"
+  },
+  {
+   "path": "handoffs/2026-10-08-concept-art-prompts.md",
+   "bytes": 16249,
+   "sha256": "b3a6ec47e34c524dae4d0c973639ed331b8956aa0d8bb0ebde24f4a98b37ee51"
+  },
+  {
+   "path": "handoffs/2026-10-08-garage-seed-openworld-research-paste-message.md",
+   "bytes": 6168,
+   "sha256": "6a0e88e301042ddf8e8497a5904e429ea60b1e4305a5234ce161e9a226e06579"
+  },
+  {
+   "path": "handoffs/2026-10-08-research-round2-paste-message.md",
+   "bytes": 4829,
+   "sha256": "c91e58e997441a9bb99fc243f6cf877f6f591239ba8390199d40ba3cdf030e92"
+  },
+  {
+   "path": "handoffs/2026-10-08-system-research-paste-message.md",
+   "bytes": 8289,
+   "sha256": "b11294e49c341e839334b662cb785a943f773995e09923af5a433646c4bc4461"
+  },
+  {
+   "path": "handoffs/2026-10-08-garage-research-paste-message.md",
+   "bytes": 1708,
+   "sha256": "98112095c959f3db3d7010bf6e9b5d08cd5eef8dbee841ba6b688be1e8510b56"
+  },
+  {
+   "path": "handoffs/2026-10-08-garage-research-handoff.md",
+   "bytes": 8183,
+   "sha256": "9fbe537f0f638eb6a285135e6700d12291cd292bc66bd84300b454bc411937fa"
+  },
+  {
+   "path": "handoffs/2026-10-08-studio-chat-handoff.md",
+   "bytes": 4814,
+   "sha256": "6b6e92f05e74081dc91d4ca5ff7a5b6017710e0f1fd859171ce1142122bae7fd"
+  },
+  {
+   "path": "handoffs/2026-10-07-build-chat-paste-message.md",
+   "bytes": 3085,
+   "sha256": "7e70c512367418ee6694e42adde6b372425ee9ccd98dd01754c06eb32bab3c05"
+  },
+  {
+   "path": "handoffs/2026-10-07-build-chat-handoff.md",
+   "bytes": 8581,
+   "sha256": "53487a375a4abf7940ff4e40c392b2e22c7038a16a999d2393dae0ebf70fb8d4"
+  },
+  {
+   "path": "handoffs/2026-10-07-p0-walkthrough.md",
+   "bytes": 12434,
+   "sha256": "79711ccfe423ca9c5cedd4735b40d18fd8ac3b0e280476f9671f6f63afffb5e1"
+  },
+  {
+   "path": "handoffs/2026-10-06-playground-paste-message.md",
+   "bytes": 1719,
+   "sha256": "a1010902c8e948e1b03f9b9e81d7a36a05e264af07059ebbef9e941d2f7bedc7"
+  },
+  {
+   "path": "handoffs/2026-10-06-playground-handoff.md",
+   "bytes": 8639,
+   "sha256": "e208a2082711114a2297ea81927c16491c6c716aa08821d3a570c1011d6f8352"
+  },
+  {
+   "path": "handoffs/2026-10-13-world-shaping-paste-message.md",
+   "bytes": 2517,
+   "sha256": "bdf0249739f2438dbbc7cafc99230349c1b8da5a964694f58cc49f6c03832565"
+  },
+  {
+   "path": "handoffs/2026-10-13-world-build-paste-message.md",
+   "bytes": 2108,
+   "sha256": "436eae91e9570d8c2a7dbc3149cb845eeea63bb1fdbc4fcecdce723f2fed8639"
+  },
+  {
+   "path": "handoffs/2026-10-13-mother-sentinel-fresh-chat-paste.md",
+   "bytes": 1727,
+   "sha256": "0b5e20cc5d82ba97da088c872cb0fcce91af5b29e1780be671014a8c93c3a533"
+  },
+  {
+   "path": "handoffs/2026-10-13-map-overhaul-prompt-v2.md",
+   "bytes": 6613,
+   "sha256": "996f994220e84d796d730285c65a071554a557d1c322cd605660245fc116ba8f"
+  },
+  {
+   "path": "handoffs/2026-10-14-hud-build-paste-message.md",
+   "bytes": 1860,
+   "sha256": "924cbf64f01cfb3c7e8b5863cc2797802a80f3f7d66ca1f657a503a42fd7de6e"
+  },
+  {
+   "path": "research/2026-10-12-world-look-and-dungeons-PROMPTS.md",
+   "bytes": 8484,
+   "sha256": "43a355306414b51c228842836748bcf07fd8d6edf35198c378f950a6baa9dba9"
+  },
+  {
+   "path": "research/2026-10-12-lights-and-holo-realism.md",
+   "bytes": 3901,
+   "sha256": "ab92a89be70ba654dc70ffb91d7586219f9c8ab445e0b5ebf3c9d127629d736c"
+  },
+  {
+   "path": "research/2026-10-12-mmorpg-build-research.md",
+   "bytes": 211092,
+   "sha256": "3e50c94a280a691187ab4c26cbf911001ef890220f895c74bca3e5c3e8bc094f"
+  },
+  {
+   "path": "research/2026-10-12-gear-attach-and-item-records.md",
+   "bytes": 40411,
+   "sha256": "7025c1b375d80e789b812725afbbf5c4f51d8234d9046fa822e4c51e99b434f6"
+  },
+  {
+   "path": "research/2026-10-12-armour-fit-by-body-species-class.md",
+   "bytes": 35836,
+   "sha256": "536332a600f12a1f62f0a8ccd2453a50f492cb87b6ade9f8b5c87b19c0136f7d"
+  },
+  {
+   "path": "research/2026-10-12-ui-map.md",
+   "bytes": 19800,
+   "sha256": "b2ea7bc485430a7a4fccac86b39d236cafcb34987448962e849cecfe87d48ea5"
+  },
+  {
+   "path": "research/2026-10-12-ui-inventory-cubemaps.md",
+   "bytes": 53502,
+   "sha256": "e4c979f2f651000203371bd43c5ec8fb8154d742156d300af1acbac9654a0be8"
+  },
+  {
+   "path": "research/2026-10-12-world-look-and-dungeons.md",
+   "bytes": 53537,
+   "sha256": "2175cbd6cf9171da8ab10e9f743b490ba5c16b509d2082399b5affa030779649"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-steward-research/N6-prior-art-and-ideas.md",
+   "bytes": 35342,
+   "sha256": "856d0a3f93ab5d626ca0d7e2b877c78ef68580abc5c6bf6eb2eb0bd273bb8b68"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-steward-research/N5-docs-structure-and-plans.md",
+   "bytes": 28274,
+   "sha256": "6804449fe29e68e2158d7d7f4ac51a86b86cd5498ca255534a5e038191e7b4ea"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-steward-research/N4-mcp-and-skills-bridge.md",
+   "bytes": 50868,
+   "sha256": "241795cf0967aa78b10a5f1ccf6914dd807277b0b07fdc34d0db4d94b9b6253b"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-steward-research/N3-ai-brain-options.md",
+   "bytes": 43100,
+   "sha256": "3f9b42bf668c4feb3760d8800ccdea6325479cb48b62ba946e126ad2c30bc063"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-steward-research/N2-godot-inventory-and-checks.md",
+   "bytes": 43856,
+   "sha256": "09e0a1b06de92ea66d2b3c2e5ef86bdc6b09c70c7de838ebd6991bad815c197f"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-steward-research/N1-project-map-and-drift.md",
+   "bytes": 32125,
+   "sha256": "5ff7cc7e13ab06d3ce89f8b3dccd34fdb67e8f09ad0dae85005a8101a5d99757"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-steward-research.md",
+   "bytes": 76874,
+   "sha256": "b26ca719c237bdbdf884460071eb945bbe759d0e2e57d22e88f23d9fc1d6b367"
+  },
+  {
+   "path": "research/2026-10-12-sparring-grounds-research.md",
+   "bytes": 4125,
+   "sha256": "cdf5912020227dbf9088c02bc1e1d74c116654dbcf1a4b554a90e173ab31c0bc"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-v2-research/REVIEW-code.md",
+   "bytes": 27614,
+   "sha256": "d803b8129351b804c0beea94a7432282ec88c28aca26ccfeed971971f2c379c7"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-v2-research/REVIEW-security.md",
+   "bytes": 11400,
+   "sha256": "4c4bdf4064bc9e9935961d05a3a6fb06334e2de5ad2072e989afb4686628eef0"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-v2-research/CONTRACT.md",
+   "bytes": 10076,
+   "sha256": "02f5342a736674ddada745f085bc1190f5cc81af5f21cc79093e19198b89a66f"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-v2-research/D1-architecture-v2.md",
+   "bytes": 17403,
+   "sha256": "1de1e61228f79c782943ba6b68f565388f37dfad11ef6fe3254b4e63f99ea26c"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-v2-research/R8-agent-safety.md",
+   "bytes": 10001,
+   "sha256": "19b68667af74ec9f12232c649d95f8ed7940665c9c0364de1c1927bbe0d4b96f"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-v2-research/R7-facts-dupes-refs.md",
+   "bytes": 9974,
+   "sha256": "ca6c479ee6b6e076aa5b1759d6275ccf3ba717114a3981019fdcccbe6b029116"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-v2-research/R6-windows-integration.md",
+   "bytes": 10156,
+   "sha256": "4e95edb817a58b26fa13545442a591ed31d36ad2c65d4eb39a86f1a8e6f1a920"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-v2-research/R5-local-judge-model.md",
+   "bytes": 9673,
+   "sha256": "e4003ecc026aaf8639db6bac31299c44d319bb230cfff0cbfdd434e33161b3ae"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-v2-research/R4-swarm-shared-record.md",
+   "bytes": 10608,
+   "sha256": "8e011d7497138fe19938cc683c1566623a9173a82a112714815f12f5a19afd19"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-v2-research/R3-change-detection.md",
+   "bytes": 10100,
+   "sha256": "da5b862b3d1d993003176de13758d96692661931d5fe503b3e34fdaa1e0202ba"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-v2-research/R2-secret-detection.md",
+   "bytes": 10240,
+   "sha256": "5a8be3d22139c361085e9fde259a2de9a0f9c463a0b2f41a4727f7e427296f7c"
+  },
+  {
+   "path": "research/2026-10-12-mother-sentinel-v2-research/R1-plugin-architecture.md",
+   "bytes": 10988,
+   "sha256": "db66366905dc80da0afc7e7b136c8f085474b28cc66c7ba56796d908323dc975"
+  },
+  {
+   "path": "research/2026-10-12-mmo-combat-feel-and-plan.md",
+   "bytes": 65697,
+   "sha256": "b9e52093e1198f8205007788f9a37cf86811708d24adc63edcb44df5b7912472"
+  },
+  {
+   "path": "research/2026-10-12-image-ai-on-an-8gb-laptop.md",
+   "bytes": 53286,
+   "sha256": "17a9fd230ee36dfc4c0c3f8997cb72fdfaf982fb5618c5c4e055420b9184f091"
+  },
+  {
+   "path": "research/2026-10-11-menus-settings-saves-keybinds.md",
+   "bytes": 31217,
+   "sha256": "eef61e10001561c4fbd0d8085e52a7013b7d3542b7bada1f7749b19701fb364f"
+  },
+  {
+   "path": "research/2026-10-11-game-design-6-roadmap-talking-weapons.md",
+   "bytes": 41314,
+   "sha256": "0c5eb3b8c7b127f96ef5e30d43071ecb6ce4cac30c3afc59047098dab6253ec8"
+  },
+  {
+   "path": "research/2026-10-11-game-design-5-town-trade-world.md",
+   "bytes": 37509,
+   "sha256": "ac2369b2cb22917ee49fc2f48f9c1d772699d79e781c6c72f461fa79ed093060"
+  },
+  {
+   "path": "research/2026-10-11-game-design-4-footage-to-animation.md",
+   "bytes": 38581,
+   "sha256": "70145750b9e32c425e04420c51e60430f8c749246edbb831bdbd0341e1b02a4a"
+  },
+  {
+   "path": "research/2026-10-11-game-design-3-always-something-to-do.md",
+   "bytes": 54983,
+   "sha256": "fc15cce53e845242a4e48deb1556057ca7077165af98a0f8aa499e9cbdff27ce"
+  },
+  {
+   "path": "research/2026-10-11-game-design-2-crafting-bones.md",
+   "bytes": 48995,
+   "sha256": "e1d27d282eb48e53c6f08e0757cb59708071bf889d2a32929320fc166e0b4270"
+  },
+  {
+   "path": "research/2026-10-11-game-design-1-mmorpg-systems.md",
+   "bytes": 74921,
+   "sha256": "a8ac7a937484c221c6987b538558d85eb6149d7d76f90c21ee29130db29530ae"
+  },
+  {
+   "path": "research/2026-10-11-game-design-START-HERE.md",
+   "bytes": 23316,
+   "sha256": "1c15cdcb33730e567e53fff2ff9cde29d4f35a3fc6adcd03369632d0c4ff5474"
+  },
+  {
+   "path": "research/2026-10-11-movement-abilities-gear-rarity.md",
+   "bytes": 70044,
+   "sha256": "07b8335e9213a68e3439b740aa411d0844d507b0c0d0fccf2df2a1f5e91a753f"
+  },
+  {
+   "path": "research/2026-10-11-base-building-words-to-assets.md",
+   "bytes": 90479,
+   "sha256": "d948bc2329fe623f75dbfd5c03b6670a4a39a46ec353a12654641cde40bff23a"
+  },
+  {
+   "path": "research/2026-10-11-classes-races-animation.md",
+   "bytes": 34213,
+   "sha256": "42f6bfbc0e8950c1a6645da69df795c3db41216428e51586571ce1ef61ebf426"
+  },
+  {
+   "path": "research/2026-10-11-cinematic-hologram-research.md",
+   "bytes": 31736,
+   "sha256": "d612542e6b8b6e165d2520984297528d4710de752ab0884119dadd3b7ab4b116"
+  },
+  {
+   "path": "research/2026-10-11-blender-godot-deep-tricks-round2.md",
+   "bytes": 101032,
+   "sha256": "344009d70b9af4eb880a44f77d5a81a33973ee85cef7e71b906963cd7fa704af"
+  },
+  {
+   "path": "research/2026-10-11-blender-godot-procedural-tools.md",
+   "bytes": 49463,
+   "sha256": "1384af36cd1823646088a39aa418e7d0f4d5bcea389ed2448cbcda3e038ed3d1"
+  },
+  {
+   "path": "research/2026-10-10-fast-3d-build-research.md",
+   "bytes": 15668,
+   "sha256": "1f991c4bdc7cdda483cdc39595a26e7521058ceafcf4dc1a7a533fda723cd5b9"
+  },
+  {
+   "path": "research/2026-10-08-merge-fit-check.md",
+   "bytes": 21359,
+   "sha256": "c008707c54914795d38c3e9e0e039dcdb221b1b08543972bfe322b0dee67b240"
+  },
+  {
+   "path": "research/2026-10-08-garage-references.md",
+   "bytes": 7782,
+   "sha256": "83043c0cf4871eb7548e383e778952f5c7d38d412923e785a3e3a386d469fade"
+  },
+  {
+   "path": "research/2026-10-08-research-round4.md",
+   "bytes": 59465,
+   "sha256": "7f1f27a843308ffb0a2dcc31e9dfb06e26d09222490c9f5e28ebcbb79143e6b8"
+  },
+  {
+   "path": "research/2026-10-08-research-rounds-combined-summary.md",
+   "bytes": 60919,
+   "sha256": "2d5a8d9d2201cd9d33e2346a7b7eeab778bde05c00d8998c739110f85efc4400"
+  },
+  {
+   "path": "research/2026-10-08-research-round3.md",
+   "bytes": 43797,
+   "sha256": "96da47796897d95b6725ef002747b31b0c591988e4cf1564af7c68345d73f6f7"
+  },
+  {
+   "path": "research/2026-10-08-research-round2.md",
+   "bytes": 37469,
+   "sha256": "80810f984dfc122a1405291a369df050eab53bf4c332da885b60dc624896af81"
+  },
+  {
+   "path": "research/2026-10-08-anima-map.md",
+   "bytes": 34064,
+   "sha256": "4f6f726aada9aa5b8f4c7dc2c7aa33a58a73d5cb7e4ecc38d7972f3ef5bba335"
+  },
+  {
+   "path": "research/2026-10-08-system-research-round1.md",
+   "bytes": 61082,
+   "sha256": "4648ad549ee213df4bf15ad53323fe1ee7d2930c36f6ae093c625a8dd7a69ede"
+  },
+  {
+   "path": "research/2026-10-08-garage-proofs-results.md",
+   "bytes": 6799,
+   "sha256": "1765dfd39dd096585f129ecc8561289089cf8179f8192e5591d650540d0fe094"
+  },
+  {
+   "path": "research/2026-10-08-garage-deep-research.md",
+   "bytes": 42136,
+   "sha256": "2676ff598660199c7b476eff5ab0aedfd891e37b5fcf0ea42a1fea640189c74d"
+  },
+  {
+   "path": "research/2026-10-07-hands-on-studio-research.md",
+   "bytes": 14700,
+   "sha256": "af81ef23ed8f49269898536fb23a4c36bdd308a5aae81225ea91c9b03b2d1201"
+  },
+  {
+   "path": "research/2026-10-07-living-world-research.md",
+   "bytes": 17167,
+   "sha256": "43afd4a4a08c76f983ce730ea341452e7c15bed7bf67d5eb6d1d57c66d4b9132"
+  },
+  {
+   "path": "research/2026-10-07-creative-studio-research.md",
+   "bytes": 10057,
+   "sha256": "a5023fab722c4190bf5d0570af0be8d8d553f6a1967b24f6849243ac84d42f40"
+  },
+  {
+   "path": "research/2026-10-07-ai-brain-atlas-round2.md",
+   "bytes": 7623,
+   "sha256": "90a712cb7a1bf5eb9f90fa65bbb92a65b04fa2901f39377c8e8c7d9396681904"
+  },
+  {
+   "path": "research/2026-10-07-ai-brain-atlas-round1.md",
+   "bytes": 10770,
+   "sha256": "10766ba97c34f104ef0ed3f33944897b505b2f35f55cb443cee94dc9a52d6208"
+  },
+  {
+   "path": "research/2026-10-06-graphics-tools.md",
+   "bytes": 11321,
+   "sha256": "617ca661c5ac999f4b51c89667723b2f013e140802769c9b22051f6c37e04eba"
+  },
+  {
+   "path": "research/2026-10-06-full-review-report.md",
+   "bytes": 39847,
+   "sha256": "4719817c3162f7269c8cf1c1580384dd17b8fdb71772e953fb61784dcc17dfb3"
+  },
+  {
+   "path": "research/2026-10-06-full-review.md",
+   "bytes": 180287,
+   "sha256": "b166174d4da272e2d59fa932a314cb8f4acf3f2b8f19740a032c228338611555"
+  },
+  {
+   "path": "research/2026-10-04-ai-brains-from-evolving-cells.md",
+   "bytes": 36308,
+   "sha256": "7ae5ec51d0befbc024436574e4c46786743ec2fbe8597f0a0d4bcfff0498e428"
+  }
+ ]
+}

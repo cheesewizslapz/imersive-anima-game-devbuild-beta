@@ -1,0 +1,320 @@
+{
+ "about": "Check every placement against the region maps (nile_flora helper, Claude, Oct 11 2026). Writes out/placements/check.json.\nTests: nothing on classes 8-11 (city, paving, roads, plateau top); land things on dry land, lilies on water at y = -8;\ncrop rows wholly on class 7; slope inside the species' limits; nothing floating: the base (y) is not above the lowest\nground on a ring of radius base_radius x scale around the pivot by more than 0.25 m; nothing buried deeper than 1.5 m.",
+ "problems_total": 0,
+ "species": {
+  "desert_crystal_spires": {
+   "count": 28,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.195,
+   "buried_over_1_5m": 0
+  },
+  "desert_hoodoo_rocks": {
+   "count": 224,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.145,
+   "buried_over_1_5m": 0
+  },
+  "desert_landmark_ribcage": {
+   "count": 1,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.01,
+   "buried_over_1_5m": 0
+  },
+  "desert_lantern_palm": {
+   "count": 1293,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.145,
+   "buried_over_1_5m": 0
+  },
+  "desert_mesa_chunk": {
+   "count": 30,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.395,
+   "buried_over_1_5m": 0
+  },
+  "desert_rose_cactus": {
+   "count": 353,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.095,
+   "buried_over_1_5m": 0
+  },
+  "desert_saltcup_succulent": {
+   "count": 595,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.025,
+   "buried_over_1_5m": 0
+  },
+  "desert_saltgrass_tuft": {
+   "count": 1888,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.015,
+   "buried_over_1_5m": 0
+  },
+  "desert_starbloom": {
+   "count": 512,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.015,
+   "buried_over_1_5m": 0
+  },
+  "nile_bank_shrub_plume": {
+   "count": 811,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.075,
+   "buried_over_1_5m": 0
+  },
+  "nile_bank_shrub_puff": {
+   "count": 1915,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.095,
+   "buried_over_1_5m": 0
+  },
+  "nile_boulder_rose": {
+   "count": 1729,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.115,
+   "buried_over_1_5m": 0
+  },
+  "nile_crop_lime_row": {
+   "count": 1563,
+   "on_kept_classes_8_11": 0,
+   "row_not_wholly_in_fields": 0,
+   "max_height_error_m": 0.005
+  },
+  "nile_crop_lime_row_far": {
+   "count": 1563,
+   "on_kept_classes_8_11": 0,
+   "row_not_wholly_in_fields": 0,
+   "max_height_error_m": 0.005
+  },
+  "nile_crop_mint_row": {
+   "count": 1527,
+   "on_kept_classes_8_11": 0,
+   "row_not_wholly_in_fields": 0,
+   "max_height_error_m": 0.005
+  },
+  "nile_crop_mint_row_far": {
+   "count": 1527,
+   "on_kept_classes_8_11": 0,
+   "row_not_wholly_in_fields": 0,
+   "max_height_error_m": 0.005
+  },
+  "nile_crop_saffron_row": {
+   "count": 756,
+   "on_kept_classes_8_11": 0,
+   "row_not_wholly_in_fields": 0,
+   "max_height_error_m": 0.005
+  },
+  "nile_crop_saffron_row_far": {
+   "count": 756,
+   "on_kept_classes_8_11": 0,
+   "row_not_wholly_in_fields": 0,
+   "max_height_error_m": 0.005
+  },
+  "nile_crop_teal_row": {
+   "count": 2520,
+   "on_kept_classes_8_11": 0,
+   "row_not_wholly_in_fields": 0,
+   "max_height_error_m": 0.005
+  },
+  "nile_crop_teal_row_far": {
+   "count": 2520,
+   "on_kept_classes_8_11": 0,
+   "row_not_wholly_in_fields": 0,
+   "max_height_error_m": 0.005
+  },
+  "nile_crop_violet_row": {
+   "count": 1690,
+   "on_kept_classes_8_11": 0,
+   "row_not_wholly_in_fields": 0,
+   "max_height_error_m": 0.005
+  },
+  "nile_crop_violet_row_far": {
+   "count": 1690,
+   "on_kept_classes_8_11": 0,
+   "row_not_wholly_in_fields": 0,
+   "max_height_error_m": 0.005
+  },
+  "nile_dune_spikegrass": {
+   "count": 3278,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.025,
+   "buried_over_1_5m": 0
+  },
+  "nile_forked_fan_palm": {
+   "count": 1228,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.245,
+   "buried_over_1_5m": 0
+  },
+  "nile_glow_reed_a": {
+   "count": 1754,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.115,
+   "buried_over_1_5m": 0
+  },
+  "nile_glow_reed_b": {
+   "count": 1307,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.115,
+   "buried_over_1_5m": 0
+  },
+  "nile_glow_reed_c": {
+   "count": 707,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.115,
+   "buried_over_1_5m": 0
+  },
+  "nile_lantern_lily_a": {
+   "count": 948,
+   "on_kept_classes_8_11": 0,
+   "not_on_water": 0,
+   "not_at_y_minus_8": 0
+  },
+  "nile_lantern_lily_b": {
+   "count": 698,
+   "on_kept_classes_8_11": 0,
+   "not_on_water": 0,
+   "not_at_y_minus_8": 0
+  },
+  "nile_meadow_bloom_cyan": {
+   "count": 2588,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.025,
+   "buried_over_1_5m": 0
+  },
+  "nile_meadow_bloom_magenta": {
+   "count": 1854,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.025,
+   "buried_over_1_5m": 0
+  },
+  "nile_meadow_grass": {
+   "count": 12858,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.025,
+   "buried_over_1_5m": 0
+  },
+  "nile_rock_block_large": {
+   "count": 238,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.195,
+   "buried_over_1_5m": 0
+  },
+  "nile_rock_slab_mauve": {
+   "count": 1276,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.095,
+   "buried_over_1_5m": 0
+  },
+  "nile_salt_crystal_large": {
+   "count": 164,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.145,
+   "buried_over_1_5m": 0
+  },
+  "nile_salt_crystal_medium": {
+   "count": 661,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.095,
+   "buried_over_1_5m": 0
+  },
+  "nile_salt_crystal_small": {
+   "count": 2098,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.045,
+   "buried_over_1_5m": 0
+  },
+  "nile_spindle_palm": {
+   "count": 2086,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.245,
+   "buried_over_1_5m": 0
+  },
+  "nile_talus_pile": {
+   "count": 823,
+   "on_kept_classes_8_11": 0,
+   "on_water": 0,
+   "outside_slope_limits": 0,
+   "floating_over_0_25m": 0,
+   "max_float_m": -0.095,
+   "buried_over_1_5m": 0
+  }
+ }
+}

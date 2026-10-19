@@ -1,0 +1,33 @@
+{
+  "id": "BUILD_OPEN_GAME",
+  "title": "Opening campaign, existing HUD, inventory, save and grave wiring",
+  "owner_role": "ROLE_LEAD",
+  "assigned_chat": null,
+  "dependencies": [
+    "BUILD_CONTRACT"
+  ],
+  "documents": [
+    "44-Opening-Adventure-Build-Handoff.md",
+    "45-First-Playable-Build-Queue.md"
+  ],
+  "acceptance": "Keep existing HUD layout; authoritative actions, all granted IDs loaded, idempotent rewards, resume and 25%-health recovery.",
+  "purpose": "Complete playable section",
+  "status": "planned",
+  "dispatch_authorized": false,
+  "brief_revision": 1,
+  "staging_directory": "production/staging/BUILD_OPEN_GAME",
+  "allowed_writes": [
+    "production/staging/BUILD_OPEN_GAME/**"
+  ],
+  "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+  "delivery": [
+    "Editable source files",
+    "Engine export and materials/textures/audio as applicable",
+    "Preview at gameplay scale",
+    "Machine-readable file manifest with SHA256",
+    "Import/animation/collision/LOD check report",
+    "Known defects and deviations"
+  ],
+  "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+  "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+}

@@ -1,0 +1,109 @@
+{
+  "source_inspection": true,
+  "original_game_unchanged": true,
+  "installed_relevant_defaults": [
+    {
+      "action": "use",
+      "physical_code": 69,
+      "shift": false,
+      "alt": false,
+      "ctrl": false
+    },
+    {
+      "action": "skill_1",
+      "physical_code": 49,
+      "shift": false,
+      "alt": false,
+      "ctrl": false
+    },
+    {
+      "action": "skill_2",
+      "physical_code": 50,
+      "shift": false,
+      "alt": false,
+      "ctrl": false
+    },
+    {
+      "action": "skill_3",
+      "physical_code": 51,
+      "shift": false,
+      "alt": false,
+      "ctrl": false
+    },
+    {
+      "action": "skill_4",
+      "physical_code": 52,
+      "shift": false,
+      "alt": false,
+      "ctrl": false
+    },
+    {
+      "action": "skill_5",
+      "physical_code": 53,
+      "shift": false,
+      "alt": false,
+      "ctrl": false
+    },
+    {
+      "action": "skill_6",
+      "physical_code": 54,
+      "shift": false,
+      "alt": false,
+      "ctrl": false
+    },
+    {
+      "action": "skill_7",
+      "physical_code": 55,
+      "shift": false,
+      "alt": false,
+      "ctrl": false
+    },
+    {
+      "action": "skill_8",
+      "physical_code": 56,
+      "shift": false,
+      "alt": false,
+      "ctrl": false
+    },
+    {
+      "action": "skill_9",
+      "physical_code": 57,
+      "shift": false,
+      "alt": false,
+      "ctrl": false
+    },
+    {
+      "action": "skill_10",
+      "physical_code": 48,
+      "shift": false,
+      "alt": false,
+      "ctrl": false
+    },
+    {
+      "action": "bar_set_1",
+      "physical_code": 49,
+      "shift": false,
+      "alt": true,
+      "ctrl": false
+    },
+    {
+      "action": "bar_set_2",
+      "physical_code": 50,
+      "shift": false,
+      "alt": true,
+      "ctrl": false
+    },
+    {
+      "action": "bar_set_3",
+      "physical_code": 51,
+      "shift": false,
+      "alt": true,
+      "ctrl": false
+    }
+  ],
+  "input_contract": "data/input_contract.json",
+  "finding": "Primary numbers are already abilities; current Use is E. Secondary Shift+number defaults require main bar2 bridge integration. Pilot no longer binds digits to tools. Older installed combat controls conflict with the approved chapter39 targeting preset and remain explicitly listed for integration, not silently changed here.",
+  "main_1_to_0_verified": true,
+  "use_default_E_verified": true,
+  "secondary_shift_chord_conflicts_in_inspected_defaults": []
+}

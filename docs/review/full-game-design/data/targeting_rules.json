@@ -1,0 +1,122 @@
+[
+  {
+    "id": "TARGET_selection",
+    "rule": "Click or Tab selects a persistent unit. Looking elsewhere or hovering another unit does not replace it.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_click",
+    "rule": "Left-click a visible unit, nameplate or party frame to select it without starting a new attack. UI consumes its own clicks before world picking.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_right_click",
+    "rule": "A deliberate right-click on an attackable unit selects it and starts basic auto-attack. Right-clicking a friendly service uses its permitted interaction. Empty ground never chooses a nearby unit by cursor proximity.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_camera",
+    "rule": "Mouse drag controls the camera without retargeting or starting an attack. Selection never locks the camera or rotates the character automatically.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_tab",
+    "rule": "Tab cycles live, attackable, visible enemies in the forward search area; Shift+Tab reverses. Friendly people, resources, corpses and protected/non-attackable actors are excluded.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_cycle_order",
+    "rule": "Initial deterministic Anima tuning: forty metres, one-hundred-and-eighty-degree forward search, then nearest range, smallest screen-center angle and stable ID. Freeze the cycle order for one second of repeated presses; skip invalid candidates. These numbers/order are our defaults, not Blizzard published internals.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_neutral",
+    "rule": "Explicitly click an attackable neutral unit to target it; neutral units already engaged against the player/party can enter enemy cycling. Merely inspecting a neutral unit does not start combat.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_persistence",
+    "rule": "Range, camera orientation and temporary obstruction do not clear selection. Show out of range, wrong facing or blocked line of sight separately. Despawn, lost visibility entitlement, phase change or explicit clear removes an invalid reference.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_death",
+    "rule": "On target death stop auto-attack; keep a permitted corpse selection for loot. No automatic switch or attack on a fresh nearby enemy. Tab can deliberately select the next live eligible enemy.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_autoattack",
+    "rule": "Basic auto-attack repeats only while explicitly enabled, the player and target are alive and the current attack passes hostility, range, facing and sight checks. Use existing weapon/attack cadence and coefficients; it does not repeat class abilities, spend combo bonuses or generate free out-of-combat XP.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_invalid_autoattack",
+    "rule": "While the same target is temporarily unreachable, auto-attack can remain visibly armed but produces no hits and never auto-walks. Stop, clear target, death, class switch and encounter exit disarm it.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_abilities",
+    "rule": "Unit-target abilities address the explicit selected target, validated at commitment. Camera aiming is not needed to keep a spell on that target. Do not silently replace a blocked selection with another enemy.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_facing",
+    "rule": "Hostile attacks still require their authored facing/arc. Turn with movement or right-mouse steering. No automatic rotation, teleport, wall penetration or guaranteed hit during an enemy avoidance mechanic.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_geometry",
+    "rule": "Directional cones, lines, sweeps and ground areas retain actual geometric footprints and cover checks. Tab targeting never turns an area attack into a homing single-target attack.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_ground",
+    "rule": "Ground-target abilities show a placement preview at the cursor and confirm with left-click; Escape cancels it before clearing selection. Placement cannot change the selected enemy. An optional quick-ground-cast setting can be added without being the default.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_friendly",
+    "rule": "Party-frame click or friendly cycling chooses an ally. Eligible self-or-ally actions default to self if no valid friendly unit is selected; explicit ally-only actions fail clearly instead. Two companions remain independently commandable.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_focus",
+    "rule": "An optional focus frame stores a second unit for monitoring and explicitly bound focus casts. It never replaces selected target, auto-attacks by itself or reveals hidden/private state. Focus survives selection changes while its unit remains valid.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_frame",
+    "rule": "Target frame shows name, level, reaction, permitted health/resource, cast/interruptibility and relevant statuses. Add target-of-target and optional focus frames; an offscreen target has a frame but no misleading on-screen ring.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_mouseover",
+    "rule": "Mouseover inspection does not retarget. Optional mouseover casting requires explicit enablement and a compatible unit; when valid it takes precedence for that cast only. Default casting uses selection.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_optional_action_targeting",
+    "rule": "Modern WoW action targeting is a separate option. Default OFF here. If added later, explicit click/Tab selection always wins; do not recreate reticle-driven automatic switching as the default.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_interaction",
+    "rule": "Gathering, looting and talking use an independent contextual interaction action; they never enter the hostile Tab list. Interacting with a node does not overwrite a valid combat target.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_escape",
+    "rule": "Escape cancels a placement preview first, then closes the top modal, then clears selection/stops auto-attack, then opens the menu when nothing higher priority is active. Text input consumes typing and Tab focus navigation before world targeting.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_authority",
+    "rule": "Selection is player intent, not proof of a legal hit. Authority validates visibility entitlement, hostility/PvP permission, range, facing and geometry. Store generation-safe actor handles; stale references never resolve to a reused entity.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  },
+  {
+    "id": "TARGET_cast_binding",
+    "rule": "A cast snapshots its intended target at commitment; later Tab presses do not redirect an already committed projectile. Before-commit target changes cancel and release a unit-target cast in the initial design. Secondary effects follow their own listed targeting rules.",
+    "authority": "User October 17: make targeting the same as World of Warcraft; exact Anima tuning and edge handling are authored defaults."
+  }
+]

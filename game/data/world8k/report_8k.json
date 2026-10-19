@@ -1,0 +1,156 @@
+{
+ "grid": "8192 x 8192, 1 m per pixel, world x -4096..4095, z -4096..4095 (64 Terrain3D regions of 1024 m)",
+ "seed": 20261012,
+ "old_4km_exact_bit_for_bit": true,
+ "world_y_min": -55.0,
+ "world_y_max": 1110.052001953125,
+ "asl_min_m": 5.0,
+ "asl_max_m": 1170.052001953125,
+ "seam_second_diff_m": {
+  "mean": 0.001779636717401445,
+  "p99": 0.00592041015625,
+  "max": 0.01020050048828125
+ },
+ "old_edge_rows_second_diff_m (reference: same measure inside the old ground)": {
+  "mean": 0.01512316893786192,
+  "p99": 0.09000015258789062,
+  "max": 7.310001373291016
+ },
+ "step_across_old_edge_m": {
+  "mean": 0.033447638154029846,
+  "p99": 0.274274617433548,
+  "max": 7.078374862670898
+ },
+ "step_reference_inside_old_m": {
+  "mean": 0.03329344093799591,
+  "p99": 0.27999943494796753,
+  "max": 7.0800018310546875
+ },
+ "blend_m": {
+  "short_odd_reflection_1m": 120.0,
+  "long_lowpass_2m": 700.0,
+  "colour_mirror_1m": 90.0
+ },
+ "new_ground_walkable_fraction_under_40deg": 0.852,
+ "landmarks": {
+  "south_summit": {
+   "x": 2761,
+   "z": -1577,
+   "y": 808.78,
+   "walkable_from_garage": false
+  },
+  "summit_2": {
+   "x": 3188,
+   "z": -2500,
+   "y": 899.97,
+   "walkable_from_garage": false
+  },
+  "high_peak": {
+   "x": 3306,
+   "z": -2911,
+   "y": 1110.05,
+   "walkable_from_garage": false
+  },
+  "summit_4": {
+   "x": 3579,
+   "z": -3504,
+   "y": 999.48,
+   "walkable_from_garage": true
+  },
+  "north_summit": {
+   "x": 3854,
+   "z": -3923,
+   "y": 908.4,
+   "walkable_from_garage": true
+  },
+  "west_horn": {
+   "x": 3080,
+   "z": -3030,
+   "y": 783.34,
+   "walkable_from_garage": false
+  },
+  "pass": {
+   "x": 3010,
+   "z": -2010,
+   "y": 591.82,
+   "walkable_from_garage": false
+  },
+  "tepui_1_top": {
+   "x": -650,
+   "z": -3250,
+   "y": 482.02,
+   "walkable_from_garage": true
+  },
+  "tepui_2_top": {
+   "x": 950,
+   "z": -3450,
+   "y": 555.26,
+   "walkable_from_garage": true
+  },
+  "tepui_3_top": {
+   "x": -2050,
+   "z": -3450,
+   "y": 399.94,
+   "walkable_from_garage": true
+  },
+  "nw_top_step": {
+   "x": -3700,
+   "z": -3200,
+   "y": 331.06,
+   "walkable_from_garage": true
+  },
+  "south_ridge": {
+   "x": 0,
+   "z": 3900,
+   "y": 253.63,
+   "walkable_from_garage": true
+  },
+  "gorge_floor": {
+   "x": 3500,
+   "z": 1060,
+   "y": -47.6,
+   "walkable_from_garage": true
+  },
+  "sw_lake_shore": {
+   "x": -3050,
+   "z": 2200,
+   "y": -32.61,
+   "walkable_from_garage": true
+  },
+  "tower_hills_floor": {
+   "x": 3000,
+   "z": 2900,
+   "y": 88.94,
+   "walkable_from_garage": true
+  },
+  "pass_lowest_crest": {
+   "x": 2902,
+   "z": -1843,
+   "y": 498.21,
+   "walkable_from_garage": false
+  }
+ },
+ "tower_hills": 72,
+ "biome_cells": {
+  "river": 2448668,
+  "oxbow_lake": 63438,
+  "stream_pool": 40159,
+  "sandbar": 266306,
+  "mud_reeds": 416991,
+  "floodplain_jungle": 6615495,
+  "glowcanopy_jungle": 19291264,
+  "hill_crest": 11077474,
+  "cliff": 6077589,
+  "scree": 7504089,
+  "clearing": 4269,
+  "trail": 9706,
+  "glade": 2440347,
+  "spray_moss": 8437,
+  "plateau_mistwood": 7998281,
+  "summit_rock": 505300,
+  "snow": 93325,
+  "tepui_top": 1465600,
+  "basin_lake": 782126
+ },
+ "seconds": 394.9
+}

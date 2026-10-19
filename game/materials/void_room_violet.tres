@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/materials/void_glass.gdshader" id="1_void"]
+
+[resource]
+resource_name = "void_room_violet"
+shader = ExtResource("1_void")
+shader_parameter/toon_spec_amount = 1.4
+shader_parameter/toon_spec_size = 0.06
+shader_parameter/toon_rim_amount = 0.2
+shader_parameter/sky_top = Color(0.02, 0.025, 0.07, 1)
+shader_parameter/sky_horizon = Color(0.09, 0.12, 0.28, 1)
+shader_parameter/sky_ground = Color(0.008, 0.008, 0.016, 1)
+shader_parameter/reflection = 0.45
+shader_parameter/rim_glow = 0.45
+shader_parameter/nebula_a = Color(0.22, 0.04, 0.42, 1)
+shader_parameter/nebula_b = Color(0.36, 0.06, 0.32, 1)
+shader_parameter/star_tint = Color(1, 0.78, 1, 1)
+shader_parameter/rim_color = Color(0.78, 0.42, 1, 1)
+shader_parameter/node_color = Color(0.9, 0.42, 1, 1)
+shader_parameter/core_line_color = Color(0.5, 0.3, 0.72, 1)
+shader_parameter/pattern_scale = 1.0
+shader_parameter/core_fill = 0.14
+shader_parameter/eye_soft = 1.0

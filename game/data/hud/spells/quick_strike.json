@@ -1,0 +1,1 @@
+{"id": "quick_strike", "name": "Quick Strike", "icon": "res://assets/ui/icons/abilities/fire_slash.png", "school": "physical", "cast_time": 0.0, "cooldown": 0.0, "gcd": true, "cost": {"resource": "mana", "amount": 10}, "range": 4, "tooltip": "A fast blade strike for {damage} damage.", "values": {"damage": "18-22"}, "combat": {"amount": 20, "kind": "damage"}}

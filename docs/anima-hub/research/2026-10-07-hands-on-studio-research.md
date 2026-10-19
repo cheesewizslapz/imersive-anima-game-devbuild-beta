@@ -1,0 +1,73 @@
+# Hands-on studio research, round 2 (Oct 7, 2026, late evening)
+
+Date: Oct 7, 2026, about 10:52 to 11:10 pm · Written by Claude from six research reports (Sonnet researchers, 22 to 35 web reads each).
+Status: **research only, nothing adopted, nothing installed.** C$0 (ran on Tyler's plan). Follows research/2026-10-07-living-world-research.md.
+**The question (Tyler, about 10:50 pm):** "I want max control on building and editing; it should feel like it's in my hands, but split with you, so if I need something or help, you're there." Plus: look at every option for what he has now and can do now; heavier programs later; tutorials and lessons for everything, which is where the levels come in. Start small: Claude builds the first garage, Tyler plays and edits, then makes his own pieces.
+Marks: V = read on a page that day; U = not checked. CAD at 1.42 per USD.
+
+## Bottom line (Claude's synthesis)
+- **The shape that fits Tyler:** he drives a real editor (click, place, sculpt, relight, see it live); Claude is a co-pilot inside the same tools on request; **git (version history) is the undo button for everything Claude touches.** Blender is the shared base in every option.
+- **Two engines fit; let a test decide, not an article.** Godot 4.7 is lighter, comfortable on 16 GB RAM, free and MIT, and its scene files are plain text, so Claude can read, change and show every edit as a diff. Unreal 5.8 has the jaw-dropping look and Epic's own (experimental) Claude connection, but 16 GB RAM is half its recommendation. **Two free evenings: the same garage corner in each, and Tyler picks the one he enjoyed driving.** The browser three.js hub stays for the Catalogue and the phone either way.
+- **The biggest finding for the levels:** a large school study (~1,000 students) found plain AI help raised practice scores but left students *worse* than students who never had it once the AI was taken away; a tutor-style AI with guardrails mostly avoided that harm [V, Bastani et al.]. So Claude defaults to **tutor mode** (hints and questions first, answers when asked, Tyler redoes it himself), and **a level unlocks only after a "solo repeat"**: a similar new task with no AI and no tutorial.
+- **Money:** everything needed now is C$0. RAM is expensive right now (32 GB laptop kits about C$620 to 880 at Memory Express, Oct 7, partly checked); upgrade only if the Unreal test actually struggles. Rent a cloud graphics card by the hour for the rare heavy job (about C$0.64 to 1.05 an hour for a 4090-class card). Don't buy an AI box now: graphics card prices are at a high (an RTX 5090 is listed around C$12,000 in Canada, about double its yearly median) [V].
+
+## 1. Engines judged on "in my hands, with Claude there"
+| | Godot 4.7 | Unreal 5.8 | Unity 6 | Browser (three.js hub) |
+|---|---|---|---|---|
+| Click, place, see it live | Light, fast editor; beginner-friendly | Strongest level tools; steep and heavy | Mature editor | Code-first (PlayCanvas has a web editor) |
+| Visual scripting | Removed in 4.0; GDScript (Python-like) instead [V] | Blueprints, best in class | Visual Scripting package | No |
+| Claude as co-pilot | Plain-text scenes Claude edits directly + git; community MCP bridge (godot-mcp, MIT, maintenance unclear) | Official MCP plugin, Experimental: actors, lighting, materials, Blueprints; local only, **no password, no automatic undo**; a hands-on test saw it break a level and take 5 to 15+ minutes per answer [V, Puget] | Unity AI/MCP in beta, needs Unity Cloud; terms say AI agents must use Unity's own framework [V, third-party quote] | Plain code files |
+| On this laptop | Comfortable | Runs; 16 GB RAM is the main risk; a 5.8 DirectX 12 "out of video memory" crash is fixed in 5.8.3 [V] | Middle | Lightest |
+| Phone | Web export limited (WebGL 2 only) | No (desktop only) | Heavy web builds | Yes |
+| Cost | Free, MIT | Free; 5% after US$1M per product [V] | Free under US$200K [V] | Free |
+| Long-term risk | Low (foundation, open licence) | UE6 early access end 2027 moving to Verse; Epic says projects come along, Blueprints included at first; sources disagree [V, secondary] | Trust recovering; runtime fee cancelled 2024 [V] | Low |
+- **Hybrid verdict:** sensible. The browser hub (Catalogue, phone window) plus one desktop engine for hands-on world building, sharing GLB models, JSON world lists and the event stream.
+- **Unreal "make it run" list (for the test):** Scalability High, not Cinematic; Lumen Lite (`sg.globalilluminationquality 1`, `sg.reflectionquality 1`, about 2x faster than full Lumen, Beta) or baked light; MegaLights for many lamps; texture pool about 2,500 to 3,500 MB if warned; engine plus cache on the SSD (engine about 40 to 60 GB, U); patch 5.8.3 or later; close the browser and Discord; plug in and use High Performance mode. Pass mark: the editor stays above about 30 fps, RAM under about 14 GB, no crash [V for Lumen Lite and the bug; rest U].
+- **Unreal night-garage map:** wet materials, height fog with volumetrics (5.8 adds a cheaper screen-space fog scattering), emissive holograms, Niagara particles for rain, sparks and jar lightning, SceneCapture render targets for one to three live capsules, MegaLights, a Blueprint day/night switch, experimental Mesh Terrain for floating islands and overhangs, and experimental Sandboxes for safe trial changes [V for 5.8 features].
+
+## 2. Safety rules for an AI inside the editor
+1. **Commit before every session** (git, or a project copy for binary Unreal files); work on a branch; Claude never touches the only copy.
+2. **Ask before apply:** keep tool calls on per-call approval; never turn on auto-approve.
+3. **Localhost only:** the Unreal and Blender bridges have no password; never open the port to the network.
+4. Read-only and inspect tools first; write access per task; **one change at a time**, and Tyler looks at it.
+5. Blender MCP: safe mode on (`BLENDER_MCP_SAFE_MODE=1` blocks file access, programs and network), telemetry off (on by default and may be used for AI training), and the server started only when needed [V].
+6. Unreal: save only the touched asset, never "Save All"; imports and saved files aren't undoable [V].
+7. Assume git is the only real undo. A security review comes before installing any bridge (Builder Kit security-review).
+
+## 3. Pro tools: now, later, skip (C$)
+- **Now (free):** Houdini Apprentice (full procedural toolset; non-commercial, watermarked, own file format; hard, after Blender basics); Gaea Community (terrain; 1024 exports, non-commercial); free Blender add-ons (Node Wrangler, Bool Tool, Extra Mesh Objects, A.N.T. Landscape, the fSpy importer, the glTF exporter, Ucupaint for layered texture painting); Rokoko Vision (30 seconds of video mocap a month); Poly Haven.
+- **Later, in order, when the need shows:** Hard Ops + BoxCutter about C$28 each (fast sci-fi cutting); **Plasticity Indie C$249 once** (precise machine shapes, Blender bridge) [V]; Gaea Indie C$141 once [V]; Cascadeur Indie (animation export) about C$11/month on the annual plan; Houdini Indie about C$425/year [V]; Substance Painter C$259.99 on Steam (only if Blender painting feels slow) [V].
+- **Skip for now:** ZBrush (C$567/year; Blender sculpting does the job) [V]; Marmoset Toolbag; EmberGen; Quixel Mixer (discontinued) [V].
+- **Traps:** Cascadeur Free exports only its own file type; Houdini Apprentice files are non-commercial; Megascans' free status in 2026 is unclear (assets claimed before Dec 31, 2024 stay usable).
+
+## 4. Power: rent, upgrade or buy
+- **Cloud graphics cards by the hour:** RunPod RTX 4090 about C$1.05/h, RTX 5090 C$1.41/h, A100 C$2.26/h, billed by the second; Vast.ai 4090 median about C$0.64/h [V]. Storage left running costs money until deleted. Community hosts are other people's machines: nothing private on them.
+- **Per job (rough):** one TRELLIS.2 model on a 4090 tops out at 512 resolution; the first session is about C$0.30 to 0.60, then under C$0.10 a model. An 8-hour Blender render is about C$5 to 8.40. A first LoRA try is about C$2 to 5.
+- **Phone window:** Sunshine on the laptop + Moonlight on the phone + Tailscale (free personal plan) streams the laptop's screen, editor included, at C$0 [V Tailscale]. Unreal Pixel Streaming on a rented card is about C$25 a day if left on; only for showing others.
+- **RAM:** DDR5-5600 SO-DIMM, 2 slots, 64 GB max, replace in pairs [V Kingston]. 32 GB kits about C$620 to 880 at Memory Express (from a search page, check yourself); 64 GB C$1,375+. Upgrade only if Unreal struggles. DIY is easy (13 screws). MSI Canada's warranty rule not checked.
+- **AI box later:** used RTX 3090 build about C$3,500 to 4,500; 5090 build about C$10,000 to 14,000 at today's inflated prices; a 128 GB Strix Halo mini PC about C$4,970 (CUDA-only tools may not run) [V partly]. **Break-even:** a C$4,000 box is about 3,800 rented hours; renting wins below about 20 hours a week of heavy work.
+
+## 5. Lessons and levels
+- **Free resources, in order:** Blender Guru's Blender 5 donut → Grant Abbitt game props → the Blender manual; Godot's official "Your first 3D game" + GDQuest "Learn GDScript From Zero" (free, in the browser) [V]; Unreal: Epic's "Your First Game in Unreal Engine" (8 modules, about 2 h 43 min, June 2026) [V] → Unreal Sensei → William Faucher for lighting; three.js: Discover three.js (free) → Three.js Journey (US$95, about C$135, 93 hours) only if the browser becomes the main build [V]; JavaScript: javascript.info as a reference; Exercism for solo practice ("100% free, forever") [V].
+- **Learning rules for the ladder:** each level opens with 2 to 3 from-memory questions; redo a past skill with the tutorial closed at about 1 week and 1 month (practice testing and spaced practice rate highest) [V, Dunlosky]; Predict, Run, Investigate, Modify, Make (PRIMM) for code [V]; worked example → Claude leaves a gap → Tyler fills it → solo; mix skills within a tier; cap tutorial time per level and always follow it with a changed copy made without the video.
+- **Verifying a level:** a real artifact (file, screenshot or clip) that Claude opens; 3 to 4 yes/no checks; a solo repeat; an explain-back with two "what happens if" questions; honest logging of how much Claude did.
+- **Gamify well:** no streaks or guilt [V]; XP only for verified artifacts and solo repeats; "last practised" nudges, never losses; levels tied to his own garage.
+- **First 10 levels (about 35 to 45 hours, estimate):** (1) look around Claude's garage and name 5 parts; (2) move and relight a prop; (3) change a hologram colour by editing one line; (4) ask Claude to add a lamp, then change it yourself; (5) Blender donut parts 1 and 2; (6) model a crate with UVs and a material; (7) place it in the garage, then a barrel unaided; (8) relight the garage for two moods; (9) a door or switch with a few lines of code, Claude only answering questions; (10) a solo build: your own prop with one behaviour, AI off for the first pass.
+
+## 6. Videos of the worlds
+- **First films in Blender with Eevee** (seconds a frame on a 4060; Cycles is 20 to 60+ seconds a frame for glass and wet floors), edited in DaVinci Resolve Free (8-bit: add a little grain to stop banding in dark scenes) [V partly]. Godot's Movie Maker mode records perfect-quality video from the game [V]; the browser hub records with OBS.
+- **Trailer basics** (Derek Lieu): open with the most distinctive thing, pick the music first, alternate highs and lows [V].
+- **Free audio:** Freesound CC0 (avoid NC); Pixabay (no credit needed); YouTube Audio Library is safe on YouTube only [V]. Captions with faster-whisper (MIT; about 3 GB of graphics memory) [V].
+- **Capture:** OBS with NVENC (the card's video encoder), MKV, then remux to MP4, and the replay buffer for "save that moment" [V partly].
+- **First project:** a 20-second night-garage flythrough in Blender Eevee at 1080p and 24 fps (480 frames, about 16 to 80 minutes to render, estimate), PNG frames, then Resolve; C$0.
+
+## Corrections and conflicts caught by Claude
+- The Unreal researcher guessed a RAM upgrade at about C$100 to 150; the power researcher's store prices are about C$620+. The store prices win.
+- The lessons researcher doubted Unreal 5.8 exists; it does (Epic's 5.8 news page, hardware page and State of Unreal 2026).
+- Godot-first vs Unreal-first: the two researchers leaned opposite ways for good reasons. Settled by the two-evening test, judged by which one Tyler enjoys driving.
+
+## Not checked
+Real 4060-laptop/16 GB Unreal reports (none found); godot-mcp's maintenance; Godot 4.7's night-lighting quality; MSI Canada's RAM warranty; Canada Computers and Amazon.ca RAM prices; Megascans' 2026 free status; Marmoset, MoI3D, ArmorPaint and BlenderKit prices; Unreal's Movie Render Graph settings; resources for sculpting, rigging, terrain and VFX lessons (a later round).
+
+## Sources (opened Oct 7, 2026)
+github.com/ahujasid/blender-mcp · github.com/Coding-Solo/godot-mcp · dev.epicgames.com (Unreal MCP in the editor; hardware specs; rendering) · unrealengine.com (5.8 news; license; learning course) · pugetsystems.com (Unreal MCP hands-on, Jul 2026) · dev.to (Unreal MCP from Codex) · tomlooman.com (5.8 performance) · forums.unrealengine.com (5.8 DX12 crash; Claude Desktop tutorial) · strayspark.studio (vendor) · evezone.evetech.co.za · respawn.outlookindia.com and 80.lv (UE6) · guru3d.com (5.8) · itsfoss.com (Lore) · github.com/rdeioris/glTFRuntime · enginesdatabase.com (Unity licensing) · unity.com (Unity AI MCP) · app.cinevva.com (vendor) · ziva.sh (vendor) · engine.needle.tools · godotengine.org · sidefx.com/buy · superrendersfarm.com · quadspinner.com/Order · toolradar.com and cascadeur.com · rokoko.com/pricing · doc.plasticity.xyz · gg.deals (Substance on Steam) · cgchannel.com (ZBrush 2026.1; Megascans) · maxon.net · runpod.io/pricing · computeprices.com · lambda.ai/pricing · cloud.google.com/colab/pricing · tailscale.com/pricing · docs.lizardbyte.dev (Sunshine) · kingston.com (Katana 17 memory) · laptopmedia.com · datacenterdisk.com · gpupoet.com · gpuprix.com · notebookcheck.net · papers.ssrn.com (Bastani et al.) · psychologicalscience.org (Dunlosky) · static.raspberrypi.org (PRIMM) · blenderguru.com · docs.godotengine.org · gdquest.com · discoverthreejs.com · threejs-journey.com · javascript.info · exercism.org · thedecisionlab.com · pcgamer.com (Derek Lieu) · blackmagicdesign.com · freesound.org · pixabay.com · support.google.com/youtube · github.com/SYSTRAN/faster-whisper · nvidia.com (broadcasting guide) · github.com/hzwer/Practical-RIFE · github.com/google-research/frame-interpolation · github.com/xinntao/Real-ESRGAN · databasemart.com.

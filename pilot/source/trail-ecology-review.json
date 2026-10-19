@@ -1,0 +1,18 @@
+{
+  "checkpoint": 12,
+  "placement": {
+    "batches": 34,
+    "blades": 873,
+    "clusters": 262,
+    "nearest_center_to_path_m": 1.90469133853912,
+    "rejected_clearance_or_range": 2007,
+    "scope": "Decorative original foliage/litter; no resources or harvesting; center exclusions retain route and future sites.",
+    "triangles_per_blade": 64
+  },
+  "visual_review": [
+    "Trail-edge folded foliage fills some bare bands while retaining the visible walking corridor.",
+    "Initial per-instance palette was too bright; converted sRGB palette colours to linear space and refreshed day/night/detail views.",
+    "Original reference still calls for more canopy variety and less repetitive scanned background silhouettes."
+  ],
+  "coverage": "17-target circuit/save, day/audio, night and detail renders refreshed. Ground-level native views cover tree geometry before the final trail-colour correction. Native import/isolated motion remain checkpoint-11 component evidence; GLB unchanged. Visual/listening acceptance pending."
+}

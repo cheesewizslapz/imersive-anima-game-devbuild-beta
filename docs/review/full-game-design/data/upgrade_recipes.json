@@ -1,0 +1,137 @@
+[
+  {
+    "id": "UPGRADE_T02",
+    "target_tier": 2,
+    "character_level": 10,
+    "crafting_level": 11,
+    "inputs": {
+      "M_SMITHING_02": 3,
+      "M_CRAFTING_02": 1,
+      "BOSS_COMPONENT_02": 1
+    },
+    "requires": "Existing equipment instance at tier T-1; no skip or duplicate output.",
+    "result": "Same instance, tier raised by one; all enhancements, dyes and identity retained. Recalculate base power, armor and tier-scaled affix magnitudes from the target tier using the original equipment profile; original material appearance is preserved.",
+    "stat_tier_band": 2,
+    "success_percent": 100
+  },
+  {
+    "id": "UPGRADE_T03",
+    "target_tier": 3,
+    "character_level": 20,
+    "crafting_level": 21,
+    "inputs": {
+      "M_SMITHING_03": 4,
+      "M_CRAFTING_03": 2,
+      "BOSS_COMPONENT_03": 1
+    },
+    "requires": "Existing equipment instance at tier T-1; no skip or duplicate output.",
+    "result": "Same instance, tier raised by one; all enhancements, dyes and identity retained. Recalculate base power, armor and tier-scaled affix magnitudes from the target tier using the original equipment profile; original material appearance is preserved.",
+    "stat_tier_band": 3,
+    "success_percent": 100
+  },
+  {
+    "id": "UPGRADE_T04",
+    "target_tier": 4,
+    "character_level": 30,
+    "crafting_level": 31,
+    "inputs": {
+      "M_SMITHING_04": 5,
+      "M_CRAFTING_04": 2,
+      "BOSS_COMPONENT_04": 1
+    },
+    "requires": "Existing equipment instance at tier T-1; no skip or duplicate output.",
+    "result": "Same instance, tier raised by one; all enhancements, dyes and identity retained. Recalculate base power, armor and tier-scaled affix magnitudes from the target tier using the original equipment profile; original material appearance is preserved.",
+    "stat_tier_band": 4,
+    "success_percent": 100
+  },
+  {
+    "id": "UPGRADE_T05",
+    "target_tier": 5,
+    "character_level": 40,
+    "crafting_level": 41,
+    "inputs": {
+      "M_SMITHING_05": 6,
+      "M_CRAFTING_05": 3,
+      "BOSS_COMPONENT_05": 1
+    },
+    "requires": "Existing equipment instance at tier T-1; no skip or duplicate output.",
+    "result": "Same instance, tier raised by one; all enhancements, dyes and identity retained. Recalculate base power, armor and tier-scaled affix magnitudes from the target tier using the original equipment profile; original material appearance is preserved.",
+    "stat_tier_band": 5,
+    "success_percent": 100
+  },
+  {
+    "id": "UPGRADE_T06",
+    "target_tier": 6,
+    "character_level": 50,
+    "crafting_level": 51,
+    "inputs": {
+      "M_SMITHING_06": 7,
+      "M_CRAFTING_06": 3,
+      "BOSS_COMPONENT_06": 1
+    },
+    "requires": "Existing equipment instance at tier T-1; no skip or duplicate output.",
+    "result": "Same instance, tier raised by one; all enhancements, dyes and identity retained. Recalculate base power, armor and tier-scaled affix magnitudes from the target tier using the original equipment profile; original material appearance is preserved.",
+    "stat_tier_band": 6,
+    "success_percent": 100
+  },
+  {
+    "id": "UPGRADE_T07",
+    "target_tier": 7,
+    "character_level": 60,
+    "crafting_level": 61,
+    "inputs": {
+      "M_SMITHING_07": 8,
+      "M_CRAFTING_07": 4,
+      "BOSS_COMPONENT_07": 1
+    },
+    "requires": "Existing equipment instance at tier T-1; no skip or duplicate output.",
+    "result": "Same instance, tier raised by one; all enhancements, dyes and identity retained. Recalculate base power, armor and tier-scaled affix magnitudes from the target tier using the original equipment profile; original material appearance is preserved.",
+    "stat_tier_band": 7,
+    "success_percent": 100
+  },
+  {
+    "id": "UPGRADE_T08",
+    "target_tier": 8,
+    "character_level": 70,
+    "crafting_level": 71,
+    "inputs": {
+      "M_SMITHING_08": 9,
+      "M_CRAFTING_08": 4,
+      "BOSS_COMPONENT_08": 1
+    },
+    "requires": "Existing equipment instance at tier T-1; no skip or duplicate output.",
+    "result": "Same instance, tier raised by one; all enhancements, dyes and identity retained. Recalculate base power, armor and tier-scaled affix magnitudes from the target tier using the original equipment profile; original material appearance is preserved.",
+    "stat_tier_band": 8,
+    "success_percent": 100
+  },
+  {
+    "id": "UPGRADE_T09",
+    "target_tier": 9,
+    "character_level": 85,
+    "crafting_level": 81,
+    "inputs": {
+      "M_SMITHING_09": 10,
+      "M_CRAFTING_09": 5,
+      "BOSS_COMPONENT_09": 1
+    },
+    "requires": "Existing equipment instance at tier T-1; no skip or duplicate output.",
+    "result": "Same instance, tier raised by one; all enhancements, dyes and identity retained. Recalculate base power, armor and tier-scaled affix magnitudes from the target tier using the original equipment profile; original material appearance is preserved.",
+    "stat_tier_band": 9,
+    "success_percent": 100
+  },
+  {
+    "id": "UPGRADE_T10",
+    "target_tier": 10,
+    "character_level": 100,
+    "crafting_level": 91,
+    "inputs": {
+      "M_SMITHING_10": 11,
+      "M_CRAFTING_10": 5,
+      "BOSS_COMPONENT_10": 1
+    },
+    "requires": "Existing equipment instance at tier T-1; no skip or duplicate output.",
+    "result": "Same instance, tier raised by one; all enhancements, dyes and identity retained. Recalculate base power, armor and tier-scaled affix magnitudes from the target tier using the original equipment profile; original material appearance is preserved.",
+    "stat_tier_band": 10,
+    "success_percent": 100
+  }
+]

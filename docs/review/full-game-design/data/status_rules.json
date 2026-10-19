@@ -1,0 +1,42 @@
+[
+  {
+    "id": "STATUS_RULE01",
+    "subject": "Aura choice",
+    "rule": "One class aura per caster. Both own auras can be learned, but selecting one replaces the other. Initial friendly recipient cap is eight including self; when full prioritize self, own active companions, then nearest party members. This is a tuning cap, not a required group size."
+  },
+  {
+    "id": "STATUS_RULE02",
+    "subject": "Same statistic",
+    "rule": "For concurrent auras affecting the identical statistic, use the strongest eligible magnitude instead of multiplying by the number of casters. For identical debuffs, use the strongest while retaining independent source timers."
+  },
+  {
+    "id": "STATUS_RULE03",
+    "subject": "Cross-source caps",
+    "rule": "Start with 35% total additive outgoing-damage bonus from temporary buffs/auras, 25% combined cooldown-recovery-rate bonus and 30% temporary movement bonus. Temporary damage reduction combines multiplicatively, with a 60% total reduction cap; active frontal guard may reach a separate 70% cap for its frontal window. These caps exclude baseline gear/level calculations and invulnerability is never implied."
+  },
+  {
+    "id": "STATUS_RULE04",
+    "subject": "No snapshot exploits",
+    "rule": "Recalculate aura eligibility and current magnitude when range, party, class or source changes. A summoned device cannot permanently retain a buff that expired on its owner."
+  },
+  {
+    "id": "STATUS_RULE05",
+    "subject": "No negative costs",
+    "rule": "Resource cost reduction never makes a paid action generate resource. Zero-cost basic generators retain their stated gain; support class XP requires a useful eligible action, not repeating buffs on healthy idle targets."
+  },
+  {
+    "id": "STATUS_RULE06",
+    "subject": "Build freedom",
+    "rule": "Keep the current fifty-point budget at level one hundred. A free out-of-combat tree reset allows experimentation; switching class retains level and refunds points but still requires the expensive city trainer. Auras and support nodes are options, not separate subclasses or general-skill requirements."
+  },
+  {
+    "id": "STATUS_RULE07",
+    "subject": "Present useful information",
+    "rule": "Tooltips expose base and current values, source, remaining duration, stacks/charges and why an action cannot apply. Buff/aura icons must not cover combat tells. Reduced-motion and reduced-flash presentation preserve timing cues."
+  },
+  {
+    "id": "STATUS_RULE08",
+    "subject": "Test comparisons",
+    "rule": "Compare a build against the same class, level, gear, encounter seed, input aid and companion roster. Record survival, completion time, resource starvation, support contribution, aura uptime and enjoyable decisions. A faster dummy kill alone does not establish a best build."
+  }
+]

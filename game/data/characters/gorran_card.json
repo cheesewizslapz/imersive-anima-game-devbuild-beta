@@ -1,0 +1,145 @@
+{
+ "id": "gorran_card",
+ "name": "Gorran Skycrusher",
+ "title": "Giant, raid colossus",
+ "card": "res://assets/characters/cards/gorran_card_card.png",
+ "source_sheet": "gorran_card_card.png",
+ "status": "final",
+ "height_m": 7.999,
+ "tags": [],
+ "model": "res://assets/characters/gorran_card/gorran_card.glb",
+ "scale": 1.0,
+ "capsule": {
+  "radius": 1.1,
+  "height": 7.6
+ },
+ "eye_height": 7.0,
+ "camera_scale": 4.0,
+ "fits_indoors": false,
+ "speeds": {
+  "walk": 6.7,
+  "run": 10.9,
+  "sprint": 14.4,
+  "backpedal": 0.55
+ },
+ "jump": 7.0,
+ "floor_snap": 1.6,
+ "step_height": 1.6,
+ "anim_speed": 0.7,
+ "anim_stride": {
+  "walk": 6.4,
+  "jog": 16.8,
+  "sprint": 28.0
+ },
+ "weapons": [
+  {
+   "name": "maul",
+   "file": "res://assets/characters/weapons/gorran_maul.glb",
+   "hand": "RightHand",
+   "offset": [
+    0.0,
+    0.2101,
+    0.0719
+   ],
+   "rotation": [
+    -49.7,
+    83.7,
+    -165.9
+   ],
+   "scale": 1.0,
+   "standin_length": 6.3,
+   "grip_lower": [
+    0,
+    -1.2,
+    0
+   ],
+   "standin_head": [
+    1.8,
+    1.2,
+    1.2
+   ],
+   "colour": [
+    0.45,
+    0.47,
+    0.52
+   ],
+   "trail": {
+    "base": [
+     0,
+     2.8,
+     0
+    ],
+    "tip": [
+     0,
+     4.0,
+     0
+    ]
+   }
+  }
+ ],
+ "aura": {
+  "scene": "res://assets/characters/fx/aura_gorran.tscn",
+  "colour": [
+   0.62,
+   0.3,
+   1.0
+  ],
+  "spark": [
+   0.8,
+   0.5,
+   1.0
+  ],
+  "radius": 6.0
+ },
+ "element": "stone",
+ "moves": {
+  "light": [
+   "gorran_light_a",
+   "gorran_light_b"
+  ],
+  "heavy": "gorran_heavy",
+  "special": "gorran_special",
+  "roll": "roll_giant",
+  "guard": "guard"
+ },
+ "stats": {
+  "hp": 900,
+  "regen_per_s": 45,
+  "regen_delay": 4.0,
+  "guard_taken": 0.3
+ },
+ "footstep_shake": 0.35,
+ "footstep_slam": 0.18,
+ "class": "",
+ "species": "",
+ "note": "charscreen (Oct 12): card-painted 65-bone body; gameplay numbers copied from gorran.",
+ "weapon_grip": {
+  "finger_m": 0.553,
+  "offset": [
+   0.0,
+   0.2101,
+   0.0719
+  ],
+  "rotation_right": [
+   -49.7,
+   83.7,
+   -165.9
+  ],
+  "rotation_left": [
+   -47.9,
+   -116.6,
+   177.4
+  ],
+  "note": "charpolish Oct 12: the fist point on this rig's hand",
+  "note_rotation": "merge v3.4 (Oct 12): solved in Idle (blade up tilted 20 deg forward, edge forward; research r_attach REPORT, re-measured by tools/gear/grip_probe.gd: same on all four bodies within 2 deg)"
+ },
+ "fit": {
+  "cut": "masc",
+  "body_plan": "giant",
+  "has": [
+   "horns"
+  ],
+  "class": "guardian"
+ },
+ "note_fit": "skills helper (Oct 12): fit guesses (cut, body_plan, has, class) from the records and thumbnails, for Tyler to confirm (README)."
+}

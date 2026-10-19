@@ -1,0 +1,21 @@
+[
+  {
+    "id": "BOOTSTRAP_WORKBENCH",
+    "item": "BUILD_01_WORKBENCH",
+    "recipe": "REC_BUILD_01_WORKBENCH",
+    "crafting_level": 9,
+    "station_access": [
+      "family-owned usable bench at the starting homestead",
+      "free public bench in Old Crown Ford"
+    ],
+    "support_stations": [
+      "free public forge",
+      "free public kiln for starter fuel",
+      "family hearth"
+    ],
+    "forge_access": "Public forge for basic Veyrite; ingredients or finished components can also be bought.",
+    "recipe_known": "Visible from the first workshop visit, with unmet requirements shown.",
+    "required_for_main_story": false,
+    "reference": "32-Opening-Campaign-Continuity.md"
+  }
+]

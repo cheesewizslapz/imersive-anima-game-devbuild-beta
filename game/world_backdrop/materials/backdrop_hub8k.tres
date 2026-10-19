@@ -1,0 +1,47 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world_backdrop/backdrop_far.gdshader" id="1_85nun"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_85nun")
+shader_parameter/sun_direction = null
+shader_parameter/sun_color = null
+shader_parameter/sun_energy = null
+shader_parameter/ambient_color = null
+shader_parameter/ambient_energy = null
+shader_parameter/toon_band_offset = -0.08
+shader_parameter/toon_band_edge = null
+shader_parameter/toon_shadow_floor = 0.55
+shader_parameter/toon_shadow_tint = null
+shader_parameter/far_light_flatten = null
+shader_parameter/ink_color = null
+shader_parameter/ink_strength = null
+shader_parameter/rim_width = null
+shader_parameter/rim_min_slope = null
+shader_parameter/water_reflect = 0.35
+shader_parameter/water_glint = null
+shader_parameter/water_shade = null
+shader_parameter/haze_start = null
+shader_parameter/haze_length = null
+shader_parameter/haze_max = null
+shader_parameter/haze_base_y = null
+shader_parameter/haze_height = null
+shader_parameter/rim_power = null
+shader_parameter/fog_on = null
+shader_parameter/fog_mode = null
+shader_parameter/fog_color = null
+shader_parameter/fog_density = 0.5
+shader_parameter/fog_begin = 90.0
+shader_parameter/fog_end = 650.0
+shader_parameter/fog_curve = null
+shader_parameter/day_zenith = null
+shader_parameter/day_mid = null
+shader_parameter/day_horizon = null
+shader_parameter/day_below = null
+shader_parameter/night_zenith = null
+shader_parameter/night_mid = null
+shader_parameter/night_horizon = null
+shader_parameter/night_below = null
+shader_parameter/horizon_reach = null
+shader_parameter/zenith_curve = null

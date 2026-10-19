@@ -1,0 +1,134 @@
+{
+ "id": "s19_valka",
+ "name": "s19_valka",
+ "title": "",
+ "card": "res://assets/characters/cards/s19_valka_card.png",
+ "source_sheet": "s19_valka_card.png",
+ "status": "test",
+ "height_m": 1.9,
+ "tags": [],
+ "model": "res://assets/characters/s19_valka/s19_valka.glb",
+ "scale": 1.0,
+ "capsule": {
+  "radius": 0.361,
+  "height": 1.805
+ },
+ "eye_height": 1.71,
+ "camera_scale": 1.086,
+ "fits_indoors": true,
+ "speeds": {
+  "walk": 4.2,
+  "run": 6.8,
+  "sprint": 9.0,
+  "backpedal": 0.55
+ },
+ "jump": 4.6,
+ "floor_snap": 0.45,
+ "step_height": 0.42,
+ "anim_speed": 1.0,
+ "anim_stride": {
+  "walk": 1.6,
+  "jog": 4.2,
+  "sprint": 7.0
+ },
+ "weapons": [
+  {
+   "name": "axe_large",
+   "file": "res://assets/characters/weapons/korvax_axe_large.glb",
+   "hand": "RightHand",
+   "offset": [
+    0.0,
+    0.0448,
+    0.0153
+   ],
+   "rotation": [
+    -49.7,
+    83.7,
+    -165.9
+   ],
+   "scale": 1.0,
+   "standin_length": 0.95,
+   "colour": [
+    0.92,
+    0.9,
+    0.82
+   ],
+   "trail": {
+    "base": [
+     0,
+     0.15,
+     0
+    ],
+    "tip": [
+     0,
+     0.17,
+     0.42
+    ]
+   }
+  }
+ ],
+ "aura": {
+  "scene": "res://assets/characters/fx/aura_korvax.tscn",
+  "colour": [
+   1.0,
+   0.78,
+   0.25
+  ],
+  "spark": [
+   0.3,
+   0.95,
+   1.0
+  ],
+  "radius": 1.6
+ },
+ "element": "storm",
+ "moves": {
+  "light": [
+   "korvax_light_a",
+   "korvax_light_b",
+   "korvax_light_c"
+  ],
+  "heavy": "korvax_heavy",
+  "special": "korvax_special",
+  "roll": "roll",
+  "guard": "guard"
+ },
+ "stats": {
+  "hp": 220,
+  "regen_per_s": 18,
+  "regen_delay": 4.0,
+  "guard_taken": 0.3
+ },
+ "footstep_shake": 0.0,
+ "footstep_slam": 0.0,
+ "class": "",
+ "species": "",
+ "note": "charscreen (Oct 12): card-painted 65-bone body; gameplay numbers copied from korvax.",
+ "weapon_grip": {
+  "finger_m": 0.1178,
+  "offset": [
+   0.0,
+   0.0448,
+   0.0153
+  ],
+  "rotation_right": [
+   -49.7,
+   83.7,
+   -165.9
+  ],
+  "rotation_left": [
+   -47.9,
+   -116.6,
+   177.4
+  ],
+  "note": "charpolish Oct 12: the fist point on this rig's hand",
+  "note_rotation": "merge v3.4 (Oct 12): solved in Idle (blade up tilted 20 deg forward, edge forward; research r_attach REPORT, re-measured by tools/gear/grip_probe.gd: same on all four bodies within 2 deg)"
+ },
+ "fit": {
+  "cut": "fem",
+  "body_plan": "slim",
+  "has": [],
+  "class": "ranger"
+ },
+ "note_fit": "skills helper (Oct 12): fit guesses (cut, body_plan, has, class) from the records and thumbnails, for Tyler to confirm (README)."
+}

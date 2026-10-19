@@ -1,0 +1,254 @@
+[
+  {
+    "id": "ORIGIN_HUMAN_P1",
+    "origin": "ORIGIN_HUMAN",
+    "people": "Human",
+    "role": "ROLE_PARENT_A",
+    "actor": "NPC251",
+    "name": "Anel Varn",
+    "authority": "Existing authored origin parent, now bound to the approved family opening."
+  },
+  {
+    "id": "ORIGIN_HUMAN_P2",
+    "origin": "ORIGIN_HUMAN",
+    "people": "Human",
+    "role": "ROLE_PARENT_B",
+    "actor": "NPC_ORIGIN_HUMAN_P2",
+    "name": "Vessa Varn",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_HUMAN_BROTHER",
+    "origin": "ORIGIN_HUMAN",
+    "people": "Human",
+    "role": "ROLE_BROTHER",
+    "actor": "NPC_ORIGIN_HUMAN_BROTHER",
+    "name": "Tovin Varn",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_HUMAN_SISTER",
+    "origin": "ORIGIN_HUMAN",
+    "people": "Human",
+    "role": "ROLE_SISTER",
+    "actor": "NPC_ORIGIN_HUMAN_SISTER",
+    "name": "Iri Varn",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_ELF_P1",
+    "origin": "ORIGIN_ELF",
+    "people": "Elf",
+    "role": "ROLE_PARENT_A",
+    "actor": "NPC252",
+    "name": "Thaelor",
+    "authority": "Existing authored origin parent, now bound to the approved family opening."
+  },
+  {
+    "id": "ORIGIN_ELF_P2",
+    "origin": "ORIGIN_ELF",
+    "people": "Elf",
+    "role": "ROLE_PARENT_B",
+    "actor": "NPC_ORIGIN_ELF_P2",
+    "name": "Aevira",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_ELF_BROTHER",
+    "origin": "ORIGIN_ELF",
+    "people": "Elf",
+    "role": "ROLE_BROTHER",
+    "actor": "NPC_ORIGIN_ELF_BROTHER",
+    "name": "Lethorin",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_ELF_SISTER",
+    "origin": "ORIGIN_ELF",
+    "people": "Elf",
+    "role": "ROLE_SISTER",
+    "actor": "NPC_ORIGIN_ELF_SISTER",
+    "name": "Saelith",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_DWARF_P1",
+    "origin": "ORIGIN_DWARF",
+    "people": "Dwarf",
+    "role": "ROLE_PARENT_A",
+    "actor": "NPC253",
+    "name": "Bera Stonewake",
+    "authority": "Existing authored origin parent, now bound to the approved family opening."
+  },
+  {
+    "id": "ORIGIN_DWARF_P2",
+    "origin": "ORIGIN_DWARF",
+    "people": "Dwarf",
+    "role": "ROLE_PARENT_B",
+    "actor": "NPC_ORIGIN_DWARF_P2",
+    "name": "Dovran Stonewake",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_DWARF_BROTHER",
+    "origin": "ORIGIN_DWARF",
+    "people": "Dwarf",
+    "role": "ROLE_BROTHER",
+    "actor": "NPC_ORIGIN_DWARF_BROTHER",
+    "name": "Kerrik Stonewake",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_DWARF_SISTER",
+    "origin": "ORIGIN_DWARF",
+    "people": "Dwarf",
+    "role": "ROLE_SISTER",
+    "actor": "NPC_ORIGIN_DWARF_SISTER",
+    "name": "Vela Stonewake",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_FISH_FOLK_P1",
+    "origin": "ORIGIN_FISH_FOLK",
+    "people": "Fish-folk",
+    "role": "ROLE_PARENT_A",
+    "actor": "NPC254",
+    "name": "Ilu Reedwake",
+    "authority": "Existing authored origin parent, now bound to the approved family opening."
+  },
+  {
+    "id": "ORIGIN_FISH_FOLK_P2",
+    "origin": "ORIGIN_FISH_FOLK",
+    "people": "Fish-folk",
+    "role": "ROLE_PARENT_B",
+    "actor": "NPC_ORIGIN_FISH_FOLK_P2",
+    "name": "Oru Reedwake",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_FISH_FOLK_BROTHER",
+    "origin": "ORIGIN_FISH_FOLK",
+    "people": "Fish-folk",
+    "role": "ROLE_BROTHER",
+    "actor": "NPC_ORIGIN_FISH_FOLK_BROTHER",
+    "name": "Kelu Reedwake",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_FISH_FOLK_SISTER",
+    "origin": "ORIGIN_FISH_FOLK",
+    "people": "Fish-folk",
+    "role": "ROLE_SISTER",
+    "actor": "NPC_ORIGIN_FISH_FOLK_SISTER",
+    "name": "Sova Reedwake",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_DRAGONITE_P1",
+    "origin": "ORIGIN_DRAGONITE",
+    "people": "Dragonite",
+    "role": "ROLE_PARENT_A",
+    "actor": "NPC255",
+    "name": "Yval",
+    "authority": "Existing authored origin parent, now bound to the approved family opening."
+  },
+  {
+    "id": "ORIGIN_DRAGONITE_P2",
+    "origin": "ORIGIN_DRAGONITE",
+    "people": "Dragonite",
+    "role": "ROLE_PARENT_B",
+    "actor": "NPC_ORIGIN_DRAGONITE_P2",
+    "name": "Veshara",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_DRAGONITE_BROTHER",
+    "origin": "ORIGIN_DRAGONITE",
+    "people": "Dragonite",
+    "role": "ROLE_BROTHER",
+    "actor": "NPC_ORIGIN_DRAGONITE_BROTHER",
+    "name": "Koravel",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_DRAGONITE_SISTER",
+    "origin": "ORIGIN_DRAGONITE",
+    "people": "Dragonite",
+    "role": "ROLE_SISTER",
+    "actor": "NPC_ORIGIN_DRAGONITE_SISTER",
+    "name": "Ilyra",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_ORC_P1",
+    "origin": "ORIGIN_ORC",
+    "people": "Orc",
+    "role": "ROLE_PARENT_A",
+    "actor": "NPC256",
+    "name": "Nemi",
+    "authority": "Existing authored origin parent, now bound to the approved family opening."
+  },
+  {
+    "id": "ORIGIN_ORC_P2",
+    "origin": "ORIGIN_ORC",
+    "people": "Orc",
+    "role": "ROLE_PARENT_B",
+    "actor": "NPC_ORIGIN_ORC_P2",
+    "name": "Rovek",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_ORC_BROTHER",
+    "origin": "ORIGIN_ORC",
+    "people": "Orc",
+    "role": "ROLE_BROTHER",
+    "actor": "NPC_ORIGIN_ORC_BROTHER",
+    "name": "Tazren",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_ORC_SISTER",
+    "origin": "ORIGIN_ORC",
+    "people": "Orc",
+    "role": "ROLE_SISTER",
+    "actor": "NPC_ORIGIN_ORC_SISTER",
+    "name": "Ulvai",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_ASGARDIAN_P1",
+    "origin": "ORIGIN_ASGARDIAN",
+    "people": "Asgardian",
+    "role": "ROLE_PARENT_A",
+    "actor": "NPC257",
+    "name": "Orun",
+    "authority": "Existing authored origin parent, now bound to the approved family opening."
+  },
+  {
+    "id": "ORIGIN_ASGARDIAN_P2",
+    "origin": "ORIGIN_ASGARDIAN",
+    "people": "Asgardian",
+    "role": "ROLE_PARENT_B",
+    "actor": "NPC_ORIGIN_ASGARDIAN_P2",
+    "name": "Eshara",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_ASGARDIAN_BROTHER",
+    "origin": "ORIGIN_ASGARDIAN",
+    "people": "Asgardian",
+    "role": "ROLE_BROTHER",
+    "actor": "NPC_ORIGIN_ASGARDIAN_BROTHER",
+    "name": "Vaelor",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  },
+  {
+    "id": "ORIGIN_ASGARDIAN_SISTER",
+    "origin": "ORIGIN_ASGARDIAN",
+    "people": "Asgardian",
+    "role": "ROLE_SISTER",
+    "actor": "NPC_ORIGIN_ASGARDIAN_SISTER",
+    "name": "Kyrali",
+    "authority": "Authored default; selected origin only. Does not overwrite the players chosen name."
+  }
+]

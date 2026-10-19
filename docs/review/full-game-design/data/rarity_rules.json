@@ -1,0 +1,44 @@
+[
+  {
+    "rank": "D",
+    "weight_base": 60,
+    "weight_bonus": 0,
+    "affixes": 0,
+    "power_multiplier": 1.0
+  },
+  {
+    "rank": "C",
+    "weight_base": 40,
+    "weight_bonus": 0,
+    "affixes": 1,
+    "power_multiplier": 1.02
+  },
+  {
+    "rank": "B",
+    "weight_base": 0,
+    "weight_bonus": 15,
+    "affixes": 2,
+    "power_multiplier": 1.05
+  },
+  {
+    "rank": "A",
+    "weight_base": 0,
+    "weight_bonus": 4,
+    "affixes": 3,
+    "power_multiplier": 1.08
+  },
+  {
+    "rank": "S",
+    "weight_base": 0,
+    "weight_bonus": 0.9,
+    "affixes": 4,
+    "power_multiplier": 1.1
+  },
+  {
+    "rank": "Legendary",
+    "weight_base": 0,
+    "weight_bonus": 0.1,
+    "affixes": 4,
+    "power_multiplier": 1.12
+  }
+]

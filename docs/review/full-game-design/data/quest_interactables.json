@@ -1,0 +1,665 @@
+[
+  {
+    "id": "OBJ_KETTLE",
+    "name": "Borrowed Kettle",
+    "quest": "S01",
+    "custodian": "Gale",
+    "look": "An ordinary dented kettle with three borrowers' tied cloth marks; empty when returned.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_INSCRIPTION",
+    "name": "Weathered Inscription",
+    "quest": "S02",
+    "custodian": "Gale",
+    "look": "A physical exposed mark and removable supplied cover; source remains in place.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_LETTER",
+    "name": "Forwarded Family Letter",
+    "quest": "S03",
+    "custodian": "Ari Vale",
+    "look": "Folded address and forwarding mark; permitted reading and delivery flags.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_REPLY",
+    "name": "Family Reply",
+    "quest": "S04",
+    "custodian": "Ari Vale",
+    "look": "A differently folded paper returned with permission; not a magical tracking object.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_FITTINGS",
+    "name": "Two Replacement Fittings",
+    "quest": "S05",
+    "custodian": "Ketta",
+    "look": "Cart and shelter parts show distinct loads and tolerances; both have makers.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_PIE",
+    "name": "The Third Pie",
+    "quest": "S07",
+    "custodian": "Jory Fen",
+    "look": "A discreet covered plate, served rather than thrown into a generic loot chest.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_GARDEN_BOUNDARY",
+    "name": "Garden Boundary",
+    "quest": "S12",
+    "custodian": "Elda Marsh",
+    "look": "Visible chosen shelter arrangement that leaves the beds usable.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_SURVEY_POST",
+    "name": "Moved Survey Post",
+    "quest": "S13",
+    "custodian": "Pem",
+    "look": "Old alignment scratch and fresh base disturbance demonstrate the error.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_AXE",
+    "name": "Damaged Work Axe",
+    "quest": "S15",
+    "custodian": "Osk Reedhand",
+    "look": "A broken working edge and repair receipt distinguish it from a threat.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_MEMORIAL",
+    "name": "Named Memorial Piece",
+    "quest": "S18",
+    "custodian": "Sirin Glassmark",
+    "look": "Fine name marks and permitted display placement; no combat buff.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_COURIER_PARCEL",
+    "name": "Highroad Parcel",
+    "quest": "S19",
+    "custodian": "Tessa Highroad",
+    "look": "Written delivery terms and an ordinary useful fitting inside.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_OLD_SONG",
+    "name": "Family Song Record",
+    "quest": "S22",
+    "custodian": "Maelin",
+    "look": "A remembered tune and living family addition, not a mandatory archive key.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_MINER_TOKEN",
+    "name": "Miner's Personal Token",
+    "quest": "S27",
+    "custodian": "Ketta",
+    "look": "Small ordinary keepsake at the workface; its original context is recorded.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_LAMP",
+    "name": "Family Lamp",
+    "quest": "S28",
+    "custodian": "Eris",
+    "look": "A tended light with a replaceable fitting, still used after the victory.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_TROPHY",
+    "name": "Mislaid Contest Prize",
+    "quest": "S29",
+    "custodian": "Jory Fen",
+    "look": "A locally overdecorated cup with a recoverable mundane history.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_BOAT",
+    "name": "Hal's Boat",
+    "quest": "S31",
+    "custodian": "Hal",
+    "look": "Broken side, recoverable fitting and later first useful launch state.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_MAP",
+    "name": "Maren's Private Map",
+    "quest": "S34",
+    "custodian": "Maren",
+    "look": "Missing village marks and a later living address; corrections remain visible.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_SHELL",
+    "name": "Ooli's Recording Shell",
+    "quest": "S37",
+    "custodian": "Ooli",
+    "look": "One bounded sound record with an omitted verse; no divine control ability.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_DOOR_NAMES",
+    "name": "Old Courtyard Door",
+    "quest": "S40",
+    "custodian": "Leth",
+    "look": "Earlier household names exposed when later shelving moves.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_BREON_LETTER",
+    "name": "Breon's Answer",
+    "quest": "S41",
+    "custodian": "Breon",
+    "look": "A chosen family response that promises no renewed house service.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_BANNER",
+    "name": "Unauthorized Meeting Banner",
+    "quest": "S43",
+    "custodian": "Jory Fen",
+    "look": "A specific political claim, removable or replaced by an agreed sign.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_MAKER_PLATE",
+    "name": "Shared Maker Plate",
+    "quest": "S46",
+    "custodian": "Tilli",
+    "look": "Small and heavy tool histories named accurately on a functioning machine.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_LEDGER",
+    "name": "Dispatch and Receipt Ledger",
+    "quest": "S47",
+    "custodian": "Brannoch",
+    "look": "The original stays at its recorded location; copies preserve source identity.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_SNIG_TOOLS",
+    "name": "Snig's Tool Roll",
+    "quest": "S49",
+    "custodian": "Snig",
+    "look": "A cared-for small tool in a poor-looking roll; remains his property.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_SCULPTURE",
+    "name": "The Unfinished Face",
+    "quest": "S51",
+    "custodian": "Vesk",
+    "look": "An ordinary family reference changes one fine feature without a miraculous artifact.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_ASH_POSSESSION",
+    "name": "Named Possession from the Ash",
+    "quest": "S53",
+    "custodian": "Mazka",
+    "look": "A family-selected object, never a random body-farming token.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_CLAIM_PAPER",
+    "name": "The Claimant's Family Paper",
+    "quest": "S56",
+    "custodian": "Corin Ashby",
+    "look": "Ordinary ancestry record whose existence does not create sovereignty.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_MANTLE",
+    "name": "Wind-Taken Mantle",
+    "quest": "S58",
+    "custodian": "Hesta",
+    "look": "An ordinary garment caught on a reachable ledge.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_WORKER_MARK",
+    "name": "Earlier Repair Mark",
+    "quest": "S61",
+    "custodian": "Tilli",
+    "look": "A time, name and result correcting the claim that a space was untouched.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_RESERVE",
+    "name": "Signed Refuge Reserve",
+    "quest": "S68",
+    "custodian": "Rusk",
+    "look": "Marked sacks and a concrete allocation distinct from a speech.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_TWO_NAMES",
+    "name": "Two-Name Letter",
+    "quest": "S69",
+    "custodian": "Leth",
+    "look": "Both family accounts retained with permission.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_ARRIVAL_LOG",
+    "name": "Final Arrival Log",
+    "quest": "S70",
+    "custodian": "Brannoch",
+    "look": "A dispatch closes only after the named crew is counted at arrival.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_IVEN_CONTRACT",
+    "name": "Iven's Revoked Contract",
+    "quest": "MQ06",
+    "custodian": "Elda Marsh",
+    "look": "Authority over a site is ended on evidence; worker wages secured first.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_WITNESS_LEDGER",
+    "name": "Four-Witness Ledger",
+    "quest": "MQ08",
+    "custodian": "Maren",
+    "look": "Direct sight, rumor, time, bearing and physical observations remain distinguishable.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_SEIZURE_ORDER",
+    "name": "House Storn Seizure Order",
+    "quest": "MQ14",
+    "custodian": "Hesta",
+    "look": "Accountable copies, named recipients and chain of custody.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_ALIGNMENT_INSTRUMENT",
+    "name": "Recovered Alignment Instrument",
+    "quest": "MQ14",
+    "custodian": "Hesta",
+    "look": "Measures bounded surviving network alignment; no soul-command or universe-portal function.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_CARRIERS",
+    "name": "Isolated Chaos Carriers",
+    "quest": "MQ19",
+    "custodian": "Tilli",
+    "look": "Nonliving stone warps permanently and stays outside normal water/Anima circulation.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_SOUL_POSITIONS",
+    "name": "Protected Soul Positions",
+    "quest": "MQ19",
+    "custodian": "Mother Sentinel",
+    "look": "Two anchored protected workings; not inventory gems, not a tradeable soul.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  },
+  {
+    "id": "OBJ_OLD_LANTERN",
+    "name": "Awakened Survey Lantern",
+    "quest": "DISC_LANTERN",
+    "custodian": "Gale",
+    "look": "Observed-place knowledge, limited agency and opt-out chatter; no universal secret sensor.",
+    "states": [
+      "unexamined",
+      "examined",
+      "authorized work",
+      "resolved"
+    ],
+    "transaction": "Quest event stores ownership/permission and proof atomically; no duplicate reward.",
+    "pvp_eligible": false,
+    "tradeable": false,
+    "placement": "Associated quest map anchor and room/context record; source context is preserved."
+  }
+]

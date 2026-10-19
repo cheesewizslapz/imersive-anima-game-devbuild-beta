@@ -1,0 +1,32 @@
+{
+  "id": "PLAY_OPEN",
+  "title": "Tyler plays the opening",
+  "owner_role": "ROLE_TYLER",
+  "assigned_chat": null,
+  "dependencies": [
+    "REVIEW_OPEN"
+  ],
+  "documents": [
+    "45-First-Playable-Build-Queue.md"
+  ],
+  "acceptance": "Player notes on class feel, journey, scale, clarity, family attachment and technical failures; feed one prioritized revision queue.",
+  "purpose": "First playable acceptance",
+  "status": "planned",
+  "dispatch_authorized": false,
+  "brief_revision": 1,
+  "staging_directory": "production/staging/PLAY_OPEN",
+  "allowed_writes": [
+    "production/staging/PLAY_OPEN/**"
+  ],
+  "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+  "delivery": [
+    "Editable source files",
+    "Engine export and materials/textures/audio as applicable",
+    "Preview at gameplay scale",
+    "Machine-readable file manifest with SHA256",
+    "Import/animation/collision/LOD check report",
+    "Known defects and deviations"
+  ],
+  "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+  "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "MAP_CITY_BLOCKOUT",
+  "title": "Capital, stilt-town and submerged city blockout",
+  "owner_role": "ROLE_LEAD",
+  "assigned_chat": null,
+  "dependencies": [
+    "BUILD_CONTRACT"
+  ],
+  "documents": [
+    "46-Settlement-Scale-and-Asgard-Revision.md",
+    "47-Fishfolk-Hidden-Lake-Cities.md"
+  ],
+  "acceptance": "Use screenshot lakes, large Asgard and unique town layouts. Survey dry/wet access, ridges, city scale, occlusion and public return before mass dressing.",
+  "purpose": "World placement pilot",
+  "status": "planned",
+  "dispatch_authorized": false,
+  "brief_revision": 1,
+  "staging_directory": "production/staging/MAP_CITY_BLOCKOUT",
+  "allowed_writes": [
+    "production/staging/MAP_CITY_BLOCKOUT/**"
+  ],
+  "shared_write_policy": "Build lead owns integration; asset manager owns register; makers never edit other active deliveries.",
+  "delivery": [
+    "Editable source files",
+    "Engine export and materials/textures/audio as applicable",
+    "Preview at gameplay scale",
+    "Machine-readable file manifest with SHA256",
+    "Import/animation/collision/LOD check report",
+    "Known defects and deviations"
+  ],
+  "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
+  "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits."
+}

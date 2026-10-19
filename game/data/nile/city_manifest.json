@@ -1,0 +1,2236 @@
+{
+ "about": "Sefarrun city kit (nile_city helper, Oct 11, 2026). Files are relative to this folder. Blender built (Z up), exported as GLB (Y up). Every solid piece is ONE mesh: one vertex-coloured solid surface plus 1-3 glow surfaces (emissive materials). Godot's glTF import only turns vertex colours on for surfaces after the first, so each mesh lists its glow surfaces first (pieces with no glow carry a 4 cm glow chip buried 0.45 m under the origin). Pivots: base centre unless the notes say otherwise (terrace walls: foot of the 5 m face; quay walls, piers and boats: the waterline). Placements: placements.json (Godot world).",
+ "coords": "pieces: Blender front -Y = Godot local +Z; size_m is Blender [x width, y depth, z height]; placements in Godot world (x east, z south, y up), rot_y degrees",
+ "totals_by_kind": {
+  "house": {
+   "files": 28,
+   "tris_per_file_sum": 107856,
+   "placed": 1524,
+   "tris_placed": 4106288
+  },
+  "house_far": {
+   "files": 28,
+   "tris_per_file_sum": 7264,
+   "placed": 0,
+   "tris_placed": 0
+  },
+  "wall": {
+   "files": 12,
+   "tris_per_file_sum": 7070,
+   "placed": 698,
+   "tris_placed": 305512
+  },
+  "prop": {
+   "files": 9,
+   "tris_per_file_sum": 3524,
+   "placed": 735,
+   "tris_placed": 233456
+  },
+  "hero": {
+   "files": 5,
+   "tris_per_file_sum": 39276,
+   "placed": 14,
+   "tris_placed": 43290
+  },
+  "bazaar": {
+   "files": 4,
+   "tris_per_file_sum": 3298,
+   "placed": 21,
+   "tris_placed": 17932
+  },
+  "stall": {
+   "files": 6,
+   "tris_per_file_sum": 6460,
+   "placed": 171,
+   "tris_placed": 184872
+  },
+  "boat": {
+   "files": 5,
+   "tris_per_file_sum": 7770,
+   "placed": 19,
+   "tris_placed": 28418
+  }
+ },
+ "city_tris_if_all_near": 4919768,
+ "city_house_tris_all_far": 266876,
+ "missing_files": [],
+ "pieces": [
+  {
+   "file": "models/house_h01_cube_pearl.glb",
+   "kind": "house",
+   "what": "Sefarrun house h01_cube (pearl palette)",
+   "size_m": [
+    7.22,
+    6.94,
+    6.63
+   ],
+   "tris": 1566,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h01_cube_pearl_far.glb",
+   "lod_switch_m": 300,
+   "placed": 125
+  },
+  {
+   "file": "models/house_h01_cube_pearl_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h01_cube_pearl",
+   "size_m": [
+    6.36,
+    6.36,
+    6.6
+   ],
+   "tris": 90,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 3,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h01_cube_rose.glb",
+   "kind": "house",
+   "what": "Sefarrun house h01_cube (rose palette)",
+   "size_m": [
+    7.22,
+    6.94,
+    6.63
+   ],
+   "tris": 1566,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h01_cube_rose_far.glb",
+   "lod_switch_m": 300,
+   "placed": 127
+  },
+  {
+   "file": "models/house_h01_cube_rose_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h01_cube_rose",
+   "size_m": [
+    6.36,
+    6.36,
+    6.6
+   ],
+   "tris": 90,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 3,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h02_cube2_cream.glb",
+   "kind": "house",
+   "what": "Sefarrun house h02_cube2 (cream palette)",
+   "size_m": [
+    8.49,
+    8.39,
+    10.44
+   ],
+   "tris": 2416,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h02_cube2_cream_far.glb",
+   "lod_switch_m": 300,
+   "placed": 87
+  },
+  {
+   "file": "models/house_h02_cube2_cream_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h02_cube2_cream",
+   "size_m": [
+    8.36,
+    7.36,
+    9.93
+   ],
+   "tris": 114,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 3,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h02_cube2_sand.glb",
+   "kind": "house",
+   "what": "Sefarrun house h02_cube2 (sand palette)",
+   "size_m": [
+    8.49,
+    8.39,
+    10.44
+   ],
+   "tris": 2416,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h02_cube2_sand_far.glb",
+   "lod_switch_m": 300,
+   "placed": 121
+  },
+  {
+   "file": "models/house_h02_cube2_sand_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h02_cube2_sand",
+   "size_m": [
+    8.36,
+    7.36,
+    9.93
+   ],
+   "tris": 114,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 3,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h03_domehouse_pearl.glb",
+   "kind": "house",
+   "what": "Sefarrun house h03_domehouse (pearl palette)",
+   "size_m": [
+    9.48,
+    10.14,
+    14.15
+   ],
+   "tris": 2538,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h03_domehouse_pearl_far.glb",
+   "lod_switch_m": 300,
+   "placed": 60
+  },
+  {
+   "file": "models/house_h03_domehouse_pearl_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h03_domehouse_pearl",
+   "size_m": [
+    9.36,
+    9.36,
+    12.85
+   ],
+   "tris": 184,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h03_domehouse_sand.glb",
+   "kind": "house",
+   "what": "Sefarrun house h03_domehouse (sand palette)",
+   "size_m": [
+    9.48,
+    10.14,
+    14.15
+   ],
+   "tris": 2538,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h03_domehouse_sand_far.glb",
+   "lod_switch_m": 300,
+   "placed": 70
+  },
+  {
+   "file": "models/house_h03_domehouse_sand_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h03_domehouse_sand",
+   "size_m": [
+    9.36,
+    9.36,
+    12.85
+   ],
+   "tris": 184,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h04_onion_rose.glb",
+   "kind": "house",
+   "what": "Sefarrun house h04_onion (rose palette)",
+   "size_m": [
+    11.39,
+    8.94,
+    14.55
+   ],
+   "tris": 2314,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h04_onion_rose_far.glb",
+   "lod_switch_m": 300,
+   "placed": 70
+  },
+  {
+   "file": "models/house_h04_onion_rose_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h04_onion_rose",
+   "size_m": [
+    10.36,
+    8.36,
+    13.55
+   ],
+   "tris": 204,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h04_onion_cream.glb",
+   "kind": "house",
+   "what": "Sefarrun house h04_onion (cream palette)",
+   "size_m": [
+    11.39,
+    8.94,
+    14.55
+   ],
+   "tris": 2314,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h04_onion_cream_far.glb",
+   "lod_switch_m": 300,
+   "placed": 53
+  },
+  {
+   "file": "models/house_h04_onion_cream_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h04_onion_cream",
+   "size_m": [
+    10.36,
+    8.36,
+    13.55
+   ],
+   "tris": 204,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h05_spiral_sand.glb",
+   "kind": "house",
+   "what": "Sefarrun house h05_spiral (sand palette)",
+   "size_m": [
+    7.48,
+    7.94,
+    22.4
+   ],
+   "tris": 2020,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h05_spiral_sand_far.glb",
+   "lod_switch_m": 300,
+   "placed": 68
+  },
+  {
+   "file": "models/house_h05_spiral_sand_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h05_spiral_sand",
+   "size_m": [
+    7.36,
+    7.36,
+    22.3
+   ],
+   "tris": 116,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h05_spiral_pearl.glb",
+   "kind": "house",
+   "what": "Sefarrun house h05_spiral (pearl palette)",
+   "size_m": [
+    7.48,
+    7.94,
+    22.4
+   ],
+   "tris": 2020,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h05_spiral_pearl_far.glb",
+   "lod_switch_m": 300,
+   "placed": 71
+  },
+  {
+   "file": "models/house_h05_spiral_pearl_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h05_spiral_pearl",
+   "size_m": [
+    7.36,
+    7.36,
+    22.3
+   ],
+   "tris": 116,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h06_courtyard_cream.glb",
+   "kind": "house",
+   "what": "Sefarrun house h06_courtyard (cream palette)",
+   "size_m": [
+    16.49,
+    16.48,
+    8.65
+   ],
+   "tris": 4224,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 5,
+   "lod_far": "models/house_h06_courtyard_cream_far.glb",
+   "lod_switch_m": 300,
+   "placed": 34
+  },
+  {
+   "file": "models/house_h06_courtyard_cream_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h06_courtyard_cream",
+   "size_m": [
+    16.36,
+    16.36,
+    9.8
+   ],
+   "tris": 314,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 3,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h06_courtyard_rose.glb",
+   "kind": "house",
+   "what": "Sefarrun house h06_courtyard (rose palette)",
+   "size_m": [
+    16.49,
+    16.48,
+    8.65
+   ],
+   "tris": 4224,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 5,
+   "lod_far": "models/house_h06_courtyard_rose_far.glb",
+   "lod_switch_m": 300,
+   "placed": 24
+  },
+  {
+   "file": "models/house_h06_courtyard_rose_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h06_courtyard_rose",
+   "size_m": [
+    16.36,
+    16.36,
+    9.8
+   ],
+   "tris": 314,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 3,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h07_row_pearl.glb",
+   "kind": "house",
+   "what": "Sefarrun house h07_row (pearl palette)",
+   "size_m": [
+    14.55,
+    8.0,
+    9.83
+   ],
+   "tris": 3012,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h07_row_pearl_far.glb",
+   "lod_switch_m": 300,
+   "placed": 41
+  },
+  {
+   "file": "models/house_h07_row_pearl_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h07_row_pearl",
+   "size_m": [
+    14.36,
+    7.36,
+    9.8
+   ],
+   "tris": 142,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 3,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h07_row_cream.glb",
+   "kind": "house",
+   "what": "Sefarrun house h07_row (cream palette)",
+   "size_m": [
+    14.55,
+    8.0,
+    9.83
+   ],
+   "tris": 3012,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h07_row_cream_far.glb",
+   "lod_switch_m": 300,
+   "placed": 39
+  },
+  {
+   "file": "models/house_h07_row_cream_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h07_row_cream",
+   "size_m": [
+    14.36,
+    7.36,
+    9.8
+   ],
+   "tris": 142,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 3,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h08_stepped_rose.glb",
+   "kind": "house",
+   "what": "Sefarrun house h08_stepped (rose palette)",
+   "size_m": [
+    12.48,
+    10.94,
+    16.97
+   ],
+   "tris": 3422,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 3,
+   "lod_far": "models/house_h08_stepped_rose_far.glb",
+   "lod_switch_m": 300,
+   "placed": 47
+  },
+  {
+   "file": "models/house_h08_stepped_rose_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h08_stepped_rose",
+   "size_m": [
+    12.36,
+    10.36,
+    15.91
+   ],
+   "tris": 292,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h08_stepped_sand.glb",
+   "kind": "house",
+   "what": "Sefarrun house h08_stepped (sand palette)",
+   "size_m": [
+    12.48,
+    10.94,
+    16.97
+   ],
+   "tris": 3422,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 3,
+   "lod_far": "models/house_h08_stepped_sand_far.glb",
+   "lod_switch_m": 300,
+   "placed": 42
+  },
+  {
+   "file": "models/house_h08_stepped_sand_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h08_stepped_sand",
+   "size_m": [
+    12.36,
+    10.36,
+    15.91
+   ],
+   "tris": 292,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h09_towerhouse_cream.glb",
+   "kind": "house",
+   "what": "Sefarrun house h09_towerhouse (cream palette)",
+   "size_m": [
+    9.39,
+    9.39,
+    24.59
+   ],
+   "tris": 4038,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 2,
+   "lod_far": "models/house_h09_towerhouse_cream_far.glb",
+   "lod_switch_m": 300,
+   "placed": 58
+  },
+  {
+   "file": "models/house_h09_towerhouse_cream_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h09_towerhouse_cream",
+   "size_m": [
+    8.36,
+    8.36,
+    23.6
+   ],
+   "tris": 262,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h09_towerhouse_pearl.glb",
+   "kind": "house",
+   "what": "Sefarrun house h09_towerhouse (pearl palette)",
+   "size_m": [
+    9.39,
+    9.39,
+    24.59
+   ],
+   "tris": 4038,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 2,
+   "lod_far": "models/house_h09_towerhouse_pearl_far.glb",
+   "lod_switch_m": 300,
+   "placed": 49
+  },
+  {
+   "file": "models/house_h09_towerhouse_pearl_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h09_towerhouse_pearl",
+   "size_m": [
+    8.36,
+    8.36,
+    23.6
+   ],
+   "tris": 262,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h10_merchant_sand.glb",
+   "kind": "house",
+   "what": "Sefarrun house h10_merchant (sand palette)",
+   "size_m": [
+    18.55,
+    13.85,
+    16.71
+   ],
+   "tris": 5392,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h10_merchant_sand_far.glb",
+   "lod_switch_m": 300,
+   "placed": 20
+  },
+  {
+   "file": "models/house_h10_merchant_sand_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h10_merchant_sand",
+   "size_m": [
+    18.36,
+    12.36,
+    15.53
+   ],
+   "tris": 318,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h10_merchant_rose.glb",
+   "kind": "house",
+   "what": "Sefarrun house h10_merchant (rose palette)",
+   "size_m": [
+    18.55,
+    13.85,
+    16.71
+   ],
+   "tris": 5392,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h10_merchant_rose_far.glb",
+   "lod_switch_m": 300,
+   "placed": 17
+  },
+  {
+   "file": "models/house_h10_merchant_rose_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h10_merchant_rose",
+   "size_m": [
+    18.36,
+    12.36,
+    15.53
+   ],
+   "tris": 318,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h11_round_pearl.glb",
+   "kind": "house",
+   "what": "Sefarrun house h11_round (pearl palette)",
+   "size_m": [
+    8.44,
+    9.07,
+    14.46
+   ],
+   "tris": 1546,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h11_round_pearl_far.glb",
+   "lod_switch_m": 300,
+   "placed": 71
+  },
+  {
+   "file": "models/house_h11_round_pearl_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h11_round_pearl",
+   "size_m": [
+    8.4,
+    8.4,
+    13.04
+   ],
+   "tris": 158,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 2,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h11_round_rose.glb",
+   "kind": "house",
+   "what": "Sefarrun house h11_round (rose palette)",
+   "size_m": [
+    8.44,
+    9.07,
+    14.46
+   ],
+   "tris": 1546,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 1,
+   "lod_far": "models/house_h11_round_rose_far.glb",
+   "lod_switch_m": 300,
+   "placed": 71
+  },
+  {
+   "file": "models/house_h11_round_rose_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h11_round_rose",
+   "size_m": [
+    8.4,
+    8.4,
+    13.04
+   ],
+   "tris": 158,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 2,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h12_mansion_pearl.glb",
+   "kind": "house",
+   "what": "Sefarrun house h12_mansion (pearl palette)",
+   "size_m": [
+    25.18,
+    19.67,
+    24.37
+   ],
+   "tris": 12586,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 5,
+   "lod_far": "models/house_h12_mansion_pearl_far.glb",
+   "lod_switch_m": 300,
+   "placed": 3
+  },
+  {
+   "file": "models/house_h12_mansion_pearl_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h12_mansion_pearl",
+   "size_m": [
+    25.0,
+    19.0,
+    22.62
+   ],
+   "tris": 968,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h12_mansion_cream.glb",
+   "kind": "house",
+   "what": "Sefarrun house h12_mansion (cream palette)",
+   "size_m": [
+    25.18,
+    19.67,
+    24.37
+   ],
+   "tris": 12586,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 5,
+   "lod_far": "models/house_h12_mansion_cream_far.glb",
+   "lod_switch_m": 300,
+   "placed": 1
+  },
+  {
+   "file": "models/house_h12_mansion_cream_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h12_mansion_cream",
+   "size_m": [
+    25.0,
+    19.0,
+    22.62
+   ],
+   "tris": 968,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h13_cornerl_rose.glb",
+   "kind": "house",
+   "what": "Sefarrun house h13_cornerl (rose palette)",
+   "size_m": [
+    12.48,
+    12.94,
+    15.85
+   ],
+   "tris": 5482,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 3,
+   "lod_far": "models/house_h13_cornerl_rose_far.glb",
+   "lod_switch_m": 300,
+   "placed": 26
+  },
+  {
+   "file": "models/house_h13_cornerl_rose_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h13_cornerl_rose",
+   "size_m": [
+    12.36,
+    12.36,
+    15.69
+   ],
+   "tris": 280,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h13_cornerl_pearl.glb",
+   "kind": "house",
+   "what": "Sefarrun house h13_cornerl (pearl palette)",
+   "size_m": [
+    12.48,
+    12.94,
+    15.85
+   ],
+   "tris": 5482,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 3,
+   "lod_far": "models/house_h13_cornerl_pearl_far.glb",
+   "lod_switch_m": 300,
+   "placed": 21
+  },
+  {
+   "file": "models/house_h13_cornerl_pearl_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h13_cornerl_pearl",
+   "size_m": [
+    12.36,
+    12.36,
+    15.69
+   ],
+   "tris": 280,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h14_twinspire_cream.glb",
+   "kind": "house",
+   "what": "Sefarrun house h14_twinspire (cream palette)",
+   "size_m": [
+    11.92,
+    9.4,
+    14.04
+   ],
+   "tris": 3372,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 3,
+   "lod_far": "models/house_h14_twinspire_cream_far.glb",
+   "lod_switch_m": 300,
+   "placed": 46
+  },
+  {
+   "file": "models/house_h14_twinspire_cream_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h14_twinspire_cream",
+   "size_m": [
+    11.8,
+    9.11,
+    14.04
+   ],
+   "tris": 190,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/house_h14_twinspire_sand.glb",
+   "kind": "house",
+   "what": "Sefarrun house h14_twinspire (sand palette)",
+   "size_m": [
+    11.92,
+    9.4,
+    14.04
+   ],
+   "tris": 3372,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "view_distance": 320,
+    "group": "nile_city, houses",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 3,
+   "lod_far": "models/house_h14_twinspire_sand_far.glb",
+   "lod_switch_m": 300,
+   "placed": 62
+  },
+  {
+   "file": "models/house_h14_twinspire_sand_far.glb",
+   "kind": "house_far",
+   "what": "far version of house_h14_twinspire_sand",
+   "size_m": [
+    11.8,
+    9.11,
+    14.04
+   ],
+   "tris": 190,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "outline": 0,
+    "group": "nile_city, houses_far"
+   },
+   "surfaces": 4,
+   "collision_boxes": 0,
+   "placed": 0
+  },
+  {
+   "file": "models/wall_terrace_8m_a.glb",
+   "kind": "wall",
+   "what": "terrace retaining wall 8.2 m: plinth, string course, salt-stone panels, buttress with teal crystals, parapet with merlons",
+   "size_m": [
+    8.2,
+    5.65,
+    9.62
+   ],
+   "tris": 356,
+   "pivot": "wall_face_foot",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, walls",
+    "outline_normals": "centre"
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "placed": 336,
+   "notes": "origin on the face line at the foot of the 5 m face; top of the wall = origin z + 5 (Godot y + 5)"
+  },
+  {
+   "file": "models/wall_terrace_8m_niche.glb",
+   "kind": "wall",
+   "what": "terrace wall 8.2 m with an arched niche fountain and a gold lamp",
+   "size_m": [
+    8.2,
+    6.79,
+    9.62
+   ],
+   "tris": 404,
+   "pivot": "wall_face_foot",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, walls",
+    "outline_normals": "centre"
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "placed": 61,
+   "notes": "origin on the face line at the foot of the 5 m face; top of the wall = origin z + 5 (Godot y + 5)"
+  },
+  {
+   "file": "models/wall_terrace_8m_garden.glb",
+   "kind": "wall",
+   "what": "terrace wall 8.2 m with a hanging garden (planters on the parapet, vines down the face)",
+   "size_m": [
+    8.2,
+    5.65,
+    10.27
+   ],
+   "tris": 1250,
+   "pivot": "wall_face_foot",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, walls",
+    "outline_normals": "centre"
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "placed": 32,
+   "notes": "origin on the face line at the foot of the 5 m face; top of the wall = origin z + 5 (Godot y + 5)"
+  },
+  {
+   "file": "models/wall_terrace_8m_stair.glb",
+   "kind": "wall",
+   "what": "terrace wall 8.2 m with a pedestrian stair along its face (20 steps, rises toward +X / Godot +X at rot 0) and a parapet gap",
+   "size_m": [
+    8.2,
+    6.96,
+    9.8
+   ],
+   "tris": 516,
+   "pivot": "wall_face_foot",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, walls",
+    "outline_normals": "centre"
+   },
+   "surfaces": 2,
+   "collision_boxes": 3,
+   "placed": 27,
+   "notes": "origin on the face line at the foot of the 5 m face; top of the wall = origin z + 5 (Godot y + 5)"
+  },
+  {
+   "file": "models/wall_terrace_4m.glb",
+   "kind": "wall",
+   "what": "terrace wall 4.1 m (fitting piece)",
+   "size_m": [
+    4.1,
+    5.65,
+    9.62
+   ],
+   "tris": 290,
+   "pivot": "wall_face_foot",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, walls",
+    "outline_normals": "centre"
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "placed": 9,
+   "notes": "origin on the face line at the foot of the 5 m face; top of the wall = origin z + 5 (Godot y + 5)"
+  },
+  {
+   "file": "models/wall_terrace_curve15.glb",
+   "kind": "wall",
+   "what": "terrace wall, convex 15 degree arc on a 24 m radius (6.3 m), for the rounded terrace corners",
+   "size_m": [
+    6.32,
+    5.83,
+    9.62
+   ],
+   "tris": 450,
+   "pivot": "wall_face_foot",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, walls",
+    "outline_normals": "centre"
+   },
+   "surfaces": 3,
+   "collision_boxes": 2,
+   "placed": 42,
+   "notes": "origin on the face line at the foot of the 5 m face; top of the wall = origin z + 5 (Godot y + 5)"
+  },
+  {
+   "file": "models/wall_quay_8m.glb",
+   "kind": "wall",
+   "what": "quay wall 8.2 m: 3 m above the water, 5 m below, wet band, bollards, mooring rings",
+   "size_m": [
+    8.2,
+    3.38,
+    8.98
+   ],
+   "tris": 428,
+   "pivot": "waterline",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, walls, quay",
+    "outline_normals": "centre"
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 163,
+   "notes": "origin at the waterline on the face line; quay top = origin z + 3 (place at Godot y = -8)"
+  },
+  {
+   "file": "models/wall_quay_4m.glb",
+   "kind": "wall",
+   "what": "quay wall 4.1 m",
+   "size_m": [
+    4.1,
+    3.38,
+    8.98
+   ],
+   "tris": 404,
+   "pivot": "waterline",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, walls, quay",
+    "outline_normals": "centre"
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 1,
+   "notes": "origin at the waterline on the face line; quay top = origin z + 3 (place at Godot y = -8)"
+  },
+  {
+   "file": "models/wall_quay_curve15.glb",
+   "kind": "wall",
+   "what": "quay wall, convex 15 degree arc on a 24 m radius",
+   "size_m": [
+    6.3,
+    3.57,
+    8.98
+   ],
+   "tris": 518,
+   "pivot": "waterline",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, walls, quay",
+    "outline_normals": "centre"
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 9,
+   "notes": "origin at the waterline on the face line; quay top = origin z + 3 (place at Godot y = -8)"
+  },
+  {
+   "file": "models/wall_quay_8m_steps.glb",
+   "kind": "wall",
+   "what": "quay wall 8.2 m with water steps down into the river",
+   "size_m": [
+    8.2,
+    5.2,
+    9.7
+   ],
+   "tris": 402,
+   "pivot": "waterline",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, walls, quay",
+    "outline_normals": "centre"
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 12,
+   "notes": "origin at the waterline on the face line; quay top = origin z + 3 (place at Godot y = -8)"
+  },
+  {
+   "file": "models/wall_ramp_side_a.glb",
+   "kind": "wall",
+   "what": "processional ramp side wall 44 m, road rises toward +X; outer face -Y",
+   "size_m": [
+    44.0,
+    1.43,
+    10.65
+   ],
+   "tris": 1026,
+   "pivot": "ramp_side_middle",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, walls",
+    "outline_normals": "centre"
+   },
+   "surfaces": 2,
+   "collision_boxes": 11,
+   "placed": 3,
+   "notes": "origin at the middle of the ramp side, on the outer face line, at the lower terrace level; top end is 5 m higher"
+  },
+  {
+   "file": "models/wall_ramp_side_b.glb",
+   "kind": "wall",
+   "what": "processional ramp side wall 44 m, road rises toward -X; outer face -Y",
+   "size_m": [
+    44.0,
+    1.43,
+    10.65
+   ],
+   "tris": 1026,
+   "pivot": "ramp_side_middle",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, walls",
+    "outline_normals": "centre"
+   },
+   "surfaces": 2,
+   "collision_boxes": 11,
+   "placed": 3,
+   "notes": "origin at the middle of the ramp side, on the outer face line, at the lower terrace level; top end is 5 m higher"
+  },
+  {
+   "file": "models/lamp_crystal_a.glb",
+   "kind": "prop",
+   "what": "street lamp: salt-stone post with a teal crystal cluster lantern (4.9 m)",
+   "size_m": [
+    0.84,
+    0.84,
+    4.98
+   ],
+   "tris": 282,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, street",
+    "view_distance": 180
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 329
+  },
+  {
+   "file": "models/lamp_crystal_b.glb",
+   "kind": "prop",
+   "what": "double street lamp: two hanging gold lanterns and a crystal tip (4.4 m)",
+   "size_m": [
+    2.58,
+    0.84,
+    4.85
+   ],
+   "tris": 258,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, street",
+    "view_distance": 180
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "placed": 50
+  },
+  {
+   "file": "models/garden_wall_4m.glb",
+   "kind": "prop",
+   "what": "low garden wall 4 m with domed post caps and plants",
+   "size_m": [
+    4.42,
+    0.66,
+    2.32
+   ],
+   "tris": 268,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, street",
+    "view_distance": 200,
+    "outline_normals": "centre"
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 94
+  },
+  {
+   "file": "models/planter_tree_a.glb",
+   "kind": "prop",
+   "what": "square planter with a teal/magenta puff tree",
+   "size_m": [
+    2.67,
+    2.6,
+    5.18
+   ],
+   "tris": 380,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, street",
+    "view_distance": 260
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 56
+  },
+  {
+   "file": "models/planter_tree_b.glb",
+   "kind": "prop",
+   "what": "square planter with a lime/violet puff tree",
+   "size_m": [
+    2.67,
+    2.6,
+    5.18
+   ],
+   "tris": 380,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, street",
+    "view_distance": 260
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 62
+  },
+  {
+   "file": "models/planter_tree_palm.glb",
+   "kind": "prop",
+   "what": "round planter with a small fan palm and a gold glow bud",
+   "size_m": [
+    3.12,
+    3.31,
+    4.89
+   ],
+   "tris": 350,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, street",
+    "view_distance": 260
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 115
+  },
+  {
+   "file": "models/well_domed.glb",
+   "kind": "prop",
+   "what": "round well with an onion-dome canopy, glowing water, bucket and jars",
+   "size_m": [
+    4.37,
+    3.78,
+    6.85
+   ],
+   "tris": 724,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, street",
+    "view_distance": 260
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "placed": 19
+  },
+  {
+   "file": "models/bollard.glb",
+   "kind": "prop",
+   "what": "mooring bollard",
+   "size_m": [
+    0.64,
+    0.64,
+    1.41
+   ],
+   "tris": 106,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, street",
+    "view_distance": 90
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 6
+  },
+  {
+   "file": "models/pier_14m.glb",
+   "kind": "prop",
+   "what": "wooden pier 14 m on posts with rope rails, end lanterns and a ladder; origin at the waterline at its root",
+   "size_m": [
+    3.74,
+    14.09,
+    9.95
+   ],
+   "tris": 776,
+   "pivot": "waterline",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, street",
+    "view_distance": 700
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 4,
+   "notes": "origin at the waterline where the pier meets the quay face; runs toward -Y (front)"
+  },
+  {
+   "file": "models/palace_citadel.glb",
+   "kind": "hero",
+   "what": "citadel palace: platform with grand stair, 3-storey main hall, gold onion dome, iwan portal with a violet membrane door, forecourt wings, 4 spiral towers with violet tips, reflecting pool",
+   "size_m": [
+    66.4,
+    62.5,
+    36.24
+   ],
+   "tris": 26730,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, heroes",
+    "outline_normals": "centre"
+   },
+   "surfaces": 8,
+   "collision_boxes": 12,
+   "placed": 1,
+   "place": [
+    {
+     "at": [
+      -290.359,
+      10.0,
+      -9.561
+     ],
+     "rot_y": 4.87
+    }
+   ],
+   "place_coords": "godot_world (rot_y)"
+  },
+  {
+   "file": "models/temple_great_dome.glb",
+   "kind": "hero",
+   "what": "great domed temple: stepped platform, octagonal hall with crystal windows, ribbed teal shell dome with gold ribs and a lens crystal, alien column portico with a sun disc, two spiral towers",
+   "size_m": [
+    46.0,
+    57.0,
+    41.5
+   ],
+   "tris": 7738,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, heroes",
+    "outline_normals": "centre"
+   },
+   "surfaces": 6,
+   "collision_boxes": 4,
+   "placed": 1,
+   "place": [
+    {
+     "at": [
+      -8.335,
+      0.0,
+      -73.529
+     ],
+     "rot_y": 6.47
+    }
+   ],
+   "place_coords": "godot_world (rot_y)"
+  },
+  {
+   "file": "models/plaza_crystal_fountain.glb",
+   "kind": "hero",
+   "what": "plaza centrepiece: three-tier fountain, three curling stone arms holding a hovering teal crystal, lantern lilies",
+   "size_m": [
+    19.3,
+    19.3,
+    11.8
+   ],
+   "tris": 2590,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, heroes",
+    "react": "plaza_fountain",
+    "radius": 12.0,
+    "outline_normals": "centre"
+   },
+   "surfaces": 6,
+   "collision_boxes": 2,
+   "placed": 1,
+   "place": [
+    {
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rot_y": 0.0
+    }
+   ],
+   "place_coords": "godot_world (rot_y)"
+  },
+  {
+   "file": "models/gate_pylon.glb",
+   "kind": "hero",
+   "what": "gate pylon 18 m: tapered salt-stone shaft, crystal inlays, gold cup with a hovering crystal, banner, lantern; placed in pairs where the processional road crosses each terrace wall",
+   "size_m": [
+    4.25,
+    3.9,
+    19.0
+   ],
+   "tris": 446,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, heroes, gates",
+    "outline_normals": "centre"
+   },
+   "surfaces": 4,
+   "collision_boxes": 1,
+   "placed": 10,
+   "place": [
+    {
+     "at": [
+      46.507,
+      0.0,
+      5.018
+     ],
+     "rot_y": -172.81
+    },
+    {
+     "at": [
+      43.856,
+      0.0,
+      -16.016
+     ],
+     "rot_y": 7.19
+    },
+    {
+     "at": [
+      -122.169,
+      5.0,
+      26.283
+     ],
+     "rot_y": -172.81
+    },
+    {
+     "at": [
+      -124.821,
+      5.0,
+      5.25
+     ],
+     "rot_y": 7.19
+    },
+    {
+     "at": [
+      -231.313,
+      10.0,
+      40.043
+     ],
+     "rot_y": -172.81
+    },
+    {
+     "at": [
+      -233.964,
+      10.0,
+      19.01
+     ],
+     "rot_y": 7.19
+    },
+    {
+     "at": [
+      198.399,
+      -5.0,
+      -14.131
+     ],
+     "rot_y": -172.81
+    },
+    {
+     "at": [
+      195.747,
+      -5.0,
+      -35.165
+     ],
+     "rot_y": 7.19
+    },
+    {
+     "at": [
+      -335.0,
+      10.0,
+      53.115
+     ],
+     "rot_y": -172.81
+    },
+    {
+     "at": [
+      -337.652,
+      10.0,
+      32.082
+     ],
+     "rot_y": 7.19
+    }
+   ],
+   "place_coords": "godot_world (rot_y)"
+  },
+  {
+   "file": "models/lighthouse_mole.glb",
+   "kind": "hero",
+   "what": "harbour lighthouse: round bastion base, spiral tower, gallery, beacon crystal in a gold-post lantern, onion cap",
+   "size_m": [
+    15.2,
+    15.2,
+    35.05
+   ],
+   "tris": 1772,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, heroes, harbour",
+    "outline_normals": "centre"
+   },
+   "surfaces": 5,
+   "collision_boxes": 2,
+   "placed": 1,
+   "place": [
+    {
+     "at": [
+      217.7,
+      -5.0,
+      50.02
+     ],
+     "rot_y": 90.0
+    }
+   ],
+   "place_coords": "godot_world (rot_y)"
+  },
+  {
+   "file": "models/bazaar_lane_canopy_12m.glb",
+   "kind": "bazaar",
+   "what": "covered bazaar lane segment 12 m x 6.4 m: posts, beams, sagging striped cloth roof, valance, hanging lanterns",
+   "size_m": [
+    12.1,
+    7.66,
+    4.35
+   ],
+   "tris": 948,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, bazaar",
+    "view_distance": 500
+   },
+   "surfaces": 3,
+   "collision_boxes": 0,
+   "placed": 7
+  },
+  {
+   "file": "models/bazaar_lane_canopy_12m_b.glb",
+   "kind": "bazaar",
+   "what": "covered bazaar lane segment, turquoise/lime cloth",
+   "size_m": [
+    12.1,
+    7.66,
+    4.35
+   ],
+   "tris": 948,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, bazaar",
+    "view_distance": 500
+   },
+   "surfaces": 3,
+   "collision_boxes": 0,
+   "placed": 6
+  },
+  {
+   "file": "models/bazaar_crossing_dome.glb",
+   "kind": "bazaar",
+   "what": "domed crossing pavilion 9 m with four pointed arches, shell dome and a hanging lantern",
+   "size_m": [
+    9.4,
+    9.4,
+    13.72
+   ],
+   "tris": 882,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, bazaar",
+    "view_distance": 700
+   },
+   "surfaces": 3,
+   "collision_boxes": 4,
+   "placed": 4
+  },
+  {
+   "file": "models/bazaar_gate.glb",
+   "kind": "bazaar",
+   "what": "bazaar entrance gate: two pillars with crystal caps, arch band with a blank glowing sign board, banners",
+   "size_m": [
+    10.0,
+    1.84,
+    9.0
+   ],
+   "tris": 520,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, bazaar",
+    "view_distance": 600
+   },
+   "surfaces": 3,
+   "collision_boxes": 2,
+   "placed": 4
+  },
+  {
+   "file": "models/stall_fruit.glb",
+   "kind": "stall",
+   "what": "market stall: glowing fruit in crates and hanging bunches",
+   "size_m": [
+    3.4,
+    3.18,
+    3.07
+   ],
+   "tris": 1188,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, bazaar, stalls",
+    "view_distance": 140
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "placed": 31
+  },
+  {
+   "file": "models/stall_crystals.glb",
+   "kind": "stall",
+   "what": "market stall: tiered shelves of glowing crystals",
+   "size_m": [
+    3.4,
+    3.19,
+    3.07
+   ],
+   "tris": 924,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, bazaar, stalls",
+    "view_distance": 140
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "placed": 31
+  },
+  {
+   "file": "models/stall_jars.glb",
+   "kind": "stall",
+   "what": "market stall: clay and glazed jars and pots",
+   "size_m": [
+    4.52,
+    3.18,
+    3.52
+   ],
+   "tris": 1288,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, bazaar, stalls",
+    "view_distance": 140
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 29
+  },
+  {
+   "file": "models/stall_carpets.glb",
+   "kind": "stall",
+   "what": "market stall: woven carpets hanging on a rail, rolls and stacks",
+   "size_m": [
+    3.89,
+    3.18,
+    3.52
+   ],
+   "tris": 580,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, bazaar, stalls",
+    "view_distance": 140
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 28
+  },
+  {
+   "file": "models/stall_critters.glb",
+   "kind": "stall",
+   "what": "market stall: cages of small glowing alien critters, a winged critter on a perch",
+   "size_m": [
+    4.07,
+    3.18,
+    3.07
+   ],
+   "tris": 1572,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, bazaar, stalls",
+    "view_distance": 140
+   },
+   "surfaces": 4,
+   "collision_boxes": 1,
+   "placed": 28
+  },
+  {
+   "file": "models/stall_spice.glb",
+   "kind": "stall",
+   "what": "market stall: heaps of coloured spice powder, sacks, gold scales",
+   "size_m": [
+    3.4,
+    3.18,
+    3.52
+   ],
+   "tris": 908,
+   "pivot": "base_centre",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, bazaar, stalls",
+    "view_distance": 140
+   },
+   "surfaces": 2,
+   "collision_boxes": 1,
+   "placed": 24
+  },
+  {
+   "file": "models/boat_skiff.glb",
+   "kind": "boat",
+   "what": "fishing skiff 6.6 m: painted bow eyes, one striped fin sail, nets, basket of glowing fish, steering oar",
+   "size_m": [
+    2.02,
+    8.37,
+    6.05
+   ],
+   "tris": 874,
+   "pivot": "waterline",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, boats",
+    "view_distance": 1200,
+    "gi": "off"
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "placed": 5,
+   "notes": "origin at the waterline, hull middle; bow toward Blender -Y = Godot +Z at rot_y 0; place at Godot y = -8"
+  },
+  {
+   "file": "models/boat_skiff_b.glb",
+   "kind": "boat",
+   "what": "fishing skiff 6.6 m, violet hull and saffron/magenta sail",
+   "size_m": [
+    2.02,
+    8.37,
+    6.05
+   ],
+   "tris": 874,
+   "pivot": "waterline",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, boats",
+    "view_distance": 1200,
+    "gi": "off"
+   },
+   "surfaces": 3,
+   "collision_boxes": 1,
+   "placed": 3,
+   "notes": "origin at the waterline, hull middle; bow toward Blender -Y = Godot +Z at rot_y 0; place at Godot y = -8"
+  },
+  {
+   "file": "models/boat_wingsail.glb",
+   "kind": "boat",
+   "what": "river boat 14 m with two ribbed wing sails, bow crystal, stern cabin with a striped roof",
+   "size_m": [
+    9.44,
+    14.25,
+    10.9
+   ],
+   "tris": 1680,
+   "pivot": "waterline",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, boats",
+    "view_distance": 1200,
+    "gi": "off"
+   },
+   "surfaces": 5,
+   "collision_boxes": 1,
+   "placed": 4,
+   "notes": "origin at the waterline, hull middle; bow toward Blender -Y = Godot +Z at rot_y 0; place at Godot y = -8"
+  },
+  {
+   "file": "models/boat_wingsail_b.glb",
+   "kind": "boat",
+   "what": "river boat 14 m, coral hull and turquoise/saffron wings",
+   "size_m": [
+    9.44,
+    14.25,
+    10.9
+   ],
+   "tris": 1680,
+   "pivot": "waterline",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, boats",
+    "view_distance": 1200,
+    "gi": "off"
+   },
+   "surfaces": 5,
+   "collision_boxes": 1,
+   "placed": 4,
+   "notes": "origin at the waterline, hull middle; bow toward Blender -Y = Godot +Z at rot_y 0; place at Godot y = -8"
+  },
+  {
+   "file": "models/boat_ferry.glb",
+   "kind": "boat",
+   "what": "ferry barge 26 m: long striped canopy over benches, lanterns, tall striped fin sail, stern sweep oar, cargo",
+   "size_m": [
+    6.68,
+    31.72,
+    15.8
+   ],
+   "tris": 2662,
+   "pivot": "waterline",
+   "tags": {
+    "look": "toon",
+    "group": "nile_city, boats",
+    "view_distance": 1200,
+    "gi": "off"
+   },
+   "surfaces": 5,
+   "collision_boxes": 2,
+   "placed": 3,
+   "notes": "origin at the waterline, hull middle; bow toward Blender -Y = Godot +Z at rot_y 0; place at Godot y = -8"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/orc/import_colour_patch_v10e.gd" id="1"]
+
+[node name="ColourPatchV10d" type="Node"]
+script = ExtResource("1")

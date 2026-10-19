@@ -1,0 +1,55 @@
+﻿id,name,x,y,z,role,level,kind,region,authority,collision_verified
+R01,First Hearth Country,-1496,-14.33,904,"home, Bartle route, gathering and community","[1, 17]",regional anchor,R01,existing anchor,False
+R02,Lantern Uplands,2920,61.88,2088,"quarry, watchtower rescue and depot reopening","[14, 40]",regional anchor,R02,existing anchor,False
+R03,Confluence,648,5.29,-632,"regional city, guild, witnesses and basin expedition","[40, 45]",regional anchor,R03,existing anchor,False
+R04,Stillwater regional source reference,-3128,-65.56835783516526,2136,Original region survey reference retained as provenance only. Build inhabited Stillwater at P14/P15; this is not the current city pin.,"[45, 51]",regional anchor,R04,existing anchor,False
+R05,World Tree Canopy,-1859.0,293.239990234375,-1220.0,"old city, living canopy and archive","[51, 60]",regional anchor,R05,existing anchor,False
+R06,Foreign Quarter and Cradle,3098.0,82.01346969604492,2220.0,"human civic struggle, wartime ruins and limited Mother contact","[60, 65]",regional anchor,R06,existing anchor,False
+R07,East Range Underways,2200,317.93739318847656,-1368,"mountain capital, engineering archive and deep descent","[65, 70]",regional anchor,R07,existing anchor,False
+R08,Western Dragonite regional source reference,-3096,-31.96,696,"Retained original region landmark, not the current inhabited city pin. P17 and P07 govern the ridge settlement.","[70, 89]",regional anchor,R08,existing anchor,False
+R09,Fire Country,-608.0,476.0843505859375,-3448.0,"orc choices, refuge defense and demon rescue","[71, 96]",regional anchor,R09,existing anchor,False
+R10,Asgard Heights,-2120.0,415.4942932128906,-3460.0,"late city arrival, political authority, storm galleries","[74, 90]",regional anchor,R10,existing anchor,False
+R11,Broken Seal Basin,2930.0,1196.2020969704683,-3180.0,"restraint stations, rehearsals and final battle","[94, 100]",regional anchor,R11,existing anchor,False
+D01,Lantern Quarry,1784,-72.7,1416,Dungeon entrance; interior is a separate authored space with a safe exit.,"[14, 20]",dungeon,R02,designer candidate,False
+D02,Watchtower Lower Halls,2920,60.0,2088,Dungeon entrance; interior is a separate authored space with a safe exit.,"[24, 31]",dungeon,R02,existing anchor,False
+D03,Underford Cistern,1344,-74.1,1456,Dungeon entrance; interior is a separate authored space with a safe exit.,"[32, 40]",dungeon,R02,designer candidate,False
+D04,Steamcut Caverns,1200,50.1,-1550,Dungeon entrance; interior is a separate authored space with a safe exit.,"[42, 45]",dungeon,R07,designer candidate,False
+D05,Drowned Causeway,-3420,-45,1430,Dungeon entrance; interior is a separate authored space with a safe exit.,"[47, 51]",dungeon,R04,Drowned Causeway entrance relocated with the inhabited lake; authored underwater interior depth is unverified,False
+D06,Rootbound Observatory,-2520,367.9,-1510,Dungeon entrance; interior is a separate authored space with a safe exit.,"[54, 59]",dungeon,R05,designer candidate,False
+D07,Foreign Quarter Approach,250,4.3,1654,Dungeon entrance; interior is a separate authored space with a safe exit.,"[61, 65]",dungeon,R01,designer candidate,False
+D08,Brass and Basalt,2200,382.2,-1368,Dungeon entrance; interior is a separate authored space with a safe exit.,"[65, 70]",dungeon,R07,existing anchor,False
+D09,Hoard Below,-3420,75.1,-620,Dungeon entrance; interior is a separate authored space with a safe exit.,"[70, 78]",dungeon,R08,designer candidate,False
+D10,Stormward Galleries,-2270,361.1,-3280,Dungeon entrance; interior is a separate authored space with a safe exit.,"[75, 79]",dungeon,R10,designer candidate,False
+D11,Childrens Forge,3098,106.3,2220,Dungeon entrance; interior is a separate authored space with a safe exit.,"[80, 84]",dungeon,R06,existing anchor,False
+D12,Ashen Spillway,2210,601.0,-2690,Dungeon entrance; interior is a separate authored space with a safe exit.,"[90, 96]",dungeon,R11,designer candidate,False
+W01,Tervuun,376,-34.5,1322,"Optional hunt territory; signs, bypass and retreat space required.","[18, 25]",wilderness boss,R01,designer candidate,False
+W02,Vareshan,2350,86.3,2770,"Optional hunt territory; signs, bypass and retreat space required.","[32, 40]",wilderness boss,R02,designer candidate,False
+W03,Osvarek,1440,62.1,-1830,"Optional hunt territory; signs, bypass and retreat space required.","[44, 50]",wilderness boss,R07,designer candidate,False
+W04,Veshuk,-2740,-25.1,2440,"Optional hunt territory; signs, bypass and retreat space required.","[48, 56]",wilderness boss,R04,designer candidate,False
+W05,Aelkora,-2700,168.6,-850,"Optional hunt territory; signs, bypass and retreat space required.","[56, 64]",wilderness boss,R05,designer candidate,False
+W06,Veyrusk,510,-9.1,1810,"Optional hunt territory; signs, bypass and retreat space required.","[62, 70]",wilderness boss,R01,designer candidate,False
+W07,Druvoth,2640,606.0,-1900,"Optional hunt territory; signs, bypass and retreat space required.","[68, 76]",wilderness boss,R07,designer candidate,False
+W08,Vaelkir,-3370,423.6,-1800,"Optional hunt territory; signs, bypass and retreat space required.","[72, 82]",wilderness boss,R05,designer candidate,False
+W09,Esharuun,-1770,277.6,-2780,"Optional hunt territory; signs, bypass and retreat space required.","[78, 90]",wilderness boss,R10,designer candidate,False
+W10,Zharveth,580,558.7,-3410,"Optional hunt territory; signs, bypass and retreat space required.","[88, 100]",wilderness boss,R09,designer candidate,False
+P01,Old Crown Ford,-1040,-39.2,1260,"First recurring town; Elda, Jory, Ketta, meals, public workshops and homes.","[5, 40]",story service,R01,designer candidate,False
+P02,Hal Landing,460,-18.9,-300,Landing evidence with readable ordinary and surge water marks.,"[40, 45]",story service,R03,designer candidate,False
+P03,Wenna Growing Ground,830,8.4,-820,Curved damage boundary beside healthy plants; no new mutation cure.,"[40, 45]",story service,R03,designer candidate,False
+P04,Sera Lookout,1050,82.3,-1200,Ridge sightline ties witness timing together.,"[40, 45]",story service,R03,designer candidate,False
+P05,Stillwater stilt-town visitor landing,-3160,3,1440,"Air-breather arrival, visitor capsule and public ferry; no compulsory diving skill.","[45, 51]",story service,R04,Superseded surface-landing candidate moved to screenshot-selected lake; water-relative design Y,False
+P06,Elven Public Approach,-1187.2,293.2,-1062.4,Public access only; current tree geometry must determine final door clearance.,"[51, 60]",story service,R05,designer candidate,False
+P07,Dragonite lower refuge terraces,-3580,93.3,-260,Vesk shelters residents before dragon confrontation.,"[70, 89]",story service,R08,User ridge-and-valley homeland revision; dry-ground and safety fit unverified,False
+P08,Ash Refuge,-200,473.8,-3220,"Mazka leads residents; on the current Fire Country approach, not the obsolete orc starting marker.","[71, 94]",story service,R09,designer candidate,False
+P09,Joint Work Camp,2112,470.4,-2518,"Crew staging, rehearsal, supplies and isolated carrier handling.","[94, 100]",story service,R11,designer candidate,False
+P10,Western Fragment Arena,-3430,157.8,-1030,Dragon restraint grounds; prove safe route and no forced flight.,"[84, 89]",story service,R05,designer candidate,False
+P11,Fire Fragment Arena,350,257.8,-3590,Demon restraint ground; local authority and safe evacuation corridor.,"[89, 94]",story service,R09,designer candidate,False
+P12,Seal Carrier Chamber,2700,1040.8,-2990,Nonliving warped carriers isolated from water and ordinary circulation; inside authored worksite.,"[94, 100]",story service,R11,designer candidate,False
+P13,Neravel concealed lake city,-3520,-35,-3320,"Second submerged Fish-folk city in the northern lake selected in the user screenshot, west of Asgard; not on the previous land candidate.","[65, 90]",story service,R10,User screenshot selects the lake; exact depth and internal transform are designer candidates,False
+P14,Stillwater concealed lake city,-3500,-35,1280,First submerged city in the user-selected lake south of the western hold; existing regional source anchor is retained only as provenance.,"[45, 51]",story service,R04,"Screenshot-selected waterbody; design position and water-relative Y, not verified water level or depth",False
+P15,Stillwater stilt town,-3160,3,1440,Visible stilt town and visitor reception above the eastern part of the lake; shore connection requires blockout.,"[45, 51]",story service,R04,"Screenshot-selected waterbody; design position and water-relative Y, not verified water level or depth",False
+P16,Neravel stilt town,-3040,3,-3260,Visible ridge-side stilt settlement and concealed visitor descent into the northern lake city.,"[65, 90]",story service,R10,"Screenshot-selected waterbody; design position and water-relative Y, not verified water level or depth",False
+P17,Dragonite upper ridge homes,-3720,384.8,-1460,"Main Dragonite settlement on the screenshot-selected range, replacing the compact lake-side hold candidate; descend by sheltered public routes to lower refuge terraces.","[70, 89]",story service,R08,User selected the whole mountain range; exact terraces and safe corridors are blockout candidates,False
+D13,Rootshelter Grotto,-1400,,1390,Optional regional dungeon entrance; separate authored interior,"[8, 15]",dungeon,R01,2026-10-18-consolidated-v1,False
+D14,The Countercurrent Vault,640,,-200,Optional regional dungeon entrance; separate authored interior,"[40, 45]",dungeon,R03,2026-10-18-consolidated-v1,False
+D15,Ashbound Foundry,-188,,-3098,Optional regional dungeon entrance; separate authored interior,"[71, 94]",dungeon,R09,2026-10-18-consolidated-v1,False
+D16,The Severed Service Conduit,2840,,2100,Optional regional dungeon entrance; separate authored interior,"[61, 65]",dungeon,R06,2026-10-18-consolidated-v1,False

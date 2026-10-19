@@ -1,0 +1,62 @@
+HUD first slice test, 2026-10-15T03:22:51
+
+PASS  every HUD data file reads
+PASS  HUD spells listed  (8)
+PASS  the game's own abilities read as spells  (28)
+PASS  items and auras listed
+PASS  spell icons load
+PASS  tooltip templates fill from values
+PASS  the HUD Theme is built from the tokens
+PASS  health bars use the tokens' health colour by default
+PASS  one setting swaps the health colour (palette)
+PASS  Layout B has its 11 modules  (11)
+PASS  Layout A has every Layout B part (same parts, same widgets)
+PASS  Layout A adds its extras  (22)
+PASS  Layout B builds every module
+PASS  every Layout B module sits inside 1920x1080
+PASS  player frame top-left  ((24.0, 24.0))
+PASS  minimap top-right  ((1652.0, 20.0))
+PASS  action bar bottom-centre  ((616.0, 978.0))
+PASS  XP bar runs the full width  ((1920.0, 14.0))
+PASS  PROOF: the new data file is picked up by the content list
+PASS  PROOF: it binds to the bar (slot 12)
+PASS  PROOF: the bar button shows it
+PASS  PROOF: the tooltip shows its name, text and cooldown  (Test Spark | 5 ManaSelf / Instant5 s cooldown / A spark made only of data: 7 damage.)
+PASS  PROOF: clicking it casts
+PASS  PROOF: its 5 s cooldown starts  (5.0)
+PASS  PROOF: its button shows the cooldown sweep
+PASS  PROOF: the global cooldown shows on the other buttons
+PASS  PROOF: it can't be cast again while cooling down
+PASS  PROOF: the cooldown ends
+PASS  PROOF: no script mentions the new spell
+PASS  frost_lance (a shipped data file) is named by no HUD code either
+PASS  a cast-time spell starts a cast
+PASS  the cast bar shows while casting
+PASS  can't cast while casting
+PASS  the cast lands and hits the target
+PASS  the hit is written in the combat chat
+PASS  an unknown spell is refused
+PASS  the error line shows why  (Unknown ability)
+PASS  not enough mana is refused
+PASS  the bar tints spells you can't pay for
+PASS  using a potion: count down by one, item cooldown
+PASS  dragging a button carries {type, id, from_bar, from_slot}
+PASS  a button accepts a spell drop
+PASS  dropping swaps the two slots
+PASS  chat keeps the last 500 lines  (500)
+PASS  Edit Mode outlines modules and shows its panel
+PASS  a moved module saves to user://layouts (JSON)  ([224.0, 104.0])
+PASS  a rebuilt HUD comes back where it was moved  ((224.0, 104.0))
+PASS  a broken or unknown saved layout entry is ignored (and a silly size is capped at 200%)
+PASS  reset goes back to the default (the old file is kept aside)  ([24.0, 24.0])
+PASS  switching to Layout A rebuilds with A's modules  (22)
+PASS  the enemy nameplate shows over its screen spot (Layout A)
+PASS  floating combat text uses its pool
+PASS  screenshot Layout B
+PASS  screenshot Layout A
+PASS  screenshot Edit Mode (Layout B)
+PASS  screenshot the gallery
+PASS  screenshot Layout B hurt (void pull and cracks)
+PASS  low health cracks the glass and pulls the void  (crack 0.62 pull 0.97)
+
+RESULT PASS  58 passed, 0 failed, 2.3 s

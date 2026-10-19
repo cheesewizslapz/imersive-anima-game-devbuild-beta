@@ -1,0 +1,3630 @@
+{
+ "generated_by": "hub_stations agent (Claude), Oct 11, 2026",
+ "coordinates": "Blender Z up, metres; hub origin = centre of the interior floor at floor level, door toward -Y. Godot gets Y up (x, z, -y).",
+ "rotation": "rot_z in degrees about the up axis. Every piece is built facing -Y; rot_z 90 makes it face +X, 180 faces +Y, -90 faces -X.",
+ "tags_legend": "look=toon toon shading + ink outline; outline=0 no ink line; shadow=off; gi=off for movers; react+radius adds a walk-in bubble.",
+ "lounge_layout": [
+  {
+   "file": "prop_alien_instrument.glb",
+   "at": [
+    -7.05,
+    12.25,
+    4.0
+   ],
+   "rot_z": -10,
+   "area": "lounge",
+   "note": "on its stand by the couch's right end"
+  },
+  {
+   "file": "prop_beanbag.glb",
+   "at": [
+    -6.45,
+    10.55,
+    4.0
+   ],
+   "rot_z": -70,
+   "area": "lounge",
+   "note": "turned toward the table"
+  },
+  {
+   "file": "prop_blanket.glb",
+   "at": [
+    -9.61,
+    11.95,
+    4.0
+   ],
+   "rot_z": 0,
+   "area": "lounge",
+   "note": "draped over the couch's left arm"
+  },
+  {
+   "file": "prop_bookshelf.glb",
+   "at": [
+    -6.1,
+    12.3,
+    4.0
+   ],
+   "rot_z": 0,
+   "area": "lounge",
+   "note": "back against the wall"
+  },
+  {
+   "file": "prop_cans_bottles.glb",
+   "at": [
+    -7.3,
+    11.05,
+    4.0
+   ],
+   "rot_z": 30,
+   "area": "lounge"
+  },
+  {
+   "file": "prop_couch.glb",
+   "at": [
+    -8.6,
+    11.95,
+    4.0
+   ],
+   "rot_z": 0,
+   "area": "lounge",
+   "note": "back to the loft back wall, facing the room"
+  },
+  {
+   "file": "prop_crate_wood.glb",
+   "at": [
+    -8.6,
+    8.55,
+    4.0
+   ],
+   "rot_z": 4,
+   "area": "lounge",
+   "note": "TV stand facing the couch"
+  },
+  {
+   "file": "prop_cushion_round.glb",
+   "at": [
+    -9.95,
+    9.75,
+    4.015
+   ],
+   "rot_z": 0,
+   "area": "lounge",
+   "note": "on the rug corner, a floor seat"
+  },
+  {
+   "file": "prop_cushion_square.glb",
+   "at": [
+    -8.0,
+    11.78,
+    4.5
+   ],
+   "rot_z": 28,
+   "area": "lounge",
+   "note": "lying on the right seat"
+  },
+  {
+   "file": "prop_cushion_square.glb",
+   "at": [
+    -7.55,
+    10.55,
+    4.015
+   ],
+   "rot_z": -20,
+   "area": "lounge",
+   "note": "tossed on the rug"
+  },
+  {
+   "file": "prop_floor_lamp.glb",
+   "at": [
+    -10.3,
+    12.1,
+    4.0
+   ],
+   "rot_z": 0,
+   "area": "lounge"
+  },
+  {
+   "file": "prop_food_bowls.glb",
+   "at": [
+    -5.45,
+    8.55,
+    4.0
+   ],
+   "rot_z": 15,
+   "area": "lounge"
+  },
+  {
+   "file": "prop_hammock_chair.glb",
+   "at": [
+    -10.9,
+    9.05,
+    4.0
+   ],
+   "rot_z": 117,
+   "area": "lounge",
+   "note": "turned toward the table; keeps the stair landing (x -11, y 6.5..8) clear"
+  },
+  {
+   "file": "prop_low_table.glb",
+   "at": [
+    -8.6,
+    10.25,
+    4.015
+   ],
+   "rot_z": 0,
+   "area": "lounge"
+  },
+  {
+   "file": "prop_mini_fridge.glb",
+   "at": [
+    -11.2,
+    12.15,
+    4.0
+   ],
+   "rot_z": 0,
+   "area": "lounge"
+  },
+  {
+   "file": "prop_pet_bed.glb",
+   "at": [
+    -6.3,
+    9.0,
+    4.0
+   ],
+   "rot_z": 0,
+   "area": "lounge"
+  },
+  {
+   "file": "prop_plant_fleshy.glb",
+   "at": [
+    -11.7,
+    10.45,
+    4.0
+   ],
+   "rot_z": 20,
+   "area": "lounge"
+  },
+  {
+   "file": "prop_plant_glowpods.glb",
+   "at": [
+    -5.15,
+    12.2,
+    4.0
+   ],
+   "rot_z": 0,
+   "area": "lounge"
+  },
+  {
+   "file": "prop_poster_creature.glb",
+   "at": [
+    -8.0,
+    12.98,
+    5.45
+   ],
+   "rot_z": 0,
+   "area": "lounge",
+   "note": "on the back wall above the couch"
+  },
+  {
+   "file": "prop_poster_planet.glb",
+   "at": [
+    -9.4,
+    12.98,
+    5.35
+   ],
+   "rot_z": 0,
+   "area": "lounge",
+   "note": "on the back wall above the couch"
+  },
+  {
+   "file": "prop_retro_tv.glb",
+   "at": [
+    -8.6,
+    8.55,
+    4.7
+   ],
+   "rot_z": 180,
+   "area": "lounge",
+   "note": "on the crate, screen facing the couch"
+  },
+  {
+   "file": "prop_rug.glb",
+   "at": [
+    -8.6,
+    10.2,
+    4.0
+   ],
+   "rot_z": 0,
+   "area": "lounge"
+  },
+  {
+   "file": "prop_speaker_tall.glb",
+   "at": [
+    -9.45,
+    8.5,
+    4.0
+   ],
+   "rot_z": 180,
+   "area": "lounge"
+  },
+  {
+   "file": "prop_speaker_tall.glb",
+   "at": [
+    -7.75,
+    8.5,
+    4.0
+   ],
+   "rot_z": 180,
+   "area": "lounge"
+  },
+  {
+   "file": "prop_trashcan.glb",
+   "at": [
+    -11.05,
+    11.45,
+    4.0
+   ],
+   "rot_z": 15,
+   "area": "lounge"
+  }
+ ],
+ "clutter_spots": [
+  {
+   "file": "prop_barrel.glb",
+   "at": [
+    0.1,
+    12.35,
+    0.0
+   ],
+   "rot_z": 0,
+   "area": "storage"
+  },
+  {
+   "file": "prop_barrel.glb",
+   "at": [
+    0.8,
+    12.25,
+    0.0
+   ],
+   "rot_z": 40,
+   "area": "storage"
+  },
+  {
+   "file": "prop_barrel.glb",
+   "at": [
+    12.3,
+    10.4,
+    0.0
+   ],
+   "rot_z": 0,
+   "area": "workbench"
+  },
+  {
+   "file": "prop_box_closed.glb",
+   "at": [
+    -1.55,
+    12.35,
+    1.4
+   ],
+   "rot_z": 20,
+   "area": "storage",
+   "note": "on the wood crate stack"
+  },
+  {
+   "file": "prop_box_closed.glb",
+   "at": [
+    4.4,
+    11.3,
+    0.0
+   ],
+   "rot_z": -15,
+   "area": "workbench"
+  },
+  {
+   "file": "prop_box_closed.glb",
+   "at": [
+    12.4,
+    8.9,
+    0.7
+   ],
+   "rot_z": 5,
+   "area": "workbench",
+   "note": "on the crate"
+  },
+  {
+   "file": "prop_box_open.glb",
+   "at": [
+    -0.6,
+    11.3,
+    0.0
+   ],
+   "rot_z": 20,
+   "area": "storage"
+  },
+  {
+   "file": "prop_box_open.glb",
+   "at": [
+    -12.85,
+    4.65,
+    0.0
+   ],
+   "rot_z": 80,
+   "area": "left_wall",
+   "note": "past the gear rack's end"
+  },
+  {
+   "file": "prop_cable_spool.glb",
+   "at": [
+    2.0,
+    11.8,
+    0.0
+   ],
+   "rot_z": 80,
+   "area": "storage"
+  },
+  {
+   "file": "prop_cans_bottles.glb",
+   "at": [
+    -2.5,
+    0.9,
+    -0.9
+   ],
+   "rot_z": -40,
+   "area": "pit",
+   "note": "on the pit floor by the console"
+  },
+  {
+   "file": "prop_cans_bottles.glb",
+   "at": [
+    6.4,
+    11.0,
+    0.0
+   ],
+   "rot_z": 0,
+   "area": "workbench"
+  },
+  {
+   "file": "prop_crate_metal.glb",
+   "at": [
+    -3.0,
+    12.15,
+    0.0
+   ],
+   "rot_z": 0,
+   "area": "storage"
+  },
+  {
+   "file": "prop_crate_metal.glb",
+   "at": [
+    -3.0,
+    12.15,
+    0.822
+   ],
+   "rot_z": 7,
+   "area": "storage",
+   "note": "stacked"
+  },
+  {
+   "file": "prop_crate_wood.glb",
+   "at": [
+    -1.6,
+    12.4,
+    0.0
+   ],
+   "rot_z": 12,
+   "area": "storage"
+  },
+  {
+   "file": "prop_crate_wood.glb",
+   "at": [
+    -1.6,
+    12.4,
+    0.7
+   ],
+   "rot_z": -6,
+   "area": "storage",
+   "note": "stacked"
+  },
+  {
+   "file": "prop_crate_wood.glb",
+   "at": [
+    -12.95,
+    -10.85,
+    0.0
+   ],
+   "rot_z": 10,
+   "area": "left_wall",
+   "note": "past the quest board's end"
+  },
+  {
+   "file": "prop_crate_wood.glb",
+   "at": [
+    12.2,
+    9.0,
+    0.0
+   ],
+   "rot_z": -8,
+   "area": "workbench"
+  },
+  {
+   "file": "prop_floor_fan.glb",
+   "at": [
+    10.6,
+    10.5,
+    0.0
+   ],
+   "rot_z": -150,
+   "area": "workbench",
+   "note": "aimed at the bench"
+  },
+  {
+   "file": "prop_pet_bed.glb",
+   "at": [
+    -5.9,
+    0.6,
+    0.0
+   ],
+   "rot_z": 0,
+   "area": "pit",
+   "note": "a second bed by the pit, pets nap near the warm terminal"
+  },
+  {
+   "file": "prop_plant_fleshy.glb",
+   "at": [
+    -5.6,
+    -6.0,
+    0.0
+   ],
+   "rot_z": 0,
+   "area": "pit",
+   "note": "outside the pit lip, toward the door"
+  },
+  {
+   "file": "prop_plant_glowpods.glb",
+   "at": [
+    -6.2,
+    -12.2,
+    0.0
+   ],
+   "rot_z": 30,
+   "area": "door",
+   "note": "inside the front wall, left of the door"
+  },
+  {
+   "file": "prop_plant_tentacle.glb",
+   "at": [
+    -5.7,
+    3.0,
+    0.0
+   ],
+   "rot_z": 0,
+   "area": "pit",
+   "note": "outside the pit lip"
+  },
+  {
+   "file": "prop_plant_tentacle.glb",
+   "at": [
+    -13.0,
+    5.65,
+    0.0
+   ],
+   "rot_z": 0,
+   "area": "left_wall",
+   "note": "beside the gear rack"
+  },
+  {
+   "file": "prop_poster_shapes.glb",
+   "at": [
+    -0.4,
+    12.98,
+    1.35
+   ],
+   "rot_z": 0,
+   "area": "storage",
+   "note": "on the back wall under the loft"
+  },
+  {
+   "file": "prop_stool.glb",
+   "at": [
+    1.9,
+    0.3,
+    -0.9
+   ],
+   "rot_z": 30,
+   "area": "pit",
+   "note": "pit floor, at the console"
+  },
+  {
+   "file": "prop_stool.glb",
+   "at": [
+    -1.9,
+    -2.6,
+    -0.9
+   ],
+   "rot_z": -20,
+   "area": "pit",
+   "note": "pit floor, at the console"
+  },
+  {
+   "file": "prop_toolbox.glb",
+   "at": [
+    -3.0,
+    12.1,
+    1.644
+   ],
+   "rot_z": -12,
+   "area": "storage",
+   "note": "on the crate stack"
+  },
+  {
+   "file": "prop_toolbox.glb",
+   "at": [
+    4.6,
+    10.6,
+    0.0
+   ],
+   "rot_z": 20,
+   "area": "workbench"
+  }
+ ],
+ "items": [
+  {
+   "file": "gazebo_holotable.glb",
+   "kind": "station",
+   "what": "Big tiki gazebo with the holo projector (v2, Oct 12): octagonal plank deck 13 m across on stone footings, a wide 3-step front stair and a small back stair, eight carved tiki posts (two faces each, glowing eyes), rope rails, benches on the three back sides, a woven ring rug, a two-tier thatched roof (eaves 4.5 m) with fringes, ridge caps and an open lantern cupola with a glowing crystal orb, 20 hanging lanterns, pennant garlands, two woven banners, wind chimes, bead strings, planters with alien flowers and two crystal braziers at the front stair; no table (round 2): a low carved floor projector at the deck centre (2.8 m across, 0.12 m high, walk-over sloped rim, glowing crystal lens ring flush in the middle, a soft light cone); the stand-in hologram map (holotable_map, origin on holo_anchor) and the small hologram globe (holotable_globe) float over it; the empty holo_anchor sits 1.0 m over the lens.",
+   "size_m": [
+    14.889,
+    15.815,
+    10.7
+   ],
+   "bounds_min": [
+    -7.446,
+    -8.26,
+    -0.35
+   ],
+   "bounds_max": [
+    7.443,
+    7.555,
+    10.35
+   ],
+   "tris": 67531,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "gazebo_body",
+     "tags": {
+      "look": "toon",
+      "react": "holotable",
+      "radius": 3.2,
+      "group": "stations"
+     }
+    },
+    {
+     "name": "gazebo_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "gazebo_thatch",
+     "tags": {
+      "look": "toon"
+     }
+    },
+    {
+     "name": "gazebo_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "holotable_map",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "gi": "off",
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "holotable_globe",
+     "tags": {
+      "outline": 0,
+      "gi": "off",
+      "shadow": "off",
+      "group": "spin"
+     }
+    },
+    {
+     "name": "holo_anchor",
+     "tags": {
+      "what": "1.0 m over the floor projector's lens: mount point for the holo map"
+     }
+    }
+   ],
+   "notes": "Front stair faces -Y; placed at Godot (-16, 0, 38), rot_y 126.87 so it faces the clearing centre. Deck top 0.54 m, projector top (lens) 0.66 m, holo_anchor 1.66 m, nothing lower than 5.6 m over the deck within 3.5 m of the centre, cupola orb 8.75 m, thatch peak 9.65 m. gazebo_body is the walk collision (deck, stairs, posts, rails, benches, projector); the roof and the holograms have none. Source: build/wk_gazebo/src/build_gazebo_v2.py.",
+   "place": [
+    {
+     "at": [
+      -16.0,
+      -38.0,
+      0.0
+     ],
+     "rot_z": 126.87
+    }
+   ]
+  },
+  {
+   "file": "prop_alien_instrument.glb",
+   "kind": "prop",
+   "what": "Odd alien string instrument on a little stand: a gourd body with three sound holes, two curling necks, five softly glowing violet strings and glowing fret dots.",
+   "size_m": [
+    0.59,
+    0.35,
+    1.289
+   ],
+   "bounds_min": [
+    -0.295,
+    -0.175,
+    -0.0
+   ],
+   "bounds_max": [
+    0.295,
+    0.175,
+    1.289
+   ],
+   "tris": 2436,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_alien_instrument_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_alien_instrument_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "prop_alien_instrument_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    }
+   ],
+   "notes": "About 1.3 m tall.",
+   "place": [
+    {
+     "at": [
+      -7.05,
+      12.25,
+      4.0
+     ],
+     "rot_z": -10,
+     "area": "lounge",
+     "note": "on its stand by the couch's right end"
+    }
+   ]
+  },
+  {
+   "file": "prop_barrel.glb",
+   "kind": "prop",
+   "what": "Metal drum: rust-orange paint with a teal band, two rolling hoops, lid with bung caps, a few drips.",
+   "size_m": [
+    0.642,
+    0.642,
+    0.923
+   ],
+   "bounds_min": [
+    -0.321,
+    -0.321,
+    0.0
+   ],
+   "bounds_max": [
+    0.321,
+    0.321,
+    0.923
+   ],
+   "tris": 1080,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_barrel_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_barrel_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "0.6 m across, 0.9 m tall.",
+   "place": [
+    {
+     "at": [
+      0.1,
+      12.35,
+      0.0
+     ],
+     "rot_z": 0,
+     "area": "storage"
+    },
+    {
+     "at": [
+      0.8,
+      12.25,
+      0.0
+     ],
+     "rot_z": 40,
+     "area": "storage"
+    },
+    {
+     "at": [
+      12.3,
+      10.4,
+      0.0
+     ],
+     "rot_z": 0,
+     "area": "workbench"
+    }
+   ]
+  },
+  {
+   "file": "prop_beanbag.glb",
+   "kind": "prop",
+   "what": "Slouchy beanbag with a sat-in dent, seam rings and a little fabric tag.",
+   "size_m": [
+    1.013,
+    1.023,
+    0.644
+   ],
+   "bounds_min": [
+    -0.507,
+    -0.512,
+    0.0
+   ],
+   "bounds_max": [
+    0.507,
+    0.512,
+    0.644
+   ],
+   "tris": 2316,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_beanbag_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_beanbag_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "",
+   "place": [
+    {
+     "at": [
+      -6.45,
+      10.55,
+      4.0
+     ],
+     "rot_z": -70,
+     "area": "lounge",
+     "note": "turned toward the table"
+    }
+   ]
+  },
+  {
+   "file": "prop_blanket.glb",
+   "kind": "prop",
+   "what": "Striped throw blanket draped over a couch arm (teal, cream and mustard stripes, wavy folds).",
+   "size_m": [
+    0.816,
+    0.95,
+    0.772
+   ],
+   "bounds_min": [
+    -0.258,
+    -0.474,
+    0.09
+   ],
+   "bounds_max": [
+    0.558,
+    0.475,
+    0.862
+   ],
+   "tris": 1592,
+   "pivot": "couch_arm_floor",
+   "objects": [
+    {
+     "name": "prop_blanket_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_blanket_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "Pivot = floor point under the arm crest: place it at the couch's left-arm spot (couch local (-1.02, 0.02, 0)) with the couch's rotation.",
+   "place": [
+    {
+     "at": [
+      -9.61,
+      11.95,
+      4.0
+     ],
+     "rot_z": 0,
+     "area": "lounge",
+     "note": "draped over the couch's left arm"
+    }
+   ]
+  },
+  {
+   "file": "prop_bookshelf.glb",
+   "kind": "prop",
+   "what": "Wooden bookshelf with mixed books (some leaning, a lying stack), a little radio, a desk globe, a glowing specimen jar, a toy robot figure and a mini plant.",
+   "size_m": [
+    1.14,
+    0.4,
+    1.995
+   ],
+   "bounds_min": [
+    -0.57,
+    -0.2,
+    0.0
+   ],
+   "bounds_max": [
+    0.57,
+    0.2,
+    1.995
+   ],
+   "tris": 3930,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_bookshelf_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_bookshelf_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "prop_bookshelf_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    }
+   ],
+   "notes": "1.1 m wide, 1.8 m tall, against a wall (back +Y).",
+   "place": [
+    {
+     "at": [
+      -6.1,
+      12.3,
+      4.0
+     ],
+     "rot_z": 0,
+     "area": "lounge",
+     "note": "back against the wall"
+    }
+   ]
+  },
+  {
+   "file": "prop_box_closed.glb",
+   "kind": "prop",
+   "what": "Small taped cardboard-style box (tan) with fold lines.",
+   "size_m": [
+    0.462,
+    0.36,
+    0.308
+   ],
+   "bounds_min": [
+    -0.231,
+    -0.18,
+    0.0
+   ],
+   "bounds_max": [
+    0.231,
+    0.18,
+    0.308
+   ],
+   "tris": 296,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_box_closed_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_box_closed_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "0.45 x 0.35 x 0.3 m.",
+   "place": [
+    {
+     "at": [
+      -1.55,
+      12.35,
+      1.4
+     ],
+     "rot_z": 20,
+     "area": "storage",
+     "note": "on the wood crate stack"
+    },
+    {
+     "at": [
+      4.4,
+      11.3,
+      0.0
+     ],
+     "rot_z": -15,
+     "area": "workbench"
+    },
+    {
+     "at": [
+      12.4,
+      8.9,
+      0.7
+     ],
+     "rot_z": 5,
+     "area": "workbench",
+     "note": "on the crate"
+    }
+   ]
+  },
+  {
+   "file": "prop_box_open.glb",
+   "kind": "prop",
+   "what": "Open box with flaps up, overflowing with a cable coil, crumpled papers, a gadget and a plush toy ear poking out.",
+   "size_m": [
+    0.724,
+    0.593,
+    0.462
+   ],
+   "bounds_min": [
+    -0.362,
+    -0.296,
+    0.0
+   ],
+   "bounds_max": [
+    0.362,
+    0.296,
+    0.462
+   ],
+   "tris": 856,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_box_open_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_box_open_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    }
+   ],
+   "notes": "0.5 x 0.4 x 0.35 m.",
+   "place": [
+    {
+     "at": [
+      -0.6,
+      11.3,
+      0.0
+     ],
+     "rot_z": 20,
+     "area": "storage"
+    },
+    {
+     "at": [
+      -12.85,
+      4.65,
+      0.0
+     ],
+     "rot_z": 80,
+     "area": "left_wall",
+     "note": "past the gear rack's end"
+    }
+   ]
+  },
+  {
+   "file": "prop_cable_spool.glb",
+   "kind": "prop",
+   "what": "Wooden cable drum on its side, wound with thick red-orange cable, a loose end trailing on the floor.",
+   "size_m": [
+    1.162,
+    1.084,
+    0.906
+   ],
+   "bounds_min": [
+    -0.581,
+    -0.542,
+    0.0
+   ],
+   "bounds_max": [
+    0.581,
+    0.542,
+    0.906
+   ],
+   "tris": 1528,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_cable_spool_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_cable_spool_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "0.9 m across.",
+   "place": [
+    {
+     "at": [
+      2.0,
+      11.8,
+      0.0
+     ],
+     "rot_z": 80,
+     "area": "storage"
+    }
+   ]
+  },
+  {
+   "file": "prop_cans_bottles.glb",
+   "kind": "prop",
+   "what": "Clutter cluster: three unlabelled cans (one crushed), two bottles (one tipped over) and a bottle cap.",
+   "size_m": [
+    0.408,
+    0.329,
+    0.303
+   ],
+   "bounds_min": [
+    -0.204,
+    -0.165,
+    0.0
+   ],
+   "bounds_max": [
+    0.204,
+    0.164,
+    0.303
+   ],
+   "tris": 892,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_cans_bottles_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    }
+   ],
+   "notes": "About 0.5 x 0.4 m.",
+   "place": [
+    {
+     "at": [
+      -7.3,
+      11.05,
+      4.0
+     ],
+     "rot_z": 30,
+     "area": "lounge"
+    },
+    {
+     "at": [
+      -2.5,
+      0.9,
+      -0.9
+     ],
+     "rot_z": -40,
+     "area": "pit",
+     "note": "on the pit floor by the console"
+    },
+    {
+     "at": [
+      6.4,
+      11.0,
+      0.0
+     ],
+     "rot_z": 0,
+     "area": "workbench"
+    }
+   ]
+  },
+  {
+   "file": "prop_couch.glb",
+   "kind": "prop",
+   "what": "Big comfy worn couch: rolled arms, three sagging seat cushions (one replaced in a lighter red), tufted back cushions, a stitched mustard patch and a small tear with stuffing, turned wooden feet.",
+   "size_m": [
+    2.38,
+    0.996,
+    1.05
+   ],
+   "bounds_min": [
+    -1.19,
+    -0.498,
+    0.0
+   ],
+   "bounds_max": [
+    1.19,
+    0.498,
+    1.05
+   ],
+   "tris": 3476,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_couch_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_couch_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "2.3 m long. Left arm crest at local (-1.02, 0.02, 0.68) for the blanket.",
+   "place": [
+    {
+     "at": [
+      -8.6,
+      11.95,
+      4.0
+     ],
+     "rot_z": 0,
+     "area": "lounge",
+     "note": "back to the loft back wall, facing the room"
+    }
+   ]
+  },
+  {
+   "file": "prop_crate_metal.glb",
+   "kind": "prop",
+   "what": "Large metal supply crate: worn teal-grey with rust-orange corner guards, ribbed edges, side handles, amber latches, vents and a painted teal triangle symbol (no text).",
+   "size_m": [
+    1.256,
+    0.855,
+    0.822
+   ],
+   "bounds_min": [
+    -0.628,
+    -0.428,
+    0.0
+   ],
+   "bounds_max": [
+    0.628,
+    0.428,
+    0.822
+   ],
+   "tris": 884,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_crate_metal_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_crate_metal_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "1.2 x 0.8 x 0.8 m; stackable.",
+   "place": [
+    {
+     "at": [
+      -3.0,
+      12.15,
+      0.0
+     ],
+     "rot_z": 0,
+     "area": "storage"
+    },
+    {
+     "at": [
+      -3.0,
+      12.15,
+      0.822
+     ],
+     "rot_z": 7,
+     "area": "storage",
+     "note": "stacked"
+    }
+   ]
+  },
+  {
+   "file": "prop_crate_wood.glb",
+   "kind": "prop",
+   "what": "Wooden crate with frame boards, diagonal braces and nail heads.",
+   "size_m": [
+    0.715,
+    0.715,
+    0.7
+   ],
+   "bounds_min": [
+    -0.357,
+    -0.357,
+    0.0
+   ],
+   "bounds_max": [
+    0.357,
+    0.357,
+    0.7
+   ],
+   "tris": 676,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_crate_wood_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_crate_wood_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "0.7 m cube.",
+   "place": [
+    {
+     "at": [
+      -8.6,
+      8.55,
+      4.0
+     ],
+     "rot_z": 4,
+     "area": "lounge",
+     "note": "TV stand facing the couch"
+    },
+    {
+     "at": [
+      -1.6,
+      12.4,
+      0.0
+     ],
+     "rot_z": 12,
+     "area": "storage"
+    },
+    {
+     "at": [
+      -1.6,
+      12.4,
+      0.7
+     ],
+     "rot_z": -6,
+     "area": "storage",
+     "note": "stacked"
+    },
+    {
+     "at": [
+      -12.95,
+      -10.85,
+      0.0
+     ],
+     "rot_z": 10,
+     "area": "left_wall",
+     "note": "past the quest board's end"
+    },
+    {
+     "at": [
+      12.2,
+      9.0,
+      0.0
+     ],
+     "rot_z": -8,
+     "area": "workbench"
+    }
+   ]
+  },
+  {
+   "file": "prop_cushion_round.glb",
+   "kind": "prop",
+   "what": "Round teal cushion with mustard piping and a pleated centre button.",
+   "size_m": [
+    0.434,
+    0.434,
+    0.211
+   ],
+   "bounds_min": [
+    -0.217,
+    -0.217,
+    0.0
+   ],
+   "bounds_max": [
+    0.217,
+    0.217,
+    0.212
+   ],
+   "tris": 700,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_cushion_round_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_cushion_round_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "0.42 m across.",
+   "place": [
+    {
+     "at": [
+      -9.95,
+      9.75,
+      4.015
+     ],
+     "rot_z": 0,
+     "area": "lounge",
+     "note": "on the rug corner, a floor seat"
+    }
+   ]
+  },
+  {
+   "file": "prop_cushion_square.glb",
+   "kind": "prop",
+   "what": "Square throw cushion, deep blue with a centre button and corner tufts.",
+   "size_m": [
+    0.459,
+    0.459,
+    0.258
+   ],
+   "bounds_min": [
+    -0.23,
+    -0.23,
+    0.0
+   ],
+   "bounds_max": [
+    0.23,
+    0.23,
+    0.258
+   ],
+   "tris": 812,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_cushion_square_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_cushion_square_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "0.46 x 0.46 x 0.16 m; scatter on the couch and floor.",
+   "place": [
+    {
+     "at": [
+      -8.0,
+      11.78,
+      4.5
+     ],
+     "rot_z": 28,
+     "area": "lounge",
+     "note": "lying on the right seat"
+    },
+    {
+     "at": [
+      -7.55,
+      10.55,
+      4.015
+     ],
+     "rot_z": -20,
+     "area": "lounge",
+     "note": "tossed on the rug"
+    }
+   ]
+  },
+  {
+   "file": "prop_floor_fan.glb",
+   "kind": "prop",
+   "what": "Standing floor fan: round base, telescopic pole, motor housing, cage and three blades (blades separate so Godot can spin them).",
+   "size_m": [
+    0.62,
+    0.46,
+    1.31
+   ],
+   "bounds_min": [
+    -0.31,
+    -0.23,
+    0.0
+   ],
+   "bounds_max": [
+    0.31,
+    0.23,
+    1.31
+   ],
+   "tris": 1736,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_floor_fan_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_floor_fan_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "fan_blades",
+     "tags": {
+      "look": "toon",
+      "outline": 1.5,
+      "gi": "off",
+      "group": "spin"
+     }
+    }
+   ],
+   "notes": "1.25 m tall. fan_blades origin = blade hub; spin about local Y (the fan faces -Y).",
+   "place": [
+    {
+     "at": [
+      10.6,
+      10.5,
+      0.0
+     ],
+     "rot_z": -150,
+     "area": "workbench",
+     "note": "aimed at the bench"
+    }
+   ]
+  },
+  {
+   "file": "prop_floor_lamp.glb",
+   "kind": "prop",
+   "what": "Tripod wooden floor lamp with a warm glowing fabric drum shade and a pull cord.",
+   "size_m": [
+    0.614,
+    0.602,
+    1.619
+   ],
+   "bounds_min": [
+    -0.307,
+    -0.301,
+    0.0
+   ],
+   "bounds_max": [
+    0.307,
+    0.301,
+    1.619
+   ],
+   "tris": 880,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_floor_lamp_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_floor_lamp_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "prop_floor_lamp_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "1.65 m tall. Shade glows (emit), no outline on the glow part.",
+   "place": [
+    {
+     "at": [
+      -10.3,
+      12.1,
+      4.0
+     ],
+     "rot_z": 0,
+     "area": "lounge"
+    }
+   ]
+  },
+  {
+   "file": "prop_food_bowls.glb",
+   "kind": "prop",
+   "what": "Two pet bowls on a rubber mat: one heaped with kibble, one with water; a fish-bone-shaped treat beside them.",
+   "size_m": [
+    0.6,
+    0.35,
+    0.107
+   ],
+   "bounds_min": [
+    -0.3,
+    -0.175,
+    -0.0
+   ],
+   "bounds_max": [
+    0.3,
+    0.175,
+    0.107
+   ],
+   "tris": 664,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_food_bowls_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_food_bowls_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "0.6 x 0.35 m.",
+   "place": [
+    {
+     "at": [
+      -5.45,
+      8.55,
+      4.0
+     ],
+     "rot_z": 15,
+     "area": "lounge"
+    }
+   ]
+  },
+  {
+   "file": "prop_hammock_chair.glb",
+   "kind": "prop",
+   "what": "Hanging egg chair on an arched stand: woven rattan shell with weave rings, a teal cushion and a little pillow, rope hanger.",
+   "size_m": [
+    0.99,
+    1.231,
+    2.054
+   ],
+   "bounds_min": [
+    -0.495,
+    -0.615,
+    0.0
+   ],
+   "bounds_max": [
+    0.495,
+    0.616,
+    2.054
+   ],
+   "tris": 3308,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_hammock_chair_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    }
+   ],
+   "notes": "About 2.0 m tall; footprint 1.2 x 1.2 m.",
+   "place": [
+    {
+     "at": [
+      -10.9,
+      9.05,
+      4.0
+     ],
+     "rot_z": 117,
+     "area": "lounge",
+     "note": "turned toward the table; keeps the stair landing (x -11, y 6.5..8) clear"
+    }
+   ]
+  },
+  {
+   "file": "prop_low_table.glb",
+   "kind": "prop",
+   "what": "Low wooden coffee table with snacks: bowl of alien fruit with glowing spots, two mugs, an unlabelled snack bag, a plate of bites, a holo-tablet, a can, magazines and a game pad on the lower shelf.",
+   "size_m": [
+    1.25,
+    0.65,
+    0.63
+   ],
+   "bounds_min": [
+    -0.625,
+    -0.325,
+    0.0
+   ],
+   "bounds_max": [
+    0.625,
+    0.325,
+    0.63
+   ],
+   "tris": 2364,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_low_table_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_low_table_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "prop_low_table_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "",
+   "place": [
+    {
+     "at": [
+      -8.6,
+      10.25,
+      4.015
+     ],
+     "rot_z": 0,
+     "area": "lounge"
+    }
+   ]
+  },
+  {
+   "file": "prop_mini_fridge.glb",
+   "kind": "prop",
+   "what": "Retro mini fridge (teal, rounded), chrome handle, glowing status light, colourful shape stickers and magnets, a top grille with a can and a little jar on it.",
+   "size_m": [
+    0.56,
+    0.605,
+    1.018
+   ],
+   "bounds_min": [
+    -0.28,
+    -0.303,
+    -0.0
+   ],
+   "bounds_max": [
+    0.28,
+    0.303,
+    1.018
+   ],
+   "tris": 980,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_mini_fridge_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_mini_fridge_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "prop_mini_fridge_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    }
+   ],
+   "notes": "",
+   "place": [
+    {
+     "at": [
+      -11.2,
+      12.15,
+      4.0
+     ],
+     "rot_z": 0,
+     "area": "lounge"
+    }
+   ]
+  },
+  {
+   "file": "prop_pet_bed.glb",
+   "kind": "prop",
+   "what": "Round pet bed: plum bolster rim, cream cushion with a paw-print patch, and a chew toy.",
+   "size_m": [
+    0.92,
+    0.92,
+    0.199
+   ],
+   "bounds_min": [
+    -0.46,
+    -0.46,
+    0.0
+   ],
+   "bounds_max": [
+    0.46,
+    0.46,
+    0.199
+   ],
+   "tris": 1236,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_pet_bed_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_pet_bed_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "0.9 m across.",
+   "place": [
+    {
+     "at": [
+      -6.3,
+      9.0,
+      4.0
+     ],
+     "rot_z": 0,
+     "area": "lounge"
+    },
+    {
+     "at": [
+      -5.9,
+      0.6,
+      0.0
+     ],
+     "rot_z": 0,
+     "area": "pit",
+     "note": "a second bed by the pit, pets nap near the warm terminal"
+    }
+   ]
+  },
+  {
+   "file": "prop_plant_fleshy.glb",
+   "kind": "prop",
+   "what": "Alien plant in a terracotta pot: broad fleshy teal leaves with magenta midribs and lime spots.",
+   "size_m": [
+    1.304,
+    1.536,
+    0.931
+   ],
+   "bounds_min": [
+    -0.652,
+    -0.768,
+    0.0
+   ],
+   "bounds_max": [
+    0.652,
+    0.768,
+    0.931
+   ],
+   "tris": 2528,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_plant_fleshy_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_plant_fleshy_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "About 1.1 m tall.",
+   "place": [
+    {
+     "at": [
+      -11.7,
+      10.45,
+      4.0
+     ],
+     "rot_z": 20,
+     "area": "lounge"
+    },
+    {
+     "at": [
+      -5.6,
+      -6.0,
+      0.0
+     ],
+     "rot_z": 0,
+     "area": "pit",
+     "note": "outside the pit lip, toward the door"
+    }
+   ]
+  },
+  {
+   "file": "prop_plant_glowpods.glb",
+   "kind": "prop",
+   "what": "Alien plant in a metal pot: curling stalks ending in glowing violet pods, coiled tendrils and small leaves.",
+   "size_m": [
+    0.693,
+    0.611,
+    1.174
+   ],
+   "bounds_min": [
+    -0.347,
+    -0.305,
+    0.0
+   ],
+   "bounds_max": [
+    0.346,
+    0.305,
+    1.174
+   ],
+   "tris": 3332,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_plant_glowpods_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_plant_glowpods_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "prop_plant_glowpods_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "About 1.0 m tall; pods glow.",
+   "place": [
+    {
+     "at": [
+      -5.15,
+      12.2,
+      4.0
+     ],
+     "rot_z": 0,
+     "area": "lounge"
+    },
+    {
+     "at": [
+      -6.2,
+      -12.2,
+      0.0
+     ],
+     "rot_z": 30,
+     "area": "door",
+     "note": "inside the front wall, left of the door"
+    }
+   ]
+  },
+  {
+   "file": "prop_plant_tentacle.glb",
+   "kind": "prop",
+   "what": "Alien plant in a wooden crate planter: coral tentacle stalks with lime tips and suction dots, and two eyeball fruits.",
+   "size_m": [
+    0.552,
+    0.555,
+    0.948
+   ],
+   "bounds_min": [
+    -0.276,
+    -0.278,
+    0.0
+   ],
+   "bounds_max": [
+    0.276,
+    0.278,
+    0.948
+   ],
+   "tris": 1956,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_plant_tentacle_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_plant_tentacle_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "About 0.9 m tall.",
+   "place": [
+    {
+     "at": [
+      -5.7,
+      3.0,
+      0.0
+     ],
+     "rot_z": 0,
+     "area": "pit",
+     "note": "outside the pit lip"
+    },
+    {
+     "at": [
+      -13.0,
+      5.65,
+      0.0
+     ],
+     "rot_z": 0,
+     "area": "left_wall",
+     "note": "beside the gear rack"
+    }
+   ]
+  },
+  {
+   "file": "prop_poster_creature.glb",
+   "kind": "prop",
+   "what": "Framed poster: an alien long-necked bird silhouette over layered teal-violet mountains with a big sun (no text).",
+   "size_m": [
+    0.9,
+    0.04,
+    0.65
+   ],
+   "bounds_min": [
+    -0.45,
+    -0.02,
+    0.0
+   ],
+   "bounds_max": [
+    0.45,
+    0.02,
+    0.65
+   ],
+   "tris": 536,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_poster_creature_frame",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_poster_creature_art",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "Wall hanging, pivot bottom centre.",
+   "place": [
+    {
+     "at": [
+      -8.0,
+      12.98,
+      5.45
+     ],
+     "rot_z": 0,
+     "area": "lounge",
+     "note": "on the back wall above the couch"
+    }
+   ]
+  },
+  {
+   "file": "prop_poster_planet.glb",
+   "kind": "prop",
+   "what": "Framed poster: a coral ringed planet with moons on a starry navy sky (abstract, no text).",
+   "size_m": [
+    0.65,
+    0.04,
+    0.9
+   ],
+   "bounds_min": [
+    -0.325,
+    -0.02,
+    0.0
+   ],
+   "bounds_max": [
+    0.325,
+    0.02,
+    0.9
+   ],
+   "tris": 1016,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_poster_planet_frame",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_poster_planet_art",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "Wall hanging: pivot at the bottom centre of the frame, faces -Y. Hang bottom edge ~1.3 m up.",
+   "place": [
+    {
+     "at": [
+      -9.4,
+      12.98,
+      5.35
+     ],
+     "rot_z": 0,
+     "area": "lounge",
+     "note": "on the back wall above the couch"
+    }
+   ]
+  },
+  {
+   "file": "prop_poster_shapes.glb",
+   "kind": "prop",
+   "what": "Framed poster: overlapping bold geometric shapes (teal circle, rust triangle, mustard bar, violet square) on cream.",
+   "size_m": [
+    0.65,
+    0.04,
+    0.9
+   ],
+   "bounds_min": [
+    -0.325,
+    -0.02,
+    0.0
+   ],
+   "bounds_max": [
+    0.325,
+    0.02,
+    0.9
+   ],
+   "tris": 368,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_poster_shapes_frame",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_poster_shapes_art",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "Wall hanging, pivot bottom centre.",
+   "place": [
+    {
+     "at": [
+      -0.4,
+      12.98,
+      1.35
+     ],
+     "rot_z": 0,
+     "area": "storage",
+     "note": "on the back wall under the loft"
+    }
+   ]
+  },
+  {
+   "file": "prop_retro_tv.glb",
+   "kind": "prop",
+   "what": "Retro TV (Kenney furniture kit, recoloured to our wood and teal-grey) with a custom glowing screen showing a flat little landscape, rabbit-ear antenna, and a small game box plugged in beside it.",
+   "size_m": [
+    0.866,
+    0.497,
+    0.796
+   ],
+   "bounds_min": [
+    -0.433,
+    -0.249,
+    0.0
+   ],
+   "bounds_max": [
+    0.433,
+    0.248,
+    0.796
+   ],
+   "tris": 676,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_retro_tv_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_retro_tv_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "prop_retro_tv_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "About 0.75 m wide incl. the game box. Put it on a crate or the low shelf.",
+   "place": [
+    {
+     "at": [
+      -8.6,
+      8.55,
+      4.7
+     ],
+     "rot_z": 180,
+     "area": "lounge",
+     "note": "on the crate, screen facing the couch"
+    }
+   ]
+  },
+  {
+   "file": "prop_rug.glb",
+   "kind": "prop",
+   "what": "Patterned rug 3 x 2 m: red field, blue border bands, cream diamond medallion with teal centre, mustard star motifs, cream fringe; one corner flipped up.",
+   "size_m": [
+    3.2,
+    2.001,
+    0.098
+   ],
+   "bounds_min": [
+    -1.6,
+    -1.001,
+    0.0
+   ],
+   "bounds_max": [
+    1.6,
+    1.0,
+    0.098
+   ],
+   "tris": 904,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_rug_body",
+     "tags": {
+      "look": "toon",
+      "outline": 2,
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_rug_pattern",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "prop_rug_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "Lies flat (2 cm). Ink outline thin (2).",
+   "place": [
+    {
+     "at": [
+      -8.6,
+      10.2,
+      4.0
+     ],
+     "rot_z": 0,
+     "area": "lounge"
+    }
+   ]
+  },
+  {
+   "file": "prop_speaker_tall.glb",
+   "kind": "prop",
+   "what": "Tall floor speaker (Kenney furniture kit, recoloured dark wood and gunmetal) with custom glowing teal rings on the drivers.",
+   "size_m": [
+    0.229,
+    0.243,
+    0.986
+   ],
+   "bounds_min": [
+    -0.115,
+    -0.122,
+    0.0
+   ],
+   "bounds_max": [
+    0.115,
+    0.122,
+    0.986
+   ],
+   "tris": 672,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_speaker_tall_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_speaker_tall_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    }
+   ],
+   "notes": "About 1.0 m tall.",
+   "place": [
+    {
+     "at": [
+      -9.45,
+      8.5,
+      4.0
+     ],
+     "rot_z": 180,
+     "area": "lounge"
+    },
+    {
+     "at": [
+      -7.75,
+      8.5,
+      4.0
+     ],
+     "rot_z": 180,
+     "area": "lounge"
+    }
+   ]
+  },
+  {
+   "file": "prop_stool.glb",
+   "kind": "prop",
+   "what": "Round shop stool: red seat, three splayed legs, foot ring.",
+   "size_m": [
+    0.44,
+    0.45,
+    0.7
+   ],
+   "bounds_min": [
+    -0.22,
+    -0.225,
+    0.0
+   ],
+   "bounds_max": [
+    0.22,
+    0.225,
+    0.7
+   ],
+   "tris": 536,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_stool_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    }
+   ],
+   "notes": "0.7 m tall; for the pit console and the workbench.",
+   "place": [
+    {
+     "at": [
+      1.9,
+      0.3,
+      -0.9
+     ],
+     "rot_z": 30,
+     "area": "pit",
+     "note": "pit floor, at the console"
+    },
+    {
+     "at": [
+      -1.9,
+      -2.6,
+      -0.9
+     ],
+     "rot_z": -20,
+     "area": "pit",
+     "note": "pit floor, at the console"
+    }
+   ]
+  },
+  {
+   "file": "prop_toolbox.glb",
+   "kind": "prop",
+   "what": "Red metal toolbox with a top handle, two latches and a cantilever seam.",
+   "size_m": [
+    0.62,
+    0.32,
+    0.46
+   ],
+   "bounds_min": [
+    -0.31,
+    -0.16,
+    0.0
+   ],
+   "bounds_max": [
+    0.31,
+    0.16,
+    0.46
+   ],
+   "tris": 316,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_toolbox_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    },
+    {
+     "name": "prop_toolbox_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "0.6 x 0.28 x 0.3 m.",
+   "place": [
+    {
+     "at": [
+      -3.0,
+      12.1,
+      1.644
+     ],
+     "rot_z": -12,
+     "area": "storage",
+     "note": "on the crate stack"
+    },
+    {
+     "at": [
+      4.6,
+      10.6,
+      0.0
+     ],
+     "rot_z": 20,
+     "area": "workbench"
+    }
+   ]
+  },
+  {
+   "file": "prop_trashcan.glb",
+   "kind": "prop",
+   "what": "Metal trash can (Kenney furniture kit, recoloured teal-grey) overflowing with crumpled paper, a can and a snack wrapper.",
+   "size_m": [
+    0.495,
+    0.375,
+    0.805
+   ],
+   "bounds_min": [
+    -0.248,
+    -0.187,
+    -0.0
+   ],
+   "bounds_max": [
+    0.248,
+    0.187,
+    0.805
+   ],
+   "tris": 500,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "prop_trashcan_body",
+     "tags": {
+      "look": "toon",
+      "group": "props"
+     }
+    }
+   ],
+   "notes": "About 0.7 m tall.",
+   "place": [
+    {
+     "at": [
+      -11.05,
+      11.45,
+      4.0
+     ],
+     "rot_z": 15,
+     "area": "lounge"
+    }
+   ]
+  },
+  {
+   "file": "station_bot_dock.glb",
+   "kind": "station",
+   "what": "Cleaner-bot dock: platform with three charging pads (glowing rings, contact plates, ramps), a charging pylon with battery-icon screens and drop-down connector arms, a spare-parts shelf (bot heads, wheels, cells, oil can), a cable reel, and a bucket with a mop.",
+   "size_m": [
+    3.99,
+    2.06,
+    1.671
+   ],
+   "bounds_min": [
+    -1.99,
+    -1.03,
+    -0.001
+   ],
+   "bounds_max": [
+    2.0,
+    1.03,
+    1.67
+   ],
+   "tris": 8146,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "bot_dock_body",
+     "tags": {
+      "look": "toon",
+      "react": "bot_dock",
+      "radius": 2.5,
+      "group": "stations"
+     }
+    },
+    {
+     "name": "bot_dock_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "bot_dock_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    }
+   ],
+   "notes": "Bots park on the pads facing -Y. Pad centres in hub coords: (-9.4, 11.65), (-8.4, 11.65), (-7.4, 11.65). Pad 1 full, pad 2 half, pad 3 low (screen bars and lamps).",
+   "place": [
+    {
+     "at": [
+      -8.04,
+      11.48,
+      0.0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "pads_hub": [
+    [
+     -9.4,
+     11.65,
+     0.16999999999999998
+    ],
+    [
+     -8.4,
+     11.65,
+     0.16999999999999998
+    ],
+    [
+     -7.4,
+     11.65,
+     0.16999999999999998
+    ]
+   ]
+  },
+  {
+   "file": "station_card.glb",
+   "kind": "station",
+   "what": "Floating character card contraption: octagonal pedestal with copper coil tower, three insulated prongs, glowing emitter ring and a control lectern; separate hovering portrait card (card_frame, with child card_art) of a lizard-like alien on a teal-violet ground.",
+   "size_m": [
+    2.607,
+    2.998,
+    3.641
+   ],
+   "bounds_min": [
+    -1.607,
+    -1.389,
+    -0.001
+   ],
+   "bounds_max": [
+    1.0,
+    1.609,
+    3.64
+   ],
+   "tris": 10848,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "card_pedestal",
+     "tags": {
+      "look": "toon",
+      "react": "card",
+      "radius": 2.5,
+      "group": "stations"
+     }
+    },
+    {
+     "name": "card_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "card_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "card_frame",
+     "tags": {
+      "look": "toon",
+      "gi": "off",
+      "group": "float"
+     }
+    },
+    {
+     "name": "card_art",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "gi": "off",
+      "shadow": "off"
+     }
+    }
+   ],
+   "notes": "card_frame origin = card centre at z 2.8 (card spans z 2.15..3.45, 0.95 x 1.3 m incl. frame; portrait window 0.70 x 1.02). Bob/turn card_frame in Godot; card_art is its child (glows, no outline). Lectern faces -Y.",
+   "place": [
+    {
+     "at": [
+      7,
+      3.5,
+      0
+     ],
+     "rot_z": 0
+    }
+   ]
+  },
+  {
+   "file": "station_gear_rack.glb",
+   "kind": "station",
+   "what": "Sealed gear rack: 6 m glass-fronted display case with two armour suits, a helmet, a builder's gauntlet, gadgets, a pegboard of tools, and three sealed dark-glass compartments with red/teal lock lights and violet seam glow.",
+   "size_m": [
+    6.16,
+    0.84,
+    3.22
+   ],
+   "bounds_min": [
+    -3.08,
+    -0.43,
+    0.0
+   ],
+   "bounds_max": [
+    3.08,
+    0.41,
+    3.22
+   ],
+   "tris": 18088,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "gear_rack_body",
+     "tags": {
+      "look": "toon",
+      "react": "gear_rack",
+      "radius": 2.5,
+      "group": "stations"
+     }
+    },
+    {
+     "name": "gear_rack_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "gear_rack_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "gear_rack_glass",
+     "tags": {
+      "outline": 0,
+      "shadow": "off"
+     }
+    }
+   ],
+   "notes": "Front faces +X once placed (rot_z 90). The case reaches 0.41 m behind the pivot (feet and cornice), 1 cm off the left wall x=-14, which is vertical up to the 4.5 m springline in the hub_building shell. Glass: gear_rack_glass (plain transparent material, alpha 0.25, no toon).",
+   "place": [
+    {
+     "at": [
+      -13.58,
+      1.0,
+      0.0
+     ],
+     "rot_z": 90
+    }
+   ]
+  },
+  {
+   "file": "station_progress_rail.glb",
+   "kind": "station",
+   "what": "Progress rail: slim glowing rail along the loft railing (x -12..12 at y 6.3, z 4.4) in a metal cradle with brackets, 10 marker orbs on short posts with symbol icons; orbs 1-3 bright (reached), 4-10 dim.",
+   "size_m": [
+    24.25,
+    0.441,
+    1.211
+   ],
+   "bounds_min": [
+    -12.125,
+    6.164,
+    3.79
+   ],
+   "bounds_max": [
+    12.125,
+    6.605,
+    5.001
+   ],
+   "tris": 10200,
+   "pivot": "hub_origin",
+   "objects": [
+    {
+     "name": "progress_rail_body",
+     "tags": {
+      "look": "toon",
+      "outline": 2,
+      "group": "stations"
+     }
+    },
+    {
+     "name": "progress_rail_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "progress_rail_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "progress_fill",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "progress_orb_01",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off",
+      "group": "progress_orbs",
+      "index": 1,
+      "reached": 1
+     }
+    },
+    {
+     "name": "progress_orb_02",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off",
+      "group": "progress_orbs",
+      "index": 2,
+      "reached": 1
+     }
+    },
+    {
+     "name": "progress_orb_03",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off",
+      "group": "progress_orbs",
+      "index": 3,
+      "reached": 1
+     }
+    },
+    {
+     "name": "progress_orb_04",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off",
+      "group": "progress_orbs",
+      "index": 4,
+      "reached": 0
+     }
+    },
+    {
+     "name": "progress_orb_05",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off",
+      "group": "progress_orbs",
+      "index": 5,
+      "reached": 0
+     }
+    },
+    {
+     "name": "progress_orb_06",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off",
+      "group": "progress_orbs",
+      "index": 6,
+      "reached": 0
+     }
+    },
+    {
+     "name": "progress_orb_07",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off",
+      "group": "progress_orbs",
+      "index": 7,
+      "reached": 0
+     }
+    },
+    {
+     "name": "progress_orb_08",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off",
+      "group": "progress_orbs",
+      "index": 8,
+      "reached": 0
+     }
+    },
+    {
+     "name": "progress_orb_09",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off",
+      "group": "progress_orbs",
+      "index": 9,
+      "reached": 0
+     }
+    },
+    {
+     "name": "progress_orb_10",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off",
+      "group": "progress_orbs",
+      "index": 10,
+      "reached": 0
+     }
+    }
+   ],
+   "notes": "Built in hub coordinates. Each orb is its own object progress_orb_01..10 (origin at the orb centre, tags index and reached) so Godot can swap a dim orb to bright. progress_fill is the bright rail section: origin at x=-12 and it runs +X, length 7.2 m (to orb 3); scale it along its length to show progress (orb n sits 1.2 + 2.4*(n-1) m from the start).",
+   "place": [
+    {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "orbs": [
+    {
+     "index": 1,
+     "at": [
+      -10.8,
+      6.3,
+      4.82
+     ],
+     "reached": true
+    },
+    {
+     "index": 2,
+     "at": [
+      -8.4,
+      6.3,
+      4.82
+     ],
+     "reached": true
+    },
+    {
+     "index": 3,
+     "at": [
+      -6.0,
+      6.3,
+      4.82
+     ],
+     "reached": true
+    },
+    {
+     "index": 4,
+     "at": [
+      -3.6,
+      6.3,
+      4.82
+     ],
+     "reached": false
+    },
+    {
+     "index": 5,
+     "at": [
+      -1.2,
+      6.3,
+      4.82
+     ],
+     "reached": false
+    },
+    {
+     "index": 6,
+     "at": [
+      1.2,
+      6.3,
+      4.82
+     ],
+     "reached": false
+    },
+    {
+     "index": 7,
+     "at": [
+      3.6,
+      6.3,
+      4.82
+     ],
+     "reached": false
+    },
+    {
+     "index": 8,
+     "at": [
+      6.0,
+      6.3,
+      4.82
+     ],
+     "reached": false
+    },
+    {
+     "index": 9,
+     "at": [
+      8.4,
+      6.3,
+      4.82
+     ],
+     "reached": false
+    },
+    {
+     "index": 10,
+     "at": [
+      10.8,
+      6.3,
+      4.82
+     ],
+     "reached": false
+    }
+   ]
+  },
+  {
+   "file": "station_quest_board.glb",
+   "kind": "station",
+   "what": "Quest board: 4 x 2.5 m cork board in a metal frame on two posts, map sheet, ~26 pinned pastel note cards with scribble lines (no readable text), red string between pins, three glowing holo-notes, two arched lamps and a cluttered bottom ledge.",
+   "size_m": [
+    4.26,
+    0.817,
+    3.602
+   ],
+   "bounds_min": [
+    -2.13,
+    -0.647,
+    0.0
+   ],
+   "bounds_max": [
+    2.13,
+    0.17,
+    3.602
+   ],
+   "tris": 7062,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "quest_board_body",
+     "tags": {
+      "look": "toon",
+      "react": "quest_board",
+      "radius": 2.5,
+      "group": "stations"
+     }
+    },
+    {
+     "name": "quest_board_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "quest_board_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "quest_board_papers",
+     "tags": {
+      "look": "toon",
+      "outline": 1.5
+     }
+    }
+   ],
+   "notes": "Front faces +X once placed. Board centre height 1.8 m, board spans z 0.6..3.0. Wall plates sit 0.17 m behind the pivot, on the wall x=-14.",
+   "place": [
+    {
+     "at": [
+      -13.83,
+      -8.0,
+      0.0
+     ],
+     "rot_z": 90
+    }
+   ]
+  },
+  {
+   "file": "station_skill_tree.glb",
+   "kind": "station",
+   "what": "Skill tree wall: dark 8 x 5.5 m panel in a bolted metal frame with a glowing tree of 41 nodes: one root, 10 root branches (3 nodes each plus a short fork), symbol icons per branch, lit teal nodes for unlocked skills, dim nodes for locked ones, two violet nodes.",
+   "size_m": [
+    8.24,
+    0.43,
+    6.12
+   ],
+   "bounds_min": [
+    -4.12,
+    12.72,
+    4.0
+   ],
+   "bounds_max": [
+    4.12,
+    13.15,
+    10.12
+   ],
+   "tris": 14308,
+   "pivot": "hub_origin",
+   "objects": [
+    {
+     "name": "skill_tree_panel",
+     "tags": {
+      "look": "toon",
+      "react": "skill_tree",
+      "radius": 3.0,
+      "group": "stations"
+     }
+    },
+    {
+     "name": "skill_tree_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "skill_tree_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "skill_tree_grid",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "skill_tree_nodes",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    }
+   ],
+   "notes": "Built in hub coordinates (no move needed). Panel back at y=13.15 so it sits in the hub_building shell's skill-tree recess (x -4..4, z 4.5..10); the frame front is near the wall face y=13. Glows face -Y. Node discs, rings and lines are merged; if Godot should unlock nodes one by one later, split skill_tree_nodes/glow per node (the generator lists each node position).",
+   "place": [
+    {
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "rot_z": 0
+    }
+   ],
+   "nodes": [
+    {
+     "x": -0.899,
+     "z": 5.457,
+     "icon": "star",
+     "lit": true
+    },
+    {
+     "x": -1.943,
+     "z": 5.936,
+     "icon": "star",
+     "lit": true
+    },
+    {
+     "x": -3.511,
+     "z": 6.916,
+     "icon": "star",
+     "lit": false
+    },
+    {
+     "x": -2.371,
+     "z": 5.59,
+     "icon": "circle",
+     "lit": false
+    },
+    {
+     "x": -1.207,
+     "z": 6.04,
+     "icon": "bolt",
+     "lit": true
+    },
+    {
+     "x": -2.099,
+     "z": 6.841,
+     "icon": "bolt",
+     "lit": true
+    },
+    {
+     "x": -3.54,
+     "z": 8.436,
+     "icon": "bolt",
+     "lit": true
+    },
+    {
+     "x": -2.609,
+     "z": 6.635,
+     "icon": "plus",
+     "lit": true
+    },
+    {
+     "x": -0.591,
+     "z": 5.894,
+     "icon": "leaf",
+     "lit": true
+    },
+    {
+     "x": -1.256,
+     "z": 6.832,
+     "icon": "leaf",
+     "lit": false
+    },
+    {
+     "x": -2.798,
+     "z": 9.518,
+     "icon": "leaf",
+     "lit": false
+    },
+    {
+     "x": -1.804,
+     "z": 6.784,
+     "icon": "plus",
+     "lit": false
+    },
+    {
+     "x": -0.57,
+     "z": 6.591,
+     "icon": "gear",
+     "lit": true
+    },
+    {
+     "x": -0.936,
+     "z": 7.629,
+     "icon": "gear",
+     "lit": true
+    },
+    {
+     "x": -1.525,
+     "z": 9.54,
+     "icon": "gear",
+     "lit": false
+    },
+    {
+     "x": -1.474,
+     "z": 7.743,
+     "icon": "circle",
+     "lit": false
+    },
+    {
+     "x": -0.111,
+     "z": 6.093,
+     "icon": "drop",
+     "lit": true
+    },
+    {
+     "x": -0.235,
+     "z": 7.237,
+     "icon": "drop",
+     "lit": false
+    },
+    {
+     "x": -0.451,
+     "z": 9.527,
+     "icon": "drop",
+     "lit": false
+    },
+    {
+     "x": -0.721,
+     "z": 7.495,
+     "icon": "circle",
+     "lit": false
+    },
+    {
+     "x": 0.172,
+     "z": 6.64,
+     "icon": "flame",
+     "lit": true
+    },
+    {
+     "x": 0.291,
+     "z": 7.784,
+     "icon": "flame",
+     "lit": true
+    },
+    {
+     "x": 0.451,
+     "z": 9.527,
+     "icon": "flame",
+     "lit": false
+    },
+    {
+     "x": 0.776,
+     "z": 8.042,
+     "icon": "circle",
+     "lit": true
+    },
+    {
+     "x": 0.357,
+     "z": 6.03,
+     "icon": "eye",
+     "lit": true
+    },
+    {
+     "x": 0.757,
+     "z": 7.109,
+     "icon": "eye",
+     "lit": false
+    },
+    {
+     "x": 1.525,
+     "z": 9.54,
+     "icon": "eye",
+     "lit": false
+    },
+    {
+     "x": 1.295,
+     "z": 7.223,
+     "icon": "plus",
+     "lit": false
+    },
+    {
+     "x": 0.915,
+     "z": 6.338,
+     "icon": "wave",
+     "lit": true
+    },
+    {
+     "x": 1.555,
+     "z": 7.293,
+     "icon": "wave",
+     "lit": true
+    },
+    {
+     "x": 2.798,
+     "z": 9.518,
+     "icon": "wave",
+     "lit": false
+    },
+    {
+     "x": 2.103,
+     "z": 7.245,
+     "icon": "tri",
+     "lit": false
+    },
+    {
+     "x": 0.776,
+     "z": 5.698,
+     "icon": "crown",
+     "lit": true
+    },
+    {
+     "x": 1.698,
+     "z": 6.465,
+     "icon": "crown",
+     "lit": false
+    },
+    {
+     "x": 3.54,
+     "z": 8.436,
+     "icon": "crown",
+     "lit": false
+    },
+    {
+     "x": 2.208,
+     "z": 6.259,
+     "icon": "hex",
+     "lit": false
+    },
+    {
+     "x": 1.405,
+     "z": 5.673,
+     "icon": "mountain",
+     "lit": true
+    },
+    {
+     "x": 2.425,
+     "z": 6.203,
+     "icon": "mountain",
+     "lit": false
+    },
+    {
+     "x": 3.511,
+     "z": 6.916,
+     "icon": "mountain",
+     "lit": false
+    },
+    {
+     "x": 2.852,
+     "z": 5.856,
+     "icon": "plus",
+     "lit": false
+    }
+   ]
+  },
+  {
+   "file": "station_terminal.glb",
+   "kind": "station",
+   "what": "Central holographic terminal: 7-segment console ring with angled screens, control decks, projector column, cables; separate spinning holo globe (terminal_holo, origin at the globe centre) and a soft projector beam (terminal_beam).",
+   "size_m": [
+    4.286,
+    5.136,
+    2.941
+   ],
+   "bounds_min": [
+    -2.331,
+    -2.608,
+    -0.005
+   ],
+   "bounds_max": [
+    1.955,
+    2.528,
+    2.936
+   ],
+   "tris": 23395,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "terminal_console",
+     "tags": {
+      "look": "toon",
+      "react": "terminal",
+      "radius": 3.0,
+      "group": "stations"
+     }
+    },
+    {
+     "name": "terminal_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "terminal_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    },
+    {
+     "name": "terminal_holo",
+     "tags": {
+      "outline": 0,
+      "shadow": "off",
+      "gi": "off",
+      "group": "spin"
+     }
+    },
+    {
+     "name": "terminal_beam",
+     "tags": {
+      "outline": 0,
+      "shadow": "off",
+      "gi": "off"
+     }
+    }
+   ],
+   "notes": "Ring opening faces -Y (toward the door and the seat gap). terminal_holo origin is its spin centre, 2.35 m above the pit floor; spin it about its local up axis. terminal_holo and terminal_beam use plain (non-toon) emissive materials, the core is see-through (alpha 0.22).",
+   "place": [
+    {
+     "at": [
+      0,
+      -1,
+      -0.9
+     ],
+     "rot_z": 0
+    }
+   ]
+  },
+  {
+   "file": "station_trophy_shelf.glb",
+   "kind": "station",
+   "what": "Trophy shelf: 7 m wood-and-metal shelving (two 3 m bays, one 1.6 m bay) with cups, glowing crystals, alien relics (spiral, ring-stone, three-eyed idol, orbs), text-free plaques, a horned three-socket creature skull on top, a sun banner and warm spotlights.",
+   "size_m": [
+    7.18,
+    0.755,
+    3.617
+   ],
+   "bounds_min": [
+    -3.59,
+    -0.344,
+    0.0
+   ],
+   "bounds_max": [
+    3.59,
+    0.411,
+    3.617
+   ],
+   "tris": 14760,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "trophy_shelf_body",
+     "tags": {
+      "look": "toon",
+      "react": "trophy_shelf",
+      "radius": 2.5,
+      "group": "stations"
+     }
+    },
+    {
+     "name": "trophy_shelf_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "trophy_shelf_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    }
+   ],
+   "notes": "Steps down at the +X end (x 9.8..12 in the hub is only 1.6 m tall) so it stays under the curve of the hangar roof. Back sits about 0.23 m behind the pivot.",
+   "place": [
+    {
+     "at": [
+      8.5,
+      12.72,
+      4.0
+     ],
+     "rot_z": 0
+    }
+   ]
+  },
+  {
+   "file": "station_workbench.glb",
+   "kind": "station",
+   "what": "Workbench zone: heavy wood-top bench with drawers, vice, a half-built helper bot on a jig, tools and a circuit board; pegboard tool wall with shadow-board tools and a lit top shelf of bins; tall red tool cabinet on casters; parts-bin rack; gas bottle; articulated task lamp; stool; anti-fatigue mat.",
+   "size_m": [
+    7.597,
+    2.09,
+    3.2
+   ],
+   "bounds_min": [
+    -3.8,
+    -1.04,
+    0.0
+   ],
+   "bounds_max": [
+    3.797,
+    1.05,
+    3.2
+   ],
+   "tris": 12390,
+   "pivot": "base_centre",
+   "objects": [
+    {
+     "name": "workbench_body",
+     "tags": {
+      "look": "toon",
+      "react": "workbench",
+      "radius": 3.0,
+      "group": "stations"
+     }
+    },
+    {
+     "name": "workbench_details",
+     "tags": {
+      "look": "toon",
+      "outline": 0
+     }
+    },
+    {
+     "name": "workbench_glow",
+     "tags": {
+      "look": "toon",
+      "outline": 0,
+      "shadow": "off"
+     }
+    }
+   ],
+   "notes": "Laid out for the zone under the loft (hub x 4..12, y 7..12.5); everything stays inside y<=12.5. Front faces -Y (into the room). Under-loft headroom 3.8 m: tallest part is about 3.2 m.",
+   "place": [
+    {
+     "at": [
+      8.13,
+      11.64,
+      0.0
+     ],
+     "rot_z": 0
+    }
+   ]
+  }
+ ]
+}

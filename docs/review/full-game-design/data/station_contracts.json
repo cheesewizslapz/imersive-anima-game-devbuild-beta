@@ -1,0 +1,274 @@
+[
+  {
+    "id": "STATION_ALEMBIC",
+    "name": "alembic",
+    "capabilities": [
+      "extraction",
+      "utility preparation",
+      "brew"
+    ],
+    "public_access": "Basic public workshop in Old Crown Ford; regional public services carry local attachments and high-band recipes.",
+    "tiers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "upgrade_rule": "Material grade changes finish, not an invisible station-level tax. Appropriate attachments are available publicly at every supported band.",
+    "fuel_rule": "Only recipe-listed fuel is consumed. No hidden second fuel fee; high-grade fuel is processed from timber at a supplied public kiln.",
+    "safety": "Clear working footprint and reachable control; benches/stoves cannot damage nearby strangers.",
+    "queue": "CRAFT_TRANSACTION_V1",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "STATION_ANIMAL_SHELTER",
+    "name": "animal shelter",
+    "capabilities": [
+      "care kit"
+    ],
+    "public_access": "Basic public workshop in Old Crown Ford; regional public services carry local attachments and high-band recipes.",
+    "tiers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "upgrade_rule": "Material grade changes finish, not an invisible station-level tax. Appropriate attachments are available publicly at every supported band.",
+    "fuel_rule": "Only recipe-listed fuel is consumed. No hidden second fuel fee; high-grade fuel is processed from timber at a supplied public kiln.",
+    "safety": "Clear working footprint and reachable control; benches/stoves cannot damage nearby strangers.",
+    "queue": "CRAFT_TRANSACTION_V1",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "STATION_BENCH",
+    "name": "bench",
+    "capabilities": [
+      "carpentry",
+      "joinery",
+      "weaving",
+      "curing",
+      "ranged and focus assembly",
+      "textile and leatherwork",
+      "construction",
+      "tools"
+    ],
+    "public_access": "Basic public workshop in Old Crown Ford; regional public services carry local attachments and high-band recipes.",
+    "tiers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "upgrade_rule": "Material grade changes finish, not an invisible station-level tax. Appropriate attachments are available publicly at every supported band.",
+    "fuel_rule": "Only recipe-listed fuel is consumed. No hidden second fuel fee; high-grade fuel is processed from timber at a supplied public kiln.",
+    "safety": "Clear working footprint and reachable control; benches/stoves cannot damage nearby strangers.",
+    "queue": "CRAFT_TRANSACTION_V1",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "STATION_CULTIVATED_BED",
+    "name": "cultivated bed",
+    "capabilities": [
+      "produce"
+    ],
+    "public_access": "Basic public workshop in Old Crown Ford; regional public services carry local attachments and high-band recipes.",
+    "tiers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "upgrade_rule": "Material grade changes finish, not an invisible station-level tax. Appropriate attachments are available publicly at every supported band.",
+    "fuel_rule": "Only recipe-listed fuel is consumed. No hidden second fuel fee; high-grade fuel is processed from timber at a supplied public kiln.",
+    "safety": "Clear working footprint and reachable control; benches/stoves cannot damage nearby strangers.",
+    "queue": "CRAFT_TRANSACTION_V1",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "STATION_FLOW_WORKSTATION",
+    "name": "flow workstation",
+    "capabilities": [
+      "conductor"
+    ],
+    "public_access": "Basic public workshop in Old Crown Ford; regional public services carry local attachments and high-band recipes.",
+    "tiers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "upgrade_rule": "Material grade changes finish, not an invisible station-level tax. Appropriate attachments are available publicly at every supported band.",
+    "fuel_rule": "Only recipe-listed fuel is consumed. No hidden second fuel fee; high-grade fuel is processed from timber at a supplied public kiln.",
+    "safety": "Clear working footprint and reachable control; benches/stoves cannot damage nearby strangers.",
+    "queue": "CRAFT_TRANSACTION_V1",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "STATION_FORGE",
+    "name": "forge",
+    "capabilities": [
+      "smelting",
+      "forging",
+      "forming",
+      "fasteners",
+      "weapon forging",
+      "armor forming",
+      "tools"
+    ],
+    "public_access": "Basic public workshop in Old Crown Ford; regional public services carry local attachments and high-band recipes.",
+    "tiers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "upgrade_rule": "Material grade changes finish, not an invisible station-level tax. Appropriate attachments are available publicly at every supported band.",
+    "fuel_rule": "Only recipe-listed fuel is consumed. No hidden second fuel fee; high-grade fuel is processed from timber at a supplied public kiln.",
+    "safety": "Clear working footprint and reachable control; benches/stoves cannot damage nearby strangers.",
+    "queue": "CRAFT_TRANSACTION_V1",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "STATION_HEARTH",
+    "name": "hearth",
+    "capabilities": [
+      "cuisine",
+      "meal"
+    ],
+    "public_access": "Basic public workshop in Old Crown Ford; regional public services carry local attachments and high-band recipes.",
+    "tiers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "upgrade_rule": "Material grade changes finish, not an invisible station-level tax. Appropriate attachments are available publicly at every supported band.",
+    "fuel_rule": "Only recipe-listed fuel is consumed. No hidden second fuel fee; high-grade fuel is processed from timber at a supplied public kiln.",
+    "safety": "Clear working footprint and reachable control; benches/stoves cannot damage nearby strangers.",
+    "queue": "CRAFT_TRANSACTION_V1",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "STATION_INSCRIPTION_TABLE",
+    "name": "inscription table",
+    "capabilities": [
+      "inscription",
+      "inscription medium",
+      "enhancement"
+    ],
+    "public_access": "Basic public workshop in Old Crown Ford; regional public services carry local attachments and high-band recipes.",
+    "tiers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "upgrade_rule": "Material grade changes finish, not an invisible station-level tax. Appropriate attachments are available publicly at every supported band.",
+    "fuel_rule": "Only recipe-listed fuel is consumed. No hidden second fuel fee; high-grade fuel is processed from timber at a supplied public kiln.",
+    "safety": "Clear working footprint and reachable control; benches/stoves cannot damage nearby strangers.",
+    "queue": "CRAFT_TRANSACTION_V1",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "STATION_KILN",
+    "name": "kiln",
+    "capabilities": [
+      "fuel",
+      "ceramics",
+      "glasswork",
+      "pottery"
+    ],
+    "public_access": "Basic public workshop in Old Crown Ford; regional public services carry local attachments and high-band recipes.",
+    "tiers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "upgrade_rule": "Material grade changes finish, not an invisible station-level tax. Appropriate attachments are available publicly at every supported band.",
+    "fuel_rule": "Only recipe-listed fuel is consumed. No hidden second fuel fee; high-grade fuel is processed from timber at a supplied public kiln.",
+    "safety": "Clear working footprint and reachable control; benches/stoves cannot damage nearby strangers.",
+    "queue": "CRAFT_TRANSACTION_V1",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "STATION_LAPIDARY_WHEEL",
+    "name": "lapidary wheel",
+    "capabilities": [
+      "gem",
+      "enhancement"
+    ],
+    "public_access": "Basic public workshop in Old Crown Ford; regional public services carry local attachments and high-band recipes.",
+    "tiers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "upgrade_rule": "Material grade changes finish, not an invisible station-level tax. Appropriate attachments are available publicly at every supported band.",
+    "fuel_rule": "Only recipe-listed fuel is consumed. No hidden second fuel fee; high-grade fuel is processed from timber at a supplied public kiln.",
+    "safety": "Clear working footprint and reachable control; benches/stoves cannot damage nearby strangers.",
+    "queue": "CRAFT_TRANSACTION_V1",
+    "revision": "2026-10-18-consolidated-v1"
+  }
+]

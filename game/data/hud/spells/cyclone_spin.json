@@ -1,0 +1,1 @@
+{"id": "cyclone_spin", "name": "Cyclone Spin", "icon": "res://assets/ui/icons/abilities/cyclone.png", "school": "air", "cast_time": 0.0, "cooldown": 8.0, "gcd": true, "cost": {"resource": "mana", "amount": 35}, "range": 6, "tooltip": "Spin in place, hitting everything nearby for {damage} damage.", "values": {"damage": "30"}, "combat": {"amount": 30, "kind": "crit"}}

@@ -1,0 +1,20 @@
+Loader check, 2026-10-14T22:01:25
+
+PASS  [full swirl] the loader switched scene
+PASS  [full swirl] the bar goes 0 -> 1 and never back  (5 samples)
+PASS  [full swirl] the screen showed once and is gone
+PASS  [full swirl] the loading screen and the swirl are hidden afterwards
+PASS  [full swirl] the Loader waited for the grab before saying it was done  (2.59 s)
+PASS  [full swirl] the probe scene is playing  (StartProbe)
+PASS  [full swirl] tips and art still load
+PASS  [full swirl] Echo's model loaded
+PASS  [reduce motion] the loader switched scene
+PASS  [reduce motion] the bar goes 0 -> 1 and never back  (5 samples)
+PASS  [reduce motion] the screen showed once and is gone
+PASS  [reduce motion] the loading screen and the swirl are hidden afterwards
+PASS  [reduce motion] the Loader waited for the grab before saying it was done  (2.40 s)
+PASS  [reduce motion] the probe scene is playing  (StartProbe)
+PASS  [reduce motion] tips and art still load
+PASS  [reduce motion] Echo's model loaded
+
+RESULT PASS

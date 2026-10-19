@@ -1,0 +1,218 @@
+[
+  {
+    "id": "OPEN_TEST01",
+    "setup": "Start a new campaign test with the current character",
+    "expected": "Homestead start preserves appearance and original saves; no garage campaign opening.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST02",
+    "setup": "Select each of the seven origin families",
+    "expected": "Exactly the corresponding parents, brother and sister appear; no forced human identity.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST03",
+    "setup": "Choose each keepsake and then decline on a fresh run",
+    "expected": "All four branches progress; one or zero non-power keepsake instances are saved.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST04",
+    "setup": "Reload immediately after packing and interact again",
+    "expected": "One selected class kit, not another kit or all seven. Inventory and campaign receipt agree.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST05",
+    "setup": "Reach camp with no gathering or profession XP",
+    "expected": "Supplied food completes preparation; optional discovery or hunt never blocks the clash.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST06",
+    "setup": "Walk the clash route without using an ability",
+    "expected": "Warning, movement corridor and shelter provide a viable route for every body size.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST07",
+    "setup": "Die during the clash and reload after recovery",
+    "expected": "Physical safe grave, 25% health, unchanged possessions, cleared active effects and original cooldown deadlines.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST08",
+    "setup": "Turn the camera and move through home, camp and town",
+    "expected": "World Tree remains concealed; no late-capital reveal. Approved forest reference guides representative views.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST09",
+    "setup": "Click, Tab, turn the camera, then attack beyond range",
+    "expected": "Persistent actual selection; clear range failure; no UI-only damage or automatic unrelated target swap.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST10",
+    "setup": "Use an implemented action in main slots 11 and 12",
+    "expected": "Both execute through authority rather than the local demonstration path.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST11",
+    "setup": "Resolve the roadside group solo in ordinary starting gear",
+    "expected": "One enemy then two with clear tells; route viable without a companion, rare gear or long cooldown.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST12",
+    "setup": "Retry the roadside group after defeating one member",
+    "expected": "Committed resolution persists and unresolved individuals reset coherently; no repeated first-clear receipt.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST13",
+    "setup": "Fill all ordinary bag slots before collecting cargo",
+    "expected": "All three distinct quest cargo identities enter escrow and continue the quest; nothing is discarded.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST14",
+    "setup": "Try the same cargo interaction/event twice",
+    "expected": "Counter increments only once and remains between zero and three.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST15",
+    "setup": "Try every load-order choice in fresh runs",
+    "expected": "The chosen short response plays, all loads travel and no hidden food punishment occurs.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST16",
+    "setup": "Leave and reload during each wagon leg",
+    "expected": "Wagon returns to its safe leg state without blocking the player or replaying the completed leg.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST17",
+    "setup": "Accept equipment with a full bag and reload",
+    "expected": "Pending choice survives; gold and XP are each granted once; claim completes when space is available.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST18",
+    "setup": "Finish both main quests and compare XP",
+    "expected": "Their stage grants total exactly 774 and 2044; no duplicate whole-quest XP is added. Combat XP stays separate.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST19",
+    "setup": "Craft and cancel a Teral assembly at the public bench",
+    "expected": "Successful commit consumes two Thaelun and one Veyrite stock for one kit and 15 Crafting XP; pre-commit cancellation returns inputs.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST20",
+    "setup": "Inspect the personal workbench at Crafting one",
+    "expected": "Level nine and actual missing inputs are shown; the public bench is usable without owning one.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST21",
+    "setup": "Sleep, save, restart and revisit Dena",
+    "expected": "Ordinary morning loads, first toast does not loop and MQ03 remains the next hook, not a completed quest.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST22",
+    "setup": "Interrupt dialogue with a menu, exit and return",
+    "expected": "Controls/focus recover; branch and reward state remain consistent; subtitles can be read without voice assets.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST23",
+    "setup": "Exercise unreadable save, disk failure and backup recovery on disposable test copies",
+    "expected": "Visible failure or verified backup recovery; no silent fresh campaign, empty quest overwrite or lost item receipt.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  },
+  {
+    "id": "OPEN_TEST24",
+    "setup": "Run a party with different opening progress when co-op is implemented",
+    "expected": "Credit is personal and opt-in for eligible stages; friends cannot consume each other's keepsake/cargo or overwrite later progress.",
+    "status": "not_run",
+    "build_id": null,
+    "evidence": null,
+    "scope": "Future game test; design graph checks are separate."
+  }
+]

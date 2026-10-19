@@ -1,0 +1,66 @@
+[
+  {
+    "id": "OPEN_ENCOUNTER_CLASH",
+    "beat": "OPEN08",
+    "site": "SITE_OPEN_CAMP",
+    "type": "Survival scene",
+    "combat_targets": [],
+    "required_class_ability": null,
+    "phases": [
+      {
+        "name": "sky warning",
+        "seconds": 6,
+        "action": "Hold the safe route in view; allow free camera and optional reduced camera motion."
+      },
+      {
+        "name": "debris passes",
+        "seconds": 12,
+        "action": "Three impacts at phase seconds 0, 4 and 8. Each ground patch has a two-second warning and a visible two-metre footprint. Keep a walkable corridor to solid shelter."
+      },
+      {
+        "name": "shelter and final impact",
+        "seconds": 4,
+        "action": "After all three passes, wait without more damaging debris until the player enters shelter. Then run the final four-second safe hold; leaving resets this hold only. Final impact stays outside the shelter and clear corridor. Record success once."
+      }
+    ],
+    "damage": "A debris hit deals ten percent maximum health before any applicable mitigation, with 0.75 seconds between registered debris hits; no unavoidable cinematic damage. Real death uses the local physical grave.",
+    "shelter": "Within sixteen metres of the camp start after terrain fit; normal movement alone reaches it. No dash, class, mount or Agility unlock required.",
+    "camera": "Player control remains available. No panoramic World Tree reveal. Dragon and demon silhouettes/effects use the user's supplied visual authority when ready.",
+    "failure": "Reset the active clash attempt, not the family goodbye, camp preparation or starter items. Preserve original cooldown deadlines. Do not trap a respawning character inside falling debris.",
+    "timeline_reference": "opening_clash_timeline.json; its exact warning/hit times and bounded shelter wait govern the blockout."
+  },
+  {
+    "id": "OPEN_ENCOUNTER_SCAVENGERS",
+    "beat": "OPEN11",
+    "site": "SITE_OPEN_ROAD",
+    "type": "First required ordinary fight",
+    "species": "CR001",
+    "variant": "Dangerous roadside Ruvashi group; this explicit early encounter variant does not change the species catalog's level-ten specimen.",
+    "level": 3,
+    "individual_ids": [
+      "OPEN_SCAVENGER_A",
+      "OPEN_SCAVENGER_B",
+      "OPEN_SCAVENGER_C"
+    ],
+    "waves": [
+      [
+        "OPEN_SCAVENGER_A"
+      ],
+      [
+        "OPEN_SCAVENGER_B",
+        "OPEN_SCAVENGER_C"
+      ]
+    ],
+    "spawn_trigger": "Second pair enters only after the first member resolves and a three-second readable regroup interval.",
+    "health": "round((100+24*(3-1))*0.60) = 89 per member before existing party scaling.",
+    "basic_hit_damage": 10,
+    "attack_interval_seconds": 2.8,
+    "tell_seconds": 0.95,
+    "behavior": "Lowered forebody and a short cry precede a two-metre lunge. Move aside, defend or use a valid learned technique; recover for 1.2 seconds after the lunge. No mandatory interrupt before its class unlock.",
+    "leash": "Stop pursuit twenty metres beyond the fight pocket; no attack on the safe wagon bay. A reset restores unresolved members only.",
+    "resolution": "Defeat or an authored retreat after reaching twenty percent health resolves that member once; all three resolution flags satisfy the approach. Successful retreat prevents the same individual from immediately reaggroing.",
+    "loot": "Ordinary enemy material/equipment rules, not guaranteed boss gear. Use the first-family Hunting material where appropriate and one receipt per resolved individual per attempt. No unique boss token or divine fragment.",
+    "support": "Apply approved party scaling at attempt start; up to two companions remain optional and are not additional players. Solo basic attacks and movement provide a viable starting route.",
+    "tuning": "Concrete first blockout numbers; measure all seven implemented class runners before declaring balanced."
+  }
+]

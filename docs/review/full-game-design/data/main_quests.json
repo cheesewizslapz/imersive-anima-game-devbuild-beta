@@ -1,0 +1,576 @@
+[
+  {
+    "id": "MQ01",
+    "name": "A Fire of Your Own",
+    "levels": [
+      1,
+      5
+    ],
+    "region": "R01",
+    "giver": "NPC251",
+    "prerequisite": null,
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "The impossible creatures are a personal memory, not identified as Salarn.",
+    "stages": [
+      "MQ01_01",
+      "MQ01_02",
+      "MQ01_03",
+      "MQ01_04",
+      "MQ01_05",
+      "MQ01_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 774,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 12000,
+    "giver_override": "Use chosen people's origins record.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md",
+    "continuity_source": "October 17 approved opening discussion plus retained campaign spine",
+    "opening_scene_ids": [
+      "OPN01",
+      "OPN02",
+      "OPN03",
+      "OPN04"
+    ],
+    "starting_home": "Family woodland homestead; parents, brother and sister; garage excluded",
+    "departure_motive": "Discover the world and meet its different peoples",
+    "opening_handoff_reference": "44-Opening-Adventure-Build-Handoff.md"
+  },
+  {
+    "id": "MQ02",
+    "name": "The Road Without Lanterns",
+    "levels": [
+      5,
+      10
+    ],
+    "region": "R01",
+    "giver": "NPC001",
+    "prerequisite": "MQ01",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "Bartle becomes a recurring friend; no automatic chosen-one commission.",
+    "stages": [
+      "MQ02_01",
+      "MQ02_02",
+      "MQ02_03",
+      "MQ02_04",
+      "MQ02_05",
+      "MQ02_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 2044,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 16000,
+    "detail_reference": "32-Opening-Campaign-Continuity.md",
+    "continuity_source": "October 17 approved opening discussion plus retained campaign spine",
+    "opening_scene_ids": [
+      "OPN05",
+      "OPN07"
+    ],
+    "opening_handoff_reference": "44-Opening-Adventure-Build-Handoff.md"
+  },
+  {
+    "id": "MQ03",
+    "name": "A Place at the Table",
+    "levels": [
+      10,
+      17
+    ],
+    "region": "R01",
+    "giver": "NPC004",
+    "prerequisite": "MQ02",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "The town matters before its workers become an objective.",
+    "stages": [
+      "MQ03_01",
+      "MQ03_02",
+      "MQ03_03",
+      "MQ03_04",
+      "MQ03_05",
+      "MQ03_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 6038,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 21600,
+    "detail_reference": "32-Opening-Campaign-Continuity.md",
+    "continuity_source": "October 17 approved opening discussion plus retained campaign spine",
+    "opening_scene_ids": [
+      "OPN06",
+      "OPN08",
+      "OPN09"
+    ]
+  },
+  {
+    "id": "MQ04",
+    "name": "Beyond the Warning Stones",
+    "levels": [
+      17,
+      24
+    ],
+    "region": "R02",
+    "giver": "NPC003",
+    "prerequisite": "MQ03",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "An animal does not explain the barricade; the rescue starts only once a route is known.",
+    "stages": [
+      "MQ04_01",
+      "MQ04_02",
+      "MQ04_03",
+      "MQ04_04",
+      "MQ04_05",
+      "MQ04_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 11357,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 27200,
+    "detail_reference": "32-Opening-Campaign-Continuity.md",
+    "continuity_source": "October 17 approved opening discussion plus retained campaign spine",
+    "opening_scene_ids": [
+      "OPN13"
+    ]
+  },
+  {
+    "id": "MQ05",
+    "name": "Beneath the Watchtower",
+    "levels": [
+      24,
+      31
+    ],
+    "region": "R02",
+    "giver": "NPC007",
+    "prerequisite": "MQ04",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "Rescue completed; Iven's abandonment is evidenced; inactive gateway remains inactive.",
+    "stages": [
+      "MQ05_01",
+      "MQ05_02",
+      "MQ05_03",
+      "MQ05_04",
+      "MQ05_05",
+      "MQ05_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 18459,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 32800,
+    "detail_reference": "32-Opening-Campaign-Continuity.md",
+    "continuity_source": "October 17 approved opening discussion plus retained campaign spine",
+    "opening_scene_ids": [
+      "OPN14",
+      "OPN15"
+    ]
+  },
+  {
+    "id": "MQ06",
+    "name": "The Last Lantern",
+    "levels": [
+      31,
+      38
+    ],
+    "region": "R02",
+    "giver": "NPC004",
+    "prerequisite": "MQ05",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "Iven loses the site; no new divine conspiracy is invented.",
+    "stages": [
+      "MQ06_01",
+      "MQ06_02",
+      "MQ06_03",
+      "MQ06_04",
+      "MQ06_05",
+      "MQ06_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 27346,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 38400,
+    "detail_reference": "32-Opening-Campaign-Continuity.md",
+    "continuity_source": "October 17 approved opening discussion plus retained campaign spine",
+    "opening_scene_ids": [
+      "OPN16",
+      "OPN17"
+    ]
+  },
+  {
+    "id": "MQ07",
+    "name": "A Road with Your Name",
+    "levels": [
+      38,
+      40
+    ],
+    "region": "R01",
+    "giver": "NPC001",
+    "prerequisite": "MQ06",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "The regional arc has its own ending; the job starts at forty, not twenty.",
+    "stages": [
+      "MQ07_01",
+      "MQ07_02",
+      "MQ07_03",
+      "MQ07_04",
+      "MQ07_05",
+      "MQ07_06"
+    ],
+    "first_clear_reward": "A equip-level item choice",
+    "class_xp": 9695,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 40000,
+    "completion_level_floor": 40,
+    "floor_rule": "At the completed regional journey, grant only any missing class XP to forty as part of the earned chapter reward; never reduce an over-level character. Tune earlier main encounter/objective XP to make this correction small.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md",
+    "continuity_source": "October 17 approved opening discussion plus retained campaign spine",
+    "opening_scene_ids": [
+      "OPN18",
+      "OPN19",
+      "OPN20"
+    ]
+  },
+  {
+    "id": "MQ08",
+    "name": "Someone Has to Look",
+    "levels": [
+      40,
+      45
+    ],
+    "region": "R03",
+    "giver": "NPC014",
+    "prerequisite": "MQ07",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "Hal's surge has a physical explanation; scale and crossing traces suggest a clash, not identities.",
+    "stages": [
+      "MQ08_01",
+      "MQ08_02",
+      "MQ08_03",
+      "MQ08_04",
+      "MQ08_05",
+      "MQ08_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 28320,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 44000,
+    "minimum_overall_level": 40
+  },
+  {
+    "id": "MQ09",
+    "name": "Beneath the Still Water",
+    "levels": [
+      45,
+      51
+    ],
+    "region": "R04",
+    "giver": "NPC015",
+    "prerequisite": "MQ08",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "The enclosure is reliable again; transformed ecology remains transformed.",
+    "stages": [
+      "MQ09_01",
+      "MQ09_02",
+      "MQ09_03",
+      "MQ09_04",
+      "MQ09_05",
+      "MQ09_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 42429,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 48800,
+    "detail_reference": "47-Fishfolk-Hidden-Lake-Cities.md"
+  },
+  {
+    "id": "MQ10",
+    "name": "The Roots of the Oath",
+    "levels": [
+      51,
+      60
+    ],
+    "region": "R05",
+    "giver": "NPC017",
+    "prerequisite": "MQ09",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "The identity reveal occurs around sixty; restoration is a testable possibility, not a proven miracle.",
+    "stages": [
+      "MQ10_01",
+      "MQ10_02",
+      "MQ10_03",
+      "MQ10_04",
+      "MQ10_05",
+      "MQ10_06"
+    ],
+    "first_clear_reward": "A equip-level item choice",
+    "class_xp": 83255,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 56000
+  },
+  {
+    "id": "MQ11",
+    "name": "A Place in Their Own Country",
+    "levels": [
+      60,
+      65
+    ],
+    "region": "R03",
+    "giver": "NPC002",
+    "prerequisite": "MQ10",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "Human representation gains a concrete foothold; Mother's full combat body remains dormant.",
+    "stages": [
+      "MQ11_01",
+      "MQ11_02",
+      "MQ11_03",
+      "MQ11_04",
+      "MQ11_05",
+      "MQ11_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 57636,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 60000
+  },
+  {
+    "id": "MQ12",
+    "name": "The Debt Under the Mountain",
+    "levels": [
+      65,
+      70
+    ],
+    "region": "R07",
+    "giver": "NPC008",
+    "prerequisite": "MQ11",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "The kill opening and restoration method gain early evidence, not a late artifact.",
+    "stages": [
+      "MQ12_01",
+      "MQ12_02",
+      "MQ12_03",
+      "MQ12_04",
+      "MQ12_05",
+      "MQ12_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 66589,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 64000
+  },
+  {
+    "id": "MQ13",
+    "name": "The Names Beneath the Scars",
+    "levels": [
+      70,
+      74
+    ],
+    "region": "R08",
+    "giver": "NPC024",
+    "prerequisite": "MQ12",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "Dragonites and orcs retain agency; neither homeland exists merely to supply a key.",
+    "stages": [
+      "MQ13_01",
+      "MQ13_02",
+      "MQ13_03",
+      "MQ13_04",
+      "MQ13_05",
+      "MQ13_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 60155,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 67200
+  },
+  {
+    "id": "MQ14",
+    "name": "The City Above the Storm",
+    "levels": [
+      74,
+      79
+    ],
+    "region": "R10",
+    "giver": "NPC022",
+    "prerequisite": "MQ13",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "Documents matter because authorities and crews act on them; the whole war does not vanish overnight.",
+    "stages": [
+      "MQ14_01",
+      "MQ14_02",
+      "MQ14_03",
+      "MQ14_04",
+      "MQ14_05",
+      "MQ14_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 84344,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 71200
+  },
+  {
+    "id": "MQ15",
+    "name": "The Promises We Can Keep",
+    "levels": [
+      79,
+      80
+    ],
+    "region": "R03",
+    "giver": "NPC004",
+    "prerequisite": "MQ14",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "A provisional operational coalition exists; player choices still matter within it.",
+    "stages": [
+      "MQ15_01",
+      "MQ15_02",
+      "MQ15_03",
+      "MQ15_04",
+      "MQ15_05",
+      "MQ15_06"
+    ],
+    "first_clear_reward": "A equip-level item choice",
+    "class_xp": 18141,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 72000
+  },
+  {
+    "id": "MQ16",
+    "name": "The Guardian Stands",
+    "levels": [
+      80,
+      84
+    ],
+    "region": "R06",
+    "giver": "NPC018",
+    "prerequisite": "MQ15",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "Mother returns as intelligent combat partner, not an invulnerable solution or a loot dispenser.",
+    "stages": [
+      "MQ16_01",
+      "MQ16_02",
+      "MQ16_03",
+      "MQ16_04",
+      "MQ16_05",
+      "MQ16_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 76977,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 75200
+  },
+  {
+    "id": "MQ17",
+    "name": "The Western Fragment",
+    "levels": [
+      84,
+      89
+    ],
+    "region": "R08",
+    "giver": "NPC024",
+    "prerequisite": "MQ16",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "The dragon confrontation is an enormous rescue; no dragon corpse or permanent biological reversal.",
+    "stages": [
+      "MQ17_01",
+      "MQ17_02",
+      "MQ17_03",
+      "MQ17_04",
+      "MQ17_05",
+      "MQ17_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 106542,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 79200
+  },
+  {
+    "id": "MQ18",
+    "name": "The Fire Country",
+    "levels": [
+      89,
+      94
+    ],
+    "region": "R09",
+    "giver": "NPC026",
+    "prerequisite": "MQ17",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "Second soul half is preserved; Gorrum's fighters and residents have meaningful protective roles.",
+    "stages": [
+      "MQ18_01",
+      "MQ18_02",
+      "MQ18_03",
+      "MQ18_04",
+      "MQ18_05",
+      "MQ18_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 118615,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 83200
+  },
+  {
+    "id": "MQ19",
+    "name": "The Last Working",
+    "levels": [
+      94,
+      97
+    ],
+    "region": "R11",
+    "giver": "NPC019",
+    "prerequisite": "MQ18",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "No essential technique is invented while the prison is already collapsing.",
+    "stages": [
+      "MQ19_01",
+      "MQ19_02",
+      "MQ19_03",
+      "MQ19_04",
+      "MQ19_05",
+      "MQ19_06"
+    ],
+    "first_clear_reward": "C equip-level item choice",
+    "class_xp": 77235,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 85600
+  },
+  {
+    "id": "MQ20",
+    "name": "The Battle at the Broken Seal",
+    "levels": [
+      97,
+      100
+    ],
+    "region": "R11",
+    "giver": "NPC019",
+    "prerequisite": "MQ19",
+    "source": "Whole-Campaign-Quest-Refinement plus latest spoken ending",
+    "outcome": "Ashkarath dies, Salarn lives whole, Mother survives with costs, and the world keeps its permanent scars.",
+    "stages": [
+      "MQ20_01",
+      "MQ20_02",
+      "MQ20_03",
+      "MQ20_04",
+      "MQ20_05",
+      "MQ20_06"
+    ],
+    "first_clear_reward": "A equip-level item choice",
+    "class_xp": 81956,
+    "repeat": "Explicit challenge replay without duplicate first-clear reward",
+    "essential_skill_requirement": null,
+    "reward_currency_copper": 88000
+  }
+]

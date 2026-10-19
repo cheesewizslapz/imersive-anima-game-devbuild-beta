@@ -1,0 +1,17 @@
+{
+ "note": "Gathering tools by level (skills helper, Oct 12, 2026): the best tier the level allows goes into the main hand while working (no item needed). tier adds to the success roll (nodes.json roll.per_tier). colour = the tool head's toon colour. model = the toon model (made by tools/skills/make_tools.gd). Foraging uses a small sickle.",
+ "kinds": {
+  "woodcutting": {"tool": "axe", "model": "res://assets/skills/tools/axe.tscn"},
+  "mining": {"tool": "pickaxe", "model": "res://assets/skills/tools/pickaxe.tscn"},
+  "fishing": {"tool": "rod", "model": "res://assets/skills/tools/rod.tscn"},
+  "foraging": {"tool": "sickle", "model": "res://assets/skills/tools/sickle.tscn"}
+ },
+ "tiers": [
+  {"tier": 1, "level": 1, "label": "Bronze", "colour": [0.72, 0.45, 0.2]},
+  {"tier": 2, "level": 10, "label": "Iron", "colour": [0.62, 0.64, 0.68]},
+  {"tier": 3, "level": 20, "label": "Steel", "colour": [0.82, 0.85, 0.9]},
+  {"tier": 4, "level": 30, "label": "Mithril", "colour": [0.35, 0.45, 0.95]},
+  {"tier": 5, "level": 40, "label": "Adamant", "colour": [0.25, 0.75, 0.45]},
+  {"tier": 6, "level": 60, "label": "Crystal", "colour": [0.4, 0.95, 0.9]}
+ ]
+}

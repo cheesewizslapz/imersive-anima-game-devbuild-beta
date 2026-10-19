@@ -1,0 +1,415 @@
+Traceback (most recent call last):
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules\addon_utils.py", line 544, in enable
+    mod.register()
+    ~~~~~~~~~~~~^^
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py", line 986, in register
+    _remote_asset_library_restore_backups()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py", line 580, in _remote_asset_library_restore_backups
+    from _bpy_internal.assets.remote_library import listing_downloader
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules\_bpy_internal\assets\remote_library\listing_downloader.py", line 32, in <module>
+    from _bpy_internal.http import downloader as http_dl
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules\_bpy_internal\http\downloader.py", line 53, in <module>
+    import requests
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\__init__.py", line 164, in <module>
+    from .api import delete, get, head, options, patch, post, put, request
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\api.py", line 11, in <module>
+    from . import sessions
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\sessions.py", line 15, in <module>
+    from .adapters import HTTPAdapter
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\adapters.py", line 80, in <module>
+    _preloaded_ssl_context = create_urllib3_context()
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\urllib3\util\ssl_.py", line 369, in create_urllib3_context
+    context.keylog_filename = sslkeylogfile
+    ^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '\\\\.\\avgMonFltProxy\\111326624ba9e426'
+Traceback (most recent call last):
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules\addon_utils.py", line 544, in enable
+    mod.register()
+    ~~~~~~~~~~~~^^
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py", line 909, in register
+    bl_extension_ops.register()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\bl_extension_ops.py", line 4108, in register
+    bpy.utils.register_class(cls)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+ValueError: register_class(...): already registered as a subclass 'EXTENSIONS_OT_repo_sync'
+Exception in module register(): C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py
+Exception in module register(): C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py
+19:50:12 | INFO: Data are loaded, start creating Blender stuff
+19:50:12 | INFO: Blender create Mesh node drg3_claws
+19:50:12 | INFO: Blender create Mesh node drg3_eyes
+19:50:12 | INFO: Blender create Mesh node drg3_horns.001
+19:50:12 | INFO: Blender create Mesh node drg3_jaw
+19:50:12 | INFO: Blender create Mesh node drg3_membrane.001
+19:50:12 | INFO: Blender create Mesh node drg3_mouth
+19:50:12 | INFO: Blender create Mesh node drg3_spikes
+19:50:12 | INFO: Blender create Mesh node drg3_teeth
+19:50:12 | INFO: Blender create Mesh node drg3_wingbones.001
+19:50:12 | INFO: Blender create Mesh node drg3_wingclaws.001
+19:50:12 | INFO: Blender create Mesh node world_boss_dragon2_skin.001
+19:50:12 | INFO: glTF import finished in 0.40s
+C:\LocalStudio\Docs\research\2026-10-16-3d-production\render_samples.py:40: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes=True
+00:06.328  render           | Saved: 'C:\LocalStudio\Docs\research\2026-10-16-3d-production\source-material-previews\world_boss_dragon.png'
+AUDIT_RENDER C:\LocalStudio\Docs\research\2026-10-16-3d-production\source-material-previews\world_boss_dragon.png
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+warning: registered duplicate command "extension", this will be inaccessible
+warning: registered duplicate command "asset_listing", this will be inaccessible
+Traceback (most recent call last):
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules\addon_utils.py", line 544, in enable
+    mod.register()
+    ~~~~~~~~~~~~^^
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py", line 986, in register
+    _remote_asset_library_restore_backups()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py", line 580, in _remote_asset_library_restore_backups
+    from _bpy_internal.assets.remote_library import listing_downloader
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules\_bpy_internal\assets\remote_library\listing_downloader.py", line 32, in <module>
+    from _bpy_internal.http import downloader as http_dl
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules\_bpy_internal\http\downloader.py", line 53, in <module>
+    import requests
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\__init__.py", line 164, in <module>
+    from .api import delete, get, head, options, patch, post, put, request
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\api.py", line 11, in <module>
+    from . import sessions
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\sessions.py", line 15, in <module>
+    from .adapters import HTTPAdapter
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\adapters.py", line 80, in <module>
+    _preloaded_ssl_context = create_urllib3_context()
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\urllib3\util\ssl_.py", line 369, in create_urllib3_context
+    context.keylog_filename = sslkeylogfile
+    ^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '\\\\.\\avgMonFltProxy\\111326624ba9e426'
+Warning: addon-module bl_pkg found module but without '__addon_enabled__' field, possible name collision from file: 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\bl_pkg\\__init__.py'
+module changed on disk: 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\bl_pkg\\__init__.py' reloading...
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_sync', bl_idname 'extensions.repo_sync' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_sync_all', bl_idname 'extensions.repo_sync_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_refresh_all', bl_idname 'extensions.repo_refresh_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_enable_from_drop', bl_idname 'extensions.repo_enable_from_drop' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_unlock', bl_idname 'extensions.repo_unlock' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_install_files', bl_idname 'extensions.package_install_files' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_install', bl_idname 'extensions.package_install' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_uninstall', bl_idname 'extensions.package_uninstall' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_uninstall_system', bl_idname 'extensions.package_uninstall_system' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_disable', bl_idname 'extensions.package_disable' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_theme_enable', bl_idname 'extensions.package_theme_enable' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_theme_disable', bl_idname 'extensions.package_theme_disable' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_upgrade_all', bl_idname 'extensions.package_upgrade_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_install_marked', bl_idname 'extensions.package_install_marked' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_uninstall_marked', bl_idname 'extensions.package_uninstall_marked' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_status_clear_errors', bl_idname 'extensions.status_clear_errors' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_status_clear', bl_idname 'extensions.status_clear' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_show_set', bl_idname 'extensions.package_show_set' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_show_clear', bl_idname 'extensions.package_show_clear' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_mark_set', bl_idname 'extensions.package_mark_set' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_mark_clear', bl_idname 'extensions.package_mark_clear' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_mark_set_all', bl_idname 'extensions.package_mark_set_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_mark_clear_all', bl_idname 'extensions.package_mark_clear_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_show_settings', bl_idname 'extensions.package_show_settings' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_obsolete_marked', bl_idname 'extensions.package_obsolete_marked' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_lock_all', bl_idname 'extensions.repo_lock_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_unlock_all', bl_idname 'extensions.repo_unlock_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_tags_set', bl_idname 'extensions.userpref_tags_set' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_show_for_update', bl_idname 'extensions.userpref_show_for_update' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_show_online', bl_idname 'extensions.userpref_show_online' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_allow_online', bl_idname 'extensions.userpref_allow_online' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_allow_online_popup', bl_idname 'extensions.userpref_allow_online_popup' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'USERPREF_PT_addons_tags', bl_idname 'USERPREF_PT_addons_tags' has been registered before, unregistering previous
+register_class(...):
+Info: Registering menu class: 'USERPREF_MT_addons_settings', bl_idname 'USERPREF_MT_addons_settings' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'USERPREF_PT_extensions_filter', bl_idname 'USERPREF_PT_extensions_filter' has been registered before, unregistering previous
+register_class(...):
+Info: Registering menu class: 'USERPREF_MT_extensions_settings', bl_idname 'USERPREF_MT_extensions_settings' has been registered before, unregistering previous
+register_class(...):
+Info: Registering menu class: 'USERPREF_MT_extensions_item', bl_idname 'USERPREF_MT_extensions_item' has been registered before, unregistering previous
+register_class(...):
+Info: Registering menu class: 'USERPREF_MT_extensions_active_repo_extra', bl_idname 'USERPREF_MT_extensions_active_repo_extra' has been registered before, unregistering previous
+Exception in module register(): C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py
+19:50:15 | INFO: Data are loaded, start creating Blender stuff
+19:50:15 | INFO: Blender create Mesh node dem3_belt
+19:50:15 | INFO: Blender create Mesh node dem3_bronze_m
+19:50:15 | INFO: Blender create Mesh node dem3_cloth.001
+19:50:15 | INFO: Blender create Mesh node dem3_eyes_m
+19:50:15 | INFO: Blender create Mesh node dem3_horns
+19:50:15 | INFO: Blender create Mesh node dem3_jaw
+19:50:15 | INFO: Blender create Mesh node dem3_mouth
+19:50:15 | INFO: Blender create Mesh node dem3_rivets_m
+19:50:15 | INFO: Blender create Mesh node dem3_teeth
+19:50:15 | INFO: Blender create Mesh node dem4_knuckles
+19:50:15 | INFO: Blender create Mesh node world_boss_demon2_skin
+19:50:16 | INFO: glTF import finished in 0.35s
+C:\LocalStudio\Docs\research\2026-10-16-3d-production\render_samples.py:40: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes=True
+00:10.516  render           | Saved: 'C:\LocalStudio\Docs\research\2026-10-16-3d-production\source-material-previews\world_boss_demon.png'
+AUDIT_RENDER C:\LocalStudio\Docs\research\2026-10-16-3d-production\source-material-previews\world_boss_demon.png
+warning: registered duplicate command "extension", this will be inaccessible
+warning: registered duplicate command "asset_listing", this will be inaccessible
+Traceback (most recent call last):
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules\addon_utils.py", line 544, in enable
+    mod.register()
+    ~~~~~~~~~~~~^^
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py", line 986, in register
+    _remote_asset_library_restore_backups()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py", line 580, in _remote_asset_library_restore_backups
+    from _bpy_internal.assets.remote_library import listing_downloader
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules\_bpy_internal\assets\remote_library\listing_downloader.py", line 32, in <module>
+    from _bpy_internal.http import downloader as http_dl
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules\_bpy_internal\http\downloader.py", line 53, in <module>
+    import requests
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\__init__.py", line 164, in <module>
+    from .api import delete, get, head, options, patch, post, put, request
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\api.py", line 11, in <module>
+    from . import sessions
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\sessions.py", line 15, in <module>
+    from .adapters import HTTPAdapter
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\adapters.py", line 80, in <module>
+    _preloaded_ssl_context = create_urllib3_context()
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\urllib3\util\ssl_.py", line 369, in create_urllib3_context
+    context.keylog_filename = sslkeylogfile
+    ^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '\\\\.\\avgMonFltProxy\\111326624ba9e426'
+Warning: addon-module bl_pkg found module but without '__addon_enabled__' field, possible name collision from file: 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\bl_pkg\\__init__.py'
+module changed on disk: 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\bl_pkg\\__init__.py' reloading...
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_sync', bl_idname 'extensions.repo_sync' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_sync_all', bl_idname 'extensions.repo_sync_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_refresh_all', bl_idname 'extensions.repo_refresh_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_enable_from_drop', bl_idname 'extensions.repo_enable_from_drop' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_unlock', bl_idname 'extensions.repo_unlock' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_install_files', bl_idname 'extensions.package_install_files' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_install', bl_idname 'extensions.package_install' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_uninstall', bl_idname 'extensions.package_uninstall' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_uninstall_system', bl_idname 'extensions.package_uninstall_system' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_disable', bl_idname 'extensions.package_disable' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_theme_enable', bl_idname 'extensions.package_theme_enable' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_theme_disable', bl_idname 'extensions.package_theme_disable' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_upgrade_all', bl_idname 'extensions.package_upgrade_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_install_marked', bl_idname 'extensions.package_install_marked' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_uninstall_marked', bl_idname 'extensions.package_uninstall_marked' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_status_clear_errors', bl_idname 'extensions.status_clear_errors' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_status_clear', bl_idname 'extensions.status_clear' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_show_set', bl_idname 'extensions.package_show_set' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_show_clear', bl_idname 'extensions.package_show_clear' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_mark_set', bl_idname 'extensions.package_mark_set' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_mark_clear', bl_idname 'extensions.package_mark_clear' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_mark_set_all', bl_idname 'extensions.package_mark_set_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_mark_clear_all', bl_idname 'extensions.package_mark_clear_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_show_settings', bl_idname 'extensions.package_show_settings' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_obsolete_marked', bl_idname 'extensions.package_obsolete_marked' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_lock_all', bl_idname 'extensions.repo_lock_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_unlock_all', bl_idname 'extensions.repo_unlock_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_tags_set', bl_idname 'extensions.userpref_tags_set' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_show_for_update', bl_idname 'extensions.userpref_show_for_update' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_show_online', bl_idname 'extensions.userpref_show_online' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_allow_online', bl_idname 'extensions.userpref_allow_online' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_allow_online_popup', bl_idname 'extensions.userpref_allow_online_popup' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'USERPREF_PT_addons_tags', bl_idname 'USERPREF_PT_addons_tags' has been registered before, unregistering previous
+register_class(...):
+Info: Registering menu class: 'USERPREF_MT_addons_settings', bl_idname 'USERPREF_MT_addons_settings' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'USERPREF_PT_extensions_filter', bl_idname 'USERPREF_PT_extensions_filter' has been registered before, unregistering previous
+register_class(...):
+Info: Registering menu class: 'USERPREF_MT_extensions_settings', bl_idname 'USERPREF_MT_extensions_settings' has been registered before, unregistering previous
+register_class(...):
+Info: Registering menu class: 'USERPREF_MT_extensions_item', bl_idname 'USERPREF_MT_extensions_item' has been registered before, unregistering previous
+register_class(...):
+Info: Registering menu class: 'USERPREF_MT_extensions_active_repo_extra', bl_idname 'USERPREF_MT_extensions_active_repo_extra' has been registered before, unregistering previous
+Exception in module register(): C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py
+19:50:19 | INFO: Data are loaded, start creating Blender stuff
+19:50:19 | INFO: Blender create Mesh node ember_gator_claws
+19:50:19 | INFO: Blender create Mesh node ember_gator_eyes
+19:50:19 | INFO: Blender create Mesh node ember_gator_pupils
+19:50:19 | INFO: Blender create Mesh node ember_gator_skin
+19:50:20 | INFO: Blender create Mesh node ember_gator_spikes
+19:50:20 | INFO: Blender create Mesh node ember_gator_teeth
+19:50:20 | INFO: glTF import finished in 0.19s
+C:\LocalStudio\Docs\research\2026-10-16-3d-production\render_samples.py:40: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes=True
+00:13.485  render           | Saved: 'C:\LocalStudio\Docs\research\2026-10-16-3d-production\source-material-previews\ember_gator.png'
+AUDIT_RENDER C:\LocalStudio\Docs\research\2026-10-16-3d-production\source-material-previews\ember_gator.png
+warning: registered duplicate command "extension", this will be inaccessible
+warning: registered duplicate command "asset_listing", this will be inaccessible
+Traceback (most recent call last):
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules\addon_utils.py", line 544, in enable
+    mod.register()
+    ~~~~~~~~~~~~^^
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py", line 986, in register
+    _remote_asset_library_restore_backups()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py", line 580, in _remote_asset_library_restore_backups
+    from _bpy_internal.assets.remote_library import listing_downloader
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules\_bpy_internal\assets\remote_library\listing_downloader.py", line 32, in <module>
+    from _bpy_internal.http import downloader as http_dl
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\modules\_bpy_internal\http\downloader.py", line 53, in <module>
+    import requests
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\__init__.py", line 164, in <module>
+    from .api import delete, get, head, options, patch, post, put, request
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\api.py", line 11, in <module>
+    from . import sessions
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\sessions.py", line 15, in <module>
+    from .adapters import HTTPAdapter
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\requests\adapters.py", line 80, in <module>
+    _preloaded_ssl_context = create_urllib3_context()
+  File "C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\Lib\site-packages\urllib3\util\ssl_.py", line 369, in create_urllib3_context
+    context.keylog_filename = sslkeylogfile
+    ^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '\\\\.\\avgMonFltProxy\\111326624ba9e426'
+Warning: addon-module bl_pkg found module but without '__addon_enabled__' field, possible name collision from file: 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\bl_pkg\\__init__.py'
+module changed on disk: 'C:\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\scripts\\addons_core\\bl_pkg\\__init__.py' reloading...
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_sync', bl_idname 'extensions.repo_sync' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_sync_all', bl_idname 'extensions.repo_sync_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_refresh_all', bl_idname 'extensions.repo_refresh_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_enable_from_drop', bl_idname 'extensions.repo_enable_from_drop' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_unlock', bl_idname 'extensions.repo_unlock' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_install_files', bl_idname 'extensions.package_install_files' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_install', bl_idname 'extensions.package_install' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_uninstall', bl_idname 'extensions.package_uninstall' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_uninstall_system', bl_idname 'extensions.package_uninstall_system' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_disable', bl_idname 'extensions.package_disable' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_theme_enable', bl_idname 'extensions.package_theme_enable' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_theme_disable', bl_idname 'extensions.package_theme_disable' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_upgrade_all', bl_idname 'extensions.package_upgrade_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_install_marked', bl_idname 'extensions.package_install_marked' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_uninstall_marked', bl_idname 'extensions.package_uninstall_marked' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_status_clear_errors', bl_idname 'extensions.status_clear_errors' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_status_clear', bl_idname 'extensions.status_clear' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_show_set', bl_idname 'extensions.package_show_set' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_show_clear', bl_idname 'extensions.package_show_clear' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_mark_set', bl_idname 'extensions.package_mark_set' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_mark_clear', bl_idname 'extensions.package_mark_clear' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_mark_set_all', bl_idname 'extensions.package_mark_set_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_mark_clear_all', bl_idname 'extensions.package_mark_clear_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_show_settings', bl_idname 'extensions.package_show_settings' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_package_obsolete_marked', bl_idname 'extensions.package_obsolete_marked' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_lock_all', bl_idname 'extensions.repo_lock_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_repo_unlock_all', bl_idname 'extensions.repo_unlock_all' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_tags_set', bl_idname 'extensions.userpref_tags_set' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_show_for_update', bl_idname 'extensions.userpref_show_for_update' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_show_online', bl_idname 'extensions.userpref_show_online' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_allow_online', bl_idname 'extensions.userpref_allow_online' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'EXTENSIONS_OT_userpref_allow_online_popup', bl_idname 'extensions.userpref_allow_online_popup' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'USERPREF_PT_addons_tags', bl_idname 'USERPREF_PT_addons_tags' has been registered before, unregistering previous
+register_class(...):
+Info: Registering menu class: 'USERPREF_MT_addons_settings', bl_idname 'USERPREF_MT_addons_settings' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'USERPREF_PT_extensions_filter', bl_idname 'USERPREF_PT_extensions_filter' has been registered before, unregistering previous
+register_class(...):
+Info: Registering menu class: 'USERPREF_MT_extensions_settings', bl_idname 'USERPREF_MT_extensions_settings' has been registered before, unregistering previous
+register_class(...):
+Info: Registering menu class: 'USERPREF_MT_extensions_item', bl_idname 'USERPREF_MT_extensions_item' has been registered before, unregistering previous
+register_class(...):
+Info: Registering menu class: 'USERPREF_MT_extensions_active_repo_extra', bl_idname 'USERPREF_MT_extensions_active_repo_extra' has been registered before, unregistering previous
+Exception in module register(): C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\bl_pkg\__init__.py
+19:50:22 | INFO: Data are loaded, start creating Blender stuff
+19:50:22 | INFO: Blender create Mesh node korvax_armour
+19:50:22 | INFO: Blender create Mesh node korvax_body
+19:50:23 | INFO: Blender create Mesh node korvax_cloth
+19:50:23 | INFO: Blender create Mesh node korvax_extra
+19:50:23 | INFO: glTF import finished in 0.22s
+C:\LocalStudio\Docs\research\2026-10-16-3d-production\render_samples.py:40: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes=True
+00:17.047  render           | Saved: 'C:\LocalStudio\Docs\research\2026-10-16-3d-production\source-material-previews\korvax.png'
+AUDIT_RENDER C:\LocalStudio\Docs\research\2026-10-16-3d-production\source-material-previews\korvax.png
+
+Blender quit

@@ -1,0 +1,1 @@
+{"id": "thorn_bind", "name": "Thorn Bind", "icon": "res://assets/ui/icons/abilities/thorn_bind.png", "school": "nature", "cast_time": 1.2, "cooldown": 12.0, "gcd": true, "cost": {"resource": "mana", "amount": 30}, "range": 30, "tooltip": "Roots the target in thorns for {duration} seconds.", "values": {"duration": "6"}, "applies_aura": "rooted", "aura_on": "target"}

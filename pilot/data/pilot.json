@@ -1,0 +1,139 @@
+{
+  "origin_world_xyz": [
+    -1496.0,
+    -14.354,
+    904.0
+  ],
+  "patch_origin_local_xz": [
+    -140,
+    -140
+  ],
+  "patch_size": 321,
+  "spacing_m": 1,
+  "sites": [
+    {
+      "id": "SITE_OPEN_HOME",
+      "kind": "opening",
+      "original_xyz": [
+        -1496.0,
+        -14.33,
+        904.0
+      ],
+      "survey_xyz": [
+        -1496.0,
+        -14.354,
+        904.0
+      ],
+      "measurement": {
+        "ground_y": -14.354,
+        "min_y": -14.534,
+        "max_y": -14.325,
+        "relief_m": 0.208,
+        "max_slope_degrees": 1.77,
+        "wet_fraction": 0.0,
+        "terrain_hole": false,
+        "water_y": null,
+        "footprint_m": [
+          24,
+          22
+        ]
+      },
+      "status": "surface_fit",
+      "construction_action": "Use measured floor elevation with stepped footings; retain local staging and conceal late World Tree skyline.",
+      "physics_verified": false,
+      "navigation_verified": false,
+      "source": "Installed Terrain3D 1m heights/control and installed water triangles rasterized at 4m",
+      "footprint_m": [
+        24,
+        22
+      ],
+      "moved_m": 0.0,
+      "proposed_finished_floor_y": -14.125,
+      "maximum_footing_height_m": 0.409
+    },
+    {
+      "id": "SITE_OPEN_TRAIL",
+      "kind": "opening",
+      "original_xyz": [
+        -1441.0,
+        -14.33,
+        949.0
+      ],
+      "survey_xyz": [
+        -1441.0,
+        -17.705,
+        949.0
+      ],
+      "measurement": {
+        "ground_y": -17.705,
+        "min_y": -18.166,
+        "max_y": -17.326,
+        "relief_m": 0.84,
+        "max_slope_degrees": 6.16,
+        "wet_fraction": 0.0,
+        "terrain_hole": false,
+        "water_y": null,
+        "footprint_m": [
+          12,
+          12
+        ]
+      },
+      "status": "surface_fit",
+      "construction_action": "Use measured floor elevation with stepped footings; retain local staging and conceal late World Tree skyline.",
+      "physics_verified": false,
+      "navigation_verified": false,
+      "source": "Installed Terrain3D 1m heights/control and installed water triangles rasterized at 4m",
+      "footprint_m": [
+        12,
+        12
+      ],
+      "moved_m": 0.0,
+      "proposed_finished_floor_y": -17.126,
+      "maximum_footing_height_m": 1.04
+    }
+  ],
+  "source_revision": "terrain-fit-installed-2026-10-18-v1",
+  "scope": "Extended measured backdrop only; homestead/trail remain the playable art pilot.",
+  "future_scene_exclusions": [
+    {
+      "id": "SITE_OPEN_CAMP",
+      "local_xz": [
+        120.0,
+        100.0
+      ],
+      "radius": 35
+    },
+    {
+      "id": "SITE_OPEN_ROAD",
+      "local_xz": [
+        260.0,
+        210.0
+      ],
+      "radius": 35
+    },
+    {
+      "id": "SITE_OPEN_ESCORT",
+      "local_xz": [
+        355.0,
+        285.0
+      ],
+      "radius": 35
+    },
+    {
+      "id": "SITE_OPEN_TOWN",
+      "local_xz": [
+        432.0,
+        288.0
+      ],
+      "radius": 35
+    },
+    {
+      "id": "SITE_OPEN_INN",
+      "local_xz": [
+        472.0,
+        284.0
+      ],
+      "radius": 35
+    }
+  ]
+}

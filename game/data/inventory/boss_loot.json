@@ -1,0 +1,264 @@
+{
+ "note": "Boss loot (skills helper, Oct 12, 2026), data only, no stats. One test table, test_boss, from the boss weapons, boss trinkets and armour_b pieces. A chest rolls the guaranteed roll (always: materials), then rolls_main times on the curve (tier chances, junk to jackpot: most rolls give materials, the rare roll feels special), then the bonus roll with bonus_chance. Inside a tier the entries are picked by weight. Each tier's glow multiplies the pickup's glow (epic and legendary glow brightest). God mode's 'Drop a boss chest' spawns a chest at your feet to test it.",
+ "tiers": {
+  "common": {
+   "glow": 1.0,
+   "colour": [
+    0.85,
+    0.85,
+    0.8
+   ]
+  },
+  "uncommon": {
+   "glow": 1.3,
+   "colour": [
+    0.35,
+    0.9,
+    0.45
+   ]
+  },
+  "rare": {
+   "glow": 1.7,
+   "colour": [
+    0.3,
+    0.6,
+    1.0
+   ]
+  },
+  "epic": {
+   "glow": 2.6,
+   "colour": [
+    0.75,
+    0.35,
+    1.0
+   ]
+  },
+  "legendary": {
+   "glow": 3.6,
+   "colour": [
+    1.0,
+    0.7,
+    0.2
+   ]
+  }
+ },
+ "tables": {
+  "test_boss": {
+   "guaranteed": {
+    "tier": "common",
+    "count": [
+     1,
+     2
+    ]
+   },
+   "rolls_main": 2,
+   "curve": {
+    "common": 0.62,
+    "uncommon": 0.2,
+    "rare": 0.11,
+    "epic": 0.05,
+    "legendary": 0.02
+   },
+   "bonus_chance": 0.25,
+   "bonus_curve": {
+    "rare": 0.6,
+    "epic": 0.3,
+    "legendary": 0.1
+   },
+   "entries": [
+    {
+     "item": "scale",
+     "tier": "common",
+     "weight": 30,
+     "count": [
+      2,
+      5
+     ]
+    },
+    {
+     "item": "feather",
+     "tier": "common",
+     "weight": 30,
+     "count": [
+      2,
+      5
+     ]
+    },
+    {
+     "item": "crystal",
+     "tier": "common",
+     "weight": 25,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "gold_ore",
+     "tier": "common",
+     "weight": 25,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "logs",
+     "tier": "common",
+     "weight": 15,
+     "count": [
+      2,
+      4
+     ]
+    },
+    {
+     "item": "herbs",
+     "tier": "common",
+     "weight": 15,
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "item": "red_potion",
+     "tier": "common",
+     "weight": 8,
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "item": "pouch",
+     "tier": "common",
+     "weight": 4,
+     "count": [
+      1,
+      1
+     ]
+    },
+    {
+     "item": "cosmic_chest",
+     "tier": "epic",
+     "weight": 3
+    },
+    {
+     "item": "ember_gauntlet",
+     "tier": "rare",
+     "weight": 6
+    },
+    {
+     "item": "feather_mantle",
+     "tier": "rare",
+     "weight": 6
+    },
+    {
+     "item": "leaf_pauldron",
+     "tier": "rare",
+     "weight": 6
+    },
+    {
+     "item": "leather_bracer",
+     "tier": "uncommon",
+     "weight": 10
+    },
+    {
+     "item": "star_ring",
+     "tier": "rare",
+     "weight": 6
+    },
+    {
+     "item": "trail_boots",
+     "tier": "uncommon",
+     "weight": 10
+    },
+    {
+     "item": "wanderer_sash",
+     "tier": "uncommon",
+     "weight": 10
+    },
+    {
+     "item": "winged_helm",
+     "tier": "epic",
+     "weight": 3
+    },
+    {
+     "item": "abyss_scythe",
+     "tier": "legendary",
+     "weight": 1
+    },
+    {
+     "item": "cosmic_blade",
+     "tier": "legendary",
+     "weight": 1
+    },
+    {
+     "item": "eclipse_twinblades",
+     "tier": "legendary",
+     "weight": 1
+    },
+    {
+     "item": "ember_mace",
+     "tier": "legendary",
+     "weight": 1
+    },
+    {
+     "item": "frost_hammer",
+     "tier": "legendary",
+     "weight": 1
+    },
+    {
+     "item": "magma_cleaver",
+     "tier": "legendary",
+     "weight": 1
+    },
+    {
+     "item": "storm_bow",
+     "tier": "legendary",
+     "weight": 1
+    },
+    {
+     "item": "thorn_whip",
+     "tier": "legendary",
+     "weight": 1
+    },
+    {
+     "item": "tide_trident",
+     "tier": "legendary",
+     "weight": 1
+    },
+    {
+     "item": "cosmic_orb",
+     "tier": "epic",
+     "weight": 3
+    },
+    {
+     "item": "fang_charm",
+     "tier": "epic",
+     "weight": 3
+    },
+    {
+     "item": "leaf_heart",
+     "tier": "epic",
+     "weight": 3
+    },
+    {
+     "item": "phoenix_vial",
+     "tier": "epic",
+     "weight": 3
+    },
+    {
+     "item": "scarab_medallion",
+     "tier": "epic",
+     "weight": 3
+    },
+    {
+     "item": "void_crystal",
+     "tier": "epic",
+     "weight": 3
+    }
+   ]
+  }
+ }
+}

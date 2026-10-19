@@ -1,0 +1,86 @@
+[
+  {
+    "id": "CL01",
+    "name": "Warrior",
+    "resource": "Resolve",
+    "identity": "Strength, deliberate commitment and protection",
+    "starting_health": 100,
+    "resource_max": 100,
+    "solo_capable": true,
+    "active_class_aura_limit": 1,
+    "aura_switch": "May select a learned aura freely; aura changes replace the previous one, never multiply it.",
+    "support_reference": "35-Class-Builds-Buffs-and-Auras.md"
+  },
+  {
+    "id": "CL02",
+    "name": "Ninja",
+    "resource": "Focus",
+    "identity": "Precision, evasive motion and prepared openings",
+    "starting_health": 100,
+    "resource_max": 100,
+    "solo_capable": true,
+    "active_class_aura_limit": 1,
+    "aura_switch": "May select a learned aura freely; aura changes replace the previous one, never multiply it.",
+    "support_reference": "35-Class-Builds-Buffs-and-Auras.md"
+  },
+  {
+    "id": "CL03",
+    "name": "Anima Weaver",
+    "resource": "Flow",
+    "identity": "Directed Anima, layered control and readable spell shapes",
+    "starting_health": 100,
+    "resource_max": 100,
+    "solo_capable": true,
+    "active_class_aura_limit": 1,
+    "aura_switch": "May select a learned aura freely; aura changes replace the previous one, never multiply it.",
+    "support_reference": "35-Class-Builds-Buffs-and-Auras.md"
+  },
+  {
+    "id": "CL04",
+    "name": "Ranger",
+    "resource": "Focus",
+    "identity": "Range, terrain reading and deliberate monster hunting",
+    "starting_health": 100,
+    "resource_max": 100,
+    "solo_capable": true,
+    "active_class_aura_limit": 1,
+    "aura_switch": "May select a learned aura freely; aura changes replace the previous one, never multiply it.",
+    "support_reference": "35-Class-Builds-Buffs-and-Auras.md"
+  },
+  {
+    "id": "CL05",
+    "name": "Warden",
+    "resource": "Resolve",
+    "identity": "Close protection, useful recovery and accountable force",
+    "starting_health": 100,
+    "resource_max": 100,
+    "solo_capable": true,
+    "active_class_aura_limit": 1,
+    "aura_switch": "May select a learned aura freely; aura changes replace the previous one, never multiply it.",
+    "support_reference": "35-Class-Builds-Buffs-and-Auras.md"
+  },
+  {
+    "id": "CL06",
+    "name": "Wildcaller",
+    "resource": "Bloom",
+    "identity": "Living terrain, patient control and renewal without transformation reversal",
+    "starting_health": 100,
+    "resource_max": 100,
+    "solo_capable": true,
+    "active_class_aura_limit": 1,
+    "aura_switch": "May select a learned aura freely; aura changes replace the previous one, never multiply it.",
+    "support_reference": "35-Class-Builds-Buffs-and-Auras.md"
+  },
+  {
+    "id": "CL07",
+    "name": "Artificer",
+    "resource": "Charge",
+    "identity": "Prepared devices, repairs and precise network disruption",
+    "starting_health": 100,
+    "resource_max": 100,
+    "solo_capable": true,
+    "active_class_aura_limit": 1,
+    "aura_switch": "May select a learned aura freely; aura changes replace the previous one, never multiply it.",
+    "support_reference": "35-Class-Builds-Buffs-and-Auras.md"
+  }
+]

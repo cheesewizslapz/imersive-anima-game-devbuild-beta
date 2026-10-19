@@ -1,0 +1,321 @@
+{
+ "about": "Short lines the Sefarrun townsfolk say when the player comes near or when they pass each other (nile_people agent, Claude, Oct 11, 2026). Same format as the hub's life/sayings.json: one entry per kind; 'lines' is the everyday pool; optional 'rare' (about 5% of the time), 'day' and 'night' (picked now and then when they fit), 'first_visit' (the first time the player comes by today), 'meets' (said when this kind passes another kind: keys are the other kind). Kind names match the GLB names (nile_stall_keeper ...). The meets keys nile_templecat, nile_lanternback and nile_orbroller are the region creatures' file names: rename them if the creature helper registers other kinds. All lines are original. Plain ASCII on purpose: the default font has every character.",
+ "version": 1,
+ "rare_chance": 0.05,
+ "context_chance": 0.35,
+ "kinds": {
+  "nile_stall_keeper": {
+   "lines": [
+    "Glowfruit! Picked this morning, still humming!",
+    "Two for one, or one for two. I forget which. Both good!",
+    "Haggle all you like. I enjoy it more than you will.",
+    "This one glows brighter if you say something nice to it.",
+    "Fresh from the strip fields, carried up by hand. Well, by hands.",
+    "Careful, the lime ones are a little shy.",
+    "Every stall in the bazaar is my cousin's. Except that one. That one is my aunt's.",
+    "You look like someone who needs a crystal. Everyone needs a crystal.",
+    "The river brings the best fruit. The river brings the best everything.",
+    "No refunds on glow. Glow is forever. Mostly.",
+    "My awning is the brightest in the lane. Tell the others I said so.",
+    "Taste first, pay later. Pay much later. Pay when you are rich."
+   ],
+   "rare": [
+    "I once sold a jar of starlight to a sky leviathan. It paid in clouds.",
+    "A traveller from a garage-world bought ALL my lime fruit. Was it you? It was you."
+   ],
+   "day": [
+    "Shade's free, fruit's not. Stand under the sunshade a while.",
+    "Midday rush! Everyone wants something sweet and glowing."
+   ],
+   "night": [
+    "Night market! The fruit glows best after sunset.",
+    "Closing soon. Well. Closing eventually."
+   ],
+   "first_visit": [
+    "A new face! First fruit is a gift. Second fruit is a bargain.",
+    "Welcome to the bazaar, traveller. Mind the carts, love the fruit."
+   ],
+   "meets": {
+    "nile_fisher": ["Any glowfish today? I'll trade you a basket of lime for two."],
+    "nile_city_guard": ["Morning, captain! Fruit for the patrol? On the house. This once."],
+    "nile_scholar": ["Still counting the tombs? There are nine. I counted for you."],
+    "nile_child": ["Ah ah ah, little one, pay with a smile. Fine, here. Shh."],
+    "nile_elder": ["Grandmother of the river! Your usual, the soft ones?"],
+    "nile_caravan_driver": ["What did you bring from the dunes? Show me, show me!"],
+    "nile_water_carrier": ["Splash my fruit, would you? They like a drink at noon."],
+    "nile_templecat": ["Shoo, sacred one. Sacred ones don't pay either."],
+    "nile_lanternback": ["Don't eat the awning again, big fellow."]
+   }
+  },
+  "nile_fisher": {
+   "lines": [
+    "Shh. The glowfish are listening.",
+    "The river gives, the river takes. Mostly it gives me wet feet.",
+    "Caught one this long yesterday. Well, this long. Okay, this long.",
+    "Patience is a fish that bites when you look away.",
+    "The Lumen runs cyan all year. Even the fish think it's showing off.",
+    "My float is red so the fish know it's me.",
+    "Best spot on the quay, this. Don't tell the others.",
+    "When the lilies light up, the big ones come out.",
+    "I mend nets in the morning and tell stories in the evening. The stories get bigger.",
+    "Want to hold the rod? Hold it still. Stiller. There.",
+    "The river giants wallow downstream. Wave at them, they like it.",
+    "A good fisher listens to the water. A great one also brings lunch."
+   ],
+   "rare": [
+    "Once I hooked a lantern lily and it pulled ME in. Lovely evening, actually.",
+    "Some nights the river hums the same tune as the Prism Tombs. Nobody believes me."
+   ],
+   "day": [
+    "Sun's high, fish are low. We wait.",
+    "Hot one today. The fish are napping. So am I, nearly."
+   ],
+   "night": [
+    "Night fishing is the best fishing. Everything glows, even the bait.",
+    "Look at the water. That's the lilies. Every night, like stars below."
+   ],
+   "meets": {
+    "nile_stall_keeper": ["Three glowfish for a basket of lime. Final offer. Okay, two."],
+    "nile_city_guard": ["Evening, guard. Nothing suspicious here. Except this fish. Look at him."],
+    "nile_scholar": ["Write this down: fish like riddles. Especially easy ones."],
+    "nile_child": ["Want to see a fish do a flip? Wait for it... wait..."],
+    "nile_elder": ["You taught me this knot, remember? Still holds."],
+    "nile_caravan_driver": ["Sand in your boots again? Come sit by the water, it washes off."],
+    "nile_water_carrier": ["Leave some river for the fish, friend!"],
+    "nile_templecat": ["Not this one, sacred one. This one's for supper. Fine, the tail."]
+   }
+  },
+  "nile_city_guard": {
+   "lines": [
+    "Peace on the processional road, traveller.",
+    "The citadel is up the road. You can't miss it. It's very big.",
+    "Keep to the shade and drink water. Guard's orders.",
+    "No running in the bazaar. Unless you are very small.",
+    "All is calm. I checked twice. Then a third time, for luck.",
+    "My spear glows so the night knows where I am.",
+    "Lost? The plaza is the middle. Everything else is around it.",
+    "I stand here so the river can relax.",
+    "Halt! Oh. You're friendly. Carry on.",
+    "The causeway leads to the Nine Prism Tombs. Mind the steps, there are many.",
+    "Every arrival at the beacon is a guest of Sefarrun.",
+    "Report anything strange. Stranger than usual, I mean."
+   ],
+   "rare": [
+    "Between us: I have never once needed this shield. I polish it anyway. It's very shiny.",
+    "Sometimes I salute the stone guardian on the plateau. Sometimes I think it salutes back."
+   ],
+   "day": [
+    "Hot day for armour. Do not tell the captain I said that.",
+    "The road is busy today. Carts left, walkers right, children everywhere."
+   ],
+   "night": [
+    "Night watch. The river glows, the tombs glow, I glow a little too.",
+    "Quiet night. The best kind."
+   ],
+   "first_visit": [
+    "You came through the beacon? Welcome to Sefarrun, on the Lumen River.",
+    "New arrival! Plaza ahead, bazaar beside it, river down the steps. Enjoy."
+   ],
+   "meets": {
+    "nile_stall_keeper": ["Fruit for the patrol? I couldn't. Well. One."],
+    "nile_fisher": ["Any trouble on the quay? Besides the fish, I mean."],
+    "nile_scholar": ["Scholar. The tombs are closed after dark. Yes, even for measuring."],
+    "nile_child": ["No climbing the guard, please. Okay, one climb."],
+    "nile_elder": ["Good evening, elder. Need an arm on the steps?"],
+    "nile_caravan_driver": ["Your lanternbacks are blocking the road again. Lovely beasts, though."],
+    "nile_water_carrier": ["Keep it up, friend. A watered city is a happy city."],
+    "nile_lanternback": ["Easy, easy. Good beast. Please move."]
+   }
+  },
+  "nile_scholar": {
+   "lines": [
+    "The Nine Prism Tombs bend light in nine directions. I have measured six.",
+    "Do you know why the river is cyan? Neither do I. Yet.",
+    "My tablet floats because it is lighter than my thoughts.",
+    "The crystal pylons hum a little lower every year. Fascinating.",
+    "Fact: the dunes are pink because of the salt. Opinion: they are also beautiful.",
+    "I am writing a history of Sefarrun. It is mostly footnotes.",
+    "Every traveller from the beacon brings a new question. Excellent.",
+    "Hold still, I want to note your shadow. It is very well made.",
+    "The stone guardian on the plateau has four eyes. I have checked them all.",
+    "The violet cracks in your world, do they hum? Ours hum. Our crystals, I mean.",
+    "Knowledge is like glowfruit. Better shared, and slightly sticky.",
+    "Quiet please, I'm reading. I'm always reading."
+   ],
+   "rare": [
+    "I believe the tombs are not tombs at all. I believe they are listening. Write that down. No, don't.",
+    "They say you come from a garage between worlds. Could I visit? I would bring snacks."
+   ],
+   "day": [
+    "The sun is perfect for reading the tomb glyphs. They shine in the noon light.",
+    "Daylight is just a very large lamp. Useful for scholars."
+   ],
+   "night": [
+    "At night the crystal caps glow and I can read by them. Nature's library.",
+    "Look up. The sky here is a very old book."
+   ],
+   "meets": {
+    "nile_stall_keeper": ["Nine, yes. But are they the SAME nine every day? I must check."],
+    "nile_fisher": ["Tell me again about the humming river. Slowly. I am taking notes."],
+    "nile_city_guard": ["Guard, I need to measure the citadel gate. Just a little measure."],
+    "nile_child": ["A question? Wonderful. Ask me two."],
+    "nile_elder": ["Elder, your stories are older than my books. May I copy one?"],
+    "nile_caravan_driver": ["Did the dunes move this year? I am mapping their wandering."],
+    "nile_water_carrier": ["Your yoke is a perfect lever. You are a walking lesson."],
+    "nile_orbroller": ["Look at that little roller. It knows exactly where it is going."]
+   }
+  },
+  "nile_child": {
+   "lines": [
+    "Look, my spinner spins! Faster! FASTER!",
+    "Wanna race to the fountain? Go! I mean, ready, then go.",
+    "Is it true you came out of a beacon? Can I go in it?",
+    "I can hold my breath for ten whole... okay, five.",
+    "Grandpa says the river talks. I asked it things. It said blub.",
+    "I found a crystal! It's mine now. Finders keepers.",
+    "My lily pad is the best one. Look how flat it is!",
+    "Hide and seek! You're it! Okay, close your eyes. Both of them.",
+    "Do you have pets in your world? Do they glow?",
+    "The guards let me hold a spear once. A tiny one. It was a stick.",
+    "I'm going to be a fisher. Or a scholar. Or a pinwheel.",
+    "Bet you can't hop like me. Hop! Hop! See?"
+   ],
+   "rare": [
+    "I saw a temple cat talk once. It said mrrp. That means hello in cat.",
+    "When I grow up I'm going to ride a sky leviathan to the tombs and back."
+   ],
+   "day": [
+    "It's so hot even my spinner is sweating.",
+    "Splash day at the fountain! Everybody in!"
+   ],
+   "night": [
+    "I'm not sleepy. I'm just resting my eyes. All three.",
+    "The lilies are glowing! That means bedtime. Says who? Says mum."
+   ],
+   "meets": {
+    "nile_stall_keeper": ["Can I have a glowfruit? Please? Pretty please with a crystal on top?"],
+    "nile_fisher": ["Did you catch a giant yet? A small giant?"],
+    "nile_city_guard": ["Can I see your spear? Just look! Just look and touch a bit."],
+    "nile_scholar": ["Why is the sky? I mean, why is the sky up?"],
+    "nile_elder": ["Tell the story about the river giant! The loud version!"],
+    "nile_caravan_driver": ["Can I ride the lanternback? Pleeease?"],
+    "nile_water_carrier": ["Splash me! No wait, don't! Okay do it!"],
+    "nile_templecat": ["Kitty! Here kitty! It ignored me. Rude kitty. Cute kitty."]
+   }
+  },
+  "nile_elder": {
+   "lines": [
+    "Slowly, slowly. The river gets there and so will I.",
+    "When I was young the tombs were already old. Now we're both old.",
+    "Sit a while. The bench remembers everyone who sat on it.",
+    "The Lumen has watched over Sefarrun longer than any guard.",
+    "A good staff and a good friend. Both hold you up.",
+    "You young ones walk so fast. Where is everything going?",
+    "My whiskers tell the weather. Today they say: pleasant.",
+    "Once, the bazaar was three stalls and a goat. Not a goat. Something like a goat.",
+    "Listen to the children laugh. That is the city's best music.",
+    "Travellers come and go through the beacon. The kind ones come back.",
+    "I have told this story many times. It gets better each time.",
+    "Drink water, eat fruit, nap in the shade. That is the whole secret."
+   ],
+   "rare": [
+    "My grandmother said the Nine Prism Tombs sing once in a long life. I heard them. Hm-hm-hmm. Like that.",
+    "Your garage-world, with its violet cracks. I dreamt of it once. There was a very soft couch."
+   ],
+   "day": [
+    "Warm stones, warm heart. I like the day.",
+    "The sun is kind today. Sit, sit."
+   ],
+   "night": [
+    "The night is for stories. Come, sit by me.",
+    "See the tomb caps glowing on the hill? They are telling the river goodnight."
+   ],
+   "meets": {
+    "nile_stall_keeper": ["The soft ones, yes. My teeth thank you."],
+    "nile_fisher": ["That knot is still good. You learned well."],
+    "nile_city_guard": ["Thank you, young guard. I can manage the steps. Mostly."],
+    "nile_scholar": ["Copy it if you like. But tell it out loud sometimes."],
+    "nile_child": ["Once upon a time, the river giant sneezed..."],
+    "nile_caravan_driver": ["How is the road? Still long? Good. Roads should be long."],
+    "nile_water_carrier": ["Strong back, kind heart. Rest a moment."],
+    "nile_templecat": ["Hello, old friend. We are both too old to hurry."]
+   }
+  },
+  "nile_caravan_driver": {
+   "lines": [
+    "Sand in my boots, sand in my bread, sand in my dreams.",
+    "Three days across the coral dunes and I still love it.",
+    "My lanternbacks know the way better than I do.",
+    "Goggles on, wraps up, and off we go.",
+    "The causeway is the smoothest road in the world. I have tried the others.",
+    "I carry salt to the river and river things to the dunes. Simple.",
+    "Need a ride? I have a cart, two beasts and a lot of opinions.",
+    "Never trust a dune that looks friendly.",
+    "Out there the night is so quiet you can hear the crystals hum.",
+    "I've seen the sky leviathan up close. It's mostly belly.",
+    "Every trip I find a new shortcut. Every trip it is longer.",
+    "Fresh from Traveller's Landing. The beacon was busy today."
+   ],
+   "rare": [
+    "Deep in the dunes there's a salt pan that reflects two moons. There is only one moon.",
+    "A traveller once paid me in shiny bolts from a garage-world. I made them into a necklace."
+   ],
+   "day": [
+    "Too hot to drive, too hot to walk. Perfect for complaining.",
+    "Load by morning, travel by afternoon, arrive by dinner. Hopefully."
+   ],
+   "night": [
+    "Camp tonight by the landing. Best stars in Sefarrun.",
+    "The beasts glow at night, see? Easy to find. Hard to hide."
+   ],
+   "meets": {
+    "nile_stall_keeper": ["Salt and crystals from the far pans. What will you give me?"],
+    "nile_fisher": ["Fish don't need goggles. Lucky fish."],
+    "nile_city_guard": ["They're moving, they're moving! Big beasts take big turns."],
+    "nile_scholar": ["The dunes moved two steps west. I counted. You're welcome."],
+    "nile_child": ["Just a short ride! Hold on to the hump. The other hump."],
+    "nile_elder": ["The road is long, elder. Just how you like it."],
+    "nile_water_carrier": ["Fill my gourd, friend? The dunes are thirsty work."],
+    "nile_lanternback": ["Easy, girl. We're home. Have a snack."]
+   }
+  },
+  "nile_water_carrier": {
+   "lines": [
+    "Water for the fountain, water for the stalls, water for everyone!",
+    "Up the steps, down the steps. I count them. Three hundred and twelve.",
+    "Fresh from the Lumen, still glowing a little. Very healthy.",
+    "Mind the jars! They swing more than I do.",
+    "The yoke isn't heavy. It's my friend. My heavy friend.",
+    "A thirsty city is a grumpy city. Not on my watch.",
+    "Want a sip? Cup your hands. No, the other way.",
+    "Strong back, happy feet, splashy jars.",
+    "The fountain in the plaza drinks more than the whole bazaar.",
+    "I carry the river up to the city every day. The river doesn't mind.",
+    "Some say carry less, walk more. I say carry more, walk more.",
+    "Morning jars are cold, evening jars are warm. Both are wet."
+   ],
+   "rare": [
+    "One day I'll carry a jar all the way to the tombs. For the guardian. It looks thirsty.",
+    "In your garage-world, does water come from walls? I heard that. I don't believe it."
+   ],
+   "day": [
+    "Hot day! Every jar counts.",
+    "Noon run to the bazaar. They always run dry by noon."
+   ],
+   "night": [
+    "Last jars of the day. The river glows so pretty at night.",
+    "Night water is the quietest water."
+   ],
+   "meets": {
+    "nile_stall_keeper": ["A splash for the fruit? Here you go!"],
+    "nile_fisher": ["I'll take the river, you take the fish. Fair split."],
+    "nile_city_guard": ["Water for the watch? Keep your helmet on, I'll pour."],
+    "nile_scholar": ["You read, I carry. Together we are very wise and very wet."],
+    "nile_child": ["Here comes the splash! Ha! Got you!"],
+    "nile_elder": ["A cup for you, elder. The cool one from the bottom."],
+    "nile_caravan_driver": ["Gourd's full. Don't drink it all before the dunes."],
+    "nile_templecat": ["You don't like water, do you? More for me."]
+   }
+  }
+ }
+}

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://8q6di7v8jihn"
+
+[deps]
+
+files=["res://tools/coverage_8k_cells.z0.translation", "res://tools/coverage_8k_cells.kinds.translation", "res://tools/coverage_8k_cells.zones.translation", "res://tools/coverage_8k_cells.walkable.translation", "res://tools/coverage_8k_cells.kind.translation"]
+
+source_file="res://tools/coverage_8k_cells.csv"
+dest_files=["res://tools/coverage_8k_cells.z0.translation", "res://tools/coverage_8k_cells.kinds.translation", "res://tools/coverage_8k_cells.zones.translation", "res://tools/coverage_8k_cells.walkable.translation", "res://tools/coverage_8k_cells.kind.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

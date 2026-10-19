@@ -1,0 +1,33 @@
+[gd_resource type="Environment" load_steps=2 format=3]
+
+[ext_resource type="Sky" path="res://look/anima_world/alien_sky.tres" id="1_sky"]
+
+[resource]
+background_mode = 2
+sky = ExtResource("1_sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.68, 0.86, 1)
+ambient_light_energy = 0.4
+reflected_light_source = 1
+tonemap_mode = 0
+ssr_enabled = false
+ssao_enabled = false
+ssil_enabled = false
+sdfgi_enabled = false
+glow_enabled = true
+glow_levels/2 = 1.0
+glow_levels/3 = 0.6
+glow_levels/4 = 0.25
+glow_intensity = 0.45
+glow_bloom = 0.0
+glow_hdr_threshold = 1.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.7, 0.87, 1, 1)
+fog_light_energy = 1.0
+fog_sun_scatter = 0.0
+fog_density = 0.3
+fog_sky_affect = 0.0
+fog_depth_curve = 1.6
+fog_depth_begin = 200.0
+fog_depth_end = 9000.0

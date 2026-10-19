@@ -1,0 +1,136 @@
+{
+ "id": "s12_sable",
+ "name": "s12_sable",
+ "title": "",
+ "card": "",
+ "source_sheet": "",
+ "status": "test",
+ "height_m": 1.8,
+ "tags": [],
+ "model": "res://assets/characters/s12_sable/s12_sable.glb",
+ "scale": 1.0,
+ "capsule": {
+  "radius": 0.342,
+  "height": 1.71
+ },
+ "eye_height": 1.62,
+ "camera_scale": 1.029,
+ "fits_indoors": true,
+ "speeds": {
+  "walk": 4.2,
+  "run": 6.8,
+  "sprint": 9.0,
+  "backpedal": 0.55
+ },
+ "jump": 4.6,
+ "floor_snap": 0.45,
+ "step_height": 0.42,
+ "anim_speed": 1.0,
+ "anim_stride": {
+  "walk": 1.6,
+  "jog": 4.2,
+  "sprint": 7.0
+ },
+ "weapons": [
+  {
+   "name": "axe_large",
+   "file": "res://assets/characters/weapons/korvax_axe_large.glb",
+   "hand": "RightHand",
+   "offset": [
+    0.0,
+    0.083,
+    0.0284
+   ],
+   "rotation": [
+    -49.7,
+    83.7,
+    -165.9
+   ],
+   "scale": 1.0,
+   "standin_length": 0.95,
+   "colour": [
+    0.92,
+    0.9,
+    0.82
+   ],
+   "trail": {
+    "base": [
+     0,
+     0.15,
+     0
+    ],
+    "tip": [
+     0,
+     0.17,
+     0.42
+    ]
+   }
+  }
+ ],
+ "aura": {
+  "scene": "res://assets/characters/fx/aura_korvax.tscn",
+  "colour": [
+   1.0,
+   0.78,
+   0.25
+  ],
+  "spark": [
+   0.3,
+   0.95,
+   1.0
+  ],
+  "radius": 1.6
+ },
+ "element": "storm",
+ "moves": {
+  "light": [
+   "korvax_light_a",
+   "korvax_light_b",
+   "korvax_light_c"
+  ],
+  "heavy": "korvax_heavy",
+  "special": "korvax_special",
+  "roll": "roll",
+  "guard": "guard"
+ },
+ "stats": {
+  "hp": 220,
+  "regen_per_s": 18,
+  "regen_delay": 4.0,
+  "guard_taken": 0.3
+ },
+ "footstep_shake": 0.0,
+ "footstep_slam": 0.0,
+ "class": "",
+ "species": "",
+ "note": "merge v3.4 (Oct 12): hand-fixed 65-bone body (wk_hands), imported with tools/characters/import_characters.sh; gameplay numbers copied from s09_drak.",
+ "weapon_grip": {
+  "finger_m": 0.2183,
+  "offset": [
+   0.0,
+   0.083,
+   0.0284
+  ],
+  "rotation_right": [
+   -49.7,
+   83.7,
+   -165.9
+  ],
+  "rotation_left": [
+   -47.9,
+   -116.6,
+   177.4
+  ],
+  "note": "merge v3.4: finger_m = 0.991 x the middle finger's first joint distance (tools/gear/finger_probe.gd), the same rule the four card bodies follow",
+  "note_rotation": "merge v3.4 (Oct 12): solved in Idle (blade up tilted 20 deg forward, edge forward; research r_attach REPORT, re-measured by tools/gear/grip_probe.gd: same on all four bodies within 2 deg)"
+ },
+ "fit": {
+  "cut": "fem",
+  "body_plan": "slim",
+  "has": [],
+  "class": "ranger"
+ },
+ "note_fit": "merge34 (Oct 12): fit guesses from the front cut-out, for Tyler to confirm.",
+ "turntable_only": true,
+ "turntable_reason": "its rig's hand bones sit off the mesh's hands (held items float at the shoulder or knee); needs a hand re-fit"
+}

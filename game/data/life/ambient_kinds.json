@@ -1,0 +1,295 @@
+{
+ "about": "What the ambient spawner may place, by habitat (life_v3, Oct 11, 2026). 'models' are tried in order: the first that exists is used, so a new fauna_v3 model listed first takes over from the stand-in as soon as it is copied into res://assets/creatures_v3/ (tools/life_v3/plug_in.sh copies and imports them). habitat: shore, shallows (0.15-0.9 m water), bank (dry ground within 12 m of river or lake), open, jungle, plateau, any_dry; time: day, night, any. scale is applied to the model; group is [min, max]. max_groups caps how many groups of one kind live at once (balance). creature-behaviour fix (Oct 14, 2026): every creature and fish can be fought: temper (passive: runs when hit; defensive: bites back), size, hp, damage / reach_m (defensive), drop_table (its crafting-material table in data/economy/drops.json, paid by the Drops autoload).",
+ "creatures": {
+  "wader": {
+   "models": [
+    "res://assets/creatures_v3/creature_reedwader.glb",
+    "res://assets/creatures/beast_stiltneck.glb"
+   ],
+   "habitat": "shore|shallows|bank",
+   "time": "any",
+   "group": [
+    2,
+    4
+   ],
+   "scale": 1.0,
+   "speed": 0.9,
+   "roam_m": 14.0,
+   "weight": 3.0,
+   "max_groups": 2,
+   "temper": "passive",
+   "size": "small",
+   "hp": 40,
+   "drop_table": "critter_feather"
+  },
+  "grazer": {
+   "models": [
+    "res://assets/creatures/beast_lumadeer.glb"
+   ],
+   "habitat": "open",
+   "time": "day",
+   "group": [
+    2,
+    4
+   ],
+   "scale": 1.0,
+   "speed": 1.0,
+   "roam_m": 18.0,
+   "weight": 3.0,
+   "max_groups": 2,
+   "temper": "passive",
+   "size": "medium",
+   "hp": 60,
+   "drop_table": "critter_hide"
+  },
+  "forager": {
+   "models": [
+    "res://assets/creatures_v3/creature_tuskmole.glb",
+    "res://assets/creatures/beast_twintail.glb",
+    "res://assets/creatures/beast_frillrunner.glb"
+   ],
+   "habitat": "jungle",
+   "time": "any",
+   "group": [
+    1,
+    3
+   ],
+   "scale": 1.0,
+   "speed": 1.1,
+   "roam_m": 16.0,
+   "weight": 2.0,
+   "max_groups": 2,
+   "temper": "passive",
+   "size": "small",
+   "hp": 45,
+   "drop_table": "critter_hide_bone"
+  },
+  "flyer": {
+   "models": [
+    "res://assets/creatures/flyer_skyray.glb",
+    "res://assets/creatures/flyer_quillwing.glb"
+   ],
+   "habitat": "plateau",
+   "time": "any",
+   "group": [
+    1,
+    2
+   ],
+   "scale": 1.2,
+   "speed": 5.0,
+   "roam_m": 40.0,
+   "fly_m": [
+    14.0,
+    26.0
+   ],
+   "weight": 2.0,
+   "max_groups": 2,
+   "temper": "passive",
+   "size": "small",
+   "hp": 35,
+   "drop_table": "critter_feather"
+  },
+  "crawler": {
+   "models": [
+    "res://assets/creatures/night_lanternmite.glb",
+    "res://assets/creatures/night_skitterling.glb",
+    "res://assets/creatures/critter_glowcap.glb"
+   ],
+   "habitat": "any_dry",
+   "time": "night",
+   "group": [
+    2,
+    4
+   ],
+   "scale": 1.6,
+   "speed": 0.5,
+   "roam_m": 6.0,
+   "weight": 3.0,
+   "max_groups": 2,
+   "temper": "defensive",
+   "size": "small",
+   "hp": 30,
+   "damage": 4.0,
+   "reach_m": 1.4,
+   "drop_table": "critter_chitin"
+  },
+  "valley_grazer": {
+   "models": [
+    "res://assets/creatures_v3/creature_lanternback.glb",
+    "res://assets/creatures/beast_crystalhorn.glb"
+   ],
+   "habitat": "open",
+   "time": "any",
+   "group": [
+    1,
+    2
+   ],
+   "scale": 1.0,
+   "speed": 0.8,
+   "roam_m": 20.0,
+   "weight": 1.5,
+   "max_groups": 1,
+   "temper": "defensive",
+   "size": "large",
+   "hp": 140,
+   "damage": 9.0,
+   "reach_m": 2.6,
+   "drop_table": "critter_crystal"
+  },
+  "plateau_grazer": {
+   "models": [
+    "res://assets/creatures_v3/creature_lanternback.glb",
+    "res://assets/creatures/giant_mossback.glb"
+   ],
+   "habitat": "plateau",
+   "time": "any",
+   "group": [
+    1,
+    2
+   ],
+   "scale": 1.0,
+   "speed": 0.7,
+   "roam_m": 22.0,
+   "weight": 1.5,
+   "max_groups": 1,
+   "temper": "defensive",
+   "size": "large",
+   "hp": 160,
+   "damage": 10.0,
+   "reach_m": 3.0,
+   "drop_table": "critter_hide_bone_big"
+  }
+ },
+ "fish": {
+  "glint_school": {
+   "models": [
+    "res://assets/creatures_v3/fish_glintdart.glb"
+   ],
+   "count": [
+    6,
+    9
+   ],
+   "scale": 1.6,
+   "speed": 1.6,
+   "depth_m": [
+    0.35,
+    1.0
+   ],
+   "needs": "fish",
+   "glow": true,
+   "weight": 3.0,
+   "max_groups": 3,
+   "temper": "passive",
+   "size": "small",
+   "hp": 15,
+   "drop_table": "critter_scale"
+  },
+  "sail_jumpers": {
+   "models": [
+    "res://assets/creatures_v3/fish_sailjumper.glb"
+   ],
+   "count": [
+    2,
+    4
+   ],
+   "scale": 1.0,
+   "speed": 1.2,
+   "depth_m": [
+    0.45,
+    1.1
+   ],
+   "needs": "fish",
+   "leap_every_s": [
+    7.0,
+    16.0
+   ],
+   "weight": 2.0,
+   "max_groups": 2,
+   "temper": "passive",
+   "size": "small",
+   "hp": 25,
+   "drop_table": "critter_scale"
+  },
+  "river_giant": {
+   "models": [
+    "res://assets/creatures_v3/fish_veilwyrm.glb"
+   ],
+   "count": [
+    1,
+    1
+   ],
+   "scale": 1.0,
+   "speed": 0.55,
+   "depth_m": [
+    0.9,
+    1.5
+   ],
+   "needs": "deep",
+   "only_in": [
+    "river",
+    "lake"
+   ],
+   "weight": 1.0,
+   "max_groups": 1,
+   "temper": "passive",
+   "size": "medium",
+   "hp": 120,
+   "drop_table": "critter_scale_big"
+  }
+ },
+ "npcs": {
+  "fisher": {
+   "models": [
+    "res://assets/creatures_v3/npc_tamsi.glb",
+    "res://assets/creatures/npc_kesh.glb"
+   ],
+   "sayings": "npc_fisher",
+   "camp": "fisher_camp",
+   "pose": "fish"
+  },
+  "traveller": {
+   "models": [
+    "res://assets/creatures/npc_ommo.glb"
+   ],
+   "sayings": "npc_traveller",
+   "camp": "traveller_fire",
+   "pose": "sit"
+  },
+  "scout": {
+   "models": [
+    "res://assets/creatures_v3/npc_orrin.glb",
+    "res://assets/creatures/npc_veyla.glb"
+   ],
+   "sayings": "npc_scout",
+   "camp": "scout_lookout",
+   "pose": "stand"
+  },
+  "walker_west_near": {
+   "models": [
+    "res://assets/creatures/npc_pipwa.glb"
+   ],
+   "sayings": "npc_trail_walker",
+   "stretch": "west_near"
+  },
+  "walker_west_far": {
+   "models": [
+    "res://assets/creatures/npc_kesh.glb"
+   ],
+   "sayings": "npc_trail_walker",
+   "stretch": "west_far"
+  },
+  "walker_east_mid": {
+   "models": [
+    "res://assets/creatures/npc_veyla.glb"
+   ],
+   "sayings": "npc_trail_walker",
+   "stretch": "east_mid"
+  }
+ },
+ "flora_models": {
+  "about": "New fauna_v3 plants drawn in place of the stand-in meshes of data/life/flora_v3.json's species (same rows).",
+  "polish_reeds": "res://assets/creatures_v3/flora_glowreeds.glb",
+  "polish_lily_pads": "res://assets/creatures_v3/flora_lilybulbs.glb",
+  "flower_orb": "res://assets/creatures_v3/flora_trailbloom.glb"
+ }
+}

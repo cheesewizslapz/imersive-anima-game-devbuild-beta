@@ -1,0 +1,138 @@
+{
+  "checkpoint": 14,
+  "boards": 884,
+  "camera_cases": [
+    {
+      "case": "rear_window",
+      "expected_obstruction": true,
+      "file": "camera_review_rear_window.png",
+      "focus_distance_m": 2.82147359848022,
+      "passed": true,
+      "reference_body_transparency": 0.0,
+      "resolutions": 149
+    },
+    {
+      "case": "left_wall",
+      "expected_obstruction": true,
+      "file": "camera_review_left_wall.png",
+      "focus_distance_m": 0.772103071212769,
+      "passed": true,
+      "reference_body_transparency": 0.985444422168862,
+      "resolutions": 157
+    },
+    {
+      "case": "front_pier",
+      "expected_obstruction": true,
+      "file": "camera_review_front_pier.png",
+      "focus_distance_m": 1.59804594516754,
+      "passed": true,
+      "reference_body_transparency": 0.0,
+      "resolutions": 134
+    },
+    {
+      "case": "open_door",
+      "expected_obstruction": false,
+      "file": "camera_review_open_door.png",
+      "focus_distance_m": 4.27518558502197,
+      "passed": true,
+      "reference_body_transparency": 0.0,
+      "resolutions": 0
+    }
+  ],
+  "rendered_walk": {
+    "adapter": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "audio": {
+      "acceptance": "Signal, key path and loop evidence only; listening review required.",
+      "loop_wrapped": true,
+      "mute_key_toggles": 0,
+      "output_peak": 0.0176892466843128,
+      "output_rms": 0.00202232017072039,
+      "playing": true,
+      "sampled_channels": 608960,
+      "started_near_loop_end_for_test": false,
+      "volume_range_db": [
+        -35.9978065490723,
+        -28.0
+      ]
+    },
+    "camera_obstruction_resolutions": 0,
+    "character_clip": "ual1/Idle",
+    "directional_shadow_filter_quality": 4,
+    "elapsed_seconds": 49.5360529999997,
+    "evidence_boundary": "Isolated art scene; not campaign beta or visual acceptance",
+    "foliage_cutout_surfaces": 212,
+    "frame_time_median_ms": 20.0,
+    "frames": 2529,
+    "grounded_physics_frames": 2966,
+    "homestead_cladding_boards": 884,
+    "kind": "rendered-house-trail-walk",
+    "minimum_camera_focus_distance": 4.27518320083618,
+    "passed": true,
+    "pilot_position_save_restore": true,
+    "player_world_offset": [
+      0.739541411399841,
+      0.00627099396660924,
+      9.44534301757813
+    ],
+    "rendered_frames_measured": 2469,
+    "rendering_method": "forward_plus",
+    "review_boundary": "Continuous automatic GPU-rendered route with actual follow-camera, animation and collisions. No manual control, art or performance acceptance implied.",
+    "route_targets_reached": 17,
+    "route_targets_total": 17,
+    "scene": "pilot.tscn",
+    "sun_angular_distance": 0.0,
+    "trail_ecology": {
+      "batches": 34,
+      "blades": 873,
+      "clusters": 262,
+      "nearest_center_to_path_m": 1.90469133853912,
+      "rejected_clearance_or_range": 2007,
+      "scope": "Decorative original foliage/litter; no resources or harvesting; center exclusions retain route and future sites.",
+      "triangles_per_blade": 64
+    },
+    "waypoint_captures": [
+      {
+        "file": "walk_waypoint_0.png",
+        "frame": 1,
+        "waypoint": 0
+      },
+      {
+        "file": "walk_waypoint_3.png",
+        "frame": 515,
+        "waypoint": 3
+      },
+      {
+        "file": "walk_waypoint_5.png",
+        "frame": 771,
+        "waypoint": 5
+      },
+      {
+        "file": "walk_waypoint_6.png",
+        "frame": 872,
+        "waypoint": 6
+      },
+      {
+        "file": "walk_waypoint_9.png",
+        "frame": 1211,
+        "waypoint": 9
+      },
+      {
+        "file": "walk_waypoint_12.png",
+        "frame": 1922,
+        "waypoint": 12
+      },
+      {
+        "file": "walk_waypoint_16.png",
+        "frame": 2427,
+        "waypoint": 16
+      }
+    ]
+  },
+  "visual_review": [
+    "Interior now has separate board courses and staggered floor joints.",
+    "Close-wall view preserves room visibility after fading reference body; actual final character still needs its own camera/material review.",
+    "Tableware appears above the tablecloth in the close interior view; measure source-mesh contact and correct next.",
+    "Wood appearance and room furnishing still need art refinement; these remain prototype sources."
+  ],
+  "next": "Measure tableware contact instead of guessing placement heights, then continue fine detail and forest composition."
+}

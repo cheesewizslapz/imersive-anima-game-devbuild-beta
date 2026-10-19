@@ -1,0 +1,7 @@
+﻿id,name,stat,amount,scope
+AFF_HEALTH,of Shelter,maximum health,12 * material band,any equipment
+AFF_POWER,of Purpose,attack rating,2 * material band,weapons
+AFF_ARMOR,of the Hearth,armor,5 * material band,armor
+AFF_CRIT,of the Clear Eye,critical chance,0.2 percentage points * material band,weapons
+AFF_HASTE,of Practice,cooldown recovery,0.3 percentage points * material band; total cap 12%,any equipment
+AFF_RESIST,of the Crossing,one selected elemental resistance,1 percentage point * material band,any equipment

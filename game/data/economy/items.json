@@ -1,0 +1,737 @@
+{
+ "note": "Extra item records (economy helper, Oct 13, 2026), same format as data/inventory/items.json, loaded by the Inventory after it. 'name' is the toast/vendor name; 'uses' (scrap items) lists burn / grind / feed (data/economy/scrap_uses.json). Ids are readable text, 24 characters or fewer. No pictures yet: the pickup falls back to its toon shape and colour.",
+ "items": [
+  {
+   "id": "junk_wobbly_tooth",
+   "name": "Wobbly Tooth",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.95,
+    0.93,
+    0.82
+   ],
+   "uses": [
+    "feed"
+   ],
+   "note": "scrap: companions love chewing it"
+  },
+  {
+   "id": "junk_cracked_mirror",
+   "name": "Cracked Pocket Mirror",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "crystal",
+   "colour": [
+    0.75,
+    0.85,
+    0.95
+   ],
+   "uses": [
+    "grind"
+   ],
+   "note": "scrap: grinds into silver pigment; shows a face that is not yours"
+  },
+  {
+   "id": "junk_singed_ribbon",
+   "name": "Singed Ribbon",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.9,
+    0.3,
+    0.4
+   ],
+   "uses": [
+    "burn"
+   ],
+   "note": "scrap: burns with a pink flame"
+  },
+  {
+   "id": "junk_giggle_bone",
+   "name": "Hollow Giggle Bone",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.9,
+    0.88,
+    0.8
+   ],
+   "uses": [
+    "burn",
+    "feed"
+   ],
+   "note": "scrap: rattles when nobody is near"
+  },
+  {
+   "id": "junk_slime_rag",
+   "name": "Slime-Soaked Rag",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.45,
+    0.8,
+    0.4
+   ],
+   "uses": [
+    "burn"
+   ],
+   "note": "scrap: burns slow and green"
+  },
+  {
+   "id": "junk_button_eye",
+   "name": "Staring Button",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.2,
+    0.2,
+    0.25
+   ],
+   "uses": [
+    "feed"
+   ],
+   "note": "scrap: blinks. Companions pretend not to notice"
+  },
+  {
+   "id": "junk_glass_dust",
+   "name": "Pinch of Glass Dust",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.8,
+    0.92,
+    1.0
+   ],
+   "uses": [
+    "grind"
+   ],
+   "note": "scrap: already ground, grinds again into silver pigment"
+  },
+  {
+   "id": "junk_wilted_husk",
+   "name": "Wilted Husk Petal",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "leaf",
+   "colour": [
+    0.5,
+    0.6,
+    0.3
+   ],
+   "uses": [
+    "grind",
+    "burn"
+   ],
+   "note": "scrap: grinds into moss pigment"
+  },
+  {
+   "id": "junk_gnawed_cog",
+   "name": "Gnawed Cog",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.6,
+    0.55,
+    0.45
+   ],
+   "uses": [
+    "burn",
+    "grind"
+   ],
+   "note": "scrap: grinds into umber pigment"
+  },
+  {
+   "id": "junk_void_lint",
+   "name": "Void Lint",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.35,
+    0.2,
+    0.55
+   ],
+   "uses": [
+    "burn",
+    "feed",
+    "grind"
+   ],
+   "note": "scrap: fluff from between two worlds"
+  },
+  {
+   "id": "pigment_silver",
+   "name": "Silver Pigment",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.82,
+    0.85,
+    0.92
+   ],
+   "note": "ground from mirror scraps"
+  },
+  {
+   "id": "pigment_moss",
+   "name": "Moss Pigment",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.4,
+    0.6,
+    0.3
+   ],
+   "note": "ground from wilted things"
+  },
+  {
+   "id": "pigment_umber",
+   "name": "Umber Pigment",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.5,
+    0.35,
+    0.22
+   ],
+   "note": "ground from bones and cogs"
+  },
+  {
+   "id": "pigment_violet",
+   "name": "Void Violet Pigment",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.5,
+    0.3,
+    0.8
+   ],
+   "note": "ground from void lint"
+  },
+  {
+   "id": "mat_rift_silk",
+   "name": "Rift Silk",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "feather",
+   "colour": [
+    0.7,
+    0.5,
+    1.0
+   ],
+   "note": "thread spun across a tear in the world"
+  },
+  {
+   "id": "mat_mirror_glass",
+   "name": "Mirror Glass Sliver",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "crystal",
+   "colour": [
+    0.8,
+    0.95,
+    1.0
+   ]
+  },
+  {
+   "id": "mat_void_ink",
+   "name": "Void Ink Drop",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.2,
+    0.1,
+    0.35
+   ],
+   "note": "sticks to the inside of your pocket forever"
+  },
+  {
+   "id": "mat_gravity_seed",
+   "name": "Gravity Seed",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.95,
+    0.8,
+    0.3
+   ],
+   "note": "falls upward when nobody is looking"
+  },
+  {
+   "id": "mat_split_shell",
+   "name": "Split Shell Plate",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "scale",
+   "colour": [
+    0.85,
+    0.75,
+    0.65
+   ]
+  },
+  {
+   "id": "mat_ribbon_sinew",
+   "name": "Ribbon Sinew",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.95,
+    0.4,
+    0.55
+   ],
+   "note": "stretchy, and a little too proud of it"
+  },
+  {
+   "id": "mat_geode_heart",
+   "name": "Geode Heart Chip",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "crystal",
+   "colour": [
+    0.55,
+    0.85,
+    0.9
+   ]
+  },
+  {
+   "id": "mat_glass_quill",
+   "name": "Glass Crow Quill",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "feather",
+   "colour": [
+    0.75,
+    0.9,
+    0.95
+   ]
+  },
+  {
+   "id": "mat_echo_pearl",
+   "name": "Echo Pearl",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.9,
+    0.85,
+    1.0
+   ],
+   "note": "whispers your last sentence back"
+  },
+  {
+   "id": "mat_dragon_ember",
+   "name": "Dragon-Ember Coal",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "crystal",
+   "colour": [
+    1.0,
+    0.45,
+    0.15
+   ],
+   "note": "still warm, still a bit offended"
+  },
+  {
+   "id": "mat_demon_horn",
+   "name": "Demon Horn Chip",
+   "category": "materials",
+   "stack": 99,
+   "picture": "",
+   "shape": "crystal",
+   "colour": [
+    0.6,
+    0.1,
+    0.2
+   ],
+   "note": "hums a tune you almost remember"
+  },
+  {
+   "id": "keep_imp_top_hat",
+   "name": "Imp's Tiny Top Hat",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.15,
+    0.15,
+    0.2
+   ],
+   "note": "too small for anyone, worn by everyone's worst idea"
+  },
+  {
+   "id": "keep_toad_burp_jar",
+   "name": "Jar of Toad Burp",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.6,
+    0.85,
+    0.4
+   ],
+   "note": "do not open at parties"
+  },
+  {
+   "id": "keep_split_antler",
+   "name": "Split Antler Charm",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.9,
+    0.8,
+    0.6
+   ],
+   "note": "one half is in another dimension"
+  },
+  {
+   "id": "keep_hollow_thimble",
+   "name": "Hollow Giant's Thimble",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.7,
+    0.7,
+    0.75
+   ],
+   "note": "a hat for a giant's finger, a bucket for you"
+  },
+  {
+   "id": "keep_crow_monocle",
+   "name": "Glass Crow Monocle",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.8,
+    0.95,
+    1.0
+   ],
+   "note": "everything looks slightly guilty through it"
+  },
+  {
+   "id": "keep_moth_lace",
+   "name": "Mirror Moth Lace",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.9,
+    0.9,
+    1.0
+   ],
+   "note": "its reflection flutters first"
+  },
+  {
+   "id": "keep_roc_egg_shell",
+   "name": "Rift Roc Egg Shell",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.95,
+    0.9,
+    0.8
+   ],
+   "note": "hatched somewhere that is not here"
+  },
+  {
+   "id": "keep_spider_bell",
+   "name": "Mirror Spider's Bell",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.85,
+    0.85,
+    0.9
+   ],
+   "note": "rings eight times for one tap"
+  },
+  {
+   "id": "keep_bloom_tooth",
+   "name": "Snap Bloom Tooth",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    1.0,
+    0.5,
+    0.7
+   ],
+   "note": "a flower's smile, kept"
+  },
+  {
+   "id": "keep_serpent_bow",
+   "name": "Ribbon Serpent Bow",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.95,
+    0.35,
+    0.5
+   ],
+   "note": "ties itself, and unties you"
+  },
+  {
+   "id": "keep_bear_button",
+   "name": "Void Bear's Button",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.3,
+    0.15,
+    0.5
+   ],
+   "note": "holds nothing together, very firmly"
+  },
+  {
+   "id": "keep_boar_tusk_comb",
+   "name": "Mirror Boar Tusk Comb",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.9,
+    0.92,
+    0.95
+   ]
+  },
+  {
+   "id": "keep_hound_whistle",
+   "name": "Rift Hound Whistle",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.75,
+    0.55,
+    1.0
+   ],
+   "note": "only dogs from other worlds can hear it"
+  },
+  {
+   "id": "keep_crab_claw_clip",
+   "name": "Shard Crab Claw Clip",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.6,
+    0.9,
+    0.95
+   ]
+  },
+  {
+   "id": "keep_golem_geode",
+   "name": "Geode Golem's Pocket Geode",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.6,
+    0.5,
+    0.9
+   ]
+  },
+  {
+   "id": "keep_worm_ring",
+   "name": "Split Worm Ring",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.85,
+    0.6,
+    0.5
+   ],
+   "note": "wriggles in two directions"
+  },
+  {
+   "id": "keep_bulb_lamp",
+   "name": "Gravity Bulb Lamp",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    1.0,
+    0.9,
+    0.4
+   ],
+   "note": "its light pools upward"
+  },
+  {
+   "id": "keep_fc_shell_titan",
+   "name": "Titan's Spare Shell",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.9,
+    0.8,
+    0.7
+   ],
+   "note": "first-clear keepsake"
+  },
+  {
+   "id": "keep_fc_dragon",
+   "name": "Sky-Scale Trophy",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    1.0,
+    0.5,
+    0.2
+   ],
+   "note": "first-clear keepsake: the dragon pretends it was a gift"
+  },
+  {
+   "id": "keep_fc_demon",
+   "name": "Demon's Unpaid Contract",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.7,
+    0.1,
+    0.25
+   ],
+   "note": "first-clear keepsake: your name is already on it"
+  },
+  {
+   "id": "keep_fc_dungeon",
+   "name": "Dungeon Boss Doorknob",
+   "category": "keepsakes",
+   "stack": 20,
+   "picture": "",
+   "shape": "",
+   "colour": [
+    0.8,
+    0.7,
+    0.4
+   ],
+   "note": "first-clear keepsake: opens something, somewhere"
+  },
+  {
+   "id": "mat_leather",
+   "name": "Leather",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/ui/icons/items/pouch.png",
+   "shape": "",
+   "colour": [
+    0.62,
+    0.42,
+    0.26
+   ],
+   "uses": [],
+   "note": "crafting material: tanned hide from grazers and boars (placeholder icon: the pouch)"
+  },
+  {
+   "id": "mat_hide",
+   "name": "Raw Hide",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/ui/icons/items/pouch.png",
+   "shape": "",
+   "colour": [
+    0.78,
+    0.62,
+    0.45
+   ],
+   "uses": [],
+   "note": "crafting material: an untanned hide (placeholder icon: the pouch)"
+  },
+  {
+   "id": "mat_chitin",
+   "name": "Chitin Plate",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/ui/icons/items/scale.png",
+   "shape": "scale",
+   "colour": [
+    0.35,
+    0.3,
+    0.22
+   ],
+   "uses": [],
+   "note": "crafting material: shell plate from bugs and crabs (placeholder icon: the scale)"
+  },
+  {
+   "id": "mat_bone",
+   "name": "Bone",
+   "category": "materials",
+   "stack": 99,
+   "picture": "res://assets/ui/icons/items/logs.png",
+   "shape": "",
+   "colour": [
+    0.93,
+    0.9,
+    0.8
+   ],
+   "uses": [],
+   "note": "crafting material: a clean bone (placeholder icon: the logs)"
+  }
+ ]
+}

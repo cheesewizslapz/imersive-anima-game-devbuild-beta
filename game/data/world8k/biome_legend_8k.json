@@ -1,0 +1,195 @@
+{
+ "about": "Biome class ids of biome_8k_*.png (0-14 as v3.1, 15-18 new for the 8 km ring). terrain8k, Oct 12, 2026.",
+ "biomes": [
+  {
+   "id": 0,
+   "key": "river",
+   "description": "Lumen River water",
+   "colours": [
+    "#36b8c4",
+    "#2a9db4",
+    "#1f7f9e"
+   ]
+  },
+  {
+   "id": 1,
+   "key": "oxbow_lake",
+   "description": "Oxbow lake (still water, algae-green)",
+   "colours": [
+    "#5cc4a8",
+    "#3fa892",
+    "#2c8a80"
+   ]
+  },
+  {
+   "id": 2,
+   "key": "stream_pool",
+   "description": "Waterfall stream and plunge pool",
+   "colours": [
+    "#6fe0e6",
+    "#4cc8dc",
+    "#38aed0"
+   ]
+  },
+  {
+   "id": 3,
+   "key": "sandbar",
+   "description": "Peach sandbars and beaches",
+   "colours": [
+    "#f4ddb0",
+    "#e8c896",
+    "#d8b07e"
+   ]
+  },
+  {
+   "id": 4,
+   "key": "mud_reeds",
+   "description": "Riverbank mud and spiral reeds",
+   "colours": [
+    "#8e9a5a",
+    "#79864a",
+    "#6a6f44"
+   ]
+  },
+  {
+   "id": 5,
+   "key": "floodplain_jungle",
+   "description": "Floodplain jungle (varzea)",
+   "colours": [
+    "#3f9468",
+    "#2f7d5c",
+    "#4b4596"
+   ]
+  },
+  {
+   "id": 6,
+   "key": "glowcanopy_jungle",
+   "description": "Glowcanopy jungle on high ground",
+   "colours": [
+    "#4c9e4e",
+    "#3a8a46",
+    "#2f7442"
+   ]
+  },
+  {
+   "id": 7,
+   "key": "hill_crest",
+   "description": "Hill-crest jungle",
+   "colours": [
+    "#66b04e",
+    "#55a046",
+    "#448a3e"
+   ]
+  },
+  {
+   "id": 8,
+   "key": "cliff",
+   "description": "Mossy cliff rock",
+   "colours": [
+    "#93a49c",
+    "#7d8f8a",
+    "#667876"
+   ]
+  },
+  {
+   "id": 9,
+   "key": "scree",
+   "description": "Boulder scree and steep slopes",
+   "colours": [
+    "#a2ab9c",
+    "#8f9a8a",
+    "#79867a"
+   ]
+  },
+  {
+   "id": 10,
+   "key": "clearing",
+   "description": "Hub clearing (cracked sandy stone)",
+   "colours": [
+    "#f0e3b2",
+    "#e6d6a0",
+    "#d6c28a"
+   ]
+  },
+  {
+   "id": 11,
+   "key": "trail",
+   "description": "Dirt trail",
+   "colours": [
+    "#d2aa76",
+    "#c09566",
+    "#a97f56"
+   ]
+  },
+  {
+   "id": 12,
+   "key": "glade",
+   "description": "Glowbloom glade (open meadow, alien flowers)",
+   "colours": [
+    "#9ad85c",
+    "#86c84e",
+    "#74b444"
+   ]
+  },
+  {
+   "id": 13,
+   "key": "spray_moss",
+   "description": "Waterfall spray moss",
+   "colours": [
+    "#6ad884",
+    "#52c472",
+    "#3eaa66"
+   ]
+  },
+  {
+   "id": 14,
+   "key": "plateau_mistwood",
+   "description": "Plateau mistwood above the cliff",
+   "colours": [
+    "#46a670",
+    "#378f62",
+    "#2d7656"
+   ]
+  },
+  {
+   "id": 15,
+   "key": "summit_rock",
+   "description": "Pale summit rock and high scree of the NE range",
+   "colours": [
+    "#c9c6cf",
+    "#b3afbb",
+    "#9893a3"
+   ]
+  },
+  {
+   "id": 16,
+   "key": "snow",
+   "description": "Snow caps on the NE range summits",
+   "colours": [
+    "#f6f8ff",
+    "#e8edfa",
+    "#d6def2"
+   ]
+  },
+  {
+   "id": 17,
+   "key": "tepui_top",
+   "description": "Tepui tops: open table-top heath with glowbloom patches",
+   "colours": [
+    "#78bf62",
+    "#64aa56",
+    "#4f944c"
+   ]
+  },
+  {
+   "id": 18,
+   "key": "basin_lake",
+   "description": "South-west basin lake (still water)",
+   "colours": [
+    "#4fb4b0",
+    "#3c9c9c",
+    "#2c8288"
+   ]
+  }
+ ]
+}

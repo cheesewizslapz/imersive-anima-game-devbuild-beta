@@ -1,0 +1,7 @@
+{
+ "note": "Bag capacity rule (charscreen, Oct 12, 2026), one place: mode none = no carry limit for now; later \"slots\" (max_slots) or \"weight\" (max_weight, each item's weight). Fit (skills helper, Oct 12): drop_favour_active = the share of gear drops picked from pieces the active character can wear (the rest from what the other roster characters can wear).",
+ "mode": "none",
+ "max_slots": 60,
+ "max_weight": 100.0,
+ "drop_favour_active": 0.85
+}

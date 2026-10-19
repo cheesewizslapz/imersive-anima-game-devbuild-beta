@@ -1,0 +1,184 @@
+[
+  {
+    "id": "HANDOFF_FILE_01",
+    "path": "44-Opening-Adventure-Build-Handoff.md",
+    "sha256": "a45dea5e034a4c65594a1bff4ba2f578768141808016683f49e305c2df45a9df",
+    "bytes": 26190,
+    "pre_consolidation_sha256": "d8171a2453530b419497ce3525e48b8cf5869c160e0aad885445d443b1ab7576",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_02",
+    "path": "55-First-Playable-Design-Completion.md",
+    "sha256": "d4162d70365b068240de8b0f44e4386f4c52d3cf4d4c1fb027c93d81a9452685",
+    "bytes": 24006,
+    "pre_consolidation_sha256": "bf59ef9887ab854f0dffa6978df49390c1a67f8e3614bfd86d00de474dd5544b",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_03",
+    "path": "56-First-Playable-Ready-to-Build.md",
+    "sha256": "c38f9dab2ded27980f97b9425f82d980a0c6dda08a167e88f5bfff3a736eb114",
+    "bytes": 5020,
+    "pre_consolidation_sha256": "10b6b6b654f5ba0e9b7ccf1642278b6a17084cb46b0d30b8af904be90b90363f",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_04",
+    "path": "First-Playable-Message-for-Build-Chat.txt",
+    "sha256": "0860bd8684637e41b532878d584f7a074724dfcfb6880c92429fbb6f01ee5a51",
+    "bytes": 3945,
+    "pre_consolidation_sha256": "10b6b6b654f5ba0e9b7ccf1642278b6a17084cb46b0d30b8af904be90b90363f",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_05",
+    "path": "data/opening_event_contracts.json",
+    "sha256": "45302eba7c3d30d131624cf5700b69050ebfc47497ffc1f11bbb3d05474fc1fe",
+    "bytes": 13302,
+    "pre_consolidation_sha256": "45302eba7c3d30d131624cf5700b69050ebfc47497ffc1f11bbb3d05474fc1fe",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_06",
+    "path": "data/opening_dialogue_states.json",
+    "sha256": "53ac70c02f425cdfc99c400b4da36a59f89c290f0598ef4395ee4772f5734a35",
+    "bytes": 50133,
+    "pre_consolidation_sha256": "53ac70c02f425cdfc99c400b4da36a59f89c290f0598ef4395ee4772f5734a35",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_07",
+    "path": "data/opening_system_contracts.json",
+    "sha256": "fb447fe16d4cfb125237b6643e06592eafef24d824f2cdad39601364fae933b7",
+    "bytes": 6859,
+    "pre_consolidation_sha256": "fb447fe16d4cfb125237b6643e06592eafef24d824f2cdad39601364fae933b7",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_08",
+    "path": "data/opening_warrior_action_contracts.json",
+    "sha256": "7b4cea002f38997df3e83a9b044f3b495c6d3e6893aab9343ca30ab588d5243e",
+    "bytes": 9833,
+    "pre_consolidation_sha256": "7b4cea002f38997df3e83a9b044f3b495c6d3e6893aab9343ca30ab588d5243e",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_09",
+    "path": "data/opening_reward_pools.json",
+    "sha256": "9fb8e1e82940518b8824a929cdabad74bc80677623dd93e500af9ea78bfab526",
+    "bytes": 8201,
+    "pre_consolidation_sha256": "9fb8e1e82940518b8824a929cdabad74bc80677623dd93e500af9ea78bfab526",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_10",
+    "path": "data/opening_local_blocking.json",
+    "sha256": "b22754274958f834da7065a7b3bc46a1b57e25ebd37d2fa80b9412517638b220",
+    "bytes": 11572,
+    "pre_consolidation_sha256": "b22754274958f834da7065a7b3bc46a1b57e25ebd37d2fa80b9412517638b220",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_11",
+    "path": "data/opening_clash_timeline.json",
+    "sha256": "2f1fa167e2c92a3a12e4c4380eed8ec6f983ce7fa91f8cbac892edc1fccd6461",
+    "bytes": 2099,
+    "pre_consolidation_sha256": "2f1fa167e2c92a3a12e4c4380eed8ec6f983ce7fa91f8cbac892edc1fccd6461",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_12",
+    "path": "data/opening_asset_deliveries.json",
+    "sha256": "a5ad0ccb69aae1423187b7fb2dc67c528495b29d489f40aff853e43ce58133a3",
+    "bytes": 7011,
+    "pre_consolidation_sha256": "a5ad0ccb69aae1423187b7fb2dc67c528495b29d489f40aff853e43ce58133a3",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_13",
+    "path": "data/opening_closure_acceptance.json",
+    "sha256": "698902ea68bae44d5f506ab09840f38d593bece8b7ca9f0093716bab3b19cdd3",
+    "bytes": 5759,
+    "pre_consolidation_sha256": "698902ea68bae44d5f506ab09840f38d593bece8b7ca9f0093716bab3b19cdd3",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_14",
+    "path": "data/opening_design_closures.json",
+    "sha256": "20c7d1a5e8468bcdfe23c22c97dca4c829cc9c14914b9a4d4187fd25eba123c4",
+    "bytes": 8993,
+    "pre_consolidation_sha256": "20c7d1a5e8468bcdfe23c22c97dca4c829cc9c14914b9a4d4187fd25eba123c4",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_15",
+    "path": "data/opening_build_assets.json",
+    "sha256": "918e3aea2a921663a345d849acc4e156333b7fca4cda0ed0f30e001764553cb4",
+    "bytes": 5835,
+    "pre_consolidation_sha256": "918e3aea2a921663a345d849acc4e156333b7fca4cda0ed0f30e001764553cb4",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_16",
+    "path": "data/opening_build_beats.json",
+    "sha256": "561d5ef1ae246ae16862eedd5dd8fad5ca02c481847d75148a3d3401ef10a2b4",
+    "bytes": 25098,
+    "pre_consolidation_sha256": "561d5ef1ae246ae16862eedd5dd8fad5ca02c481847d75148a3d3401ef10a2b4",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_17",
+    "path": "data/opening_build_rewards.json",
+    "sha256": "2adad31cf98ba52188200fd7cdea5e82f9cfbaab63c82ac501ea8041f2884bd6",
+    "bytes": 6891,
+    "pre_consolidation_sha256": "2adad31cf98ba52188200fd7cdea5e82f9cfbaab63c82ac501ea8041f2884bd6",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_18",
+    "path": "data/opening_build_acceptance.json",
+    "sha256": "d4aa16648e64e289db80dc79d00edc85c18098362616d5a9f2b0538e9107e462",
+    "bytes": 8718,
+    "pre_consolidation_sha256": "d4aa16648e64e289db80dc79d00edc85c18098362616d5a9f2b0538e9107e462",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_19",
+    "path": "data/opening_content_subset.json",
+    "sha256": "418ea132caac7521f04151613a31ed51ebe178da5d5fcd0c0c38ba2dba806b30",
+    "bytes": 2816,
+    "pre_consolidation_sha256": "418ea132caac7521f04151613a31ed51ebe178da5d5fcd0c0c38ba2dba806b30",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_20",
+    "path": "data/opening_build_encounters.json",
+    "sha256": "6f075695c2abb08951c5bcdf35b5c8764144ae30f20bcacab5a2ce30edb41f93",
+    "bytes": 3986,
+    "pre_consolidation_sha256": "6f075695c2abb08951c5bcdf35b5c8764144ae30f20bcacab5a2ce30edb41f93",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_FILE_21",
+    "path": "data/opening_release_contract.json",
+    "sha256": "e9b35ad24d14ad697395e439ade129964b73c0d65cd951dcf704aa273cc09a00",
+    "bytes": 2033,
+    "pre_consolidation_sha256": "e9b35ad24d14ad697395e439ade129964b73c0d65cd951dcf704aa273cc09a00",
+    "design_revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "HANDOFF_TERRAIN_21",
+    "path": "58-Installed-Terrain-Fitting.md",
+    "sha256": "17629bdb19f95a2afe56757f0cb284c4826668878ae917e1f39991d7be1a0ebb",
+    "bytes": 7615,
+    "design_revision": "terrain-fit-installed-2026-10-18-v1"
+  },
+  {
+    "id": "HANDOFF_TERRAIN_22",
+    "path": "data/terrain_fit.json",
+    "sha256": "3412452c513c79ca75a4fed7891febc9a782643585ed70c4ce8e20ff748d973b",
+    "bytes": 1379508,
+    "design_revision": "terrain-fit-installed-2026-10-18-v1"
+  }
+]

@@ -1,0 +1,137 @@
+extends SceneTree
+const OUT := "C:/LocalStudio/GameEngine/_terrain_work/codex-tree-check/"
+var failures := 0
+class ErrorLog extends Logger:
+	var errors: Array[String] = []
+	func _log_error(_function: String, file: String, _line: int, code: String, rationale: String, _editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		if error_type != ERROR_TYPE_WARNING: errors.append(file + ": " + code + " " + rationale)
+var error_log := ErrorLog.new()
+func _initialize() -> void:
+	OS.add_logger(error_log)
+	run.call_deferred()
+func check(ok: bool, label: String) -> void:
+	print("LAYOUT18 %s %s" % ["PASS" if ok else "FAIL", label])
+	if not ok: failures += 1
+func run() -> void:
+	check(OS.get_user_data_dir().contains("codex-tree-check"), "isolated user data")
+	if failures: quit(1); return
+	root.get_node("SaveManager").set("autosave_enabled", false)
+	root.get_node("SettingsRegistry").call("set_value", "save_mirror", false)
+	root.get_node("SaveMirror").set("folder_override", OUT + "mirror-test/")
+	var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/world_tree_v4/island_layout_plan.json"))
+	var flora: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/world_tree_v4/island_flora_instances_lod1.json"))
+	var falls: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/world_tree_v4/waterfalls_lod1.json"))
+	var collision_data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/world_tree_v4/island_collision_lod1.json"))
+	var hub: Node3D = load("res://scenes/hub/hub_main.tscn").instantiate()
+	root.add_child(hub)
+	current_scene = hub
+	for i in 400: await physics_frame
+	var prop: Node3D
+	var terrain: Object
+	for n in hub.find_children("world_tree*", "Node3D", true, false):
+		if n.get_script() == load("res://scripts/world/world_tree_v4_prop.gd"): prop = n
+	for n in hub.find_children("*", "Terrain3D", true, false): terrain = n.get("data")
+	check(prop != null and terrain != null, "live world and terrain loaded")
+	if prop == null or terrain == null: quit(1); return
+	var islands := prop.get_node("Islands") as Node3D
+	check(prop.get("island_nodes").size() == 31, "all 31 islands load")
+	var centers := {}
+	var by_id := {}
+	var rock_min := INF
+	var island_triangles := 0
+	for entry in plan.islands:
+		by_id[entry.id] = entry
+		var xyz: Array = flora[entry.id].origin
+		var world := islands.to_global(Vector3(xyz[0], xyz[2], -xyz[1]))
+		centers[entry.id] = world
+		check(Vector2(world.x - entry.x, world.z - entry.z).length() < 0.2 and absf(world.y - entry.y) < 0.2, entry.id + " preserves saved X/Z and planned altitude")
+		var island: Node3D = prop.get("island_nodes")[entry.id]
+		for mesh_node in prop.call("_meshes", island):
+			for surface in mesh_node.mesh.get_surface_count():
+				var arrays: Array = mesh_node.mesh.surface_get_arrays(surface)
+				var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+				var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+				island_triangles += indices.size() / 3 if not indices.is_empty() else vertices.size() / 3
+				var mat: Material = mesh_node.mesh.surface_get_material(surface)
+				if mat != null and mat.resource_name in ["M_Rock", "M_RockDark"]:
+					for vertex in vertices: rock_min = minf(rock_min, mesh_node.to_global(vertex).y)
+	check(rock_min > float(plan.peak_y) + 100, "actual island rock undersides clear exact terrain peak")
+	print("LAYOUT18 rock minimum ", rock_min, " peak ", plan.peak_y, " base triangles ", island_triangles)
+	var space := root.world_3d.direct_space_state
+	for id in centers:
+		var center: Vector3 = centers[id]
+		var radius := float(collision_data[id][0].radius)
+		var ray := PhysicsRayQueryParameters3D.create(center + Vector3.UP * radius * 0.9, center - Vector3.UP * radius * 0.9, 1)
+		var hit := space.intersect_ray(ray)
+		var island: Node3D = prop.get("island_nodes")[id]
+		check(not hit.is_empty() and island.is_ancestor_of(hit.collider), id + " has collision at new location")
+	var wanted_falls := 0
+	for entry in plan.islands:
+		if entry.fall != null: wanted_falls += 1
+	check(falls.size() == wanted_falls and falls.size() > 3, "terrain-selected anima falls replace the old three destinations")
+	for fall in falls:
+		var target: Dictionary = by_id[fall.island].fall
+		var p := islands.to_global(Vector3(fall.pool[0], fall.terrain_y - 322.72, -fall.pool[1]))
+		var ground := float(terrain.call("get_height", p))
+		check(Vector2(p.x - target.x, p.z - target.z).length() < 0.2 and absf(p.y - ground) < 1.0, str(fall.island) + " anima terminates on measured terrain")
+	var connected := {"ISLAND_00": true}
+	for repeat in 31:
+		for edge in plan.connections:
+			if connected.has(edge.from): connected[edge.to] = true
+			if connected.has(edge.to): connected[edge.from] = true
+	check(connected.size() == 31, "saved vine network connects all 31 islands")
+	if OS.get_cmdline_user_args().has("--shots"):
+		for controller in get_nodes_in_group("day_night"): controller.call("snap_to", 0.0)
+		var player := hub.get_node("Player") as Node3D
+		player.set_physics_process(false)
+		var cam := Camera3D.new()
+		cam.far = 30000
+		cam.fov = 68
+		hub.add_child(cam)
+		cam.current = true
+		var views := [["pass18-map-overview", Vector3(6400, 6800, 8200), Vector3(0, 2600, 0)],
+			["pass18-island-face", centers.ISLAND_01 + Vector3(650, -60, 800), centers.ISLAND_01 - Vector3.UP * 170],
+			["pass18-island-growth", centers.ISLAND_01 + Vector3(240, 220, 340), centers.ISLAND_01 + Vector3.UP * 90]]
+		if not falls.is_empty():
+			var f: Dictionary = by_id[falls[0].island].fall
+			views.append(["pass18-anima-contact", Vector3(f.x + 150, f.y + 95, f.z + 180), Vector3(f.x, f.y + 35, f.z)])
+		for view in views:
+			cam.global_position = view[1]
+			cam.look_at(view[2])
+			player.global_position = cam.global_position - Vector3.UP * 3
+			for i in 45: await process_frame
+			await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png(OUT + view[0] + ".png")
+		for controller in get_nodes_in_group("day_night"): controller.call("snap_to", 1.0)
+		cam.global_position = centers.ISLAND_01 + Vector3(650, -60, 800)
+		cam.look_at(centers.ISLAND_01 - Vector3.UP * 170)
+		player.global_position = cam.global_position - Vector3.UP * 3
+		for i in 60: await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(OUT + "pass18-island-night.png")
+		if OS.get_cmdline_user_args().has("--motion"):
+			DirAccess.make_dir_recursive_absolute(OUT + "pass18-motion/")
+			var f: Dictionary = by_id[falls[0].island].fall
+			var contact := Vector3(f.x, f.y + 22, f.z)
+			var began := Time.get_ticks_msec()
+			for frame in 60:
+				var t := (Time.get_ticks_msec() - began) / 1000.0
+				cam.global_position = contact + Vector3(cos(t * 0.07) * 75, 12, sin(t * 0.07) * 75 + 80)
+				cam.look_at(contact)
+				player.global_position = cam.global_position - Vector3.UP * 3
+				await create_timer(1.0 / 12.0).timeout
+				await RenderingServer.frame_post_draw
+				var shot := root.get_texture().get_image()
+				shot.resize(640, 360, Image.INTERPOLATE_LANCZOS)
+				shot.save_png(OUT + "pass18-motion/%03d.png" % frame)
+		var started := Time.get_ticks_msec()
+		for i in 120: await process_frame
+		print("LAYOUT18 last-view 120-frame wall average ms ", (Time.get_ticks_msec() - started) / 120.0, " (single test view, not map budget)")
+	hub.queue_free()
+	for i in 8:
+		await physics_frame
+		await process_frame
+	check(error_log.errors.is_empty(), "no runtime, shader or scene-cleanup errors")
+	for error in error_log.errors: print("LAYOUT18 ERROR ", error)
+	print("LAYOUT18 RESULT ", "PASS" if failures == 0 else "FAIL", " failures=", failures)
+	quit(0 if failures == 0 else 1)

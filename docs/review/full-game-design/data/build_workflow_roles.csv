@@ -1,0 +1,7 @@
+﻿id,name,responsibility,boundary,assignment,status
+ROLE_TYLER,Tyler,"Vision, meaningful visual decisions and final acceptance.","Approve or reject a reviewable milestone, not every small production choice.",,planned; not dispatched
+ROLE_REVIEW,Design and build reviewer,"Keep canon, inspect evidence, compare design to delivered gameplay and maintain the issue ledger.",Review snapshots and completed gates. Do not modify an active maker's files or run a second competing implementation.,,planned; not dispatched
+ROLE_LEAD,Build lead and integrator,"Own game integration, dependency order, versioned builds, saves and rollback.",One integration writer for shared scenes/catalogs. Stage accepted deliveries before mainline integration.,,planned; not dispatched
+ROLE_ASSETS,Asset manager,"Turn requirements into exact briefs; reserve IDs/paths; track source, dependencies, deliveries and QA.",One authoritative register writer. Do not claim an asset accepted because its source was generated.,,planned; not dispatched
+ROLE_MAKER,Asset makers,"Make assigned models, rigs, animation, materials, VFX, icons or audio to a frozen brief.",Work only in the assigned staging directory/isolated checkout. Do not edit shared game scenes or another maker's work.,,planned; not dispatched
+ROLE_QA,Independent QA,"Check import, gameplay-scale presentation, mechanics and regressions against the same revision.",Report reproducible defects and evidence; do not silently redesign or repair other owners' active tasks.,,planned; not dispatched

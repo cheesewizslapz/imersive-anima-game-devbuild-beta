@@ -1,0 +1,21 @@
+# Carrying precision: no false full loads or concealed over-delivery
+
+October 16, 2026. This is a numerical integrity correction, not a complete body model or human chooser. Whole readiness remains false and normal people runs remain blocked.
+
+The exact swallowed/cargo accounting exposed a mismatch with the older rounded carried-load calculation. Three runtime counterexamples were reproduced: a tiny actual swallow left positive cargo space but collection silently treated it as full; an exact overload could be hidden by the displayed float mass; and a rounded time/unit-mass intersection could commit more actual mass than the supplied physical profile. The initial XML has four failures and one pass: the fourth failure checks a newly proposed exact-mass inspection property, not a fourth old runtime defect.
+
+`EmbodiedPerson.load_exact_kg` now sums represented material quantities and mass-per-unit values exactly. It is backend state, never a conscious fact sent to a person. Collection distinguishes positive space from zero even when the display value rounds them together. If the clock cannot resolve the positive physical event, the diagnostic stops explicitly rather than fabricating full cargo, zero availability, a minimum work slice or a new rate.
+
+`LandStock.preview_debit` previews the existing finite source's actual rounding without mutation. Before any person's clock commits, the session checks the projected receiving inventory mass against the already supplied physical profile. An inconsistent numeric intersection halts as a missing model. No extra load, invented replacement rate, rest action or hidden information is committed. The source debit convention and all physical profile values remain unchanged.
+
+These failures are backend diagnostic errors. They do not become invisible barriers or behavioural instructions. This does not validate the carrying-capacity profile; real strength, posture, fatigue, injury, development and context-sensitive carrying still require mechanisms and compatible evidence. The examples are synthetic. No work allowance, task preference, desired abundance, survival or social outcome is added.
+
+**108 focused checks passed; the full staged suite passed 483 tests, 1 skipped, 2 existing warnings in 215.57 seconds.** Its exact 97-file source census/snapshot, original counterexamples and XML are under `out/autonomy-audit-2026-10-16/carried-mass-precision/`. The suite was run in a prepared review copy; `application.json` records whether that exact source was applied and checked in the working project. 
+
+The exact earlier 96-file source plus proposed regression file are preserved in `before-source.zip` with an inventory. Checks cover source/body rollback on unsupported numeric domains, exact swallowed-plus-carried conservation and continued normal collection in a representable half-kilogram case. Existing joint checks exercise the unchanged sensory, memory, motion and controller wiring. The census includes retained prototypes and is not an audit of every branch or a whole-simulation numerical proof.
+
+The first staged full run had seven temporary-folder setup errors in the sandbox, with no assertion failures. The isolated render case passed after approved execution outside that sandbox. Both full XML files are retained; use `precision-full-escalated.xml` for the completed run. This environment failure was not hidden by skipping affected tests or changing simulation code.
+
+The [original university record for Dalla Man et al. 2006](https://www.research.unipd.it/handle/11577/2452545) was rechecked for the next body dependency. It describes a nonlinear oral-glucose-appearance model evaluated against tracer-based measurements. Its record is not a complete whole-food energy, hunger or digestion mechanism, and the published PDF is listed as restricted. No coefficient, meal schedule, universal absorption delay or new body model was imported; no research file was downloaded.
+
+The next body/experience/choice work remains digestion, absorption, water and energy, actual bodily reception, and audited individual motivation/deliberation instead of command fixtures. This patch does not complete those systems or the raw-input retention boundary in other trusted callbacks. The historical master and separate stable copy are preserved.

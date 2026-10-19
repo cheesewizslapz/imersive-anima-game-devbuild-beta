@@ -1,0 +1,317 @@
+{
+  "date": "2026-10-18",
+  "records": 1968,
+  "unique_ids": 1968,
+  "by_kind": {
+    "region": 11,
+    "settlement": 12,
+    "district": 47,
+    "building": 104,
+    "dungeon": 16,
+    "hunt": 10,
+    "site": 17,
+    "island": 31,
+    "landing": 3,
+    "opening": 7,
+    "prop": 30,
+    "room": 64,
+    "open_area": 64,
+    "resource": 742,
+    "habitat": 137,
+    "grave": 30,
+    "street": 34,
+    "road": 35,
+    "main_quest": 20,
+    "side_quest": 93,
+    "mount_quest": 5,
+    "discovery": 3,
+    "contract": 12,
+    "lake_quest": 3,
+    "activity": 10,
+    "protected_area": 3,
+    "objective": 120,
+    "person": 108,
+    "quest_object": 39,
+    "story_route": 16,
+    "island_link": 30,
+    "flight_route": 3,
+    "terrain_route": 109
+  },
+  "references": 18,
+  "input_manifest": [
+    {
+      "name": "regions",
+      "count": 11,
+      "sha256": "1aa32128fdb4adaa5644182dfc45b977db4db99f8a16b9965af802f772d970ff"
+    },
+    {
+      "name": "settlements",
+      "count": 12,
+      "sha256": "d2aa05fc02872ceaaa93671520a81d7359427c41d611a4bd4c0445c4e7949491"
+    },
+    {
+      "name": "settlement_extents",
+      "count": 12,
+      "sha256": "7afbc844f383adcaaab2cafb0e9330108ba62d424f085ec4fcca477423eeca64"
+    },
+    {
+      "name": "settlement_districts",
+      "count": 47,
+      "sha256": "85c453d0bb5291d6e423614e2f79944e21830c4483d5c1608957635e29601c4a"
+    },
+    {
+      "name": "settlement_blocks",
+      "count": 104,
+      "sha256": "1339c0ce528eda85c9eb7c4c04a20d41989298250a3c86797aefc8e70ce0b08d"
+    },
+    {
+      "name": "settlement_streets",
+      "count": 34,
+      "sha256": "3454ea2a90633eaec1f6776235e878c2a9c054e1cdbfa0992a0786cbd2cd5b6a"
+    },
+    {
+      "name": "placements",
+      "count": 54,
+      "sha256": "39cb9d6450204f72c861a11af3316c86d4eb3ae1a2f621a893e8fc03318756f2"
+    },
+    {
+      "name": "islands",
+      "count": 31,
+      "sha256": "8d11b498855e3216178fc1b5a916d27438077544f87c23d426056796823d9884"
+    },
+    {
+      "name": "island_connections",
+      "count": 30,
+      "sha256": "51d272c790ea5331d0878596105421aa5ce0cb31203532cf611d56e74725f7df"
+    },
+    {
+      "name": "existing_roads",
+      "count": 35,
+      "sha256": "fc919043a44530581e0802f3769826e633d7485beb078d6aceab4fd4f606a725"
+    },
+    {
+      "name": "campaign_routes",
+      "count": 16,
+      "sha256": "e10969d00d91b1f903f8afa2cc93c219ae931da490ca86daaa800dd6d0acabf0"
+    },
+    {
+      "name": "dungeons",
+      "count": 16,
+      "sha256": "3518f9d78a26d122ac90a8da23dc7fe95891329b4f4ed444d0ac81c1503254dd"
+    },
+    {
+      "name": "dungeon_rooms",
+      "count": 64,
+      "sha256": "7ee7f10ac9d5277dfc81dabce33ad224be51ef2d7defd766e62d399264d5dd78"
+    },
+    {
+      "name": "dungeon_room_connections",
+      "count": 52,
+      "sha256": "73310fd8896734973d04ab3ab6b4d8defa0b3c512c0a70fd62ee485f17440924"
+    },
+    {
+      "name": "wilderness_bosses",
+      "count": 10,
+      "sha256": "0071709474ada9cb2d817c383fc3aa1aeaac420019fe3578a27e1c7a12aa736a"
+    },
+    {
+      "name": "creatures",
+      "count": 25,
+      "sha256": "1b3c6a23192e74ae6b76ae2c76df18d1ebb70d1300631247d1bd05281f3be0ba"
+    },
+    {
+      "name": "npcs",
+      "count": 108,
+      "sha256": "2668d1be0d86e83e941f772bb10ff52d385018e0b32f4baef93f0cc58016c627"
+    },
+    {
+      "name": "main_quests",
+      "count": 20,
+      "sha256": "61d885d196cc309bc14c37e90923231e2400e4d03d8d73a4087300e99d9fc9aa"
+    },
+    {
+      "name": "main_quest_stages",
+      "count": 120,
+      "sha256": "13824b33ef463c72ec75dd40c9a30dadb9f961453cf9a8ae3e673d3e4d02a901"
+    },
+    {
+      "name": "side_quests",
+      "count": 93,
+      "sha256": "08996432133278bf72110f5207b9e83c370fc2811480cf4cf8a0b257a5544e3a"
+    },
+    {
+      "name": "quest_placement_bindings",
+      "count": 213,
+      "sha256": "eacb62b7622c7b94c6df5b2ed8826155acaa8c43509c6a071f994d5b70f7e572"
+    },
+    {
+      "name": "quest_interactables",
+      "count": 39,
+      "sha256": "5b2339e3c9de118ff637ac5071fcc5bd7c708515d031fcd2df1805cf03006b2a"
+    },
+    {
+      "name": "surface_coverage",
+      "count": 64,
+      "sha256": "3bc7b2b0c283dcc4b5e0dfd0e31cb4a5bbb1116c31999700c1df90a7fae48b12"
+    },
+    {
+      "name": "resource_patches",
+      "count": 742,
+      "sha256": "1be1373f3633c33f3c0361e5e52164363f3240e807399c9bd19367d683c8aaa9"
+    },
+    {
+      "name": "habitat_plan",
+      "count": 137,
+      "sha256": "9f31912effc50320b277a3565d879e6b17befa7206594366a321f06a6aa6b36c"
+    },
+    {
+      "name": "gravesite_candidates",
+      "count": 27,
+      "sha256": "58f112e58ebcbf1871a8bce8280719485300459fb42a6f9bbe5057bf933396c1"
+    },
+    {
+      "name": "opening_build_sites",
+      "count": 7,
+      "sha256": "49894addcac1e92c7568966097712bacd2d6fd7b32590946bacf0b59f0c60dcb"
+    },
+    {
+      "name": "opening_local_blocking",
+      "count": 30,
+      "sha256": "b22754274958f834da7065a7b3bc46a1b57e25ebd37d2fa80b9412517638b220"
+    },
+    {
+      "name": "opening_build_beats",
+      "count": 17,
+      "sha256": "561d5ef1ae246ae16862eedd5dd8fad5ca02c481847d75148a3d3401ef10a2b4"
+    },
+    {
+      "name": "opening_build_dialogue",
+      "count": 43,
+      "sha256": "e55138505c20ddf0d6c9dc9fe8376f7c8568730aa1ea470ee9029075668c26e1"
+    },
+    {
+      "name": "flight_training_landings",
+      "count": 3,
+      "sha256": "cdd29c701ab79ee6b2ceb6bd25286ca5012e297df1c79faff4e0ccc6f0db94f9"
+    },
+    {
+      "name": "flight_training_routes",
+      "count": 3,
+      "sha256": "d51c5cf5585228e5fb541bc5b3ca293bc325cddfb616eab98bdbeb3a3ef32c28"
+    },
+    {
+      "name": "underwater_cities",
+      "count": 2,
+      "sha256": "8415c783d577366288fa9ca271083a06c4411403ef5d1e5bc2d3a76ac586dfbe"
+    },
+    {
+      "name": "native_resource_names",
+      "count": 300,
+      "sha256": "fe86ccc3f15c892e33740abc46eaa1cf089a21d84d4a2dfe9cab30f07d3b8879"
+    },
+    {
+      "name": "native_creature_names",
+      "count": 25,
+      "sha256": "9e573319d0510173467ad605a702da55f8b5ae474df77a500ad80e9f0002e6da"
+    },
+    {
+      "name": "classes",
+      "count": 7,
+      "sha256": "f97eea56adff0f63f8d5ffc32ceb9d36cde24399f7985f6daebd1b5b59474dc7"
+    },
+    {
+      "name": "skills",
+      "count": 17,
+      "sha256": "bda7a998ec7a6669bcb49d6fb7bd99d36b02260002cf3adcf34ef87c5ac61207"
+    },
+    {
+      "name": "items",
+      "count": 1145,
+      "sha256": "d9dea40cb66e5193bcec0d5d806a2beeef35aee6635632dd522c494a7c110c4e"
+    },
+    {
+      "name": "recipes",
+      "count": 968,
+      "sha256": "7df67284f1582fe5ec817aecfb6b55d0fa18fae6aac45a306a0ad31d3a1aec72"
+    },
+    {
+      "name": "class_abilities",
+      "count": 168,
+      "sha256": "3f3818df413162c5d96db1968a25e0350f1ebfcecb61befcfd033679b964a0a0"
+    },
+    {
+      "name": "vendors",
+      "count": 34,
+      "sha256": "9ff69e03a088679413f6cfaa06adcb3687d1fcb673edf31792b515013f25331c"
+    },
+    {
+      "name": "mounts",
+      "count": 8,
+      "sha256": "0a9bd79b33759e8ac31fdbc9457bfe70b224732bfee3bb2455846a08d4d01368"
+    },
+    {
+      "name": "companions",
+      "count": 9,
+      "sha256": "11cd0975c0fa41aeacea5460429e56cb03d6e6d02ddd2db5c7e912bc6020f7c4"
+    },
+    {
+      "name": "factions",
+      "count": 7,
+      "sha256": "4ee156208b3b557697ead4c07348ffa691a3e36a085a00d1aed1b9f70f695970"
+    },
+    {
+      "name": "design_gap_ledger",
+      "count": 12,
+      "sha256": "e6a10cc5c404f5cb64dc300cf576085d0825c0139931a844a6c3c909247d1bbc"
+    },
+    {
+      "name": "riding_quests",
+      "count": 5,
+      "sha256": "a40da3582b45e2bafdbd17c43d6bf15889c2e9675697bd2dbb90b9cc41ce954a"
+    },
+    {
+      "name": "riding_quest_stages",
+      "count": 19,
+      "sha256": "acaf34cfaf8107aeb0aedeb16b0bbcb415a7ac8cdcfb685d352cae6bda2ff08d"
+    },
+    {
+      "name": "lake_city_missions",
+      "count": 3,
+      "sha256": "16951a5acf3b8aa762771463d63d31ea287893b18d8f1be299bbee816b43ec0f"
+    },
+    {
+      "name": "special_discoveries",
+      "count": 3,
+      "sha256": "44eddbeab7756467dc6536112eeeeaa0ff9e0dcc65b567907e8174a9b228e3a5"
+    },
+    {
+      "name": "local_contracts",
+      "count": 12,
+      "sha256": "34f763e559ad4a91ff09471050db521426793906fc69316fcdedd7374c3906f9"
+    },
+    {
+      "name": "agility_routes",
+      "count": 10,
+      "sha256": "1b8e35df0682d58ed263948a875092dc61793f7e80322be8b45d85612f249a32"
+    },
+    {
+      "name": "opening_grave_candidates",
+      "count": 3,
+      "sha256": "fd9663b1fbf90f4aae956a08d2e9e6f180eaefe8db1805313bf3bf3e8e9f8af1"
+    },
+    {
+      "name": "protected_design_zones",
+      "count": 3,
+      "sha256": "bab1780bd00873ee9e50a3cb0df8c330d64fbd473be4de1a1f772210e5a01054"
+    }
+  ],
+  "checks": [
+    "Unique record IDs",
+    "All parent IDs resolve",
+    "All references resolve",
+    "All records have map anchors or labeled coarse/schematic anchors",
+    "Original game source files were read only"
+  ],
+  "browser": "Pending independent browser interaction check",
+  "runtime": "Game not run; no acceptance results reset"
+}

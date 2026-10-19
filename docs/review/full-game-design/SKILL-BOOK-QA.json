@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": 7441,
+  "desktop": [
+    1440,
+    1000
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "browser": "Headless Microsoft Edge via Playwright",
+  "skill_book_sha256": "f48a508ecddddcedc43438e59dc26049e76c2c6dde0cad67a1818a619db0bc4b",
+  "errors": [],
+  "scope": "Design HTML interactions and recipe-path accounting only; not game testing."
+}

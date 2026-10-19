@@ -1,0 +1,19 @@
+{
+  "checked_at_utc": "2026-10-18T13:26:30.281Z",
+  "thread_id": "01a14239-75f4-7710-bc13-6beb42ed6259",
+  "host": "local",
+  "cursor": "5760fcf9-e4dd-4aa6-b32c-9c32a4606835:4",
+  "observed_status": "active inProgress; maker addressing sampled joint-deformation flags and preparing isolated Godot preview",
+  "scope": "dragon and demon only; adventure remains on user hold",
+  "observed_exports": [
+    {"path": "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\cyan_bone_dragon\\production_refinement\\cyan_bone_dragon.glb", "bytes": 4911308, "modified_utc": "2026-10-18T13:17:57.5842726Z"},
+    {"path": "C:\\LocalStudio\\Assets\\original\\reference_builds\\2026-10-17\\multiview\\horned_hollow\\production_refinement\\horned_hollow.glb", "bytes": 5844708, "modified_utc": "2026-10-18T13:17:58.9897285Z"}
+  ],
+  "source_inspection": "Read animation_manifest.json in each production_refinement folder. Dragon manifest declares 15 clips; demon manifest declares 13. Both explicitly say Motion revision; exported runtime visual validation required. Counts are manifest declarations, not independent export or gameplay acceptance. Both folders contain new strain_diagnosis.json files dated 13:24:53Z; their presence is not a pass result.",
+  "concerns": [
+    "Maker reports local joint-deformation trouble is still being corrected. Do not treat these interim exports as accepted.",
+    "Full motion, transitions, effects and gameplay-camera Godot evidence remain pending; prior still-preview observations remain limited to their sampled poses."
+  ],
+  "action": "No message sent: active maker already identified and owns the remaining deformation corrections. No competing tests launched against evolving files and no source files or acceptance results changed.",
+  "next_checkpoint": "Use saved cursor; review stable corrected export and observed isolated Godot animation/effect evidence when delivered."
+}

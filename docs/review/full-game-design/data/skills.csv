@@ -1,0 +1,18 @@
+﻿id,name,cap,scope,action,station,available_to,main_story_gate
+SK01,Fishing,100,fish,"Catch the visible school with a timed tension release; missed timing loses time, not the rod.",water,all seven classes and peoples,False
+SK02,Cooking,100,meal,"Combine a protein and local produce, then stop the heat at the indicated simmer; queued dishes use the same recipe.",hearth,all seven classes and peoples,False
+SK03,Mining,100,ore,Read the seam and strike the exposed face; weak-point hits shorten extraction without increasing the finite seam yield.,rock seam,all seven classes and peoples,False
+SK04,Smithing,100,metal,Prepare a metal blank and shape the requested component; correct heat reduces work time without a random failure.,forge,all seven classes and peoples,False
+SK05,Crafting,100,assembly,"Select a functional form, preview its components and finish the assembly; building uses the same material ledger.",bench,all seven classes and peoples,False
+SK06,Runecraft,100,rune,Trace a bounded circuit and seat prepared ink; marks direct existing Anima and cannot create souls or open dimensional gates.,inscription table,all seven classes and peoples,False
+SK07,Gemcutting,100,gem,"Inspect inclusions, choose a cut and polish; all standard cuts succeed, with advanced cuts unlocking different attributes.",lapidary wheel,all seven classes and peoples,False
+SK08,Woodcutting,100,timber,Choose a marked harvest trunk and follow grain; living civic supports and World Tree branches cannot be felled.,managed grove,all seven classes and peoples,False
+SK09,Firemaking,100,fuel,"Prepare clean fuel and manage draft; controlled heat serves cooking, smithing and ceramics without griefing through spreadable fire.",kiln,all seven classes and peoples,False
+SK10,Foraging,100,herb,"Identify a plant from leaf and habitat, harvest the mature portion and leave the next shoot; no invisible poison coin flip.",plant patch,all seven classes and peoples,False
+SK11,Alchemy,100,brew,Combine prepared extracts and stabilize the visible reaction; a cancelled batch returns ingredients before commitment.,alembic,all seven classes and peoples,False
+SK12,Farming,100,produce,"Prepare soil, plant, water and harvest; irrigation quality changes growth speed, never randomly destroys offline crops.",cultivated bed,all seven classes and peoples,False
+SK13,Hunting,100,hide,"Read spoor and wind, then choose a lawful hunt or nonlethal sample objective; kills are not required for every research task.",wildlife territory,all seven classes and peoples,False
+SK14,Relic Recovery,100,relic,"Record context, uncover by layers and brace the piece before lifting; civic records go to custodians rather than being sold as loot.",survey site,all seven classes and peoples,False
+SK15,Anima Tending,100,conductor,"Measure pressure, open a bypass and replace a bounded fitting; safety control precedes repair and no action reverses transformed biology.",flow workstation,all seven classes and peoples,False
+SK16,Agility,100,route,Read the next foothold and commit a traverse; alternate main paths remain available and falls return to safe footing.,marked optional route,all seven classes and peoples,False
+SK17,Beastkeeping,100,care kit,"Observe a willing animal, meet its care needs and practice a handling cue; ownership, trust and safe habitat matter.",animal shelter,all seven classes and peoples,False
