@@ -15,6 +15,8 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - Require a generator's own completion marker and inspect stderr: Blender can exit successfully after a Python error.
 - Use isolated save folders and disabled autosave in tests; never touch player saves.
 - Make test runners resolve their root from their own location; a fixed path silently tests a different copy. (2026-10-19, pilot hip/torso)
+- A "flaky" test that fails twice in different ways is a bug until proven otherwise; record the blocking state, not just pass/fail. (2026-10-19, pilot ckpt31)
+- A safety timeout must live with the code that waits, not only in a loop that tests or pauses can switch off. (2026-10-19, pilot ckpt31)
 - Label frame-time numbers by what they measure (GPU timer or frame delta, vsync, resolution, GPU model); a frame delta is not GPU time. (2026-10-19, pilot hip/torso)
 
 ## Performance
@@ -44,6 +46,7 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - Close a grip by fitting the handle to natural joint proportions; closing each joint until contact stops on the fingertip and makes a claw. (2026-10-19, pilot grip)
 - Measure skeleton-modifier results inside the modifier; the engine restores modifier output after the frame. (2026-10-19, pilot grip)
 - Let the torso share an overhead wind-up (open, extend, lift the clavicle) rather than raising the arm further; the shoulder mesh stops crushing. (2026-10-19, pilot hip/torso)
+- Check reach (arm length + tool grip-to-tip vs shoulder-to-target) before tuning tool angles; a too-far stance forces arm and tool into one straight line. (2026-10-19, pilot ckpt32)
 
 ## Process
 - Match the camera before and after a repair, or a removal can look like a viewpoint change.
