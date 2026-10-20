@@ -274,6 +274,9 @@ for it in items:
         child_rec = {"node_name": ob2.name, "offset_m_godot": to_godot(off_pos),
                      "markers": [{"name": (mk if mk == "Grip_Off" else mk + "_Off"), "position_m": to_godot(Vector(pos) + Vector(off_pos))} for mk, pos in cm.items()]}
     tris = A.tri_count(ob) + (A.tri_count(ob2) if offf else 0)
+    dotted = [c.name for c in ob.children if "." in c.name]
+    if dotted:
+        raise RuntimeError(f"marker names not clean for {it['id']}: {dotted}")
     A.export_gltf(ob, os.path.join(OUT, "tools", "PRP_" + it["id"] + ".gltf"), "../_textures")
     # icon: classic diagonal presentation (rotate a copy of the transform only for the render)
     if fam in ("AXE", "PICK", "FIELD_KNIFE", "FORAGE_SHEARS", "FISHING_ROD"):  # edge toward -Y: show the profile from +X
@@ -284,6 +287,11 @@ for it in items:
         A.icon_render(ob, cam, os.path.join(RAW, it["id"] + ".png"), az=-12, el=10, margin=1.12)
     ob.rotation_euler = (0, 0, 0)
     coll.hide_render = True
+    # Blender names are scene-unique: once exported, give this item's markers and off-part unique names so the next
+    # item's markers get the exact spec names (no '.001' suffix; the format forbids dots).
+    for c in list(ob.children):
+        c.name = c.name.split(".")[0] + "__" + it["id"]
+    bad = [c.name for c in ob.children if "." in c.name]
     dims = [round(x, 3) for x in ob.dimensions]
     REPORT[it["id"]] = {"name": it["name"], "band": b, "family": fam, "tris": tris, "dims_m": dims, "hold_class": hold, "skills": skills}
     MARK.append({"item_id": it["id"], "kind": "tool", "form": fam.lower(), "hold_class": hold, "hand": "main",
