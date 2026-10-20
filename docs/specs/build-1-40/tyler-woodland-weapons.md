@@ -10,3 +10,5 @@ Plan (next build stage, owner B0-data / item wiring):
 3. Add catalog rows as level ~10 start-area gear and tools (C rarity; stats from canon weapon_profiles and tool tiers).
 4. Bind them in `art_manifest.json` with accepted:false, check grips with the hold validator, and replace the pilot's catalogue axe and pick on the gathering belt.
 Studio original (Tyler), no outside licence.
+
+**Tyler, 2026-10-20: do NOT add abilities, skills or combat changes for these weapons.** Some files carry animations. Keep their clips untouched and unused for now. They go in as equippable items and gathering tools only, with the existing class abilities unchanged. Combat for them gets discussed after Tyler plays.
