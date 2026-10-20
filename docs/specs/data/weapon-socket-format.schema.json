@@ -1,0 +1,530 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "anima/weapon-socket-format/0.1.0",
+  "title": "Immersive Anima item marker file, socket table and validator config (format 0.1.0)",
+  "description": "UNTESTED draft for Route A of the weapon handling plan. Spec: docs/specs/2026-10-19-weapon-marker-socket-format.md. Every default here is PROVISIONAL until Tyler rules on the open question it names (OQ 10 aim markers, OQ 20 axis rule, OQ 21 socket authoring, OQ 22 socket count, OQ 23 thresholds, OQ 29 tool scale). Three document types share this schema, picked by the 'format' field. The schema cannot check everything: spec section 9 lists the pre-checks the validator must run before any pose check (unique names, references that resolve, orthonormal transforms, unit directions, socket row uniqueness).",
+  "oneOf": [
+    { "$ref": "#/$defs/itemMarkersDoc" },
+    { "$ref": "#/$defs/socketTableDoc" },
+    { "$ref": "#/$defs/validatorConfigDoc" }
+  ],
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "description": "untested = written, never run. checked_in_engine = loaded and looked at in Godot. validated = passed the Route B validator.",
+      "enum": ["untested", "checked_in_engine", "validated"]
+    },
+    "vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "transform": {
+      "description": "Full Godot Transform3D: basis columns x, y, z and origin, metres. Never Euler angles. Must be a pure rotation plus translation (orthonormal, determinant +1). The schema cannot check that; the validator pre-checks it (spec section 9). Mirror by rotation, never negative scale.",
+      "type": "object",
+      "properties": {
+        "x": { "$ref": "#/$defs/vec3" },
+        "y": { "$ref": "#/$defs/vec3" },
+        "z": { "$ref": "#/$defs/vec3" },
+        "origin": { "$ref": "#/$defs/vec3" }
+      },
+      "required": ["x", "y", "z", "origin"],
+      "additionalProperties": false
+    },
+    "identityTransform": {
+      "const": { "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1], "origin": [0, 0, 0] }
+    },
+    "source": {
+      "description": "Where a value came from. code = a literal in pilot code. data = a pilot data file. runtime_log = measured by the running pilot and written to its notes or evidence. derived = computed from the above, or from a read-only parse of an asset file, in this file. assumed = not checked anywhere. authored = placed by hand on a marker empty in Blender (future items).",
+      "enum": ["code", "data", "runtime_log", "derived", "assumed", "authored"]
+    },
+    "sourcedNumber": {
+      "type": "object",
+      "properties": {
+        "value": { "type": "number" },
+        "source": { "$ref": "#/$defs/source" },
+        "ref": { "type": "string" },
+        "note": { "type": "string" }
+      },
+      "required": ["value", "source"],
+      "additionalProperties": false
+    },
+    "markerName": {
+      "description": "Fixed marker vocabulary (spec section 3). Adding a name is a minor version bump. Names are Pascal words joined by underscores, except ArrowRest, which keeps the OQ 10 spelling: PROVISIONAL (OQ 10). No dots, hyphens or spaces, and no ending Godot reads as an import hint (_col, _convcol, _colonly, _convcolonly, _occ, _occonly, _navmesh, _noimp, _rigid, _vehicle, _wheel, _alpha, _vcol, _loop, _cycle, or the same after '-' or '$'; trailing digits are ignored by that test). The Blender empty name and the Godot Node3D name are the same string.",
+      "enum": [
+        "Grip_Main", "Grip_Off",
+        "Tip", "Edge", "Impact_Face", "Beak_Tip",
+        "Muzzle", "ArrowRest",
+        "Trail_Start", "Trail_End",
+        "Butt", "Head_Top",
+        "Face_Centre", "Boss", "Rim_Top", "Rim_Bottom", "Rim_Leading", "Forearm_Strap",
+        "Cut_Point", "Nib", "Spark_Point", "Bristle_Tip", "Reel_Handle", "Edge_Mid"
+      ]
+    },
+    "marker": {
+      "type": "object",
+      "properties": {
+        "name": { "$ref": "#/$defs/markerName" },
+        "role": {
+          "description": "grip = a hand seat. contact = where the item meets the target. aim = shot origin or direction (OQ 10). trail = swing trail end. anchor = shape points the validator samples (butt, head top). carry = a point that seats on a carry slot.",
+          "enum": ["grip", "contact", "aim", "trail", "anchor", "carry"]
+        },
+        "position_m": { "$ref": "#/$defs/vec3" },
+        "direction": {
+          "description": "Optional unit vector in the item frame: edge normal for Edge, shot direction for Muzzle, face normal for Impact_Face. Unit length is a validator pre-check, not a schema rule.",
+          "$ref": "#/$defs/vec3"
+        },
+        "required": { "type": "boolean" },
+        "source": { "$ref": "#/$defs/source" },
+        "ref": { "type": "string" },
+        "note": { "type": "string" }
+      },
+      "required": ["name", "role", "position_m", "source"],
+      "additionalProperties": false,
+      "if": { "properties": { "name": { "const": "Grip_Main" } }, "required": ["name"] },
+      "then": {
+        "properties": {
+          "role": { "const": "grip" },
+          "position_m": { "const": [0, 0, 0] }
+        }
+      }
+    },
+    "markerList": {
+      "description": "Exactly one Grip_Main, role grip, at the origin. Other names must also be unique; the schema cannot check that, the validator pre-checks it.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/marker" },
+      "contains": {
+        "type": "object",
+        "properties": { "name": { "const": "Grip_Main" } },
+        "required": ["name"]
+      },
+      "minContains": 1,
+      "maxContains": 1
+    },
+    "axisRule": {
+      "description": "PROVISIONAL (OQ 20). Origin = main-hand grip centre, +Y up the haft toward the business end, +Z toward the edge or working face. Blender: stand the item upright, edge facing you in Front view (Blender -Y becomes glTF/Godot +Z).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^oq20-(provisional|confirmed)-[0-9]+$" },
+        "origin": { "const": "Grip_Main" },
+        "up_axis": { "const": "+Y" },
+        "edge_axis": { "const": "+Z" },
+        "blender_authoring": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "origin", "up_axis", "edge_axis", "status"],
+      "additionalProperties": false
+    },
+    "units": {
+      "type": "object",
+      "properties": {
+        "length": { "const": "m" },
+        "angle": { "const": "deg" }
+      },
+      "required": ["length", "angle"],
+      "additionalProperties": false
+    },
+    "holdClass": {
+      "description": "PROVISIONAL list (OQ 22: one socket per hand per hold class). Adding a class is a minor version bump. A class with no clip set falls back to plain idle (OQ 26).",
+      "enum": ["one_hand", "two_hand", "twin", "shield", "bow", "crossbow", "staff", "focus", "bracer"]
+    },
+    "carrySlot": {
+      "enum": ["carry_back", "carry_hip_l", "carry_hip_r", "carry_belt"]
+    },
+    "checkId": {
+      "description": "Checks from the report's validator table, the weapon cards' field 9 (handle_axis, palm_side) and this format (length, markers_match). Thresholds live in the validator config document; params on an item check override one value for that item only.",
+      "enum": ["grip_seat", "palm_side", "handle_axis", "offhand_on_grip", "edge_facing", "carry_up", "tip_above_floor", "body_intersection", "sheath_swap", "rest_hash", "tool_contact", "length", "markers_match"]
+    },
+    "itemCheck": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/checkId" },
+        "clip_tags": { "type": "array", "items": { "type": "string" } },
+        "params": {
+          "description": "Per-item overrides of the validator config. Allowed keys depend on the check id (spec section 9).",
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "note": { "type": "string" }
+      },
+      "required": ["id"],
+      "additionalProperties": false,
+      "allOf": [
+        { "if": { "properties": { "id": { "const": "grip_seat" } } }, "then": { "properties": { "params": { "propertyNames": { "enum": ["max_distance_m"] } } } } },
+        { "if": { "properties": { "id": { "enum": ["palm_side", "rest_hash", "body_intersection"] } } }, "then": { "properties": { "params": { "maxProperties": 0 } } } },
+        { "if": { "properties": { "id": { "const": "handle_axis" } } }, "then": { "properties": { "params": { "propertyNames": { "enum": ["max_angle_deg"] } } } } },
+        { "if": { "properties": { "id": { "const": "offhand_on_grip" } } }, "then": { "properties": { "params": { "propertyNames": { "enum": ["max_distance_before_ik_m", "max_distance_after_ik_m"] } } } } },
+        { "if": { "properties": { "id": { "const": "edge_facing" } } }, "then": { "properties": { "params": { "propertyNames": { "enum": ["max_angle_to_swing_deg", "max_angle_to_front_deg"] } } } } },
+        { "if": { "properties": { "id": { "const": "carry_up" } } }, "then": { "properties": { "params": { "propertyNames": { "enum": ["min_up_dot"] } } } } },
+        { "if": { "properties": { "id": { "const": "tip_above_floor" } } }, "then": { "properties": { "params": { "propertyNames": { "enum": ["min_clearance_m"] } } } } },
+        { "if": { "properties": { "id": { "const": "sheath_swap" } } }, "then": { "properties": { "params": { "propertyNames": { "enum": ["max_distance_m"] } } } } },
+        { "if": { "properties": { "id": { "const": "tool_contact" } } }, "then": { "properties": { "params": { "propertyNames": { "enum": ["max_distance_m"] } } } } },
+        { "if": { "properties": { "id": { "const": "length" } } }, "then": { "properties": { "params": { "propertyNames": { "enum": ["tolerance_pct"] } } } } },
+        { "if": { "properties": { "id": { "const": "markers_match" } } }, "then": { "properties": { "params": { "propertyNames": { "enum": ["max_distance_m"] } } } } }
+      ]
+    },
+    "child": {
+      "description": "PROVISIONAL (OQ 22). A separately held part of one inventory item, such as each blade of Twin Blades (report Card 3: Blade_R and Blade_L, each with its origin at its own fist). Each child has its own Grip_Main at its own origin and is seated by the socket row for its own hand.",
+      "type": "object",
+      "properties": {
+        "child_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "node_name": { "type": "string" },
+        "hand": { "enum": ["main", "off"] },
+        "length_m": { "$ref": "#/$defs/sourcedNumber" },
+        "markers": { "$ref": "#/$defs/markerList" },
+        "note": { "type": "string" }
+      },
+      "required": ["child_id", "node_name", "hand", "markers"],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "item_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "kind": { "enum": ["weapon", "tool", "off_hand"] },
+        "form": {
+          "description": "Canon weapon form (chapter 25) or tool family (canon tool-belt data), lower case.",
+          "type": "string"
+        },
+        "hold_class": { "$ref": "#/$defs/holdClass" },
+        "hand": {
+          "description": "Socket lookup, PROVISIONAL (OQ 22): main = the dominant hand's row (R by default); off = the L row, seating this item's own Grip_Main; both = the R row seats Grip_Main and the off hand reaches Grip_Off as an IK and validator target (no L parenting row). Items with children: each child uses its own hand.",
+          "enum": ["main", "off", "both"]
+        },
+        "revision": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(-[a-z0-9-]+)?$" },
+        "status": { "$ref": "#/$defs/status" },
+        "asset": {
+          "type": "object",
+          "properties": {
+            "project": { "type": "string" },
+            "path": { "type": "string" },
+            "frame": {
+              "description": "rule = the mesh already follows the axis rule. legacy = it does not, and mesh_correction (rotation and translation) turns it into the rule frame.",
+              "enum": ["rule", "legacy"]
+            },
+            "mesh_correction": {
+              "description": "Transform from the asset as stored on disk to the rule frame: rule_point = mesh_correction * asset_point. Includes the translation that puts the measured grip centre on the origin. Must be identity when frame is rule. In option 1 (spec section 11) only the validator applies it; nothing is put on a node.",
+              "$ref": "#/$defs/transform"
+            },
+            "note": { "type": "string" }
+          },
+          "required": ["path", "frame"],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": { "properties": { "frame": { "const": "legacy" } }, "required": ["frame"] },
+              "then": { "required": ["mesh_correction"] }
+            },
+            {
+              "if": { "properties": { "frame": { "const": "rule" } }, "required": ["frame"] },
+              "then": { "properties": { "mesh_correction": { "$ref": "#/$defs/identityTransform" } } }
+            }
+          ]
+        },
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "length_m": { "$ref": "#/$defs/sourcedNumber" },
+            "grip_from_butt_m": { "$ref": "#/$defs/sourcedNumber" },
+            "handle_radius_m": { "$ref": "#/$defs/sourcedNumber" },
+            "mass_kg": { "$ref": "#/$defs/sourcedNumber" }
+          },
+          "required": ["length_m"],
+          "additionalProperties": false
+        },
+        "display_scale": {
+          "description": "PROVISIONAL (OQ 29). Uniform prop scale about Grip_Main, stored as data. Marker positions and dimensions are stored at scale 1. Pose checks use scaled marker positions; the length check uses the unscaled asset (spec section 8). Sockets never carry scale.",
+          "type": "object",
+          "properties": {
+            "value": { "type": "number", "exclusiveMinimum": 0 },
+            "pivot": { "const": "Grip_Main" },
+            "applied_before_validation": { "const": true },
+            "candidate_range": {
+              "type": "array",
+              "items": { "type": "number", "exclusiveMinimum": 0 },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "status": { "type": "string" },
+            "source": { "$ref": "#/$defs/source" },
+            "ref": { "type": "string" },
+            "note": { "type": "string" }
+          },
+          "required": ["value", "pivot", "applied_before_validation", "status"],
+          "additionalProperties": false
+        },
+        "markers": { "$ref": "#/$defs/markerList" },
+        "children": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/child" }
+        },
+        "contact": {
+          "description": "Contact feedback (shards, sound). marker = where feedback is emitted; it may differ from validator.contact_marker. sound: one res:// path, a variant pool (array of paths, played at random), or null when no sound exists.",
+          "type": "object",
+          "properties": {
+            "marker": { "$ref": "#/$defs/markerName" },
+            "surface": { "type": "string" },
+            "sound": {
+              "oneOf": [
+                { "type": "string" },
+                { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+                { "type": "null" }
+              ]
+            },
+            "as_read": { "type": "string" },
+            "source": { "$ref": "#/$defs/source" },
+            "ref": { "type": "string" },
+            "note": { "type": "string" }
+          },
+          "required": ["marker", "sound"],
+          "additionalProperties": false
+        },
+        "carry": {
+          "type": "object",
+          "properties": {
+            "slot": { "$ref": "#/$defs/carrySlot" },
+            "note": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "validator": {
+          "type": "object",
+          "properties": {
+            "contact_marker": { "$ref": "#/$defs/markerName" },
+            "edge_axis": { "const": "+Z" },
+            "body_samples": {
+              "description": "Points from one marker to another checked against body capsules. count, if given, overrides the config's body_intersection.sample_count.",
+              "type": "object",
+              "properties": {
+                "from": { "$ref": "#/$defs/markerName" },
+                "to": { "$ref": "#/$defs/markerName" },
+                "count": { "type": "integer", "minimum": 2 }
+              },
+              "required": ["from", "to"],
+              "additionalProperties": false
+            },
+            "floor_markers": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/markerName" }
+            },
+            "checks": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/itemCheck" }
+            }
+          },
+          "required": ["edge_axis", "checks"],
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "checks": {
+                "contains": {
+                  "type": "object",
+                  "properties": { "id": { "enum": ["edge_facing", "tool_contact"] } },
+                  "required": ["id"]
+                }
+              }
+            },
+            "required": ["checks"]
+          },
+          "then": { "required": ["contact_marker"] }
+        },
+        "legacy_frame": {
+          "description": "Free-form description of how the item is set up today, before it follows the rule. Read by people, not by the validator.",
+          "type": "object"
+        },
+        "provenance": {
+          "description": "Summary of which values are measured and which are assumed.",
+          "type": "object",
+          "properties": {
+            "code": { "type": "array", "items": { "type": "string" } },
+            "data": { "type": "array", "items": { "type": "string" } },
+            "runtime_log": { "type": "array", "items": { "type": "string" } },
+            "derived": { "type": "array", "items": { "type": "string" } },
+            "assumed": { "type": "array", "items": { "type": "string" } },
+            "authored": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["item_id", "kind", "form", "hold_class", "hand", "revision", "status", "asset", "dimensions", "display_scale", "markers", "validator"],
+      "additionalProperties": false
+    },
+    "itemMarkersDoc": {
+      "type": "object",
+      "properties": {
+        "format": { "const": "anima.item_markers" },
+        "format_version": { "$ref": "#/$defs/semver" },
+        "status": { "$ref": "#/$defs/status" },
+        "axis_rule": { "$ref": "#/$defs/axisRule" },
+        "units": { "$ref": "#/$defs/units" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/item" }
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["format", "format_version", "status", "axis_rule", "units", "items"],
+      "additionalProperties": false
+    },
+    "socketRow": {
+      "type": "object",
+      "properties": {
+        "socket_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "kind": { "enum": ["hold", "carry"] },
+        "hold_class": { "$ref": "#/$defs/holdClass" },
+        "carry_slot": { "$ref": "#/$defs/carrySlot" },
+        "hand": { "enum": ["R", "L"] },
+        "item_id": {
+          "description": "PROVISIONAL (OQ 22). null or absent = the shared row for the hold class. An item_id = a per-item row, added only when the validator shows the shared row misses for that item. Lookup takes the per-item row first. Uniqueness key: (kind, hold_class or carry_slot, hand, item_id).",
+          "oneOf": [ { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }, { "type": "null" } ]
+        },
+        "bone": { "type": "string" },
+        "node_name": { "type": "string" },
+        "seats_marker": {
+          "description": "The marker this row parents at the socket. Always Grip_Main in 0.1.0 (of the item, or of the child held in this hand). Grip_Off is never seated by a row; it is an IK and validator target.",
+          "const": "Grip_Main"
+        },
+        "transform": {
+          "description": "Item root (Grip_Main, rule frame) expressed in the bone's own space: socket = hand_global_pose^-1 * item_grip_global. Null until baked.",
+          "oneOf": [ { "$ref": "#/$defs/transform" }, { "type": "null" } ]
+        },
+        "authored_in": {
+          "description": "PROVISIONAL (OQ 21): sockets are authored in Godot on the imported skeleton.",
+          "const": "godot_imported_skeleton"
+        },
+        "authored_from": {
+          "type": "object",
+          "properties": {
+            "clip": { "type": "string" },
+            "time_s": { "type": "number", "minimum": 0 }
+          },
+          "required": ["clip", "time_s"],
+          "additionalProperties": false
+        },
+        "status": { "enum": ["not_baked", "baked_untested", "validated"] },
+        "note": { "type": "string" }
+      },
+      "required": ["socket_id", "kind", "hand", "bone", "seats_marker", "transform", "authored_in", "status"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "hold" } }, "required": ["kind"] },
+          "then": { "required": ["hold_class"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "carry" } }, "required": ["kind"] },
+          "then": { "required": ["carry_slot"] }
+        },
+        {
+          "if": { "properties": { "status": { "enum": ["baked_untested", "validated"] } }, "required": ["status"] },
+          "then": {
+            "required": ["authored_from"],
+            "properties": { "transform": { "$ref": "#/$defs/transform" } }
+          }
+        }
+      ]
+    },
+    "socketTableDoc": {
+      "type": "object",
+      "properties": {
+        "format": { "const": "anima.socket_table" },
+        "format_version": { "$ref": "#/$defs/semver" },
+        "status": { "$ref": "#/$defs/status" },
+        "axis_rule": { "$ref": "#/$defs/axisRule" },
+        "units": { "$ref": "#/$defs/units" },
+        "skeleton": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "bone_count": { "type": "integer", "minimum": 1 },
+            "bone_map": { "type": "string" }
+          },
+          "required": ["id"],
+          "additionalProperties": false
+        },
+        "rest_hash": {
+          "type": "object",
+          "properties": {
+            "algorithm": { "const": "sha256-rest-v1" },
+            "value": {
+              "oneOf": [
+                { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                { "type": "null" }
+              ]
+            },
+            "note": { "type": "string" }
+          },
+          "required": ["algorithm", "value"],
+          "additionalProperties": false
+        },
+        "import_settings": {
+          "description": "Snapshot of the skeleton import options the sockets were baked against. Keys are the option paths exactly as written in the skeleton subresource of the .import file (for example retarget/bone_map, retarget/rest_fixer/retarget_method, retarget/rest_fixer/fix_silhouette/enable). A Resource(...) value is stored as its res:// path string. Any change invalidates every socket.",
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z0-9_]+(/[a-z0-9_]+)*$" },
+          "additionalProperties": { "type": ["string", "number", "boolean", "null"] }
+        },
+        "sockets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/socketRow" }
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["format", "format_version", "status", "axis_rule", "units", "skeleton", "rest_hash", "import_settings", "sockets"],
+      "additionalProperties": false
+    },
+    "threshold": {
+      "type": "object",
+      "properties": {
+        "value": { "type": ["number", "null"] },
+        "label": {
+          "description": "PROVISIONAL (OQ 23) = a value OQ 23 names. report starting value = from the report's validator table or card field 9, not in OQ 23. canon = a canon rule. format default = set by this format. ASSUMED = not sourced. per item = no shared value; each item sets it in params.",
+          "enum": ["PROVISIONAL (OQ 23)", "report starting value", "canon", "format default", "ASSUMED", "per item"]
+        },
+        "source": { "type": "string" }
+      },
+      "required": ["value", "label"],
+      "additionalProperties": false
+    },
+    "validatorConfigDoc": {
+      "type": "object",
+      "properties": {
+        "format": { "const": "anima.validator_config" },
+        "format_version": { "$ref": "#/$defs/semver" },
+        "status": { "$ref": "#/$defs/status" },
+        "axis_rule": { "$ref": "#/$defs/axisRule" },
+        "units": { "$ref": "#/$defs/units" },
+        "thresholds": {
+          "type": "object",
+          "properties": {
+            "grip_seat": { "type": "object", "properties": { "max_distance_m": { "$ref": "#/$defs/threshold" } }, "required": ["max_distance_m"], "additionalProperties": false },
+            "palm_side": { "type": "object", "maxProperties": 0 },
+            "handle_axis": { "type": "object", "properties": { "max_angle_deg": { "$ref": "#/$defs/threshold" } }, "required": ["max_angle_deg"], "additionalProperties": false },
+            "offhand_on_grip": { "type": "object", "properties": { "max_distance_before_ik_m": { "$ref": "#/$defs/threshold" }, "max_distance_after_ik_m": { "$ref": "#/$defs/threshold" } }, "required": ["max_distance_before_ik_m", "max_distance_after_ik_m"], "additionalProperties": false },
+            "edge_facing": { "type": "object", "properties": { "max_angle_to_swing_deg": { "$ref": "#/$defs/threshold" }, "max_angle_to_front_deg": { "$ref": "#/$defs/threshold" } }, "required": ["max_angle_to_swing_deg", "max_angle_to_front_deg"], "additionalProperties": false },
+            "carry_up": { "type": "object", "properties": { "min_up_dot": { "$ref": "#/$defs/threshold" } }, "required": ["min_up_dot"], "additionalProperties": false },
+            "tip_above_floor": { "type": "object", "properties": { "min_clearance_m": { "$ref": "#/$defs/threshold" } }, "required": ["min_clearance_m"], "additionalProperties": false },
+            "body_intersection": { "type": "object", "properties": { "sample_count": { "$ref": "#/$defs/threshold" } }, "required": ["sample_count"], "additionalProperties": false },
+            "sheath_swap": { "type": "object", "properties": { "max_distance_m": { "$ref": "#/$defs/threshold" } }, "required": ["max_distance_m"], "additionalProperties": false },
+            "rest_hash": { "type": "object", "maxProperties": 0 },
+            "tool_contact": { "type": "object", "properties": { "max_distance_m": { "$ref": "#/$defs/threshold" } }, "required": ["max_distance_m"], "additionalProperties": false },
+            "length": { "type": "object", "properties": { "tolerance_pct": { "$ref": "#/$defs/threshold" } }, "required": ["tolerance_pct"], "additionalProperties": false },
+            "markers_match": { "type": "object", "properties": { "max_distance_m": { "$ref": "#/$defs/threshold" } }, "required": ["max_distance_m"], "additionalProperties": false }
+          },
+          "required": ["grip_seat", "palm_side", "handle_axis", "offhand_on_grip", "edge_facing", "carry_up", "tip_above_floor", "body_intersection", "sheath_swap", "rest_hash", "tool_contact", "length", "markers_match"],
+          "additionalProperties": false
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["format", "format_version", "status", "axis_rule", "units", "thresholds"],
+      "additionalProperties": false
+    }
+  }
+}

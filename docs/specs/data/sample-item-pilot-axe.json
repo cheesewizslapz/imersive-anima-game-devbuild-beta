@@ -1,0 +1,308 @@
+{
+  "format": "anima.item_markers",
+  "format_version": "0.1.0",
+  "status": "untested",
+  "axis_rule": {
+    "id": "oq20-provisional-1",
+    "origin": "Grip_Main",
+    "up_axis": "+Y",
+    "edge_axis": "+Z",
+    "blender_authoring": "Stand the item upright (Blender +Z up), edge facing you in Front view (toward Blender -Y), grip centre on the Blender world origin. The glTF export Y-up swap turns that into Godot +Y up the haft and +Z toward the edge.",
+    "status": "PROVISIONAL (OQ 20)"
+  },
+  "units": { "length": "m", "angle": "deg" },
+  "notes": [
+    "UNTESTED sample. It describes the pilot axe and pick as they are today and how they map to the PROVISIONAL (OQ 20) axis rule. Nothing in the pilot was changed, re-exported or run for this file.",
+    "Pilot facts were read from the pilot project (anima-visual-pilot): res://scripts/gathering_contact_modifier.gd, gathering_visual.gd, gathering_grip_modifier.gd, gathering_contact_feedback.gd, source/adapt_catalogue_tools.py, source/catalogue-tool-adaptation.json, source/gathering-motion-review.json and CLAUDE-RESUME.md.",
+    "The two GLBs were also parsed read-only with Python (no Godot, no Blender), running the same vertex window as measure_handle(). The parse reproduces the pilot's logged handle radii (axe 1.71 cm, pick 2.56-2.57 cm), so it agrees with the code. Values from that parse are tagged derived.",
+    "The adapted GLB origin is NOT the grip. source/adapt_catalogue_tools.py puts the origin at the centre of the whole tool's bounding box (head included) across the shaft, 0.12 m above the butt. The pilot's fit() seats the measured handle centre (centre_tool), not the origin, in the palm. So Grip_Main here is the measured handle centre, and mesh_correction carries a translation as well as a rotation.",
+    "Every position is in the rule frame at display scale 1."
+  ],
+  "items": [
+    {
+      "item_id": "pilot_axe",
+      "kind": "tool",
+      "form": "axe",
+      "hold_class": "one_hand",
+      "hand": "main",
+      "revision": "2026-10-19-sample-r2",
+      "status": "untested",
+      "asset": {
+        "project": "anima-visual-pilot",
+        "path": "res://assets/adapted/catalogue_axe_working.glb",
+        "frame": "legacy",
+        "mesh_correction": {
+          "x": [0, 0, -1],
+          "y": [0, 1, 0],
+          "z": [1, 0, 0],
+          "origin": [0, 0, 0.0408]
+        },
+        "note": "rule_point = mesh_correction * asset_point: turn +90 deg about Y (asset -X edge to +Z), then move +0.0408 m along Z so the measured handle centre (asset x = +0.0408) lands on the origin. This replaces the code's 180 deg flip; it is not added to it. Not applied anywhere."
+      },
+      "dimensions": {
+        "length_m": {
+          "value": 0.65,
+          "source": "data",
+          "ref": "anima-visual-pilot source/catalogue-tool-adaptation.json, axe length_m"
+        },
+        "grip_from_butt_m": {
+          "value": 0.12,
+          "source": "data",
+          "ref": "anima-visual-pilot source/catalogue-tool-adaptation.json, axe grip_from_base_m",
+          "note": "Inside the report's Card 9 hammer band (hand 0.08-0.12 m above the butt)."
+        },
+        "handle_radius_m": {
+          "value": 0.0171,
+          "source": "runtime_log",
+          "ref": "measured at load by measure_handle() in res://scripts/gathering_grip_modifier.gd; value recorded in CLAUDE-RESUME.md and source/gathering-motion-review.json",
+          "note": "A window-clipped bounding-box value, not a true radius: measure_handle() takes vertices with -0.11 < y < 0.22 and |x| < 0.06 in the tool frame, and the curved axe handle runs past that window. Per height slice at grip height the handle half-width is about 1.5-1.6 cm (derived, GLB parse). In the rule frame the same window would not clip the handle and gives about 2.09 cm (derived)."
+        }
+      },
+      "display_scale": {
+        "value": 1.0,
+        "pivot": "Grip_Main",
+        "applied_before_validation": true,
+        "candidate_range": [1.1, 1.25],
+        "status": "PROVISIONAL (OQ 29). 1.0 is what the pilot uses today; 1.1-1.25 is the report's suggestion and is untested.",
+        "source": "code",
+        "ref": "_align_grip() in res://scripts/gathering_visual.gd sets an orthonormal basis (no extra scale); the GLB was sized to 0.65 m at adaptation.",
+        "note": "Scaling the axe also scales the handle radius (1.1-1.25 gives 1.88-2.14 cm from the logged value), which changes the fitted finger curl. The length check still uses the unscaled 0.65 m (spec section 8)."
+      },
+      "markers": [
+        {
+          "name": "Grip_Main",
+          "role": "grip",
+          "position_m": [0, 0, 0],
+          "required": true,
+          "source": "derived",
+          "ref": "centre_tool from measure_handle() (res://scripts/gathering_grip_modifier.gd line 35), seated by fit() line 112; recomputed by the read-only GLB parse: asset x = +0.0408, z = 0.0 (tool frame after the 180 deg flip: x = -0.0408)",
+          "note": "Approximate. The axe handle is curved and the |x| < 0.06 window clips its outer side, so this centre mixes heights. Per height slice, the handle centre at grip height (y about -0.03 to +0.02) sits at rule z = -0.016 to -0.018, i.e. 1.6-1.8 cm behind this point (derived). This point is kept because it is what the pilot seats in the palm, which keeps the socket conversion exact."
+        },
+        {
+          "name": "Edge",
+          "role": "contact",
+          "position_m": [0, 0.44, 0.1558],
+          "direction": [0, 0, 1],
+          "required": true,
+          "source": "derived",
+          "ref": "res://scripts/gathering_contact_modifier.gd: tip = Vector3(.115, .44, 0) for AXE (code, tool frame, +X blade, origin at the bounding-box centre), converted with rule_from_legacy: (x, y, z) -> (-z, y, x + 0.0408)",
+          "note": "The code calls this point tip. On an axe it is the strike point on the bit's edge, so this format names it Edge. The GLB's furthest edge vertex is at rule z = 0.1565 (derived), so the point sits on the edge."
+        },
+        {
+          "name": "Butt",
+          "role": "anchor",
+          "position_m": [0, -0.119, -0.007],
+          "required": false,
+          "source": "derived",
+          "ref": "centroid of the lowest GLB vertices (within 3 mm of the bottom), rule frame",
+          "note": "Measured from the mesh. The bottom of the handle sits 7 mm behind the haft line through Grip_Main because the handle is curved."
+        },
+        {
+          "name": "Head_Top",
+          "role": "anchor",
+          "position_m": [0, 0.519, 0.003],
+          "required": false,
+          "source": "derived",
+          "ref": "highest GLB vertices within 2.5 cm of the haft line, rule frame",
+          "note": "Top of the head over the haft. The bit's top corner is higher (y 0.53 at z 0.144); the item's full length 0.65 m runs butt to that corner."
+        }
+      ],
+      "contact": {
+        "marker": "Edge",
+        "surface": "wood",
+        "sound": [
+          "res://assets/audio/wood_chop_cc0.ogg",
+          "res://assets/audio/kenney-impact/impactWood_heavy_000.ogg",
+          "res://assets/audio/kenney-impact/impactWood_heavy_001.ogg",
+          "res://assets/audio/kenney-impact/impactWood_heavy_002.ogg",
+          "res://assets/audio/kenney-impact/impactWood_heavy_003.ogg",
+          "res://assets/audio/kenney-impact/impactWood_heavy_004.ogg"
+        ],
+        "as_read": "2026-10-19, gathering_contact_feedback.gd as saved at 21:34 local, while the pilot job was still changing it",
+        "source": "code",
+        "ref": "res://scripts/gathering_contact_feedback.gd WOOD_CLIPS, played through an AudioStreamRandomizer by sound_for('AXE')",
+        "note": "A snapshot, not run here. The main session should re-read gathering_contact_feedback.gd before committing and update or drop this list. Licence: the Kenney impact clips and wood_chop_cc0.ogg fall under the 'Pilot assets/audio, to check' row of studio/ASSET-LICENCES.md and need their own lines (the Kenney folder ships a CC0 licence file)."
+      },
+      "carry": {
+        "note": "No carry slot yet. The pilot hides the tool when work stops."
+      },
+      "validator": {
+        "contact_marker": "Edge",
+        "edge_axis": "+Z",
+        "body_samples": { "from": "Butt", "to": "Head_Top" },
+        "floor_markers": ["Edge", "Head_Top", "Butt"],
+        "checks": [
+          { "id": "grip_seat", "note": "Socket to Grip_Main; threshold from the validator config (report starting value 1 cm, not an OQ 23 value)." },
+          { "id": "handle_axis" },
+          { "id": "edge_facing", "clip_tags": ["contact"], "note": "Item +Z within 35 deg of the swing, PROVISIONAL (OQ 23), and within 60 deg of the character front (report starting value). Needs the rule-frame correction first: the pilot aims +X today." },
+          { "id": "tool_contact", "clip_tags": ["contact"], "params": { "max_distance_m": 0.03 }, "note": "Threshold ASSUMED (borrowed from the report's field-knife row). The pilot already measures this distance as contact_error_m (res://scripts/check_wrist.gd, phases .31-.40 of the 1.45 s cycle)." },
+          { "id": "tip_above_floor" },
+          { "id": "body_intersection" },
+          { "id": "length", "note": "Expected length = dimensions.length_m, unscaled. Tolerance from the config: 10% is canon's rule for weapon forms; using it for tools is ASSUMED." },
+          { "id": "rest_hash" }
+        ]
+      },
+      "legacy_frame": {
+        "tool_frame": "+X toward the blade, +Y up the shaft, +Z = X cross Y (the flat side of the head). Origin = the GLB origin, which is the bounding-box centre of the whole tool across the shaft, not the handle.",
+        "contact_point_tool_frame_m": [0.115, 0.44, 0.0],
+        "handle_centre_tool_frame_m": [-0.0408, 0.0, 0.0],
+        "rule_from_legacy": {
+          "x": [0, 0, 1],
+          "y": [0, 1, 0],
+          "z": [-1, 0, 0],
+          "origin": [0, 0, 0.0408]
+        },
+        "attach": "BoneAttachment3D 'ProfessionRightHand' on bone RightHand. Item root basis = Basis(forward, shaft, forward x shaft), built from the hand-local rest offsets of RightIndexProximal, RightLittleProximal and RightMiddleProximal (_align_grip in gathering_visual.gd). These offsets do not change with pose in hand space, like a socket. fit() in gathering_grip_modifier.gd then samples the work clip for the palm side and solves where the handle centre sits, and sets root.position = centre - basis * centre_tool. Nothing is stored: no socket transform, no grip_ref clip, no rest hash.",
+        "mesh_fix_in_code": "Checkpoint 29 turns the mesh children 180 deg about Y so the edge moves from asset -X to tool +X. '-- --axe-facing-legacy' restores the old facing.",
+        "socket_conversion": "socket_rule = socket_legacy * T(handle_centre_tool_frame_m) * R_y(+90 deg). Its basis is Basis(shaft x forward, shaft, forward) and its origin is the pilot's fitted handle centre ('centre' in fit()), both in RightHand space.",
+        "impact_basis_in_code": "Basis(blade, shaft, blade x shaft) in gathering_contact_modifier.gd. In the rule frame this becomes Basis(shaft x blade, shaft, blade)."
+      },
+      "provenance": {
+        "code": ["legacy_frame.contact_point_tool_frame_m", "contact.sound", "display_scale.value", "legacy_frame (attach, mesh_fix_in_code, impact_basis_in_code)"],
+        "data": ["dimensions.length_m", "dimensions.grip_from_butt_m"],
+        "runtime_log": ["dimensions.handle_radius_m"],
+        "derived": ["markers.Grip_Main (GLB parse of measure_handle)", "markers.Edge (code point converted)", "markers.Butt", "markers.Head_Top", "asset.mesh_correction", "legacy_frame.rule_from_legacy", "legacy_frame.handle_centre_tool_frame_m"],
+        "assumed": ["validator tool_contact threshold 0.03 m", "10% length tolerance applies to tools", "hold class one_hand shared with Warhammer and Longsword (no OQ covers tools; see spec Needs Tyler)"]
+      }
+    },
+    {
+      "item_id": "pilot_pick",
+      "kind": "tool",
+      "form": "pick",
+      "hold_class": "one_hand",
+      "hand": "main",
+      "revision": "2026-10-19-sample-r2",
+      "status": "untested",
+      "asset": {
+        "project": "anima-visual-pilot",
+        "path": "res://assets/adapted/catalogue_pick_working.glb",
+        "frame": "legacy",
+        "mesh_correction": {
+          "x": [0, 0, 1],
+          "y": [0, 1, 0],
+          "z": [-1, 0, 0],
+          "origin": [0, 0, 0.0057]
+        },
+        "note": "rule_point = mesh_correction * asset_point: turn -90 deg about Y (asset +X point to +Z), then move +0.0057 m along Z so the measured handle centre (asset x = -0.0057) lands on the origin. The code applies no flip to the pick, so its working point is taken to be on asset +X (inferred from code, not looked at). Not applied anywhere."
+      },
+      "dimensions": {
+        "length_m": {
+          "value": 0.75,
+          "source": "data",
+          "ref": "anima-visual-pilot source/catalogue-tool-adaptation.json, pick length_m"
+        },
+        "grip_from_butt_m": {
+          "value": 0.12,
+          "source": "data",
+          "ref": "anima-visual-pilot source/catalogue-tool-adaptation.json, pick grip_from_base_m"
+        },
+        "handle_radius_m": {
+          "value": 0.0257,
+          "source": "runtime_log",
+          "ref": "measured at load by measure_handle() in res://scripts/gathering_grip_modifier.gd; value recorded in CLAUDE-RESUME.md and source/gathering-motion-review.json",
+          "note": "The pick handle fits inside the window, so turning it into the rule frame does not change the measured value (derived, GLB parse)."
+        }
+      },
+      "display_scale": {
+        "value": 1.0,
+        "pivot": "Grip_Main",
+        "applied_before_validation": true,
+        "candidate_range": [1.1, 1.25],
+        "status": "PROVISIONAL (OQ 29). 1.0 is what the pilot uses today; 1.1-1.25 is untested.",
+        "source": "code",
+        "ref": "_align_grip() in res://scripts/gathering_visual.gd"
+      },
+      "markers": [
+        {
+          "name": "Grip_Main",
+          "role": "grip",
+          "position_m": [0, 0, 0],
+          "required": true,
+          "source": "derived",
+          "ref": "centre_tool from measure_handle(), recomputed by the read-only GLB parse: asset x = -0.0057, z = 0.0",
+          "note": "The pick handle is nearly straight, so this centre is close to the true one."
+        },
+        {
+          "name": "Tip",
+          "role": "contact",
+          "position_m": [0, 0.5, 0.2597],
+          "direction": [0, 0, 1],
+          "required": true,
+          "source": "derived",
+          "ref": "res://scripts/gathering_contact_modifier.gd: tip = Vector3(.254, .50, 0) for PICK (code, tool frame, +X point, origin at the bounding-box centre), converted with rule_from_legacy: (x, y, z) -> (-z, y, x + 0.0057)",
+          "note": "The GLB's furthest vertex on that side is at rule z = 0.2602 (derived)."
+        },
+        {
+          "name": "Butt",
+          "role": "anchor",
+          "position_m": [0, -0.119, 0.018],
+          "required": false,
+          "source": "derived",
+          "ref": "centroid of the lowest GLB vertices (within 3 mm of the bottom), rule frame"
+        },
+        {
+          "name": "Head_Top",
+          "role": "anchor",
+          "position_m": [0, 0.63, 0.008],
+          "required": false,
+          "source": "derived",
+          "ref": "highest GLB vertices within 2.5 cm of the haft line, rule frame"
+        }
+      ],
+      "contact": {
+        "marker": "Tip",
+        "surface": "stone",
+        "sound": [
+          "res://assets/audio/kenney-impact/impactMining_000.ogg",
+          "res://assets/audio/kenney-impact/impactMining_001.ogg",
+          "res://assets/audio/kenney-impact/impactMining_002.ogg",
+          "res://assets/audio/kenney-impact/impactMining_003.ogg",
+          "res://assets/audio/kenney-impact/impactMining_004.ogg"
+        ],
+        "as_read": "2026-10-19, gathering_contact_feedback.gd as saved at 21:34 local, while the pilot job was still changing it",
+        "source": "code",
+        "ref": "res://scripts/gathering_contact_feedback.gd STONE_CLIPS, played through an AudioStreamRandomizer by sound_for('PICK'); gate script res://scripts/check_impact_audio.gd (AXE = wood, PICK = stone)",
+        "note": "Mining sound: earlier on 2026-10-19 the pilot played a sound only for the axe, so the pick had none. The pilot job (nonstop-1) has since added a stone pool of Kenney impactMining clips for the pick and an impact-audio gate. Neither was run for this file: untested here. The main session should check with the pilot job instead of scheduling the mining sound again, and re-read the script before committing."
+      },
+      "carry": {
+        "note": "No carry slot yet. The pilot hides the tool when work stops."
+      },
+      "validator": {
+        "contact_marker": "Tip",
+        "edge_axis": "+Z",
+        "body_samples": { "from": "Butt", "to": "Head_Top" },
+        "floor_markers": ["Tip", "Head_Top", "Butt"],
+        "checks": [
+          { "id": "grip_seat" },
+          { "id": "handle_axis" },
+          { "id": "edge_facing", "clip_tags": ["contact"] },
+          { "id": "tool_contact", "clip_tags": ["contact"], "params": { "max_distance_m": 0.03 }, "note": "Threshold ASSUMED." },
+          { "id": "tip_above_floor" },
+          { "id": "body_intersection" },
+          { "id": "length" },
+          { "id": "rest_hash" }
+        ]
+      },
+      "legacy_frame": {
+        "tool_frame": "+X toward the point, +Y up the shaft, +Z = X cross Y. Origin = the GLB origin (bounding-box centre across the shaft). No flip, so the tool frame equals the asset frame.",
+        "contact_point_tool_frame_m": [0.254, 0.5, 0.0],
+        "handle_centre_tool_frame_m": [-0.0057, 0.0, 0.0],
+        "rule_from_legacy": {
+          "x": [0, 0, 1],
+          "y": [0, 1, 0],
+          "z": [-1, 0, 0],
+          "origin": [0, 0, 0.0057]
+        },
+        "mesh_fix_in_code": "None.",
+        "socket_conversion": "socket_rule = socket_legacy * T(handle_centre_tool_frame_m) * R_y(+90 deg), as for the axe."
+      },
+      "provenance": {
+        "code": ["legacy_frame.contact_point_tool_frame_m", "contact.sound", "display_scale.value"],
+        "data": ["dimensions.length_m", "dimensions.grip_from_butt_m"],
+        "runtime_log": ["dimensions.handle_radius_m"],
+        "derived": ["markers.Grip_Main (GLB parse of measure_handle)", "markers.Tip (code point converted)", "markers.Butt", "markers.Head_Top", "asset.mesh_correction", "legacy_frame.rule_from_legacy", "legacy_frame.handle_centre_tool_frame_m"],
+        "assumed": ["pick working point on asset +X", "validator tool_contact threshold 0.03 m", "10% length tolerance applies to tools"]
+      }
+    }
+  ]
+}
