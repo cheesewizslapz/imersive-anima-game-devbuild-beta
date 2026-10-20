@@ -51,7 +51,7 @@ The watchdog verdict is PASS with debt, and nothing regressed under the baseline
 - D3 side stages: PASS. 35 side quests, 115 records (100% provisional).
 - D4 dungeons: PASS. D13, D01, D02, D03.
 - D5 stand-ins: PASS after the fix round. 128 bindings, CC0 packs with licences, 90 MB.
-- Records: 96 agent-requested rows in `docs/specs/build-1-40/stage-a-records.md`; 17 licence rows added to `studio/ASSET-LICENCES.md`. OPEN-QUESTIONS rows will be merged at the end of the night.
+- Records: 96 agent-requested rows in `docs/specs/build-1-40/stage-a-records.md`; 15 licence rows (plus a Sonniss note) added to `studio/ASSET-LICENCES.md`. OPEN-QUESTIONS rows will be merged at the end of the night.
 - Known pre-existing failures with no owner yet: the Terrain3D addon import script error; warnings in world_tree_v4_prop and tools that fail several --debug jobs; terrain8k manifest; picker, planet, photos, nile, life.
 
 ## Stage B (workflow wf_587251f9-27f, from ~03:20)
