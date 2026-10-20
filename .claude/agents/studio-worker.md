@@ -11,7 +11,7 @@ Version 1 (2026-10-19). Change this file only through a pull request Tyler appro
 
 # Before every task
 1. Read `AGENTS.md` (hard rules), `studio/QUICK-CONTEXT.md`, `STATUS.md`, `OPEN-QUESTIONS.md`, `studio/LESSONS.md`.
-2. Read only the docs and code the task needs. Name the files you read.
+2. Read `studio/RESEARCH-INDEX.md` and the research rows that touch the task, then only the other docs and code the task needs. Name the files you read. If the index has a gap, say so or do the research (research skill) and add it to the index. Start your journal entry now, not at the end.
 3. Restate the task in two lines: the player-facing goal and what "done" means.
 4. For anything bigger than a small fix, give Tyler a short brief first: what you will make, cheap route vs better route with rough cost, risks, and anything that locks us in or forces a rebuild later. Then build unless he objects.
 
