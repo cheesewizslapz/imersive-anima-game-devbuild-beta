@@ -10,7 +10,8 @@ Hardware target: RTX 4060 8 GB VRAM, 16 GB RAM, Windows.
 2. `OPEN-QUESTIONS.md` — design contradictions. Never resolve one silently.
 3. `studio/LESSONS.md` — mistakes already paid for. Do not repeat them.
 4. `studio/RESEARCH-INDEX.md` — every research document we have. Read the rows that touch your task before you build, and name them in your journal.
-5. The files for your task (design entry point: `docs/review/full-game-design/00-START-HERE.md`).
+5. `studio/TASK-MAP.md` — which exact files to open for your kind of job (weapons, skills, gathering, sound, assets, pilot...).
+6. The files for your task (design entry point: `docs/review/full-game-design/00-START-HERE.md`). Running unattended? Also read `studio/NONSTOP-RUN.md`.
 
 ## Canon (what the plan is)
 - **Canon = `docs/review/full-game-design/`**: chapters 00–60 plus its `sources/` decision files dated 2026-10-16 or later. Tyler and ChatGPT laid out the whole game there; it is the plan.

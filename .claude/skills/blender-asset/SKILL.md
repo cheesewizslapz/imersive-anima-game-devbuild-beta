@@ -11,3 +11,5 @@ description: Create or change 3D models, materials and generators in Blender 5.2
 5. Before export: apply transforms, real-world scale, clean names, check normals, check triangle count against budget.
 6. Export GLB to the matching `game/assets/` folder. Keep LOD versions and check the far version is actually used in the live scene.
 7. Judge in Godot at far, mid and close distance (lookdev-review). Log outside assets in studio/ASSET-LICENCES.md.
+
+**Research pointer:** Before step 1: for anything held or worn, read the matching card and the axis rule in `docs/research/2026-10-19-weapon-skill-tool-handling-data.md` (origin at main grip, +Y up the haft, +Z toward the edge; add marker empties). The axis rule is PROVISIONAL until OPEN-QUESTIONS 20 is answered.

@@ -9,6 +9,8 @@ Version 1 (2026-10-19). Every agent (Claude Code, Codex, Console/API) reads this
 5. **How Tyler adds research:** drop files in `C:\LocalStudio\Docs\research` (the sync script copies them to `docs/research/`), or attach them in chat. The agent files them, adds a row here and mirrors them to the claude.ai Project docs ("imersive anima") so Claude chat can read them too.
 6. **Where things live:** this repo is the source of truth for Codex and API agents. The claude.ai Project holds a mirror and the older Oct 7-18 working docs. Items marked "Project doc" are read with the Projects tool (`project_read` / `project_search`) and are not in the repo yet; ask Tyler to sync them or copy the one you need into `docs/research/`.
 
+Not sure which file fits your job? See `studio/TASK-MAP.md`.
+
 ## Animation, combat and weapons
 | Topic | Where | Date | Status |
 |---|---|---|---|

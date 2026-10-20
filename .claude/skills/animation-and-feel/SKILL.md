@@ -11,3 +11,5 @@ description: Design or tune character animation, combat moves, hit feedback, cam
 5. Hands: keep thumb opposition separate from finger curl; check grips from profile.
 6. Camera: no clipping, readable during big attacks, lock-on framing.
 7. Record before/after video or frame captures from the same camera.
+
+**Research pointer:** Before step 1: read the weapon/skill/tool report `docs/research/2026-10-19-weapon-skill-tool-handling-data.md` (archetypes, timings, clip budget) and the TASK-MAP row; use OPEN-QUESTIONS 7-31 provisional defaults, labelled.

@@ -19,3 +19,9 @@ Agent: Claude Code (cloud). Branch: `studio/research-index` (PR #14).
 - Nothing in the report has been tried in our engine; build specs are proposals.
 - No design was changed. Questions Q1-Q25 are not yet in `OPEN-QUESTIONS.md`; adding them is the next job.
 - Scan: one match for a banned word list was "trade-off" in ordinary prose; no project-specific leftovers.
+
+## Follow-up (same day): directing every agent to the right files
+- OPEN-QUESTIONS.md items 7-31: conflicts C1-C5 and questions Q6-Q25 with recommended PROVISIONAL defaults so unattended runs are not blocked. Tyler still decides.
+- New `studio/TASK-MAP.md` (job -> exact files) and `studio/NONSTOP-RUN.md` (rules, stop lines, ordered queue for unattended runs).
+- AGENTS.md read order now includes the task map; QUICK-CONTEXT, RESEARCH-INDEX, both agents, the console prompt and six skills (animation-and-feel, blender-asset, godot-build, godot-test, audio-pass, performance-check) point to the right files.
+- Untested: whether agents follow the pointers; whether the sandbox allows Godot/Blender (the run guide tells the agent to test and report).

@@ -10,3 +10,5 @@ Budget (starting point): 16.6 ms frame (60 fps), GPU under 12 ms in busy scenes,
 3. Same measurement before and after the change. Report the difference.
 4. Fixes in order: cut overdraw/transparency, LOD and visibility ranges, MultiMesh batching, shared materials, occlusion, shadow distance, texture sizes.
 5. State clearly: local observation on one machine, not a guaranteed FPS.
+
+**Research pointer:** For animation or gathering work also read `docs/research/2026-10-19-mmorpg-gathering-animation-methods.md` (cost ladder) and `studio/TASK-MAP.md`.
