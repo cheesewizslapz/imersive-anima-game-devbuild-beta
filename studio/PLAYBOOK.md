@@ -60,7 +60,9 @@ Gate each step with a playtest and a performance check.
 | Frame time | 16.6 ms (60 fps); GPU under 12 ms in busy scenes |
 | VRAM | under 6 GB, leaving headroom |
 | Draw calls | a few thousand at most; batch with MultiMesh and shared materials |
-| Hero character | about 30–60k triangles |
+| Hero character (close-up, single) | about 30–60k triangles (starting point) |
+| Player character in a crowd (many on screen) | about 8–20k triangles for the full outfit (from the MMORPG playbook; untested here, confirm by measuring) |
+| Weapon / small prop | about 500–3k / 100–1.5k triangles (playbook figures; untested) |
 | Large landmark | use LOD; far versions must actually be selected in the live scene |
 Tools: Godot profiler and monitors, visibility ranges (LOD), occlusion culling, MultiMesh for foliage, baked lighting where possible. Measure warmed frames over a fixed camera path, and state that it is a local observation.
 
@@ -94,3 +96,16 @@ What went right, what went wrong, what to keep doing, what to stop, what to try.
 - Godot: MultiMesh with spatial chunks for foliage; visibility ranges for LOD; isolated save paths and disabled autosave in tests; time tests by simulation ticks, not wall-clock time.
 - Blender: run generators headless and require a final `DONE` marker; inspect stderr because Blender can exit with success after a Python error; keep separate random streams so changing one look does not move unrelated geometry.
 - Reviews: same camera before and after a repair; keep a close-up of each problem and re-check it in the live engine.
+
+## 16. Asset and animation pipeline rules (from the MMORPG Asset & Animation Playbook, 2026-10-19)
+Source: `docs/research/2026-10-19-MMORPG-Asset-Animation-Playbook.md` (written for Godot 4.6; we run 4.7.2). These are procedures awaiting proof in our own engine: adopt each only after the golden asset passes.
+- **Golden asset per category** (one prop, weapon, armour piece, humanoid, creature, building piece): take each all the way into Godot (lit, animated, collision) and write down the settings that worked; every later asset copies it. Cost now: about a day per category. Cost later: re-fixing every asset made before the rules existed.
+- **Locked scale and axes**: 1 Blender unit = 1 m = 1 Godot unit; apply transforms before export; one facing convention tested with the golden asset. Template `.blend` holds a 1.8 m reference mesh and a 1 m cube.
+- **Origin rules**: characters and props at the feet, weapons at the grip point, doors at the hinge, modular pieces at a grid corner. (Matches the candidate weapon axis rule, which is still an open question for Tyler.)
+- **Naming**: `SM_` static, `SK_` skinned, `A_` animation, `M_` material, `T_` texture (`_D`, `_N`, `_ORM`), `WPN_`, `ARM_`, `PRP_`, `ENV_`. Do not rename existing files for this; use it for new ones.
+- **One humanoid skeleton and one BoneMap** for every humanoid; scale proportions with bone lengths, not object scale. Creature families get one shared skeleton each.
+- **Post-import script and batch exporter**: apply collision layers, shared materials and metadata automatically on import; export every collection to `.glb` from one Blender script. Never fix the same thing by hand twice.
+- **Master shader per category with a colour-mask tint**: one mesh can cover 5–10 crafting tiers by tinting.
+- **Crafting-to-animation list**: every gather and craft action in the recipe tables maps to a named clip or a documented reuse of one. Gathering and crafting clips are the ones people forget.
+- **Upper/lower body split** in the AnimationTree so attacks and casts play over locomotion; **in-place clips with server-driven movement**; animation events (hit frame, sound, effect) from markers or method tracks, never hard-coded timings.
+- **Open items this does not settle**: frame rate (the playbook says 30 fps; our frame rate is still undecided), root-motion policy, and whether the 8–20k crowd budget or the 30–60k hero budget applies to the player body.
