@@ -18,3 +18,5 @@ Steps:
 3. Make the smallest change that meets the spec; keep the old path switchable until the new one is proven.
 4. Add or update a test (godot-test skill). Run it if Godot is available; otherwise mark untested.
 5. Pull request with what changed, how tested, what is untested.
+
+**Research pointer:** Before step 1: for weapons, sockets, grips or tools, read `docs/research/2026-10-19-weapon-skill-tool-handling-data.md` (sockets baked per hold class, BoneAttachment3D, markers for aim/spawn) and `studio/TASK-MAP.md`.

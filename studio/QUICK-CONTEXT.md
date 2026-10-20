@@ -26,6 +26,10 @@ The plan is `docs/review/full-game-design/` (chapters 00–60 + Oct 16+ decision
 | Game status | game/CURRENT_STATUS.md |
 | Sim goals | sim/MAIN-GOAL.md |
 | Methods | studio/PLAYBOOK.md |
+| Research (read the rows for your task before building) | studio/RESEARCH-INDEX.md |
+| Which files for which job | studio/TASK-MAP.md |
+| Running unattended / non-stop | studio/NONSTOP-RUN.md |
+| Weapons, grips, skills, tools (most important research) | docs/research/2026-10-19-weapon-skill-tool-handling-data.md |
 | Past mistakes | studio/LESSONS.md |
 
 ## Reading rules (save tokens)

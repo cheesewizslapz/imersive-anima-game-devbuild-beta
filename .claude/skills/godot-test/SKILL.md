@@ -10,3 +10,5 @@ description: Run or write automated checks for the game: headless Godot tests, p
 4. Time behaviour in physics ticks, not wall-clock seconds. Test the full player route, not isolated points.
 5. A pass needs the test's own success line, not just exit code 0. Read warnings; report shutdown leaks separately from failures.
 6. Report: tests run, passed, failed, skipped, log path. Failures first.
+
+**Research pointer:** For grips and tool contact, the validator checks and thresholds are in `docs/research/2026-10-19-weapon-skill-tool-handling-data.md` (validator section). Start with those; thresholds are PROVISIONAL (OPEN-QUESTIONS 23).
