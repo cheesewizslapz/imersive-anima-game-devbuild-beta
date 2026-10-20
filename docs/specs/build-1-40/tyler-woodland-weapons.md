@@ -12,3 +12,8 @@ Plan (next build stage, owner B0-data / item wiring):
 Studio original (Tyler), no outside licence.
 
 **Tyler, 2026-10-20: do NOT add abilities, skills or combat changes for these weapons.** Some files carry animations. Keep their clips untouched and unused for now. They go in as equippable items and gathering tools only, with the existing class abilities unchanged. Combat for them gets discussed after Tyler plays.
+
+**Tyler, 2026-10-20: how players get them.**
+- The gathering tools (hatchet = GatherAxe, pickaxe) are **crafted**, unlocking at level 10. PROVISIONAL: the requirement is Crafting skill 10, and the recipe uses the start-area materials (Thaelun wood, Veyrite ore). Change it if canon names another skill.
+- The weapons (battle-axe, chain blades) have a **level 10 requirement** and are **found**: a drop from a start-area enemy or boss (PROVISIONAL: the D13 Rootshelter Grotto boss or the Bartle scavenger leader) and/or a quest reward (PROVISIONAL: an MQ03 or start-area side quest, inside the quest's existing reward budget).
+- Log the exact sources chosen in OPEN-QUESTIONS for Tyler to confirm when he plays.
