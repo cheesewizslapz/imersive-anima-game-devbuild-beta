@@ -1,5 +1,5 @@
 {
-  "revision": 26,
-  "summary": "Independent impact-pose sweep checks 130 clear, fitted approaches across all 11 starter resources. No gameplay or scenery change since checkpoint 25; per-node worst positions are recorded for further polish.",
-  "coverage": "The headless sweep passed an 8cm target tolerance, with worst measured error 0.0683m. This is one impact phase, not rendered motion or every-angle player approval. Checkpoint-25 evidence remains: 41 resource/equipment cases, two rendered gathering encounters under 3cm, rendered attachment checks, real input/payouts, work sound signal/mute checks, 17-target GPU walk/save and refreshed day/night."
+ "revision": 31,
+ "summary": "Assisted step-in and chopping stance (Tyler: 'stand a step back so the arm extends'): holding Use beside a node steps the player to 0.82m (axe) / 0.72m (default) from the work face, faces it, WASD cancels, gives up after 1.2s, never grants work. Fix: the settling wait is now bounded inside starter_resources (a physics-off player stalled work forever - the real cause of the PILOT_VEYRITE_02 input failure).",
+ "coverage": "check_assist 64/64 starts (slowest 0.62s, stance within 3.7cm, WASD cancels); 41 cases, fit, input/payout (both cases E held, window focused, ~3.0s progress, paid) and motion pass; sweep 137 worst 0.0024m; facing 0/103 backwards; bark gap 0.000005m, walking away never pays; 12-frame side/front-quarter strips vs checkpoint 30 (evidence/swing-strip/compare_ckpt30_vs_ckpt31_*.jpg, keyframes_ckpt30_vs_ckpt31.jpg). Verdict: arm extends at impact (progress); wrist still punch-like (handle in line with forearm, blade down). Not watched live."
 }

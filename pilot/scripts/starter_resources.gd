@@ -24,9 +24,16 @@ var progress_bar: ProgressBar
 var message=""
 var selected={}
 var in_combat=false
+## Checkpoint 28 assisted approach ("auto check that tree"): holding Use beside a selected node walks the
+## player the last short distance into tool reach and faces the real work face. It never starts or grants
+## work by itself; the normal finite hold still owns the reward (chapter 60: no automatic gathering).
+var last_block=""
+var assist_enabled=true
+const ASSIST_MAX_DISTANCE=2.2
+const ASSIST_SETTLE_MAX_MS=1200 # matches player.gd's blocked-step give-up
 
 func setup(scene) -> void:
-	host=scene;catalog=JSON.parse_string(FileAccess.get_file_as_string("res://data/starter_resources.json"))
+	host=scene;legacy_work_face=OS.get_cmdline_user_args().has("--work-face-legacy");catalog=JSON.parse_string(FileAccess.get_file_as_string("res://data/starter_resources.json"))
 	equipment=JSON.parse_string(FileAccess.get_file_as_string("res://data/gathering_equipment.json"))
 	owned_tools=equipment.loaned_instances.duplicate(true);equipped_tools=equipment.default_equipped.duplicate(true)
 	if not InputMap.has_action("use"):
@@ -65,10 +72,61 @@ func _tree_materials(tree) -> void:
 func _tree(node) -> void:
 	var e=node.entry;var tree=load("res://assets/adapted/thaelun_young_%02d.glb"%int(e.variant)).instantiate()
 	node.root.add_child(tree);tree.scale=Vector3.ONE*float(e.scale);tree.rotation.y=float(e.yaw);_tree_materials(tree);node.growth=tree
-	var stump=MeshInstance3D.new();var mesh=CylinderMesh.new();mesh.top_radius=.17;mesh.bottom_radius=.23;mesh.height=.28;stump.mesh=mesh;stump.position.y=.14;stump.material_override=host.wood;node.root.add_child(stump);node.stump=stump
-	var body=StaticBody3D.new();node.root.add_child(body);var col=CollisionShape3D.new();var shape=CylinderShape3D.new();shape.radius=.23;shape.height=2.3;col.shape=shape;col.position.y=1.15;body.add_child(col);node.body=body;node.collision=col
-	# Small physical marker, rather than a glowing resource outline.
-	var band=MeshInstance3D.new();var torus=TorusMesh.new();torus.inner_radius=.18;torus.outer_radius=.23;torus.rings=16;torus.ring_segments=6;band.mesh=torus;band.position.y=.85;band.material_override=host.bronze;node.root.add_child(band);node.marker=band
+	# Checkpoint 28: the young trunks lean and taper, so the visible bark is not centred on the node origin.
+	# Measure the real bark cross-sections and put the work face, collision, band and stump on the trunk itself.
+	_measure_trunk(node)
+	if legacy_work_face:
+		var stump0=MeshInstance3D.new();var mesh0=CylinderMesh.new();mesh0.top_radius=.17;mesh0.bottom_radius=.23;mesh0.height=.28;stump0.mesh=mesh0;stump0.position.y=.14;stump0.material_override=host.wood;node.root.add_child(stump0);node.stump=stump0
+		var body0=StaticBody3D.new();node.root.add_child(body0);var col0=CollisionShape3D.new();var shape0=CylinderShape3D.new();shape0.radius=.23;shape0.height=2.3;col0.shape=shape0;col0.position.y=1.15;body0.add_child(col0);node.body=body0;node.collision=col0
+		var band0=MeshInstance3D.new();var torus0=TorusMesh.new();torus0.inner_radius=.18;torus0.outer_radius=.23;torus0.rings=16;torus0.ring_segments=6;band0.mesh=torus0;band0.position.y=.85;band0.material_override=host.bronze;node.root.add_child(band0);node.marker=band0
+		node.erase("trunk");return
+	var base=node.trunk[.14];var mid=node.trunk[.6];var ring=node.trunk[.85]
+	var stump=MeshInstance3D.new();var mesh=CylinderMesh.new();mesh.top_radius=maxf(.08,base.radius*.82);mesh.bottom_radius=maxf(.1,base.radius*1.05);mesh.height=.28;stump.mesh=mesh;stump.position=Vector3(base.center.x,.14,base.center.z);stump.material_override=host.wood;node.root.add_child(stump);node.stump=stump
+	var body=StaticBody3D.new();node.root.add_child(body);var col=CollisionShape3D.new();var shape=CylinderShape3D.new();shape.radius=mid.radius+.01;shape.height=2.3;col.shape=shape;col.position=Vector3(mid.center.x,1.15,mid.center.z);body.add_child(col);node.body=body;node.collision=col
+	# Small physical marker, rather than a glowing resource outline. It now hugs the bark instead of floating around the origin.
+	var band=MeshInstance3D.new();var torus=TorusMesh.new();torus.inner_radius=ring.radius-.004;torus.outer_radius=ring.radius+.03;torus.rings=20;torus.ring_segments=6;band.mesh=torus;band.position=Vector3(ring.center.x,.85,ring.center.z);band.material_override=host.bronze;node.root.add_child(band);node.marker=band
+	if not legacy_work_face:node.point=node.root.position+Vector3(node.trunk[STRIKE_HEIGHT].center.x,1.0,node.trunk[STRIKE_HEIGHT].center.z)
+
+## Strike height above the node's ground point; the checkpoint-24..27 working face used the same height.
+const STRIKE_HEIGHT=1.15
+## Run with "-- --work-face-legacy" to restore the checkpoint-27 origin-centred work face for comparison.
+var legacy_work_face=false
+
+func _measure_trunk(node) -> void:
+	var faces=[]
+	for mi in node.growth.find_children("*","MeshInstance3D",true,false):
+		if "Bark" in mi.name:faces.append({"mesh":mi.mesh.generate_triangle_mesh(),"xf":node.root.global_transform.affine_inverse()*mi.global_transform})
+	node.bark_faces=faces;node.trunk={}
+	for h in [.14,.6,.85,STRIKE_HEIGHT]:node.trunk[h]=_trunk_section(faces,h)
+
+func _trunk_section(faces: Array,height: float) -> Dictionary:
+	# Two passes of 16 inward horizontal rays: centre = mean hit point, radius = mean hit distance.
+	var center=Vector3(0,height,0);var radius=.23;var hits=[]
+	for attempt in 2:
+		hits=[]
+		for k in 16:
+			var a=TAU*k/16.0;var dir=Vector3(cos(a),0,sin(a))
+			var hit=_bark_hit(faces,center+dir*1.2,-dir,1.2)
+			if not hit.is_empty():hits.append(hit.position)
+		if hits.size()<8:break
+		var sum=Vector3.ZERO
+		for p in hits:sum+=p
+		center=sum/hits.size();center.y=height
+		radius=0.0
+		for p in hits:radius+=Vector2(p.x-center.x,p.z-center.z).length()
+		radius/=hits.size()
+	if hits.size()<8:return {"center":Vector3(0,height,0),"radius":.23,"measured":false}
+	return {"center":center,"radius":radius,"measured":true}
+
+func _bark_hit(faces: Array,origin: Vector3,direction: Vector3,length: float) -> Dictionary:
+	var best={};var best_d=INF
+	for f in faces:
+		var inv=f.xf.affine_inverse()
+		var hit=f.mesh.intersect_segment(inv*origin,inv*(origin+direction*length))
+		if not hit.is_empty():
+			var p=f.xf*hit.position;var d=p.distance_to(origin)
+			if d<best_d:best_d=d;best={"position":p}
+	return best
 
 func _ore(node) -> void:
 	var e=node.entry;var rock=load("res://assets/adapted/moss_boulder_%02d.glb"%int(e.variant)).instantiate()
@@ -142,6 +200,9 @@ func _set_depleted(node,value: bool) -> void:
 	if node.has("stump"):
 		node.stump.visible=value;node.marker.visible=not value
 		node.collision.shape.height=.28 if value else 2.3;node.collision.position.y=.14 if value else 1.15
+		if node.has("trunk"):
+			var c=node.trunk[.14 if value else .6];node.collision.position.x=c.center.x;node.collision.position.z=c.center.z
+			node.collision.shape.radius=(node.trunk[.14].radius*1.05 if value else c.radius+.01)
 
 func _tool_ui(layer: CanvasLayer) -> void:
 	var button=Button.new();button.text="Tools / profession gear";button.position=Vector2(22,248);layer.add_child(button)
@@ -243,18 +304,38 @@ func _working_surface(node: Dictionary,position: Vector3) -> Dictionary:
 	# Selection remains 2.8m; finite work requires a surface within real tool reach.
 	if node.is_empty():return {}
 	if node.item=="M_WOODCUTTING_01":
-		var normal=position-node.root.position;normal.y=0;normal=normal.normalized()
-		return {"position":node.root.position+normal*.23+Vector3.UP*1.15,"normal":normal}
+		if not node.has("trunk"):
+			var normal=position-node.root.position;normal.y=0;normal=normal.normalized()
+			return {"position":node.root.position+normal*.23+Vector3.UP*1.15,"normal":normal}
+		# Checkpoint 28: the face is the real bark point on the line from the player to the trunk axis at strike height.
+		var section=_strike_section(node,position)
+		var axis=node.root.position+section.center
+		var n=position-axis;n.y=0
+		if n.length()<.001:n=Vector3.FORWARD
+		n=n.normalized()
+		var hit=_bark_hit(node.bark_faces,section.center+n*1.2,-n,1.2)
+		var local=hit.position if not hit.is_empty() else section.center+n*section.radius
+		return {"position":node.root.position+local,"normal":n,"axis":axis}
 	var from=position+Vector3.UP*1.1
 	var query=PhysicsRayQueryParameters3D.create(from,node.point-Vector3.UP*.12)
 	query.exclude=[host.player.get_rid()]
 	var hit=host.world.get_world_3d().direct_space_state.intersect_ray(query)
 	return {"position":hit.position,"normal":hit.normal} if not hit.is_empty() and hit.collider==node.body else {}
 
+## Checkpoint 28 slope fix: on sloped ground you chop the trunk at your own waist height, not a fixed
+## height above the tree's root. Flat ground (within 10cm) keeps the exact STRIKE_HEIGHT face.
+func _strike_section(node: Dictionary,position: Vector3) -> Dictionary:
+	var dy=position.y-node.root.position.y
+	if absf(dy)<.1:return node.trunk[STRIKE_HEIGHT]
+	var h=snappedf(clampf(STRIKE_HEIGHT+dy,.6,1.6),.05)
+	if not node.trunk.has(h):node.trunk[h]=_trunk_section(node.bark_faces,h)
+	return node.trunk[h]
+
 func _within_work_reach(surface: Dictionary,position: Vector3) -> bool:
 	return not surface.is_empty() and (position+Vector3.UP*1.1).distance_to(surface.position)<=.95
 
 func _step(node: Dictionary,held: bool,delta: float,now: float,position: Vector3,clear=true) -> bool:
+	last_block=""
 	if not held:
 		_reset_action();require_release=false;return false
 	if require_release:return false
@@ -269,7 +350,13 @@ func _step(node: Dictionary,held: bool,delta: float,now: float,position: Vector3
 	var surface=_working_surface(node,position)
 	if not _within_work_reach(surface,position):
 		if not active.is_empty():require_release=true
+		elif not surface.is_empty():last_block="reach"
 		_reset_action();return false
+	# While the assisted step-in is still settling, wait for it before pinning the start position.
+	# The wait is bounded here, not only by the player's physics timeout: a paused/physics-off player must never stall work.
+	if active.is_empty() and host and host.player and host.player.get("assist_active"):
+		if Time.get_ticks_msec()-int(host.player.assist_started_ms)<=ASSIST_SETTLE_MAX_MS:last_block="settling";return false
+		host.player.assist_cancel()
 	if active.is_empty():active=node.id;start_position=position;progress=0;active_tool_instance=implement.instance
 	if active!=node.id or active_tool_instance!=implement.instance or position.distance_to(start_position)>.3:
 		cancel_for_combat_or_ui();return false
@@ -282,6 +369,32 @@ func _step(node: Dictionary,held: bool,delta: float,now: float,position: Vector3
 	depleted[node.id]=now;_set_depleted(node,true);cancel_for_combat_or_ui();_save_state()
 	message="Collected %d %s · +%d %s XP"%[c.yield_count,catalog.names[node.item].name,c.xp,"Woodcutting" if c.gathering_skill=="SK08" else "Mining"]
 	return true
+
+## Chopping stance distances (feet to the work face, horizontal). The axe stands a step back so the arm can
+## extend into the chop; the 0.95m reach rule still applies. Only nudges when outside the comfortable band.
+## Checkpoint 32: the diagonal chop holds the hand out to the side of the face instead of in line with it, so the
+## axe stance comes in (0.82 -> 0.56m) and the arm still extends. "-- --wrist-legacy" keeps checkpoint 31's 0.82m.
+var ASSIST_STANCE={"M_WOODCUTTING_01":.82 if OS.get_cmdline_user_args().has("--wrist-legacy") else .56}
+const ASSIST_STANCE_DEFAULT=.72
+func assist_stance_for(node: Dictionary) -> float:return float(ASSIST_STANCE.get(node.item,ASSIST_STANCE_DEFAULT))
+var assist_tried_id=""
+func _assist(node: Dictionary,held: bool,position: Vector3) -> void:
+	var player=host.player if host else null
+	if not player or not player.has_method("assist_to"):return
+	if not held:assist_tried_id=""
+	if not held or not assist_enabled or in_combat or require_release or node.is_empty() or not active.is_empty():
+		if player.assist_active and (not held or node.is_empty()):player.assist_cancel()
+		return
+	if node.id==assist_tried_id:return # one step-in per press, so a blocked stance can never loop
+	if player.assist_active or position.distance_to(node.root.position)>ASSIST_MAX_DISTANCE:return
+	var surface=_working_surface(node,position)
+	if surface.is_empty():return
+	var d=position-surface.position;d.y=0
+	if d.length()<.05:return
+	var ideal=assist_stance_for(node)
+	if absf(d.length()-ideal)<=.08 and _within_work_reach(surface,position):return
+	var stand=surface.position+d.normalized()*ideal;stand.y=position.y
+	assist_tried_id=node.id;player.assist_to(stand,surface.position)
 
 func _renew(now: float,position: Vector3) -> void:
 	if in_combat:return
@@ -311,6 +424,7 @@ func _process(delta: float) -> void:
 		var distance=position.distance_to(node.root.position)
 		if distance<closest and _line_clear(node):selected=node;closest=distance
 	var held=Input.is_action_pressed("use",true)
+	_assist(selected,held,position)
 	if tool_panel.visible or get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit:cancel_for_combat_or_ui()
 	else:_step(selected,held,delta,now,position)
 	var prompt="Approach a marked young Thaelun or exposed Veyrite seam."

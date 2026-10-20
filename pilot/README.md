@@ -14,6 +14,10 @@ Refreshed 41 resource/equipment/save cases, 84 fit samples per resource, actual 
 
 M mutes ambience and wood strikes. Ore impact audio is still pending. The character remains a gray motion reference. Read `CLAUDE-RESUME.md` for the current continuation and known gaps.
 
+## Grip and swing arcs — checkpoint 27
+
+The right hand now holds each tool with a fitted four-finger grip on the measured handle and a separately solved thumb; the arm follows per-tool axe and pick arcs (separate wind-up height, wrist cock, late wrist snap, rebound) instead of the sword clip. `-- --grip-legacy` restores checkpoint 26. All gathering tests and the 130-approach sweep pass; before/after review pairs are in `evidence/grip-review/compare`. The arcs read clearly better; the grip is still loose and the wind-up deforms the reference shoulder. Not visual acceptance. See `CLAUDE-RESUME.md`.
+
 ## Independent reach inspection — checkpoint 26
 
 Independent impact-pose sweep checks 130 clear, fitted approaches across all 11 starter resources. No gameplay or scenery change since checkpoint 25; per-node worst positions are recorded for further polish. The headless sweep passed an 8cm target tolerance, with worst measured error 0.0683m. This is one impact phase, not rendered motion or every-angle player approval. Checkpoint-25 evidence remains: 41 resource/equipment cases, two rendered gathering encounters under 3cm, rendered attachment checks, real input/payouts, work sound signal/mute checks, 17-target GPU walk/save and refreshed day/night.

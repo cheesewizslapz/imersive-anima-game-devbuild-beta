@@ -1,14 +1,14 @@
 {
-  "id": "woodland-pilot-checkpoint-26",
-  "saved_utc": "2026-10-19T06:52:29.754478+00:00",
+  "id": "woodland-pilot-checkpoint-31",
+  "saved_utc": "2026-10-20T01:07:50.518264+00:00",
   "project": "C:\\LocalStudio\\GameEngine\\anima-visual-pilot",
   "state": "working art pilot; not visual acceptance",
   "workflow_job": "ASSET_OPEN_ENV",
   "original_sources_unchanged": true,
   "milestone": {
-    "revision": 26,
-    "summary": "Independent impact-pose sweep checks 130 clear, fitted approaches across all 11 starter resources. No gameplay or scenery change since checkpoint 25; per-node worst positions are recorded for further polish.",
-    "coverage": "The headless sweep passed an 8cm target tolerance, with worst measured error 0.0683m. This is one impact phase, not rendered motion or every-angle player approval. Checkpoint-25 evidence remains: 41 resource/equipment cases, two rendered gathering encounters under 3cm, rendered attachment checks, real input/payouts, work sound signal/mute checks, 17-target GPU walk/save and refreshed day/night."
+    "revision": 31,
+    "summary": "Assisted step-in and chopping stance (Tyler: 'stand a step back so the arm extends'): holding Use beside a node steps the player to 0.82m (axe) / 0.72m (default) from the work face, faces it, WASD cancels, gives up after 1.2s, never grants work. Fix: the settling wait is now bounded inside starter_resources (a physics-off player stalled work forever - the real cause of the PILOT_VEYRITE_02 input failure).",
+    "coverage": "check_assist 64/64 starts (slowest 0.62s, stance within 3.7cm, WASD cancels); 41 cases, fit, input/payout (both cases E held, window focused, ~3.0s progress, paid) and motion pass; sweep 137 worst 0.0024m; facing 0/103 backwards; bark gap 0.000005m, walking away never pays; 12-frame side/front-quarter strips vs checkpoint 30 (evidence/swing-strip/compare_ckpt30_vs_ckpt31_*.jpg, keyframes_ckpt30_vs_ckpt31.jpg). Verdict: arm extends at impact (progress); wrist still punch-like (handle in line with forearm, blade down). Not watched live."
   },
   "physics": {
     "adapter": "",
@@ -4581,21 +4581,6 @@
             11.0
           ],
           [
-            12.5,
-            -0.151653125882149,
-            10.8660249710083
-          ],
-          [
-            12.1339750289917,
-            -0.140687838196754,
-            10.5
-          ],
-          [
-            12.0,
-            -0.13544936478138,
-            10.0
-          ],
-          [
             12.1339750289917,
             -0.1335718780756,
             9.5
@@ -4619,6 +4604,16 @@
             13.8660249710083,
             -0.162546306848526,
             9.5
+          ],
+          [
+            14.1999998092651,
+            -0.175069764256477,
+            10.0
+          ],
+          [
+            14.0392303466797,
+            -0.163187637925148,
+            9.39999961853027
           ]
         ],
         "id": "PILOT_THAELUN_01",
@@ -4626,16 +4621,6 @@
       },
       {
         "clear_capsule_and_visible_face_approaches": [
-          [
-            17.0,
-            -0.104824028909206,
-            21.0
-          ],
-          [
-            16.8660259246826,
-            -0.076674647629261,
-            21.5
-          ],
           [
             16.5,
             -0.0454203598201275,
@@ -4685,6 +4670,21 @@
             16.8660259246826,
             -0.124333471059799,
             20.5
+          ],
+          [
+            14.8000001907349,
+            -0.00775620155036449,
+            21.0
+          ],
+          [
+            14.9607696533203,
+            -0.0377840623259544,
+            20.3999996185303
+          ],
+          [
+            15.3999996185303,
+            -0.0772796869277954,
+            19.9607696533203
           ]
         ],
         "id": "PILOT_THAELUN_02",
@@ -4751,6 +4751,21 @@
             28.8660259246826,
             -0.614309072494507,
             16.5
+          ],
+          [
+            29.0392303466797,
+            -0.709665238857269,
+            17.6000003814697
+          ],
+          [
+            28.6000003814697,
+            -0.732980966567993,
+            18.0392303466797
+          ],
+          [
+            28.0,
+            -0.727723121643066,
+            18.2000007629395
           ]
         ],
         "id": "PILOT_THAELUN_03",
@@ -4767,21 +4782,6 @@
             28.8660259246826,
             -1.01280438899994,
             30.5
-          ],
-          [
-            28.5,
-            -0.961926400661469,
-            30.8660259246826
-          ],
-          [
-            28.0,
-            -0.876389443874359,
-            31.0
-          ],
-          [
-            27.5,
-            -0.780718505382538,
-            30.8660259246826
           ],
           [
             27.1339740753174,
@@ -4817,6 +4817,16 @@
             28.8660259246826,
             -0.978734493255615,
             29.5
+          ],
+          [
+            28.0,
+            -0.815403163433075,
+            28.7999992370605
+          ],
+          [
+            28.6000003814697,
+            -0.919607758522034,
+            28.9607696533203
           ]
         ],
         "id": "PILOT_THAELUN_04",
@@ -4824,11 +4834,6 @@
       },
       {
         "clear_capsule_and_visible_face_approaches": [
-          [
-            41.0,
-            -2.17003917694092,
-            25.0
-          ],
           [
             40.866024017334,
             -2.16494631767273,
@@ -4880,9 +4885,19 @@
             24.1339740753174
           ],
           [
-            40.866024017334,
-            -2.15062570571899,
-            24.5
+            39.4000015258789,
+            -2.03065180778503,
+            26.0392303466797
+          ],
+          [
+            38.9607696533203,
+            -1.97270512580872,
+            25.6000003814697
+          ],
+          [
+            38.7999992370605,
+            -1.93764615058899,
+            25.0
           ]
         ],
         "id": "PILOT_THAELUN_05",
@@ -4949,6 +4964,21 @@
             47.866024017334,
             -2.7413375377655,
             35.5
+          ],
+          [
+            48.2000007629395,
+            -2.76130151748657,
+            36.0
+          ],
+          [
+            48.0392303466797,
+            -2.78782176971436,
+            36.5999984741211
+          ],
+          [
+            48.0392303466797,
+            -2.73859858512878,
+            35.4000015258789
           ]
         ],
         "id": "PILOT_THAELUN_06",
@@ -4960,21 +4990,6 @@
             53.0,
             -3.70934963226318,
             51.0
-          ],
-          [
-            52.866024017334,
-            -3.71974229812622,
-            51.5
-          ],
-          [
-            52.5,
-            -3.73115944862366,
-            51.866024017334
-          ],
-          [
-            52.0,
-            -3.7405424118042,
-            52.0
           ],
           [
             51.5,
@@ -5015,6 +5030,16 @@
             52.866024017334,
             -3.69901132583618,
             50.5
+          ],
+          [
+            50.9607696533203,
+            -3.71960878372192,
+            50.4000015258789
+          ],
+          [
+            51.4000015258789,
+            -3.70337605476379,
+            49.9607696533203
           ]
         ],
         "id": "PILOT_THAELUN_07",
@@ -5068,19 +5093,29 @@
             42.133975982666
           ],
           [
-            62.0,
-            -3.21739101409912,
-            42.0
-          ],
-          [
-            62.5,
-            -3.22037792205811,
-            42.133975982666
-          ],
-          [
             62.866024017334,
             -3.22228717803955,
             42.5
+          ],
+          [
+            62.5999984741211,
+            -3.23682498931885,
+            44.0392303466797
+          ],
+          [
+            62.0,
+            -3.23575496673584,
+            44.2000007629395
+          ],
+          [
+            61.4000015258789,
+            -3.23215651512146,
+            44.0392303466797
+          ],
+          [
+            60.9607696533203,
+            -3.22832036018372,
+            43.5999984741211
           ]
         ],
         "id": "PILOT_THAELUN_08",
@@ -5339,13 +5374,15 @@
     "cases": [
       {
         "auto_tool": "TOOL_01_AXE",
-        "camera_distance_to_resource": 1.20593106746674,
+        "camera_distance_to_resource": 1.13912391662598,
         "clear_line_of_sight": true,
         "depleted": true,
         "id": "PILOT_THAELUN_01",
+        "last_block_at_3s": "",
         "physical_E_held": true,
-        "progress_after_3s": 2.98188899999999,
+        "progress_after_3s": 2.99817166666666,
         "received_count": 3,
+        "window_focused": true,
         "xp": 15
       },
       {
@@ -5354,9 +5391,11 @@
         "clear_line_of_sight": true,
         "depleted": true,
         "id": "PILOT_VEYRITE_02",
+        "last_block_at_3s": "",
         "physical_E_held": true,
-        "progress_after_3s": 3.00549366666666,
+        "progress_after_3s": 2.9931353030303,
         "received_count": 3,
+        "window_focused": true,
         "xp": 15
       }
     ],
@@ -6070,47 +6109,47 @@
   },
   "carried_forward_evidence": "Current walk/save, day/night and gathering refresh is recorded in milestone.coverage. Earlier native-tree, table and deliberate camera inspections retain their original scope.",
   "gathering_approach_sweep": {
-    "approaches_sampled": 130,
+    "approaches_sampled": 137,
     "boundary": "Headless pose/solver inspection at impact phase across fitted free-capsule approaches. No new rewards, inventory or saves. Not rendered motion, navmesh proof, every phase or player visual acceptance.",
     "nodes": [
       {
         "failed": [],
         "node": "PILOT_THAELUN_01",
-        "sampled_approaches": 12,
-        "worst_contact_error_m": 0.0349402464926243,
+        "sampled_approaches": 11,
+        "worst_contact_error_m": 4.05355422117282e-07,
         "worst_position": [
-          14.0,
-          -0.172806695103645,
-          10.0
+          13.0,
+          -0.143480256199837,
+          9.0
         ]
       },
       {
         "failed": [],
         "node": "PILOT_THAELUN_02",
-        "sampled_approaches": 12,
-        "worst_contact_error_m": 3.79614220946678e-07,
+        "sampled_approaches": 13,
+        "worst_contact_error_m": 0.00240109139122069,
         "worst_position": [
-          17.0,
-          -0.104824028909206,
-          21.0
+          16.5,
+          -0.0454203598201275,
+          21.8660259246826
         ]
       },
       {
         "failed": [],
         "node": "PILOT_THAELUN_03",
-        "sampled_approaches": 12,
-        "worst_contact_error_m": 3.47871122130528e-07,
+        "sampled_approaches": 15,
+        "worst_contact_error_m": 3.57627868652344e-07,
         "worst_position": [
-          27.5,
-          -0.58015775680542,
-          16.1339740753174
+          29.0,
+          -0.659368455410004,
+          17.0
         ]
       },
       {
         "failed": [],
         "node": "PILOT_THAELUN_04",
-        "sampled_approaches": 12,
-        "worst_contact_error_m": 0.0669764950871468,
+        "sampled_approaches": 11,
+        "worst_contact_error_m": 3.87430191040039e-07,
         "worst_position": [
           27.0,
           -0.652502954006195,
@@ -6120,93 +6159,201 @@
       {
         "failed": [],
         "node": "PILOT_THAELUN_05",
-        "sampled_approaches": 12,
-        "worst_contact_error_m": 0.0121778417378664,
+        "sampled_approaches": 13,
+        "worst_contact_error_m": 3.86282238196145e-07,
         "worst_position": [
-          39.0,
-          -1.95969867706299,
-          25.0
+          39.5,
+          -1.99740028381348,
+          24.1339740753174
         ]
       },
       {
         "failed": [],
         "node": "PILOT_THAELUN_06",
-        "sampled_approaches": 12,
-        "worst_contact_error_m": 4.00117670551481e-07,
+        "sampled_approaches": 15,
+        "worst_contact_error_m": 4.1106684989245e-07,
         "worst_position": [
-          48.0,
-          -2.75967693328857,
-          36.0
+          46.5,
+          -2.72114992141724,
+          35.133975982666
         ]
       },
       {
         "failed": [],
         "node": "PILOT_THAELUN_07",
-        "sampled_approaches": 12,
-        "worst_contact_error_m": 2.81154541426076e-07,
+        "sampled_approaches": 11,
+        "worst_contact_error_m": 4.12953085060508e-07,
         "worst_position": [
-          51.5,
-          -3.75290489196777,
-          51.866024017334
+          51.0,
+          -3.73386287689209,
+          51.0
         ]
       },
       {
         "failed": [],
         "node": "PILOT_THAELUN_08",
-        "sampled_approaches": 12,
-        "worst_contact_error_m": 3.72529029846191e-07,
+        "sampled_approaches": 14,
+        "worst_contact_error_m": 3.81946733796212e-07,
         "worst_position": [
-          62.5,
-          -3.23426127433777,
-          43.866024017334
+          62.5999984741211,
+          -3.23682498931885,
+          44.0392303466797
         ]
       },
       {
         "failed": [],
         "node": "PILOT_VEYRITE_01",
         "sampled_approaches": 7,
-        "worst_contact_error_m": 3.8426509263445e-07,
+        "worst_contact_error_m": 5.51342964172363e-07,
         "worst_position": [
-          16.3999996185303,
-          -0.0234878081828356,
-          33.0
+          19.0392303466797,
+          -0.0644759237766266,
+          32.4000015258789
         ]
       },
       {
         "failed": [],
         "node": "PILOT_VEYRITE_02",
         "sampled_approaches": 12,
-        "worst_contact_error_m": 0.0683196187019348,
+        "worst_contact_error_m": 5.04223237385304e-07,
         "worst_position": [
-          33.5999984741211,
-          -0.497549057006836,
-          12.0
+          34.2999992370605,
+          -0.670856475830078,
+          13.2124357223511
         ]
       },
       {
         "failed": [],
         "node": "PILOT_VEYRITE_03",
         "sampled_approaches": 15,
-        "worst_contact_error_m": 4.69327432028877e-07,
+        "worst_contact_error_m": 3.03925247635561e-07,
         "worst_position": [
-          50.0,
-          -3.79800462722778,
-          53.7320518493652
+          47.0947456359863,
+          -3.7791383266449,
+          50.9000015258789
         ]
       }
     ],
     "passed": true,
-    "worst_contact_error_m": 0.0683196187019348
+    "worst_contact_error_m": 0.00240109139122069
+  },
+  "grip_review": {
+    "before_shots": 36,
+    "after_shots": 72,
+    "legacy_equivalence_max_mean_diff": 5.035239583333333,
+    "finger_min_gap_m": -0.00123274126648903,
+    "finger_max_tip_gap_m": 0.00525853610038757,
+    "visual_acceptance": false
+  },
+  "bark_work_face": {
+    "worst_abs_surface_to_bark_m_before": 0.205351436138153,
+    "worst_abs_surface_to_bark_m_after": 5.32865524294213e-06,
+    "facing_error_deg_max": 2.72065977854388,
+    "interrupts": [
+      {
+        "case": "walk_away_holding_use",
+        "depleted": false,
+        "final_distance_to_node_m": 5.52992534637451,
+        "max_progress_after_leaving_s": 0.0,
+        "node": "PILOT_THAELUN_01",
+        "progress_at_leave_s": 3.61666666666666,
+        "xp": 0,
+        "yield_received": 0
+      },
+      {
+        "case": "release_then_walk_away",
+        "depleted": false,
+        "final_distance_to_node_m": 5.357741355896,
+        "max_progress_after_leaving_s": 0.0,
+        "node": "PILOT_THAELUN_02",
+        "progress_at_leave_s": 3.93333333333332,
+        "xp": 0,
+        "yield_received": 0
+      },
+      {
+        "case": "walk_away_and_return_holding_use",
+        "depleted": false,
+        "final_distance_to_node_m": 1.45286297798157,
+        "max_progress_after_leaving_s": 0.0,
+        "node": "PILOT_THAELUN_03",
+        "progress_at_leave_s": 4.34999999999999,
+        "xp": 0,
+        "yield_received": 0
+      }
+    ],
+    "visual_acceptance": false
+  },
+  "tool_facing": {
+    "axe_approaches": 103,
+    "backwards_before": 103,
+    "backwards_after": 0,
+    "worst_edge_margin_m": 0.195563711225986,
+    "visual_acceptance": false
+  },
+  "arm_swing": {
+    "strip_frames": 24,
+    "visual_acceptance": false,
+    "note": "Wind-up and path improved; elbow still bent at impact (standing distance ~0.85m)."
+  },
+  "body_weight": {
+    "foot_slide_m": 0.000537581101525575,
+    "legacy_foot_slide_m": 0.0124767860397697,
+    "sweep_worst_m": 0.00240109139122069,
+    "legacy_sweep_worst_m": 0.0649681091308594,
+    "legacy_equivalence_max_mean_diff": 0.7183270833333334,
+    "windup_upper_arm_elevation_torso_deg": {
+      "AXE": 65.4035760579135,
+      "PICK": 82.0730420481123
+    },
+    "gpu_ms_median": {
+      "weight-a": {
+        "AXE": 24.7689990997314,
+        "PICK": 29.8470001220703
+      },
+      "weight-b": {
+        "AXE": 26.2670001983643,
+        "PICK": 29.7310009002686
+      },
+      "legacy-a": {
+        "AXE": 26.3910007476807,
+        "PICK": 29.8309993743896
+      },
+      "legacy-b": {
+        "AXE": 26.2749996185303,
+        "PICK": 29.7259998321533
+      }
+    },
+    "body_modifier_usec_per_call": 86.0846560846561,
+    "visual_acceptance": false
+  },
+  "assist_stance": {
+    "starts": 64,
+    "slowest_start_s": 0.623,
+    "worst_stance_m": 0.856519758701324,
+    "movement_key_cancels": true,
+    "visual_acceptance": false
   },
   "gathering_motion": {
     "cases": [
       {
         "active_clip": "profession/OneHandWork",
-        "attachment_samples": 591,
-        "contact_error_m": 0.0251786913722754,
-        "contact_samples": 58,
+        "actor_drift_while_driven_m": 0.0,
+        "arc_mode": "tool_arcs",
+        "arc_reach_clamped_samples": 0,
+        "attachment_samples": 500,
+        "body_mode": "weight",
+        "contact_error_m": 3.57938176875905e-07,
+        "contact_samples": 42,
+        "finger_max_tip_gap_m": 0.00525853610038757,
+        "finger_min_gap_m": -0.00123274126648903,
+        "foot_lock_error_m": 0.000302135798847303,
+        "foot_samples": 490,
+        "foot_slide_m": 0.000494626117870212,
+        "grip_frames": 493,
+        "grip_mode": "fitted",
         "handedness": "right hand only",
         "idle_restored": true,
+        "leg_clamped_samples": 0,
         "max_rendered_attachment_error_m": 0.0,
         "node": "PILOT_THAELUN_01",
         "reach_clamped_samples": 0,
@@ -6214,48 +6361,61 @@
           {
             "family": "AXE",
             "head_world": [
-              13.8849096298218,
-              1.44567859172821,
-              9.49807357788086
+              14.620135307312,
+              1.86491286754608,
+              10.0184879302979
             ],
             "image": "woodcutting_motion_0.png",
-            "phase": 0.159317471264368,
+            "phase": 0.153299540229885,
             "rendered_hand_attachment_error_m": 0.0
           },
           {
             "family": "AXE",
             "head_world": [
-              13.2002248764038,
-              1.08039784431458,
-              10.0472602844238
+              13.22132396698,
+              1.08039772510529,
+              10.00634765625
             ],
             "image": "woodcutting_motion_1.png",
-            "phase": 0.35466091954023,
+            "phase": 0.357383448275862,
             "rendered_hand_attachment_error_m": 0.0
           },
           {
             "family": "AXE",
             "head_world": [
-              13.5695304870605,
-              1.41313993930817,
-              9.61563014984131
+              13.3569583892822,
+              1.24795079231262,
+              9.99402904510498
             ],
             "image": "woodcutting_motion_2.png",
-            "phase": 0.650156091954024,
+            "phase": 0.655746666666667,
             "rendered_hand_attachment_error_m": 0.0
           }
         ],
+        "thumb_min_gap_m": 0.00883674634993076,
         "tool_hidden_after_completion": true,
-        "work_samples": 591,
+        "work_samples": 500,
         "yield": 3
       },
       {
         "active_clip": "profession/OneHandWork",
-        "attachment_samples": 1121,
-        "contact_error_m": 0.0224252324551344,
-        "contact_samples": 51,
+        "actor_drift_while_driven_m": 0.0,
+        "arc_mode": "tool_arcs",
+        "arc_reach_clamped_samples": 0,
+        "attachment_samples": 980,
+        "body_mode": "weight",
+        "contact_error_m": 3.87430191040039e-07,
+        "contact_samples": 40,
+        "finger_max_tip_gap_m": 0.00290159521996975,
+        "finger_min_gap_m": -0.000350251659750938,
+        "foot_lock_error_m": 0.000288135517621413,
+        "foot_samples": 471,
+        "foot_slide_m": 0.000537581101525575,
+        "grip_frames": 474,
+        "grip_mode": "fitted",
         "handedness": "right hand only",
         "idle_restored": true,
+        "leg_clamped_samples": 0,
         "max_rendered_attachment_error_m": 0.0,
         "node": "PILOT_VEYRITE_02",
         "reach_clamped_samples": 0,
@@ -6263,45 +6423,46 @@
           {
             "family": "PICK",
             "head_world": [
-              36.0366821289063,
-              0.755100667476654,
-              11.5028638839722
+              36.7836456298828,
+              1.15561103820801,
+              12.1081657409668
             ],
             "image": "mining_motion_0.png",
-            "phase": 0.15629816091954,
+            "phase": 0.154448071519796,
             "rendered_hand_attachment_error_m": 0.0
           },
           {
             "family": "PICK",
             "head_world": [
-              35.5324668884277,
-              0.370032668113709,
-              12.0679664611816
+              35.5326347351074,
+              0.370032846927643,
+              12.0692272186279
             ],
             "image": "mining_motion_1.png",
-            "phase": 0.353323524904215,
+            "phase": 0.35613816091954,
             "rendered_hand_attachment_error_m": 0.0
           },
           {
             "family": "PICK",
             "head_world": [
-              35.721378326416,
-              0.666990876197815,
-              11.6238641738892
+              35.6804847717285,
+              0.666673302650452,
+              12.038969039917
             ],
             "image": "mining_motion_2.png",
-            "phase": 0.650534559386973,
+            "phase": 0.660693333333334,
             "rendered_hand_attachment_error_m": 0.0
           }
         ],
+        "thumb_min_gap_m": 0.00779385505616665,
         "tool_hidden_after_completion": true,
-        "work_samples": 1121,
+        "work_samples": 980,
         "yield": 3
       }
     ],
     "coverage": "Actual Forward+ animated reference rig, smaller licensed catalogue tools and a local one-hand adaptation with planted idle legs/hips and free off-hand; right-arm contact correction and close-range work gating; contact measurements concern the collision surface, not perfect finger or bark contact with three phase captures each. Test-only inventory. Not final character/art/animation acceptance; no combat weapon asset swap implemented.",
     "feedback_bursts": 14,
-    "grip_fit_acceptance": "Visual review required; attachment transforms are not finger-contact acceptance.",
+    "grip_fit_acceptance": "Visual review required. Finger gaps are bone-axis samples against the measured handle cylinder minus an assumed 6.5mm finger radius, not skin-mesh contact.",
     "handedness": "single-handed",
     "loop_key_component_delta": 0.0,
     "loop_pose_gap_radians": 0.00169145606923848,
@@ -6311,9 +6472,9 @@
       "PICK": 0.75
     },
     "visual_acceptance": false,
-    "wood_sound_peak": 0.0587648749351501,
+    "wood_sound_peak": 0.0597201995551586,
     "wood_sound_plays": 7,
-    "wood_sound_sampled_channels": 4183040,
+    "wood_sound_sampled_channels": 4193280,
     "work_audio_mute_verified": true
   }
 }

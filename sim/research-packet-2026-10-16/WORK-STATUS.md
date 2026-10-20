@@ -1,4 +1,8 @@
-# Work status — October 17, 2026
+# Work status — October 20, 2026
+
+Current mind loop v1 (Claude): [section 63](63-MIND-LOOP-V1.md) adds a conserved per-person energy body, a selected felt-hunger window, and an instance-based-learning chooser on the existing private port. One person runs three simulated days with no script and learns from felt outcomes; same seed, checkpoint and observer checks pass. **13 new checks; full working-copy suite 1,750 passed, 1 optional skip, 0 failed** (Linux run of the installed bytes). All numbers in code are SYNTHETIC; sourced values await the owner's approval. Performance finding: `check_private_state` is 91% of run time and grows with history. Codex's next thermal step is deferred by owner decision. **Normal people runs remain blocked.**
+
+# Work status — October 17, 2026 (previous)
 
 Current owned multi-site thermal input: [section62](62-OWNED-BODY-THERMAL-INPUTS.md) connects actual body state to19 explicit local report profiles and the restricted overall calculation. The selected local chest path reaches imperfect working and episodic memory across save/resume; backend full-body queries do not enter anyone's mind. **209 focused checks and1737 full-suite passes, one optional performance skip, two existing warnings.** The159-source cut preserves all155 prior source files; data/configuration and named protected references match. Synthetic anatomy/calibration remains explicit. Overall private reception, compatible comfort/general feelings and endogenous attention/motivation/deliberation/choice remain unfinished. **The whole rebuild is not ready; normal people runs remain blocked.**
 

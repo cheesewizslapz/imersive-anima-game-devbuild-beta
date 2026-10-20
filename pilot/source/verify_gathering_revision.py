@@ -1,6 +1,7 @@
 from pathlib import Path
 import subprocess,os
-r=Path('C:/LocalStudio/GameEngine/anima-visual-pilot');e=os.environ.copy();e['APPDATA']=str(r/'userdata')
+r=Path(__file__).resolve().parents[1]  # this pilot folder (checkpoint 28: was a fixed path, which tested the master from any copy)
+e=os.environ.copy();e['APPDATA']=str(r/'userdata')
 g='%USERPROFILE%/AppData/Local/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe/Godot_v4.7.2-stable_win64_console.exe'
 for name,script,headless in [('starter-tests','verify_starter_resources.gd',True),('starter-fit','inspect_starter_fit.gd',True),('gathering-input','review_gathering_input.gd',False),('gathering-motion','review_gathering_motion.gd',False)]:
  args=['--headless'] if headless else ['--resolution','1600x900']

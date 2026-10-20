@@ -140,8 +140,80 @@ if revision>=22:
         checkpoint['carried_forward_evidence']='Current walk/save, day/night and gathering refresh is recorded in milestone.coverage. Earlier native-tree, table and deliberate camera inspections retain their original scope.'
     if revision>=26:
         sweep=json.loads((ROOT/'evidence/gathering-approach-sweep.json').read_text(encoding='utf-8'))
-        assert sweep['passed'] and sweep['approaches_sampled']==130
+        assert sweep['passed'] and (sweep['approaches_sampled']==130 if revision<28 else sweep['approaches_sampled']>=130)  # ckpt28: bark work face yields 137 fitted approaches
         checkpoint['gathering_approach_sweep']=sweep
+    if revision>=27:
+        assert all(c['grip_mode']=='fitted' and c['arc_mode']=='tool_arcs' and c['grip_frames']>100 for c in motion['cases'])
+        assert all(c['finger_min_gap_m']>-.005 and c['finger_max_tip_gap_m']<.01 and c['arc_reach_clamped_samples']==0 and c['reach_clamped_samples']==0 for c in motion['cases']),'Grip gap or arc reach check failed'
+        grip={pre:json.loads((ROOT/'evidence'/f'grip-review-{pre}.json').read_text(encoding='utf-8')) for pre in ['before','after','legacy']}
+        assert grip['before']['passed'] and grip['after']['passed'] and grip['legacy']['passed']
+        equivalence=json.loads((ROOT/'evidence/grip-review-legacy-equivalence.json').read_text(encoding='utf-8'))
+        assert equivalence['passed'],'Legacy switch no longer reproduces checkpoint-26 captures'
+        for pre in ['before','after']:
+            for row in grip[pre]['shots']:assert (ROOT/'evidence/grip-review'/(Path(row['image']).stem+'.jpg')).exists(),row['image']
+        assert len(list((ROOT/'evidence/grip-review/compare').glob('compare_*.jpg')))>=72
+        for name in ['grip-review-before','grip-review-after','grip-review-legacy','gathering-approach-sweep']:
+            assert (ROOT/'evidence'/f'{name}-errors.log').stat().st_size==0,name
+        checkpoint['grip_review']=dict(before_shots=len(grip['before']['shots']),after_shots=len(grip['after']['shots']),legacy_equivalence_max_mean_diff=equivalence['max_mean_abs_diff'],
+            finger_min_gap_m=min(c['finger_min_gap_m'] for c in motion['cases']),finger_max_tip_gap_m=max(c['finger_max_tip_gap_m'] for c in motion['cases']),visual_acceptance=False)
+    if revision>=28:
+        # Checkpoint 28: code-driven hip/torso weight with planted feet; checkpoint-27 body stays switchable (--body-legacy).
+        assert all(c['body_mode']=='weight' and c['foot_samples']>100 and c['foot_slide_m']<.005 and c['leg_clamped_samples']==0 for c in motion['cases']),'Body weight / foot slide check failed'
+        assert sweep['worst_contact_error_m']<=.08,'Sweep worst contact above 0.08m'
+        # Checkpoint 28 bark work face + assisted approach (Tyler playtest): tool meets real bark, walking away never pays.
+        bark=json.loads((ROOT/'evidence/ckpt28-review-after.json').read_text(encoding='utf-8'))
+        assert bark['worst_abs_surface_to_bark_m']<.01,'Work face is not on the bark'
+        assert all(i['max_progress_after_leaving_s']==0 and i['yield_received']==0 and i['xp']==0 for i in bark['interrupts']),'Walking away still progresses or pays'
+        assert (ROOT/'evidence/ckpt28-review-after-errors.log').stat().st_size==0,'ckpt28 review stderr not empty'
+        checkpoint['bark_work_face']=dict(worst_abs_surface_to_bark_m_before=json.loads((ROOT/'evidence/ckpt28-review-before.json').read_text(encoding='utf-8'))['worst_abs_surface_to_bark_m'],worst_abs_surface_to_bark_m_after=bark['worst_abs_surface_to_bark_m'],facing_error_deg_max=bark['facing_error_to_strike_point_deg_max'],interrupts=bark['interrupts'],visual_acceptance=False)
+    if revision>=29:
+        # Checkpoint 29: the axe's cutting edge (found from the mesh, not the solver constant) must face the work face.
+        facing=json.loads((ROOT/'evidence/tool-facing.json').read_text(encoding='utf-8'))
+        legacy_facing=json.loads((ROOT/'evidence/tool-facing-legacy.json').read_text(encoding='utf-8'))
+        assert facing['passed'] and facing['backwards']==0 and facing['axe_approaches_checked']>=100,'Axe cutting edge does not face the tree'
+        assert legacy_facing['backwards']==legacy_facing['axe_approaches_checked']>0,'Facing gate no longer detects the old backwards axe'
+        for name in ['ckpt29-facing','ckpt29-facing-legacy','ckpt29-review']:
+            assert (ROOT/'evidence'/f'{name}-errors.log').stat().st_size==0,name
+        checkpoint['tool_facing']=dict(axe_approaches=facing['axe_approaches_checked'],backwards_before=legacy_facing['backwards'],backwards_after=facing['backwards'],worst_edge_margin_m=facing['worst_edge_margin_m'],visual_acceptance=False)
+    if revision>=30:
+        # Checkpoint 30: swing-style arm (curved path, elbow up at wind-up, side-angled axe impact). Strip evidence + gates.
+        strip=json.loads((ROOT/'evidence/swing-strip-ckpt30.json').read_text(encoding='utf-8'))
+        assert len(strip['rows'])==24 and all((ROOT/'evidence/swing-strip'/r['image']).exists() for r in strip['rows'])
+        assert (ROOT/'evidence/swing-strip/compare_ckpt29_vs_ckpt30_side.jpg').exists()
+        for name in ['swing-strip-ckpt30','ckpt30-facing','ckpt30-sweep']:
+            assert (ROOT/'evidence'/f'{name}-errors.log').stat().st_size==0,name
+        checkpoint['arm_swing']=dict(strip_frames=len(strip['rows']),visual_acceptance=False,note='Wind-up and path improved; elbow still bent at impact (standing distance ~0.85m).')
+        body={pre:json.loads((ROOT/'evidence'/f'body-review-{pre}.json').read_text(encoding='utf-8')) for pre in ['before','after','legacy']}
+        assert all(body[pre]['passed'] and len(body[pre]['shots'])==64 for pre in body)
+        assert all(r['body_mode']=='weight' for r in body['after']['shots']) and all(r['body_mode']=='arm_only' for r in body['legacy']['shots'])
+        body_equivalence=json.loads((ROOT/'evidence/body-review-legacy-equivalence.json').read_text(encoding='utf-8'))
+        assert body_equivalence['passed'],'Body legacy switch no longer reproduces checkpoint-27 captures'
+        for pre in ['before','after','legacy']:
+            for row in body[pre]['shots']:assert (ROOT/'evidence/body-review'/(Path(row['image']).stem+'.jpg')).exists(),row['image']
+        assert len(list((ROOT/'evidence/body-review/compare').glob('compare_*.jpg')))>=64
+        legacy_motion=json.loads((ROOT/'evidence/render-gathering-motion-body-legacy.json').read_text(encoding='utf-8'))
+        legacy_sweep=json.loads((ROOT/'evidence/gathering-approach-sweep-body-legacy.json').read_text(encoding='utf-8'))
+        assert legacy_motion['passed'] and all(c['body_mode']=='arm_only' for c in legacy_motion['cases']) and legacy_sweep['passed']
+        frametime={tag:json.loads((ROOT/'evidence'/f'frametime-{tag}.json').read_text(encoding='utf-8')) for tag in ['weight-a','weight-b','legacy-a','legacy-b']}
+        for name in ['body-review-before','body-review-after','body-review-legacy','gathering-motion-body-legacy','gathering-approach-sweep-body-legacy','frametime-weight-a','frametime-weight-b','frametime-legacy-a','frametime-legacy-b']:
+            assert (ROOT/'evidence'/f'{name}-errors.log').stat().st_size==0,name
+        after_rows=body['after']['shots']
+        checkpoint['body_weight']=dict(foot_slide_m=max(c['foot_slide_m'] for c in motion['cases']),legacy_foot_slide_m=max(c['foot_slide_m'] for c in legacy_motion['cases']),
+            sweep_worst_m=sweep['worst_contact_error_m'],legacy_sweep_worst_m=legacy_sweep['worst_contact_error_m'],legacy_equivalence_max_mean_diff=body_equivalence['max_mean_abs_diff'],
+            windup_upper_arm_elevation_torso_deg={r['tool']:r['body']['upper_arm_elevation_torso_deg'] for r in after_rows if r['phase_name']=='windup'},
+            gpu_ms_median={tag:{k:v['work_gpu_ms']['median'] for k,v in frametime[tag]['phases'].items()} for tag in frametime},
+            body_modifier_usec_per_call=max(v['body_modifier_usec_per_call'] for tag in ['weight-a','weight-b'] for v in frametime[tag]['phases'].values()),visual_acceptance=False)
+    if revision>=31:
+        # Checkpoint 31: assisted step-in to the chopping stance (holding Use beside a node; never grants work; WASD cancels).
+        assist=json.loads((ROOT/'evidence/assist-check.json').read_text(encoding='utf-8'))
+        assert assist['passed'] and assist['movement_key_cancels'] and len(assist['rows'])>=64,'Assisted approach check failed'
+        strip31=json.loads((ROOT/'evidence/swing-strip-ckpt31.json').read_text(encoding='utf-8'))
+        assert len(strip31['rows'])==24 and all((ROOT/'evidence/swing-strip'/r['image']).exists() for r in strip31['rows'])
+        assert (ROOT/'evidence/swing-strip/compare_ckpt29_30_31_side.jpg').exists()
+        for name in ['ckpt31-assist','ckpt31-sweep','ckpt31-facing','ckpt31-review','swing-strip-ckpt31']:
+            assert (ROOT/'evidence'/f'{name}-errors.log').stat().st_size==0,name
+        checkpoint['assist_stance']=dict(starts=len(assist['rows']),slowest_start_s=max(r['work_started_s'] for r in assist['rows']),
+            worst_stance_m=max(r['stance_m'] for r in assist['rows']),movement_key_cancels=assist['movement_key_cancels'],visual_acceptance=False)
     checkpoint['gathering_motion']=motion
 
 dump(ROOT/'checkpoint-status.json',checkpoint)

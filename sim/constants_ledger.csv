@@ -913,3 +913,17 @@ world_big.py,231,700.0,self.temp_mean = (3.5 - 5.0 * (h - 700.0) / 1000.0 + 3.0 
 world_big.py,307,0.9,"self.game_cap = (np.clip(self.fertility * 0.9 + 0.1 * land * warm, 0, 1) * 3.0 * gamez * ECO).astype(np.float3",UNTAGGED,
 world_big.py,305,45,"self.wood_cap = (np.clip(warm * moist_f * land * np.clip(1 - self.slope / 45, 0, 1), 0, 1) * 30.0 * woodz).ast",UNTAGGED,
 world_big.py,307,0.1,"self.game_cap = (np.clip(self.fertility * 0.9 + 0.1 * land * warm, 0, 1) * 3.0 * gamez * ECO).astype(np.float3",UNTAGGED,
+sourced_profiles.py,henry_bmr_kcal_per_day,16.0W+545 / 14.2W+593 / 13.1W+558 / 9.74W+694,sourced_profiles.py: henry_bmr_kcal_per_day,SOURCED,"Henry 2005 PHN 8(7A) Table 12, Oxford BMR kcal/day, M18-30/M30-60/F18-30/F30-60"
+sourced_profiles.py,HADZA,50.9 kg 13.5% fat (men); 43.4 kg 20.9% fat (women),sourced_profiles.py: HADZA,SOURCED,Pontzer et al. 2012 PLoS ONE 7(7):e40503 Table 1
+sourced_profiles.py,ADIPOSE_KCAL_PER_KG,7700,sourced_profiles.py: ADIPOSE_KCAL_PER_KG,SOURCED,Hall 2008 Int J Obes 32:573 (3500 kcal/lb rule; overestimates for lean bodies)
+sourced_profiles.py,ACTIVITY_MET,"idle 1.0, asleep 1.0, collect 2.8, eat 1.5, walk 2.8, turn 1.3",sourced_profiles.py: ACTIVITY_MET,SOURCED,"2024 Adult Compendium codes 07021, 07030, 04150, 13030, 17152, 07040 (turn is an ESTIMATE)"
+sourced_profiles.py,MET x BMR scaling,1 MET = 1 kcal/kg/h (RMR),sourced_profiles.py: MET x BMR scaling,ESTIMATE,Compendium defines MET against RMR not BMR; small under-count
+sourced_profiles.py,ABSORPTION_HALF_TIME_S,3600,sourced_profiles.py: ABSORPTION_HALF_TIME_S,ASSUMPTION,single first-order lag; no source
+sourced_profiles.py,FOOD_KCAL_PER_KG,610 / 550 / 1560,sourced_profiles.py: FOOD_KCAL_PER_KG,SOURCED,"USDA SR Legacy 167640 wild blueberries, 169804 bush cranberries, 169818 prairie turnip, kcal per 100 g x10"
+sourced_profiles.py,hunger baseline,70 mm,sourced_profiles.py: hunger baseline,ASSUMPTION,no absolute VAS value found
+sourced_profiles.py,hunger units_per_kcal_in_gut,0.0667,sourced_profiles.py: hunger units_per_kcal_in_gut,ASSUMPTION,"direction SOURCED Sepple&Read 1989, Sturm 2004; magnitude assumed (750 kcal -> -50 mm)"
+sourced_profiles.py,hunger units_per_kcal_deficit,0.001,sourced_profiles.py: hunger units_per_kcal_deficit,ASSUMPTION,no evidence hunger tracks body energy deficit; kept near zero
+sourced_profiles.py,hunger noise,33.5 mm*sqrt(s),sourced_profiles.py: hunger noise,ARITHMETIC,Flint 2000 repeatability 20-61 mm -> sd ~15 mm over a 5 s window
+sourced_profiles.py,mind decay/noise,0.5 / 0.25,sourced_profiles.py: mind decay/noise,SOURCED,"ACT-R defaults (Anderson & Lebiere), used by PyIBL and Frontiers 2012"
+sourced_profiles.py,mind mismatch/curiosity/attention,-0.05 / 10 mm / 5 s,sourced_profiles.py: mind mismatch/curiosity/attention,ASSUMPTION,modelling choices; curiosity per temperament
+sourced_profiles.py,mind foresight steps/discount,3 / 0.7 (scene default),sourced_profiles.py: mind foresight,ASSUMPTION,"an action is valued over the next 3 felt changes, geometrically discounted; no causal attribution"

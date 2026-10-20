@@ -63,7 +63,7 @@
     ],
     "progress_rule": "Update own job status at real milestones; no repeated unchanged polling or chatter. Nonblocking feedback waits for delivery.",
     "change_rule": "If dependency/brief changes, record revision impact. Finish safe current work or park only the affected part; no silent restart or cross-owner edits.",
-    "progress_note": "Checkpoint 26: Independent impact-pose sweep checks 130 clear, fitted approaches across all 11 starter resources. No gameplay or scenery change since checkpoint 25; per-node worst positions are recorded for further polish.",
+    "progress_note": "Checkpoint 31: Assisted step-in and chopping stance (Tyler: 'stand a step back so the arm extends'): holding Use beside a node steps the player to 0.82m (axe) / 0.72m (default) from the work face, faces it, WASD cancels, gives up after 1.2s, never grants work. Fix: the settling wait is now bounded inside starter_resources (a physics-off player stalled work forever - the real cause of the PILOT_VEYRITE_02 input failure).",
     "evidence": [
       "C:\\LocalStudio\\GameEngine\\anima-visual-pilot\\evidence\\physics-interior-and-trail.json",
       "C:\\LocalStudio\\GameEngine\\anima-visual-pilot\\evidence\\render-capture.json"

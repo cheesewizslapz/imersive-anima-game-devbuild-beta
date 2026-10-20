@@ -1,12 +1,91 @@
 extends SkeletonModifier3D
 ## One-arm contact correction; hips, feet and off-hand are never solved here.
+## arc_mode "tool_arcs" (checkpoint 27) drives the right arm through a per-tool chop/strike arc for the
+## whole cycle: separate wind-up height, wrist cock on the way up, late wrist snap into the same proven
+## impact pose, short rebound and recovery. arc_mode "sword_clip" is the unchanged checkpoint-26 path.
 var work
+var arc_mode="tool_arcs"
+## Checkpoint 30 arm: "swing" = curved hand path around the shoulder, elbow up/out at the wind-up turning
+## down/out into impact, axe wind-up out and back. "-- --arm-legacy" restores checkpoint 29 (straight path, fixed elbow).
+var arm_style="legacy" if OS.get_cmdline_user_args().has("--arm-legacy") else "swing"
+const AXE_WINDUP_SWING=Vector3(.26,.16,-.12)
+## The axe comes in from the working side instead of straight at the face, so the hand sits out to the side
+## with the arm opened up (the straight-on axe forced the hand against the chest).
+const AXE_IMPACT_YAW_DEG=35.0
+var last_impact_yaw_deg=0.0
+## Checkpoint 32 wrist: "natural" = the elbow goes where the hand's rotation puts it, the hand's twist is handed to
+## the forearm roll (hand world pose and contact unchanged), and the axe swings in a tilted diagonal plane instead
+## of the vertical one (the 35 deg yaw is then unused). "-- --wrist-legacy" restores checkpoint 31 exactly.
+var wrist_style="legacy" if OS.get_cmdline_user_args().has("--wrist-legacy") else "natural"
+## Swing plane (degrees): psi turns the shaft from pointing at the face (90) to across the body (0); tau tilts the
+## plane from vertical (90) toward flat (0). At impact the blade points down by about asin(sin(tau)*cos(phi)).
+## Reach-limited: the first of five steps from this plane toward the old vertical plane (90,90) the arm can reach.
+## (45,30) at the 0.56m stance: blade into the bark ~38 deg off square and ~29 deg down, hand out to the working side
+## (grid in evidence/wrist-check-grid.json).
+const AXE_PLANE=Vector2(45.0,30.0)
+const LEGACY_PLANE=Vector2(90.0,90.0)
+## How far the elbow follows the hand's rotation instead of the old fixed hint (1 = fully).
+const ELBOW_FROM_WRIST=.75
+## Away from contact the hand is posed against the forearm, not the world: neutral wrist plus a cock toward the thumb
+## that builds through the wind-up and is released by impact. The world (contact) rotation blends in on the
+## downswing, is fully on from impact to rebound, and blends out by phase .75. The arc's shaft angles then only
+## matter near contact (the wind-up angles asked for wrists no arm can make: evidence/wrist-check-natural2.json).
+## Negative = toward the thumb (radial); the probe reads -19 deg at the wind-up top (evidence/wrist-check-ck-20.json).
+const WRIST_COCK_DEG=-20.0
+## Largest extra forearm roll used to aim the shaft away from contact (180 drove the forearm to +-176 deg of twist).
+const FOREARM_ROLL_MAX_DEG=90.0
+var last_aim_roll=0.0
+var last_plane=LEGACY_PLANE
+var plane_cache_key=""
+var plane_grid={}
+var last_forearm_roll_deg=0.0
+
+func wrist_world_weight(phase: float) -> float:
+	if phase<T_COCK:return 0.0
+	if phase<T_IMPACT:return pow((phase-T_COCK)/(T_IMPACT-T_COCK),1.5)
+	if phase<T_REBOUND:return 1.0
+	return 1.0-smoothstep(T_REBOUND,.75,phase)
+
+func wrist_cock_deg(phase: float) -> float:
+	if phase<T_WINDUP:return WRIST_COCK_DEG*smoothstep(.05,T_WINDUP,phase)
+	if phase<T_COCK:return WRIST_COCK_DEG
+	if phase<T_IMPACT:return WRIST_COCK_DEG*(1.0-smoothstep(T_COCK,T_IMPACT,phase))
+	return 0.0
+var _along=Vector3.ZERO
+var yaw_cache_key="" # chosen once per action and work face, so the angle never snaps mid-swing
 var contact_samples=0
 var max_contact_error=0.0
 var last_contact_error=0.0
 var reach_clamped_samples=0
+var arc_reach_clamped_samples=0
+var arc_samples=0
 var last_burst=""
 var rendered_hand_world=Transform3D.IDENTITY
+var drive_weight=0.0
+var last_target=Vector3.ZERO
+var last_wrist=Basis.IDENTITY
+var has_last=false
+## Checkpoint 28: gathering_body_modifier.gd (runs before this node) or null in "arm_only" mode.
+var body
+## Offsets are (lateral to the working side, up, forward toward the face) from the right shoulder, metres.
+## phi is the shaft angle in the vertical swing plane: 0 = pointing at the face horizontally, 90 = straight up.
+const ARCS={
+	"AXE":{"ready":Vector3(.12,-.30,.22),"ready_phi":55.0,"windup":Vector3(.20,.12,0.0),"windup_phi":125.0,"cock":22.0,"rebound":Vector3(0,.05,-.06),"rebound_phi":12.0},
+	"PICK":{"ready":Vector3(.12,-.28,.20),"ready_phi":65.0,"windup":Vector3(.16,.28,-.03),"windup_phi":145.0,"cock":18.0,"rebound":Vector3(0,.10,-.04),"rebound_phi":22.0}}
+## Checkpoint 28 weight mode: the torso opens/extends/lifts the clavicle on the wind-up, so the hand offsets ride
+## the torso frame and the wind-up sits lower relative to the shoulder (less upper-arm elevation, no deltoid crush).
+## Tuned in the modifier against checkpoint 27: wind-up tool head within 2.5 cm of checkpoint 27, upper arm 65/81 deg
+## from the torso axis (was 72/110), elbow below the shoulder. Pick wind-up shaft 125 deg (was 145) for height.
+## The impact hand is still solved exactly from the contact surface.
+const ARCS_WEIGHT={
+	"AXE":{"ready":Vector3(.12,-.30,.22),"ready_phi":55.0,"windup":Vector3(.17,.10,-.03),"windup_phi":125.0,"cock":22.0,"rebound":Vector3(0,.05,-.06),"rebound_phi":12.0},
+	"PICK":{"ready":Vector3(.12,-.28,.20),"ready_phi":65.0,"windup":Vector3(.15,.16,-.06),"windup_phi":125.0,"cock":18.0,"rebound":Vector3(0,.10,-.04),"rebound_phi":22.0}}
+const IMPACT_PHI=16.26 # atan2(.28,.96): the checkpoint-24..26 contact orientation, kept exactly.
+const T_WINDUP=.21
+const T_COCK=.25
+const T_IMPACT=.31
+const T_HOLD=.40
+const T_REBOUND=.47
 
 func _aim(rig: Skeleton3D,index: int,child: int,target: Vector3) -> void:
 	var pose=rig.get_bone_global_pose(index)
@@ -17,7 +96,221 @@ func _aim(rig: Skeleton3D,index: int,child: int,target: Vector3) -> void:
 	var parent_basis=rig.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY
 	rig.set_bone_pose_rotation(index,(parent_basis.inverse()*desired).orthonormalized().get_rotation_quaternion())
 
-func _process_modification_with_delta(_delta: float) -> void:
+func _process_modification_with_delta(delta: float) -> void:
+	if arc_mode=="sword_clip":_legacy(delta)
+	else:_tool_arc(delta)
+
+func _tool_basis(phi_degrees: float,forward: Vector3,side:=Vector3.ZERO,plane:=LEGACY_PLANE) -> Basis:
+	var phi=deg_to_rad(phi_degrees)
+	var e1=forward;var e2=Vector3.UP
+	if plane!=LEGACY_PLANE:
+		var psi=deg_to_rad(plane.x);var tau=deg_to_rad(plane.y)
+		e1=(-side*cos(psi)+forward*sin(psi)).normalized()
+		e2=(-(forward*cos(psi)+side*sin(psi))*cos(tau)+Vector3.UP*sin(tau)).normalized()
+	var shaft=(e1*cos(phi)+e2*sin(phi)).normalized()
+	var blade=(e1*sin(phi)-e2*cos(phi)).normalized()
+	return Basis(blade,shaft,blade.cross(shaft)).orthonormalized()
+
+func _hand_along(rig: Skeleton3D) -> Vector3:
+	# Wrist -> knuckles in the hand's own frame; a neutral wrist has the forearm on this line.
+	if _along==Vector3.ZERO:
+		var k=Vector3.ZERO
+		for f in ["Index","Middle","Ring","Little"]:k+=rig.get_bone_rest(rig.find_bone("Right"+f+"Proximal")).origin
+		_along=k.normalized()
+	return _along
+
+func _palm_axis() -> Vector3:
+	# Hand-local palm normal (from the grip fit); the cock rotates the hand about it, toward the thumb.
+	var g=work.grip_modifier if work and "grip_modifier" in work else null
+	return g.palm_normal.normalized() if g and g.palm_normal!=Vector3.ZERO else Vector3.FORWARD
+
+func _solve_arm(rig: Skeleton3D,target: Vector3,wrist_basis: Basis,hint: Vector3,world_weight:=1.0,cock_deg:=0.0,aim_basis:=Basis()) -> bool:
+	var hand=rig.find_bone("RightHand");var upper=rig.find_bone("RightUpperArm");var lower=rig.find_bone("RightLowerArm")
+	var shoulder=rig.get_bone_global_pose(upper).origin
+	var offset=target-shoulder
+	var a=rig.get_bone_rest(lower).origin.length();var b=rig.get_bone_rest(hand).origin.length()
+	var distance=clampf(offset.length(),absf(a-b)+.008,a+b-.008)
+	var clamped=distance<offset.length()-.005
+	var direction=offset.normalized()
+	var bend=hint-direction*hint.dot(direction)
+	if bend.length()<.05:bend=rig.get_bone_global_pose(lower).origin-shoulder;bend=bend-direction*bend.dot(direction)
+	bend=bend.normalized()
+	var natural=wrist_style=="natural"
+	if natural:
+		# Swivel the elbow toward where the hand's rotation puts it, so the forearm lines up with the hand.
+		var ideal=shoulder+direction*distance-wrist_basis.orthonormalized()*_hand_along(rig)*b-shoulder
+		ideal=ideal-direction*ideal.dot(direction)
+		if ideal.length()>.02:bend=bend.lerp(ideal.normalized(),ELBOW_FROM_WRIST*world_weight).normalized()
+	var along=(a*a-b*b+distance*distance)/(2*distance)
+	var elbow=shoulder+direction*along+bend*sqrt(maxf(0,a*a-along*along))
+	_aim(rig,upper,lower,elbow);_aim(rig,lower,hand,shoulder+direction*distance)
+	if natural and world_weight<1.0:
+		var rel=rig.get_bone_rest(hand).basis.get_rotation_quaternion()*Quaternion(_palm_axis(),deg_to_rad(cock_deg))
+		var anat=(rig.get_bone_global_pose(lower).basis.orthonormalized()*Basis(rel)).get_rotation_quaternion()
+		if work and work.tool:
+			# Roll the forearm so the shaft points as near as it can to the arc's shaft (head up and back on the
+			# wind-up) while the wrist stays neutral + cock; the roll is the free choice, the wrist is not.
+			var axis_w=(rig.get_bone_global_pose(hand).origin-rig.get_bone_global_pose(lower).origin).normalized()
+			var shaft_h=work.tool.basis.y.normalized()
+			var have=Basis(anat)*shaft_h;var want=aim_basis.orthonormalized()*shaft_h
+			have=have-axis_w*have.dot(axis_w);want=want-axis_w*want.dot(axis_w)
+			if have.length()>.05 and want.length()>.05:
+				# Near 180 deg the signed angle flips sides frame to frame; take the turn nearest last frame's.
+				var raw=have.signed_angle_to(want,axis_w)
+				for alt in [raw-TAU,raw+TAU]:if absf(alt-last_aim_roll)<absf(raw-last_aim_roll):raw=alt
+				raw=clampf(raw,-deg_to_rad(FOREARM_ROLL_MAX_DEG),deg_to_rad(FOREARM_ROLL_MAX_DEG));last_aim_roll=raw
+				var roll=raw*(1.0-world_weight)
+				rig.set_bone_pose_rotation(lower,(rig.get_bone_pose_rotation(lower)*Quaternion(rig.get_bone_rest(hand).origin.normalized(),roll)).normalized())
+				anat=(rig.get_bone_global_pose(lower).basis.orthonormalized()*Basis(rel)).get_rotation_quaternion()
+		wrist_basis=Basis(anat.slerp(wrist_basis.orthonormalized().get_rotation_quaternion(),world_weight))
+	if natural:
+		# Hand the hand's twist about the forearm to the forearm roll: the lower arm turns about elbow->wrist, so the
+		# wrist position and the hand's world rotation (and tool contact) are unchanged; the wrist only bends.
+		var q=(rig.get_bone_global_pose(lower).basis.inverse()*wrist_basis).orthonormalized().get_rotation_quaternion()
+		var p=q*rig.get_bone_rest(hand).basis.get_rotation_quaternion().inverse()
+		var axis=rig.get_bone_rest(hand).origin.normalized()
+		var proj=axis*Vector3(p.x,p.y,p.z).dot(axis)
+		var tw=Quaternion(proj.x,proj.y,proj.z,p.w)
+		if tw.length()>.001:
+			tw=tw.normalized()
+			last_forearm_roll_deg=rad_to_deg(2.0*atan2(Vector3(tw.x,tw.y,tw.z).dot(axis),tw.w))
+			if last_forearm_roll_deg>180.0:last_forearm_roll_deg-=360.0
+			if last_forearm_roll_deg<-180.0:last_forearm_roll_deg+=360.0
+			rig.set_bone_pose_rotation(lower,(rig.get_bone_pose_rotation(lower)*tw).normalized())
+	var parent=rig.get_bone_parent(hand)
+	rig.set_bone_pose_rotation(hand,(rig.get_bone_global_pose(parent).basis.inverse()*wrist_basis).orthonormalized().get_rotation_quaternion())
+	return clamped
+
+func elbow_hint(phase: float,side: Vector3,forward: Vector3) -> Vector3:
+	var low=side*.6-Vector3.UP*.6+forward*.15
+	if arm_style!="swing":return low
+	# Swing style: at impact the elbow sits a little out from the ribs instead of hanging straight down.
+	low=side*.7-Vector3.UP*.35+forward*.1
+	# Elbow lifts up and out as the hand goes up and back, then turns down/out through the downswing; the
+	# impact-phase hint equals the old one, so the proven impact pose is unchanged.
+	var high=side*.55+Vector3.UP*.55-forward*.25
+	var w=0.0
+	if phase<T_WINDUP:w=smoothstep(0,T_WINDUP,phase)
+	elif phase<T_IMPACT:w=1.0-smoothstep(T_WINDUP+.02,T_IMPACT,phase)
+	elif phase>=T_REBOUND:w=smoothstep(T_REBOUND+.15,1.0,phase)*.0
+	return low.lerp(high,w)
+
+func arc_key(phase: float,family: String,shoulder: Vector3,side: Vector3,forward: Vector3,impact_hand: Vector3,torso:=Basis.IDENTITY,weighted:=false) -> Array:
+	# Returns [hand target (rig space), shaft phi degrees]. Keys: ready -> wind-up top -> (wrist cock) ->
+	# accelerating downswing -> impact hold -> rebound -> recovery to ready (seamless at phase 1).
+	var arc=ARCS_WEIGHT[family] if weighted else ARCS[family]
+	var at=func(o: Vector3):return shoulder+torso*(side*o.x+Vector3.UP*o.y+forward*o.z)
+	var ready=at.call(arc.ready);var windup=at.call(AXE_WINDUP_SWING if arm_style=="swing" and family=="AXE" else arc.windup)
+	var rebound=impact_hand+side*arc.rebound.x+Vector3.UP*arc.rebound.y+forward*arc.rebound.z
+	var hand: Vector3;var phi: float
+	if phase<T_WINDUP:
+		var t=smoothstep(0,T_WINDUP,phase);hand=ready.lerp(windup,t);phi=lerpf(arc.ready_phi,arc.windup_phi,t)
+	elif phase<T_IMPACT:
+		var t=pow((phase-T_WINDUP)/(T_IMPACT-T_WINDUP),1.7);hand=windup.lerp(impact_hand,t)
+		if arm_style=="swing":
+			# Swing around the shoulder: direction slerps, reach lerps, so the hand travels on an arc, not a line.
+			var a0=windup-shoulder;var a1=impact_hand-shoulder
+			if a0.length()>.01 and a1.length()>.01:
+				hand=shoulder+a0.normalized().slerp(a1.normalized(),t)*lerpf(a0.length(),a1.length(),t)
+		# Wrist keeps cocking back while the hand starts down, then snaps late into the impact angle.
+		if phase<T_COCK:phi=lerpf(arc.windup_phi,arc.windup_phi+arc.cock,smoothstep(T_WINDUP,T_COCK,phase))
+		else:phi=lerpf(arc.windup_phi+arc.cock,IMPACT_PHI,pow((phase-T_COCK)/(T_IMPACT-T_COCK),2.4))
+	elif phase<T_HOLD:
+		hand=impact_hand;phi=IMPACT_PHI
+	elif phase<T_REBOUND:
+		var t=1.0-pow(1.0-(phase-T_HOLD)/(T_REBOUND-T_HOLD),2.0);hand=impact_hand.lerp(rebound,t);phi=IMPACT_PHI+arc.rebound_phi*t
+	else:
+		var t=smoothstep(T_REBOUND,1.0,phase);hand=rebound.lerp(ready,t);phi=lerpf(IMPACT_PHI+arc.rebound_phi,arc.ready_phi,t)
+	return [hand,phi]
+
+func _tool_arc(delta: float) -> void:
+	var rig=get_skeleton()
+	var hand=rig.find_bone("RightHand")
+	rendered_hand_world=rig.global_transform*rig.get_bone_global_pose(hand)
+	var active=work and work.working and not work.contact_surface.is_empty() and work.tool and ARCS.has(work.family)
+	if not active:
+		# Release: fade from the last driven pose back to the animation instead of popping.
+		if has_last and drive_weight>.001:
+			drive_weight=move_toward(drive_weight,0,delta/.2)
+			var anim=rig.get_bone_global_pose(hand)
+			_solve_arm(rig,anim.origin.lerp(last_target,drive_weight),Basis(anim.basis.orthonormalized().get_rotation_quaternion().slerp(last_wrist.get_rotation_quaternion(),drive_weight)),Vector3.DOWN)
+			rendered_hand_world=rig.global_transform*rig.get_bone_global_pose(hand)
+		else:has_last=false;drive_weight=0
+		return
+	var phase=fmod(work.clock,1.45)/1.45
+	drive_weight=smoothstep(0,.18,work.clock)
+	var upper=rig.find_bone("RightUpperArm")
+	var shoulder=rig.get_bone_global_pose(upper).origin
+	var tip=Vector3(.115,.44,0) if work.family=="AXE" else Vector3(.254,.50,0)
+	var surface=rig.to_local(work.contact_surface.position)
+	var forward=surface-shoulder;forward.y=0;forward=forward.normalized()
+	var side=forward.cross(Vector3.UP).normalized()
+	var left=rig.get_bone_global_pose(rig.find_bone("LeftUpperArm")).origin
+	if side.dot(shoulder-left)<0:side=-side
+	var tool_fwd=forward
+	var plane=LEGACY_PLANE
+	if wrist_style=="natural" and work.family=="AXE":
+		# Diagonal chop plane, chosen once per action and work face (reach-limited, steps back toward vertical).
+		var cache_key=str(work.action_serial)+":"+str(work.contact_surface.position.snapped(Vector3.ONE*.01))
+		if cache_key!=plane_cache_key:
+			var reach=rig.get_bone_rest(rig.find_bone("RightLowerArm")).origin.length()+rig.get_bone_rest(rig.find_bone("RightHand")).origin.length()-.03
+			last_plane=LEGACY_PLANE
+			if OS.get_cmdline_user_args().has("--plane-grid"):
+				# Test-only evidence: shoulder->impact-hand distance for a grid of planes and impact angles.
+				plane_grid={"reach":reach,"rows":[]}
+				for ps in [0.0,15.0,30.0,45.0,60.0,75.0,90.0]:
+					for ta in [30.0,45.0,60.0,75.0,90.0]:
+						for ph in [-20.0,0.0,16.26]:
+							var bg=(_tool_basis(ph,forward,side,Vector2(ps,ta))*work.tool.basis.inverse()).orthonormalized()
+							var hg=surface-bg*(work.tool.transform*tip)-shoulder
+							plane_grid.rows.append([ps,ta,ph,hg.length(),hg.dot(forward),hg.dot(side),hg.y])
+			for i in 5:
+				var p=AXE_PLANE.lerp(LEGACY_PLANE,i/4.0)
+				var b2=(_tool_basis(IMPACT_PHI,forward,side,p)*work.tool.basis.inverse()).orthonormalized()
+				if (surface-b2*(work.tool.transform*tip)-shoulder).length()<=reach:last_plane=p;break
+			plane_cache_key=cache_key
+		plane=last_plane;last_impact_yaw_deg=0.0
+	elif arm_style=="swing" and work.family=="AXE":
+		# Largest side angle (35 deg down to 0) whose impact hand the arm can still reach without stretching.
+		var reach=rig.get_bone_rest(rig.find_bone("RightLowerArm")).origin.length()+rig.get_bone_rest(rig.find_bone("RightHand")).origin.length()-.03
+		var deg=AXE_IMPACT_YAW_DEG
+		var cache_key=str(work.action_serial)+":"+str(work.contact_surface.position.snapped(Vector3.ONE*.01))
+		if cache_key==yaw_cache_key:deg=-1.0
+		while deg>0.0:
+			var y=deg_to_rad(deg);var f2=(forward*cos(y)-side*sin(y)).normalized()
+			var b2=(_tool_basis(IMPACT_PHI,f2)*work.tool.basis.inverse()).orthonormalized()
+			if (surface-b2*(work.tool.transform*tip)-shoulder).length()<=reach:break
+			deg-=5.0
+		if deg>=0.0:last_impact_yaw_deg=maxf(deg,0.0);yaw_cache_key=cache_key
+		var yaw=deg_to_rad(last_impact_yaw_deg);tool_fwd=(forward*cos(yaw)-side*sin(yaw)).normalized()
+	var impact_basis=(_tool_basis(IMPACT_PHI,tool_fwd,side,plane)*work.tool.basis.inverse()).orthonormalized()
+	var impact_hand=surface-impact_basis*(work.tool.transform*tip)
+	var weighted=body!=null
+	var torso=body.torso_delta if weighted else Basis.IDENTITY
+	var key=arc_key(phase,work.family,shoulder,side,forward,impact_hand,torso,weighted)
+	var wrist=(_tool_basis(key[1],tool_fwd,side,plane)*work.tool.basis.inverse()).orthonormalized()
+	var anim=rig.get_bone_global_pose(hand)
+	var target=anim.origin.lerp(key[0],drive_weight)
+	var wrist_basis=Basis(anim.basis.orthonormalized().get_rotation_quaternion().slerp(wrist.get_rotation_quaternion(),drive_weight))
+	# Elbow out to the working side and down; rises forward/out at the wind-up.
+	# Away from contact the forearm roll aims the shaft along the vertical-plane arc (head up and back over the
+	# shoulder); the tilted plane only shapes the contact blend.
+	var aim=(_tool_basis(key[1],tool_fwd)*work.tool.basis.inverse()).orthonormalized()
+	var clamped=_solve_arm(rig,target,wrist_basis,torso*elbow_hint(phase,side,forward),lerpf(1.0,wrist_world_weight(phase),drive_weight),wrist_cock_deg(phase),aim)
+	last_target=target;last_wrist=wrist_basis;has_last=true
+	arc_samples+=1
+	if clamped and drive_weight>.98:arc_reach_clamped_samples+=1
+	rendered_hand_world=rig.global_transform*rig.get_bone_global_pose(hand)
+	var at_contact=phase>=T_IMPACT and phase<=T_HOLD-.01 and drive_weight>.98
+	if at_contact:
+		if clamped:reach_clamped_samples+=1
+		last_contact_error=(rig.get_bone_global_pose(hand)*work.tool.transform*tip).distance_to(surface)
+		max_contact_error=maxf(max_contact_error,last_contact_error);contact_samples+=1
+		var stamp=str(work.action_serial)+":"+str(int(work.clock/1.45))
+		if last_contact_error<.06 and stamp!=last_burst and work.feedback:
+			work.feedback.emit_shards(work.contact_surface,work.family,work.action_serial*7919+int(work.clock/1.45));last_burst=stamp
+
+func _legacy(_delta: float) -> void:
 	if not work or not work.working or work.contact_surface.is_empty() or not work.tool:return
 	var rig=get_skeleton()
 	var hand=rig.find_bone("RightHand")
@@ -59,4 +352,3 @@ func _process_modification_with_delta(_delta: float) -> void:
 		var stamp=str(work.action_serial)+":"+str(int(work.clock/1.45))
 		if last_contact_error<.06 and stamp!=last_burst and work.feedback:
 			work.feedback.emit_shards(work.contact_surface,work.family,work.action_serial*7919+int(work.clock/1.45));last_burst=stamp
-

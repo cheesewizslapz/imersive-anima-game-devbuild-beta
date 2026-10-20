@@ -29,6 +29,7 @@ The replacement connects private action records, actual material removal, indivi
 
 ## Reading order
 
+- `63-MIND-LOOP-V1.md` (Claude, Oct 19-20): first real chooser; energy body, felt hunger, IBL mind; performance finding; sourced numbers awaiting approval.
 - `62-OWNED-BODY-THERMAL-INPUTS.md`: owned complete thermal inputs and selected non-hand private memory; whole mind still unfinished.
 - `61-WHOLE-THERMAL-PERCEPTION-STAGE.md`: isolated body-perception prerequisite;43 checks pass, no production mind/feeling/attention change.
 

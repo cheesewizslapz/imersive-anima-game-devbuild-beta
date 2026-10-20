@@ -13,7 +13,7 @@ import math
 from action_execution import Action, ActionExecution
 
 MIND_INPUT_KINDS = ("observation", "report", "own-action-finished", "recollection", "cognitive-completion")
-_EXECUTION_NAMESPACES = ("action:", "physical:", "cognition:", "sense:", "working:", "comparison:", "thermal:")
+_EXECUTION_NAMESPACES = ("action:", "physical:", "cognition:", "sense:", "working:", "comparison:", "thermal:", "hunger:")
 
 
 def _time(value):

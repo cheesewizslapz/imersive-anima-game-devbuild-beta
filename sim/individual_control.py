@@ -289,6 +289,27 @@ class AttendThermal:
 
 
 @dataclass(frozen=True)
+class AttendHunger:
+    """Attend to one's own felt hunger for a window (mind-loop v1)."""
+    duration_seconds: float
+    choice_ref: str
+    basis: tuple = ()
+
+    def __post_init__(self):
+        object.__setattr__(self, 'duration_seconds', positive(self.duration_seconds))
+        object.__setattr__(self, 'basis', tuple(self.basis))
+
+
+@dataclass(frozen=True)
+class CancelHunger:
+    choice_ref: str
+    basis: tuple = ()
+
+    def __post_init__(self):
+        object.__setattr__(self, 'basis', tuple(self.basis))
+
+
+@dataclass(frozen=True)
 class CancelThermal:
     choice_ref: str
     basis: tuple = ()
@@ -322,13 +343,13 @@ forced forgetting cap or automatic repeated recall from the audit archive.
         self._body_events_seen = {}
         self.attention_events = []
 
-    def _check_private_state(self, *, extra=()):
+    def _check_private_state(self, *, extra=(), force=False):
         roots = []
         for person, controller in self.controllers.items():
             roots.append((person, 'controller', controller))
             roots.extend((person, f'declared-component[{i}]', item)
                          for i, item in enumerate(self._controller_components[person]))
-        self.session.check_private_state(extra=(*roots, *extra))
+        self.session.check_private_state(extra=(*roots, *extra), force=force)
         for person, controller in self.controllers.items():
             from learned_context_connection import LearnedContextConnection
             candidate = getattr(self.session, 'learned_contexts', {}).get(person)
@@ -367,8 +388,9 @@ forced forgetting cap or automatic repeated recall from the audit archive.
             _reference(intake_binding.material_key)
             if person not in self.session.intake_bodies:
                 raise ValueError('Connect this individual body-side intake compartment first')
+        # Connecting a controller is rare: always run the full ownership walk.
         self._check_private_state(extra=tuple((person, f'candidate-component[{i}]', item)
-                                             for i, item in enumerate(components)))
+                                             for i, item in enumerate(components)), force=True)
         candidate = getattr(self.session, 'learned_contexts', {}).get(person)
         from learned_context_connection import LearnedContextConnection
         if type(controller) is LearnedContextConnection and candidate is None:
@@ -431,7 +453,7 @@ Calling this is not evidence that such a process is already implemented.
     def _check(self, person, intent, view):
         if intent is None:
             return  # means undecided, never assigned rest or another activity
-        if type(intent) not in (CollectHere, EatCarried, Pause, Resume, Abandon, Wait, WalkForward, Turn, EncodeMemory, RecallMemory, CancelThinking, FeelLoad, CancelLoadSensing, BindWorking, RetrieveWorking, CancelWorking, CompareLoad, CancelComparison, AttendThermal, CancelThermal):
+        if type(intent) not in (CollectHere, EatCarried, Pause, Resume, Abandon, Wait, WalkForward, Turn, EncodeMemory, RecallMemory, CancelThinking, FeelLoad, CancelLoadSensing, BindWorking, RetrieveWorking, CancelWorking, CompareLoad, CancelComparison, AttendThermal, CancelThermal, AttendHunger, CancelHunger):
             raise ValueError("Unsupported intent; no alternative will be assigned")
         _reference(intent.choice_ref)
         entry = self.session.people[person]
@@ -447,6 +469,12 @@ Calling this is not evidence that such a process is already implemented.
                 raise MindNotConnected('Ingestion physical process is not connected')
             self.session.prepare_ingestion(person, binding.material_key, profile=binding.profile,
                 duration_seconds=intent.duration_seconds, choice_ref=intent.choice_ref, basis=intent.basis)
+        elif isinstance(intent, AttendHunger):
+            self.session.awake_hunger_sense(person).check_sample(
+                duration_seconds=intent.duration_seconds, request_ref=intent.choice_ref)
+        elif isinstance(intent, CancelHunger):
+            if self.session.awake_hunger_sense(person).pending is None:
+                raise ValueError('There is no selected hunger attention window to cancel')
         elif isinstance(intent, AttendThermal):
             self.session.awake_thermal_sense(person).check_sample(
                 duration_seconds=intent.duration_seconds, request_ref=intent.choice_ref)
@@ -595,6 +623,11 @@ into an arbitrary interval of rest/sleep or skip that person's opportunities.
                 binding = self.intake_bindings[person]
                 self.session.start_ingestion(person, binding.material_key, profile=binding.profile,
                     duration_seconds=intent.duration_seconds, choice_ref=intent.choice_ref, basis=intent.basis)
+            elif isinstance(intent, AttendHunger):
+                self.session.awake_hunger_sense(person).request_sample(
+                    duration_seconds=intent.duration_seconds, request_ref=intent.choice_ref)
+            elif isinstance(intent, CancelHunger):
+                self.session.awake_hunger_sense(person).cancel(source_ref=intent.choice_ref)
             elif isinstance(intent, AttendThermal):
                 self.session.awake_thermal_sense(person).request_sample(
                     duration_seconds=intent.duration_seconds, request_ref=intent.choice_ref)
@@ -680,7 +713,9 @@ into an arbitrary interval of rest/sleep or skip that person's opportunities.
             store = self.session.working_stores.get(person)
             comparison = getattr(self.session, 'comparison_processes', {}).get(person)
             thermal = getattr(self.session, 'thermal_senses', {}).get(person)
-            thinking = ((thermal is not None and thermal.pending is not None)
+            hunger = getattr(self.session, 'hunger_senses', {}).get(person)
+            thinking = ((hunger is not None and hunger.pending is not None)
+                        or (thermal is not None and thermal.pending is not None)
                         or (comparison is not None and comparison.pending is not None)
                         or (memory is not None and memory.pending is not None)
                         or (sense is not None and sense.pending is not None)

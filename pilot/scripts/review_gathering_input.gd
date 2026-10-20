@@ -12,6 +12,9 @@ func _run() -> void:
 	var scene=load("res://pilot.tscn").instantiate();root.add_child(scene)
 	await physics_frame;await physics_frame
 	var resources=scene.starter_resources;resources.set_process(false);scene.player.set_physics_process(false)
+	# Player is pinned (physics off) for repeatable routing/payout checks, so it cannot take the assisted step-in;
+	# the step-in is covered by check_assist.gd with physics running.
+	resources.assist_enabled=false
 	resources.save_path="user://starter_input_review_only.json";resources.inventory={};resources.xp={"SK03":0,"SK08":0};resources.depleted={}
 	for node in resources.nodes:resources._set_depleted(node,false)
 	var cases=[]
@@ -46,10 +49,10 @@ func _run() -> void:
 			cancellation_verified=resources.progress==0 and resources.require_release and resources.equipped_tools==equipped_before
 			key(KEY_E,false);await process_frame;key(KEY_E,true)
 		await create_timer(3.0).timeout
-		var held=Input.is_physical_key_pressed(KEY_E);var progress=resources.progress
+		var held=Input.is_physical_key_pressed(KEY_E);var progress=resources.progress;var block_at_3s=resources.last_block
 		root.get_texture().get_image().save_png("res://evidence/"+("woodcutting_input" if index==0 else "mining_input")+".png")
 		await create_timer(7.5).timeout;key(KEY_E,false);await process_frame
-		cases.append({"id":node.id,"auto_tool":resources._tool_for(node).definition.id,"camera_distance_to_resource":scene.player.camera.global_position.distance_to(node.point),"clear_line_of_sight":clear,"physical_E_held":held,"progress_after_3s":progress,"received_count":resources.inventory.get(node.item,0),"xp":resources.xp[node.contract.gathering_skill],"depleted":resources.depleted.has(node.id)})
+		cases.append({"id":node.id,"auto_tool":resources._tool_for(node).definition.id,"camera_distance_to_resource":scene.player.camera.global_position.distance_to(node.point),"clear_line_of_sight":clear,"physical_E_held":held,"window_focused":DisplayServer.window_is_focused(),"last_block_at_3s":block_at_3s,"progress_after_3s":progress,"received_count":resources.inventory.get(node.item,0),"xp":resources.xp[node.contract.gathering_skill],"depleted":resources.depleted.has(node.id)})
 		resources.set_process(false)
 	var keys_reached_combat_probe=probe.seen.has(str(KEY_1)) and probe.seen.has(str(KEY_2))
 	var passed=gear_roundtrip and panel_visible and cancellation_verified and keys_reached_combat_probe and resources.equipped_tools==equipped_before and cases.all(func(c):return c.camera_distance_to_resource<4.0 and c.clear_line_of_sight and c.physical_E_held and c.progress_after_3s>2.5 and c.received_count==3 and c.xp==15 and c.depleted)

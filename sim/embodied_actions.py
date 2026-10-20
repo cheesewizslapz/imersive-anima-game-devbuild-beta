@@ -193,8 +193,16 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         self.thermal_bodies, self.thermal_senses = {}, {}
         self.thermal_trajectories = {}
         self._thermal_actor_bindings, self._thermal_motion_bindings = {}, {}
+        self.energy_bodies, self.hunger_senses = {}, {}
 
-    def check_private_state(self, *, extra=()):
+    # Mind-loop v1 (Claude, Oct 2026): the full object-graph ownership walk
+    # costs 91% of run time and grows with history. 'every-step' keeps Codex's
+    # behaviour exactly. 'checkpoints' runs the cheap clock/link checks every
+    # step and the full walk only on audit_private_state() (called at
+    # checkpoints and by tests). Neither mode changes any simulated result.
+    private_state_mode = 'every-step'
+
+    def check_private_state(self, *, extra=(), force=False):
         from private_state import check_session_private_state
         self._check_shared_time()
         self._check_memory_driver_links()
@@ -202,7 +210,12 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         self._check_body_masses()
         self._check_native_water()
         self._check_thermal_connections()
-        check_session_private_state(self, extra=extra)
+        if force or getattr(self, 'private_state_mode', 'every-step') == 'every-step':
+            check_session_private_state(self, extra=extra)
+
+    def audit_private_state(self, *, extra=()):
+        """The full ownership walk, regardless of mode."""
+        self.check_private_state(extra=extra, force=True)
 
     def _check_shared_time(self):
         """Public boundaries require one timeline before input or work commits.
@@ -220,7 +233,7 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
                 ('working_stores', 'Working-store'), ('load_senses', 'Load-sense'),
                 ('gastric_boluses', 'Gastric'), ('comparison_processes', 'Comparison'),
                 ('native_water', 'Native-water'), ('thermal_bodies', 'Thermal-body'),
-                ('thermal_senses', 'Thermal-sense')):
+                ('thermal_senses', 'Thermal-sense'), ('energy_bodies', 'Energy-body'), ('hunger_senses', 'Hunger-sense')):
             for process in getattr(self, name, {}).values():
                 if process.now_seconds != self.now_seconds:
                     raise RuntimeError(f'{label} and world clocks are out of sync at the private/action boundary')
@@ -239,7 +252,7 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
                 or account.initialization.at_seconds != self.now_seconds):
             raise ValueError('A known individual needs one explicit current initial body measurement')
         account.check_body(self.intake_bodies.get(person))
-        self.check_private_state(extra=((person, 'body-mass', account),))
+        self.check_private_state(force=True, extra=((person, 'body-mass', account),))
         if not hasattr(self, 'body_masses'):
             self.body_masses = {}  # no account was invented for an older checkpoint
         self.body_masses[person] = account
@@ -266,7 +279,7 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
             raise ValueError('One explicitly initialized native-water process needs the actual owner and current clock')
         process.check_body(getattr(self, 'body_masses', {}).get(person))
         process.check_interval(self.now_seconds)
-        self.check_private_state(extra=((person, 'native-water', process),))
+        self.check_private_state(force=True, extra=((person, 'native-water', process),))
         if not hasattr(self, 'native_water'):
             self.native_water = {}  # older checkpoints receive no invented water
         self.native_water[person] = process
@@ -362,7 +375,7 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
                 raise ThermalModelUnavailable('Initialize spatial heat from the actual idle motor pose at its original body time; no prior path is fabricated')
             binding = (body, entry, entry.actions, entry.actions.clock, motor, motor.profile,
                        self._thermal_profile_signature(motor.profile))
-        self.check_private_state(extra=((person, 'thermal-body', body),))
+        self.check_private_state(force=True, extra=((person, 'thermal-body', body),))
         if not hasattr(self, 'thermal_bodies'):
             self.thermal_bodies = {}
         self.thermal_bodies[person] = body
@@ -493,7 +506,7 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         snapshot = state.snapshot(sense.profile.site, mean_skin_weights=sense.mean_skin_weights,
                                   measurement_basis_ref=sense.profile.measurement_basis_ref)
         sense.check_physical_snapshot(snapshot)
-        self.check_private_state(extra=((person, 'thermal-sense', sense),))
+        self.check_private_state(force=True, extra=((person, 'thermal-sense', sense),))
         if not hasattr(self, 'thermal_senses'):
             self.thermal_senses = {}
         self.thermal_senses[person] = sense
@@ -530,7 +543,7 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         if any(process is other or process.body is other.body for other in self.gastric_boluses.values()):
             raise ValueError('Individuals cannot share gastric material or a bodily process')
         process.check_interval(self.now_seconds)
-        self.check_private_state(extra=((person, 'gastric', process),))
+        self.check_private_state(force=True, extra=((person, 'gastric', process),))
         self.gastric_boluses[person] = process
 
     def attach_intake_body(self, person, body):
@@ -542,7 +555,7 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         if any(body is other or body._units is other._units or body._materials is other._materials
                for other in self.intake_bodies.values()):
             raise ValueError('Individuals cannot share body-side swallowed material')
-        self.check_private_state(extra=((person, 'swallowed-matter', body),))
+        self.check_private_state(force=True, extra=((person, 'swallowed-matter', body),))
         self.intake_bodies[person] = body
 
     def prepare_ingestion(self, person, material_key, *, profile, duration_seconds, choice_ref, basis=()):
@@ -586,7 +599,7 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
             raise ValueError("Private sensory state/random streams cannot be shared")
         if self.load_signal_physics is not None and process.physics.gravity_m_s2 != self.load_signal_physics.gravity_m_s2:
             raise ValueError("Receivers in one world cannot have different physical gravity")
-        self.check_private_state(extra=((person, 'load-sense', process),))
+        self.check_private_state(force=True, extra=((person, 'load-sense', process),))
         if self.load_signal_physics is None:
             self.load_signal_physics = process.physics
         self.load_senses[person] = process
@@ -666,7 +679,7 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         if any(process is other or process.rng is other.rng
                for other in (*self.memory_processes.values(), *self.load_senses.values())):
             raise ValueError("Private memory state/random streams cannot be shared")
-        self.check_private_state(extra=((person, 'episodic-memory', process),))
+        self.check_private_state(force=True, extra=((person, 'episodic-memory', process),))
         driver = object()  # opaque engine identity, never an individual RNG draw
         process._bind_engine_driver(driver)
         if not hasattr(self, '_memory_drivers'):
@@ -733,7 +746,7 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         process._source_signature()  # pure preattachment state; context is not bound yet
         context._receipt_source_signature()
         profiles = signature((asdict(profile), asdict(context.profile), asdict(memory.profile)))
-        self.check_private_state(extra=((person, 'candidate-learned-context', process),))
+        self.check_private_state(force=True, extra=((person, 'candidate-learned-context', process),))
         context._bind_engine_driver(driver)
         if not hasattr(self, 'learned_contexts'):
             self.learned_contexts, self._learned_context_bindings = {}, {}
@@ -753,7 +766,7 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         if any(process is other or np.shares_memory(process._weights, other._weights)
                for other in self.working_stores.values()):
             raise ValueError("Individuals cannot share working-store weights")
-        self.check_private_state(extra=((person, 'working-memory', process),))
+        self.check_private_state(force=True, extra=((person, 'working-memory', process),))
         self.working_stores[person] = process
 
     def awake_working_store(self, person):
@@ -774,7 +787,7 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
             raise ValueError('Private comparison ownership and elapsed clocks must agree')
         if process.pending is not None:
             raise ValueError('Attach comparison before selecting an operation')
-        self.check_private_state(extra=((person, 'perceptual-comparison', process),))
+        self.check_private_state(force=True, extra=((person, 'perceptual-comparison', process),))
         if not hasattr(self, 'comparison_processes'):
             self.comparison_processes = {}
         self.comparison_processes[person] = process
@@ -803,6 +816,9 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         sense = self.load_senses.get(person)
         if sense is not None and sense.pending is not None:
             sense.cancel(source_ref=source_ref)
+        hunger = getattr(self, 'hunger_senses', {}).get(person)
+        if hunger is not None and hunger.pending is not None:
+            hunger.cancel(source_ref=source_ref)
         store = self.working_stores.get(person)
         if store is not None and store.pending is not None:
             store.cancel(source_ref=source_ref)
@@ -913,6 +929,49 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         if result.completed:
             self.motions.pop(person)
 
+    # ---- mind-loop v1 (Claude, Oct 2026): energy body and felt hunger ----
+    def attach_energy_body(self, person, body):
+        from energy_body import EnergyBody
+        if person not in self.people or person in getattr(self, 'energy_bodies', {}):
+            raise ValueError('A known individual without an existing energy body is required')
+        if type(body) is not EnergyBody or body.person != person or body.now_seconds != self.now_seconds:
+            raise ValueError('A separately owned energy body on the shared clock is required')
+        if any(body is other for other in self.energy_bodies.values()):
+            raise ValueError('Individuals cannot share an energy body')
+        self.check_private_state(force=True, extra=((person, 'energy-body', body),))
+        self.energy_bodies[person] = body
+
+    def attach_hunger_sense(self, person, sense):
+        from hunger_sense import HungerSense
+        if person not in self.people or person in getattr(self, 'hunger_senses', {}):
+            raise ValueError('A known individual without an existing hunger receiver is required')
+        if type(sense) is not HungerSense or sense.person != person or sense.now_seconds != self.now_seconds or sense.pending is not None:
+            raise ValueError('One separately owned hunger receiver on the shared clock is required')
+        if person not in getattr(self, 'energy_bodies', {}):
+            raise ValueError('A hunger receiver needs its actual connected energy body first')
+        if any(sense is other or sense.rng is other.rng for other in self.hunger_senses.values()):
+            raise ValueError('Individuals cannot share a hunger receiver')
+        self.check_private_state(force=True, extra=((person, 'hunger-sense', sense),))
+        self.hunger_senses[person] = sense
+
+    def awake_hunger_sense(self, person):
+        self.check_private_state()
+        from hunger_sense import HungerSenseUnavailable
+        if self.is_asleep(person):
+            raise ConsciousInputUnavailable('Awake hunger attention cannot run during actual sleep')
+        if person not in getattr(self, 'hunger_senses', {}):
+            raise HungerSenseUnavailable('This individual hunger receiver is not connected')
+        return self.hunger_senses[person]
+
+    def _activity_key(self, person):
+        """The body's actual state over the coming interval; never a chosen plan."""
+        if self.is_asleep(person):
+            return 'asleep'
+        clock = self.people[person].actions.clock
+        if clock.action is not None and not clock.paused:
+            return clock.action.key
+        return 'idle'
+
     def attach_sleep_process(self, person, process):
         if person not in self.people or person in self.sleep_processes:
             raise ValueError("A known individual without an existing sleep process is required")
@@ -920,7 +979,7 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
             raise ValueError("Bodily and world clocks must agree")
         if any(process is other for other in self.sleep_processes.values()):
             raise ValueError("Bodily state cannot be shared between individuals")
-        self.check_private_state(extra=((person, 'sleep-process', process),))
+        self.check_private_state(force=True, extra=((person, 'sleep-process', process),))
         clock = self.people[person].actions.clock
         candidate = (self._plan_thermal_transition(person, 'pause')
                      if process.sleeping and clock.action is not None and not clock.paused else None)
@@ -1190,6 +1249,17 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
                     if self.is_asleep(person):
                         raise RuntimeError('Actual sleep changed outside thermal-attention interruption')
                     event_times.append(sense.pending.ready_at)
+            for person, sense in getattr(self, 'hunger_senses', {}).items():
+                if sense.now_seconds != self.now_seconds:
+                    raise RuntimeError('Hunger-sense and world clocks are out of sync')
+                sense.check_interval(self.now_seconds)
+                if sense.pending is not None:
+                    if self.is_asleep(person):
+                        raise RuntimeError('Actual sleep changed outside hunger-attention interruption')
+                    event_times.append(sense.pending.ready_at)
+            for person, body in getattr(self, 'energy_bodies', {}).items():
+                if body.now_seconds != self.now_seconds:
+                    raise RuntimeError('Energy-body and world clocks are out of sync')
             for person, rate in rates.items():
                 entry, job = self.people[person], self.jobs[person]
                 clock = entry.actions.clock
@@ -1324,6 +1394,21 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
                         for key, units in entry.inventory.items())
                     sense.check_interval(end, load_before_kg=entry.load_kg, load_after_kg=predicted_load,
                                          mass_time_kg_seconds=integrated)
+            energy_plans, energy_swallowed = {}, {}
+            for person, body in getattr(self, 'energy_bodies', {}).items():
+                energy_plans[person] = body.check_interval(end, activity_key=self._activity_key(person))
+                job_plan = intake_plans.get(person)
+                energy_swallowed[person] = (body.check_swallow(job_plan[0].material, job_plan[1])
+                                            if job_plan is not None else Fraction(0))
+            hunger_events = {}
+            for person, sense in getattr(self, 'hunger_senses', {}).items():
+                body = self.energy_bodies[person]
+                event = sense.preview_completion(end, body.preview_snapshot(energy_plans[person], energy_swallowed[person]))
+                if event is not None:
+                    self.people[person].actions.experiences.check_append(
+                        f'hunger:{person}:{len(sense.history)+1}', event.end_at, 'observation',
+                        sense.profile.source_ref, event.started_at, event.content)
+                    hunger_events[person] = event
             gastric_plans = {}
             for person, process in self.gastric_boluses.items():
                 if type(process) is GastricLiquidFlow:
@@ -1413,6 +1498,17 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
                         'physical-outcome', job.choice_ref, self.now_seconds, outcome)
             for person, plan in gastric_plans.items():
                 self.gastric_boluses[person].commit(plan)
+            for person, body in getattr(self, 'energy_bodies', {}).items():
+                body.advance_to(end, activity_key=energy_plans[person].activity_key)
+                job_plan = intake_plans.get(person)
+                if job_plan is not None and job_plan[1]:
+                    body.accept_swallowed(job_plan[0].material, job_plan[1])
+            for person, sense in getattr(self, 'hunger_senses', {}).items():
+                event = sense.advance_to(end, self.energy_bodies[person].snapshot())
+                if event is not None:
+                    self.people[person].actions.experiences._append(
+                        f'hunger:{person}:{len(sense.history)}', event.end_at, 'observation',
+                        sense.profile.source_ref, event.started_at, event.content)
             for person, sense in self.load_senses.items():
                 event = sense.advance_to(end, load_before_kg=loads_before[person], load_after_kg=self.people[person].load_kg,
                                          mass_time_kg_seconds=intake_mass_times.get(person, collection_mass_times.get(person)))

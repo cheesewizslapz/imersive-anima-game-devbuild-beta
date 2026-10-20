@@ -17,10 +17,21 @@ var contact_surface={}
 var contact_modifier
 var feedback
 var action_serial=0
+var grip_modifier
+## Checkpoint 27 switches. "legacy" / "sword_clip" restore the checkpoint-26 grip and arc exactly.
+var grip_mode="fitted"
+var arc_mode="tool_arcs"
+## Checkpoint 28 switch. "weight" adds code-driven hips/torso weight and planted-foot leg IK; "arm_only" is checkpoint 27 exactly.
+var body_mode="weight"
+var body_modifier
 const WORK_CLIP="profession/OneHandWork"
 
 func setup(player) -> void:
 	actor=player
+	# Review switch: run with "-- --grip-legacy" to restore the checkpoint-26 grip and sword-clip arc.
+	if OS.get_cmdline_user_args().has("--grip-legacy"):grip_mode="legacy";arc_mode="sword_clip";body_mode="arm_only"
+	# Review switch: run with "-- --body-legacy" to restore the checkpoint-27 body (sword-clip torso at 28%, no weight shift).
+	if OS.get_cmdline_user_args().has("--body-legacy"):body_mode="arm_only"
 	if actor and actor.animator:_build_work_clip()
 	var parent: Node3D=self
 	if actor and actor.rig:
@@ -28,6 +39,12 @@ func setup(player) -> void:
 	for kind in ["AXE","PICK"]:
 		var path="res://assets/adapted/catalogue_"+("axe" if kind=="AXE" else "pick")+"_working.glb"
 		var root=load(path).instantiate();root.name="Veyrite_"+kind;parent.add_child(root);root.visible=false;tools[kind]=root
+		# Checkpoint 29: the catalogue axe's cutting edge (thin, tall curved bit) is on model -X; the strike point and
+		# arc solve use tool +X, so the back of the head was hitting the tree. Turn the axe mesh 180 deg about its shaft.
+		# Run with "-- --axe-facing-legacy" to restore the checkpoint-28 (backwards) facing for comparison.
+		if kind=="AXE" and not OS.get_cmdline_user_args().has("--axe-facing-legacy"):
+			for child in root.get_children():
+				if child is Node3D:child.transform=Transform3D(Basis(Vector3.UP,PI),Vector3.ZERO)*child.transform
 		for mesh in root.find_children("*","MeshInstance3D",true,false):
 			for surface in mesh.mesh.get_surface_count():
 				var old=mesh.get_active_material(surface)
@@ -39,7 +56,15 @@ func setup(player) -> void:
 					mesh.set_surface_override_material(surface,material)
 		if actor and actor.rig:_align_grip(root)
 	if actor and actor.rig:
+		# Order matters: animation -> body weight (hips/torso/legs) -> arm/wrist arc -> fingers.
+		if body_mode=="weight":
+			body_modifier=load("res://scripts/gathering_body_modifier.gd").new();body_modifier.work=self;actor.rig.add_child(body_modifier)
 		contact_modifier=load("res://scripts/gathering_contact_modifier.gd").new();contact_modifier.work=self;actor.rig.add_child(contact_modifier)
+		contact_modifier.arc_mode=arc_mode;contact_modifier.body=body_modifier
+		# Added after the contact modifier so it runs after it: animation -> arm/wrist arc -> fingers.
+		grip_modifier=load("res://scripts/gathering_grip_modifier.gd").new();grip_modifier.work=self;grip_modifier.grip_mode=grip_mode;actor.rig.add_child(grip_modifier)
+		if grip_mode=="fitted":
+			for kind in tools:grip_modifier.fit(tools[kind],kind,actor.animator,WORK_CLIP)
 		feedback=load("res://scripts/gathering_contact_feedback.gd").new();actor.get_parent().add_child(feedback)
 
 func _build_work_clip() -> void:
@@ -55,6 +80,8 @@ func _build_work_clip() -> void:
 		if idle_track<0:continue
 		var planted=bone=="Hips" or "Leg" in bone or "Foot" in bone or "Toes" in bone or bone.begins_with("Left")
 		var body=bone in ["Chest","UpperChest","Neck","Head"]
+		# Weight mode: the torso and working clavicle hold the idle pose; gathering_body_modifier.gd adds all torso motion.
+		if body_mode=="weight" and bone in ["Spine","Chest","UpperChest","Neck","Head","RightShoulder"]:planted=true;body=false
 		for key in clip.track_get_key_count(track):
 			var time=clip.track_get_key_time(track,key)
 			if clip.track_get_type(track)==Animation.TYPE_ROTATION_3D:

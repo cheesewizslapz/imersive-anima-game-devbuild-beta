@@ -20,6 +20,16 @@ var gathering_visual
 var animator: AnimationPlayer
 var camera_obstruction_resolutions=0
 var minimum_camera_focus_distance=1000.0
+## Checkpoint 31 assisted approach: starter_resources asks for a short step to the chopping stance; any movement
+## key cancels it. While it is active the work timer waits ("settling"), so it never grants work by itself.
+var assist_active:=false
+var assist_target=null
+var assist_face:=Vector3.ZERO
+var assist_started_ms:=0
+func assist_to(stand: Vector3,face_point: Vector3) -> void:
+	assist_target=stand;assist_face=face_point;assist_active=true;assist_started_ms=Time.get_ticks_msec()
+func assist_cancel() -> void:
+	assist_target=null;assist_active=false
 
 func _ready() -> void:
 	var shape=CapsuleShape3D.new();shape.radius=.34;shape.height=1.8
@@ -53,7 +63,19 @@ func _physics_process(delta: float) -> void:
 	physics_frames+=1
 	if is_on_floor():feet_on_ground_frames+=1
 	var direction=Vector3.ZERO
-	if automatic and auto_index<auto_targets.size():
+	var assist_speed=0.0
+	if assist_target!=null and automatic and auto_index<auto_targets.size():assist_cancel()
+	if assist_target!=null and not automatic:
+		if Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_D):assist_cancel()
+	if assist_target!=null and Time.get_ticks_msec()-assist_started_ms>1200:assist_cancel() # blocked: give up, never stall work
+	if assist_target!=null:
+		var to=assist_target-global_position;to.y=0
+		if to.length()>.03:direction=to.normalized();assist_speed=clampf(to.length()*6.0,.5,2.5)
+		else:
+			assist_cancel();velocity.x=0;velocity.z=0
+			var f=assist_face-global_position;f.y=0
+			if f.length()>.01:visual.rotation.y=atan2(f.x,f.z)
+	elif automatic and auto_index<auto_targets.size():
 		var target=auto_targets[auto_index];var offset=target-global_position;offset.y=0
 		if offset.length()<1.0:auto_index+=1
 		else:direction=offset.normalized()
@@ -63,6 +85,7 @@ func _physics_process(delta: float) -> void:
 		var z=float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W))
 		direction=Vector3(x,0,z).rotated(Vector3.UP,yaw).normalized()
 	var speed=7.0 if Input.is_physical_key_pressed(KEY_SHIFT) and not automatic else 4.6
+	if assist_speed>0.0:speed=assist_speed
 	velocity.x=move_toward(velocity.x,direction.x*speed,delta*20)
 	velocity.z=move_toward(velocity.z,direction.z*speed,delta*20)
 	if not is_on_floor():velocity.y-=18*delta

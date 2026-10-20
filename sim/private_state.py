@@ -118,7 +118,7 @@ def check_session_private_state(session, *, extra=()):
     roots = []
     for name in ('people', 'sleep_processes', 'motor_states', 'memory_processes', 'learned_contexts',
                  'working_stores', 'load_senses', 'comparison_processes', 'intake_bodies', 'gastric_boluses', 'body_masses', 'native_water',
-                 'thermal_bodies', 'thermal_senses',
+                 'thermal_bodies', 'thermal_senses', 'energy_bodies', 'hunger_senses',
                  'ingestions', 'motions', 'jobs'):
         roots.extend((person, name, state) for person, state in getattr(session, name, {}).items())
     assert_private_roots((*roots, *extra))

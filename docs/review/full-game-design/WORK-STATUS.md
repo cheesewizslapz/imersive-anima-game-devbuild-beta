@@ -203,3 +203,48 @@ Independent impact-pose sweep checks 130 clear, fitted approaches across all 11 
 The headless sweep passed an 8cm target tolerance, with worst measured error 0.0683m. This is one impact phase, not rendered motion or every-angle player approval. Checkpoint-25 evidence remains: 41 resource/equipment cases, two rendered gathering encounters under 3cm, rendered attachment checks, real input/payouts, work sound signal/mute checks, 17-target GPU walk/save and refreshed day/night.
 
 Continue from `C:\LocalStudio\GameEngine\anima-visual-pilot\CLAUDE-RESUME.md`. Wider adventure implementation has not begun. Verified checkpoint: C:\LocalStudio\Backups\woodland-pilot-2026-10-18-checkpoint-26\Woodland-Pilot-Checkpoint-26.zip.
+
+
+## Authorized woodland visual pilot — checkpoint 27
+
+Fitted single-hand grip (four fingers solved to the measured handle, separate opposing thumb, handle moved from the knuckles to the palm base) and code-driven per-tool axe/pick arcs with separate wind-up height, wrist cock and late wrist snap replace the sword-clip arm arc. Checkpoint-26 grip/arc stay switchable.
+
+41 resource/equipment cases, fit, input/payout and both rendered gathering encounters rerun: contact error under 0.001mm, 0 reach clamps across the whole arc, 0m attachment error, finger samples -1.2mm to +5.3mm from the handle surface. 130-approach impact sweep at fixed 60fps passes (worst 0.065m < 0.08m). 72 before/after review pairs at six worst approaches, three phases, four views. Lookdev: arcs read clearly better; grip still loose with finger stubs and weak thumb on the axe; shoulder crush at wind-up. Not visual acceptance; no live-motion review by Tyler.
+
+Continue from `C:\LocalStudio\GameEngine\anima-visual-pilot\CLAUDE-RESUME.md`. Wider adventure implementation has not begun. Verified checkpoint: C:\LocalStudio\Backups\woodland-pilot-2026-10-18-checkpoint-27\Woodland-Pilot-Checkpoint-27.zip.
+
+
+## Authorized woodland visual pilot — checkpoint 28
+
+Code-driven hip and torso weight for the axe chop and pick strike (gathering_body_modifier.gd, runs before the arm arc): hips load back/down on the wind-up, drive forward and down into impact with the hips unwinding before the chest (spine counter-rotation), then settle; torso opens/extends/side-bends and the working clavicle lifts on the wind-up so the arm no longer over-rotates; head holds the gaze; two-bone leg IK pins both feet to the pose locked at the start of the action. Work clip torso/clavicle now idle (sword-clip torso removed) in weight mode. Checkpoint-27 body stays switchable (body_mode / -- --body-legacy). Plus Tyler's playtest fixes: the woodcutting work face, collision, band and stump now sit on the measured bark of the leaning, tapered trunks (was centred on the node origin, up to 20.5cm off the bark); on sloped ground the strike section follows the player's own waist height; holding Use beside a selected node walks the player the last short distance into reach and faces the work face (never grants work). Legacy switch: -- --work-face-legacy.
+
+41 resource/equipment cases, fit, input/payout and both rendered gathering encounters rerun in weight mode: contact error under 0.001mm, 0 reach clamps at contact and over the whole arc, 0m attachment error, 0 leg-IK clamps, foot slide 0.52-0.65mm (checkpoint-27 body 12.3-12.5mm). 130-approach impact sweep at fixed 60fps passes, worst 0.019m (checkpoint-27 body reproduces 0.065m). Wind-up upper-arm elevation from the torso axis: axe 74->66 deg, pick 112->82 deg, elbow now below the shoulder; wind-up tool head within 2.5cm of checkpoint 27. 64 before/after/legacy body-review shots (2 axe + 2 pick approaches, wind-up/downswing/impact/follow, side/back three-quarter/front three-quarter/shoulder), legacy matches checkpoint-27 BEFORE (max mean pixel diff 0.72/255). GPU frame time (RTX 4060 Laptop, 1600x900, vsync off, follow camera): weight vs legacy identical within 0.1ms (axe ~26ms, pick ~30ms GPU, both over the 12ms busy-scene budget before and after this change); body modifier ~85us CPU per frame. Lookdev: shoulder crush clearly reduced; impact weight readable in profile, subtle from three-quarter; follow-through subtle; hip-lead only measured, not judged live. Not visual acceptance; no live-motion review by Tyler. COMBINED STATE (weight + bark work face, rerun 19 Oct on the master folder): 41 cases, fit, input/payout and motion pass; sweep now 137 fitted approaches, worst 0.054m (first combined run failed at 0.113m on downhill approaches to THAELUN_04, fixed by the slope-height strike section); tool-to-bark gap 0.205m -> 0.000005m; walking away (held, released, return) never progresses or pays; facing error to strike point up to 2.7 deg; 64-shot body review rerun passed.
+
+Continue from `C:\LocalStudio\GameEngine\anima-visual-pilot\CLAUDE-RESUME.md`. Wider adventure implementation has not begun. Verified checkpoint: C:\LocalStudio\Backups\woodland-pilot-2026-10-18-checkpoint-28\Woodland-Pilot-Checkpoint-28.zip.
+
+
+## Authorized woodland visual pilot — checkpoint 29
+
+Axe facing fix (Tyler: 'the axe is backwards'). The catalogue axe's cutting edge is on model -X while the strike point and arc solve use tool +X, so the back of the head hit the tree in every earlier checkpoint. The axe mesh is turned 180 deg about its shaft at load (gathering_visual.gd; legacy: -- --axe-facing-legacy). New independent gate scripts/check_tool_facing.gd finds the edge from the mesh (thin side with the tallest outer band) and requires it nearer the work face than the back at impact.
+
+Facing gate: checkpoint-28 facing 103/103 approaches backwards (gate detects the bug); after fix 0/103, edge at least 0.196m nearer the face than the back. 41 cases, fit, input/payout, motion pass; sweep 137 approaches worst 0.0024m; rendered bark review: tool-to-bark 0.000005m, walking away never pays. Pick unchanged (double-ended head). Not visual acceptance; the edge is partly hidden behind the trunk from the review camera.
+
+Continue from `C:\LocalStudio\GameEngine\anima-visual-pilot\CLAUDE-RESUME.md`. Wider adventure implementation has not begun. Verified checkpoint: C:\LocalStudio\Backups\woodland-pilot-2026-10-18-checkpoint-29\Woodland-Pilot-Checkpoint-29.zip.
+
+
+## Authorized woodland visual pilot — checkpoint 30
+
+Swing-style arm for the axe chop (Tyler: 'make it a nice chop, the arms are still messed up'): curved hand path around the shoulder instead of a straight line, elbow lifts up/out at the wind-up and turns down/out into impact (and sits slightly out from the ribs at impact), axe wind-up out and back over the shoulder, axe comes in from the working side (up to 35 deg, reduced automatically when the arm cannot reach; chosen once per action). Legacy: -- --arm-legacy.
+
+12-frame side and front-quarter strips before/after (evidence/swing-strip, compare_ckpt29_vs_ckpt30_*.jpg). Facing 0/103 backwards; 41 cases, fit, input/payout, motion pass (one flaky input run rerun clean); sweep 137 approaches worst 0.0024m (first side-angle version failed 0.186m from reach; fixed by the reach-limited angle). Verdict: wind-up and path clearly better; impact elbow still bent like a punch because the player stands ~0.85m from the trunk. Not watched live.
+
+Continue from `C:\LocalStudio\GameEngine\anima-visual-pilot\CLAUDE-RESUME.md`. Wider adventure implementation has not begun. Verified checkpoint: C:\LocalStudio\Backups\woodland-pilot-2026-10-18-checkpoint-30\Woodland-Pilot-Checkpoint-30.zip.
+
+
+## Authorized woodland visual pilot — checkpoint 31
+
+Assisted step-in and chopping stance (Tyler: 'stand a step back so the arm extends'): holding Use beside a node steps the player to 0.82m (axe) / 0.72m (default) from the work face, faces it, WASD cancels, gives up after 1.2s, never grants work. Fix: the settling wait is now bounded inside starter_resources (a physics-off player stalled work forever - the real cause of the PILOT_VEYRITE_02 input failure).
+
+check_assist 64/64 starts (slowest 0.62s, stance within 3.7cm, WASD cancels); 41 cases, fit, input/payout (both cases E held, window focused, ~3.0s progress, paid) and motion pass; sweep 137 worst 0.0024m; facing 0/103 backwards; bark gap 0.000005m, walking away never pays; 12-frame side/front-quarter strips vs checkpoint 30 (evidence/swing-strip/compare_ckpt30_vs_ckpt31_*.jpg, keyframes_ckpt30_vs_ckpt31.jpg). Verdict: arm extends at impact (progress); wrist still punch-like (handle in line with forearm, blade down). Not watched live.
+
+Continue from `C:\LocalStudio\GameEngine\anima-visual-pilot\CLAUDE-RESUME.md`. Wider adventure implementation has not begun. Verified checkpoint: C:\LocalStudio\Backups\woodland-pilot-2026-10-18-checkpoint-31\Woodland-Pilot-Checkpoint-31.zip.
