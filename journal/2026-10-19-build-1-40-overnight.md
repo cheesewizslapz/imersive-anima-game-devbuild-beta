@@ -26,3 +26,7 @@ Branch `agent/build-1-40`. Tyler released the adventure hold. The pilot is good 
 
 ## Stage A + data track (workflow wf_3dda0ac8-18f)
 A1 garage out -> A2 campaign core -> A3 homestead port. D1 canon import, D2 main-quest stages, D3 side-quest stages, D4 dungeons and D5 stand-ins run in parallel. Each task gets an independent watcher, one fix round at most, then an end-of-stage watchdog.
+- 23:00-23:40:
+  - The old run_all.sh baseline hung at scene_load. Cause: `scripts/dungeon/dungeon_runner.gd` is truncated on disk (DBoss and DDoor missing, unchanged since Oct 13), so `--debug` stopped at a debugger prompt. I killed every baseline process. A1 moved the file to `_to_delete/` (pre-existing defect; nothing loads it).
+  - **Process mistake (mine):** I sent a message to A1 while it was still running inside the workflow. That resumed a second copy of the agent, and the two copies briefly worked in the same folder. The copy outside the workflow was told to stand down without applying anything. Baseline `tests/results/20261019-232047` is valid only up to `avatar`; from `sparring` on it tested a half-edited hub.
+  - Rule from now on: never message a workflow agent mid-run; answer its questions in the next stage brief instead.
