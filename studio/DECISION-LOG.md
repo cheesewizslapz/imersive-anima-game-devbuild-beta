@@ -13,3 +13,4 @@ One line per decision: date, decision, who decided, why, where it is recorded. N
 - 2026-10-19 — Pilot grip tuning on the grey reference body is accepted as possibly temporary; open question 5 (representative character) stays open. — Tyler.
 - 2026-10-19 — Pilot hip/torso weight approved now (carries over to any final character); code only, no new clips, checkpoint-27 body switchable (`body_mode`, `-- --body-legacy`). — Tyler.
 - 2026-10-19 — Checkpoint-28 body work held in an isolated copy and not sealed, because another session was editing the master pilot under the same checkpoint number; seal order is for Tyler to decide. — Claude (pending Tyler).
+- 2026-10-19 — MMORPG Asset & Animation Playbook accepted as a procedure source to test, not as settled rules: added to studio/PLAYBOOK.md section 16; crowd-character triangle budget (8–20k) listed beside the hero budget (30–60k), which applies to the player body is open. — Claude (pending Tyler).
