@@ -1,7 +1,7 @@
 # Tyler's woodland weapon set (made 2026-10-19 evening) — wire in as start-area gear (~level 10)
 Source: `%USERPROFILE%\Documents\Anima_WoodlandSet_v9.blend` (latest). Use the newest export of each:
 - `Anima_WoodlandBattleAxe_v7.glb`: battle-axe (Warrior; two-hand or Greatblade-family form per canon ch25; check weapon_profiles)
-- `Anima_WoodlandGatherAxe_v7.glb`: gathering axe (Woodcutting tool tier, start area). Tyler also mentioned a "hatchet": confirm whether it is in the .blend or whether this is it.
+- `Anima_WoodlandGatherAxe_v7.glb`: gathering axe (Woodcutting tool tier, start area). Tyler confirmed: this IS the hatchet for chopping trees.
 - `Anima_WoodlandPickaxe_v7.glb`: gathering pick (Mining tool tier, start area)
 - `Anima_WoodlandRogueChainBlades_v9.glb`: chained daggers / Twin Blades (Ninja/rogue form; check canon class weapon forms)
 Plan (next build stage, owner B0-data / item wiring):
