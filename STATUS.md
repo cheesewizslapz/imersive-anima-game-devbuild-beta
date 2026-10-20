@@ -2,7 +2,7 @@
 
 ## Builds
 - game v4.3 (`game/`): canonical main game; last change 2026-10-17, pass 22, about 70% visual completion, 166 checks passing.
-- pilot (`pilot/`): checkpoint 27 (grip + arcs; see log). Earlier checkpoint 26: Verified: 41 resource/equipment cases, 130 approaches swept (worst 0.0683 m), strike contact under 3 cm in two captured encounters, 17-target walk, 17–19 ms median frame delta on the walk route (wall-clock, not GPU time; corrected 2026-10-19). Measured GPU time at the gathering spots is 26–30 ms (laptop RTX 4060, 1600x900, vsync off), over the 12 ms budget.
+- pilot (`pilot/`): checkpoint 31 sealed; 32 (wrist) and nonstop-1 (pick wrist, mining sound) built in the PC master, not sealed (see log). Earlier checkpoint 26: Verified: 41 resource/equipment cases, 130 approaches swept (worst 0.0683 m), strike contact under 3 cm in two captured encounters, 17-target walk, 17–19 ms median frame delta on the walk route (wall-clock, not GPU time; corrected 2026-10-19). Measured GPU time at the gathering spots is 26–30 ms (laptop RTX 4060, 1600x900, vsync off), over the 12 ms budget.
   Not accepted yet: art, listening, animation. Next: wrist/finger grip and arcs, ore audio, the rod.
 - sim (`sim/`, herds-wip): land and animals run (`--nature-only`); people model is being rebuilt (memory, body, action) with no production mind yet. 142 tests pass, 1 skipped.
   Open realism issue: seed 1 killed 586k animals in 5 years.
@@ -31,4 +31,4 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 - 2026-10-19 (Claude Code, cloud): added OPEN-QUESTIONS 7-31, studio/TASK-MAP.md, studio/NONSTOP-RUN.md; agents and skills now point to the right research (PR #14).
 - 2026-10-19 (nonstop-1, PC): pick wrist fixed in the master pilot (impact extension -50 -> +3 deg: steeper reach-limited pick angle + elbow dropped, pick only; axe unchanged); pick now has its own CC0 mining sound pool and the axe 6 wood variants (signal + mute check pass, not listened to). Not sealed; rendered gates not rerun after the elbow drop (journal/2026-10-19-nonstop-1.md).
 - 2026-10-19 (nonstop-1): GPU breakdown measured (26.5 ms GPU; shadows off 13.7 ms, so shadow casters are the main cost; no changes). Weapon prep drafts in docs/specs/ (socket format; hold validator runs, pick edge 38.9 vs 35 provisional; skill-to-motion map 136 settled / 32 open). OPEN-QUESTIONS 32-36 added (36 = Tyler wants to play to level 40; scope decision).
-
+- 2026-10-19: Play plan to level 40 summarised from canon (docs/specs/2026-10-19-play-plan-to-level-40.md): pilot -> Tyler visual OK -> home-to-inn first playable (MQ01-02, Warrior, about level 8) -> expand to 40 one dungeon at a time. The one gate is Tyler releasing the adventure hold (COMPLETION-AUDIT para 4); none of the story is built in game/ yet.
