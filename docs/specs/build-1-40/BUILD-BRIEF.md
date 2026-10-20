@@ -28,3 +28,8 @@ Tyler released the adventure hold (DECISION-LOG 2026-10-19): build the **whole g
 - **No** files over 50 MB, no secrets or personal paths in files (use res:// and %LOCALAPPDATA%), no raw Sonniss audio in the game folder, no paid or online services.
 - **Honesty**: report only what you ran. Say "untested" plainly. Never mark a canon acceptance case passed unless it executed and passed.
 - **Records** (the main session writes the journal and STATUS): your report lists edited and new files, tests run with results (paste the summary line), provisional choices and open problems.
+
+## Tyler's directions, 2026-10-20 morning (apply to every task from now on)
+- **Use the existing WoW-style HUD.** It is already built: `scripts/hud/*`, HudService, UiState, game_bridge, `data/hud/layouts/layout_a.json`, the action bars, windows, tooltips, minimap, nameplates and quest tracker. Extend it and feed it real data. Never build a parallel HUD or a separate widget style; new panels (dialogue, professions, vendor) must use the same theme and widget conventions.
+- **Use the existing loading screens** (`scripts/ui/loading_screen.gd`, `scripts/ui/loader.gd`) for every scene change, dungeon entry and campaign start. Do not make new ones.
+- **Reuse the original game's flora for fluff,** especially the "wacky trees" Tyler liked (the hub's hand-built jungle flora, `data/flora*.json`, `scripts/flora_chunk.gd`, wild flora, and the World Tree island flora). Reskin them (material and colour variants) where they must match the woodland or a region look, and keep the pilot's Thaelun forest as the homestead core. Log every reskin as a provisional look choice.
