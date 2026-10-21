@@ -83,3 +83,10 @@ All in `assets/art/` with `data/campaign/art_manifest.json`. My read: the flora 
 2. C2 Old Crown Ford (with the art buildings), C3 vendor/trainer UI, C4 travel, C5 the art registry + Tyler's woodland set (D13 boss drop, tools crafted at 10, no new abilities) + homestead set dressing.
 3. D1-D5 content to level 40 (stop at MQ08_03).
 4. E1 acceptance run, E2 performance; then the final watchdog with a how-to-play guide.
+- ~18:25, Tyler needs the PC: Stage C switched to LIGHT MODE.
+  - No asset building or imports: C5 (art registry, woodland set and set dressing) is dropped for now; C2 and D1-D5 use greybox and existing assets only.
+  - E2 performance (rendered) is dropped.
+  - C2 -> C3 -> C4 now run one at a time.
+  - Stopped the workflow and resumed it with the edited script (completed agents are cached).
+  - Killed the orphaned test Godot from the stopped run and cleared its lock.
+  - The art track's work is saved on its branch and in assets/art/, and is not wired in.
