@@ -59,3 +59,34 @@ The watchdog verdict is PASS with debt, and nothing regressed under the baseline
 - Wave 2: B2 dialogue/UI, B3 NPCs/routes, B4 encounters, B5 all-class combat, B9 professions/economy.
 - Wave 3: B6 HUD/targeting, B7 graves, B8 dungeons.
 - Then C1, the playable opening OPEN01-17. Watchers and the permission-denial rule apply to every task.
+
+### Stage B result (workflow wf_587251f9-27f, 03:20-19:00, 35 agents)
+- Core run 20261020-150347: 35/46 (stage A ended at 19/33). No regressions; all 27 new jobs green.
+- Final watcher verdicts:
+  - PASS: B1 quest runner, B0-data, B2 dialogue/UI, B3 NPCs/routes, B4 encounters (after fix), B5 7-class combat, B7 graves/defeat, B8 dungeons D13/D01/D02/D03, B9 professions/economy/17 skills.
+  - needs_fix after 2 rounds: B0-debt (warnings in files it doesn't own), B6 HUD/targeting (the watcher's own rerun was blocked by the lock; 3 minor issues, e.g. corpse selection for loot), C1 opening.
+- **Honest catch:** the `opening` job plays OPEN01-17 to the saved town morning with exact canon XP/copper, but only because the test mounts the NPC spawner itself. The watchdog's new `watchdog_real` (real E presses, nothing mounted by the test) gets through OPEN01-09 (MQ01 complete) and stalls at OPEN10 'Meet Bartle': hub_main.gd mounts no npc_spawner, no profession stations and no dungeon doors. Fixing that is stage C's first task (C0).
+- Other gaps: dungeon<->grave wiring, private cross-task calls, homestead gathering not notifying quests, no vendor screen, canon equip rules not enforced, legacy ambient monsters still pay legacy drops, beast copper drops against canon ch20.
+- Watchdog report: `docs/specs/build-1-40/stage-b-watchdog.json`.
+
+### Art track (background agent, branch worktree-agent-a2fe0747393526f45, not merged)
+Built, not accepted:
+- 220 materials + icons;
+- 48 tools (4 bands);
+- building kit + 8 buildings (Dena's inn, homestead houses, Old Crown Ford);
+- stalls, wagon, 18 stations;
+- 10 woodland set-dressing plants + 15 reskinned wacky trees.
+All in `assets/art/` with `data/campaign/art_manifest.json`. My read: the flora is strong; the buildings are clean but generic. NPCs are not started (they need OQ 5). Review sheets were sent to Tyler.
+
+## Stage C (workflow wf_8a0510be-7a2, from ~19:10)
+1. C0 integration (real play past OPEN10) + C0b debt.
+2. C2 Old Crown Ford (with the art buildings), C3 vendor/trainer UI, C4 travel, C5 the art registry + Tyler's woodland set (D13 boss drop, tools crafted at 10, no new abilities) + homestead set dressing.
+3. D1-D5 content to level 40 (stop at MQ08_03).
+4. E1 acceptance run, E2 performance; then the final watchdog with a how-to-play guide.
+- ~18:25, Tyler needs the PC: Stage C switched to LIGHT MODE.
+  - No asset building or imports: C5 (art registry, woodland set and set dressing) is dropped for now; C2 and D1-D5 use greybox and existing assets only.
+  - E2 performance (rendered) is dropped.
+  - C2 -> C3 -> C4 now run one at a time.
+  - Stopped the workflow and resumed it with the edited script (completed agents are cached).
+  - Killed the orphaned test Godot from the stopped run and cleared its lock.
+  - The art track's work is saved on its branch and in assets/art/, and is not wired in.
