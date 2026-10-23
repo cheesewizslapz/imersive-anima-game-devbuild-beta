@@ -33,7 +33,7 @@ Branch `agent/build-1-40` (pushed after every piece). Main pieces, in order:
 ## Fails
 - The first full-tier run after the audio module was polluted: I edited hub_main while the run was going and a parse error in the new module crashed later jobs (charscreen, playthrough, campaign_profile). Fixed; needs a clean rerun.
 - Legacy hub jobs still red, not touched: life, nile, picker, life3, planet, terrain8k, playthrough grip.
-- No one has listened to any sound. No screenshot of the fire or any new visual exists yet (software GL render did not finish in this session's time box).
+- No one has listened to any sound. Two whole-hub software-GL shots took about 25 minutes each and missed the fire (camera framing); an isolated render of the fire then showed square sprites drawn at 1 m and a black disc at the base, both fixed (refs/build-1-40/). The fire has still not been seen at the game camera in the depot.
 - No performance measurement: woodland_dressing reports 1,267 multimesh groups and 2.1 M LOD0 triangles; GPU cost unknown. It is switchable.
 
 ## What went right (process)
@@ -56,7 +56,7 @@ Branch `agent/build-1-40` (pushed after every piece). Main pieces, in order:
 - Never edit files while a long test run is going; queue the edit.
 
 ## Numbers
-- Suite at start (measured): 43/55. Targeted reruns after fixes (measured): every campaign job green; full clean rerun pending.
+- Suite at start (measured): 43/55. Full run 20261023-183343: 49/58, then canon_data and scene_load fixed (51/58); the 7 red are legacy hub jobs.
 - watchdog_real ~250 s; sidewalk ~110 s; d4run ~95 s (measured, cloud CPU).
 - Audio library: 26 files, 3.5 MB; beds -30 LUFS, music -26, boss -23 (measured with ffmpeg ebur128).
 - Band pacing (measured in tests): level 28 from quests by MQ05's end (79 ordinary kills close 24-31); level 37 by MQ06 (22 kills close to 38); MQ07 floor adds about 6.3 k XP.

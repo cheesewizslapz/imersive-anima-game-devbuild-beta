@@ -9,7 +9,7 @@ Started 2026-10-23 (Claude, cloud session, branch `agent/build-1-40`). Source of
 - `[X]` blocked (see OPEN-QUESTIONS).
 - "data only" = the stage records exist and the generic quest runner completes them (jobs `quest_runner`, `quest_side`, `campaign_xref`), but no test walks the world for it.
 
-Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since: compile, scene_load, canon_data, cford, d2run. Remaining red jobs are legacy hub checks unrelated to the campaign (life, nile, picker, life3, planet, terrain8k, playthrough grip); see STATUS.md.
+Baseline after merging main (run 20261023-144826, all tiers): 43/55. Latest full run 20261023-183343: 49/58, then canon_data and scene_load fixed (51/58). The 7 still red are legacy hub checks outside the campaign (life, nile, picker, life3, planet, terrain8k, playthrough grip); see STATUS.md.
 
 ## Cross-band systems
 | Item | Status | Evidence / note |
@@ -32,7 +32,7 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since
 | Real-key watchdog | [T] to level 40 | watchdog_real: OPEN01 -> inn morning -> D13 in/out -> MQ03..MQ07 by E (generic tracker-follower), level 40 at Confluence, 0 filler kills |
 | Quest reward choices (C/A item choice) claimable in play | [T] | watchdog_real: all 7 main-quest choices taken by E (before 2026-10-23 no player path existed) |
 | Audio: place ambience, music cues, enemy wind-up/impact, boss stings, quest chimes, UI clicks | [T] wiring / not listened | campaign_audio job; studio-original synthesised library (docs/specs/build-1-40/audio-pass-1.md) |
-| VFX: MQ06 depot fires (particles, smoke, embers, crackle, steam puff) | [B] | d3run passes with them; screenshot pending |
+| VFX: MQ06 depot fires (particles, smoke, embers, crackle, steam puff) | [T] wiring + isolated render | d3run; refs/build-1-40/2026-10-23-mq06-fire-vfx-isolated.png (software GL; reads as a fire with a smoke column; not yet seen in the depot at game camera) |
 | VFX: boss landing dust, death dust, phase shake | [T] wiring | campaign_audio |
 | World Tree reveal at MQ07_05 | [T] | d4run |
 | Performance at the homestead / Ford | [ ] | not measured since the build (no GPU here); TESTS-TO-RUN for Tyler |
