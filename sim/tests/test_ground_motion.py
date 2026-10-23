@@ -246,7 +246,11 @@ def test_controller_chooses_local_walk_and_turn_without_hidden_map_coordinates_o
     for view in chooser.views:
         assert not hasattr(view, "position") and not hasattr(view, "heading") and not hasattr(view, "world")
         assert all(message.kind == "own-action-finished" for message in view.messages)
-        assert all(set(message.content) == {"action", "choice_ref"} for message in view.messages)
+        # mind-loop v1 (Claude, Oct 20): a finished walk or turn may also carry the body's own sense of
+        # how far its legs went ('distance_m') or how long it turned ('turned_seconds'); still no
+        # coordinates, heading or world in the feedback.
+        assert all(set(message.content) <= {"action", "choice_ref", "distance_m", "turned_seconds"}
+                   and {"action", "choice_ref"} <= set(message.content) for message in view.messages)
 
 
 def test_profile_failure_does_not_start_any_other_persons_intent():

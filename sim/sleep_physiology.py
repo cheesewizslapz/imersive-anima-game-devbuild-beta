@@ -74,3 +74,45 @@ class SleepHomeostat:
         if sleeping != self.sleeping:
             self.sleeping = sleeping
             self.state_events.append((self.now_seconds, sleeping, source_ref))
+
+
+@dataclass(frozen=True)
+class SleepThresholds:
+    """Two-process model thresholds with circadian modulation (added by Claude, Oct 2026).
+
+    H(t) = h_mean - amplitude*cos(2*pi*(t - peak_offset)/period); L(t) likewise with l_mean.
+    Thresholds are lowest at the circadian peak of sleep propensity (about 04:00) and
+    highest about 16:00 (Manca 2016 citing Daan et al. 1984: C maximum at 4 h,
+    minimum at 16 h). Sleep can begin only when S >= H(t); sleep ends when S <= L(t).
+    Mean levels and amplitude are supplied by the caller with their own evidence tag.
+    `clock_at_zero_seconds` is the time of day (seconds after midnight) at simulation t=0.
+    """
+    h_mean: float
+    l_mean: float
+    amplitude: float
+    period_seconds: float
+    peak_offset_seconds: float
+    clock_at_zero_seconds: float
+    source_ref: str
+    applicability: str
+
+    def __post_init__(self):
+        for name in ('h_mean', 'l_mean', 'amplitude', 'period_seconds', 'peak_offset_seconds', 'clock_at_zero_seconds'):
+            object.__setattr__(self, name, _finite(getattr(self, name)))
+        if not 0 < self.l_mean < self.h_mean < 1 or self.l_mean - self.amplitude <= 0 or self.period_seconds <= 0:
+            raise ValueError('Thresholds must satisfy 0 < L - A, L < H < 1 and a positive period')
+        if not self.source_ref or not self.applicability:
+            raise ValueError('Thresholds require provenance and applicability')
+
+    def _c(self, t_seconds):
+        clock = (t_seconds + self.clock_at_zero_seconds) % self.period_seconds
+        return math.cos(2 * math.pi * (clock - self.peak_offset_seconds) / self.period_seconds)
+
+    def upper(self, t_seconds):
+        return self.h_mean - self.amplitude * self._c(t_seconds)
+
+    def lower(self, t_seconds):
+        return self.l_mean - self.amplitude * self._c(t_seconds)
+
+    def lower_min(self):
+        return self.l_mean - self.amplitude

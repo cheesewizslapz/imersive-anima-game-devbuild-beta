@@ -101,7 +101,9 @@ def test_actual_performed_walk_changes_heat_while_unreceived_world_map_stays_out
     control.advance_to(11.)
     message=thermal_observation(control)
     assert set(message.content)=={'sensation','site','prediction','request_ref'}
-    assert set(control.view(1).__dataclass_fields__)=={'person','messages','current_action','paused'}
+    # mind-loop v1 (Claude, Oct 20): 'progress' is the person's own sense of how far along its
+    # OWN current act is (0..1) and 'walked_m' how far its own legs have gone in the current walk: bodily and private; still no world map, position or stock here.
+    assert set(control.view(1).__dataclass_fields__)=={'person','messages','current_action','paused','progress','walked_m'}
 
 
 def test_walk_heat_private_prediction_working_reconstruction_actual_recall_checkpoint():

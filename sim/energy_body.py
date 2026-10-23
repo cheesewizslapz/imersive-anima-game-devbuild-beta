@@ -35,6 +35,18 @@ class EnergyModelUnavailable(RuntimeError):
     pass
 
 
+_QUANTUM = 10 ** 9   # transfer amounts are exact multiples of one nanocalorie
+
+
+def _q(value):
+    """Quantise a transfer amount to a nanocalorie as an exact Fraction.
+
+    Conservation stays exact because the same Fraction is debited and credited;
+    only the amount itself is rounded (never below zero), which also keeps
+    denominators bounded instead of growing with every step."""
+    return Fraction(max(0, int(round(float(value) * _QUANTUM))), _QUANTUM)
+
+
 def _finite(value):
     value = float(value)
     if not math.isfinite(value):
@@ -49,6 +61,7 @@ class EnergyProfile:
     absorption_half_time_seconds: float
     source_ref: str
     applicability: str
+    recent_half_time_seconds: float = 10800.   # how fast 'recently absorbed' energy fades from the body's signals
 
     def __post_init__(self):
         rest = _finite(self.resting_kcal_per_day)
@@ -69,6 +82,8 @@ class EnergyProfile:
         if half <= 0:
             raise ValueError('A positive absorption half-time is required')
         object.__setattr__(self, 'absorption_half_time_seconds', half)
+        if _finite(self.recent_half_time_seconds) <= 0:
+            raise ValueError('A positive recent-energy half-time is required')
         _reference(self.source_ref)
         _reference(self.applicability)
 
@@ -118,12 +133,16 @@ class EnergySnapshot:
     store_kcal: float
     gut_kcal: float
     at_seconds: float
+    recent_kcal: float = 0.
+    sleep_pressure: float = 0.   # Process S (0..1) at the same instant, if a sleep process is attached
+    social_craving: float = 0.   # felt want for company (VAS mm) at the same instant, if a social state is attached
+    water: object = None         # WaterSnapshot at the same instant, if a water body is attached (mind-loop v1)
 
 
 class EnergyBody:
     """One person's energy ledger on the shared elapsed timeline."""
 
-    def __init__(self, person, *, profile, foods, initial_store_kcal, now_seconds):
+    def __init__(self, person, *, profile, foods, initial_store_kcal, now_seconds, lean_reserve_kcal=0.):
         if type(person) is not int or type(profile) is not EnergyProfile or type(foods) is not FoodEnergy:
             raise ValueError('Supply a private owner, an explicit energy profile and a food-energy table')
         self.person, self.profile, self.foods = person, profile, foods
@@ -132,7 +151,17 @@ class EnergyBody:
         if store < 0:
             raise ValueError('An initial energy store cannot be negative')
         self.store_kcal = Fraction(store)
+        # Lean reserve: energy the body can take from protein once fat is gone (Cahill
+        # 1968 Table 1: ~24,000 kcal of protein for a 70 kg man). When it too is spent
+        # the body dies. 0 = no death modelled (v1 fixtures).
+        reserve = _finite(lean_reserve_kcal)
+        if reserve < 0:
+            raise ValueError('A lean reserve cannot be negative')
+        self.lean_reserve_kcal = Fraction(reserve)
+        self.initial_lean_reserve_kcal = Fraction(reserve)
+        self.dead_at_seconds = None
         self.gut_kcal = Fraction(0)          # swallowed, not yet absorbed
+        self.recent_kcal = Fraction(0)       # absorbed energy still 'recent' to the body's signals (a signal, not a store)
         self.spent_total_kcal = Fraction(0)
         self.absorbed_total_kcal = Fraction(0)
         self.swallowed_total_kcal = Fraction(0)
@@ -143,14 +172,18 @@ class EnergyBody:
         k = math.log(2.) / self.profile.absorption_half_time_seconds
         return Fraction(1. - math.exp(-k * float(dt)))
 
+    def _recent_kept_fraction(self, dt):
+        k = math.log(2.) / self.profile.recent_half_time_seconds
+        return Fraction(math.exp(-k * float(dt)))
+
     def check_interval(self, end_seconds, *, activity_key):
         end = _time(end_seconds)
         if end < self.now_seconds:
             raise ValueError('Energy time cannot move backwards')
         dt = Fraction(end) - Fraction(self.now_seconds)
         rate = self.profile.expenditure_kcal_per_second(activity_key)
-        spent = Fraction(rate) * dt
-        absorbed = self.gut_kcal * self._absorbed_fraction(dt) if dt > 0 else Fraction(0)
+        spent = _q(rate * float(dt))
+        absorbed = min(self.gut_kcal, _q(float(self.gut_kcal) * float(self._absorbed_fraction(dt)))) if dt > 0 else Fraction(0)
         if absorbed > self.gut_kcal:
             raise EnergyModelUnavailable('Absorption cannot exceed swallowed energy')
         return EnergyPlan(end, activity_key, spent, absorbed)
@@ -160,15 +193,21 @@ class EnergyBody:
         dt = Fraction(plan.end_seconds) - Fraction(self.now_seconds)
         self.gut_kcal -= plan.absorbed_kcal
         self.absorbed_total_kcal += plan.absorbed_kcal
+        self.recent_kcal = _q(float(self.recent_kcal) * float(self._recent_kept_fraction(dt))) + plan.absorbed_kcal
         available = self.store_kcal + plan.absorbed_kcal
         if plan.spent_kcal > available:
-            # The store is empty: the body cannot spend what it does not have.
-            # Time with nothing to burn is recorded; death/wasting are NOT modelled.
-            self.starved_seconds += dt * (plan.spent_kcal - available) / plan.spent_kcal if plan.spent_kcal else 0
-            actually_spent = available
+            # The fat store is empty: the body draws on its lean reserve (protein).
+            # When that is gone too, it dies. Time on reserve is recorded as starved.
+            shortfall = plan.spent_kcal - available
+            self.starved_seconds += dt * shortfall / plan.spent_kcal if plan.spent_kcal else 0
+            from_reserve = min(shortfall, self.lean_reserve_kcal)
+            self.lean_reserve_kcal -= from_reserve
+            actually_spent = available + from_reserve
+            if self.initial_lean_reserve_kcal > 0 and self.lean_reserve_kcal == 0 and self.dead_at_seconds is None:
+                self.dead_at_seconds = plan.end_seconds
         else:
             actually_spent = plan.spent_kcal
-        self.store_kcal = available - actually_spent
+        self.store_kcal = max(Fraction(0), available - actually_spent)
         self.spent_total_kcal += actually_spent
         self.now_seconds = plan.end_seconds
         self.history.append((plan.end_seconds, activity_key, actually_spent, plan.absorbed_kcal))
@@ -178,12 +217,14 @@ class EnergyBody:
         """Pure preview of the state after a plan commits plus swallowed energy credited at its end."""
         available = self.store_kcal + plan.absorbed_kcal
         spent = min(plan.spent_kcal, available)
+        dt = Fraction(plan.end_seconds) - Fraction(self.now_seconds)
         return EnergySnapshot(float(available - spent),
                               float(self.gut_kcal - plan.absorbed_kcal + Fraction(swallowed_kcal)),
-                              plan.end_seconds)
+                              plan.end_seconds,
+                              float(_q(float(self.recent_kcal) * float(self._recent_kept_fraction(dt))) + plan.absorbed_kcal))
 
     def check_swallow(self, material, units):
-        kcal = Fraction(units) * Fraction(material.mass_kg_per_unit) * Fraction(self.foods.of(material))
+        kcal = _q(float(Fraction(units) * Fraction(material.mass_kg_per_unit)) * self.foods.of(material))
         if kcal < 0:
             raise EnergyModelUnavailable('Swallowed energy cannot be negative')
         return kcal
@@ -195,15 +236,20 @@ class EnergyBody:
         return kcal
 
     def snapshot(self):
-        return EnergySnapshot(float(self.store_kcal), float(self.gut_kcal), self.now_seconds)
+        return EnergySnapshot(float(self.store_kcal), float(self.gut_kcal), self.now_seconds, float(self.recent_kcal))
+
+    @property
+    def dead(self):
+        return self.dead_at_seconds is not None
 
     def balance_residual(self, initial_store_kcal):
-        """Exact conservation check: initial + swallowed - spent - store - gut == 0."""
-        return (Fraction(initial_store_kcal) + self.swallowed_total_kcal
-                - self.spent_total_kcal - self.store_kcal - self.gut_kcal)
+        """Exact conservation check: initial + reserve + swallowed - spent - store - gut - reserve_left == 0."""
+        return (Fraction(initial_store_kcal) + self.initial_lean_reserve_kcal + self.swallowed_total_kcal
+                - self.spent_total_kcal - self.store_kcal - self.gut_kcal - self.lean_reserve_kcal)
 
     def audit_state(self):
-        return dict(store_kcal=float(self.store_kcal), gut_kcal=float(self.gut_kcal),
+        return dict(store_kcal=float(self.store_kcal), gut_kcal=float(self.gut_kcal), recent_kcal=float(self.recent_kcal),
+                    lean_reserve_kcal=float(self.lean_reserve_kcal), dead_at_seconds=self.dead_at_seconds,
                     spent_total_kcal=float(self.spent_total_kcal),
                     swallowed_total_kcal=float(self.swallowed_total_kcal),
                     absorbed_total_kcal=float(self.absorbed_total_kcal),

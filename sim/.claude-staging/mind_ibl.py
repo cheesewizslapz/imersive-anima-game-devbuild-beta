@@ -1,0 +1,328 @@
+"""Mind loop v1: the Living World adapter around the game-neutral `mind_core`.
+
+Built by Claude (Oct 19-20, 2026). This is the first REAL driver for a person
+in the Living World sim: it chooses from what it has felt and remembered, with
+no task list, no priority table, no daily allowance and no rule that says what
+to do when hungry. The learning itself lives in `mind_core.LearningCore`
+(instance-based learning with ACT-R memory, foresight, refusal handling); this
+file only translates the sim's private port into the core's three calls:
+
+- messages -> feelings: one attention window reports hunger, stomach-stretch
+  discomfort and tiredness (all VAS mm); total felt discomfort is their sum
+  (ASSUMPTION: equal weight). Lower is better: the seeded survive drive.
+- messages -> refusals: `own-action-refused` means the body said "can't".
+- option keys -> intents: collect / eat / wait / sleep / goto with the chosen
+  duration or remembered place.
+- the habit of attending: before every choice the person looks around and
+  attends to the body for a short window (ASSUMPTION about attention, not a
+  task).
+
+Cognitive map (Oct 20). The person keeps a PRIVATE map in its own frame: a
+dead-reckoned pose that starts at (0, 0, heading 0) wherever it happens to
+stand, and is advanced only by its own finished turns and walks (path
+integration: Etienne & Jeffery 2004, Hippocampus 14:180; Loomis et al. 1993,
+JEP:General 122:73). Things seen are placed on that map from their bearing and
+distance; a later sighting of the same kind within `merge_m` is the same place.
+Nothing here reads the world's coordinates: the map can be wrong, and a walk
+to a remembered place can arrive at empty ground (then the body says
+nothing-here and the mind learns that). An abandoned walk is credited with
+HALF its planned distance (ASSUMPTION: the person knows it stopped partway
+and has no better estimate). Dead-reckoning noise hooks exist
+(`walk_error_fraction`, `turn_error_fraction`, default 0 = perfect integration,
+ASSUMPTION until sourced); with 0 the only way to be wrong is to stop partway.
+
+What is NOT here: speech, other people, invention, plans longer than one
+action, or any knowledge of inventory, calories, stock or the calendar. The
+repertoire is the set of bodily things this person can try; it says nothing
+about which is good.
+"""
+from dataclasses import dataclass
+import math
+
+from individual_control import (Abandon, AttendHunger, CollectHere, EatCarried, GoToSleep, LookAround, MindView,
+                                Turn, WalkForward, Wait)
+from mind_core import CoreProfile, Instance, LearningCore
+from personal_experience import _reference
+from sim_rng import Stream
+
+__all__ = ['MindProfile', 'Option', 'Instance', 'IBLMind', 'ARRIVED_WITHIN_M']
+
+ARRIVED_WITHIN_M = 0.5      # closer than this to a remembered place counts as "already here" (ASSUMPTION)
+
+
+@dataclass(frozen=True)
+class MindProfile:
+    decay: float                 # ACT-R base-level decay d
+    noise_scale: float           # ACT-R activation noise s (logistic scale)
+    mismatch_penalty: float      # per unit of felt-hunger distance (negative weight)
+    default_value: float         # blended value of an untried option (curiosity seed)
+    attention_seconds: float     # length of one interoceptive window
+    source_ref: str
+    applicability: str
+    foresight_steps: int = 1     # how many following felt changes count toward an option's value
+    foresight_discount: float = 0.   # weight of each further step (0 = only the next feeling, v1)
+    look_seconds: float = 0.     # length of the look-around window in the perceptual habit (0 = no sight)
+    merge_m: float = 5.          # a sighting of the same kind within this distance is the same remembered place
+    sight_m: float = 0.          # how far the person believes it can see (0 = never concludes "it's gone")
+    walk_error_fraction: float = 0.   # dead-reckoning: per-walk distance error scale (0 = perfect)
+    turn_error_fraction: float = 0.   # dead-reckoning: per-turn angle error scale (0 = perfect)
+
+    def __post_init__(self):
+        for name in ('look_seconds', 'merge_m', 'sight_m', 'walk_error_fraction', 'turn_error_fraction'):
+            value = float(getattr(self, name))
+            if not math.isfinite(value) or value < 0:
+                raise ValueError(f'{name} must be finite and nonnegative')
+            object.__setattr__(self, name, value)
+        attention = float(self.attention_seconds)
+        if not math.isfinite(attention) or attention <= 0:
+            raise ValueError('Attention window must be positive')
+        object.__setattr__(self, 'attention_seconds', attention)
+        core = self.core   # validates the learning parameters
+        for name in ('decay', 'noise_scale', 'mismatch_penalty', 'default_value', 'foresight_discount'):
+            object.__setattr__(self, name, getattr(core, name))
+        _reference(self.source_ref)
+        _reference(self.applicability)
+
+    @property
+    def core(self):
+        return CoreProfile(self.decay, self.noise_scale, self.mismatch_penalty, self.default_value,
+                           self.foresight_steps, self.foresight_discount)
+
+    @property
+    def temperature(self):
+        return self.core.temperature
+
+
+@dataclass(frozen=True)
+class Option:
+    """Something this body can try. A repertoire entry, never a priority."""
+    key: str
+    kind: str          # 'collect', 'eat', 'wait', 'sleep', 'goto'
+    duration_seconds: float
+
+    def __post_init__(self):
+        _reference(self.key)
+        if self.kind not in ('collect', 'eat', 'wait', 'sleep', 'goto'):
+            raise ValueError('Unsupported option kind')
+        if self.kind not in ('sleep', 'goto') and not (float(self.duration_seconds) > 0):
+            raise ValueError('Options need a positive duration')
+
+
+def _wrap(angle):
+    return (angle + math.pi) % math.tau - math.pi
+
+
+class IBLMind(LearningCore):
+    """One person's private chooser on the sim's port. Owns its memory; shares nothing."""
+
+    def __init__(self, person, *, profile, options, run_seed):
+        if type(person) is not int or type(profile) is not MindProfile or type(run_seed) is not int:
+            raise ValueError('Supply a private owner, explicit mind profile and run seed')
+        options = tuple(options)
+        if not options or len({o.key for o in options}) != len(options):
+            raise ValueError('Supply a nonempty repertoire with distinct keys')
+        super().__init__(profile=profile.core, option_keys=[o.key for o in options],
+                         rng=Stream(run_seed, f'individual:{person}:mind-ibl'))
+        self.person, self.mind_profile, self.options = person, profile, options
+        self._by_key = {o.key: o for o in options}
+        self.awaiting_feeling = False   # an attention window has been requested
+        self._choice_counter = 0
+        self.program = []               # the rest of a motor/attention sequence already begun
+        # the cognitive map: own frame, dead-reckoned
+        self.map_pose = (0., 0., 0.)    # (x, z, heading) in the person's own frame; starts where it stands
+        self.places = {}                # label -> dict(kind, x, z, amount, seen_count) in the map frame
+        self._place_counter = {}        # kind -> how many distinct places of that kind are remembered
+        self._moves = {}                # choice_ref -> ('turn', angle) | ('walk', distance) not yet finished
+        self._current_move = None       # the move whose motion is under way (for an honest abandon)
+
+    # the sim-facing name for the core's felt reading
+    @property
+    def felt_hunger(self):
+        return self.felt
+
+    @felt_hunger.setter
+    def felt_hunger(self, value):
+        self.felt = value
+
+    # kept for existing checks and audits
+    def _valued(self, instance):
+        return self.valued(instance)
+
+    def _blended(self, option_key, situation):
+        return self.blended(option_key, situation)
+
+    def _ref(self, label):
+        self._choice_counter += 1
+        return f'mind:{self.person}:{self._choice_counter}:{label}'
+
+    # ---- the map -----------------------------------------------------------
+    def _apply_move(self, move, fraction=1.):
+        """Advance the private pose by a finished (or partly finished) own movement."""
+        kind, size = move
+        x, z, heading = self.map_pose
+        if kind == 'turn':
+            err = self.mind_profile.turn_error_fraction
+            size *= 1. + (err * (2. * self.rng.random() - 1.) if err else 0.)
+            self.map_pose = (x, z, (heading + size * fraction) % math.tau)
+        else:
+            err = self.mind_profile.walk_error_fraction
+            size *= 1. + (err * (2. * self.rng.random() - 1.) if err else 0.)
+            d = size * fraction
+            self.map_pose = (x + math.cos(heading) * d, z + math.sin(heading) * d, heading)
+
+    def _place_from_sighting(self, thing):
+        x, z, heading = self.map_pose
+        angle = heading + float(thing['bearing_radians'])
+        d = float(thing['distance_m'])
+        return x + math.cos(angle) * d, z + math.sin(angle) * d
+
+    def _see(self, seen):
+        """Merge one look's sightings into the map (same kind within merge_m = same place)."""
+        matched = set()
+        for thing in seen:
+            px, pz = self._place_from_sighting(thing)
+            kind = thing['kind']
+            best, best_d = None, self.mind_profile.merge_m
+            for label, place in self.places.items():
+                if place['kind'] != kind or label in matched:
+                    continue
+                d = math.hypot(place['x'] - px, place['z'] - pz)
+                if d < best_d:
+                    best, best_d = label, d
+            if best is None:
+                n = self._place_counter.get(kind, 0) + 1
+                self._place_counter[kind] = n
+                best = f'{kind}#{n}'
+                self.places[best] = dict(kind=kind, x=px, z=pz, amount=thing['amount'], seen_count=0)
+            place = self.places[best]
+            place.update(x=px, z=pz, amount=thing['amount'])
+            place['seen_count'] += 1
+            matched.add(best)
+            if thing['amount'] != 'none':
+                self.add_option('goto:' + best)
+        # A remembered place that should be in view but was not seen: as far as this person knows, it is gone.
+        sight = self.mind_profile.sight_m
+        if sight:
+            x, z, _ = self.map_pose
+            for label, place in self.places.items():
+                if label not in matched and math.hypot(place['x'] - x, place['z'] - z) < 0.9 * sight:
+                    place['amount'] = 'none'
+
+    def _heading_to(self, place):
+        x, z, heading = self.map_pose
+        dx, dz = place['x'] - x, place['z'] - z
+        return _wrap(math.atan2(dz, dx) - heading), math.hypot(dx, dz)
+
+    def _intent(self, option):
+        if option.kind == 'goto':
+            place = self.places.get(option.key[5:])
+            if place is None:
+                return None
+            bearing, distance = self._heading_to(place)
+            if distance < ARRIVED_WITHIN_M:
+                return None                      # already there (as far as the map knows)
+            walk_ref = self._ref(option.key)
+            walk = WalkForward(distance, walk_ref)
+            self._moves[walk_ref] = ('walk', distance)
+            if abs(bearing) < 1e-6:
+                return walk
+            turn_ref = self._ref(option.key + ':turn')
+            self._moves[turn_ref] = ('turn', bearing)
+            self.program = [walk]
+            return Turn(bearing, turn_ref)
+        if option.kind == 'collect':
+            return CollectHere(option.duration_seconds, self._ref(option.key))
+        if option.kind == 'eat':
+            return EatCarried(option.duration_seconds, self._ref(option.key))
+        if option.kind == 'sleep':
+            return GoToSleep(self._ref(option.key))
+        return Wait(option.duration_seconds, self._ref(option.key))
+
+    def _attend(self):
+        """The perceptual habit: look around, then attend to the body (ASSUMPTION, not a task)."""
+        self.awaiting_feeling = True
+        attend = AttendHunger(self.mind_profile.attention_seconds, self._ref('attend'))
+        if not self.mind_profile.look_seconds:
+            return attend
+        self.program = [attend]
+        return LookAround(self.mind_profile.look_seconds, self._ref('look'))
+
+    def _unreachable_gotos(self):
+        """goto options that are not choosable now: forgotten, believed empty, or already here."""
+        out = []
+        for k in self.option_keys:
+            if not k.startswith('goto:'):
+                continue
+            place = self.places.get(k[5:])
+            if place is None or place['amount'] == 'none' or self._heading_to(place)[1] < ARRIVED_WITHIN_M:
+                out.append(k)
+        return out
+
+    # ---- the port ----------------------------------------------------------
+    def choose(self, view):
+        if type(view) is not MindView or view.person != self.person:
+            raise ValueError('This mind only receives its own individual view')
+        self.begin_opportunity()
+        felt_now = None
+        refused_now = False
+        for message in view.messages:
+            if message.kind == 'own-action-refused':
+                refused_now = True
+                ref = message.content['choice_ref']
+                self._moves.pop(ref, None)                       # a refused move never happened
+                self.note_refusal(ref.split(':')[-1], message.content.get('reason'))
+            elif message.kind == 'own-action-finished':
+                move = self._moves.pop(message.content.get('choice_ref'), None)
+                if move is not None:
+                    self._apply_move(move)
+            elif message.kind == 'observation' and message.content.get('sensation') == 'sight':
+                self._see(message.content.get('seen', []))
+            elif message.kind == 'observation' and message.content.get('sensation') == 'hunger':
+                felt_now = (float(message.content['reading']) + float(message.content.get('discomfort', 0.))
+                            + float(message.content.get('tiredness', 0.)))
+        if felt_now is not None:
+            self.awaiting_feeling = False
+            self.note_feeling(felt_now)
+        if view.current_action is not None:
+            if view.paused:
+                # Woke (or was interrupted) in the middle of an act: let it go and
+                # reassess from fresh feelings rather than resume blindly. A walk
+                # stopped partway is credited with half its distance (ASSUMPTION).
+                for ref, move in list(self._moves.items()):
+                    if move[0] == 'walk' and view.current_action in ('walk-forward', 'walk-load', 'walk-heavy-load'):
+                        self._apply_move(move, 0.5)
+                    self._moves.pop(ref)
+                self.program = []
+                self.open_episode = None
+                self.log.append(dict(opportunity=self.opportunity, abandoned=view.current_action))
+                return Abandon(self._ref('abandon'), reconsider=True)
+            return None  # something is already under way; nothing to decide
+        if self.program:
+            return self.program.pop(0)   # continue a sequence already begun (a look, a turn-then-walk)
+        if self.awaiting_feeling:
+            return None  # the attention window is still running
+        if felt_now is None and not refused_now:
+            return self._attend()   # no fresh feeling this opportunity: attend to the body first
+        if self.felt is None:
+            return self._attend()
+        key = super().choose(exclude=self._unreachable_gotos())
+        if key is None:
+            # Everything was refused since the last feeling: attend to the body again
+            # (time passes, the body changes) rather than stay frozen. Not a task.
+            return self._attend()
+        option = self._by_key.get(key) or Option(key, 'goto', 0.)
+        intent = self._intent(option)
+        if intent is None:
+            self.note_refusal(key, 'already-here-or-unknown')
+            return self._attend()
+        return intent
+
+    def private_components(self):
+        return (self.rng,)
+
+    def audit_state(self):
+        state = super().audit_state()
+        state.update(felt_hunger=self.felt, awaiting_feeling=self.awaiting_feeling, program=len(self.program),
+                     map_pose=tuple(round(v, 3) for v in self.map_pose),
+                     places={k: (round(p['x'], 1), round(p['z'], 1), p['amount']) for k, p in sorted(self.places.items())})
+        return state

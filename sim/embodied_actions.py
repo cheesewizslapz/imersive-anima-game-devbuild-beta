@@ -5,6 +5,7 @@ metabolism, recipe award or new people mode here. Profiles/rates require an
 explicit reference and have NO defaults. A reference is not empirical proof.
 The current land's daily ecology and cell-sized resource abstraction remain.
 """
+import dataclasses
 from dataclasses import dataclass, field
 from fractions import Fraction
 import math
@@ -160,6 +161,11 @@ class CarriedMassModelUnavailable(RuntimeError):
     pass
 
 
+def _dq(kg):
+    """Quantise a water amount to a microlitre (mind-loop v1)."""
+    return Fraction(max(0, int(round(float(kg) * 10 ** 6))), 10 ** 6)
+
+
 class EmbodiedSession:
     """One shared elapsed timeline, with individual selected actions.
 
@@ -178,6 +184,15 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         self.outcomes = []
         self.sleep_processes = {}
         self.motor_states, self.motions = {}, {}
+        self.utterances = {}        # mind-loop v1 (Claude): person -> what is being said, delivered when the saying ends
+        self._heard_counts = {}
+        self.gifts = {}             # mind-loop v1 (Claude): person -> a handing-over in progress, done when it ends
+        self.social_states = {}     # mind-loop v1 (Claude): person -> felt want for company (social_craving.py)
+        self.water_bodies = {}      # mind-loop v1 (Claude): person -> conserved water account (water_body.py)
+        self.drinks = {}            # person -> a drinking act in progress
+        self._drowsy_flags = {}     # person -> drowsiness already announced this waking period
+        self._drowsy_counts = {}
+        self._received_counts = {}
         self.memory_processes = {}
         self._memory_drivers = {}
         self.learned_contexts, self._learned_context_bindings = {}, {}
@@ -194,6 +209,8 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         self.thermal_trajectories = {}
         self._thermal_actor_bindings, self._thermal_motion_bindings = {}, {}
         self.energy_bodies, self.hunger_senses = {}, {}
+        self.wake_thresholds = {}   # person -> (lower Process-S level at which the body wakes, source_ref)
+        self.sight_senses = {}
 
     # Mind-loop v1 (Claude, Oct 2026): the full object-graph ownership walk
     # costs 91% of run time and grows with history. 'every-step' keeps Codex's
@@ -201,6 +218,13 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
     # step and the full walk only on audit_private_state() (called at
     # checkpoints and by tests). Neither mode changes any simulated result.
     private_state_mode = 'every-step'
+
+    def __getstate__(self):
+        # the motion-check memo is a pure cache (rebuilt on demand); it is no part of a checkpoint
+        state = dict(self.__dict__)
+        state.pop('_motion_checked', None)
+        state.pop('_terrain_cache', None)
+        return state
 
     def check_private_state(self, *, extra=(), force=False):
         from private_state import check_session_private_state
@@ -818,7 +842,20 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
             sense.cancel(source_ref=source_ref)
         hunger = getattr(self, 'hunger_senses', {}).get(person)
         if hunger is not None and hunger.pending is not None:
-            hunger.cancel(source_ref=source_ref)
+            event = hunger.cancel(source_ref=source_ref)
+            # mind-loop v1 (Claude): the person learns, on waking, that its attention never completed
+            # (an interrupted window is an experience of its own, not a reading)
+            self.people[person].actions.experiences._append(
+                f'hunger:{person}:{len(hunger.history)}', self.now_seconds, 'observation',
+                hunger.profile.source_ref, event.started_at,
+                dict(sensation='hunger', interrupted_by='sleep', request_ref=event.request_ref))
+        sight = getattr(self, 'sight_senses', {}).get(person)
+        if sight is not None and sight.pending is not None:
+            event = sight.cancel(source_ref=source_ref)
+            self.people[person].actions.experiences._append(
+                f'sight:{person}:{len(sight.history)}', self.now_seconds, 'observation',
+                sight.profile.source_ref, event.started_at,
+                dict(sensation='sight', interrupted_by='sleep', request_ref=event.request_ref))
         store = self.working_stores.get(person)
         if store is not None and store.pending is not None:
             store.cancel(source_ref=source_ref)
@@ -888,9 +925,19 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
                 raise RuntimeError("Body pose was changed outside represented movement")
             if not clock.paused:
                 self.check_motor_available(person)
-                x, z, _ = motion.pose(motion.duration_seconds)
-                checked_straight_ground(self.nature.world, expected[:2], (x, z),
-                                        profile=motion.profile, load_kg=entry.load_exact_kg)
+                # Mind-loop v1 (Claude, Oct 20): the remaining path is a sub-segment of the straight
+                # line validated when the motion began, and the ground (water, ice, heights) changes
+                # only at nature.step(); re-validate once per nature day per motion, not every interval
+                # (with six walkers this check was most of a long run's time).
+                stamp = (self.nature.day, motion.choice_ref, entry.load_exact_kg)
+                checked = getattr(self, '_motion_checked', None)
+                if checked is None:
+                    checked = self._motion_checked = {}
+                if checked.get(person) != stamp:
+                    x, z, _ = motion.pose(motion.duration_seconds)
+                    checked_straight_ground(self.nature.world, expected[:2], (x, z),
+                                            profile=motion.profile, load_kg=entry.load_exact_kg)
+                    checked[person] = stamp
 
     def _preview_physical_move(self, person, result, *, ordinal):
         """Pure canonical pose and recorder preflight; not a person's input.
@@ -963,13 +1010,322 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
             raise HungerSenseUnavailable('This individual hunger receiver is not connected')
         return self.hunger_senses[person]
 
+    def set_sleep_thresholds(self, person, thresholds):
+        """Mind-loop v1 (Claude): two-process sleep regulation (Borbely 1982; Daan,
+        Beersma & Borbely 1984). The body can fall asleep only when Process S has
+        reached the upper threshold H(t), and wakes when S falls to the lower
+        threshold L(t); both move with the time of day (Process C). Lying down is
+        the person's choice; onset and waking are physiology. Not a schedule."""
+        from sleep_physiology import SleepThresholds
+        if person not in self.sleep_processes:
+            raise ValueError("Sleep thresholds need this person's attached sleep process")
+        if type(thresholds) is not SleepThresholds:
+            raise ValueError('A sourced two-process threshold profile is required')
+        self.wake_thresholds[person] = thresholds
+
+    def can_fall_asleep(self, person):
+        thresholds = self.wake_thresholds.get(person)
+        process = self.sleep_processes.get(person)
+        if thresholds is None or process is None or process.sleeping:
+            return False
+        return process.s >= thresholds.upper(self.now_seconds)
+
+    # The two-process model starts sleep when S reaches H(t). Lying down is left to the
+    # person between H and H + this margin; beyond it the body falls asleep on its own
+    # (involuntary onset). ASSUMPTION: the margin (about 4-5 h past normal bedtime with
+    # the reference kinetics); no sleep-deprivation data was sourced for it.
+    INVOLUNTARY_SLEEP_MARGIN = 0.15
+
+    def _involuntary_sleep_time(self, person, margin=None):
+        """When S will reach H(t) + margin (default: the involuntary-onset margin; 0 = drowsiness)."""
+        thresholds = self.wake_thresholds.get(person)
+        process = self.sleep_processes.get(person)
+        if thresholds is None or process is None or process.sleeping or self.is_dead(person):
+            return None
+        rise = process.kinetics.wake_rise_seconds
+        margin = self.INVOLUNTARY_SLEEP_MARGIN if margin is None else margin
+        limit = lambda t: thresholds.upper(t) + margin
+        gap = lambda t: process.s + (1 - process.s) * -math.expm1(-(t - process.now_seconds) / rise) - limit(t)
+        if gap(self.now_seconds) >= 0:
+            return self.now_seconds
+        if limit(self.now_seconds) >= 1.0 and gap(self.now_seconds + 86400.) < 0:
+            return None
+        step, a, b = 600., self.now_seconds, self.now_seconds + 600.
+        while gap(b) < 0:
+            a, b = b, b + step
+            if b - self.now_seconds > 7 * 86400.:
+                return None
+        for _ in range(60):
+            m = (a + b) / 2
+            if gap(m) < 0:
+                a = m
+            else:
+                b = m
+        return b
+
+    def _wake_time(self, person):
+        """Earliest time S(t) falls to L(t) while asleep; None if not asleep."""
+        thresholds = self.wake_thresholds.get(person)
+        process = self.sleep_processes[person]
+        if thresholds is None or not process.sleeping:
+            return None
+        decay = process.kinetics.sleep_decay_seconds
+        lo, hi = self.now_seconds, self.now_seconds + decay * math.log(process.s / thresholds.lower_min())
+        def gap(t):
+            return process.s * math.exp(-(t - self.now_seconds) / decay) - thresholds.lower(t)
+        if gap(lo) <= 0:
+            return lo
+        if gap(hi) > 1e-9:
+            raise RuntimeError('Process S did not reach the lower threshold within its own decay bound')
+        if gap(hi) > 0:
+            return hi   # flat thresholds: the exact decay-law crossing, within float rounding
+        # coarse scan to the first grid point at or below the threshold, then bisection
+        step, a, b = 60., lo, min(lo + 60., hi)
+        while gap(b) > 0:
+            a, b = b, min(b + step, hi)
+        for _ in range(60):
+            m = (a + b) / 2
+            if gap(m) > 0:
+                a = m
+            else:
+                b = m
+        return b
+
+    def attach_social_craving(self, person, state):
+        from social_craving import SocialCravingState
+        if person not in self.people or person in self.social_states:
+            raise ValueError('A known individual without an existing social state is required')
+        if type(state) is not SocialCravingState or state.person != person or state.now_seconds != self.now_seconds:
+            raise ValueError('One separately owned social state on the shared clock is required')
+        if person not in self.motor_states:
+            raise ValueError('Company needs the person\'s position: attach a motor state first')
+        self.check_private_state(force=True, extra=((person, 'social-state', state),))
+        self.social_states[person] = state
+
+    def in_company(self, person):
+        """Is another living person within this person's company distance right now?"""
+        state = self.social_states[person]
+        x0, z0, _ = self._pose_of(person)
+        for other in self.people:
+            if other == person or other not in self.motor_states or self.is_dead(other):
+                continue
+            x, z, _ = self._pose_of(other)
+            if math.hypot(x - x0, z - z0) <= state.profile.company_m:
+                return True
+        return False
+
+    def _planned_social_craving(self, person, end_seconds):
+        """Pure preview of the felt craving at end_seconds (company as at the interval start)."""
+        state = self.social_states.get(person)
+        if state is None:
+            return 0.
+        return state.profile.after(state.craving_mm, end_seconds - state.now_seconds, self.in_company(person))
+
+    def _planned_sleep_pressure(self, person, end_seconds):
+        """Pure preview of Process S at end_seconds (same law as SleepHomeostat)."""
+        process = self.sleep_processes.get(person)
+        if process is None:
+            return 0.
+        dt = end_seconds - process.now_seconds
+        if process.sleeping:
+            return process.s * math.exp(-dt / process.kinetics.sleep_decay_seconds)
+        return process.s + (1 - process.s) * -math.expm1(-dt / process.kinetics.wake_rise_seconds)
+
+    def attach_sight_sense(self, person, sense):
+        from sight_sense import SightSense
+        if person not in self.people or person in getattr(self, 'sight_senses', {}):
+            raise ValueError('A known individual without an existing sight receiver is required')
+        if type(sense) is not SightSense or sense.person != person or sense.now_seconds != self.now_seconds or sense.pending is not None:
+            raise ValueError('One separately owned sight receiver on the shared clock is required')
+        if person not in self.motor_states:
+            raise ValueError('Sight needs the person\'s pose: attach a motor state first')
+        self.check_private_state(force=True, extra=((person, 'sight-sense', sense),))
+        self.sight_senses[person] = sense
+
+    def awake_sight_sense(self, person):
+        self.check_private_state()
+        from sight_sense import SightUnavailable
+        if self.is_asleep(person):
+            raise ConsciousInputUnavailable('Looking around cannot run during actual sleep')
+        if person not in getattr(self, 'sight_senses', {}):
+            raise SightUnavailable('This individual sight receiver is not connected')
+        return self.sight_senses[person]
+
+    def _things_in_world(self):
+        """Backend list of (kind, x, z, kg, cell) for every bound stock; never delivered to a mind as is."""
+        things = []
+        for key, source in self.sources.items():
+            x, z = self.nature.world.pos_of(*source.cell)
+            kg = float(source.quantity) * source.material.mass_kg_per_unit
+            things.append((source.material.key, x, z, kg, tuple(source.cell)))
+        # surface water: every wet cell is a thing of kind 'water' (amount 'many'; never a volume)
+        world = self.nature.world
+        hydro = getattr(getattr(world, 'land', None), 'hydro', None)
+        n = getattr(world, 'N', None)
+        if hydro is not None and hasattr(hydro, 'water_frac') and n is not None:
+            try:
+                import numpy as np
+                wet = np.argwhere(np.asarray(hydro.water_frac) > 0)
+            except Exception:
+                wet = []
+            for r, c in wet:
+                x, z = world.pos_of(int(r), int(c))
+                things.append(('water', x, z, float('inf'), (int(r), int(c))))
+        return things
+
+    def _pose_of(self, person, progress_plans=None):
+        """A person's pose now, or at the end of a planned interval (pure preview)."""
+        motion = self.motions.get(person)
+        plan = None if progress_plans is None else progress_plans.get(person)
+        if motion is not None and plan is not None:
+            return motion.pose(plan.performed_seconds)
+        state = self.motor_states[person]
+        return (state.x_m, state.z_m, state.heading_radians)
+
+    def _people_in_world(self, person, progress_plans=None):
+        """Backend list of other living people as (kind 'person', x, z, None, id); never delivered as is."""
+        out = []
+        for other in self.people:
+            if other == person or other not in self.motor_states or self.is_dead(other):
+                continue
+            x, z, _ = self._pose_of(other, progress_plans)
+            out.append(('person', x, z, None, other))
+        return out
+
+    def attach_eye(self, person, eye_profile, *, target_heights_m):
+        """Mind-loop v1 (Claude, Oct 20): terrain line of sight for this person's looks.
+        `target_heights_m` maps a thing's kind ('person', a material key, or '*' default) to the
+        height above ground at which it is seen. Without an eye, looks are not screened by terrain."""
+        from terrain_sight import EyeGeometry
+        if type(eye_profile) is not EyeGeometry or person not in self.people:
+            raise ValueError('A known person and an explicit eye geometry are required')
+        heights = {str(k): float(v) for k, v in dict(target_heights_m).items()}
+        if '*' not in heights or any(not math.isfinite(v) or v < 0 for v in heights.values()):
+            raise ValueError('Target heights need a finite nonnegative default under "*"')
+        if not hasattr(self, 'eyes'):
+            self.eyes = {}
+        self.eyes[person] = (eye_profile, heights)
+
+    def _terrain(self):
+        """The terrain model for this nature day (pure cache; rebuilt when the day changes)."""
+        from terrain_sight import TerrainSight
+        cached = getattr(self, '_terrain_cache', None)
+        if cached is None or cached[0] != self.nature.day or cached[1] is not self.nature.world:
+            cached = self._terrain_cache = (self.nature.day, self.nature.world,
+                                            TerrainSight.from_land(self.nature.world, earth_radius_m=None))
+        return cached[2]
+
+    def _seen_by(self, person, pose=None, progress_plans=None):
+        from sight_sense import visible_things
+        pose = pose or self._pose_of(person)
+        things = self._things_in_world() + self._people_in_world(person, progress_plans)
+        eye = getattr(self, 'eyes', {}).get(person)
+        if eye is not None:
+            # terrain screening: only things with a geometrically clear line from the eye are seen
+            from terrain_sight import SightPoint
+            profile, heights = eye
+            terrain = self._terrain()
+            x0, z0 = pose[0], pose[1]
+            observer = SightPoint(x0, z0, terrain.height_at(x0, z0) + profile.height_above_ground_m)
+            clear = []
+            for thing in things:
+                kind, x, z = thing[0], thing[1], thing[2]
+                if math.hypot(x - x0, z - z0) > self.sight_senses[person].profile.range_m:
+                    continue                       # out of range anyway: no trace needed
+                target = SightPoint(x, z, terrain.height_at(x, z) + heights.get(kind, heights['*']))
+                if terrain.trace(observer, target).geometrically_clear:
+                    clear.append(thing)
+            things = clear
+        return visible_things(self.sight_senses[person].profile, pose, things)
+
+    def sources_at(self, cell):
+        return [key for key, source in self.sources.items() if tuple(source.cell) == tuple(cell)]
+
+    def is_dead(self, person):
+        body = getattr(self, 'energy_bodies', {}).get(person)
+        water = getattr(self, 'water_bodies', {}).get(person)
+        return (body is not None and body.dead) or (water is not None and water.dead)
+
+    # ---- water (mind-loop v1, Claude, Oct 20) ----------------------------------------------
+    DRINK_KG_PER_S = 0.15 / 60.   # ESTIMATE: 1.46 L in 30 min when deprived (Adams 2020) is a session; a first drink is ~0.37 L in 2.5 min (Rolls 1980)
+    OVERDRINK_KG = 0.3            # ASSUMPTION: water drunk beyond the deficit in one act, before the body stops
+
+    def attach_water_body(self, person, body):
+        from water_body import WaterBody
+        if person not in self.people or person in self.water_bodies:
+            raise ValueError('A known individual without an existing water body is required')
+        if type(body) is not WaterBody or body.person != person or body.now_seconds != self.now_seconds:
+            raise ValueError('One separately owned water body on the shared clock is required')
+        self.check_private_state(force=True, extra=((person, 'water-body', body),))
+        self.water_bodies[person] = body
+
+    def water_within_reach(self, person):
+        """Is there surface water in this person's cell or a neighbouring one (the shore is within the cell)?"""
+        world = self.nature.world
+        hydro = getattr(getattr(world, 'land', None), 'hydro', None)
+        if hydro is None or not hasattr(hydro, 'water_frac'):
+            return False
+        r0, c0 = self.people[person].cell
+        n = getattr(world, 'N', None)
+        for dr in (-1, 0, 1):
+            for dc in (-1, 0, 1):
+                r, c = r0 + dr, c0 + dc
+                if n is not None and not (0 <= r < n and 0 <= c < n):
+                    continue
+                try:
+                    if hydro.water_frac[r, c] > 0:
+                        return True
+                except (IndexError, TypeError):
+                    continue
+        return False
+
+    def check_drink(self, person, *, duration_seconds, choice_ref, basis=()):
+        from action_execution import elapsed_deadline
+        self.check_private_state()
+        if person not in self.water_bodies:
+            raise ValueError('No water body is connected')
+        if person in self.drinks:
+            raise ValueError('One drink at a time')
+        action = Action(person, 'drink', duration_seconds, choice_ref, 'drinking')
+        elapsed_deadline(self.now_seconds, duration_seconds)
+        self.people[person].actions.check_selection(action, basis=basis)
+        return action
+
+    def start_drink(self, person, *, duration_seconds, choice_ref, basis=()):
+        """Chosen drinking at the water's edge: water enters over the act, up to the deficit plus a little."""
+        action = self.check_drink(person, duration_seconds=duration_seconds, choice_ref=choice_ref, basis=basis)
+        self.people[person].actions.select(action, basis=basis)
+        body = self.water_bodies[person]
+        self.drinks[person] = dict(choice_ref=choice_ref, cap_kg=body.deficit_kg + Fraction(_dq(self.OVERDRINK_KG)),
+                                   drunk_kg=Fraction(0))
+
+    def _planned_drink(self, person, end):
+        """Water this person will have drunk over the interval ending at `end` (pure preview)."""
+        drink = self.drinks.get(person)
+        if drink is None:
+            return Fraction(0)
+        clock = self.people[person].actions.clock
+        if clock.action is None or clock.action.choice_ref != drink['choice_ref'] or clock.paused:
+            return Fraction(0)
+        dt = Fraction(end) - Fraction(self.now_seconds)
+        amount = Fraction(_dq(self.DRINK_KG_PER_S * float(dt)))
+        return max(Fraction(0), min(amount, drink['cap_kg'] - drink['drunk_kg']))
+
+
     def _activity_key(self, person):
         """The body's actual state over the coming interval; never a chosen plan."""
         if self.is_asleep(person):
             return 'asleep'
         clock = self.people[person].actions.clock
         if clock.action is not None and not clock.paused:
-            return clock.action.key
+            key = clock.action.key
+            if key == 'walk-forward':
+                load = self.people[person].load_kg
+                if load >= 6.4:
+                    return 'walk-heavy-load'
+                if load >= 2.3:
+                    return 'walk-load'
+            return key
         return 'idle'
 
     def attach_sleep_process(self, person, process):
@@ -1037,6 +1393,8 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         if sleeping:
             self._check_learned_sleep_interruption(person, source_ref)
         process.set_actual_sleep(sleeping, at_seconds=self.now_seconds, source_ref=source_ref)
+        if sleeping:
+            getattr(self, '_drowsy_flags', {}).pop(person, None)
         if sleeping and clock.action is not None and not clock.paused:
             self.people[person].actions.pause()
             self._commit_thermal_transition(person, candidate)
@@ -1114,6 +1472,153 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
         candidate = self._plan_thermal_transition(person, 'pause')
         self.people[person].actions.pause()
         self._commit_thermal_transition(person, candidate)
+
+    EARSHOT_M = 30.     # ASSUMPTION: a raised voice outdoors reaches this far (mind-loop v1, Claude)
+    GIVE_REACH_M = 1.5  # ASSUMPTION: arm's length: how close another person must be to be handed something
+    GIVE_PORTION_KG = 1.   # ASSUMPTION: one handing-over passes up to this much of what is carried
+
+    def _receiver_for(self, giver):
+        """The nearest other living person within reach, or None."""
+        if giver not in self.motor_states:
+            return None
+        x0, z0, _ = self._pose_of(giver)
+        best, best_d = None, self.GIVE_REACH_M
+        for other in self.people:
+            if other == giver or other not in self.motor_states or self.is_dead(other):
+                continue
+            x, z, _ = self._pose_of(other)
+            d = math.hypot(x - x0, z - z0)
+            if d <= best_d:
+                best, best_d = other, d
+        return best
+
+    def give_refusal(self, giver):
+        """Why a handing-over cannot begin now (a bodily 'can't'), or None."""
+        entry = self.people[giver]
+        if not any(Fraction(v) > 0 for v in entry.inventory.values()):
+            return 'nothing-to-give'
+        other = self._receiver_for(giver)
+        if other is None:
+            return 'nobody-here'
+        if self.is_asleep(other):
+            return 'they-are-asleep'
+        clock = self.people[other].actions.clock
+        if clock.action is not None and clock.action.key not in ('wait', 'talk') and not clock.paused:
+            return 'they-are-busy'       # their hands or feet are occupied (collecting, eating, walking)
+        if self.people[other].load_exact_kg >= Fraction(self.people[other].carrying_capacity_kg):
+            return 'their-hands-full'
+        return None
+
+    def check_give(self, person, *, duration_seconds, choice_ref, basis=()):
+        from action_execution import elapsed_deadline
+        self.check_private_state()
+        if person in self.gifts:
+            raise ValueError('One handing-over at a time')
+        action = Action(person, 'give', duration_seconds, choice_ref, 'handing-over')
+        elapsed_deadline(self.now_seconds, duration_seconds)
+        self.people[person].actions.check_selection(action, basis=basis)
+        return action
+
+    def start_give(self, person, *, duration_seconds, choice_ref, basis=()):
+        """Chosen giving: the body spends the duration handing over; the material moves when it ends."""
+        action = self.check_give(person, duration_seconds=duration_seconds, choice_ref=choice_ref, basis=basis)
+        self.people[person].actions.select(action, basis=basis)
+        self.gifts[person] = dict(choice_ref=choice_ref, started_at=self.now_seconds,
+                                  ready_at=self.now_seconds + float(duration_seconds))
+
+    def _deliver_gifts(self, end):
+        """At the end of a handing-over, up to one portion moves from the giver's hands to the receiver's."""
+        for giver, gift in list(self.gifts.items()):
+            clock = self.people[giver].actions.clock
+            if end >= gift['ready_at'] and not self.is_dead(giver):
+                self.gifts.pop(giver)
+                if self.give_refusal(giver) is not None:
+                    continue                      # the moment passed (they left, fell asleep, got busy): nothing moves
+                other = self._receiver_for(giver)
+                entry, target = self.people[giver], self.people[other]
+                key = next(k for k, v in entry.inventory.items() if Fraction(v) > 0)
+                material = entry.materials[key]
+                if key not in target.materials:
+                    target.materials[key] = material
+                per_unit = Fraction(material.mass_kg_per_unit)
+                free = Fraction(target.carrying_capacity_kg) - target.load_exact_kg
+                units = min(Fraction(entry.inventory[key]), Fraction(self.GIVE_PORTION_KG) / per_unit, free / per_unit)
+                if units <= 0:
+                    continue
+                entry.inventory[key] = Fraction(entry.inventory[key]) - units
+                target.inventory[key] = Fraction(target.inventory.get(key, 0)) + units
+                outcome = dict(person=giver, choice_ref=gift['choice_ref'], action='give', to=other, material=key,
+                               unit=material.unit, amount=float(units), exact_units=str(units),
+                               start_seconds=gift['started_at'], end_seconds=end)
+                self.outcomes.append(outcome)
+                entry.actions.experiences._append(f'physical:{giver}:{len(self.outcomes)}', end, 'physical-outcome',
+                                                  gift['choice_ref'], gift['started_at'], outcome)
+                # the receiver feels something put into its hands: kind and a rough amount, never the figure
+                n = self._received_counts[other] = self._received_counts.get(other, 0) + 1
+                amount = 'some' if units * per_unit < Fraction(self.GIVE_PORTION_KG) else 'a handful'
+                target.actions.experiences._append(
+                    f'received:{other}:{n}', end, 'observation', gift['choice_ref'], end,
+                    dict(sensation='received', kind=key, amount=amount))
+            elif clock.action is None or clock.action.choice_ref != gift['choice_ref']:
+                self.gifts.pop(giver)             # abandoned or ended early: nothing was handed over
+
+    def listeners_of(self, speaker):
+        """Other living people within earshot now (the speaker cannot tell who is awake)."""
+        if speaker not in self.motor_states:
+            return []
+        x0, z0, _ = self._pose_of(speaker)
+        out = []
+        for other in self.people:
+            if other == speaker or other not in self.motor_states or self.is_dead(other):
+                continue
+            x, z, _ = self._pose_of(other)
+            if math.hypot(x - x0, z - z0) <= self.EARSHOT_M:
+                out.append(other)
+        return out
+
+    def check_talk(self, person, *, duration_seconds, choice_ref, basis=()):
+        from action_execution import elapsed_deadline
+        self.check_private_state()
+        if person in self.utterances:
+            raise ValueError('One saying at a time')
+        action = Action(person, 'talk', duration_seconds, choice_ref, 'speech')
+        elapsed_deadline(self.now_seconds, duration_seconds)
+        self.people[person].actions.check_selection(action, basis=basis)
+        return action
+
+    def start_talk(self, person, *, duration_seconds, told, choice_ref, basis=()):
+        """Chosen speech: the body talks for the duration; the words reach listeners when it ends."""
+        action = self.check_talk(person, duration_seconds=duration_seconds, choice_ref=choice_ref, basis=basis)
+        self.people[person].actions.select(action, basis=basis)
+        import json
+        from personal_experience import _encode
+        self.utterances[person] = dict(choice_ref=choice_ref, started_at=self.now_seconds,
+                                       ready_at=self.now_seconds + float(duration_seconds),
+                                       told=json.loads(_encode([dict(i) for i in told])))   # plain copy, no live objects
+
+    def _deliver_speech(self, end):
+        """At the end of a saying, whoever is awake and within earshot hears it as a report."""
+        for speaker, saying in list(self.utterances.items()):
+            clock = self.people[speaker].actions.clock
+            if end >= saying['ready_at'] and not self.is_dead(speaker):
+                sx, sz, sh = self._pose_of(speaker)
+                for listener in self.listeners_of(speaker):
+                    if self.is_asleep(listener):
+                        continue   # an unheard saying never becomes knowledge
+                    lx, lz, lh = self._pose_of(listener)
+                    dx, dz = sx - lx, sz - lz
+                    n = self._heard_counts[listener] = self._heard_counts.get(listener, 0) + 1
+                    content = dict(said=saying['told'],
+                                   speaker_bearing_radians=(math.atan2(dz, dx) - lh + math.pi) % math.tau - math.pi,
+                                   speaker_distance_m=math.hypot(dx, dz),
+                                   speaker_facing_radians=(sh - lh + math.pi) % math.tau - math.pi)
+                    self.people[listener].actions.experiences.hear(
+                        recipient=listener, speaker=speaker, reference=f'heard:{listener}:{n}', at=end,
+                        communication_ref=saying['choice_ref'], spoken_at=saying['started_at'], content=content,
+                        believed_speaker=None)
+                self.utterances.pop(speaker)
+            elif clock.action is None or clock.action.choice_ref != saying['choice_ref']:
+                self.utterances.pop(speaker)    # abandoned or ended early: nothing was said
 
     def start_wait(self, person, *, duration_seconds, choice_ref, basis=()):
         # Chosen elapsed inaction, without assuming sleep, recovery or learning.
@@ -1260,6 +1765,46 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
             for person, body in getattr(self, 'energy_bodies', {}).items():
                 if body.now_seconds != self.now_seconds:
                     raise RuntimeError('Energy-body and world clocks are out of sync')
+                if body.initial_lean_reserve_kcal > 0 and not body.dead:
+                    # earliest possible death: all remaining fat + reserve at the current rate,
+                    # ignoring energy still arriving from the gut (which can only delay it);
+                    # the loop re-evaluates at that boundary, so the true time is found exactly
+                    rate = body.profile.expenditure_kcal_per_second(self._activity_key(person))
+                    remaining = float(body.store_kcal + body.lean_reserve_kcal)
+                    if rate > 0 and remaining > 0:
+                        event_times.append(self.now_seconds + remaining / rate)
+            for person, body in self.water_bodies.items():
+                if body.now_seconds != self.now_seconds:
+                    raise RuntimeError('Water-body and world clocks are out of sync')
+                if not body.dead:
+                    rate = body.profile.net_loss_kg_per_second(self._activity_key(person))
+                    remaining = float(body.lethal_deficit_kg() - body.deficit_kg)
+                    if rate > 0 and remaining > 0:
+                        event_times.append(self.now_seconds + remaining / rate)
+                drink = self.drinks.get(person)
+                if drink is not None and self._planned_drink(person, self.now_seconds + 1.) > 0:
+                    # the moment the cap is reached is an event (drinking then yields nothing more)
+                    left = float(drink['cap_kg'] - drink['drunk_kg'])
+                    if left > 0:
+                        event_times.append(self.now_seconds + left / self.DRINK_KG_PER_S)
+            for person, sense in getattr(self, 'sight_senses', {}).items():
+                sense.check_interval(self.now_seconds)
+                if sense.pending is not None:
+                    if self.is_asleep(person):
+                        raise RuntimeError('Actual sleep changed outside sight interruption')
+                    event_times.append(sense.pending.ready_at)
+            for person in getattr(self, 'wake_thresholds', {}):
+                wake_at = self._wake_time(person)
+                if wake_at is not None and wake_at > self.now_seconds:
+                    event_times.append(wake_at)
+                drop_at = self._involuntary_sleep_time(person)
+                if drop_at is not None and drop_at > self.now_seconds:
+                    event_times.append(drop_at)
+                # drowsiness: the moment sleep first becomes possible (S reaches H(t)) interrupts a running act
+                if not self._drowsy_flags.get(person):
+                    drowsy_at = self._involuntary_sleep_time(person, margin=0.)
+                    if drowsy_at is not None and drowsy_at > self.now_seconds:
+                        event_times.append(drowsy_at)
             for person, rate in rates.items():
                 entry, job = self.people[person], self.jobs[person]
                 clock = entry.actions.clock
@@ -1396,19 +1941,56 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
                                          mass_time_kg_seconds=integrated)
             energy_plans, energy_swallowed = {}, {}
             for person, body in getattr(self, 'energy_bodies', {}).items():
-                energy_plans[person] = body.check_interval(end, activity_key=self._activity_key(person))
+                energy_plans[person] = (body.check_interval(end, activity_key=self._activity_key(person))
+                                        if not self.is_dead(person) else None)
                 job_plan = intake_plans.get(person)
                 energy_swallowed[person] = (body.check_swallow(job_plan[0].material, job_plan[1])
                                             if job_plan is not None else Fraction(0))
+            water_plans, water_drunk, water_food = {}, {}, {}
+            for person, body in self.water_bodies.items():
+                dead = self.is_dead(person)
+                water_plans[person] = body.check_interval(end, activity_key=self._activity_key(person)) if not dead else None
+                water_drunk[person] = self._planned_drink(person, end) if not dead else Fraction(0)
+                job_plan = intake_plans.get(person)
+                water_food[person] = (body.check_food(job_plan[0].material, job_plan[1])
+                                      if job_plan is not None and not dead else Fraction(0))
+            # felt want for company over this interval: company as at its start (pure, from the social law)
+            social_plans = {person: self._planned_social_craving(person, end) for person in self.social_states
+                            if not self.is_dead(person)}
             hunger_events = {}
             for person, sense in getattr(self, 'hunger_senses', {}).items():
                 body = self.energy_bodies[person]
-                event = sense.preview_completion(end, body.preview_snapshot(energy_plans[person], energy_swallowed[person]))
+                if self.is_dead(person):
+                    continue
+                snapshot = body.preview_snapshot(energy_plans[person], energy_swallowed[person])
+                snapshot = dataclasses.replace(snapshot, sleep_pressure=self._planned_sleep_pressure(person, end),
+                                               social_craving=self._planned_social_craving(person, end))
+                water = self.water_bodies.get(person)
+                if water is not None and not water.dead:
+                    snapshot = dataclasses.replace(snapshot, water=water.preview_snapshot(
+                        water_plans[person], water_drunk[person], water_food[person]))
+                event = sense.preview_completion(end, snapshot)
                 if event is not None:
                     self.people[person].actions.experiences.check_append(
                         f'hunger:{person}:{len(sense.history)+1}', event.end_at, 'observation',
                         sense.profile.source_ref, event.started_at, event.content)
                     hunger_events[person] = event
+            sight_events = {}
+            for person, sense in getattr(self, 'sight_senses', {}).items():
+                if self.is_dead(person):
+                    continue
+                # the pose at the end of the interval, from the planned progress (pure preview)
+                # (a paused walk has a motion but no progress: the person stands where it stopped)
+                # (what is seen is computed only when the look actually completes at `end`: the line-of-sight
+                # traces are the dearest thing in a long run, and an unfinished look needs none)
+                ready = sense.pending is not None and end >= sense.pending.ready_at
+                event = sense.preview_completion(end, self._seen_by(person, self._pose_of(person, progress_plans), progress_plans)
+                                                 if ready else [])
+                if event is not None:
+                    self.people[person].actions.experiences.check_append(
+                        f'sight:{person}:{len(sense.history)+1}', event.end_at, 'observation',
+                        sense.profile.source_ref, event.started_at, event.content)
+                    sight_events[person] = event
             gastric_plans = {}
             for person, process in self.gastric_boluses.items():
                 if type(process) is GastricLiquidFlow:
@@ -1499,12 +2081,70 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
             for person, plan in gastric_plans.items():
                 self.gastric_boluses[person].commit(plan)
             for person, body in getattr(self, 'energy_bodies', {}).items():
+                if self.is_dead(person):
+                    body.now_seconds = end   # a dead body keeps the shared clock, nothing else
+                    continue
                 body.advance_to(end, activity_key=energy_plans[person].activity_key)
                 job_plan = intake_plans.get(person)
                 if job_plan is not None and job_plan[1]:
                     body.accept_swallowed(job_plan[0].material, job_plan[1])
+                if body.dead:
+                    # death: any running action, attention or sleep ends; nothing is assigned after
+                    clock = self.people[person].actions.clock
+                    if clock.action is not None:
+                        self.people[person].actions.abandon()
+                        self.jobs.pop(person, None); self.motions.pop(person, None); self.ingestions.pop(person, None)
+                    sense = self.hunger_senses.get(person)
+                    if sense is not None and sense.pending is not None:
+                        sense.cancel(source_ref='death')
+            for person, body in self.water_bodies.items():
+                if water_plans[person] is None:      # dead at the interval's start
+                    body.now_seconds = end
+                    continue
+                body.advance_to(end, activity_key=water_plans[person].activity_key)
+                if water_drunk[person]:
+                    body.accept_drink(water_drunk[person])
+                    self.drinks[person]['drunk_kg'] += water_drunk[person]
+                if water_food[person]:
+                    body.accept_food(intake_plans[person][0].material, intake_plans[person][1])
+                if body.dead:
+                    clock = self.people[person].actions.clock
+                    if clock.action is not None:
+                        self.people[person].actions.abandon()
+                        self.jobs.pop(person, None); self.motions.pop(person, None); self.ingestions.pop(person, None)
+                    self.drinks.pop(person, None)
+                    sense = getattr(self, 'hunger_senses', {}).get(person)
+                    if sense is not None and sense.pending is not None:
+                        sense.cancel(source_ref='death')
+            for person in list(self.drinks):
+                clock = self.people[person].actions.clock
+                if clock.action is None or clock.action.choice_ref != self.drinks[person]['choice_ref']:
+                    self.drinks.pop(person)      # the drinking act ended (or was abandoned)
+            for person, sense in getattr(self, 'sight_senses', {}).items():
+                if self.is_dead(person):
+                    sense.now_seconds = end
+                    continue
+                ready = sense.pending is not None and end >= sense.pending.ready_at
+                event = sense.advance_to(end, self._seen_by(person) if ready else [])
+                if event is not None:
+                    self.people[person].actions.experiences._append(
+                        f'sight:{person}:{len(sense.history)}', event.end_at, 'observation',
+                        sense.profile.source_ref, event.started_at, event.content)
             for person, sense in getattr(self, 'hunger_senses', {}).items():
-                event = sense.advance_to(end, self.energy_bodies[person].snapshot())
+                if self.is_dead(person):
+                    sense.now_seconds = end
+                    continue
+                snapshot = self.energy_bodies[person].snapshot()
+                process = self.sleep_processes.get(person)
+                if process is not None:
+                    snapshot = dataclasses.replace(snapshot, sleep_pressure=process.s)
+                social = self.social_states.get(person)
+                if social is not None:
+                    snapshot = dataclasses.replace(snapshot, social_craving=social_plans[person])
+                water = self.water_bodies.get(person)
+                if water is not None:
+                    snapshot = dataclasses.replace(snapshot, water=water.snapshot())
+                event = sense.advance_to(end, snapshot)
                 if event is not None:
                     self.people[person].actions.experiences._append(
                         f'hunger:{person}:{len(sense.history)}', event.end_at, 'observation',
@@ -1516,7 +2156,43 @@ not implicitly supplied. Resource outcomes are audit events, not beliefs.
                     self.people[person].actions.experiences._append(
                         f"sense:{person}:{len(sense.history)}", event.end_at, "observation",
                         sense.profile.source_ref, event.started_at, event.content)
+            for person, craving in social_plans.items():
+                state = self.social_states[person]
+                state.craving_mm, state.now_seconds = craving, end
+            for person, state in self.social_states.items():
+                if self.is_dead(person):
+                    state.now_seconds = end
             self.now_seconds = end
+            if self.utterances:
+                self._deliver_speech(end)
+            if self.gifts:
+                self._deliver_gifts(end)
+            for person, thresholds in getattr(self, 'wake_thresholds', {}).items():
+                process = self.sleep_processes[person]
+                if process.sleeping and process.s <= thresholds.lower(self.now_seconds) * (1 + 1e-9):
+                    self.set_actual_sleep(person, False, source_ref=thresholds.source_ref)
+                    opportunity = True
+                elif (not process.sleeping and not self.is_dead(person)
+                      and process.s >= thresholds.upper(self.now_seconds) + self.INVOLUNTARY_SLEEP_MARGIN - 1e-9):
+                    # the body falls asleep on its own; any running act is paused by the engine
+                    self.set_actual_sleep(person, True, source_ref='involuntary-sleep-onset')
+                    opportunity = True
+                elif (not process.sleeping and not self.is_dead(person) and not self._drowsy_flags.get(person)
+                      and process.s >= thresholds.upper(self.now_seconds) - 1e-9):
+                    # Mind-loop v1 (Claude, Oct 20): drowsiness. Sleep has just become possible (S >= H(t)).
+                    # A running act is paused by the body (the person stops what it is doing and will
+                    # decide afresh: lie down, or carry on until the body drops off at H + margin).
+                    # Once per waking period; the flag clears when the person actually sleeps.
+                    self._drowsy_flags[person] = True
+                    clock = self.people[person].actions.clock
+                    if clock.action is not None and not clock.paused:
+                        self.pause(person)
+                        self.people[person].actions.experiences._append(
+                            f'drowsy:{person}:{self._drowsy_counts.get(person, 0) + 1}', self.now_seconds, 'observation',
+                            'drowsiness: S reached H(t) (two-process model)', self.now_seconds,
+                            dict(sensation='drowsy', interrupted=clock.action.key))
+                        self._drowsy_counts[person] = self._drowsy_counts.get(person, 0) + 1
+                    opportunity = True
             for person in list(self.ingestions):
                 if self.people[person].actions.clock.action is None:
                     self.ingestions.pop(person)
