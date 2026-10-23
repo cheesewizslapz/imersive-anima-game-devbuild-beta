@@ -81,19 +81,22 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since
 ## Band 31-38: MQ06 (R02)
 | Item | Status | Evidence |
 |---|---|---|
-| MQ06 The Last Lantern: depot fire, enforcers, Vharok drive-off | [B] | region_r02_fire.gd, never run |
-| D03 Underford Cistern (no boss creature) | [B] | dungeon data + instance; no run |
-| Sides S04 S08 S18 S20 S23 S80 | data only | |
-| CR005 Vharok drive-off at 30% | [B] | |
+| MQ06 The Last Lantern: contract, team, enforcers (surrender), fires, Vharok drive-off, Ketta | [T] real E path | d3run (fixed: last fire stayed lit; OP_OBJ14 had no world object) |
+| D03 Underford Cistern, boss Cistern Lieutenant (stand-in) | [T] | d3run: rooms 1-3, first clear once |
+| S80 A Debt Beneath the Ford | [T] real path | d3run (fixed: two-item hand-over counted only one) |
+| Sides S04 S08 S18 S20 S23 | data only | d3run completes them through the runner; 5 of their objects had no placement (added 2026-10-23) |
+| CR005 Vharok drive-off at 30% | [T] | d3run: level 40, outcome retreated |
+| Level 38 by the band end | [T] | d3run: quests reach 37, ~22 ordinary kills close it |
 
 ## Band 38-40: MQ07 and the road (R01 -> R03)
 | Item | Status | Evidence |
 |---|---|---|
-| MQ07 A Road with Your Name, World Tree reveal, Confluence arrival | [B] | settlement_confluence.gd, never run |
-| Level-40 floor at MQ07_06 | [B] | quest_runner grant; size of top-up unmeasured |
-| Sides S22 S24 S30 | data only | |
-| QRIDE01 A Road Shared (Varushi loan) | [B] | mount_controller.gd |
-| Basic Riding licence purchase | [ ] | OQ 40 |
+| MQ07 A Road with Your Name, Confluence arrival | [T] real path | d4run (escorts at stated test speed) |
+| World Tree reveal at MQ07_05 start | [B] | opening_director; not asserted yet |
+| Level-40 floor at MQ07_06 | [T] | d4run: 110136 -> 116480 (top-up ~6.3k XP); the module's own top-up report does not capture "before" (minor) |
+| Sides S22 S24 S30 | [T] real E path | d4run (S24_2 gained deliver_to; MK_S30_STOP moved onto the reopened road) |
+| QRIDE01 A Road Shared (Varushi loan, Z rides 1.6x) | [T] real E path | d4run (Varushi stand-in object added) |
+| Basic Riding licence + first Varushi purchase | [T] | d4run: 120000 + 180000 copper, once each; savings at 38 were 41 gold, so affordable (answers OQ 2) |
 | W02 Vareshan (CR022) | [T] | d5run |
 | MQ08_01-03 (stop line) | [T] | d5run |
 
