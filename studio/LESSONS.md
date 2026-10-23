@@ -64,3 +64,5 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - A quest-state flag that hides an offer must have a path back to the offer; test every side quest by the real accept path, not only through the runner. (2026-10-23, build-1-40 sidewalk)
 - Sync tools can rewrite file bytes (JSON re-indented) without changing content; hash-checked copies must be compared by bytes after every sync. (2026-10-23, merge of main)
 - Never edit project files while a long test run holds the lock; queue the edit or the run tests a half-changed tree. (2026-10-23, build-1-40)
+- Particle billboards need `billboard_keep_scale = true` on their material, or every particle draws at the quad's full size whatever its scale; set `preprocess` so no unborn particle slot shows on the first frames. (2026-10-23, MQ06 fire VFX, checked by an isolated software-GL render)
+- For a VFX check, render the effect alone in a tiny scene (seconds on software GL) instead of the whole hub (25 minutes). (2026-10-23)

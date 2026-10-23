@@ -53,6 +53,10 @@ func _run() -> void:
 	root.get_node("SaveMirror").set("folder_override", DIR + "/mirror/")
 	root.get_node("GamePhotos").set("folder_override", DIR + "/photos/")
 	camp.set("profiles_dir", DIR + "/profiles/")
+	if OS.get_cmdline_user_args().has("--light"):   # software rendering: thin the far flora so a frame takes seconds, not minutes
+		ProjectSettings.set_setting("anima/flora/density", 0.1)
+		ProjectSettings.set_setting("anima/flora/jungle_radius", 120.0)
+		ProjectSettings.set_setting("anima/art/woodland_dressing", false)
 	var cr: Dictionary = camp.call("create_profile", {"name": "Shot", "body": "warrior_orange"})
 	await root.get_node("Loader").call("start_game", {"profile": str(cr.get("profile", "")), "uid": str(cr.get("uid", "")), "spawn": "opening_home"})
 	for _i: int in 3000:

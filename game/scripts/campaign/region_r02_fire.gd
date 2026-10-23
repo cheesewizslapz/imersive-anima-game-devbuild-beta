@@ -136,8 +136,10 @@ func _build_fire(id: String) -> void:
 	# 2026-10-23 VFX pass: particle flames, a leaning smoke column and embers replace the greybox boxes; a crackle loop
 	n.add_child(_particles("Flames", 70, 0.9, Vector3(0.7, 0.2, 0.7), Vector3(0, 2.6, 0), 0.9, Color(1.0, 0.55, 0.15), Color(1.0, 0.2, 0.02, 0.0), true, 0.9))
 	n.add_child(_particles("Core", 30, 0.6, Vector3(0.35, 0.1, 0.35), Vector3(0, 1.8, 0), 0.6, Color(1.0, 0.9, 0.5), Color(1.0, 0.5, 0.1, 0.0), true, 0.5))
-	n.add_child(_particles("Smoke", 40, 6.0, Vector3(0.8, 0.3, 0.8), Vector3(0.5, 1.6, 0.2), 2.6, Color(0.16, 0.15, 0.14, 0.55), Color(0.3, 0.3, 0.3, 0.0), false, 1.6, 2.4))
-	n.add_child(_particles("Embers", 24, 2.5, Vector3(0.6, 0.2, 0.6), Vector3(0, 3.5, 0), 0.08, Color(1.0, 0.7, 0.2), Color(1.0, 0.3, 0.0, 0.0), true, 0.06))
+	var smoke := _particles("Smoke", 40, 6.0, Vector3(0.8, 0.3, 0.8), Vector3(0.5, 1.6, 0.2), 2.6, Color(0.32, 0.3, 0.29, 0.4), Color(0.45, 0.45, 0.45, 0.0), false, 4.0, 2.4)
+	smoke.position = Vector3(0.0, 1.8, 0.0)
+	n.add_child(smoke)
+	n.add_child(_particles("Embers", 24, 2.5, Vector3(0.6, 0.2, 0.6), Vector3(0, 3.5, 0), 0.07, Color(1.0, 0.7, 0.2), Color(1.0, 0.3, 0.0, 0.0), true, 0.03))
 	var snd := AudioStreamPlayer3D.new()
 	snd.name = "Crackle"
 	snd.bus = &"Effects"
@@ -178,6 +180,7 @@ func _particles(nm: String, amount: int, life: float, box: Vector3, vel: Vector3
 	p.name = nm
 	p.amount = amount
 	p.lifetime = life
+	p.preprocess = life   # start mid-burn: every particle slot is live when the fire is first seen
 	p.randomness = 0.5
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
 	p.emission_box_extents = box
@@ -193,14 +196,17 @@ func _particles(nm: String, amount: int, life: float, box: Vector3, vel: Vector3
 	curve.add_point(Vector2(1.0, (size_end / size) if size_end > 0.0 else 0.2))
 	p.scale_amount_curve = curve
 	var g := Gradient.new()
-	g.set_color(0, c0)
+	g.set_color(0, Color(c0.r, c0.g, c0.b, 0.0))   # every puff fades in (no hard-edged sprite on its first frame)
 	g.set_color(1, c1)
+	g.add_point(0.12, c0)
 	p.color_ramp = g
 	var q := QuadMesh.new()
 	q.size = Vector2(1.0, 1.0)
 	var m := StandardMaterial3D.new()
+	m.albedo_texture = _soft_dot()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.billboard_keep_scale = true   # without it every billboard draws at 1 m, whatever the particle scale
 	m.vertex_color_use_as_albedo = true
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	if glow:
@@ -210,6 +216,26 @@ func _particles(nm: String, amount: int, life: float, box: Vector3, vel: Vector3
 	p.mesh = q
 	p.visibility_range_end = 220.0
 	return p
+
+
+static var _dot: GradientTexture2D = null
+
+
+## A soft round sprite (white centre fading to clear), shared by every fire particle layer.
+static func _soft_dot() -> GradientTexture2D:
+	if _dot == null:
+		var g := Gradient.new()
+		g.set_color(0, Color(1, 1, 1, 1))
+		g.set_color(1, Color(1, 1, 1, 0))
+		g.add_point(0.45, Color(1, 1, 1, 0.55))
+		_dot = GradientTexture2D.new()
+		_dot.gradient = g
+		_dot.fill = GradientTexture2D.FILL_RADIAL
+		_dot.fill_from = Vector2(0.5, 0.5)
+		_dot.fill_to = Vector2(0.5, 0.0)
+		_dot.width = 64
+		_dot.height = 64
+	return _dot
 
 
 func _ensure_fires() -> void:
