@@ -411,10 +411,12 @@ func _match(r: Dictionary, ids: Array[String], data: Dictionary) -> Dictionary:
 	var targets: Array = ob.get("targets", [])
 	var site := str(ob.get("site_id", ""))
 	var hit := ""
+	# prefer a target this record has not counted yet: one event naming several targets (a hand-over of the cargo
+	# and its proof) then advances a distinct-count objective instead of repeating the first target
+	var done: Array = (entry(str(r.get("quest", ""))) as Dictionary).get("done", [])
 	for t: Variant in targets:
-		if ids.has(str(t)):
+		if ids.has(str(t)) and (hit == "" or (done.has(hit) and not done.has(str(t)))):
 			hit = str(t)
-			break
 	var amount := maxi(int(data.get("count", 1)), 1)
 	var no := {"ok": false}
 	match typ:

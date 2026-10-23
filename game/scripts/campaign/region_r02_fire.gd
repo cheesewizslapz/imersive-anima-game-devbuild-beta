@@ -189,6 +189,15 @@ func _on_progress(record_id: String, _cur: int, _need: int) -> void:
 		_put_out(best)
 
 
+## The last fire's press completes MQ06_04 without a progress signal: every fire still lit goes out then.
+func _on_completed(record_id: String, _res: Dictionary) -> void:
+	if record_id != FIRE_RECORD:
+		return
+	for id: String in fires.keys():
+		if bool((fires[id] as Dictionary)["lit"]):
+			_put_out(id)
+
+
 func _put_out(id: String) -> void:
 	var f: Dictionary = fires.get(id, {})
 	if f.is_empty():
@@ -227,6 +236,7 @@ func _process(delta: float) -> void:
 		return
 	if not _connected and qr.has_signal("record_progress"):
 		qr.connect("record_progress", _on_progress)
+		qr.connect("record_completed", _on_completed)
 		_connected = true
 	var ed := _director()
 	if ed != null:   # every poll: the director may reload its specs

@@ -939,6 +939,22 @@
    "tier": "core",
    "timeout": 900,
    "status": "active"
+  },
+  {
+   "name": "d3run",
+   "prefix": "D3RUN",
+   "pass": "D3RUN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_d3run.gd"
+   ],
+   "tier": "core",
+   "timeout": 1200,
+   "status": "active"
   }
  ]
 }
