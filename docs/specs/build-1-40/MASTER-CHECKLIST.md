@@ -1,0 +1,106 @@
+# Master checklist: levels 1-40 (build-1-40)
+
+Started 2026-10-23 (Claude, cloud session, branch `agent/build-1-40`). Source of every line: canon data in `game/data/canon/` (main_quests, side_quests, dungeons, creatures, wilderness_bosses, riding_quests, items, recipes) and the campaign layer in `game/data/campaign/`. Updated after every piece.
+
+**Legend**
+- `[T]` built and tested: a suite job ran it and passed (job name given). "scripted" = the test fast-forwards or teleports (stated in the test); "real keys" = `watchdog_real`, which presses E like a player.
+- `[B]` built but untested: code/data exist, no job exercises it.
+- `[ ]` not built.
+- `[X]` blocked (see OPEN-QUESTIONS).
+- "data only" = the stage records exist and the generic quest runner completes them (jobs `quest_runner`, `quest_side`, `campaign_xref`), but no test walks the world for it.
+
+Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since: compile, scene_load, canon_data, cford, d2run. Remaining red jobs are legacy hub checks unrelated to the campaign (life, nile, picker, life3, planet, terrain8k, playthrough grip); see STATUS.md.
+
+## Cross-band systems
+| Item | Status | Evidence / note |
+|---|---|---|
+| Campaign profile, save v6, gates | [T] | campaign_profile, campaign_gates |
+| Quest runner, receipts (no double pay) | [T] | quest_runner, quest_side, campaign_xref |
+| Dialogue runner | [T] | dialogue |
+| NPC spawner and routes | [T] | npcs |
+| Encounters, kill XP (class step / 35) | [T] | encounters, cford, d2run |
+| Combat, all 7 classes | [T] | class_combat |
+| HUD and WoW targeting | [T] | hud_targeting |
+| Defeat, graves | [T] | defeat |
+| Dungeon instance (doors, rooms, reset, first clear once) | [T] | dungeon_instance, d1run, d2run |
+| 17 general skills, professions, stations | [T] | professions, gathering_rules |
+| Vendors and the vendor screen | [T] | vendor_ui |
+| Campaign fast travel | [T] | campaign_travel |
+| Art registry | [T] | art_registry |
+| Art manifest wired (real assets, stand-in fallback) | [B] partial | Ford: 13 art buildings and the art inn in place (cford). Tools, materials, homestead set dressing: not wired. |
+| Tyler's woodland set (D13 drop, hatchet+pick at Crafting 10) | [ ] | Phase 1 item; spec tyler-woodland-weapons.md |
+| Real-key watchdog | [T] to D13 | watchdog_real: OPEN01 -> inn morning -> D13 in/out. Extend past MQ03. |
+| Performance at the homestead / Ford | [ ] | not measured since the build (no GPU here) |
+
+## Band 1-5: home (R01)
+| Item | Status | Evidence |
+|---|---|---|
+| Zone: family homestead, woodland, gathering | [T] | homestead, gathering_rules, watchdog_start |
+| MQ01 A Fire of Your Own (6 stages, OPEN01-09) | [T] real keys | opening, watchdog_real |
+| S25 The Camp Above the Mist (NPC001) | [T] scripted | cford fast-forward |
+| Family NPCs (ROLE_PARENT_A/B, BROTHER, SISTER) | [T] | opening |
+| MQ01 reward: C item choice, 12000 copper, 774 XP | [T] | opening (exact canon XP/copper) |
+
+## Band 5-10: the road (R01)
+| Item | Status | Evidence |
+|---|---|---|
+| MQ02 The Road Without Lanterns (Bartle, the clash) | [T] real keys | opening, watchdog_real |
+| S26 The Locked Cupboard (NPC323) | [T] scripted | cford |
+| S76 Marks on the Pasture Road (NPC004) | [T] scripted | cford |
+| Old Crown Ford arrival + Dena's inn | [T] | opening, cford (art inn since 2026-10-23) |
+
+## Band 10-17: Old Crown Ford (R01, SET01)
+| Item | Status | Evidence |
+|---|---|---|
+| Zone: SET01 blocks, streets, flora, art buildings | [T] | cford |
+| MQ03 A Place at the Table | [T] scripted | cford, opening |
+| D13 Rootshelter Grotto, boss CR001 Ruvashi | [T] | cford, watchdog_real (door in/out) |
+| Sides S01 S03 S05 S06 S07 S09 S11 S15 S16 S28 S29 S77 | [T] scripted | cford |
+| Level 17 by quest sums | [T] | cford |
+| Tyler woodland battle-axe + chain blades (D13 first clear by class, 15% after) | [ ] | |
+| Woodland hatchet + pickaxe (Crafting 10) | [ ] | |
+
+## Band 14-24: Lantern Uplands (R02), MQ04
+| Item | Status | Evidence |
+|---|---|---|
+| Zone: R02 quarry, S77 camp | [T] | d1run |
+| D01 Lantern Quarry, boss CR003 Khorvask | [T] | d1run |
+| S27 S78 | [T] | d1run |
+| Zone: Lantern Depot SET02 | [T] | d2run |
+| MQ04 Beyond the Warning Stones (Ketta, CR002 pack) | [T] real E path | d2run |
+| Sides S02 S10 S12 S13 S14 S17 S19 S21 S79 | data only | d2run fast-forwards them; world walk untested |
+| W01 Tervuun (CR021, L30, R01) | [B] | placements + encounter_director; no test |
+
+## Band 24-31: MQ05
+| Item | Status | Evidence |
+|---|---|---|
+| MQ05 Beneath the Watchtower | [T] | d2run |
+| D02 Watchtower Lower Halls, boss CR004 Oruveth | [T] | d2run |
+| Level 31 by MQ05 end | [T] | d2run: quests reach 28; 79 ordinary L28 kills close the band (stated) |
+
+## Band 31-38: MQ06 (R02)
+| Item | Status | Evidence |
+|---|---|---|
+| MQ06 The Last Lantern: depot fire, enforcers, Vharok drive-off | [B] | region_r02_fire.gd, never run |
+| D03 Underford Cistern (no boss creature) | [B] | dungeon data + instance; no run |
+| Sides S04 S08 S18 S20 S23 S80 | data only | |
+| CR005 Vharok drive-off at 30% | [B] | |
+
+## Band 38-40: MQ07 and the road (R01 -> R03)
+| Item | Status | Evidence |
+|---|---|---|
+| MQ07 A Road with Your Name, World Tree reveal, Confluence arrival | [B] | settlement_confluence.gd, never run |
+| Level-40 floor at MQ07_06 | [B] | quest_runner grant; size of top-up unmeasured |
+| Sides S22 S24 S30 | data only | |
+| QRIDE01 A Road Shared (Varushi loan) | [B] | mount_controller.gd |
+| Basic Riding licence purchase | [ ] | OQ 40 |
+| W02 Vareshan (CR022) | [T] | d5run |
+| MQ08_01-03 (stop line) | [T] | d5run |
+
+## Items, gear, recipes (1-40)
+| Item | Status | Evidence |
+|---|---|---|
+| Canon items/recipes imported (1,145 / 968) | [T] | canon_data, professions |
+| Quest rewards (copper, XP, C item choice) | [T] to MQ05 | opening, cford, d2run |
+| Loot tables LOOT_D13 / D01 / D02 | [T] | dungeon_instance |
+| LOOT_D03 | [B] | |
