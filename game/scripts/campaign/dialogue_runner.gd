@@ -292,7 +292,7 @@ func build_talk(ids: Array[String]) -> Dictionary:
 		var targets: Array = ob.get("targets", [])
 		if typ == "talk" and _shares(targets, ids):
 			return _record_talk(rid, ids)
-		if typ == "deliver" and r.get("turn_in") != null and ids.has(str(r["turn_in"])):
+		if typ == "deliver" and ((r.get("turn_in") != null and ids.has(str(r["turn_in"]))) or _shares(r.get("deliver_to", []), ids)):
 			return _record_deliver(rid, ids)
 		if typ == "choose" and _shares(targets, ids):
 			return _prompt_conv(rid, ids[0], ids)

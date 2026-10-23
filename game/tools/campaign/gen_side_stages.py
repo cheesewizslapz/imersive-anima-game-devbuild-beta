@@ -345,7 +345,8 @@ rec('S24', 1, obj('interact', ['OBJ_S24_STATION_WORKSPACE'], 1, 'SET02_BLOCK02')
 rec('S24', 1, obj('interact', ['OBJ_S24_SURFACE_WORKSPACE'], 1, 'P01'), suffix='C', title='Prepare the surface workspace',
     note='Surface work placed in town; canon gives no block.')
 rec('S24', 2, obj('deliver', ['OBJ_S24_SUPPLIES'], 2, 'P01'), title='Deliver the supplies',
-    note='Two deliveries (one per workplace) of a stand-in supplies object; turn-in is each worker at their workspace.')
+    note='Two deliveries (one per workplace) of a stand-in supplies object; turn-in is each worker at their workspace. 2026-10-23: deliver_to names the two workers; one hand-over each (distinct), so the supplies reach both workplaces.')
+RECS[-1]['deliver_to'] = ['NPC204', 'NPC205']   # 2026-10-23: no single turn-in; each worker receives one hand-over
 rec('S24', 3, obj('talk', ['NPC204', 'NPC205'], 2, 'P01'), turn_in='NPC205', final=True, title='See both livelihoods continue',
     dialogue=DIA('S24'), note='Later visit is a talk with both; Mila (giver) closes.')
 

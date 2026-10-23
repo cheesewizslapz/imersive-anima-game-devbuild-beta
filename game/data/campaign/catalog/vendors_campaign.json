@@ -3810,13 +3810,36 @@
    "display": "Show item, unit and total price, owned amount, use requirement and comparison before confirmation. Quantity starts at one.",
    "stock": [
     {
+     "id": "VENDOR26_LICENSE_GROUND",
+     "item": "LICENSE_GROUND",
+     "name": "Basic Riding",
+     "price": 120000,
+     "price_copper": 120000,
+     "stock": "Character licence",
+     "service": "licence",
+     "requires_flags": [
+      "ground_qualified"
+     ],
+     "owned_flag": "LICENSE_GROUND_owned",
+     "overall_level": 20,
+     "requirement": "Complete A Road Shared (QRIDE01) and reach overall level twenty. Ground mounts run at 1.6 times ordinary running.",
+     "provisional": "PROVISIONAL (OQ 40, decided 2026-10-23): canon draft test price 12 gold; sold by Nalo (licenses.json trainer NPC322)"
+    },
+    {
      "id": "VENDOR26_MOUNT08",
      "item": "MOUNT08",
      "price": 180000,
      "price_copper": 180000,
      "stock": "Permanent collection unlock",
      "requirement": "Complete the first-mount qualification quest, hold the ground license, meet overall level twenty and pay the substantial purchase price; prevent duplicate account purchase.",
-     "acquisition_rule": "MOUNT_ACQUIRE_FIRST"
+     "acquisition_rule": "MOUNT_ACQUIRE_FIRST",
+     "service": "mount",
+     "requires_flags": [
+      "ground_qualified",
+      "LICENSE_GROUND_owned"
+     ],
+     "owned_flag": "MOUNT08_owned",
+     "overall_level": 20
     }
    ]
   },

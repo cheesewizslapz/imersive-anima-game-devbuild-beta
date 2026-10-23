@@ -456,6 +456,12 @@ func _match(r: Dictionary, ids: Array[String], data: Dictionary) -> Dictionary:
 				return no
 			var to: Variant = r.get("turn_in")
 			var handed: Array[String] = [str(data.get("npc", "")), str(data.get("role", ""))]
+			var many: Array = r.get("deliver_to", [])
+			if not many.is_empty():   # one hand-over to each of several recipients (S24_2: each worker at their workspace)
+				var who := str(data.get("npc", ""))
+				if not many.has(who):
+					return no
+				return {"ok": true, "key": who, "amount": 1, "distinct": true}
 			if to != null and str(to) != "" and not handed.has(str(to)):
 				return no
 			return {"ok": true, "key": hit, "amount": amount, "distinct": targets.size() > 1}

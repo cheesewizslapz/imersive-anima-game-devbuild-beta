@@ -3861,8 +3861,12 @@
    ],
    "urgency": "Safe pause outside the current main rescue/battle",
    "provisional": true,
-   "provisional_notes": "Two deliveries (one per workplace) of a stand-in supplies object; turn-in is each worker at their workspace.",
-   "source": "side_quests.json#S24; opening_side_details.json#DETAIL_S24; side_conversations.json#DIA_S24; 32-Opening-Campaign-Continuity.md#S24"
+   "provisional_notes": "Two deliveries (one per workplace) of a stand-in supplies object; turn-in is each worker at their workspace. 2026-10-23: deliver_to names the two workers; one hand-over each (distinct), so the supplies reach both workplaces.",
+   "source": "side_quests.json#S24; opening_side_details.json#DETAIL_S24; side_conversations.json#DIA_S24; 32-Opening-Campaign-Continuity.md#S24",
+   "deliver_to": [
+    "NPC204",
+    "NPC205"
+   ]
   },
   {
    "id": "S24_3",

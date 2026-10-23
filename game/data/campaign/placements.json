@@ -2285,18 +2285,18 @@
    "display_name": "Stopping place the worker chooses on the",
    "binding": "",
    "site": "MK_S30_STOP",
-   "anchor": "P01",
+   "anchor": "SET02_BLOCK02",
    "level": 38,
    "pos": [
-    -565.25,
-    -39.2,
-    1359.18
+    2526.3,
+    40.0,
+    1952.1
    ],
    "floor": "surface",
    "label": "STAND-IN: Stopping place the worker chooses on the",
    "accepted": false,
    "provisional": true,
-   "rule": "PROVISIONAL (B3): 485.0 m from P01 at 11 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+   "rule": "PROVISIONAL (2026-10-23, Claude): moved from 485 m off P01 (a 3.5 km escort each way at walking pace) to about 350 m down the reopened road from the depot, so the worker's first return is a short walk that starts and ends at SET02_BLOCK02 (S30_3)"
   },
   {
    "id": "MK_S76_TRACKS",
@@ -4294,6 +4294,33 @@
    "accepted": false,
    "provisional": true,
    "rule": "PROVISIONAL (2026-10-23, Claude): canon names the object but no position; placed beside its stage site, runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MOUNT08",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "QRIDE01_S02",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Varushi (Nalo's stable)",
+   "binding": "",
+   "site": "SET01_BLOCK07",
+   "anchor": "SET01_BLOCK07",
+   "level": 20,
+   "pos": [
+    -1284.6,
+    -43.135,
+    1409.2
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Varushi (riding animal)",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (2026-10-23, Claude): QRIDE01_S02 targets MOUNT08 but no world object existed; a stand-in beside Nalo at the public stable"
   }
  ],
  "escorts": {

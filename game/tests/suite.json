@@ -955,6 +955,22 @@
    "tier": "core",
    "timeout": 1200,
    "status": "active"
+  },
+  {
+   "name": "d4run",
+   "prefix": "D4RUN",
+   "pass": "D4RUN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_d4run.gd"
+   ],
+   "tier": "core",
+   "timeout": 1500,
+   "status": "active"
   }
  ]
 }
