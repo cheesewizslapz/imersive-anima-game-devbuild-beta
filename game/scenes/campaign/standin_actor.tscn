@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/campaign/standin_actor.gd" id="1_standin"]
+
+[node name="StandinActor" type="Node3D"]
+script = ExtResource("1_standin")
