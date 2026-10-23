@@ -1,0 +1,172 @@
+[
+  {
+    "id": "SK01",
+    "name": "Fishing",
+    "cap": 100,
+    "scope": "fish",
+    "action": "Catch the visible school with a timed tension release; missed timing loses time, not the rod.",
+    "station": "water",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK02",
+    "name": "Cooking",
+    "cap": 100,
+    "scope": "meal",
+    "action": "Combine a protein and local produce, then stop the heat at the indicated simmer; queued dishes use the same recipe.",
+    "station": "hearth",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK03",
+    "name": "Mining",
+    "cap": 100,
+    "scope": "ore",
+    "action": "Read the seam and strike the exposed face; weak-point hits shorten extraction without increasing the finite seam yield.",
+    "station": "rock seam",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK04",
+    "name": "Smithing",
+    "cap": 100,
+    "scope": "metal",
+    "action": "Prepare a metal blank and shape the requested component; correct heat reduces work time without a random failure.",
+    "station": "forge",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK05",
+    "name": "Crafting",
+    "cap": 100,
+    "scope": "assembly",
+    "action": "Select a functional form, preview its components and finish the assembly; building uses the same material ledger.",
+    "station": "bench",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK06",
+    "name": "Runecraft",
+    "cap": 100,
+    "scope": "rune",
+    "action": "Trace a bounded circuit and seat prepared ink; marks direct existing Anima and cannot create souls or open dimensional gates.",
+    "station": "inscription table",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK07",
+    "name": "Gemcutting",
+    "cap": 100,
+    "scope": "gem",
+    "action": "Inspect inclusions, choose a cut and polish; all standard cuts succeed, with advanced cuts unlocking different attributes.",
+    "station": "lapidary wheel",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK08",
+    "name": "Woodcutting",
+    "cap": 100,
+    "scope": "timber",
+    "action": "Choose a marked harvest trunk and follow grain; living civic supports and World Tree branches cannot be felled.",
+    "station": "managed grove",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK09",
+    "name": "Firemaking",
+    "cap": 100,
+    "scope": "fuel",
+    "action": "Prepare clean fuel and manage draft; controlled heat serves cooking, smithing and ceramics without griefing through spreadable fire.",
+    "station": "kiln",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK10",
+    "name": "Foraging",
+    "cap": 100,
+    "scope": "herb",
+    "action": "Identify a plant from leaf and habitat, harvest the mature portion and leave the next shoot; no invisible poison coin flip.",
+    "station": "plant patch",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK11",
+    "name": "Alchemy",
+    "cap": 100,
+    "scope": "brew",
+    "action": "Combine prepared extracts and stabilize the visible reaction; a cancelled batch returns ingredients before commitment.",
+    "station": "alembic",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK12",
+    "name": "Farming",
+    "cap": 100,
+    "scope": "produce",
+    "action": "Prepare soil, plant, water and harvest; irrigation quality changes growth speed, never randomly destroys offline crops.",
+    "station": "cultivated bed",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK13",
+    "name": "Hunting",
+    "cap": 100,
+    "scope": "hide",
+    "action": "Read spoor and wind, then choose a lawful hunt or nonlethal sample objective; kills are not required for every research task.",
+    "station": "wildlife territory",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK14",
+    "name": "Relic Recovery",
+    "cap": 100,
+    "scope": "relic",
+    "action": "Record context, uncover by layers and brace the piece before lifting; civic records go to custodians rather than being sold as loot.",
+    "station": "survey site",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK15",
+    "name": "Anima Tending",
+    "cap": 100,
+    "scope": "conductor",
+    "action": "Measure pressure, open a bypass and replace a bounded fitting; safety control precedes repair and no action reverses transformed biology.",
+    "station": "flow workstation",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK16",
+    "name": "Agility",
+    "cap": 100,
+    "scope": "route",
+    "action": "Read the next foothold and commit a traverse; alternate main paths remain available and falls return to safe footing.",
+    "station": "marked optional route",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  },
+  {
+    "id": "SK17",
+    "name": "Beastkeeping",
+    "cap": 100,
+    "scope": "care kit",
+    "action": "Observe a willing animal, meet its care needs and practice a handling cue; ownership, trust and safe habitat matter.",
+    "station": "animal shelter",
+    "available_to": "all seven classes and peoples",
+    "main_story_gate": false
+  }
+]

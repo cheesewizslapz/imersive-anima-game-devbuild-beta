@@ -1,0 +1,36 @@
+[
+  {
+    "id": "MOUNT_ACQUIRE_FIRST",
+    "mount_id": "MOUNT08",
+    "vendor_id": "VENDOR26",
+    "requires_mount_quest": true,
+    "requires_substantial_payment": true,
+    "quest_effect": "Unlocks purchase eligibility; does not grant a free mount.",
+    "transaction": "Validate quest completion, license, level, funds and existing account ownership, then deduct and grant once.",
+    "price_status": "Existing gold amounts are draft test values; Tyler approved a meaningful savings requirement, not the exact price.",
+    "scope": "First basic ground mount; other mount acquisition rules remain separate.",
+    "quest_status": "Detailed service quest authored in chapter 42; exact gold values remain test defaults.",
+    "quest_id": "QRIDE01"
+  },
+  {
+    "id": "MOUNT_ACQUIRE_FIRST_FLIGHT",
+    "mount_id": "MOUNT07",
+    "vendor_id": "VENDOR_FLIGHT_ELVEN",
+    "requires_mount_quest": true,
+    "requires_substantial_payment": true,
+    "overall_level": 65,
+    "quest_effect": "Unlocks the first-flight purchase and training path; no free mount.",
+    "transaction": "Validate level 65, personal QFLY03 completion, character license eligibility, funds, revision and account collection. Atomically deduct the displayed license-plus-mount total and grant each missing entitlement once; owned mount accounts pay only missing character training. A retry with the same purchase ID returns the original receipt.",
+    "price_status": "Substantial payment approved; exact gold amounts remain draft values.",
+    "scope": "First personal flying mount, accessible without late Asgard/Champion access.",
+    "quest_status": "Detailed service quest authored in chapter 42; exact gold values remain test defaults.",
+    "quest_id": "QFLY03",
+    "region": "R05",
+    "prerequisite_quests": [
+      "QFLY01",
+      "QFLY02",
+      "QFLY03"
+    ],
+    "loan_grants_ownership": false
+  }
+]

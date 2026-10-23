@@ -1,0 +1,946 @@
+{
+ "note": "Verbatim copies of canon typed JSON (never the CSV siblings) for levels 1-40. Made by tools/canon_import.py; do not edit these files by hand. Canon is the design repo folder named in \"source\"; when it changes, re-run the import, then tools/canon_to_game.py.",
+ "revision": "2026-10-18-consolidated-v1",
+ "generated_utc": "2026-10-20T05:21:23Z",
+ "source": "docs/review/full-game-design/data",
+ "file_count": 117,
+ "total_bytes": 8275648,
+ "files": [
+  {
+   "file": "main_quests.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/main_quests.json",
+   "sha256": "61d885d196cc309bc14c37e90923231e2400e4d03d8d73a4087300e99d9fc9aa",
+   "bytes": 17226,
+   "rows": 20
+  },
+  {
+   "file": "main_quest_stages.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/main_quest_stages.json",
+   "sha256": "13824b33ef463c72ec75dd40c9a30dadb9f961453cf9a8ae3e673d3e4d02a901",
+   "bytes": 94081,
+   "rows": 120
+  },
+  {
+   "file": "side_quests.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/side_quests.json",
+   "sha256": "08996432133278bf72110f5207b9e83c370fc2811480cf4cf8a0b257a5544e3a",
+   "bytes": 121795,
+   "rows": 93
+  },
+  {
+   "file": "side_conversations.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/side_conversations.json",
+   "sha256": "d0c6720adec032c48f17ad8974cb65628721d4faee6357d42e4a00d409b2780f",
+   "bytes": 89320,
+   "rows": 93
+  },
+  {
+   "file": "opening_side_details.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/opening_side_details.json",
+   "sha256": "21d42d1fbeb8f343b223b91264bcd6d01f04fcd2e969cac82d24a68e3c4fc66e",
+   "bytes": 28684,
+   "rows": 35
+  },
+  {
+   "file": "quest_placement_bindings.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/quest_placement_bindings.json",
+   "sha256": "eacb62b7622c7b94c6df5b2ed8826155acaa8c43509c6a071f994d5b70f7e572",
+   "bytes": 60011,
+   "rows": 213
+  },
+  {
+   "file": "quest_interactables.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/quest_interactables.json",
+   "sha256": "5b2339e3c9de118ff637ac5071fcc5bd7c708515d031fcd2df1805cf03006b2a",
+   "bytes": 22768,
+   "rows": 39
+  },
+  {
+   "file": "quest_branches.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/quest_branches.json",
+   "sha256": "9ccef3d95346bdf007c703c44689d235ad8605479a78de25b390d138b1df7501",
+   "bytes": 2108,
+   "rows": 8
+  },
+  {
+   "file": "quest_recovery_contracts.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/quest_recovery_contracts.json",
+   "sha256": "a930b661b745129fbad4ed5b561fb130cc113c766153ea5f9d24cf1535302bf1",
+   "bytes": 490189,
+   "rows": 791
+  },
+  {
+   "file": "opening_scenes.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/opening_scenes.json",
+   "sha256": "c0bd604188fa32168fe1bf6dc0d021da6a8de5344c58a4a654bd2a3344906757",
+   "bytes": 16426,
+   "rows": 20
+  },
+  {
+   "file": "opening_objects.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/opening_objects.json",
+   "sha256": "1ea9f127f7ab12312cebdd63cea6320fee4cf047554a0810625b260f842a91f7",
+   "bytes": 4947,
+   "rows": 15
+  },
+  {
+   "file": "main_conversations.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/main_conversations.json",
+   "sha256": "bd2df9d277ba309ef9c91690225f00ed402d3d5b96bfc3bcb9dc17d35bbe3e46",
+   "bytes": 17004,
+   "rows": 20
+  },
+  {
+   "file": "main_scene_lines.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/main_scene_lines.json",
+   "sha256": "1237131fc86cb540c15ea703c693929ee253523b4505ddae64b13d187e644287",
+   "bytes": 6130,
+   "rows": 28
+  },
+  {
+   "file": "dialogue_lines.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/dialogue_lines.json",
+   "sha256": "2e6f8da22d4674007d05253c507f5c7ca1c78ec3835591c99de7baceb9661aef",
+   "bytes": 57451,
+   "rows": 207
+  },
+  {
+   "file": "ambient_exchanges.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/ambient_exchanges.json",
+   "sha256": "96d5f9af7a72e79d970bae72677a6914a017ee37f6bf8b114ceee185d612eb55",
+   "bytes": 4967,
+   "rows": 14
+  },
+  {
+   "file": "riding_quests.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/riding_quests.json",
+   "sha256": "a40da3582b45e2bafdbd17c43d6bf15889c2e9675697bd2dbb90b9cc41ce954a",
+   "bytes": 2092,
+   "rows": 5
+  },
+  {
+   "file": "riding_quest_stages.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/riding_quest_stages.json",
+   "sha256": "acaf34cfaf8107aeb0aedeb16b0bbcb415a7ac8cdcfb685d352cae6bda2ff08d",
+   "bytes": 16598,
+   "rows": 19
+  },
+  {
+   "file": "local_contracts.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/local_contracts.json",
+   "sha256": "34f763e559ad4a91ff09471050db521426793906fc69316fcdedd7374c3906f9",
+   "bytes": 6462,
+   "rows": 12
+  },
+  {
+   "file": "regional_event_contracts.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/regional_event_contracts.json",
+   "sha256": "5bd8b8f6701f251a5eeaa8160f6bbc426ce84cd31c65bb266e853ec46c39e213",
+   "bytes": 19405,
+   "rows": 11
+  },
+  {
+   "file": "cinematic_scenes.json",
+   "group": "quests and story",
+   "source": "docs/review/full-game-design/data/cinematic_scenes.json",
+   "sha256": "8f83214786a1127b99cfcc3d94ee3d6d5eb6cd61952e62fe13ef529ec6404233",
+   "bytes": 14337,
+   "rows": 15
+  },
+  {
+   "file": "npcs.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/npcs.json",
+   "sha256": "2668d1be0d86e83e941f772bb10ff52d385018e0b32f4baef93f0cc58016c627",
+   "bytes": 76542,
+   "rows": 108
+  },
+  {
+   "file": "living_world_profiles.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/living_world_profiles.json",
+   "sha256": "1d0ba51c3cdbecc056baf3026c50751467b4124b471018d03859c2ce0b687597",
+   "bytes": 26910,
+   "rows": 1
+  },
+  {
+   "file": "settlements.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/settlements.json",
+   "sha256": "d2aa05fc02872ceaaa93671520a81d7359427c41d611a4bd4c0445c4e7949491",
+   "bytes": 9583,
+   "rows": 12
+  },
+  {
+   "file": "settlement_blocks.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/settlement_blocks.json",
+   "sha256": "1339c0ce528eda85c9eb7c4c04a20d41989298250a3c86797aefc8e70ce0b08d",
+   "bytes": 121258,
+   "rows": 104
+  },
+  {
+   "file": "settlement_districts.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/settlement_districts.json",
+   "sha256": "85c453d0bb5291d6e423614e2f79944e21830c4483d5c1608957635e29601c4a",
+   "bytes": 45337,
+   "rows": 47
+  },
+  {
+   "file": "settlement_streets.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/settlement_streets.json",
+   "sha256": "3454ea2a90633eaec1f6776235e878c2a9c054e1cdbfa0992a0786cbd2cd5b6a",
+   "bytes": 18533,
+   "rows": 34
+  },
+  {
+   "file": "settlement_extents.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/settlement_extents.json",
+   "sha256": "7afbc844f383adcaaab2cafb0e9330108ba62d424f085ec4fcca477423eeca64",
+   "bytes": 15577,
+   "rows": 12
+  },
+  {
+   "file": "placements.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/placements.json",
+   "sha256": "39cb9d6450204f72c861a11af3316c86d4eb3ae1a2f621a893e8fc03318756f2",
+   "bytes": 20834,
+   "rows": 54
+  },
+  {
+   "file": "regions.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/regions.json",
+   "sha256": "1aa32128fdb4adaa5644182dfc45b977db4db99f8a16b9965af802f772d970ff",
+   "bytes": 3793,
+   "rows": 11
+  },
+  {
+   "file": "regional_content_contracts.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/regional_content_contracts.json",
+   "sha256": "dc463d2f71be9451c2412d93ffb39eabae6f2e9839e8a7c3baea8aa718561d2f",
+   "bytes": 24767,
+   "rows": 11
+  },
+  {
+   "file": "world_level_policy.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/world_level_policy.json",
+   "sha256": "cdeb4ed306874353897c2e081720f44dc617b7603d3a3f6c734af12071c03e84",
+   "bytes": 12587,
+   "rows": 11
+  },
+  {
+   "file": "campaign_routes.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/campaign_routes.json",
+   "sha256": "e10969d00d91b1f903f8afa2cc93c219ae931da490ca86daaa800dd6d0acabf0",
+   "bytes": 4453,
+   "rows": 16
+  },
+  {
+   "file": "terrain_fit.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/terrain_fit.json",
+   "sha256": "3412452c513c79ca75a4fed7891febc9a782643585ed70c4ce8e20ff748d973b",
+   "bytes": 1379508,
+   "rows": 1098
+  },
+  {
+   "file": "gravesite_candidates.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/gravesite_candidates.json",
+   "sha256": "58f112e58ebcbf1871a8bce8280719485300459fb42a6f9bbe5057bf933396c1",
+   "bytes": 21103,
+   "rows": 27
+  },
+  {
+   "file": "protected_design_zones.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/protected_design_zones.json",
+   "sha256": "bab1780bd00873ee9e50a3cb0df8c330d64fbd473be4de1a1f772210e5a01054",
+   "bytes": 1334,
+   "rows": 3
+  },
+  {
+   "file": "origins.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/origins.json",
+   "sha256": "cf91cad9e0c205e0ee5fcf67bb681aa7d8482ed3f8c18b34475039166c708978",
+   "bytes": 4751,
+   "rows": 7
+  },
+  {
+   "file": "peoples.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/peoples.json",
+   "sha256": "ee4b5c5d540c90118070c6aa7f86998054a07b3952cf3b5fc07876d4c3da2b0c",
+   "bytes": 2833,
+   "rows": 7
+  },
+  {
+   "file": "factions.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/factions.json",
+   "sha256": "4ee156208b3b557697ead4c07348ffa691a3e36a085a00d1aed1b9f70f695970",
+   "bytes": 1842,
+   "rows": 7
+  },
+  {
+   "file": "faction_rewards.json",
+   "group": "people and places",
+   "source": "docs/review/full-game-design/data/faction_rewards.json",
+   "sha256": "0c1eea2d3db2eea6274543e1af59ebabd820906fe6db22db3494d64d515d6f94",
+   "bytes": 9789,
+   "rows": 35
+  },
+  {
+   "file": "opening_build_beats.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_build_beats.json",
+   "sha256": "561d5ef1ae246ae16862eedd5dd8fad5ca02c481847d75148a3d3401ef10a2b4",
+   "bytes": 25098,
+   "rows": 17
+  },
+  {
+   "file": "opening_event_contracts.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_event_contracts.json",
+   "sha256": "45302eba7c3d30d131624cf5700b69050ebfc47497ffc1f11bbb3d05474fc1fe",
+   "bytes": 13302,
+   "rows": 17
+  },
+  {
+   "file": "opening_dialogue_states.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_dialogue_states.json",
+   "sha256": "53ac70c02f425cdfc99c400b4da36a59f89c290f0598ef4395ee4772f5734a35",
+   "bytes": 50133,
+   "rows": 119
+  },
+  {
+   "file": "opening_build_dialogue.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_build_dialogue.json",
+   "sha256": "e55138505c20ddf0d6c9dc9fe8376f7c8568730aa1ea470ee9029075668c26e1",
+   "bytes": 20761,
+   "rows": 43
+  },
+  {
+   "file": "opening_build_sites.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_build_sites.json",
+   "sha256": "49894addcac1e92c7568966097712bacd2d6fd7b32590946bacf0b59f0c60dcb",
+   "bytes": 5656,
+   "rows": 7
+  },
+  {
+   "file": "opening_build_objects.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_build_objects.json",
+   "sha256": "8de0fc24ecd8be76661e6ac2e82db460783e27b2fa1cc98e0af787743a493e6a",
+   "bytes": 4385,
+   "rows": 14
+  },
+  {
+   "file": "opening_local_blocking.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_local_blocking.json",
+   "sha256": "b22754274958f834da7065a7b3bc46a1b57e25ebd37d2fa80b9412517638b220",
+   "bytes": 11572,
+   "rows": 30
+  },
+  {
+   "file": "opening_grave_candidates.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_grave_candidates.json",
+   "sha256": "fd9663b1fbf90f4aae956a08d2e9e6f180eaefe8db1805313bf3bf3e8e9f8af1",
+   "bytes": 987,
+   "rows": 3
+  },
+  {
+   "file": "opening_build_rewards.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_build_rewards.json",
+   "sha256": "2adad31cf98ba52188200fd7cdea5e82f9cfbaab63c82ac501ea8041f2884bd6",
+   "bytes": 6891,
+   "rows": 12
+  },
+  {
+   "file": "opening_reward_pools.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_reward_pools.json",
+   "sha256": "9fb8e1e82940518b8824a929cdabad74bc80677623dd93e500af9ea78bfab526",
+   "bytes": 8201,
+   "rows": 14
+  },
+  {
+   "file": "opening_build_loadouts.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_build_loadouts.json",
+   "sha256": "6f31350982a8692c81209facfe162ffd948813a4f049ee12b960be56492ae997",
+   "bytes": 8992,
+   "rows": 7
+  },
+  {
+   "file": "opening_warrior_action_contracts.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_warrior_action_contracts.json",
+   "sha256": "7b4cea002f38997df3e83a9b044f3b495c6d3e6893aab9343ca30ab588d5243e",
+   "bytes": 9833,
+   "rows": 6
+  },
+  {
+   "file": "opening_build_encounters.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_build_encounters.json",
+   "sha256": "6f075695c2abb08951c5bcdf35b5c8764144ae30f20bcacab5a2ce30edb41f93",
+   "bytes": 3986,
+   "rows": 2
+  },
+  {
+   "file": "opening_clash_timeline.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_clash_timeline.json",
+   "sha256": "2f1fa167e2c92a3a12e4c4380eed8ec6f983ce7fa91f8cbac892edc1fccd6461",
+   "bytes": 2099,
+   "rows": 10
+  },
+  {
+   "file": "opening_content_subset.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_content_subset.json",
+   "sha256": "418ea132caac7521f04151613a31ed51ebe178da5d5fcd0c0c38ba2dba806b30",
+   "bytes": 2816,
+   "rows": 1
+  },
+  {
+   "file": "opening_crafting_access.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_crafting_access.json",
+   "sha256": "0b8831b371dd22117cb086143cab5ca8fc605ac8eeb81fd7782d68b980111c6d",
+   "bytes": 718,
+   "rows": 1
+  },
+  {
+   "file": "opening_build_acceptance.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_build_acceptance.json",
+   "sha256": "d4aa16648e64e289db80dc79d00edc85c18098362616d5a9f2b0538e9107e462",
+   "bytes": 8718,
+   "rows": 24
+  },
+  {
+   "file": "opening_closure_acceptance.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_closure_acceptance.json",
+   "sha256": "698902ea68bae44d5f506ab09840f38d593bece8b7ca9f0093716bab3b19cdd3",
+   "bytes": 5759,
+   "rows": 18
+  },
+  {
+   "file": "opening_release_contract.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_release_contract.json",
+   "sha256": "e9b35ad24d14ad697395e439ade129964b73c0d65cd951dcf704aa273cc09a00",
+   "bytes": 2033,
+   "rows": 1
+  },
+  {
+   "file": "opening_system_contracts.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_system_contracts.json",
+   "sha256": "fb447fe16d4cfb125237b6643e06592eafef24d824f2cdad39601364fae933b7",
+   "bytes": 6859,
+   "rows": 12
+  },
+  {
+   "file": "opening_family_cast.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_family_cast.json",
+   "sha256": "13e25a45b1604779dca078fc4ae2447b0b49ff1a20a2f504cb472b107010ca74",
+   "bytes": 8266,
+   "rows": 28
+  },
+  {
+   "file": "opening_family_roles.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_family_roles.json",
+   "sha256": "80f76521c6ce50393361c688b81010e47277b2f1138f738770c1493135e04e01",
+   "bytes": 1935,
+   "rows": 4
+  },
+  {
+   "file": "opening_continuity_rules.json",
+   "group": "opening (MQ01-MQ02)",
+   "source": "docs/review/full-game-design/data/opening_continuity_rules.json",
+   "sha256": "040892f8cbf4054a6ed1ae504ec5713ce50955f05583d84dfc2dc5d49b19683a",
+   "bytes": 4059,
+   "rows": 15
+  },
+  {
+   "file": "creatures.json",
+   "group": "creatures, encounters and dungeons",
+   "source": "docs/review/full-game-design/data/creatures.json",
+   "sha256": "1b3c6a23192e74ae6b76ae2c76df18d1ebb70d1300631247d1bd05281f3be0ba",
+   "bytes": 23957,
+   "rows": 25
+  },
+  {
+   "file": "creature_attacks.json",
+   "group": "creatures, encounters and dungeons",
+   "source": "docs/review/full-game-design/data/creature_attacks.json",
+   "sha256": "3f3e1d6b21174ac6a3159acd57017afb0a06461ad55c606b922383aba837d1f4",
+   "bytes": 51140,
+   "rows": 72
+  },
+  {
+   "file": "special_encounter_actors.json",
+   "group": "creatures, encounters and dungeons",
+   "source": "docs/review/full-game-design/data/special_encounter_actors.json",
+   "sha256": "9c8b16afb1184f1c151e98065623e8a479b568be60bfad0070b69d089674675b",
+   "bytes": 1772,
+   "rows": 2
+  },
+  {
+   "file": "habitat_plan.json",
+   "group": "creatures, encounters and dungeons",
+   "source": "docs/review/full-game-design/data/habitat_plan.json",
+   "sha256": "9f31912effc50320b277a3565d879e6b17befa7206594366a321f06a6aa6b36c",
+   "bytes": 79737,
+   "rows": 137
+  },
+  {
+   "file": "wilderness_bosses.json",
+   "group": "creatures, encounters and dungeons",
+   "source": "docs/review/full-game-design/data/wilderness_bosses.json",
+   "sha256": "0071709474ada9cb2d817c383fc3aa1aeaac420019fe3578a27e1c7a12aa736a",
+   "bytes": 5711,
+   "rows": 10
+  },
+  {
+   "file": "natural_wilderness_layout.json",
+   "group": "creatures, encounters and dungeons",
+   "source": "docs/review/full-game-design/data/natural_wilderness_layout.json",
+   "sha256": "7c260807d261041e116f63db0d60883ae96d984d1f046793c0603b1e795cce0b",
+   "bytes": 604404,
+   "rows": 873
+  },
+  {
+   "file": "loot_tables.json",
+   "group": "creatures, encounters and dungeons",
+   "source": "docs/review/full-game-design/data/loot_tables.json",
+   "sha256": "a1f7d867ed1a946b4e73be8f2125d3947f362f7eefc8f7378e98730770393eb0",
+   "bytes": 21063,
+   "rows": 30
+  },
+  {
+   "file": "dungeons.json",
+   "group": "creatures, encounters and dungeons",
+   "source": "docs/review/full-game-design/data/dungeons.json",
+   "sha256": "3518f9d78a26d122ac90a8da23dc7fe95891329b4f4ed444d0ac81c1503254dd",
+   "bytes": 29752,
+   "rows": 16
+  },
+  {
+   "file": "dungeon_rooms.json",
+   "group": "creatures, encounters and dungeons",
+   "source": "docs/review/full-game-design/data/dungeon_rooms.json",
+   "sha256": "7ee7f10ac9d5277dfc81dabce33ad224be51ef2d7defd766e62d399264d5dd78",
+   "bytes": 61639,
+   "rows": 64
+  },
+  {
+   "file": "dungeon_room_connections.json",
+   "group": "creatures, encounters and dungeons",
+   "source": "docs/review/full-game-design/data/dungeon_room_connections.json",
+   "sha256": "73310fd8896734973d04ab3ab6b4d8defa0b3c512c0a70fd62ee485f17440924",
+   "bytes": 15245,
+   "rows": 52
+  },
+  {
+   "file": "death_recovery_rules.json",
+   "group": "creatures, encounters and dungeons",
+   "source": "docs/review/full-game-design/data/death_recovery_rules.json",
+   "sha256": "bd078334be5076697b8eb8fe004f441164300a29543b091b3fd04c5b23aee484",
+   "bytes": 2523,
+   "rows": 1
+  },
+  {
+   "file": "status_effects.json",
+   "group": "creatures, encounters and dungeons",
+   "source": "docs/review/full-game-design/data/status_effects.json",
+   "sha256": "2c09913da0a5b12e26f92e05c7c51f2ea555ad5bc93df087cf6abeed1a2df3eb",
+   "bytes": 45634,
+   "rows": 38
+  },
+  {
+   "file": "status_rules.json",
+   "group": "creatures, encounters and dungeons",
+   "source": "docs/review/full-game-design/data/status_rules.json",
+   "sha256": "aeae80e2ebd60fa142b888f5ed022c7b26ff4ac5e38a58b978edf99c18effb73",
+   "bytes": 2837,
+   "rows": 8
+  },
+  {
+   "file": "classes.json",
+   "group": "classes and abilities",
+   "source": "docs/review/full-game-design/data/classes.json",
+   "sha256": "f97eea56adff0f63f8d5ffc32ceb9d36cde24399f7985f6daebd1b5b59474dc7",
+   "bytes": 3174,
+   "rows": 7
+  },
+  {
+   "file": "class_abilities.json",
+   "group": "classes and abilities",
+   "source": "docs/review/full-game-design/data/class_abilities.json",
+   "sha256": "3f3818df413162c5d96db1968a25e0350f1ebfcecb61befcfd033679b964a0a0",
+   "bytes": 284458,
+   "rows": 168
+  },
+  {
+   "file": "ability_targeting.json",
+   "group": "classes and abilities",
+   "source": "docs/review/full-game-design/data/ability_targeting.json",
+   "sha256": "a429abb4539fcb878e627eefdedec6afb677343700b28f737d2be8decfa10ad2",
+   "bytes": 95501,
+   "rows": 168
+  },
+  {
+   "file": "ability_execution_contracts.json",
+   "group": "classes and abilities",
+   "source": "docs/review/full-game-design/data/ability_execution_contracts.json",
+   "sha256": "bbd6a5773c6ce983b99889245a1933e9d02ddd5e2b2e9ffcfa7da16aa6425cf3",
+   "bytes": 281477,
+   "rows": 168
+  },
+  {
+   "file": "class_level_book.json",
+   "group": "classes and abilities",
+   "source": "docs/review/full-game-design/data/class_level_book.json",
+   "sha256": "0f64850b37f917ec865b511ab0cd9548133824e27ad68eda6dd32174ff38f074",
+   "bytes": 396732,
+   "rows": 700
+  },
+  {
+   "file": "class_tree_nodes.json",
+   "group": "classes and abilities",
+   "source": "docs/review/full-game-design/data/class_tree_nodes.json",
+   "sha256": "67080b6fa69f0ea4e2851ed59ad817dacca439bd23ccfc83c67a5a99cc6f5724",
+   "bytes": 56451,
+   "rows": 196
+  },
+  {
+   "file": "class_point_progression.json",
+   "group": "classes and abilities",
+   "source": "docs/review/full-game-design/data/class_point_progression.json",
+   "sha256": "e57b8273088e5190c666f52196b63b7441e3a9a251d7d97f243e09b7b3f55d44",
+   "bytes": 6776,
+   "rows": 100
+  },
+  {
+   "file": "class_interaction_contracts.json",
+   "group": "classes and abilities",
+   "source": "docs/review/full-game-design/data/class_interaction_contracts.json",
+   "sha256": "1f7d3b7849d063cd07c14ff78cc3297e44514c5336a3436e62b179baa5fe5b96",
+   "bytes": 13900,
+   "rows": 21
+  },
+  {
+   "file": "targeting_rules.json",
+   "group": "classes and abilities",
+   "source": "docs/review/full-game-design/data/targeting_rules.json",
+   "sha256": "bcc34d3219691844787312f5c74653b4ff316e864e68a3c03b564d7303d8845f",
+   "bytes": 9970,
+   "rows": 24
+  },
+  {
+   "file": "targeting_bindings.json",
+   "group": "classes and abilities",
+   "source": "docs/review/full-game-design/data/targeting_bindings.json",
+   "sha256": "72f391ab3a44ffe669df37e1b488ee42d9ca5388ad333b034c287138deefdc6b",
+   "bytes": 5002,
+   "rows": 16
+  },
+  {
+   "file": "xp_curves.json",
+   "group": "classes and abilities",
+   "source": "docs/review/full-game-design/data/xp_curves.json",
+   "sha256": "df8960b923521d610f7b6bc6ba41b1c9e7afa007596e002539dff2a217e626b2",
+   "bytes": 20711,
+   "rows": 200
+  },
+  {
+   "file": "skills.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/skills.json",
+   "sha256": "bda7a998ec7a6669bcb49d6fb7bd99d36b02260002cf3adcf34ef87c5ac61207",
+   "bytes": 5946,
+   "rows": 17
+  },
+  {
+   "file": "skill_level_book.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/skill_level_book.json",
+   "sha256": "affd98a3a49ee44d11010f2b8c6544576c7b0f3c9830b95c467b5d7f368f5736",
+   "bytes": 1005291,
+   "rows": 1700
+  },
+  {
+   "file": "skill_activity_specs.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/skill_activity_specs.json",
+   "sha256": "c70bbbe3ca40dece874265a8a12f4646e270868e9d1c74948c07ffb7d92585e5",
+   "bytes": 19657,
+   "rows": 17
+  },
+  {
+   "file": "skill_utility_actions.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/skill_utility_actions.json",
+   "sha256": "60a6ade13be42e8af87f7565874ee17279124f2d686113c1b478b1fea0f9a878",
+   "bytes": 63369,
+   "rows": 51
+  },
+  {
+   "file": "skill_mastery_rewards.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/skill_mastery_rewards.json",
+   "sha256": "77e37e3a1c8adf2d73b9426467df2a9131078d471d3bf6f81743b343ae43762d",
+   "bytes": 4984,
+   "rows": 17
+  },
+  {
+   "file": "items.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/items.json",
+   "sha256": "d9dea40cb66e5193bcec0d5d806a2beeef35aee6635632dd522c494a7c110c4e",
+   "bytes": 562472,
+   "rows": 1145
+  },
+  {
+   "file": "recipes.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/recipes.json",
+   "sha256": "7df67284f1582fe5ec817aecfb6b55d0fa18fae6aac45a306a0ad31d3a1aec72",
+   "bytes": 616073,
+   "rows": 968
+  },
+  {
+   "file": "rarity_rules.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/rarity_rules.json",
+   "sha256": "3f2101ff8e978d7f5e5a430306805dbb26e4b853db3fe15a1ef0e1ac31469427",
+   "bytes": 766,
+   "rows": 6
+  },
+  {
+   "file": "equipment_affixes.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/equipment_affixes.json",
+   "sha256": "d5024e869663110bbac531c4867fd39e79bb80579d527b0ec2f487e076cfd188",
+   "bytes": 1039,
+   "rows": 6
+  },
+  {
+   "file": "weapon_profiles.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/weapon_profiles.json",
+   "sha256": "abbcafa35ac08a6d530b9f4ce77aea6d68ef690d1f9a1e5a9114566c094d5628",
+   "bytes": 3139,
+   "rows": 12
+  },
+  {
+   "file": "enhancements.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/enhancements.json",
+   "sha256": "c6d4215b8e28667c40158166783dca80a85843415af4615d929739f1b3434a1b",
+   "bytes": 36188,
+   "rows": 120
+  },
+  {
+   "file": "upgrade_recipes.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/upgrade_recipes.json",
+   "sha256": "cba30a9d7cc446328435b464f2a644857b63f678c5137ee2a25663608da25146",
+   "bytes": 5696,
+   "rows": 9
+  },
+  {
+   "file": "consumable_contracts.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/consumable_contracts.json",
+   "sha256": "d93295530c32b263cc99a922b39846d4305870aec9df6b0bbd1a5ac2dd3f9ae4",
+   "bytes": 44717,
+   "rows": 70
+  },
+  {
+   "file": "craft_transaction_contract.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/craft_transaction_contract.json",
+   "sha256": "f0bd2696d9ce4f6d2ccc246e1af27724cb079224f5db1b55a29448597d61a7d8",
+   "bytes": 1507,
+   "rows": 1
+  },
+  {
+   "file": "station_contracts.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/station_contracts.json",
+   "sha256": "b582e82293675ed68683c63a667209575ed1923f443a56b750e13e7ca29db110",
+   "bytes": 9418,
+   "rows": 10
+  },
+  {
+   "file": "gathering_equipment_contract.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/gathering_equipment_contract.json",
+   "sha256": "ee70bd66122c5ba9dc5ca484b6661f42bd6ed9a81e7ecdfb719dc437b7ea1486",
+   "bytes": 4374,
+   "rows": 1
+  },
+  {
+   "file": "regional_resource_tiers.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/regional_resource_tiers.json",
+   "sha256": "cc80c98d031275122619d873997b2f9c328975935c55543e9bba7f71be8ca9dc",
+   "bytes": 21680,
+   "rows": 11
+  },
+  {
+   "file": "material_acquisition.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/material_acquisition.json",
+   "sha256": "6895b346b6962412464b6cb1ff2f728350d8fcdcbd7f121ef2440ca1fd369bbb",
+   "bytes": 131668,
+   "rows": 130
+  },
+  {
+   "file": "basic_supply_counters.json",
+   "group": "skills, items and crafting",
+   "source": "docs/review/full-game-design/data/basic_supply_counters.json",
+   "sha256": "95c4e6170db5eba06a7ab551e9cb834a100cc410e5695c605a33a7c57ef8dc9b",
+   "bytes": 2412,
+   "rows": 11
+  },
+  {
+   "file": "vendors.json",
+   "group": "vendors, services and riding",
+   "source": "docs/review/full-game-design/data/vendors.json",
+   "sha256": "9ff69e03a088679413f6cfaa06adcb3687d1fcb673edf31792b515013f25331c",
+   "bytes": 30049,
+   "rows": 34
+  },
+  {
+   "file": "vendor_stock.json",
+   "group": "vendors, services and riding",
+   "source": "docs/review/full-game-design/data/vendor_stock.json",
+   "sha256": "6495fcdd1494fd7d6013a5b4af0a67616dd4da2d1680b36c4e7823c17b875a74",
+   "bytes": 422949,
+   "rows": 1252
+  },
+  {
+   "file": "shop_experiences.json",
+   "group": "vendors, services and riding",
+   "source": "docs/review/full-game-design/data/shop_experiences.json",
+   "sha256": "2d1299f3af6380be552c1b31af143d58f7242f1def6e8d1fbfa14f3d06382e81",
+   "bytes": 33270,
+   "rows": 34
+  },
+  {
+   "file": "commerce_rules.json",
+   "group": "vendors, services and riding",
+   "source": "docs/review/full-game-design/data/commerce_rules.json",
+   "sha256": "311f225e14ce0749899f5346008ef9cf791dc0fcaf23adfe6f93f86aa7528c4b",
+   "bytes": 3471,
+   "rows": 12
+  },
+  {
+   "file": "class_trainers.json",
+   "group": "vendors, services and riding",
+   "source": "docs/review/full-game-design/data/class_trainers.json",
+   "sha256": "725a93ef3fb46770d92cee8b8d98e78c559d282494689c340fced2c53fd27903",
+   "bytes": 1675,
+   "rows": 7
+  },
+  {
+   "file": "licenses.json",
+   "group": "vendors, services and riding",
+   "source": "docs/review/full-game-design/data/licenses.json",
+   "sha256": "d795f577a5befddb78b8071afe131c8cf346c74a3e9f81a8a7e16f25a2af2a3d",
+   "bytes": 1640,
+   "rows": 3
+  },
+  {
+   "file": "mounts.json",
+   "group": "vendors, services and riding",
+   "source": "docs/review/full-game-design/data/mounts.json",
+   "sha256": "0a9bd79b33759e8ac31fdbc9457bfe70b224732bfee3bb2455846a08d4d01368",
+   "bytes": 2688,
+   "rows": 8
+  },
+  {
+   "file": "mount_acquisition_rules.json",
+   "group": "vendors, services and riding",
+   "source": "docs/review/full-game-design/data/mount_acquisition_rules.json",
+   "sha256": "b5010a43eb5c54849908ee3fbfe2d97f9ab7a79aa4db4ad45c00970eac55dca4",
+   "bytes": 1916,
+   "rows": 2
+  },
+  {
+   "file": "review_runtime_contracts.json",
+   "group": "vendors, services and riding",
+   "source": "docs/review/full-game-design/data/review_runtime_contracts.json",
+   "sha256": "d5b962c9cdfe16dac2c30102d80dfe6865f59718d50995a88db60bdbd123bd5d",
+   "bytes": 3311,
+   "rows": 4
+  },
+  {
+   "file": "companions.json",
+   "group": "vendors, services and riding",
+   "source": "docs/review/full-game-design/data/companions.json",
+   "sha256": "11cd0975c0fa41aeacea5460429e56cb03d6e6d02ddd2db5c7e912bc6020f7c4",
+   "bytes": 7221,
+   "rows": 9
+  },
+  {
+   "file": "companion_acquisition_rules.json",
+   "group": "vendors, services and riding",
+   "source": "docs/review/full-game-design/data/companion_acquisition_rules.json",
+   "sha256": "d1bdd69d7d904e8542ead7426a3db85a49c1c32697ee7ec3b7d19f1fa1fe49a1",
+   "bytes": 647,
+   "rows": 2
+  },
+  {
+   "file": "consolidation_revision.json",
+   "group": "revision",
+   "source": "docs/review/full-game-design/data/consolidation_revision.json",
+   "sha256": "536b4e645d26d1cbbfeea110fbb9df73065bf2485fa0a87be6487a3b6a36e4ec",
+   "bytes": 455,
+   "rows": 1
+  }
+ ]
+}

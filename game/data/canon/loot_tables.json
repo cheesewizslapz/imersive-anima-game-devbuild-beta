@@ -1,0 +1,632 @@
+[
+  {
+    "id": "LOOT_D01",
+    "encounter": "D01",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D02",
+    "encounter": "D02",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D03",
+    "encounter": "D03",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D04",
+    "encounter": "D04",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D05",
+    "encounter": "D05",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D06",
+    "encounter": "D06",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D07",
+    "encounter": "D07",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D08",
+    "encounter": "D08",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D09",
+    "encounter": "D09",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D10",
+    "encounter": "D10",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D11",
+    "encounter": "D11",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D12",
+    "encounter": "D12",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_W01",
+    "encounter": "W01",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_W02",
+    "encounter": "W02",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_W03",
+    "encounter": "W03",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_W04",
+    "encounter": "W04",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_W05",
+    "encounter": "W05",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_W06",
+    "encounter": "W06",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_W07",
+    "encounter": "W07",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_W08",
+    "encounter": "W08",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_W09",
+    "encounter": "W09",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_W10",
+    "encounter": "W10",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_BOSS_DRAGON",
+    "encounter": "BOSS_DRAGON",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_BOSS_DEMON",
+    "encounter": "BOSS_DEMON",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_BOSS_ASHKARATH",
+    "encounter": "BOSS_ASHKARATH",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_SENTINEL_CIRCUIT",
+    "encounter": "PATROL_CALIBRATION",
+    "materials": "Three local network materials and one band component claim",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Level-appropriate eligible equipment, calibration payment rather than a killed friendly unit.",
+    "trade": "Normal same-attempt rule",
+    "currency_silver": 0,
+    "pity": "Explicit ordinary roll table; no mandatory rare drop for restoration."
+  },
+  {
+    "id": "LOOT_D13",
+    "encounter": "D13",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D14",
+    "encounter": "D14",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D15",
+    "encounter": "D15",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  },
+  {
+    "id": "LOOT_D16",
+    "encounter": "D16",
+    "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+    "guaranteed_equipment_count": 1,
+    "base_roll": {
+      "D": 60,
+      "C": 40
+    },
+    "bonus_roll": {
+      "none": 80,
+      "B": 15,
+      "A": 4,
+      "S": 0.9,
+      "Legendary": 0.1
+    },
+    "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+    "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+    "currency_silver": "5 + 2 * encounter level",
+    "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  }
+]

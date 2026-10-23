@@ -1,0 +1,251 @@
+[
+  {
+    "id": "SET01",
+    "name": "Old Crown Ford",
+    "anchor": "P01",
+    "layer": "surface",
+    "vertical_offset": 0,
+    "functions": [
+      "Gathering green",
+      "Elda civic room",
+      "Dena Marrs road-side inn",
+      "Ketta and Orla workshops",
+      "Public kitchen",
+      "Nell family home",
+      "Keeper shelter",
+      "River store",
+      "Small home plots"
+    ],
+    "purpose": "Maintained timber and stone, giant trees between uneven plots, covered stalls, kitchens and gardens. Branch streets follow the ford and dry ground.",
+    "layout_reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+    "form": "Roadside ford town with offset garden lanes"
+  },
+  {
+    "id": "SET02",
+    "name": "Lantern Depot",
+    "anchor": "R02",
+    "layer": "surface and lower halls",
+    "vertical_offset": 0,
+    "functions": [
+      "Supply yard",
+      "Public waystation",
+      "Rescue dispatch shelter",
+      "Contract hearing corner",
+      "Lower-hall entrance",
+      "Worker bunkroom"
+    ],
+    "purpose": "A practical route stop grown in stages. Lower refuge passages stay distinct from the occupied surface yard.",
+    "layout_reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+    "form": "Long depot road with separate refuge and work yards"
+  },
+  {
+    "id": "SET03",
+    "name": "Confluence",
+    "anchor": "R03",
+    "layer": "surface",
+    "vertical_offset": 0,
+    "functions": [
+      "Adventurers Guild",
+      "Civic hall",
+      "Old Tobins inn",
+      "Public market",
+      "Iria material exchange",
+      "Rovan equipment shop",
+      "Nessa enhancement counter",
+      "Dara quartermaster",
+      "Bank and trade board",
+      "Public craft courtyard",
+      "Practice yard",
+      "Class trainer gallery",
+      "Communal kitchen",
+      "Arrival stable",
+      "Worker meeting room"
+    ],
+    "purpose": "A busy regional city with several useful streets, bankside activity, roofed courts and ordinary homes. The central hub is larger than a collection of counters.",
+    "layout_reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+    "form": "Four uneven city quarters around working roads and water"
+  },
+  {
+    "id": "SET04",
+    "name": "Stillwater stilt town and hidden lake city",
+    "anchor": "P14",
+    "layer": "visible stilt town and concealed submerged chambers",
+    "vertical_offset": 0,
+    "functions": [
+      "Dry arrival lock",
+      "Pellow household table",
+      "Wet cargo gallery",
+      "Luma dry stores",
+      "Public service square",
+      "Ooli performance alcove",
+      "Water regulation gallery",
+      "Visitor refuge",
+      "Household streets"
+    ],
+    "purpose": "Visible inhabited stilt town above a much larger concealed Fish-folk city. Branching living chambers, household galleries, wet routes and sheltered visitor passages form a vast local network; reveal its scale through trusted access.",
+    "layout_reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+    "form": "Layered lake settlement with a surface approach and branching submerged galleries"
+  },
+  {
+    "id": "SET05",
+    "name": "Elven first-city and root streets",
+    "anchor": "R05",
+    "layer": "grounded old city and inhabited tree volumes",
+    "vertical_offset": 0,
+    "functions": [
+      "Public approach",
+      "Old courtyard kitchen",
+      "Nimra service court",
+      "Public history gallery",
+      "Oren and Saelin witness hall",
+      "Restricted operations archive",
+      "Public lift terminal",
+      "Market and work alcoves",
+      "Caretaker refuge"
+    ],
+    "purpose": "Ancient masonry in irregular courtyards, later roots and branch houses above, and public lifts joining actual inhabited levels. Preserve the finished World Tree and its supports.",
+    "layout_reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+    "form": "Old ground streets branching into inhabited tree levels"
+  },
+  {
+    "id": "SET06",
+    "name": "Sentinel cradle service ring",
+    "anchor": "R06",
+    "layer": "new authored cavern",
+    "vertical_offset": -35,
+    "functions": [
+      "Upper service threshold",
+      "Tilli isolated terminal",
+      "Public commission alcove",
+      "Repair history wall",
+      "Cradle overlook",
+      "Lower regulation ring",
+      "Lilt partnership space",
+      "Controlled deployment exit"
+    ],
+    "purpose": "Large void-glass service spaces and connected levels around Mother, with side workshops and controlled exits. This is a working lair, not a miniature surface town.",
+    "layout_reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+    "form": "Asymmetric three-level cavern with service wings"
+  },
+  {
+    "id": "SET07",
+    "name": "East Range civic interior",
+    "anchor": "R07",
+    "layer": "new mountain interior",
+    "vertical_offset": -25,
+    "functions": [
+      "Gate reception",
+      "Brannoch commitments hall",
+      "Mixed ancestral workshop",
+      "Public forge market",
+      "Engineering record room",
+      "Crew dispatch floor",
+      "Safe lower lift",
+      "Small refuge windows"
+    ],
+    "purpose": "A substantial dwarven interior with inhabited side galleries, deep work floors and a genuine monumental gate. Fit the authored interior behind the existing landmark.",
+    "layout_reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+    "form": "Mountain gate leading to long interior avenues and lower lifts",
+    "visual_reference": "53-Dwarven-Kingdom-Architecture-References.md"
+  },
+  {
+    "id": "SET08",
+    "name": "Dragonite ridge homes and valley refuges",
+    "anchor": "P17",
+    "layer": "sheltered upper ridges and lower valley-side terraces",
+    "vertical_offset": 0,
+    "functions": [
+      "Hold reception",
+      "Vesk route board",
+      "Skarra public memorial",
+      "Gem and carving work",
+      "Household stores",
+      "Public rest court",
+      "Western expedition depot"
+    ],
+    "purpose": "Dragonite homes follow the user-selected western mountain range. Protected upper terraces, recessed workshops, public switchbacks and lower refuge neighbourhoods face the dragon valley without occupying its encounter space. Anima ancestry is not friendship with the chaos-bound dragon.",
+    "layout_reference": "50-Dragonite-Ridge-Homeland.md",
+    "form": "Mountain homeland with upper ridge homes and sheltered valley-side terraces"
+  },
+  {
+    "id": "SET09",
+    "name": "Fire-country hold",
+    "anchor": "R09",
+    "layer": "tepui and ash-country approaches",
+    "vertical_offset": 0,
+    "functions": [
+      "Hold courtyard",
+      "Gorrum command room",
+      "Mazka refuge office",
+      "Rusk signed reserve",
+      "Nara workshop",
+      "Household market",
+      "Public stable",
+      "Outer-route dispatch"
+    ],
+    "purpose": "A sizable inhabited fire-country city shaped by shelter, work and tepui access, with covered lanes and safe public routes.",
+    "layout_reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+    "form": "Tepui city with wind-sheltered courts and outer supply streets"
+  },
+  {
+    "id": "SET10",
+    "name": "Asgard inhabited terraces",
+    "anchor": "R10",
+    "layer": "existing cliff-capital relationship",
+    "vertical_offset": 0,
+    "functions": [
+      "Arrival terrace",
+      "Public market",
+      "Hesta independent office",
+      "House council hearing hall",
+      "Custody inspection room",
+      "Elin equipment arcade",
+      "Vara flight court",
+      "Gardens and laundry walk",
+      "Ordinary household stairs"
+    ],
+    "purpose": "One of the most detailed and magical capitals: pale stone, luminous inlay, controlled gold and crystal reflections, gardens and elegant bridges. Rich shine without eye-searing bloom.",
+    "layout_reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+    "form": "City of Gods spanning river, ridges and the northern skyline"
+  },
+  {
+    "id": "SET11",
+    "name": "Joint work camp",
+    "anchor": "P09",
+    "layer": "surface preparation camp",
+    "vertical_offset": 0,
+    "functions": [
+      "Dispatch board",
+      "Arrivals clerk",
+      "Crew shelter",
+      "Shared kitchen",
+      "Medical rest space",
+      "Protected tool stores",
+      "Rehearsal lane",
+      "Carrier access control"
+    ],
+    "purpose": "Practical temporary lanes and sheltered work, with medical and rest spaces away from machinery and carrier access.",
+    "layout_reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+    "form": "Coalition camp with offset work lanes and separated care areas"
+  },
+  {
+    "id": "SET12",
+    "name": "Neravel stilt town and hidden lake city",
+    "anchor": "P13",
+    "layer": "visible stilt town and concealed submerged chambers",
+    "vertical_offset": 0,
+    "functions": [
+      "Public shore landing",
+      "Shore household street",
+      "Visitor descent lock",
+      "Wet cargo gallery",
+      "Submerged civic hall",
+      "Underwater households",
+      "Living gardens",
+      "Visitor refuge"
+    ],
+    "purpose": "A second stilt settlement above the northern lake city west of Asgard. Its hidden civic chambers and household galleries are a distinct inhabited network, not an unverified tunnel connecting distant lakes.",
+    "layout_reference": "46-Settlement-Scale-and-Asgard-Revision.md",
+    "form": "Western ridge-side shore town and a second underwater city"
+  }
+]

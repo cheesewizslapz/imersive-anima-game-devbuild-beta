@@ -1,0 +1,200 @@
+[
+  {
+    "id": "OPEN_LOADOUT_CL01",
+    "class_id": "CL01",
+    "gear": [
+      "EQ_01_LONGSWORD",
+      "EQ_01_SHIELD",
+      "EQ_01_COAT",
+      "EQ_01_BOOTS"
+    ],
+    "rarity": "D",
+    "upgrade_tier": 1,
+    "equip_level": 1,
+    "initial_ability": "CL01_A01",
+    "common_items": {
+      "M_COOKING_01": 2,
+      "M_FISHING_01": 1,
+      "M_FARMING_01": 2,
+      "M_WOODCUTTING_01": 2,
+      "M_SMITHING_01": 1,
+      "TOOL_01_COOKING_KIT": 1,
+      "TOOL_01_AXE": 1
+    },
+    "grant_event": "starter_pack_committed",
+    "grant_rule": "One owner-specific receipt for the selected class and profile. Do not grant all seven kits. The intended starting kit must fit before confirming the new campaign; full inventory stores the unclaimed kit safely.",
+    "resource": "Resolve",
+    "resource_rule": "Use the existing class-specific progression contract; no generic mana label or regeneration rule applied to every class.",
+    "presentation": "Retain the user's existing chosen character and appearance. Creating a campaign test profile does not overwrite their existing roster, gear or saves.",
+    "runtime_status": "Authored baseline for all seven classes; certify each implemented runner separately. First user playtest prioritizes their existing Warrior."
+  },
+  {
+    "id": "OPEN_LOADOUT_CL02",
+    "class_id": "CL02",
+    "gear": [
+      "EQ_01_TWIN_BLADES",
+      "EQ_01_COAT",
+      "EQ_01_BOOTS"
+    ],
+    "rarity": "D",
+    "upgrade_tier": 1,
+    "equip_level": 1,
+    "initial_ability": "CL02_A01",
+    "common_items": {
+      "M_COOKING_01": 2,
+      "M_FISHING_01": 1,
+      "M_FARMING_01": 2,
+      "M_WOODCUTTING_01": 2,
+      "M_SMITHING_01": 1,
+      "TOOL_01_COOKING_KIT": 1,
+      "TOOL_01_AXE": 1
+    },
+    "grant_event": "starter_pack_committed",
+    "grant_rule": "One owner-specific receipt for the selected class and profile. Do not grant all seven kits. The intended starting kit must fit before confirming the new campaign; full inventory stores the unclaimed kit safely.",
+    "resource": "Focus",
+    "resource_rule": "Use the existing class-specific progression contract; no generic mana label or regeneration rule applied to every class.",
+    "presentation": "Retain the user's existing chosen character and appearance. Creating a campaign test profile does not overwrite their existing roster, gear or saves.",
+    "runtime_status": "Authored baseline for all seven classes; certify each implemented runner separately. First user playtest prioritizes their existing Warrior."
+  },
+  {
+    "id": "OPEN_LOADOUT_CL03",
+    "class_id": "CL03",
+    "gear": [
+      "EQ_01_CHANNEL_STAFF",
+      "EQ_01_COAT",
+      "EQ_01_BOOTS"
+    ],
+    "rarity": "D",
+    "upgrade_tier": 1,
+    "equip_level": 1,
+    "initial_ability": "CL03_A01",
+    "common_items": {
+      "M_COOKING_01": 2,
+      "M_FISHING_01": 1,
+      "M_FARMING_01": 2,
+      "M_WOODCUTTING_01": 2,
+      "M_SMITHING_01": 1,
+      "TOOL_01_COOKING_KIT": 1,
+      "TOOL_01_AXE": 1
+    },
+    "grant_event": "starter_pack_committed",
+    "grant_rule": "One owner-specific receipt for the selected class and profile. Do not grant all seven kits. The intended starting kit must fit before confirming the new campaign; full inventory stores the unclaimed kit safely.",
+    "resource": "Flow",
+    "resource_rule": "Use the existing class-specific progression contract; no generic mana label or regeneration rule applied to every class.",
+    "presentation": "Retain the user's existing chosen character and appearance. Creating a campaign test profile does not overwrite their existing roster, gear or saves.",
+    "runtime_status": "Authored baseline for all seven classes; certify each implemented runner separately. First user playtest prioritizes their existing Warrior."
+  },
+  {
+    "id": "OPEN_LOADOUT_CL04",
+    "class_id": "CL04",
+    "gear": [
+      "EQ_01_BOW",
+      "EQ_01_COAT",
+      "EQ_01_BOOTS"
+    ],
+    "rarity": "D",
+    "upgrade_tier": 1,
+    "equip_level": 1,
+    "initial_ability": "CL04_A01",
+    "common_items": {
+      "M_COOKING_01": 2,
+      "M_FISHING_01": 1,
+      "M_FARMING_01": 2,
+      "M_WOODCUTTING_01": 2,
+      "M_SMITHING_01": 1,
+      "TOOL_01_COOKING_KIT": 1,
+      "TOOL_01_AXE": 1
+    },
+    "grant_event": "starter_pack_committed",
+    "grant_rule": "One owner-specific receipt for the selected class and profile. Do not grant all seven kits. The intended starting kit must fit before confirming the new campaign; full inventory stores the unclaimed kit safely.",
+    "resource": "Focus",
+    "resource_rule": "Use the existing class-specific progression contract; no generic mana label or regeneration rule applied to every class.",
+    "presentation": "Retain the user's existing chosen character and appearance. Creating a campaign test profile does not overwrite their existing roster, gear or saves.",
+    "runtime_status": "Authored baseline for all seven classes; certify each implemented runner separately. First user playtest prioritizes their existing Warrior."
+  },
+  {
+    "id": "OPEN_LOADOUT_CL05",
+    "class_id": "CL05",
+    "gear": [
+      "EQ_01_WARHAMMER",
+      "EQ_01_SHIELD",
+      "EQ_01_COAT",
+      "EQ_01_BOOTS"
+    ],
+    "rarity": "D",
+    "upgrade_tier": 1,
+    "equip_level": 1,
+    "initial_ability": "CL05_A01",
+    "common_items": {
+      "M_COOKING_01": 2,
+      "M_FISHING_01": 1,
+      "M_FARMING_01": 2,
+      "M_WOODCUTTING_01": 2,
+      "M_SMITHING_01": 1,
+      "TOOL_01_COOKING_KIT": 1,
+      "TOOL_01_AXE": 1
+    },
+    "grant_event": "starter_pack_committed",
+    "grant_rule": "One owner-specific receipt for the selected class and profile. Do not grant all seven kits. The intended starting kit must fit before confirming the new campaign; full inventory stores the unclaimed kit safely.",
+    "resource": "Resolve",
+    "resource_rule": "Use the existing class-specific progression contract; no generic mana label or regeneration rule applied to every class.",
+    "presentation": "Retain the user's existing chosen character and appearance. Creating a campaign test profile does not overwrite their existing roster, gear or saves.",
+    "runtime_status": "Authored baseline for all seven classes; certify each implemented runner separately. First user playtest prioritizes their existing Warrior."
+  },
+  {
+    "id": "OPEN_LOADOUT_CL06",
+    "class_id": "CL06",
+    "gear": [
+      "EQ_01_LIVING_FOCUS",
+      "EQ_01_COAT",
+      "EQ_01_BOOTS"
+    ],
+    "rarity": "D",
+    "upgrade_tier": 1,
+    "equip_level": 1,
+    "initial_ability": "CL06_A01",
+    "common_items": {
+      "M_COOKING_01": 2,
+      "M_FISHING_01": 1,
+      "M_FARMING_01": 2,
+      "M_WOODCUTTING_01": 2,
+      "M_SMITHING_01": 1,
+      "TOOL_01_COOKING_KIT": 1,
+      "TOOL_01_AXE": 1
+    },
+    "grant_event": "starter_pack_committed",
+    "grant_rule": "One owner-specific receipt for the selected class and profile. Do not grant all seven kits. The intended starting kit must fit before confirming the new campaign; full inventory stores the unclaimed kit safely.",
+    "resource": "Bloom",
+    "resource_rule": "Use the existing class-specific progression contract; no generic mana label or regeneration rule applied to every class.",
+    "presentation": "Retain the user's existing chosen character and appearance. Creating a campaign test profile does not overwrite their existing roster, gear or saves.",
+    "runtime_status": "Authored baseline for all seven classes; certify each implemented runner separately. First user playtest prioritizes their existing Warrior."
+  },
+  {
+    "id": "OPEN_LOADOUT_CL07",
+    "class_id": "CL07",
+    "gear": [
+      "EQ_01_DEVICE_BRACER",
+      "EQ_01_COAT",
+      "EQ_01_BOOTS"
+    ],
+    "rarity": "D",
+    "upgrade_tier": 1,
+    "equip_level": 1,
+    "initial_ability": "CL07_A01",
+    "common_items": {
+      "M_COOKING_01": 2,
+      "M_FISHING_01": 1,
+      "M_FARMING_01": 2,
+      "M_WOODCUTTING_01": 2,
+      "M_SMITHING_01": 1,
+      "TOOL_01_COOKING_KIT": 1,
+      "TOOL_01_AXE": 1
+    },
+    "grant_event": "starter_pack_committed",
+    "grant_rule": "One owner-specific receipt for the selected class and profile. Do not grant all seven kits. The intended starting kit must fit before confirming the new campaign; full inventory stores the unclaimed kit safely.",
+    "resource": "Charge",
+    "resource_rule": "Use the existing class-specific progression contract; no generic mana label or regeneration rule applied to every class.",
+    "presentation": "Retain the user's existing chosen character and appearance. Creating a campaign test profile does not overwrite their existing roster, gear or saves.",
+    "runtime_status": "Authored baseline for all seven classes; certify each implemented runner separately. First user playtest prioritizes their existing Warrior."
+  }
+]

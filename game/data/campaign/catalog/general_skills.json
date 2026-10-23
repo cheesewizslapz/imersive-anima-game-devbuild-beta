@@ -1,0 +1,706 @@
+{
+ "note": "The 17 general skills (SK01-SK17), each 1-100 on one shared curve. XP from level L to L+1 = round(90 + 12*L + 1.8*L*L) (canon ch01 line 17); the cumulative table (canon xp_curves.json, track general) is authoritative. General skills are independent of the class level; doing the work gives the XP, never a dialogue choice. They replace the legacy 9 AdventureSkills while a campaign is active.",
+ "revision": "2026-10-18-consolidated-v1",
+ "generated_by": "tools/canon_to_game.py",
+ "provisional": true,
+ "generated_utc": "2026-10-20T05:23:55Z",
+ "cap": 100,
+ "curve": {
+  "formula": "round(90 + 12*L + 1.8*L*L)",
+  "levels": [
+   {
+    "level": 1,
+    "cumulative_xp": 0,
+    "to_next": 104
+   },
+   {
+    "level": 2,
+    "cumulative_xp": 104,
+    "to_next": 121
+   },
+   {
+    "level": 3,
+    "cumulative_xp": 225,
+    "to_next": 142
+   },
+   {
+    "level": 4,
+    "cumulative_xp": 367,
+    "to_next": 167
+   },
+   {
+    "level": 5,
+    "cumulative_xp": 534,
+    "to_next": 195
+   },
+   {
+    "level": 6,
+    "cumulative_xp": 729,
+    "to_next": 227
+   },
+   {
+    "level": 7,
+    "cumulative_xp": 956,
+    "to_next": 262
+   },
+   {
+    "level": 8,
+    "cumulative_xp": 1218,
+    "to_next": 301
+   },
+   {
+    "level": 9,
+    "cumulative_xp": 1519,
+    "to_next": 344
+   },
+   {
+    "level": 10,
+    "cumulative_xp": 1863,
+    "to_next": 390
+   },
+   {
+    "level": 11,
+    "cumulative_xp": 2253,
+    "to_next": 440
+   },
+   {
+    "level": 12,
+    "cumulative_xp": 2693,
+    "to_next": 493
+   },
+   {
+    "level": 13,
+    "cumulative_xp": 3186,
+    "to_next": 550
+   },
+   {
+    "level": 14,
+    "cumulative_xp": 3736,
+    "to_next": 611
+   },
+   {
+    "level": 15,
+    "cumulative_xp": 4347,
+    "to_next": 675
+   },
+   {
+    "level": 16,
+    "cumulative_xp": 5022,
+    "to_next": 743
+   },
+   {
+    "level": 17,
+    "cumulative_xp": 5765,
+    "to_next": 814
+   },
+   {
+    "level": 18,
+    "cumulative_xp": 6579,
+    "to_next": 889
+   },
+   {
+    "level": 19,
+    "cumulative_xp": 7468,
+    "to_next": 968
+   },
+   {
+    "level": 20,
+    "cumulative_xp": 8436,
+    "to_next": 1050
+   },
+   {
+    "level": 21,
+    "cumulative_xp": 9486,
+    "to_next": 1136
+   },
+   {
+    "level": 22,
+    "cumulative_xp": 10622,
+    "to_next": 1225
+   },
+   {
+    "level": 23,
+    "cumulative_xp": 11847,
+    "to_next": 1318
+   },
+   {
+    "level": 24,
+    "cumulative_xp": 13165,
+    "to_next": 1415
+   },
+   {
+    "level": 25,
+    "cumulative_xp": 14580,
+    "to_next": 1515
+   },
+   {
+    "level": 26,
+    "cumulative_xp": 16095,
+    "to_next": 1619
+   },
+   {
+    "level": 27,
+    "cumulative_xp": 17714,
+    "to_next": 1726
+   },
+   {
+    "level": 28,
+    "cumulative_xp": 19440,
+    "to_next": 1837
+   },
+   {
+    "level": 29,
+    "cumulative_xp": 21277,
+    "to_next": 1952
+   },
+   {
+    "level": 30,
+    "cumulative_xp": 23229,
+    "to_next": 2070
+   },
+   {
+    "level": 31,
+    "cumulative_xp": 25299,
+    "to_next": 2192
+   },
+   {
+    "level": 32,
+    "cumulative_xp": 27491,
+    "to_next": 2317
+   },
+   {
+    "level": 33,
+    "cumulative_xp": 29808,
+    "to_next": 2446
+   },
+   {
+    "level": 34,
+    "cumulative_xp": 32254,
+    "to_next": 2579
+   },
+   {
+    "level": 35,
+    "cumulative_xp": 34833,
+    "to_next": 2715
+   },
+   {
+    "level": 36,
+    "cumulative_xp": 37548,
+    "to_next": 2855
+   },
+   {
+    "level": 37,
+    "cumulative_xp": 40403,
+    "to_next": 2998
+   },
+   {
+    "level": 38,
+    "cumulative_xp": 43401,
+    "to_next": 3145
+   },
+   {
+    "level": 39,
+    "cumulative_xp": 46546,
+    "to_next": 3296
+   },
+   {
+    "level": 40,
+    "cumulative_xp": 49842,
+    "to_next": 3450
+   },
+   {
+    "level": 41,
+    "cumulative_xp": 53292,
+    "to_next": 3608
+   },
+   {
+    "level": 42,
+    "cumulative_xp": 56900,
+    "to_next": 3769
+   },
+   {
+    "level": 43,
+    "cumulative_xp": 60669,
+    "to_next": 3934
+   },
+   {
+    "level": 44,
+    "cumulative_xp": 64603,
+    "to_next": 4103
+   },
+   {
+    "level": 45,
+    "cumulative_xp": 68706,
+    "to_next": 4275
+   },
+   {
+    "level": 46,
+    "cumulative_xp": 72981,
+    "to_next": 4451
+   },
+   {
+    "level": 47,
+    "cumulative_xp": 77432,
+    "to_next": 4630
+   },
+   {
+    "level": 48,
+    "cumulative_xp": 82062,
+    "to_next": 4813
+   },
+   {
+    "level": 49,
+    "cumulative_xp": 86875,
+    "to_next": 5000
+   },
+   {
+    "level": 50,
+    "cumulative_xp": 91875,
+    "to_next": 5190
+   },
+   {
+    "level": 51,
+    "cumulative_xp": 97065,
+    "to_next": 5384
+   },
+   {
+    "level": 52,
+    "cumulative_xp": 102449,
+    "to_next": 5581
+   },
+   {
+    "level": 53,
+    "cumulative_xp": 108030,
+    "to_next": 5782
+   },
+   {
+    "level": 54,
+    "cumulative_xp": 113812,
+    "to_next": 5987
+   },
+   {
+    "level": 55,
+    "cumulative_xp": 119799,
+    "to_next": 6195
+   },
+   {
+    "level": 56,
+    "cumulative_xp": 125994,
+    "to_next": 6407
+   },
+   {
+    "level": 57,
+    "cumulative_xp": 132401,
+    "to_next": 6622
+   },
+   {
+    "level": 58,
+    "cumulative_xp": 139023,
+    "to_next": 6841
+   },
+   {
+    "level": 59,
+    "cumulative_xp": 145864,
+    "to_next": 7064
+   },
+   {
+    "level": 60,
+    "cumulative_xp": 152928,
+    "to_next": 7290
+   },
+   {
+    "level": 61,
+    "cumulative_xp": 160218,
+    "to_next": 7520
+   },
+   {
+    "level": 62,
+    "cumulative_xp": 167738,
+    "to_next": 7753
+   },
+   {
+    "level": 63,
+    "cumulative_xp": 175491,
+    "to_next": 7990
+   },
+   {
+    "level": 64,
+    "cumulative_xp": 183481,
+    "to_next": 8231
+   },
+   {
+    "level": 65,
+    "cumulative_xp": 191712,
+    "to_next": 8475
+   },
+   {
+    "level": 66,
+    "cumulative_xp": 200187,
+    "to_next": 8723
+   },
+   {
+    "level": 67,
+    "cumulative_xp": 208910,
+    "to_next": 8974
+   },
+   {
+    "level": 68,
+    "cumulative_xp": 217884,
+    "to_next": 9229
+   },
+   {
+    "level": 69,
+    "cumulative_xp": 227113,
+    "to_next": 9488
+   },
+   {
+    "level": 70,
+    "cumulative_xp": 236601,
+    "to_next": 9750
+   },
+   {
+    "level": 71,
+    "cumulative_xp": 246351,
+    "to_next": 10016
+   },
+   {
+    "level": 72,
+    "cumulative_xp": 256367,
+    "to_next": 10285
+   },
+   {
+    "level": 73,
+    "cumulative_xp": 266652,
+    "to_next": 10558
+   },
+   {
+    "level": 74,
+    "cumulative_xp": 277210,
+    "to_next": 10835
+   },
+   {
+    "level": 75,
+    "cumulative_xp": 288045,
+    "to_next": 11115
+   },
+   {
+    "level": 76,
+    "cumulative_xp": 299160,
+    "to_next": 11399
+   },
+   {
+    "level": 77,
+    "cumulative_xp": 310559,
+    "to_next": 11686
+   },
+   {
+    "level": 78,
+    "cumulative_xp": 322245,
+    "to_next": 11977
+   },
+   {
+    "level": 79,
+    "cumulative_xp": 334222,
+    "to_next": 12272
+   },
+   {
+    "level": 80,
+    "cumulative_xp": 346494,
+    "to_next": 12570
+   },
+   {
+    "level": 81,
+    "cumulative_xp": 359064,
+    "to_next": 12872
+   },
+   {
+    "level": 82,
+    "cumulative_xp": 371936,
+    "to_next": 13177
+   },
+   {
+    "level": 83,
+    "cumulative_xp": 385113,
+    "to_next": 13486
+   },
+   {
+    "level": 84,
+    "cumulative_xp": 398599,
+    "to_next": 13799
+   },
+   {
+    "level": 85,
+    "cumulative_xp": 412398,
+    "to_next": 14115
+   },
+   {
+    "level": 86,
+    "cumulative_xp": 426513,
+    "to_next": 14435
+   },
+   {
+    "level": 87,
+    "cumulative_xp": 440948,
+    "to_next": 14758
+   },
+   {
+    "level": 88,
+    "cumulative_xp": 455706,
+    "to_next": 15085
+   },
+   {
+    "level": 89,
+    "cumulative_xp": 470791,
+    "to_next": 15416
+   },
+   {
+    "level": 90,
+    "cumulative_xp": 486207,
+    "to_next": 15750
+   },
+   {
+    "level": 91,
+    "cumulative_xp": 501957,
+    "to_next": 16088
+   },
+   {
+    "level": 92,
+    "cumulative_xp": 518045,
+    "to_next": 16429
+   },
+   {
+    "level": 93,
+    "cumulative_xp": 534474,
+    "to_next": 16774
+   },
+   {
+    "level": 94,
+    "cumulative_xp": 551248,
+    "to_next": 17123
+   },
+   {
+    "level": 95,
+    "cumulative_xp": 568371,
+    "to_next": 17475
+   },
+   {
+    "level": 96,
+    "cumulative_xp": 585846,
+    "to_next": 17831
+   },
+   {
+    "level": 97,
+    "cumulative_xp": 603677,
+    "to_next": 18190
+   },
+   {
+    "level": 98,
+    "cumulative_xp": 621867,
+    "to_next": 18553
+   },
+   {
+    "level": 99,
+    "cumulative_xp": 640420,
+    "to_next": 18920
+   },
+   {
+    "level": 100,
+    "cumulative_xp": 659340,
+    "to_next": 0
+   }
+  ]
+ },
+ "skills": [
+  {
+   "id": "SK01",
+   "name": "Fishing",
+   "cap": 100,
+   "scope": "fish",
+   "station": "water",
+   "action": "Catch the visible school with a timed tension release; missed timing loses time, not the rod.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 0
+  },
+  {
+   "id": "SK02",
+   "name": "Cooking",
+   "cap": 100,
+   "scope": "meal",
+   "station": "hearth",
+   "action": "Combine a protein and local produce, then stop the heat at the indicated simmer; queued dishes use the same recipe.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 20
+  },
+  {
+   "id": "SK03",
+   "name": "Mining",
+   "cap": 100,
+   "scope": "ore",
+   "station": "rock seam",
+   "action": "Read the seam and strike the exposed face; weak-point hits shorten extraction without increasing the finite seam yield.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 0
+  },
+  {
+   "id": "SK04",
+   "name": "Smithing",
+   "cap": 100,
+   "scope": "metal",
+   "station": "forge",
+   "action": "Prepare a metal blank and shape the requested component; correct heat reduces work time without a random failure.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 95
+  },
+  {
+   "id": "SK05",
+   "name": "Crafting",
+   "cap": 100,
+   "scope": "assembly",
+   "station": "bench",
+   "action": "Select a functional form, preview its components and finish the assembly; building uses the same material ledger.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 260
+  },
+  {
+   "id": "SK06",
+   "name": "Runecraft",
+   "cap": 100,
+   "scope": "rune",
+   "station": "inscription table",
+   "action": "Trace a bounded circuit and seat prepared ink; marks direct existing Anima and cannot create souls or open dimensional gates.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 30
+  },
+  {
+   "id": "SK07",
+   "name": "Gemcutting",
+   "cap": 100,
+   "scope": "gem",
+   "station": "lapidary wheel",
+   "action": "Inspect inclusions, choose a cut and polish; all standard cuts succeed, with advanced cuts unlocking different attributes.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 25
+  },
+  {
+   "id": "SK08",
+   "name": "Woodcutting",
+   "cap": 100,
+   "scope": "timber",
+   "station": "managed grove",
+   "action": "Choose a marked harvest trunk and follow grain; living civic supports and World Tree branches cannot be felled.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 0
+  },
+  {
+   "id": "SK09",
+   "name": "Firemaking",
+   "cap": 100,
+   "scope": "fuel",
+   "station": "kiln",
+   "action": "Prepare clean fuel and manage draft; controlled heat serves cooking, smithing and ceramics without griefing through spreadable fire.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 5
+  },
+  {
+   "id": "SK10",
+   "name": "Foraging",
+   "cap": 100,
+   "scope": "herb",
+   "station": "plant patch",
+   "action": "Identify a plant from leaf and habitat, harvest the mature portion and leave the next shoot; no invisible poison coin flip.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 0
+  },
+  {
+   "id": "SK11",
+   "name": "Alchemy",
+   "cap": 100,
+   "scope": "brew",
+   "station": "alembic",
+   "action": "Combine prepared extracts and stabilize the visible reaction; a cancelled batch returns ingredients before commitment.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 20
+  },
+  {
+   "id": "SK12",
+   "name": "Farming",
+   "cap": 100,
+   "scope": "produce",
+   "station": "cultivated bed",
+   "action": "Prepare soil, plant, water and harvest; irrigation quality changes growth speed, never randomly destroys offline crops.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 5
+  },
+  {
+   "id": "SK13",
+   "name": "Hunting",
+   "cap": 100,
+   "scope": "hide",
+   "station": "wildlife territory",
+   "action": "Read spoor and wind, then choose a lawful hunt or nonlethal sample objective; kills are not required for every research task.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 0
+  },
+  {
+   "id": "SK14",
+   "name": "Relic Recovery",
+   "cap": 100,
+   "scope": "relic",
+   "station": "survey site",
+   "action": "Record context, uncover by layers and brace the piece before lifting; civic records go to custodians rather than being sold as loot.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 5
+  },
+  {
+   "id": "SK15",
+   "name": "Anima Tending",
+   "cap": 100,
+   "scope": "conductor",
+   "station": "flow workstation",
+   "action": "Measure pressure, open a bypass and replace a bounded fitting; safety control precedes repair and no action reverses transformed biology.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 5
+  },
+  {
+   "id": "SK16",
+   "name": "Agility",
+   "cap": 100,
+   "scope": "route",
+   "station": "marked optional route",
+   "action": "Read the next foothold and commit a traverse; alternate main paths remain available and falls return to safe footing.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 0
+  },
+  {
+   "id": "SK17",
+   "name": "Beastkeeping",
+   "cap": 100,
+   "scope": "care kit",
+   "station": "animal shelter",
+   "action": "Observe a willing animal, meet its care needs and practice a handling cue; ownership, trust and safe habitat matter.",
+   "available_to": "all seven classes and peoples",
+   "main_story_gate": false,
+   "campaign_recipes": 5
+  }
+ ],
+ "counts": {
+  "skills": 17,
+  "levels": 100
+ }
+}

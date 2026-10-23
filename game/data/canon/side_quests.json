@@ -1,0 +1,2641 @@
+[
+  {
+    "id": "S01",
+    "name": "The Hermit's Borrowed Kettle",
+    "region": "R01",
+    "giver": "NPC005",
+    "prerequisite": null,
+    "levels": [
+      10,
+      17
+    ],
+    "stages": [
+      "Ask three nearby borrowers about the kettle",
+      "compare their accounts without accusing a thief",
+      "return the actual kettle from the last household"
+    ],
+    "source_activity": "Keep the comic introduction; trace a short borrower route rather than require repeated town crossings.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S02",
+    "name": "Words Before the Rain",
+    "region": "R02",
+    "giver": "NPC005",
+    "prerequisite": "S01",
+    "levels": [
+      17,
+      24
+    ],
+    "stages": [
+      "Inspect exposed inscription marks",
+      "set a supplied cover with Gale",
+      "copy the readable marks and leave the source intact"
+    ],
+    "source_activity": "Let the player inspect and preserve visible marks; no combat gate or compulsory new inscription skill.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S03",
+    "name": "A Letter Kept for Someone Else",
+    "region": "R01",
+    "giver": "NPC206",
+    "prerequisite": null,
+    "levels": [
+      10,
+      17
+    ],
+    "stages": [
+      "Read the permitted address and forwarding mark",
+      "ask Bartle which route still serves it",
+      "arrange delivery to the living household"
+    ],
+    "source_activity": "Use traders and a verifiable address; avoid a long empty delivery journey.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S04",
+    "name": "The Answer That Came Back",
+    "region": "R01",
+    "giver": "NPC206",
+    "prerequisite": "S03",
+    "levels": [
+      31,
+      40
+    ],
+    "stages": [
+      "Receive the reply with permission",
+      "deliver during the next ordinary return",
+      "let the writer choose continued distance or contact"
+    ],
+    "source_activity": "Keep the quiet reply and changed relationship; bundle delivery with an existing return.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S05",
+    "name": "The Two Smiths",
+    "region": "R01",
+    "giver": "NPC003",
+    "prerequisite": null,
+    "levels": [
+      10,
+      17
+    ],
+    "stages": [
+      "Inspect Ketta and Orla's replacement parts",
+      "test each under its intended load",
+      "show why the mismatch is a use problem"
+    ],
+    "source_activity": "Show the two parts in their actual uses so the player can compare evidence.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S06",
+    "name": "Work Both Can Sign",
+    "region": "R01",
+    "giver": "NPC030",
+    "prerequisite": "S05",
+    "levels": [
+      10,
+      24
+    ],
+    "stages": [
+      "Bring a supplied blank to the shared bench",
+      "help finish a fitting both makers accept",
+      "place both marks on the completed repair"
+    ],
+    "source_activity": "Help finish a usable town item with supplied support; leave profession mechanics open.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S07",
+    "name": "Nobody Ordered the Third Pie",
+    "region": "R01",
+    "giver": "NPC002",
+    "prerequisite": null,
+    "levels": [
+      10,
+      17
+    ],
+    "stages": [
+      "Compare the extra order with the gathering list",
+      "discover the quietly included household",
+      "obtain a supplied or self-cooked meal without public exposure"
+    ],
+    "source_activity": "Keep the warm investigation and discreet kindness; add no bandit attack to the meal.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S08",
+    "name": "A Seat Without a Speech",
+    "region": "R01",
+    "giver": "NPC002",
+    "prerequisite": "S07",
+    "levels": [
+      31,
+      40
+    ],
+    "stages": [
+      "Deliver the meal discreetly",
+      "make space at the next table",
+      "return to see the household included without a gratitude speech"
+    ],
+    "source_activity": "Make the delivery or arrangement an action with a later visible seat; retain later-meal fallback.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S09",
+    "name": "The Longest Fish",
+    "region": "R01",
+    "giver": "NPC015",
+    "prerequisite": null,
+    "levels": [
+      10,
+      17
+    ],
+    "stages": [
+      "Walk the bank with both catch accounts",
+      "compare fish signs at three nearby places",
+      "identify the unusual animal without making either fisher foolish"
+    ],
+    "source_activity": "Inspect different fishing places on one outing rather than alternate witness dialogue repeatedly.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S10",
+    "name": "The One That Got Away",
+    "region": "R01",
+    "giver": "NPC015",
+    "prerequisite": "S09",
+    "levels": [
+      17,
+      24
+    ],
+    "stages": [
+      "Find the animal at its actual habitat",
+      "document it or catch one lawful specimen",
+      "share the account and a meal"
+    ],
+    "source_activity": "Make finding the animal a discovery payoff; catching or observing remains a later system choice.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S11",
+    "name": "Tracks Beside the Garden",
+    "region": "R01",
+    "giver": "NPC004",
+    "prerequisite": null,
+    "levels": [
+      10,
+      17
+    ],
+    "stages": [
+      "Inspect damaged beds and sheltered tracks",
+      "observe the young scavenger",
+      "show the gardener that it is not the dangerous vermin contract"
+    ],
+    "source_activity": "Retain observation and the young scavenger; distinguish it from the hostile vermin contract.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S12",
+    "name": "Room Beneath the Beds",
+    "region": "R01",
+    "giver": "NPC004",
+    "prerequisite": "S11",
+    "levels": [
+      17,
+      24
+    ],
+    "stages": [
+      "Build a supplied garden boundary and safe alternate shelter",
+      "keep the creature's changed body unchanged",
+      "return to a usable garden"
+    ],
+    "source_activity": "Help establish a practical boundary and show the garden usable; no automatic pet reward.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S13",
+    "name": "The Gnome's Impossible Measure",
+    "region": "R01",
+    "giver": "NPC031",
+    "prerequisite": null,
+    "levels": [
+      17,
+      24
+    ],
+    "stages": [
+      "Compare the instrument against bell, bank and old post",
+      "discover which marker moved",
+      "realign the tool using a verified baseline"
+    ],
+    "source_activity": "Compare recognizable landmarks; keep the problem understandable without a technical minigame.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S14",
+    "name": "A Route Someone Can Use",
+    "region": "R01",
+    "giver": "NPC031",
+    "prerequisite": "S13",
+    "levels": [
+      17,
+      24
+    ],
+    "stages": [
+      "Walk the corrected route",
+      "place three supplied visible markers",
+      "watch a worker use the route without a lecture"
+    ],
+    "source_activity": "Walk the finished route or verify its markers; show another person using the work.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S15",
+    "name": "An Axe Carried the Wrong Way",
+    "region": "R01",
+    "giver": "NPC207",
+    "prerequisite": null,
+    "levels": [
+      10,
+      17
+    ],
+    "stages": [
+      "Inspect the damaged tool and witness route",
+      "establish why the orc carried it to repair",
+      "present the concrete account to the accuser"
+    ],
+    "source_activity": "Reconstruct the local event with reachable evidence; no mandatory combat trial to prove innocence.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S16",
+    "name": "Finish the Job",
+    "region": "R01",
+    "giver": "NPC207",
+    "prerequisite": "S15",
+    "levels": [
+      10,
+      24
+    ],
+    "stages": [
+      "Accompany the traveler to the practical job",
+      "help finish its ordinary purpose",
+      "allow a voluntary apology without forcing forgiveness"
+    ],
+    "source_activity": "Participate in the actual practical work; protect the traveler's right to respond to the apology.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S17",
+    "name": "The Dragonite's Commission",
+    "region": "R01",
+    "giver": "NPC208",
+    "prerequisite": null,
+    "levels": [
+      17,
+      24
+    ],
+    "stages": [
+      "Hear the traveling craftsperson's memorial commission",
+      "collect the supplied or personally gathered material",
+      "verify the intended recipient"
+    ],
+    "source_activity": "Make the material site an optional exploration stop, with bounded local danger where appropriate.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S18",
+    "name": "A Name in the Finished Work",
+    "region": "R01",
+    "giver": "NPC208",
+    "prerequisite": "S17",
+    "levels": [
+      31,
+      40
+    ],
+    "stages": [
+      "Inspect the finished piece",
+      "ask where it may be displayed",
+      "include the recipient's name and leave the grief private"
+    ],
+    "source_activity": "Keep delivery and the recipient's contribution quiet; fit it after rescue or on return.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S19",
+    "name": "A Promise from the High Country",
+    "region": "R01",
+    "giver": "NPC210",
+    "prerequisite": null,
+    "levels": [
+      17,
+      24
+    ],
+    "stages": [
+      "Inspect the courier's actual parcel",
+      "compare the recipient's expectation with written terms",
+      "trace the disrupted delivery route"
+    ],
+    "source_activity": "Inspect the actual delivery and terms; avoid another political crisis inside a modest errand.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S20",
+    "name": "What Was Actually Promised",
+    "region": "R01",
+    "giver": "NPC210",
+    "prerequisite": "S19",
+    "levels": [
+      31,
+      40
+    ],
+    "stages": [
+      "Agree a specific handover both accept",
+      "deliver the useful item",
+      "show the courier keeping a modest promise"
+    ],
+    "source_activity": "Resolve the concrete discrepancy and show the useful delivery; combine return travel with the route.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S21",
+    "name": "The Elf Who Cannot Remember a Name",
+    "region": "R01",
+    "giver": "NPC209",
+    "prerequisite": null,
+    "levels": [
+      17,
+      24
+    ],
+    "stages": [
+      "Follow an old traveler's remembered path",
+      "compare a household object with an ordinary record",
+      "identify the friend's family without a lore quiz"
+    ],
+    "source_activity": "Trace a specific memory through objects or a known place; no lore quiz.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S22",
+    "name": "Someone Who Still Knows the Song",
+    "region": "R01",
+    "giver": "NPC209",
+    "prerequisite": "S21",
+    "levels": [
+      38,
+      40
+    ],
+    "stages": [
+      "Find the living relative after the road opens",
+      "hear their version of the song",
+      "preserve the relationship with consent"
+    ],
+    "source_activity": "Let the family contact participate after the road opens; retain a peaceful payoff.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S23",
+    "name": "A Place for the Next Traveler",
+    "region": "R01",
+    "giver": "NPC007",
+    "prerequisite": null,
+    "levels": [
+      31,
+      38
+    ],
+    "stages": [
+      "Hear two rescued workers' different wishes",
+      "inspect surface and station work options",
+      "record the choices without another rescue"
+    ],
+    "source_activity": "Find workable options with the rescued people; no repeat rescue or forced underground return.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S24",
+    "name": "Work on Their Own Terms",
+    "region": "R01",
+    "giver": "NPC205",
+    "prerequisite": "S23",
+    "levels": [
+      38,
+      40
+    ],
+    "stages": [
+      "Help prepare each chosen workspace",
+      "deliver supported supplies",
+      "return later to see both livelihoods continuing"
+    ],
+    "source_activity": "Help each person start the chosen job and show both contributing on later visits.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S25",
+    "name": "The Camp Above the Mist",
+    "region": "R01",
+    "giver": "NPC001",
+    "prerequisite": null,
+    "levels": [
+      1,
+      5
+    ],
+    "stages": [
+      "Notice a visible detour above mist",
+      "reach it using ordinary footing",
+      "inspect the earlier camp and take a modest cache"
+    ],
+    "source_activity": "Retain the visible detour, modest cache, and first view; no late traversal requirement.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S26",
+    "name": "The Locked Cupboard",
+    "region": "R01",
+    "giver": "NPC323",
+    "prerequisite": null,
+    "levels": [
+      5,
+      17
+    ],
+    "stages": [
+      "Inspect the supposedly haunted cupboard",
+      "follow small physical signs",
+      "relocate the clever animal without a fight"
+    ],
+    "source_activity": "Follow physical signs and solve the nuisance; keep it brief and comic.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S27",
+    "name": "The Miner's Last Route",
+    "region": "R02",
+    "giver": "NPC003",
+    "prerequisite": null,
+    "levels": [
+      14,
+      24
+    ],
+    "stages": [
+      "Follow old working marks at Lantern Quarry",
+      "clear a bounded dangerous workface",
+      "recover a named personal token beside its context"
+    ],
+    "source_activity": "Add a small dangerous worksite and a recoverable personal item; connect naturally to D01 without a second missing crew.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S28",
+    "name": "A Lamp Left Burning",
+    "region": "R01",
+    "giver": "NPC004",
+    "prerequisite": null,
+    "levels": [
+      10,
+      24
+    ],
+    "stages": [
+      "Follow the maintained light",
+      "meet its living keeper",
+      "help replace a practical lamp fitting without a supernatural twist"
+    ],
+    "source_activity": "Keep the living keeper and particular family history; the memorial does not need enemies.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S29",
+    "name": "The Empty Prize",
+    "region": "R01",
+    "giver": "NPC002",
+    "prerequisite": null,
+    "levels": [
+      10,
+      17
+    ],
+    "stages": [
+      "Inspect the empty trophy stand",
+      "trace its modest mix-up",
+      "return the prize and enter the optional contest"
+    ],
+    "source_activity": "Let evidence lead to a recoverable trophy and an optional contest; avoid an unrelated boss gate.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S30",
+    "name": "The Morning After the Road Opens",
+    "region": "R01",
+    "giver": "NPC007",
+    "prerequisite": null,
+    "levels": [
+      38,
+      40
+    ],
+    "stages": [
+      "Accompany a worker's first safe return along the reopened road",
+      "let them choose a stopping place",
+      "finish without another ambush"
+    ],
+    "source_activity": "Keep this journey safe, with the worker making useful decisions; it demonstrates that victory lasted.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S31",
+    "name": "The Boat That Would Not Float",
+    "region": "R03",
+    "giver": "NPC010",
+    "prerequisite": null,
+    "levels": [
+      40,
+      45
+    ],
+    "stages": [
+      "Inspect hull and remaining fittings",
+      "recover reachable marked gear",
+      "agree which losses cannot be repaired today"
+    ],
+    "source_activity": "Recover accessible equipment and assess losses; do not hold Hal's essential testimony hostage.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S32",
+    "name": "Back to the Landing",
+    "region": "R03",
+    "giver": "NPC010",
+    "prerequisite": "S31",
+    "levels": [
+      45,
+      51
+    ],
+    "stages": [
+      "Return after outlet safety is confirmed",
+      "help launch the first useful trip",
+      "see the improved landing without erasing ecological scars"
+    ],
+    "source_activity": "Help with the first useful trip after the outlet repair; reward practical improvement without erasing scars.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S33",
+    "name": "The Map She Does Not Unfold",
+    "region": "R03",
+    "giver": "NPC014",
+    "prerequisite": null,
+    "levels": [
+      42,
+      51
+    ],
+    "stages": [
+      "Ask about an accessible note on her private map",
+      "check one living contact",
+      "accept that the first account remains incomplete"
+    ],
+    "source_activity": "Check one reachable record or contact alongside Maren; keep the relationship cooperative.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S34",
+    "name": "A Map With Room for Others",
+    "region": "R03",
+    "giver": "NPC014",
+    "prerequisite": "S33",
+    "levels": [
+      60,
+      80
+    ],
+    "stages": [
+      "Verify the survivor's current address",
+      "arrange contact on their terms",
+      "add a living destination to Maren's map"
+    ],
+    "source_activity": "Verify the survivor's living address through a natural return; no forced tragic confession.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S35",
+    "name": "A Guest Below the Lake",
+    "region": "R04",
+    "giver": "NPC015",
+    "prerequisite": null,
+    "levels": [
+      45,
+      51
+    ],
+    "stages": [
+      "Compare the visitor's invitation with the hosts' actual arrangement",
+      "find the dry meeting room",
+      "rescue only the misunderstanding"
+    ],
+    "source_activity": "Find the real meeting place through environmental clues and the hosts' conflicting assumptions.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S36",
+    "name": "The Table Beneath the Water",
+    "region": "R04",
+    "giver": "NPC015",
+    "prerequisite": "S35",
+    "levels": [
+      50,
+      56
+    ],
+    "stages": [
+      "Wait until district safety is secured",
+      "arrange a meal both households understand",
+      "let a minor storage mishap remain funny"
+    ],
+    "source_activity": "Keep the meal after district safety is secured; no surprise drowning attack.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S37",
+    "name": "A Voice Kept in a Shell",
+    "region": "R04",
+    "giver": "NPC016",
+    "prerequisite": null,
+    "levels": [
+      45,
+      51
+    ],
+    "stages": [
+      "Listen to the permitted shell recording",
+      "ask the second household about the omission",
+      "compare both versions without declaring a universal spell"
+    ],
+    "source_activity": "Compare two accounts and credit their owners; never make the recording a universal divine-control device.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S38",
+    "name": "A Second Singer",
+    "region": "R04",
+    "giver": "NPC211",
+    "prerequisite": "S37",
+    "levels": [
+      50,
+      60
+    ],
+    "stages": [
+      "Arrange a credited shared performance",
+      "include the second singer's verse",
+      "leave the song audible on later visits"
+    ],
+    "source_activity": "Participate in arranging the shared performance; preserve its living cultural payoff.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S39",
+    "name": "Rooms Before Roots",
+    "region": "R05",
+    "giver": "NPC033",
+    "prerequisite": null,
+    "levels": [
+      51,
+      60
+    ],
+    "stages": [
+      "Walk an old public courtyard",
+      "identify pre-root stone and later additions",
+      "find the former room's practical purpose"
+    ],
+    "source_activity": "Follow an explorable public courtyard through its construction layers; no restricted-archive prerequisite.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S40",
+    "name": "The Names on the Old Door",
+    "region": "R05",
+    "giver": "NPC033",
+    "prerequisite": "S39",
+    "levels": [
+      51,
+      60
+    ],
+    "stages": [
+      "Compare household records and door marks",
+      "agree how to name earlier residents",
+      "reopen the space for its current use"
+    ],
+    "source_activity": "Recover or compare ordinary records and help the room become useful again.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S41",
+    "name": "The Deserter's Letter",
+    "region": "R03",
+    "giver": "NPC029",
+    "prerequisite": null,
+    "levels": [
+      61,
+      65
+    ],
+    "stages": [
+      "Verify a former retainer's personal account",
+      "check his family address",
+      "help compose an answer without promising renewed service"
+    ],
+    "source_activity": "Verify a personal account and help compose the response; avoid repeating the main seizure investigation.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S42",
+    "name": "A Name at the Door",
+    "region": "R10",
+    "giver": "NPC022",
+    "prerequisite": "S41",
+    "levels": [
+      74,
+      79
+    ],
+    "stages": [
+      "Arrange a permitted family meeting",
+      "deliver Breon's account",
+      "let relatives disagree without requiring military submission"
+    ],
+    "source_activity": "Keep the family encounter in the Asgard visit; essential city access works without it.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S43",
+    "name": "The Wrong Banner",
+    "region": "R03",
+    "giver": "NPC002",
+    "prerequisite": null,
+    "levels": [
+      61,
+      65
+    ],
+    "stages": [
+      "Inspect who authorized a meeting banner",
+      "hear the organizers' differing positions",
+      "remove a false claim of unanimous support"
+    ],
+    "source_activity": "Inspect what was authorized and who displayed the banner; make the disagreement specific.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S44",
+    "name": "A Table Big Enough",
+    "region": "R03",
+    "giver": "NPC004",
+    "prerequisite": "S43",
+    "levels": [
+      61,
+      65
+    ],
+    "stages": [
+      "Prepare a practical meeting table and agenda",
+      "ensure invited voices can actually attend",
+      "leave a specific civic agreement"
+    ],
+    "source_activity": "Help arrange a meeting with genuinely different positions; avoid seven compulsory speeches.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S45",
+    "name": "Small Hands and Heavy Tools",
+    "region": "R07",
+    "giver": "NPC003",
+    "prerequisite": null,
+    "levels": [
+      65,
+      70
+    ],
+    "stages": [
+      "Compare small and large fittings on the same apparatus",
+      "check gnome and dwarf records",
+      "identify shared development rather than a winner"
+    ],
+    "source_activity": "Compare fittings, records, and a visible apparatus; do not decide credit through a dialogue quiz.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S46",
+    "name": "Whose Mark Is on the Machine",
+    "region": "R07",
+    "giver": "NPC018",
+    "prerequisite": "S45",
+    "levels": [
+      65,
+      70
+    ],
+    "stages": [
+      "Complete a supported workshop task",
+      "attach accurate maker credit",
+      "show the machine used by the current crew"
+    ],
+    "source_activity": "Complete a present-day workshop task and display accurate credit; optional service recognition fits.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S47",
+    "name": "A Ledger Without a Total",
+    "region": "R07",
+    "giver": "NPC008",
+    "prerequisite": null,
+    "levels": [
+      65,
+      70
+    ],
+    "stages": [
+      "Compare dispatch, receipt and family account",
+      "preserve the original ledger location",
+      "establish which promised delivery never arrived"
+    ],
+    "source_activity": "Compare a small set of independently sourced accounts; do not move the original ledger's location.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S48",
+    "name": "The Name Behind the Statue",
+    "region": "R07",
+    "giver": "NPC008",
+    "prerequisite": "S47",
+    "levels": [
+      70,
+      80
+    ],
+    "stages": [
+      "Bring the fuller account to affected families",
+      "agree a visible memorial correction",
+      "keep sacrifice and failure together"
+    ],
+    "source_activity": "Put the fuller account into a visible memorial update with the affected families.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S49",
+    "name": "A Borrowed Patch of Sun",
+    "region": "R07",
+    "giver": "NPC028",
+    "prerequisite": null,
+    "levels": [
+      65,
+      70
+    ],
+    "stages": [
+      "Hear the worker's request privately",
+      "protect his chosen departure route",
+      "let him carry his own tools"
+    ],
+    "source_activity": "Add a bounded passage or protection action around Snig's departure; main dungeon access remains independent.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S50",
+    "name": "A Window of Their Own",
+    "region": "R07",
+    "giver": "NPC028",
+    "prerequisite": "S49",
+    "levels": [
+      70,
+      80
+    ],
+    "stages": [
+      "Inspect the offered refuge and work",
+      "help set up a modest room",
+      "return to a window with useful light"
+    ],
+    "source_activity": "Help establish the supported refuge and useful work after immediate danger; keep it available on return.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S51",
+    "name": "The Unfinished Face",
+    "region": "R08",
+    "giver": "NPC024",
+    "prerequisite": null,
+    "levels": [
+      70,
+      74
+    ],
+    "stages": [
+      "Find an accessible family reference for an unfinished carving",
+      "compare two remembered details",
+      "let the maker choose the final face"
+    ],
+    "source_activity": "Retrieve an ordinary family reference through an accessible local outing; avoid a compulsory divine artifact.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S52",
+    "name": "The Carving That Stays",
+    "region": "R08",
+    "giver": "NPC024",
+    "prerequisite": "S51",
+    "levels": [
+      74,
+      80
+    ],
+    "stages": [
+      "Help place the finished sculpture with permission",
+      "hear a family's response",
+      "leave the object as remembrance rather than a combat buff"
+    ],
+    "source_activity": "Help place the finished sculpture and show changed reactions, without making it a combat buff.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S53",
+    "name": "The Last Shared Meal",
+    "region": "R09",
+    "giver": "NPC026",
+    "prerequisite": null,
+    "levels": [
+      71,
+      75
+    ],
+    "stages": [
+      "After evacuation, assess a safe return route",
+      "recover one named ordinary possession",
+      "bring it to the living family"
+    ],
+    "source_activity": "Recover an ordinary possession or account after the ash-country rescue; never farm bodies as grief currency.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S54",
+    "name": "A Place for the Living",
+    "region": "R09",
+    "giver": "NPC026",
+    "prerequisite": "S53",
+    "levels": [
+      79,
+      84
+    ],
+    "stages": [
+      "Prepare a peaceful gathering",
+      "hear Mazka choose a continuing duty",
+      "keep the dead from becoming a reward currency"
+    ],
+    "source_activity": "Keep Mazka's gathering peaceful and let her choose a continuing duty.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S55",
+    "name": "The Wrong Side of the Glass",
+    "region": "R04",
+    "giver": "NPC015",
+    "prerequisite": null,
+    "levels": [
+      45,
+      56
+    ],
+    "stages": [
+      "Observe gestures across a glass enclosure",
+      "compare what each person can see",
+      "resolve the comic misunderstanding without magic"
+    ],
+    "source_activity": "Use readable gestures and environmental observation; retain the comic misunderstanding.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S56",
+    "name": "The Empty Throne",
+    "region": "R06",
+    "giver": "NPC020",
+    "prerequisite": null,
+    "levels": [
+      60,
+      70
+    ],
+    "stages": [
+      "Inspect a claimant's rooms and ordinary ancestry document",
+      "clear the specific hostile occupants",
+      "show why a paper does not grant a throne"
+    ],
+    "source_activity": "Expand the claimant's rooms into explorable ruin space with a bounded hostile-occupant encounter and recoverable family document.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S57",
+    "name": "The Hoard Below",
+    "region": "R08",
+    "giver": "NPC024",
+    "prerequisite": null,
+    "levels": [
+      70,
+      78
+    ],
+    "stages": [
+      "Reconnoiter the independent Orvath's approach",
+      "confront it or withdraw until ready",
+      "recover treasure with a safe return"
+    ],
+    "source_activity": "Expand as D09: reconnaissance, dangerous approach, dragon confrontation, treasure, and a usable return. Keep it optional.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S58",
+    "name": "The Mantle That Got Away",
+    "region": "R10",
+    "giver": "NPC022",
+    "prerequisite": null,
+    "levels": [
+      74,
+      79
+    ],
+    "stages": [
+      "Trace the lost mantle along normal terraces",
+      "recover it from a reachable service ledge",
+      "let the owner keep a little embarrassment"
+    ],
+    "source_activity": "Recover it through ordinary terrace routes; humor and a view are sufficient reward.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S59",
+    "name": "The Long Way Home",
+    "region": "R01",
+    "giver": "NPC001",
+    "prerequisite": null,
+    "levels": [
+      79,
+      80
+    ],
+    "stages": [
+      "Travel the improved return route",
+      "recognize the places changed by earlier work",
+      "let familiar people name specific deeds"
+    ],
+    "source_activity": "Keep the reopened route recognizably improved; let return dialogue acknowledge specific deeds.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S60",
+    "name": "The Morning We Still Have",
+    "region": "R03",
+    "giver": "NPC014",
+    "prerequisite": null,
+    "levels": [
+      79,
+      80
+    ],
+    "stages": [
+      "Choose a quiet breakfast before sustained operations",
+      "speak about one ordinary future",
+      "leave without inventing a deadline"
+    ],
+    "source_activity": "Keep this calm optional interval before sustained final operations; avoid a ticking deadline during breakfast.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S61",
+    "name": "The Last Worker's Mark",
+    "region": "R06",
+    "giver": "NPC018",
+    "prerequisite": null,
+    "levels": [
+      80,
+      84
+    ],
+    "stages": [
+      "Inspect an earlier repair worksite",
+      "compare a worker's mark with the recovered record",
+      "add accurate credit to the active crew log"
+    ],
+    "source_activity": "Inspect a reachable earlier worksite and compare its marks with the crew's record; keep historical credit concrete.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S62",
+    "name": "Room for One More",
+    "region": "R03",
+    "giver": "NPC004",
+    "prerequisite": null,
+    "levels": [
+      80,
+      84
+    ],
+    "stages": [
+      "Inspect available refuge rooms",
+      "move useful stores with residents' permission",
+      "make space without compulsory displacement"
+    ],
+    "source_activity": "Help arrange refuge space and move useful stores before the sustained crisis; no compulsory displacement of residents.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S63",
+    "name": "The Test Nobody Watched",
+    "region": "R06",
+    "giver": "NPC018",
+    "prerequisite": null,
+    "levels": [
+      80,
+      84
+    ],
+    "stages": [
+      "Join a bounded safe rehearsal",
+      "record the overlooked crew's successful result",
+      "keep essential combat instructions on the main path"
+    ],
+    "source_activity": "Participate in a bounded safe rehearsal and record the overlooked crew's result; no essential combat unlock is optional.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S64",
+    "name": "What the Ice Kept",
+    "region": "R08",
+    "giver": "NPC024",
+    "prerequisite": null,
+    "levels": [
+      84,
+      89
+    ],
+    "stages": [
+      "Approach the damaged ice shelter",
+      "deal with local wildlife if needed",
+      "return an ordinary object and compare community memories"
+    ],
+    "source_activity": "Make the shelter approach a short exploration outing with local wildlife danger where sensible; keep its object ordinary.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S65",
+    "name": "The Hunter Who Came Back",
+    "region": "R08",
+    "giver": "NPC024",
+    "prerequisite": null,
+    "levels": [
+      84,
+      89
+    ],
+    "stages": [
+      "Help an injured hunter choose a continuing role",
+      "set supported observation markers",
+      "show their contribution without a miraculous cure"
+    ],
+    "source_activity": "Help set observation markers or prepare a useful support role chosen by the injured hunter.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S66",
+    "name": "A Parcel for the West",
+    "region": "R08",
+    "giver": "NPC001",
+    "prerequisite": null,
+    "levels": [
+      84,
+      89
+    ],
+    "stages": [
+      "Carry a modest parcel during a safe western travel window",
+      "meet its living recipient",
+      "finish the personal purpose without a new crisis"
+    ],
+    "source_activity": "Combine Bartle's delivery with an existing safe travel window; preserve its small personal purpose.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S67",
+    "name": "The Ash That Settled",
+    "region": "R09",
+    "giver": "NPC026",
+    "prerequisite": null,
+    "levels": [
+      89,
+      94
+    ],
+    "stages": [
+      "After the ash evacuation, assess a reachable area",
+      "retrieve the named possession",
+      "return to a resident making a new home"
+    ],
+    "source_activity": "Retrieve the named possession from an assessed accessible area after evacuation; no second urgent rescue loop.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S68",
+    "name": "The Chief's Other Promise",
+    "region": "R09",
+    "giver": "NPC032",
+    "prerequisite": null,
+    "levels": [
+      89,
+      94
+    ],
+    "stages": [
+      "Check the refuge reserve and signed allocation",
+      "confront the discrepancy with the quartermaster",
+      "enforce the chief's concrete supply promise"
+    ],
+    "source_activity": "Verify stores and the quartermaster's commitment through a practical allocation task, without remaking the entire orc government.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S69",
+    "name": "Two Names on One Letter",
+    "region": "R05",
+    "giver": "NPC033",
+    "prerequisite": null,
+    "levels": [
+      89,
+      94
+    ],
+    "stages": [
+      "Compare two family accounts across ancestry",
+      "ask permission to preserve both",
+      "place both names on the letter record"
+    ],
+    "source_activity": "Compare both family accounts and place them with permission; ancestry does not dictate allegiance.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S70",
+    "name": "The Ledger Is Full",
+    "region": "R11",
+    "giver": "NPC008",
+    "prerequisite": null,
+    "levels": [
+      94,
+      97
+    ],
+    "stages": [
+      "Compare dispatch lists with arriving crews",
+      "resolve a real missing cart report",
+      "close the ledger only after arrival"
+    ],
+    "source_activity": "Help check arriving crews against the dispatch before the operation; the work answers the old stalled convoy.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S71",
+    "name": "The First Seat",
+    "region": "R11",
+    "giver": "NPC004",
+    "prerequisite": null,
+    "levels": [
+      94,
+      97
+    ],
+    "stages": [
+      "Arrange a place for an excluded town delegate",
+      "confirm they can authorize their own commitment",
+      "give the seat actual work"
+    ],
+    "source_activity": "Arrange a practical place and authorized voice for the excluded town before the final crisis.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S72",
+    "name": "The Window Facing Home",
+    "region": "R10",
+    "giver": "NPC022",
+    "prerequisite": null,
+    "levels": [
+      94,
+      97
+    ],
+    "stages": [
+      "Settle a personal contact outside house protection",
+      "arrange a continuing address",
+      "help establish her independent room"
+    ],
+    "source_activity": "Finish Hesta's contact or obligation during preparation; do not interrupt the escaped god to deliver correspondence.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S73",
+    "name": "A Light Left for Us",
+    "region": "R01",
+    "giver": "NPC007",
+    "prerequisite": null,
+    "levels": [
+      100,
+      100
+    ],
+    "stages": [
+      "Return after victory",
+      "light the actual maintained lamp",
+      "remember the people who survived and those already established as lost"
+    ],
+    "source_activity": "Keep the return and remembrance after victory; reflect actual survivors rather than inventing a forced death.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S74",
+    "name": "The First Ordinary Job",
+    "region": "R01",
+    "giver": "NPC001",
+    "prerequisite": null,
+    "levels": [
+      100,
+      100
+    ],
+    "stages": [
+      "Take an ordinary postwar protection contract",
+      "hunt a real local threat",
+      "return to normal payment and conversation"
+    ],
+    "source_activity": "Offer a modest postwar hunt or protection contract, making room for normal adventuring after the finale.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S75",
+    "name": "Water Past the Landing",
+    "region": "R03",
+    "giver": "NPC010",
+    "prerequisite": null,
+    "levels": [
+      100,
+      100
+    ],
+    "stages": [
+      "Revisit the repaired landing",
+      "help with ordinary equipment work",
+      "see safe circulation and changed fish coexisting"
+    ],
+    "source_activity": "Revisit Hal's landing and help with ordinary work; safer circulation and permanently changed ecology coexist.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S76",
+    "name": "Marks on the Pasture Road",
+    "region": "R01",
+    "giver": "NPC004",
+    "prerequisite": null,
+    "levels": [
+      8,
+      12
+    ],
+    "stages": [
+      "Follow the herder's tracks",
+      "defeat the dangerous pack off the supply path",
+      "recover the marked sack and see the path used"
+    ],
+    "source_activity": "Around 8–12, a herder shows repeated attacks on a short supply path. Follow tracks, clear the dangerous pack from that stretch, and retrieve a marked supply sack from its den. Finish with the herder using the path again. The job pays straightforward money and useful supplies. The garden scavenger from S11 remains a separate, nonlethal problem.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S77",
+    "name": "What Never Reached the Forge",
+    "region": "R01",
+    "giver": "NPC003",
+    "prerequisite": null,
+    "levels": [
+      10,
+      17
+    ],
+    "stages": [
+      "Find the abandoned delivery cart",
+      "fight the specific theft camp",
+      "return the identifiable load and quarry route record"
+    ],
+    "source_activity": "Around 10–17, Ketta's paid material delivery has disappeared. An abandoned cart leads to a small theft camp; recover its identifiable load and a route record. The record points toward old Lantern Quarry, but the local recovery has its own payment and ending. Players who discover the quarry first can bring the evidence back without repeating the theft camp.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S78",
+    "name": "The Quarry Has an Answer",
+    "region": "R02",
+    "giver": "NPC003",
+    "prerequisite": null,
+    "levels": [
+      14,
+      20
+    ],
+    "stages": [
+      "Enter Lantern Quarry",
+      "overcome its dangerous occupants and Mauler",
+      "return a work crate and personal marker with an honest reuse assessment"
+    ],
+    "source_activity": "Around 14–20, a former worker can identify why Lantern Quarry was abandoned. Enter D01, overcome its dangerous inhabitants, and recover a reachable work crate and personal marker. The claimant gets an honest assessment of whether reuse is sensible. This expands the excavation history introduced by S27 without creating another missing crew.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S79",
+    "name": "Noise Beyond the Warning Stones",
+    "region": "R02",
+    "giver": "NPC003",
+    "prerequisite": null,
+    "levels": [
+      17,
+      24
+    ],
+    "stages": [
+      "Observe the heavy animal's territory from safety",
+      "choose when ready to take the Tervuun hunt",
+      "report that individual threat removed"
+    ],
+    "source_activity": "Around 17–24, scouts report a heavy animal off the rescue approach. Establish its range from safe observations, then choose whether to take the optional W01 bounty once ready. Completing it removes that individual's threat and earns a trophy or equipment opportunity. It neither replaces the Vharok nor unlocks the waystation rescue.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S80",
+    "name": "A Debt Beneath the Ford",
+    "region": "R02",
+    "giver": "NPC001",
+    "prerequisite": null,
+    "levels": [
+      32,
+      40
+    ],
+    "stages": [
+      "Trace identified lawful cargo to the Underford Cistern",
+      "confront the smugglers",
+      "return goods with evidence of ownership"
+    ],
+    "source_activity": "Around 32–40, a dockworker recognizes lawful cargo moving through an abandoned cistern. Follow the route into D03, confront the smugglers, and return identifiable goods with evidence of ownership. The crew has its own profit motive; it is not a second secret Ashkarath faction or proof Iven controlled the whole region. Arrival in the city is not conditional on completion.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region.",
+    "detail_reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "S81",
+    "name": "The Ground Still Hisses",
+    "region": "R03",
+    "giver": "NPC014",
+    "prerequisite": null,
+    "levels": [
+      42,
+      45
+    ],
+    "stages": [
+      "Wait until the outlet is working",
+      "explore Steamcut's optional lower cavity",
+      "defeat Zhesvara and mark a safe work boundary"
+    ],
+    "source_activity": "After the basin intervention, around 40–45, Maren and the workers identify a lower cavity still unsafe to approach. Explore D04's optional depth, defeat its larger inhabitant, and document a safe boundary for later work. The earlier outlet remains repaired. This is a new local hazard assessment, not the same town repeatedly being transformed and cured.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S82",
+    "name": "Cages Below the Pier",
+    "region": "R04",
+    "giver": "NPC015",
+    "prerequisite": null,
+    "levels": [
+      46,
+      51
+    ],
+    "stages": [
+      "Reach the optional cargo gallery",
+      "confront a specific poaching crew",
+      "return the working animals with the keeper's help"
+    ],
+    "source_activity": "Around 46–51, a waterside keeper reports captured working animals concealed along an old cargo route. Reach the optional gallery beside D05, confront a specific poaching crew, and release or return the animals with the keeper's help. The people responsible can be mixed; neither surface humans nor fish-folk become universally villainous. Main junction repairs do not wait for the animal rescue.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S83",
+    "name": "The Tangle That Walked",
+    "region": "R05",
+    "giver": "NPC017",
+    "prerequisite": null,
+    "levels": [
+      53,
+      58
+    ],
+    "stages": [
+      "Clear the occupied observation approach",
+      "inspect its abandoned instrument court",
+      "return the field record and leave a usable route"
+    ],
+    "source_activity": "Around 53–58, caretakers find their old inspection route occupied by aggressively territorial growth-dwelling creatures. D06 lets you clear a bounded passage and trace which abandoned observation room it served. Recover an ordinary field record and leave a usable route. The tree is not secretly evil, and defeating a creature does not undo its biology.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S84",
+    "name": "A Watch Without Lanterns",
+    "region": "R05",
+    "giver": "NPC017",
+    "prerequisite": null,
+    "levels": [
+      56,
+      60
+    ],
+    "stages": [
+      "Inspect the watch approaches",
+      "defend the occupied shelter during known wildlife movement",
+      "finish the shift with the route still safe"
+    ],
+    "source_activity": "Around 56–60, join an outer-settlement watch during a predictable wildlife movement. Inspect approaches, fight the animals threatening the occupied shelter, and help the watch complete its shift. A route stays usable afterward. This is an optional local defense, with a clear beginning and finish rather than an infinitely failing settlement.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S85",
+    "name": "Wages at the Gate",
+    "region": "R03",
+    "giver": "NPC002",
+    "prerequisite": null,
+    "levels": [
+      61,
+      65
+    ],
+    "stages": [
+      "Verify extortion of lawful workers",
+      "protect their chosen route",
+      "optionally recover marked wages from the armed camp"
+    ],
+    "source_activity": "Around 61–65, workers returning from a lawful job are being extorted by an armed gang. Verify the claim, protect the group through the contested stretch, and recover stolen pay from the camp if pursuing the longer option. It is a bounded protection job; the group contributes and can reach safety without walking at an artificially slow escort pace.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S86",
+    "name": "A Little Light Lost",
+    "region": "R06",
+    "giver": "NPC018",
+    "prerequisite": null,
+    "levels": [
+      62,
+      66
+    ],
+    "stages": [
+      "Find the stranded functioning Little Sentinel",
+      "clear hostile scavengers",
+      "protect its reconnection and return it to Mother's network"
+    ],
+    "source_activity": "Around 62–66, Tilli identifies a stranded functioning Little Sentinel in a side chamber. Reach it through hostile scavengers, protect its effort to reconnect with the safe route, and report its return. It remains part of Mother's network, not an automatically awarded pet. The core restoration has independent access and evidence.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S87",
+    "name": "The Passage No One Owns",
+    "region": "R07",
+    "giver": "NPC028",
+    "prerequisite": null,
+    "levels": [
+      66,
+      70
+    ],
+    "stages": [
+      "Confront the specific passage gang",
+      "recover seized work equipment",
+      "open a limited usable exit without assigning collective guilt"
+    ],
+    "source_activity": "Around 66–70, a particular armed gang is charging passage through a contested lower work route. Defeat its enforcers, recover the crew's seized equipment, and make a limited exit usable. Snig can comment if already met, but is not a prerequisite or an entire people's designated informant. D08's main expedition and this branch have separately legible objectives.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S88",
+    "name": "What Woke in the Ore",
+    "region": "R07",
+    "giver": "NPC008",
+    "prerequisite": null,
+    "levels": [
+      69,
+      74
+    ],
+    "stages": [
+      "Observe the deep animal beyond the current boundary",
+      "establish the Druvoth warning point",
+      "return later for the optional hunt"
+    ],
+    "source_activity": "Around 69–74 or on a later return, workers describe a deep animal beyond their current safe boundary. The first outing establishes the W07 warning and an accessible observation point. The later optional hunt rewards growing strength. Nobody has to defeat an over-level creature merely to return engineering records.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S89",
+    "name": "Tracks Across the Snow",
+    "region": "R08",
+    "giver": "NPC024",
+    "prerequisite": null,
+    "levels": [
+      70,
+      74
+    ],
+    "stages": [
+      "Recover the missing cargo cache",
+      "fight lesser territorial predators",
+      "mark the optional Vaelkir territory for a later hunt"
+    ],
+    "source_activity": "Around 70–74, Vesk's community wants an outer delivery route made usable while the fragment moves elsewhere. Find a missing cargo cache, fight territorial lesser predators, and identify the optional W08 threat. The people who use the route acknowledge the result. It gives the west independent adventure without claiming the dragon's soul is in every animal.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S90",
+    "name": "Ash Before the Banner",
+    "region": "R09",
+    "giver": "NPC026",
+    "prerequisite": null,
+    "levels": [
+      71,
+      75
+    ],
+    "stages": [
+      "Hear residents identify seized stores",
+      "fight the marauder camp",
+      "return supplies to residents organizing their own defense"
+    ],
+    "source_activity": "Around 71–75, a marauder band is taking stores from a small refuge outside the main evacuation. Residents identify the seized supplies and the leader's camp. Fight the band, recover the stores, and leave residents organizing their own defense. Their authority matters; the objective is the specific predatory band, not every orc warrior.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S91",
+    "name": "Beneath the Cloud Road",
+    "region": "R10",
+    "giver": "NPC022",
+    "prerequisite": null,
+    "levels": [
+      75,
+      79
+    ],
+    "stages": [
+      "Assess Stormward Galleries",
+      "clear gallery predators",
+      "return an optional record facsimile and practical route assessment"
+    ],
+    "source_activity": "Around 75–79, a terrace maintenance crew needs the abandoned Stormward Galleries assessed. D10 provides predators, route hazards, and a useful old observation niche. Return a record facsimile and an assessment of the route. Hesta's decisive evidence and essential custody settlement stay on the main path.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S92",
+    "name": "The Unfinished Swarm",
+    "region": "R06",
+    "giver": "NPC018",
+    "prerequisite": null,
+    "levels": [
+      80,
+      84
+    ],
+    "stages": [
+      "Reach the optional Children's Forge wing",
+      "protect workers and useful units",
+      "assign marked salvage to a concrete support task"
+    ],
+    "source_activity": "Around 80–84, the restoration crew locates compatible salvage in an optional part of D11. Protect workers and useful units from the area's actual threats, recover the marked salvage, and let Tilli assign it to a concrete support task. It improves an optional support detail or reward; it does not decide whether Mother or the ending exists.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  },
+  {
+    "id": "S93",
+    "name": "The Trail Behind the Army",
+    "region": "R11",
+    "giver": "NPC032",
+    "prerequisite": null,
+    "levels": [
+      94,
+      97
+    ],
+    "stages": [
+      "Before commitment, inspect the secondary supply trail",
+      "clear raiders and recover extra relief goods",
+      "send reserves to a named refuge"
+    ],
+    "source_activity": "Before the final sustained operation, around 94–97, local defenders report raiders using a secondary supply trail. Clear their camp and recover additional relief goods. The main dispatch already has a viable protected route; this branch improves a named refuge's reserve. If left unfinished when the battle begins, resolve it later as ordinary postwar relief rather than forcing a detour during Ashkarath's escape.",
+    "urgency": "Safe pause outside the current main rescue/battle",
+    "skill_gate": null,
+    "repeat": "Once per character; related local work may repeat as another incident",
+    "reward": {
+      "class_xp": "0.18 of one level at completion level",
+      "silver": "15 + 2*completion level",
+      "materials": "Three units of the current local common material; meaningful personal keepsake where explicitly stated",
+      "class_xp_formula": "round((180 + 35*L + 4*L*L) * 0.18), L = current overall level, no grant past cap"
+    },
+    "failure": "No timer failure; retry local action without losing earlier evidence.",
+    "persistence": "Later visits acknowledge the recorded result; no automatic failure when leaving a region."
+  }
+]

@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "USE_M_COOKING_01",
+    "item": "M_COOKING_01",
+    "effect": {
+      "max_health_percent": 5.5
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_COOKING_02",
+    "item": "M_COOKING_02",
+    "effect": {
+      "max_health_percent": 6.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_COOKING_03",
+    "item": "M_COOKING_03",
+    "effect": {
+      "max_health_percent": 6.5
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_COOKING_04",
+    "item": "M_COOKING_04",
+    "effect": {
+      "max_health_percent": 7.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_COOKING_05",
+    "item": "M_COOKING_05",
+    "effect": {
+      "max_health_percent": 7.5
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_COOKING_06",
+    "item": "M_COOKING_06",
+    "effect": {
+      "max_health_percent": 8.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_COOKING_07",
+    "item": "M_COOKING_07",
+    "effect": {
+      "max_health_percent": 8.5
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_COOKING_08",
+    "item": "M_COOKING_08",
+    "effect": {
+      "max_health_percent": 9.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_COOKING_09",
+    "item": "M_COOKING_09",
+    "effect": {
+      "max_health_percent": 9.5
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_COOKING_10",
+    "item": "M_COOKING_10",
+    "effect": {
+      "max_health_percent": 10.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_ALCHEMY_01",
+    "item": "M_ALCHEMY_01",
+    "effect": {
+      "instant_restore_max_health_percent": 21
+    },
+    "duration_seconds": 0,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_ALCHEMY_02",
+    "item": "M_ALCHEMY_02",
+    "effect": {
+      "instant_restore_max_health_percent": 22
+    },
+    "duration_seconds": 0,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_ALCHEMY_03",
+    "item": "M_ALCHEMY_03",
+    "effect": {
+      "instant_restore_max_health_percent": 23
+    },
+    "duration_seconds": 0,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_ALCHEMY_04",
+    "item": "M_ALCHEMY_04",
+    "effect": {
+      "instant_restore_max_health_percent": 24
+    },
+    "duration_seconds": 0,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_ALCHEMY_05",
+    "item": "M_ALCHEMY_05",
+    "effect": {
+      "instant_restore_max_health_percent": 25
+    },
+    "duration_seconds": 0,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_ALCHEMY_06",
+    "item": "M_ALCHEMY_06",
+    "effect": {
+      "instant_restore_max_health_percent": 26
+    },
+    "duration_seconds": 0,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_ALCHEMY_07",
+    "item": "M_ALCHEMY_07",
+    "effect": {
+      "instant_restore_max_health_percent": 27
+    },
+    "duration_seconds": 0,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_ALCHEMY_08",
+    "item": "M_ALCHEMY_08",
+    "effect": {
+      "instant_restore_max_health_percent": 28
+    },
+    "duration_seconds": 0,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_ALCHEMY_09",
+    "item": "M_ALCHEMY_09",
+    "effect": {
+      "instant_restore_max_health_percent": 29
+    },
+    "duration_seconds": 0,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_M_ALCHEMY_10",
+    "item": "M_ALCHEMY_10",
+    "effect": {
+      "instant_restore_max_health_percent": 30
+    },
+    "duration_seconds": 0,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_01_TRAIL_MEAL",
+    "item": "MAT_01_TRAIL_MEAL",
+    "effect": {
+      "out_of_combat_movement_speed_percent": 3.2
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_01_GARDEN_MEAL",
+    "item": "MAT_01_GARDEN_MEAL",
+    "effect": {
+      "incoming_healing_percent": 3.2
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_01_FEAST",
+    "item": "MAT_01_FEAST",
+    "effect": {
+      "max_health_percent": 5.5
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_01_WARD_BREW",
+    "item": "MAT_01_WARD_BREW",
+    "effect": {
+      "incoming_elemental_damage_reduction_percent": 3.2
+    },
+    "duration_seconds": 180,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_01_RECOVERY_BREW",
+    "item": "MAT_01_RECOVERY_BREW",
+    "effect": {
+      "restore_max_health_percent_over_6_seconds": 31
+    },
+    "duration_seconds": 6,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_02_TRAIL_MEAL",
+    "item": "MAT_02_TRAIL_MEAL",
+    "effect": {
+      "out_of_combat_movement_speed_percent": 3.4
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_02_GARDEN_MEAL",
+    "item": "MAT_02_GARDEN_MEAL",
+    "effect": {
+      "incoming_healing_percent": 3.4
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_02_FEAST",
+    "item": "MAT_02_FEAST",
+    "effect": {
+      "max_health_percent": 6.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_02_WARD_BREW",
+    "item": "MAT_02_WARD_BREW",
+    "effect": {
+      "incoming_elemental_damage_reduction_percent": 3.4
+    },
+    "duration_seconds": 180,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_02_RECOVERY_BREW",
+    "item": "MAT_02_RECOVERY_BREW",
+    "effect": {
+      "restore_max_health_percent_over_6_seconds": 32
+    },
+    "duration_seconds": 6,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_03_TRAIL_MEAL",
+    "item": "MAT_03_TRAIL_MEAL",
+    "effect": {
+      "out_of_combat_movement_speed_percent": 3.6
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_03_GARDEN_MEAL",
+    "item": "MAT_03_GARDEN_MEAL",
+    "effect": {
+      "incoming_healing_percent": 3.6
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_03_FEAST",
+    "item": "MAT_03_FEAST",
+    "effect": {
+      "max_health_percent": 6.5
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_03_WARD_BREW",
+    "item": "MAT_03_WARD_BREW",
+    "effect": {
+      "incoming_elemental_damage_reduction_percent": 3.6
+    },
+    "duration_seconds": 180,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_03_RECOVERY_BREW",
+    "item": "MAT_03_RECOVERY_BREW",
+    "effect": {
+      "restore_max_health_percent_over_6_seconds": 33
+    },
+    "duration_seconds": 6,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_04_TRAIL_MEAL",
+    "item": "MAT_04_TRAIL_MEAL",
+    "effect": {
+      "out_of_combat_movement_speed_percent": 3.8
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_04_GARDEN_MEAL",
+    "item": "MAT_04_GARDEN_MEAL",
+    "effect": {
+      "incoming_healing_percent": 3.8
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_04_FEAST",
+    "item": "MAT_04_FEAST",
+    "effect": {
+      "max_health_percent": 7.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_04_WARD_BREW",
+    "item": "MAT_04_WARD_BREW",
+    "effect": {
+      "incoming_elemental_damage_reduction_percent": 3.8
+    },
+    "duration_seconds": 180,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_04_RECOVERY_BREW",
+    "item": "MAT_04_RECOVERY_BREW",
+    "effect": {
+      "restore_max_health_percent_over_6_seconds": 34
+    },
+    "duration_seconds": 6,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_05_TRAIL_MEAL",
+    "item": "MAT_05_TRAIL_MEAL",
+    "effect": {
+      "out_of_combat_movement_speed_percent": 4.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_05_GARDEN_MEAL",
+    "item": "MAT_05_GARDEN_MEAL",
+    "effect": {
+      "incoming_healing_percent": 4.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_05_FEAST",
+    "item": "MAT_05_FEAST",
+    "effect": {
+      "max_health_percent": 7.5
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_05_WARD_BREW",
+    "item": "MAT_05_WARD_BREW",
+    "effect": {
+      "incoming_elemental_damage_reduction_percent": 4.0
+    },
+    "duration_seconds": 180,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_05_RECOVERY_BREW",
+    "item": "MAT_05_RECOVERY_BREW",
+    "effect": {
+      "restore_max_health_percent_over_6_seconds": 35
+    },
+    "duration_seconds": 6,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_06_TRAIL_MEAL",
+    "item": "MAT_06_TRAIL_MEAL",
+    "effect": {
+      "out_of_combat_movement_speed_percent": 4.2
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_06_GARDEN_MEAL",
+    "item": "MAT_06_GARDEN_MEAL",
+    "effect": {
+      "incoming_healing_percent": 4.2
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_06_FEAST",
+    "item": "MAT_06_FEAST",
+    "effect": {
+      "max_health_percent": 8.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_06_WARD_BREW",
+    "item": "MAT_06_WARD_BREW",
+    "effect": {
+      "incoming_elemental_damage_reduction_percent": 4.2
+    },
+    "duration_seconds": 180,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_06_RECOVERY_BREW",
+    "item": "MAT_06_RECOVERY_BREW",
+    "effect": {
+      "restore_max_health_percent_over_6_seconds": 36
+    },
+    "duration_seconds": 6,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_07_TRAIL_MEAL",
+    "item": "MAT_07_TRAIL_MEAL",
+    "effect": {
+      "out_of_combat_movement_speed_percent": 4.4
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_07_GARDEN_MEAL",
+    "item": "MAT_07_GARDEN_MEAL",
+    "effect": {
+      "incoming_healing_percent": 4.4
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_07_FEAST",
+    "item": "MAT_07_FEAST",
+    "effect": {
+      "max_health_percent": 8.5
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_07_WARD_BREW",
+    "item": "MAT_07_WARD_BREW",
+    "effect": {
+      "incoming_elemental_damage_reduction_percent": 4.4
+    },
+    "duration_seconds": 180,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_07_RECOVERY_BREW",
+    "item": "MAT_07_RECOVERY_BREW",
+    "effect": {
+      "restore_max_health_percent_over_6_seconds": 37
+    },
+    "duration_seconds": 6,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_08_TRAIL_MEAL",
+    "item": "MAT_08_TRAIL_MEAL",
+    "effect": {
+      "out_of_combat_movement_speed_percent": 4.6
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_08_GARDEN_MEAL",
+    "item": "MAT_08_GARDEN_MEAL",
+    "effect": {
+      "incoming_healing_percent": 4.6
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_08_FEAST",
+    "item": "MAT_08_FEAST",
+    "effect": {
+      "max_health_percent": 9.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_08_WARD_BREW",
+    "item": "MAT_08_WARD_BREW",
+    "effect": {
+      "incoming_elemental_damage_reduction_percent": 4.6
+    },
+    "duration_seconds": 180,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_08_RECOVERY_BREW",
+    "item": "MAT_08_RECOVERY_BREW",
+    "effect": {
+      "restore_max_health_percent_over_6_seconds": 38
+    },
+    "duration_seconds": 6,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_09_TRAIL_MEAL",
+    "item": "MAT_09_TRAIL_MEAL",
+    "effect": {
+      "out_of_combat_movement_speed_percent": 4.8
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_09_GARDEN_MEAL",
+    "item": "MAT_09_GARDEN_MEAL",
+    "effect": {
+      "incoming_healing_percent": 4.8
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_09_FEAST",
+    "item": "MAT_09_FEAST",
+    "effect": {
+      "max_health_percent": 9.5
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_09_WARD_BREW",
+    "item": "MAT_09_WARD_BREW",
+    "effect": {
+      "incoming_elemental_damage_reduction_percent": 4.8
+    },
+    "duration_seconds": 180,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_09_RECOVERY_BREW",
+    "item": "MAT_09_RECOVERY_BREW",
+    "effect": {
+      "restore_max_health_percent_over_6_seconds": 39
+    },
+    "duration_seconds": 6,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_10_TRAIL_MEAL",
+    "item": "MAT_10_TRAIL_MEAL",
+    "effect": {
+      "out_of_combat_movement_speed_percent": 5.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_10_GARDEN_MEAL",
+    "item": "MAT_10_GARDEN_MEAL",
+    "effect": {
+      "incoming_healing_percent": 5.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_10_FEAST",
+    "item": "MAT_10_FEAST",
+    "effect": {
+      "max_health_percent": 10.0
+    },
+    "duration_seconds": 1200,
+    "shared_cooldown_seconds": 0,
+    "stack_group": "meal",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 3,
+    "combat_use": false,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_10_WARD_BREW",
+    "item": "MAT_10_WARD_BREW",
+    "effect": {
+      "incoming_elemental_damage_reduction_percent": 5.0
+    },
+    "duration_seconds": 180,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "USE_MAT_10_RECOVERY_BREW",
+    "item": "MAT_10_RECOVERY_BREW",
+    "effect": {
+      "restore_max_health_percent_over_6_seconds": 40
+    },
+    "duration_seconds": 6,
+    "shared_cooldown_seconds": 60,
+    "stack_group": "potion",
+    "refresh": "Replace the same slot after confirmation; never add two meal maxima or concurrent potion effects.",
+    "death": "Clear active effect; retain original cooldown deadline.",
+    "use_time_seconds": 0,
+    "combat_use": true,
+    "receipt": "Consume one item once at accepted use; interrupted meal before commit consumes nothing.",
+    "revision": "2026-10-18-consolidated-v1"
+  }
+]

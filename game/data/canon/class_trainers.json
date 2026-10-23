@@ -1,0 +1,72 @@
+[
+  {
+    "id": "TRAINER01",
+    "actor": "NPC151",
+    "class_name": "Warrior",
+    "location": "R03",
+    "fee_gold": "20 + 2 * overall level",
+    "retains_level": true,
+    "refund": "all points",
+    "loan_weapon": true
+  },
+  {
+    "id": "TRAINER02",
+    "actor": "NPC152",
+    "class_name": "Ninja",
+    "location": "R03",
+    "fee_gold": "20 + 2 * overall level",
+    "retains_level": true,
+    "refund": "all points",
+    "loan_weapon": true
+  },
+  {
+    "id": "TRAINER03",
+    "actor": "NPC153",
+    "class_name": "Anima Weaver",
+    "location": "R03",
+    "fee_gold": "20 + 2 * overall level",
+    "retains_level": true,
+    "refund": "all points",
+    "loan_weapon": true
+  },
+  {
+    "id": "TRAINER04",
+    "actor": "NPC154",
+    "class_name": "Ranger",
+    "location": "R03",
+    "fee_gold": "20 + 2 * overall level",
+    "retains_level": true,
+    "refund": "all points",
+    "loan_weapon": true
+  },
+  {
+    "id": "TRAINER05",
+    "actor": "NPC155",
+    "class_name": "Warden",
+    "location": "R03",
+    "fee_gold": "20 + 2 * overall level",
+    "retains_level": true,
+    "refund": "all points",
+    "loan_weapon": true
+  },
+  {
+    "id": "TRAINER06",
+    "actor": "NPC156",
+    "class_name": "Wildcaller",
+    "location": "R03",
+    "fee_gold": "20 + 2 * overall level",
+    "retains_level": true,
+    "refund": "all points",
+    "loan_weapon": true
+  },
+  {
+    "id": "TRAINER07",
+    "actor": "NPC157",
+    "class_name": "Artificer",
+    "location": "R03",
+    "fee_gold": "20 + 2 * overall level",
+    "retains_level": true,
+    "refund": "all points",
+    "loan_weapon": true
+  }
+]

@@ -1,5 +1,5 @@
 {
- "note": "layout v2 blockout pass (Oct 14 2026). Placeholders only: real buildings replace blocks later. | Oct 14 pm: orcs moved to the middle table mountain (tepui 1) and the ash valley north of it (Tyler). | Oct 14 pm: Asgard citadel, Bifrost bridge, great wall and terrace houses (Tyler: bridge in, white stone + gold). | Oct 14 road walk: the Great Stair down from the dwarf gate, the orc war ramp (replaces the lift), Bifrost arch moved onto the bridge. | Oct 14: plank boardwalks where roads cross water. | Oct 14 evening: World Tree v3 (6,144 m) placed; elven door moved to its entrance. | Oct 14 late: World Tree pinned at its design height (snap false: the ground inside the trunk was lowered for the walk-in); 18 burned/ice props that sat outside the map edge mirrored back inside and set to snap always.",
+ "note": "layout v2 blockout pass (Oct 14 2026). Placeholders only: real buildings replace blocks later. | Oct 14 pm: orcs moved to the middle table mountain (tepui 1) and the ash valley north of it (Tyler). | Oct 14 pm: Asgard citadel, Bifrost bridge, great wall and terrace houses (Tyler: bridge in, white stone + gold). | Oct 14 road walk: the Great Stair down from the dwarf gate, the orc war ramp (replaces the lift), Bifrost arch moved onto the bridge. | Oct 14: plank boardwalks where roads cross water. | Oct 14 evening: World Tree v3 (6,144 m) placed; elven door moved to its entrance. | Oct 14 late: World Tree pinned at its design height (snap false: the ground inside the trunk was lowered for the walk-in); 18 burned/ice props that sat outside the map edge mirrored back inside and set to snap always. build-1-40 A3 (2026-10-20): the 4 'camp_human' placeholder blocks (3 collidable cones and the 'Human start camp' label at (-1496, 904)) were removed; the woodland homestead (scenes/homestead/homestead.tscn) stands there now. They are in the pre-build-1-40 backup.",
  "props": [
   {
    "model": "res://assets/props_night/ruins/ruin_tower_base.glb",
@@ -10196,86 +10196,6 @@
    "collide": true,
    "snap": true,
    "y_off": 0.75
-  },
-  {
-   "shape": "cone",
-   "pos": [
-    -1489.0,
-    -12.87,
-    904.07
-   ],
-   "size": [
-    2.6,
-    3.2,
-    2.6
-   ],
-   "colour": "#a08a62",
-   "yaw": 0.0,
-   "group": "camp_human",
-   "label": "",
-   "collide": true,
-   "snap": true,
-   "y_off": 1.5
-  },
-  {
-   "shape": "cone",
-   "pos": [
-    -1499.33,
-    -12.84,
-    910.16
-   ],
-   "size": [
-    2.6,
-    3.2,
-    2.6
-   ],
-   "colour": "#a08a62",
-   "yaw": 0.0,
-   "group": "camp_human",
-   "label": "",
-   "collide": true,
-   "snap": true,
-   "y_off": 1.5
-  },
-  {
-   "shape": "cone",
-   "pos": [
-    -1498.21,
-    -12.84,
-    897.36
-   ],
-   "size": [
-    2.6,
-    3.2,
-    2.6
-   ],
-   "colour": "#a08a62",
-   "yaw": 0.0,
-   "group": "camp_human",
-   "label": "",
-   "collide": true,
-   "snap": true,
-   "y_off": 1.5
-  },
-  {
-   "shape": "cyl",
-   "pos": [
-    -1496,
-    -14.15,
-    904
-   ],
-   "size": [
-    0.9,
-    0.5,
-    0.9
-   ],
-   "colour": "#5a4a3a",
-   "yaw": 0.0,
-   "group": "camp_human",
-   "label": "Human start camp",
-   "collide": false,
-   "snap": true,
-   "y_off": 0.2
   },
   {
    "shape": "cone",

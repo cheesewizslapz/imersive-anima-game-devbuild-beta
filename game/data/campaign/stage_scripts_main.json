@@ -1,0 +1,2897 @@
+{
+ "schema": "anima.stage_scripts/1",
+ "file_role": "main",
+ "revision": "2026-10-19-build-1-40-v1",
+ "canon_revision": "2026-10-18-consolidated-v1",
+ "note": "PROVISIONAL typed layer for MQ01-MQ08 and QRIDE01. text is canon verbatim; numbers are canon budgets. MQ01-MQ02 follow opening_build_beats exactly. MQ03+ objective types, targets, sites and the per-stage XP split are ours (provisional=true where chosen by us). See STAGE-SCHEMA.md.",
+ "canon_budgets": {
+  "MQ01": {
+   "class_xp": 774,
+   "copper": 12000
+  },
+  "MQ02": {
+   "class_xp": 2044,
+   "copper": 16000
+  },
+  "MQ03": {
+   "class_xp": 6038,
+   "copper": 21600
+  },
+  "MQ04": {
+   "class_xp": 11357,
+   "copper": 27200
+  },
+  "MQ05": {
+   "class_xp": 18459,
+   "copper": 32800
+  },
+  "MQ06": {
+   "class_xp": 27346,
+   "copper": 38400
+  },
+  "MQ07": {
+   "class_xp": 9695,
+   "copper": 40000
+  },
+  "MQ08": {
+   "class_xp": 28320,
+   "copper": 44000
+  },
+  "QRIDE01": {
+   "class_xp": 0,
+   "copper": 0
+  }
+ },
+ "provisional_ids": {
+  "ENC_MQ03_01_OUTER_EDGE": {
+   "kind": "encounter",
+   "note": "OPN06 \"unfamiliar creature\" on the outer undergrowth; canon names no species. R01 band [10,17] has only CR001 Ruvashi.",
+   "spec": {
+    "creature": "CR001",
+    "count": 1,
+    "level": 10,
+    "site_id": "P01",
+    "retreat_at": 0.2
+   }
+  },
+  "OBJ_MQ03_SHELTER_JOINT_A": {
+   "kind": "object",
+   "note": "Jory's version of the shelter joint under visible load (MQ03_03)."
+  },
+  "OBJ_MQ03_SHELTER_JOINT_B": {
+   "kind": "object",
+   "note": "Ketta's version of the shelter joint under visible load (MQ03_03)."
+  },
+  "OBJ_MQ03_IVEN_ACCOUNT": {
+   "kind": "object",
+   "note": "Iven's written account beside the family's dates on the gathering table (MQ03_06, OPN09)."
+  },
+  "OBJ_MQ04_WARNING_STONE": {
+   "kind": "object",
+   "note": "Warning stone compared with the route map (MQ04_02); no canon prop or position."
+  },
+  "ENC_MQ04_03_PACK": {
+   "kind": "encounter",
+   "note": "MQ04_03 \"territorial pack\"; canon names no species. CR002 Varesh is the R02 pack hunter at level 20.",
+   "spec": {
+    "creature": "CR002",
+    "count": 3,
+    "level": 20,
+    "site_id": "D01",
+    "retreat_at": null
+   }
+  },
+  "OBJ_MQ04_ABANDONED_TOOLS": {
+   "kind": "object",
+   "note": "Abandoned tools and removed recovery equipment at the outer camp (MQ04_04, OPN13)."
+  },
+  "ENC_D02_WORK_SPINE": {
+   "kind": "encounter",
+   "note": "D02 \"hostile scavengers\" (minor_threats); canon names no species. CR001 is the native scavenger family (D13, opening).",
+   "spec": {
+    "creature": "CR001",
+    "count": 4,
+    "level": 26,
+    "site_id": "D02",
+    "room": "D02_ROOM02",
+    "retreat_at": 0.2
+   }
+  },
+  "HUM_IVEN_ENFORCER": {
+   "kind": "humanoid",
+   "note": "Iven's paid enforcers (MQ06_03); canon has no stat row. Stats: res://data/campaign/humanoid_enemies.json (PROVISIONAL)."
+  },
+  "ENC_MQ06_03_ENFORCERS": {
+   "kind": "encounter",
+   "note": "Enforcers on the depot work approach; genuine surrender accepted (ch32).",
+   "spec": {
+    "humanoid": "HUM_IVEN_ENFORCER",
+    "count": 4,
+    "level": 33,
+    "site_id": "D02",
+    "surrender_at": 0.1
+   }
+  },
+  "OBJ_MQ06_FIRE_A": {
+   "kind": "object",
+   "note": "Fire point in the depot records and stores (MQ06_04)."
+  },
+  "OBJ_MQ06_FIRE_B": {
+   "kind": "object",
+   "note": "Fire point in the depot records and stores (MQ06_04)."
+  },
+  "OBJ_MQ06_FIRE_C": {
+   "kind": "object",
+   "note": "Fire point in the depot records and stores (MQ06_04)."
+  },
+  "ENC_MQ06_05_VHAROK": {
+   "kind": "encounter",
+   "note": "Vharok drive-off: ch24 says it retreats at a threshold rather than leaving a trophy corpse; retreat_at is our default.",
+   "spec": {
+    "creature": "CR005",
+    "count": 1,
+    "level": 40,
+    "site_id": "D02",
+    "retreat_at": 0.3
+   }
+  },
+  "ENC_D04_WORK_REACH": {
+   "kind": "encounter",
+   "note": "MQ08_05 territorial scavenger = CR006 Zhessik (heat-adapted scavenger, D04 minor threat, room D04_ROOM02).",
+   "spec": {
+    "creature": "CR006",
+    "count": 1,
+    "level": 42,
+    "site_id": "D04",
+    "room": "D04_ROOM02",
+    "retreat_at": null
+   }
+  },
+  "OBJ_D04_ROCKFALL": {
+   "kind": "object",
+   "note": "Rockfall diversion at the Steamcut outlet (MQ08_06, D04_ROOM03)."
+  },
+  "OBJ_D04_OUTLET_GAUGE": {
+   "kind": "object",
+   "note": "Downstream temperature check point (MQ08_06, D04_ROOM03)."
+  },
+  "OBJ_QRIDE_PRACTICE_CROSSING": {
+   "kind": "marker",
+   "note": "Marked crossing on the stable practice path (QRIDE01_S03)."
+  },
+  "OBJ_QRIDE_STABLE_DELIVERY": {
+   "kind": "object",
+   "note": "Small stable delivery parcel (QRIDE01_S04)."
+  }
+ },
+ "records": [
+  {
+   "id": "OPEN01",
+   "quest": "MQ01",
+   "stage": "MQ01_01",
+   "order": 1,
+   "completes_stage": false,
+   "title": "Family morning",
+   "text": "Spend the opening morning at the family woodland homestead, pack, choose or decline a keepsake, say goodbye to parents, brother and sister, then leave to discover the world and meet its peoples",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "ROLE_PARENT_A",
+     "ROLE_PARENT_B",
+     "ROLE_BROTHER",
+     "ROLE_SISTER"
+    ],
+    "count": 1,
+    "site_id": "OPEN_HOME_TABLE",
+    "radius_m": 4.0
+   },
+   "giver": "ROLE_PARENT_A",
+   "canon_giver": "NPC251",
+   "turn_in": null,
+   "requires": [],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "home_morning_seen"
+    ]
+   },
+   "dialogue_ref": "OPEN01",
+   "encounter_ref": null,
+   "level_band": [
+    1,
+    5
+   ],
+   "urgency": "local safe pause",
+   "provisional": false,
+   "provisional_notes": "",
+   "source": "opening_build_beats.json#OPEN01; main_quest_stages.json#MQ01_01; opening_scenes.json#OPN01"
+  },
+  {
+   "id": "OPEN02",
+   "quest": "MQ01",
+   "stage": "MQ01_01",
+   "order": 2,
+   "completes_stage": false,
+   "title": "Pack for departure",
+   "text": "Spend the opening morning at the family woodland homestead, pack, choose or decline a keepsake, say goodbye to parents, brother and sister, then leave to discover the world and meet its peoples",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OPEN_PACK"
+    ],
+    "count": 1,
+    "site_id": "OPEN_PACK",
+    "radius_m": 3.0
+   },
+   "giver": "ROLE_PARENT_A",
+   "canon_giver": "NPC251",
+   "turn_in": null,
+   "requires": [
+    "home_morning_seen"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "home_packed"
+    ],
+    "loadout": "OPEN_LOADOUT_{class}"
+   },
+   "dialogue_ref": "OPEN02",
+   "encounter_ref": null,
+   "level_band": [
+    1,
+    5
+   ],
+   "urgency": "local safe pause",
+   "provisional": false,
+   "provisional_notes": "",
+   "source": "opening_build_beats.json#OPEN02; main_quest_stages.json#MQ01_01; opening_scenes.json#OPN01"
+  },
+  {
+   "id": "OPEN03",
+   "quest": "MQ01",
+   "stage": "MQ01_01",
+   "order": 3,
+   "completes_stage": false,
+   "title": "Choose a keepsake",
+   "text": "Spend the opening morning at the family woodland homestead, pack, choose or decline a keepsake, say goodbye to parents, brother and sister, then leave to discover the world and meet its peoples",
+   "objective": {
+    "type": "choose",
+    "targets": [
+     "OPEN_KEEPSAKE_SHELF"
+    ],
+    "count": 1,
+    "site_id": "OPEN_KEEPSAKE_SHELF",
+    "radius_m": 3.0,
+    "options": [
+     "letter",
+     "tool",
+     "token",
+     "none"
+    ]
+   },
+   "giver": "ROLE_PARENT_A",
+   "canon_giver": "NPC251",
+   "turn_in": "ROLE_SISTER",
+   "requires": [
+    "home_packed"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [
+     {
+      "id": "ITEM_HOME_KEEPSAKE",
+      "qty": 1,
+      "when": "choice!=none"
+     }
+    ],
+    "skill_xp": [],
+    "flags": [
+     "keepsake_decided"
+    ]
+   },
+   "dialogue_ref": "OPEN03",
+   "encounter_ref": null,
+   "level_band": [
+    1,
+    5
+   ],
+   "urgency": "local safe pause",
+   "provisional": false,
+   "provisional_notes": "",
+   "source": "opening_build_beats.json#OPEN03; main_quest_stages.json#MQ01_01; opening_scenes.json#OPN02"
+  },
+  {
+   "id": "OPEN04",
+   "quest": "MQ01",
+   "stage": "MQ01_01",
+   "order": 4,
+   "completes_stage": true,
+   "title": "Say goodbye and leave",
+   "text": "Spend the opening morning at the family woodland homestead, pack, choose or decline a keepsake, say goodbye to parents, brother and sister, then leave to discover the world and meet its peoples",
+   "objective": {
+    "type": "goto",
+    "targets": [
+     "OPEN_HOME_GATE"
+    ],
+    "count": 1,
+    "site_id": "OPEN_HOME_GATE",
+    "radius_m": 2.0
+   },
+   "giver": "ROLE_PARENT_A",
+   "canon_giver": "NPC251",
+   "turn_in": null,
+   "requires": [
+    "keepsake_decided"
+   ],
+   "grants": {
+    "class_xp": 120,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "home_departed",
+     "MQ01_01_complete"
+    ]
+   },
+   "dialogue_ref": "OPEN04",
+   "encounter_ref": null,
+   "level_band": [
+    1,
+    5
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "opening_build_beats.json#OPEN04; main_quest_stages.json#MQ01_01; opening_scenes.json#OPN02; opening_build_rewards.json#OPEN_XP_MQ01_01"
+  },
+  {
+   "id": "OPEN05",
+   "quest": "MQ01",
+   "stage": "MQ01_02",
+   "order": 5,
+   "completes_stage": true,
+   "title": "Find a usable camp",
+   "text": "Follow a usable path to a first camp and inspect its water and shelter",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OPEN_CAMP_WATER",
+     "OPEN_CAMP_SHELTER"
+    ],
+    "count": 2,
+    "site_id": "SITE_OPEN_TRAIL",
+    "radius_m": 3.0
+   },
+   "giver": "ROLE_PARENT_A",
+   "canon_giver": "NPC251",
+   "turn_in": null,
+   "requires": [
+    "MQ01_01_complete"
+   ],
+   "grants": {
+    "class_xp": 100,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "camp_water_known",
+     "camp_shelter_known",
+     "MQ01_02_complete"
+    ]
+   },
+   "dialogue_ref": "OPEN05",
+   "encounter_ref": null,
+   "level_band": [
+    1,
+    5
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "opening_build_beats.json#OPEN05; main_quest_stages.json#MQ01_02; opening_scenes.json#OPN03; opening_build_rewards.json#OPEN_XP_MQ01_02"
+  },
+  {
+   "id": "OPEN06",
+   "quest": "MQ01",
+   "stage": "MQ01_03",
+   "order": 6,
+   "completes_stage": true,
+   "title": "Choose the evening meal",
+   "text": "Take a modest local hunt or supplied-food alternative without an XP grind",
+   "objective": {
+    "type": "choose",
+    "targets": [
+     "OPEN_CAMP_SUPPLIES",
+     "OPEN_CAMP_FIRE"
+    ],
+    "count": 1,
+    "site_id": "SITE_OPEN_CAMP",
+    "radius_m": 3.0,
+    "options": [
+     "supplied",
+     "cooked",
+     "cache"
+    ]
+   },
+   "giver": "ROLE_PARENT_A",
+   "canon_giver": "NPC251",
+   "turn_in": null,
+   "requires": [
+    "MQ01_02_complete"
+   ],
+   "grants": {
+    "class_xp": 120,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "camp_food_ready",
+     "MQ01_03_complete"
+    ]
+   },
+   "dialogue_ref": "OPEN06",
+   "encounter_ref": null,
+   "level_band": [
+    1,
+    5
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "opening_build_beats.json#OPEN06; main_quest_stages.json#MQ01_03; opening_scenes.json#OPN03; opening_build_rewards.json#OPEN_XP_MQ01_03"
+  },
+  {
+   "id": "OPEN07",
+   "quest": "MQ01",
+   "stage": "MQ01_04",
+   "order": 7,
+   "completes_stage": true,
+   "title": "Settle into camp",
+   "text": "Prepare camp and enjoy a quiet view before the sky changes",
+   "objective": {
+    "type": "rest",
+    "targets": [
+     "OPEN_CAMP_FIRE"
+    ],
+    "count": 1,
+    "site_id": "OPEN_CAMP_FIRE",
+    "radius_m": 3.0
+   },
+   "giver": "ROLE_PARENT_A",
+   "canon_giver": "NPC251",
+   "turn_in": null,
+   "requires": [
+    "MQ01_03_complete"
+   ],
+   "grants": {
+    "class_xp": 100,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "camp_ready",
+     "MQ01_04_complete"
+    ]
+   },
+   "dialogue_ref": "OPEN07",
+   "encounter_ref": null,
+   "level_band": [
+    1,
+    5
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "opening_build_beats.json#OPEN07; main_quest_stages.json#MQ01_04; opening_scenes.json#OPN03; opening_build_rewards.json#OPEN_XP_MQ01_04"
+  },
+  {
+   "id": "OPEN08",
+   "quest": "MQ01",
+   "stage": "MQ01_05",
+   "order": 8,
+   "completes_stage": true,
+   "title": "Reach shelter during the clash",
+   "text": "Survive the dragon-demon clash by reaching marked solid shelter; never fight either manifestation",
+   "objective": {
+    "type": "survive",
+    "targets": [
+     "OPEN_CLASH_SAFE"
+    ],
+    "count": 1,
+    "site_id": "OPEN_CLASH_SAFE",
+    "radius_m": 2.0
+   },
+   "giver": "ROLE_PARENT_A",
+   "canon_giver": "NPC251",
+   "turn_in": null,
+   "requires": [
+    "MQ01_04_complete"
+   ],
+   "grants": {
+    "class_xp": 200,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "clash_shelter_reached",
+     "MQ01_05_complete"
+    ]
+   },
+   "dialogue_ref": "OPEN08",
+   "encounter_ref": "OPEN_ENCOUNTER_CLASH",
+   "level_band": [
+    1,
+    5
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "opening_build_beats.json#OPEN08; main_quest_stages.json#MQ01_05; opening_scenes.json#OPN04; opening_build_rewards.json#OPEN_XP_MQ01_05; opening_build_encounters.json#OPEN_ENCOUNTER_CLASH"
+  },
+  {
+   "id": "OPEN09",
+   "quest": "MQ01",
+   "stage": "MQ01_06",
+   "order": 9,
+   "completes_stage": true,
+   "title": "Recover at dawn",
+   "text": "At dawn assess damage, recover personal supplies and choose the road toward help",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OPEN_CAMP_SUPPLIES"
+    ],
+    "count": 1,
+    "site_id": "SITE_OPEN_CAMP",
+    "radius_m": 3.0
+   },
+   "giver": "ROLE_PARENT_A",
+   "canon_giver": "NPC251",
+   "turn_in": null,
+   "requires": [
+    "MQ01_05_complete"
+   ],
+   "grants": {
+    "class_xp": 134,
+    "copper": 12000,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "clash_survived",
+     "MQ01_06_complete"
+    ],
+    "equipment_choice": {
+     "rarity": "C",
+     "equip_level": 1,
+     "pool": "OPEN_GEAR_MQ01_{class}"
+    }
+   },
+   "dialogue_ref": "OPEN09",
+   "encounter_ref": null,
+   "level_band": [
+    1,
+    5
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Canon has no marker for the damaged-camp inspection; the owned pack at OPEN_CAMP_SUPPLIES is inferred.",
+   "source": "opening_build_beats.json#OPEN09; main_quest_stages.json#MQ01_06; opening_scenes.json#OPN04; opening_build_rewards.json#OPEN_XP_MQ01_06"
+  },
+  {
+   "id": "OPEN10",
+   "quest": "MQ02",
+   "stage": "MQ02_01",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Meet Bartle",
+   "text": "Find Bartle holding a frightened pack animal beside a stranded wagon",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC001"
+    ],
+    "count": 1,
+    "site_id": "OPEN_BARTLE",
+    "radius_m": 4.0
+   },
+   "giver": "NPC001",
+   "turn_in": "NPC001",
+   "requires": [
+    "MQ01_06_complete"
+   ],
+   "grants": {
+    "class_xp": 160,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "bartle_met",
+     "MQ02_01_complete"
+    ]
+   },
+   "dialogue_ref": "OPEN10",
+   "encounter_ref": null,
+   "level_band": [
+    5,
+    10
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "opening_build_beats.json#OPEN10; main_quest_stages.json#MQ02_01; opening_scenes.json#OPN05; opening_build_rewards.json#OPEN_XP_MQ02_01"
+  },
+  {
+   "id": "OPEN11",
+   "quest": "MQ02",
+   "stage": "MQ02_02",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Secure the wagon approach",
+   "text": "Secure the immediate approach from a small hostile scavenger group",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "CR001"
+    ],
+    "count": 3,
+    "site_id": "SITE_OPEN_ROAD",
+    "radius_m": 20.0
+   },
+   "giver": "NPC001",
+   "turn_in": "NPC001",
+   "requires": [
+    "MQ02_01_complete"
+   ],
+   "grants": {
+    "class_xp": 360,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "bartle_approach_safe",
+     "MQ02_02_complete"
+    ]
+   },
+   "dialogue_ref": "OPEN11",
+   "encounter_ref": "OPEN_ENCOUNTER_SCAVENGERS",
+   "level_band": [
+    5,
+    10
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "opening_build_beats.json#OPEN11; main_quest_stages.json#MQ02_02; opening_scenes.json#OPN05; opening_build_rewards.json#OPEN_XP_MQ02_02; opening_build_encounters.json#OPEN_ENCOUNTER_SCAVENGERS"
+  },
+  {
+   "id": "OPEN12",
+   "quest": "MQ02",
+   "stage": "MQ02_03",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Recover marked cargo",
+   "text": "Recover three marked cargo pieces from reachable ground; the animal is already safe",
+   "objective": {
+    "type": "collect",
+    "targets": [
+     "OPEN_CARGO_A",
+     "OPEN_CARGO_B",
+     "OPEN_CARGO_C"
+    ],
+    "count": 3,
+    "site_id": "SITE_OPEN_ROAD",
+    "radius_m": 3.0
+   },
+   "giver": "NPC001",
+   "turn_in": "NPC001",
+   "requires": [
+    "MQ02_02_complete"
+   ],
+   "grants": {
+    "class_xp": 240,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "bartle_cargo_recovered",
+     "MQ02_03_complete"
+    ]
+   },
+   "dialogue_ref": "OPEN12",
+   "encounter_ref": null,
+   "level_band": [
+    5,
+    10
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "opening_build_beats.json#OPEN12; main_quest_stages.json#MQ02_03; opening_scenes.json#OPN05; opening_build_rewards.json#OPEN_XP_MQ02_03"
+  },
+  {
+   "id": "OPEN13",
+   "quest": "MQ02",
+   "stage": "MQ02_04",
+   "order": 4,
+   "completes_stage": true,
+   "title": "Choose the first load",
+   "text": "Choose which repaired load goes first while Bartle explains who actually needs it",
+   "objective": {
+    "type": "choose",
+    "targets": [
+     "NPC001"
+    ],
+    "count": 1,
+    "site_id": "OPEN_WAGON",
+    "radius_m": 4.0,
+    "options": [
+     "lamps",
+     "food",
+     "fittings"
+    ]
+   },
+   "giver": "NPC001",
+   "turn_in": "NPC001",
+   "requires": [
+    "MQ02_03_complete"
+   ],
+   "grants": {
+    "class_xp": 200,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "bartle_load_order_set",
+     "MQ02_04_complete"
+    ]
+   },
+   "dialogue_ref": "OPEN13",
+   "encounter_ref": null,
+   "level_band": [
+    5,
+    10
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "opening_build_beats.json#OPEN13; main_quest_stages.json#MQ02_04; opening_scenes.json#OPN05; opening_build_rewards.json#OPEN_XP_MQ02_04"
+  },
+  {
+   "id": "OPEN14",
+   "quest": "MQ02",
+   "stage": "MQ02_05",
+   "order": 5,
+   "completes_stage": true,
+   "title": "Share the road",
+   "text": "Bring the wagon through two secure stages rather than following a slow escort for miles",
+   "objective": {
+    "type": "escort",
+    "targets": [
+     "OPEN_WAGON"
+    ],
+    "count": 1,
+    "site_id": "OPEN_WAGON_BAY_B",
+    "radius_m": 6.0
+   },
+   "giver": "NPC001",
+   "turn_in": "NPC001",
+   "requires": [
+    "MQ02_04_complete"
+   ],
+   "grants": {
+    "class_xp": 400,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "wagon_leg_a_done",
+     "wagon_leg_b_done",
+     "MQ02_05_complete"
+    ]
+   },
+   "dialogue_ref": "OPEN14",
+   "encounter_ref": null,
+   "level_band": [
+    5,
+    10
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "opening_build_beats.json#OPEN14; main_quest_stages.json#MQ02_05; opening_scenes.json#OPN05; opening_build_rewards.json#OPEN_XP_MQ02_05"
+  },
+  {
+   "id": "OPEN15",
+   "quest": "MQ02",
+   "stage": "MQ02_06",
+   "order": 6,
+   "completes_stage": false,
+   "title": "Arrive beneath the town trees",
+   "text": "Arrive under Old Crown Fords giant local trees, receive fair payment, meet Ketta and Elda through the wagon work, then share supper at Denas inn with welcome, pride and uncertainty",
+   "objective": {
+    "type": "goto",
+    "targets": [],
+    "count": 1,
+    "site_id": "SITE_OPEN_TOWN",
+    "radius_m": 25.0
+   },
+   "giver": "NPC001",
+   "turn_in": null,
+   "requires": [
+    "MQ02_05_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "ford_arrived"
+    ]
+   },
+   "dialogue_ref": "OPEN15",
+   "encounter_ref": null,
+   "level_band": [
+    5,
+    10
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Canon gives no coordinates for the trading-yard arrival volume; a 25 m radius around SITE_OPEN_TOWN is our default.",
+   "source": "opening_build_beats.json#OPEN15; main_quest_stages.json#MQ02_06; opening_scenes.json#OPN05"
+  },
+  {
+   "id": "OPEN16",
+   "quest": "MQ02",
+   "stage": "MQ02_06",
+   "order": 7,
+   "completes_stage": false,
+   "title": "Meet Ketta and reach the inn",
+   "text": "Arrive under Old Crown Fords giant local trees, receive fair payment, meet Ketta and Elda through the wagon work, then share supper at Denas inn with welcome, pride and uncertainty",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC003",
+     "NPC004"
+    ],
+    "count": 2,
+    "site_id": "SITE_OPEN_TOWN",
+    "radius_m": 4.0
+   },
+   "giver": "NPC001",
+   "turn_in": "NPC004",
+   "requires": [
+    "ford_arrived"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "ketta_met",
+     "inn_invitation_received"
+    ]
+   },
+   "dialogue_ref": "OPEN16",
+   "encounter_ref": null,
+   "level_band": [
+    5,
+    10
+   ],
+   "urgency": "local safe pause",
+   "provisional": false,
+   "provisional_notes": "",
+   "source": "opening_build_beats.json#OPEN16; main_quest_stages.json#MQ02_06; opening_scenes.json#OPN05"
+  },
+  {
+   "id": "OPEN17",
+   "quest": "MQ02",
+   "stage": "MQ02_06",
+   "order": 8,
+   "completes_stage": true,
+   "title": "Supper and first safe night",
+   "text": "Arrive under Old Crown Fords giant local trees, receive fair payment, meet Ketta and Elda through the wagon work, then share supper at Denas inn with welcome, pride and uncertainty",
+   "objective": {
+    "type": "rest",
+    "targets": [
+     "OPEN_INN_BED"
+    ],
+    "count": 1,
+    "site_id": "OPEN_INN_BED",
+    "radius_m": 3.0
+   },
+   "giver": "NPC001",
+   "turn_in": "NPC323",
+   "requires": [
+    "inn_invitation_received"
+   ],
+   "grants": {
+    "class_xp": 684,
+    "copper": 16000,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "first_inn_rest",
+     "opening_slice_complete",
+     "MQ02_06_complete"
+    ],
+    "equipment_choice": {
+     "rarity": "C",
+     "equip_level": 1,
+     "pool": "OPEN_GEAR_MQ02_{class}"
+    }
+   },
+   "dialogue_ref": "OPEN17",
+   "encounter_ref": null,
+   "level_band": [
+    5,
+    10
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "opening_build_beats.json#OPEN17; main_quest_stages.json#MQ02_06; opening_scenes.json#OPN07; opening_build_rewards.json#OPEN_XP_MQ02_06"
+  },
+  {
+   "id": "MQ03_01_A",
+   "quest": "MQ03",
+   "stage": "MQ03_01",
+   "order": 1,
+   "completes_stage": false,
+   "title": "The escaped animal",
+   "text": "After the first inn night, follow Bartles escaped animal through town, return its deliveries, then help Elda prepare the gathering and notice Nells unclaimed place",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "CR001"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 40.0
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC001",
+   "requires": [
+    "MQ02_06_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "market_animal_returned",
+     "MQ03_01_A_done"
+    ]
+   },
+   "dialogue_ref": "OPN06",
+   "encounter_ref": "ENC_MQ03_01_OUTER_EDGE",
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Stage split into steps; the outer-edge creature species and count are ours.",
+   "source": "main_quest_stages.json#MQ03_01; main_quests.json#MQ03; opening_scenes.json#OPN06; opening_objects.json#OP_OBJ04"
+  },
+  {
+   "id": "MQ03_01_B",
+   "quest": "MQ03",
+   "stage": "MQ03_01",
+   "order": 2,
+   "completes_stage": false,
+   "title": "Scattered deliveries",
+   "text": "After the first inn night, follow Bartles escaped animal through town, return its deliveries, then help Elda prepare the gathering and notice Nells unclaimed place",
+   "objective": {
+    "type": "deliver",
+    "targets": [
+     "OP_OBJ03"
+    ],
+    "count": 3,
+    "site_id": "SITE_OPEN_TOWN",
+    "radius_m": 60.0
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "MQ03_01_A_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "market_parcels_returned",
+     "quarry_lead_heard",
+     "MQ03_01_B_done"
+    ]
+   },
+   "dialogue_ref": "OPN06",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Three parcels is our count; recipients are town stand-ins until NPC placement exists.",
+   "source": "main_quest_stages.json#MQ03_01; main_quests.json#MQ03; opening_objects.json#OP_OBJ03; opening_objects.json#OP_OBJ05"
+  },
+  {
+   "id": "MQ03_01_C",
+   "quest": "MQ03",
+   "stage": "MQ03_01",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Help Elda prepare",
+   "text": "After the first inn night, follow Bartles escaped animal through town, return its deliveries, then help Elda prepare the gathering and notice Nells unclaimed place",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC004"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 4.0
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC004",
+   "requires": [
+    "MQ03_01_B_done"
+   ],
+   "grants": {
+    "class_xp": 1208,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ03_01_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_MQ03",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Elda at the gathering green is our placement (settlement_blocks SET01_BLOCK01).",
+   "source": "main_quest_stages.json#MQ03_01; main_quests.json#MQ03; settlement_blocks.json#SET01_BLOCK01"
+  },
+  {
+   "id": "MQ03_02",
+   "quest": "MQ03",
+   "stage": "MQ03_02",
+   "order": 4,
+   "completes_stage": true,
+   "title": "Jory and Ketta",
+   "text": "Meet Jory and Ketta while they disagree about a shelter joint",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC002",
+     "NPC003"
+    ],
+    "count": 2,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 4.0
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "MQ03_01_complete"
+   ],
+   "grants": {
+    "class_xp": 690,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ03_02_complete"
+    ]
+   },
+   "dialogue_ref": "OPN08",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "main_quest_stages.json#MQ03_02; main_quests.json#MQ03; opening_scenes.json#OPN08"
+  },
+  {
+   "id": "MQ03_03",
+   "quest": "MQ03",
+   "stage": "MQ03_03",
+   "order": 5,
+   "completes_stage": true,
+   "title": "Test the joints",
+   "text": "Test two actual parts under a visible load; let both craftspeople contribute",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_MQ03_SHELTER_JOINT_A",
+     "OBJ_MQ03_SHELTER_JOINT_B"
+    ],
+    "count": 2,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 3.0
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC004",
+   "requires": [
+    "MQ03_02_complete"
+   ],
+   "grants": {
+    "class_xp": 1035,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ03_03_complete"
+    ]
+   },
+   "dialogue_ref": "OPN08",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "The two test parts are new props.",
+   "source": "main_quest_stages.json#MQ03_03; main_quests.json#MQ03; opening_scenes.json#OPN08"
+  },
+  {
+   "id": "MQ03_04",
+   "quest": "MQ03",
+   "stage": "MQ03_04",
+   "order": 6,
+   "completes_stage": true,
+   "title": "Gathering supplies",
+   "text": "Take a local paid excursion or use public supplies to complete the gathering preparation",
+   "objective": {
+    "type": "choose",
+    "targets": [
+     "C01",
+     "SET01_BLOCK05"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK05",
+    "radius_m": 6.0,
+    "options": [
+     "paid_excursion",
+     "public_supplies"
+    ]
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC004",
+   "requires": [
+    "MQ03_03_complete"
+   ],
+   "grants": {
+    "class_xp": 1035,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "gathering_prepared",
+     "MQ03_04_complete"
+    ]
+   },
+   "dialogue_ref": "OPN08",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Paid excursion = local contract C01; public supplies = public kitchen block; the pairing is ours.",
+   "source": "main_quest_stages.json#MQ03_04; main_quests.json#MQ03; local_contracts.json#C01; settlement_blocks.json#SET01_BLOCK05; opening_scenes.json#OPN08"
+  },
+  {
+   "id": "MQ03_05",
+   "quest": "MQ03",
+   "stage": "MQ03_05",
+   "order": 7,
+   "completes_stage": true,
+   "title": "The kept place",
+   "text": "Share the meal with optional short conversations and learn why Nell is absent",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC203"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 4.0
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "MQ03_04_complete"
+   ],
+   "grants": {
+    "class_xp": 690,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ03_05_complete"
+    ]
+   },
+   "dialogue_ref": "OPN09",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "main_quest_stages.json#MQ03_05; main_quests.json#MQ03; opening_scenes.json#OPN09"
+  },
+  {
+   "id": "MQ03_06_A",
+   "quest": "MQ03",
+   "stage": "MQ03_06",
+   "order": 8,
+   "completes_stage": false,
+   "title": "Iven's account",
+   "text": "Read Iven's account beside the waiting family's dates; accept a careful inquiry",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_MQ03_IVEN_ACCOUNT"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 3.0
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "MQ03_05_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ03_06_A_done"
+    ]
+   },
+   "dialogue_ref": "OPN09",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Stage split; Iven's account is a new prop.",
+   "source": "main_quest_stages.json#MQ03_06; main_quests.json#MQ03; opening_scenes.json#OPN09"
+  },
+  {
+   "id": "MQ03_06_B",
+   "quest": "MQ03",
+   "stage": "MQ03_06",
+   "order": 9,
+   "completes_stage": true,
+   "title": "A careful inquiry",
+   "text": "Read Iven's account beside the waiting family's dates; accept a careful inquiry",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC004"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 4.0
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC004",
+   "requires": [
+    "MQ03_06_A_done"
+   ],
+   "grants": {
+    "class_xp": 1380,
+    "copper": 21600,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "crew_inquiry_accepted",
+     "MQ03_06_complete"
+    ],
+    "equipment_choice": {
+     "rarity": "C",
+     "equip_level": 10,
+     "pool": "EQUIP_BAND:EQ_02"
+    }
+   },
+   "dialogue_ref": "DIA_MQ03",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "main_quest_stages.json#MQ03_06; main_quests.json#MQ03; opening_scenes.json#OPN09; main_conversations.json#DIA_MQ03"
+  },
+  {
+   "id": "MQ04_01",
+   "quest": "MQ04",
+   "stage": "MQ04_01",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Plan the outing",
+   "text": "Plan an outing from town while optional local branches remain safe to take",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC003"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK04",
+    "radius_m": 4.0
+   },
+   "giver": "NPC003",
+   "turn_in": "NPC003",
+   "requires": [
+    "MQ03_06_complete"
+   ],
+   "grants": {
+    "class_xp": 1298,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ04_01_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_MQ04",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Ketta at her workshop block is our placement.",
+   "source": "main_quest_stages.json#MQ04_01; main_quests.json#MQ04; main_conversations.json#DIA_MQ04; settlement_blocks.json#SET01_BLOCK04"
+  },
+  {
+   "id": "MQ04_02",
+   "quest": "MQ04",
+   "stage": "MQ04_02",
+   "order": 2,
+   "completes_stage": true,
+   "title": "The warning stone",
+   "text": "Follow work marks and compare a warning stone with the route map",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_MQ04_WARNING_STONE"
+    ],
+    "count": 1,
+    "site_id": "D01",
+    "radius_m": 60.0
+   },
+   "giver": "NPC003",
+   "turn_in": null,
+   "requires": [
+    "MQ04_01_complete"
+   ],
+   "grants": {
+    "class_xp": 1623,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ04_02_complete"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Canon anchors this at D01 although ch32 keeps Lantern Quarry separate (open question); surface approach, not inside D01.",
+   "source": "main_quest_stages.json#MQ04_02; main_quests.json#MQ04; quest_placement_bindings.json#MQ04_02"
+  },
+  {
+   "id": "MQ04_03",
+   "quest": "MQ04",
+   "stage": "MQ04_03",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Territorial pack",
+   "text": "Clear a territorial pack from a broad approach with a visible retreat path",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "CR002"
+    ],
+    "count": 3,
+    "site_id": "D01",
+    "radius_m": 60.0
+   },
+   "giver": "NPC003",
+   "turn_in": null,
+   "requires": [
+    "MQ04_02_complete"
+   ],
+   "grants": {
+    "class_xp": 2596,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ04_03_complete"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": "ENC_MQ04_03_PACK",
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Pack species and size are ours; anchor as MQ04_02.",
+   "source": "main_quest_stages.json#MQ04_03; main_quests.json#MQ04; quest_placement_bindings.json#MQ04_03; creatures.json#CR002"
+  },
+  {
+   "id": "MQ04_04",
+   "quest": "MQ04",
+   "stage": "MQ04_04",
+   "order": 4,
+   "completes_stage": true,
+   "title": "The outer camp",
+   "text": "Establish an outer camp with Ketta's crew and inspect the abandoned tools",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_MQ04_ABANDONED_TOOLS"
+    ],
+    "count": 1,
+    "site_id": "SET02_BLOCK02",
+    "radius_m": 8.0
+   },
+   "giver": "NPC003",
+   "turn_in": "NPC003",
+   "requires": [
+    "MQ04_03_complete"
+   ],
+   "grants": {
+    "class_xp": 1622,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ04_04_complete"
+    ]
+   },
+   "dialogue_ref": "OPN13",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Outer camp placed at the public waystation block; the tools prop is new.",
+   "source": "main_quest_stages.json#MQ04_04; main_quests.json#MQ04; opening_scenes.json#OPN13; settlement_blocks.json#SET02_BLOCK02"
+  },
+  {
+   "id": "MQ04_05",
+   "quest": "MQ04",
+   "stage": "MQ04_05",
+   "order": 5,
+   "completes_stage": true,
+   "title": "Fastened from outside",
+   "text": "Observe heavy-animal damage but discover the lower entrance was barricaded from outside",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OP_OBJ11"
+    ],
+    "count": 1,
+    "site_id": "SET02_BLOCK05",
+    "radius_m": 4.0
+   },
+   "giver": "NPC003",
+   "turn_in": "NPC003",
+   "requires": [
+    "MQ04_04_complete"
+   ],
+   "grants": {
+    "class_xp": 1947,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "rescue_route_known",
+     "MQ04_05_complete"
+    ]
+   },
+   "dialogue_ref": "OPN13",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "main_quest_stages.json#MQ04_05; main_quests.json#MQ04; opening_objects.json#OP_OBJ11; opening_scenes.json#OPN13; settlement_blocks.json#SET02_BLOCK05"
+  },
+  {
+   "id": "MQ04_06",
+   "quest": "MQ04",
+   "stage": "MQ04_06",
+   "order": 6,
+   "completes_stage": true,
+   "title": "Send for the rescue",
+   "text": "Report the actionable rescue lead and dispatch supplied rescue support without optional detours",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC003"
+    ],
+    "count": 1,
+    "site_id": "SET02_BLOCK03",
+    "radius_m": 4.0
+   },
+   "giver": "NPC003",
+   "turn_in": "NPC003",
+   "requires": [
+    "MQ04_05_complete"
+   ],
+   "grants": {
+    "class_xp": 2271,
+    "copper": 27200,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "rescue_support_dispatched",
+     "MQ04_06_complete"
+    ],
+    "equipment_choice": {
+     "rarity": "C",
+     "equip_level": 20,
+     "pool": "EQUIP_BAND:EQ_03"
+    }
+   },
+   "dialogue_ref": "OPN13",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Reporting to Ketta at the rescue dispatch shelter is our placement (ch32 line 128 expedition runner).",
+   "source": "main_quest_stages.json#MQ04_06; main_quests.json#MQ04; opening_objects.json#OP_OBJ12; settlement_blocks.json#SET02_BLOCK03"
+  },
+  {
+   "id": "MQ05_01",
+   "quest": "MQ05",
+   "stage": "MQ05_01",
+   "order": 1,
+   "completes_stage": true,
+   "title": "A stable threshold",
+   "text": "Enter the lower halls and secure a stable return threshold",
+   "objective": {
+    "type": "dungeon",
+    "targets": [
+     "D02_ROOM01"
+    ],
+    "count": 1,
+    "site_id": "D02",
+    "radius_m": 10.0
+   },
+   "giver": "NPC003",
+   "canon_giver": "NPC007",
+   "turn_in": null,
+   "requires": [
+    "MQ04_06_complete"
+   ],
+   "grants": {
+    "class_xp": 2198,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ05_01_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_MQ05",
+   "encounter_ref": "D02",
+   "level_band": [
+    24,
+    31
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Giver Ketta instead of Nell, who is trapped until MQ05_04 (open question).",
+   "source": "main_quest_stages.json#MQ05_01; main_quests.json#MQ05; dungeon_rooms.json#D02_ROOM01; dungeons.json#D02"
+  },
+  {
+   "id": "MQ05_02",
+   "quest": "MQ05",
+   "stage": "MQ05_02",
+   "order": 2,
+   "completes_stage": true,
+   "title": "The work passages",
+   "text": "Move through hostile work passages while a supported crew braces the approach",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "CR001"
+    ],
+    "count": 4,
+    "site_id": "D02",
+    "radius_m": 30.0
+   },
+   "giver": "NPC003",
+   "canon_giver": "NPC007",
+   "turn_in": null,
+   "requires": [
+    "MQ05_01_complete"
+   ],
+   "grants": {
+    "class_xp": 3076,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ05_02_complete"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": "ENC_D02_WORK_SPINE",
+   "level_band": [
+    24,
+    31
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Scavenger species and count are ours. Giver Ketta instead of Nell, who is trapped until MQ05_04 (open question).",
+   "source": "main_quest_stages.json#MQ05_02; main_quests.json#MQ05; dungeon_rooms.json#D02_ROOM02; dungeons.json#D02"
+  },
+  {
+   "id": "MQ05_03",
+   "quest": "MQ05",
+   "stage": "MQ05_03",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Oruveth",
+   "text": "Confront Oruveth where its burrowing threatens the route",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "CR004"
+    ],
+    "count": 1,
+    "site_id": "D02",
+    "radius_m": 30.0
+   },
+   "giver": "NPC003",
+   "canon_giver": "NPC007",
+   "turn_in": null,
+   "requires": [
+    "MQ05_02_complete"
+   ],
+   "grants": {
+    "class_xp": 4395,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ05_03_complete"
+    ]
+   },
+   "dialogue_ref": "OPN14",
+   "encounter_ref": "D02",
+   "level_band": [
+    24,
+    31
+   ],
+   "urgency": "continuous rescue/battle; suppress optional invitations",
+   "provisional": true,
+   "provisional_notes": "Giver Ketta instead of Nell, who is trapped until MQ05_04 (open question).",
+   "source": "main_quest_stages.json#MQ05_03; main_quests.json#MQ05; dungeons.json#D02; dungeon_rooms.json#D02_ROOM03; creatures.json#CR004"
+  },
+  {
+   "id": "MQ05_04",
+   "quest": "MQ05",
+   "stage": "MQ05_04",
+   "order": 4,
+   "completes_stage": true,
+   "title": "Nell's refuge",
+   "text": "Reach Nell's refuge, count survivors and learn her safe passage marks",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC007"
+    ],
+    "count": 1,
+    "site_id": "D02",
+    "radius_m": 30.0
+   },
+   "giver": "NPC003",
+   "canon_giver": "NPC007",
+   "turn_in": "NPC007",
+   "requires": [
+    "MQ05_03_complete"
+   ],
+   "grants": {
+    "class_xp": 2198,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "nell_refuge_reached",
+     "MQ05_04_complete"
+    ]
+   },
+   "dialogue_ref": "OPN14",
+   "encounter_ref": null,
+   "level_band": [
+    24,
+    31
+   ],
+   "urgency": "continuous rescue/battle; suppress optional invitations",
+   "provisional": true,
+   "provisional_notes": "Giver Ketta instead of Nell, who is trapped until MQ05_04 (open question).",
+   "source": "main_quest_stages.json#MQ05_04; main_quests.json#MQ05; opening_scenes.json#OPN14; opening_objects.json#OP_OBJ13; dungeon_rooms.json#D02_ROOM03"
+  },
+  {
+   "id": "MQ05_05",
+   "quest": "MQ05",
+   "stage": "MQ05_05",
+   "order": 5,
+   "completes_stage": true,
+   "title": "The escape ramp",
+   "text": "Open the practical escape while Nell leads people and workers hold braces",
+   "objective": {
+    "type": "survive",
+    "targets": [
+     "D02_ROOM04"
+    ],
+    "count": 1,
+    "site_id": "D02",
+    "radius_m": 30.0
+   },
+   "giver": "NPC003",
+   "canon_giver": "NPC007",
+   "turn_in": "NPC007",
+   "requires": [
+    "MQ05_04_complete"
+   ],
+   "grants": {
+    "class_xp": 3516,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ05_05_complete"
+    ]
+   },
+   "dialogue_ref": "OPN15",
+   "encounter_ref": "D02",
+   "level_band": [
+    24,
+    31
+   ],
+   "urgency": "continuous rescue/battle; suppress optional invitations",
+   "provisional": true,
+   "provisional_notes": "Hold duration and pressure on the escape ramp are not typed in canon. Giver Ketta instead of Nell, who is trapped until MQ05_04 (open question).",
+   "source": "main_quest_stages.json#MQ05_05; main_quests.json#MQ05; dungeon_rooms.json#D02_ROOM04; opening_scenes.json#OPN15"
+  },
+  {
+   "id": "MQ05_06",
+   "quest": "MQ05",
+   "stage": "MQ05_06",
+   "order": 6,
+   "completes_stage": true,
+   "title": "Home to their families",
+   "text": "Return the crew to their families before opening optional older meeting-hall exploration",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC203"
+    ],
+    "count": 1,
+    "site_id": "SET02_BLOCK05",
+    "radius_m": 6.0
+   },
+   "giver": "NPC003",
+   "canon_giver": "NPC007",
+   "turn_in": "NPC203",
+   "requires": [
+    "MQ05_05_complete"
+   ],
+   "grants": {
+    "class_xp": 3076,
+    "copper": 32800,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "crew_rescued",
+     "MQ05_06_complete"
+    ],
+    "equipment_choice": {
+     "rarity": "C",
+     "equip_level": 30,
+     "pool": "EQUIP_BAND:EQ_04"
+    }
+   },
+   "dialogue_ref": "OPN15",
+   "encounter_ref": null,
+   "level_band": [
+    24,
+    31
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Giver Ketta instead of Nell, who is trapped until MQ05_04 (open question).",
+   "source": "main_quest_stages.json#MQ05_06; main_quests.json#MQ05; opening_scenes.json#OPN15"
+  },
+  {
+   "id": "MQ06_01",
+   "quest": "MQ06",
+   "stage": "MQ06_01",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Revoke the contract",
+   "text": "Compare Nell's account with Iven's contract and revoke his control lawfully",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OP_OBJ14"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK02",
+    "radius_m": 3.0
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC004",
+   "requires": [
+    "MQ05_06_complete"
+   ],
+   "grants": {
+    "class_xp": 3001,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "iven_contract_revoked",
+     "MQ06_01_complete"
+    ]
+   },
+   "dialogue_ref": "OPN16",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    38
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "main_quest_stages.json#MQ06_01; main_quests.json#MQ06; opening_scenes.json#OPN16; opening_objects.json#OP_OBJ14; settlement_blocks.json#SET01_BLOCK02"
+  },
+  {
+   "id": "MQ06_02",
+   "quest": "MQ06",
+   "stage": "MQ06_02",
+   "order": 2,
+   "completes_stage": true,
+   "title": "The depot team",
+   "text": "Gather a supported depot team with clear assignments and public supplies",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC001",
+     "NPC002",
+     "NPC003"
+    ],
+    "count": 3,
+    "site_id": "SET01_BLOCK02",
+    "radius_m": 4.0
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC004",
+   "requires": [
+    "MQ06_01_complete"
+   ],
+   "grants": {
+    "class_xp": 3001,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ06_02_complete"
+    ]
+   },
+   "dialogue_ref": "OPN16",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    38
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Canon anchors MQ06_02 at D02 but OPN16 sets the crew assignment at the town civic worktable; we use the worktable.",
+   "source": "main_quest_stages.json#MQ06_02; main_quests.json#MQ06; opening_scenes.json#OPN16; quest_placement_bindings.json#MQ06_02"
+  },
+  {
+   "id": "MQ06_03",
+   "quest": "MQ06",
+   "stage": "MQ06_03",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Iven's enforcers",
+   "text": "Fight Iven's paid enforcers on the work approach; allow surrender",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "HUM_IVEN_ENFORCER"
+    ],
+    "count": 4,
+    "site_id": "D02",
+    "radius_m": 40.0
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "MQ06_02_complete"
+   ],
+   "grants": {
+    "class_xp": 5336,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ06_03_complete"
+    ]
+   },
+   "dialogue_ref": "OPN17",
+   "encounter_ref": "ENC_MQ06_03_ENFORCERS",
+   "level_band": [
+    31,
+    38
+   ],
+   "urgency": "continuous rescue/battle; suppress optional invitations",
+   "provisional": true,
+   "provisional_notes": "Enforcer stats and count are ours; surrender resolves an individual.",
+   "source": "main_quest_stages.json#MQ06_03; main_quests.json#MQ06; opening_scenes.json#OPN17"
+  },
+  {
+   "id": "MQ06_04",
+   "quest": "MQ06",
+   "stage": "MQ06_04",
+   "order": 4,
+   "completes_stage": true,
+   "title": "Smoke and fire",
+   "text": "Deal with the smoke and fire while Jory leads people toward a usable exit",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_MQ06_FIRE_A",
+     "OBJ_MQ06_FIRE_B",
+     "OBJ_MQ06_FIRE_C"
+    ],
+    "count": 3,
+    "site_id": "D02",
+    "radius_m": 40.0
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC002",
+   "requires": [
+    "MQ06_03_complete"
+   ],
+   "grants": {
+    "class_xp": 4669,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ06_04_complete"
+    ]
+   },
+   "dialogue_ref": "OPN17",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    38
+   ],
+   "urgency": "continuous rescue/battle; suppress optional invitations",
+   "provisional": true,
+   "provisional_notes": "Fire points are new props; count is ours.",
+   "source": "main_quest_stages.json#MQ06_04; main_quests.json#MQ06; opening_scenes.json#OPN17"
+  },
+  {
+   "id": "MQ06_05",
+   "quest": "MQ06",
+   "stage": "MQ06_05",
+   "order": 5,
+   "completes_stage": true,
+   "title": "Draw Vharok away",
+   "text": "Draw Vharok away from trapped workers and defeat or drive it from the escape corridor",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "CR005"
+    ],
+    "count": 1,
+    "site_id": "D02",
+    "radius_m": 40.0
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "MQ06_04_complete"
+   ],
+   "grants": {
+    "class_xp": 6670,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ06_05_complete"
+    ]
+   },
+   "dialogue_ref": "OPN17",
+   "encounter_ref": "ENC_MQ06_05_VHAROK",
+   "level_band": [
+    31,
+    38
+   ],
+   "urgency": "continuous rescue/battle; suppress optional invitations",
+   "provisional": true,
+   "provisional_notes": "Drive-off at a retreat threshold per ch24 line 54 (open question vs. \"defeat\").",
+   "source": "main_quest_stages.json#MQ06_05; main_quests.json#MQ06; creatures.json#CR005; opening_scenes.json#OPN17"
+  },
+  {
+   "id": "MQ06_06",
+   "quest": "MQ06",
+   "stage": "MQ06_06",
+   "order": 6,
+   "completes_stage": true,
+   "title": "Every worker counted",
+   "text": "Secure the depot and account for every dispatched worker before announcing the road open",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC003"
+    ],
+    "count": 1,
+    "site_id": "SET02_BLOCK02",
+    "radius_m": 6.0
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC003",
+   "requires": [
+    "MQ06_05_complete"
+   ],
+   "grants": {
+    "class_xp": 4669,
+    "copper": 38400,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "depot_secured",
+     "MQ06_06_complete"
+    ],
+    "equipment_choice": {
+     "rarity": "C",
+     "equip_level": 30,
+     "pool": "EQUIP_BAND:EQ_04"
+    }
+   },
+   "dialogue_ref": "OPN17",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    38
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Ketta takes the count at the waystation (our placement).",
+   "source": "main_quest_stages.json#MQ06_06; main_quests.json#MQ06; opening_scenes.json#OPN17; settlement_blocks.json#SET02_BLOCK02"
+  },
+  {
+   "id": "MQ07_01",
+   "quest": "MQ07",
+   "stage": "MQ07_01",
+   "order": 1,
+   "completes_stage": true,
+   "title": "The first convoy",
+   "text": "Walk the reopened road with the first scheduled convoy in safe conditions",
+   "objective": {
+    "type": "escort",
+    "targets": [
+     "NPC001"
+    ],
+    "count": 1,
+    "site_id": "SET02_BLOCK02",
+    "radius_m": 15.0
+   },
+   "giver": "NPC001",
+   "turn_in": "NPC001",
+   "requires": [
+    "MQ06_06_complete"
+   ],
+   "grants": {
+    "class_xp": 1616,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "road_open",
+     "MQ07_01_complete"
+    ]
+   },
+   "dialogue_ref": "OPN18",
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Convoy escort leg and destination are ours.",
+   "source": "main_quest_stages.json#MQ07_01; main_quests.json#MQ07; opening_scenes.json#OPN18"
+  },
+  {
+   "id": "MQ07_02",
+   "quest": "MQ07",
+   "stage": "MQ07_02",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Repaired spaces",
+   "text": "See workers use repaired spaces and choose optional individual follow-ups",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC204",
+     "NPC205"
+    ],
+    "count": 1,
+    "site_id": "SET02_BLOCK02",
+    "radius_m": 4.0
+   },
+   "giver": "NPC001",
+   "turn_in": null,
+   "requires": [
+    "MQ07_01_complete"
+   ],
+   "grants": {
+    "class_xp": 1293,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ07_02_complete"
+    ]
+   },
+   "dialogue_ref": "OPN18",
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Lenn or Mila as the follow-up contact is ours.",
+   "source": "main_quest_stages.json#MQ07_02; main_quests.json#MQ07; opening_scenes.json#OPN18"
+  },
+  {
+   "id": "MQ07_03",
+   "quest": "MQ07",
+   "stage": "MQ07_03",
+   "order": 3,
+   "completes_stage": true,
+   "title": "The gathering",
+   "text": "Attend a gathering with the people actually helped; missing side quests do not erase the victory",
+   "objective": {
+    "type": "goto",
+    "targets": [],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 15.0
+   },
+   "giver": "NPC001",
+   "turn_in": null,
+   "requires": [
+    "MQ07_02_complete"
+   ],
+   "grants": {
+    "class_xp": 1292,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ07_03_complete"
+    ]
+   },
+   "dialogue_ref": "OPN19",
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Attendance as reaching the gathering green is ours.",
+   "source": "main_quest_stages.json#MQ07_03; main_quests.json#MQ07; opening_scenes.json#OPN19"
+  },
+  {
+   "id": "MQ07_04",
+   "quest": "MQ07",
+   "stage": "MQ07_04",
+   "order": 4,
+   "completes_stage": true,
+   "title": "A Guild recommendation",
+   "text": "Receive a useful equipment choice and a Guild recommendation for completed work",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC004"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 4.0
+   },
+   "giver": "NPC001",
+   "turn_in": "NPC004",
+   "requires": [
+    "MQ07_03_complete"
+   ],
+   "grants": {
+    "class_xp": 1939,
+    "copper": 40000,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "guild_recommendation_received",
+     "MQ07_04_complete"
+    ],
+    "equipment_choice": {
+     "rarity": "A",
+     "equip_level": 40,
+     "pool": "EQUIP_BAND:EQ_05"
+    }
+   },
+   "dialogue_ref": "OPN19",
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "main_quest_stages.json#MQ07_04; main_quests.json#MQ07; opening_scenes.json#OPN19; opening_objects.json#OP_OBJ15"
+  },
+  {
+   "id": "MQ07_05",
+   "quest": "MQ07",
+   "stage": "MQ07_05",
+   "order": 5,
+   "completes_stage": true,
+   "title": "Toward the city",
+   "text": "Travel with Bartle toward the regional city and see the scale increase gradually",
+   "objective": {
+    "type": "escort",
+    "targets": [
+     "NPC001"
+    ],
+    "count": 1,
+    "site_id": "R03",
+    "radius_m": 400.0
+   },
+   "giver": "NPC001",
+   "turn_in": null,
+   "requires": [
+    "MQ07_04_complete"
+   ],
+   "grants": {
+    "class_xp": 1616,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ07_05_complete"
+    ]
+   },
+   "dialogue_ref": "OPN20",
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Travel with Bartle as an escort to the Confluence region edge is ours.",
+   "source": "main_quest_stages.json#MQ07_05; main_quests.json#MQ07; opening_scenes.json#OPN20"
+  },
+  {
+   "id": "MQ07_06",
+   "quest": "MQ07",
+   "stage": "MQ07_06",
+   "order": 6,
+   "completes_stage": true,
+   "title": "Confluence",
+   "text": "Enter Confluence, gain time to explore shops and services, then notice the Guild's paid investigation",
+   "objective": {
+    "type": "goto",
+    "targets": [],
+    "count": 1,
+    "site_id": "SET03_BLOCK01",
+    "radius_m": 12.0
+   },
+   "giver": "NPC001",
+   "turn_in": null,
+   "requires": [
+    "MQ07_05_complete"
+   ],
+   "grants": {
+    "class_xp": 1939,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "confluence_arrived",
+     "completion_level_floor_40",
+     "MQ07_06_complete"
+    ]
+   },
+   "dialogue_ref": "OPN20",
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Noticing the Guild investigation = reaching the Adventurers Guild block.",
+   "source": "main_quest_stages.json#MQ07_06; main_quests.json#MQ07; opening_scenes.json#OPN20; main_quests.json#MQ07.completion_level_floor"
+  },
+  {
+   "id": "MQ08_01",
+   "quest": "MQ08",
+   "stage": "MQ08_01",
+   "order": 1,
+   "completes_stage": true,
+   "title": "The Guild contract",
+   "text": "Take the Guild contract and record what it asks: causes, affected routes and remaining risk",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC014"
+    ],
+    "count": 1,
+    "site_id": "SET03_BLOCK01",
+    "radius_m": 4.0
+   },
+   "giver": "NPC014",
+   "turn_in": "NPC014",
+   "requires": [
+    "MQ07_06_complete",
+    "class_level>=40"
+   ],
+   "grants": {
+    "class_xp": 3147,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ08_01_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_MQ08",
+   "encounter_ref": null,
+   "level_band": [
+    40,
+    45
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Maren offers the contract at the Guild (our placement; MQ08_04 \"meet Maren\" read as the field meeting).",
+   "source": "main_quest_stages.json#MQ08_01; main_quests.json#MQ08; main_conversations.json#DIA_MQ08; main_quests.json#MQ08.minimum_overall_level"
+  },
+  {
+   "id": "MQ08_02_A",
+   "quest": "MQ08",
+   "stage": "MQ08_02",
+   "order": 2,
+   "completes_stage": false,
+   "title": "Hal's landing",
+   "text": "Walk Hal's landing, Wenna's curved crop boundary and Tobin's bird-fall site; distinguish testimony from rumor",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC010"
+    ],
+    "count": 1,
+    "site_id": "P02",
+    "radius_m": 8.0
+   },
+   "giver": "NPC014",
+   "turn_in": null,
+   "requires": [
+    "MQ08_01_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ08_02_A_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    40,
+    45
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Stage split into three witness visits.",
+   "source": "main_quest_stages.json#MQ08_02; main_quests.json#MQ08; quest_placement_bindings.json#MQ08_02"
+  },
+  {
+   "id": "MQ08_02_B",
+   "quest": "MQ08",
+   "stage": "MQ08_02",
+   "order": 3,
+   "completes_stage": false,
+   "title": "Wenna's crop boundary",
+   "text": "Walk Hal's landing, Wenna's curved crop boundary and Tobin's bird-fall site; distinguish testimony from rumor",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC011"
+    ],
+    "count": 1,
+    "site_id": "P03",
+    "radius_m": 8.0
+   },
+   "giver": "NPC014",
+   "turn_in": null,
+   "requires": [
+    "MQ08_02_A_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ08_02_B_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    40,
+    45
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Stage split into three witness visits.",
+   "source": "main_quest_stages.json#MQ08_02; main_quests.json#MQ08; placements.json#P03"
+  },
+  {
+   "id": "MQ08_02_C",
+   "quest": "MQ08",
+   "stage": "MQ08_02",
+   "order": 4,
+   "completes_stage": true,
+   "title": "Tobin's bird-fall site",
+   "text": "Walk Hal's landing, Wenna's curved crop boundary and Tobin's bird-fall site; distinguish testimony from rumor",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC012"
+    ],
+    "count": 1,
+    "site_id": "SET03_BLOCK03",
+    "radius_m": 6.0
+   },
+   "giver": "NPC014",
+   "turn_in": null,
+   "requires": [
+    "MQ08_02_B_done"
+   ],
+   "grants": {
+    "class_xp": 4720,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ08_02_complete"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    40,
+    45
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Tobin met at his inn; the bird-fall site itself has no canon position.",
+   "source": "main_quest_stages.json#MQ08_02; main_quests.json#MQ08; settlement_blocks.json#SET03_BLOCK03"
+  },
+  {
+   "id": "MQ08_03",
+   "quest": "MQ08",
+   "stage": "MQ08_03",
+   "order": 5,
+   "completes_stage": true,
+   "title": "Sera's bearing",
+   "text": "Compare Sera's lookout bearing and timing to establish the upland basin",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC013"
+    ],
+    "count": 1,
+    "site_id": "P04",
+    "radius_m": 8.0
+   },
+   "giver": "NPC014",
+   "turn_in": null,
+   "requires": [
+    "MQ08_02_complete"
+   ],
+   "grants": {
+    "class_xp": 3933,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ08_03_complete"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    40,
+    45
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "main_quest_stages.json#MQ08_03; main_quests.json#MQ08; quest_placement_bindings.json#MQ08_03"
+  },
+  {
+   "id": "MQ08_04",
+   "quest": "MQ08",
+   "stage": "MQ08_04",
+   "order": 6,
+   "completes_stage": true,
+   "title": "Meet Maren",
+   "text": "Meet Maren cooperatively and combine downstream accounts with her close observations",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC014"
+    ],
+    "count": 1,
+    "site_id": "D04",
+    "radius_m": 20.0
+   },
+   "giver": "NPC014",
+   "turn_in": "NPC014",
+   "requires": [
+    "MQ08_03_complete"
+   ],
+   "grants": {
+    "class_xp": 3540,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ08_04_complete"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    40,
+    45
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "PROVISIONAL (canon audit 2026-10-20): the per-stage class XP/copper split is ours; canon gives only the quest budget (main_quests.json).",
+   "source": "main_quest_stages.json#MQ08_04; main_quests.json#MQ08; quest_placement_bindings.json#MQ08_04"
+  },
+  {
+   "id": "MQ08_05",
+   "quest": "MQ08",
+   "stage": "MQ08_05",
+   "order": 7,
+   "completes_stage": true,
+   "title": "The territorial scavenger",
+   "text": "Secure Steamcut's work approach and defeat the territorial scavenger while workers reach the outlet",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "CR006"
+    ],
+    "count": 1,
+    "site_id": "D04",
+    "radius_m": 30.0
+   },
+   "giver": "NPC014",
+   "turn_in": null,
+   "requires": [
+    "MQ08_04_complete"
+   ],
+   "grants": {
+    "class_xp": 7080,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ08_05_complete"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": "ENC_D04_WORK_REACH",
+   "level_band": [
+    40,
+    45
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "CR006 Zhessik read from \"territorial scavenger\" and D04 minor_threats.",
+   "source": "main_quest_stages.json#MQ08_05; main_quests.json#MQ08; dungeons.json#D04; dungeon_rooms.json#D04_ROOM02; creatures.json#CR006"
+  },
+  {
+   "id": "MQ08_06",
+   "quest": "MQ08",
+   "stage": "MQ08_06",
+   "order": 8,
+   "completes_stage": true,
+   "title": "Normal temperature",
+   "text": "Help remove the rockfall diversion and verify normal downstream temperature before carrying the next lead",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_D04_ROCKFALL",
+     "OBJ_D04_OUTLET_GAUGE"
+    ],
+    "count": 2,
+    "site_id": "D04",
+    "radius_m": 30.0
+   },
+   "giver": "NPC014",
+   "turn_in": "NPC014",
+   "requires": [
+    "MQ08_05_complete"
+   ],
+   "grants": {
+    "class_xp": 5900,
+    "copper": 44000,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "MQ08_06_complete"
+    ],
+    "equipment_choice": {
+     "rarity": "C",
+     "equip_level": 40,
+     "pool": "EQUIP_BAND:EQ_05"
+    }
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    40,
+    45
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Rockfall and gauge are new props.",
+   "source": "main_quest_stages.json#MQ08_06; main_quests.json#MQ08; dungeon_rooms.json#D04_ROOM03"
+  },
+  {
+   "id": "QRIDE01_S01",
+   "quest": "QRIDE01",
+   "stage": "QRIDE01_S01",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Meet Nalo at the public stable",
+   "text": "Meet Nalo at the public stable",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC322"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK07",
+    "radius_m": 4.0
+   },
+   "giver": "NPC322",
+   "turn_in": "NPC322",
+   "requires": [
+    "class_level>=20"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "QRIDE01_S01_complete"
+    ]
+   },
+   "dialogue_ref": "QRIDE01_S01",
+   "encounter_ref": null,
+   "level_band": [
+    20,
+    20
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Nalo's public stable placed at the Keeper shelter block (no stable block in SET01).",
+   "source": "riding_quest_stages.json#QRIDE01_S01; riding_quests.json#QRIDE01"
+  },
+  {
+   "id": "QRIDE01_S02",
+   "quest": "QRIDE01",
+   "stage": "QRIDE01_S02",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Prepare a willing Varushi",
+   "text": "Prepare a willing Varushi",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "MOUNT08"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK07",
+    "radius_m": 3.0
+   },
+   "giver": "NPC322",
+   "turn_in": "NPC322",
+   "requires": [
+    "QRIDE01_S01_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "QRIDE01_S02_complete"
+    ]
+   },
+   "dialogue_ref": "QRIDE01_S02",
+   "encounter_ref": null,
+   "level_band": [
+    20,
+    20
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Preparing the loaned Varushi (MOUNT08) as an interact step is ours.",
+   "source": "riding_quest_stages.json#QRIDE01_S02; riding_quests.json#QRIDE01"
+  },
+  {
+   "id": "QRIDE01_S03",
+   "quest": "QRIDE01",
+   "stage": "QRIDE01_S03",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Walk, turn and stop on the practice path",
+   "text": "Walk, turn and stop on the practice path",
+   "objective": {
+    "type": "goto",
+    "targets": [
+     "OBJ_QRIDE_PRACTICE_CROSSING"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK07",
+    "radius_m": 3.0
+   },
+   "giver": "NPC322",
+   "turn_in": null,
+   "requires": [
+    "QRIDE01_S02_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "QRIDE01_S03_complete"
+    ]
+   },
+   "dialogue_ref": "QRIDE01_S03",
+   "encounter_ref": null,
+   "level_band": [
+    20,
+    20
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Practice path crossing is a new marker; mounted state is required by the runtime.",
+   "source": "riding_quest_stages.json#QRIDE01_S03; riding_quests.json#QRIDE01"
+  },
+  {
+   "id": "QRIDE01_S04",
+   "quest": "QRIDE01",
+   "stage": "QRIDE01_S04",
+   "order": 4,
+   "completes_stage": true,
+   "title": "Return a small stable delivery",
+   "text": "Return a small stable delivery",
+   "objective": {
+    "type": "deliver",
+    "targets": [
+     "OBJ_QRIDE_STABLE_DELIVERY"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK07",
+    "radius_m": 4.0
+   },
+   "giver": "NPC322",
+   "turn_in": "NPC322",
+   "requires": [
+    "QRIDE01_S03_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "QRIDE01_S04_complete",
+     "ground_qualified"
+    ]
+   },
+   "dialogue_ref": "QRIDE01_S04",
+   "encounter_ref": null,
+   "level_band": [
+    20,
+    20
+   ],
+   "urgency": "local safe pause",
+   "provisional": true,
+   "provisional_notes": "Stable delivery parcel is a new prop.",
+   "source": "riding_quest_stages.json#QRIDE01_S04; riding_quests.json#QRIDE01"
+  }
+ ]
+}

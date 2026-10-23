@@ -1,0 +1,524 @@
+{
+ "note": "build-1-40 A3 (2026-10-20): files copied from the woodland pilot (anima-visual-pilot, rev 31 sealed / rev 32 wrist built, not sealed). Sources only; Godot re-imports them. forest_ambience.wav (Sonniss) deliberately not copied.",
+ "files": [
+  {
+   "from": "assets/adapted/moss_boulder_01.glb",
+   "to": "assets/homestead/adapted/moss_boulder_01.glb",
+   "bytes": 2046460,
+   "sha256": "95ec52f5233707de1aa9f2086f03d6645145f80fd5cff27c37a81b3ad667a4df"
+  },
+  {
+   "from": "assets/adapted/moss_boulder_02.glb",
+   "to": "assets/homestead/adapted/moss_boulder_02.glb",
+   "bytes": 2050660,
+   "sha256": "a203b85c8ae95d5f4a050bf240f369360ae228107e215d81c2e695ceced8b36e"
+  },
+  {
+   "from": "assets/adapted/moss_boulder_03.glb",
+   "to": "assets/homestead/adapted/moss_boulder_03.glb",
+   "bytes": 1903668,
+   "sha256": "a3c94f9588ba5ac90145d1d9e46d4b1ecaa37bb0ada3db9e45560f5a6f04154a"
+  },
+  {
+   "from": "assets/adapted/moss_boulder_04.glb",
+   "to": "assets/homestead/adapted/moss_boulder_04.glb",
+   "bytes": 2031608,
+   "sha256": "a6c4c2aacb9529c04c1c917ce11d5b247e6dde167d3f6d0ae5bb6f2cb94418be"
+  },
+  {
+   "from": "assets/adapted/moss_boulder_05.glb",
+   "to": "assets/homestead/adapted/moss_boulder_05.glb",
+   "bytes": 2158472,
+   "sha256": "ff4a585c8bf606c1c7c64b827a0fb060a9c9e37519970803369f287ffc66db92"
+  },
+  {
+   "from": "assets/adapted/moss_boulder_06.glb",
+   "to": "assets/homestead/adapted/moss_boulder_06.glb",
+   "bytes": 1991884,
+   "sha256": "76a7ea805cd2d323a3893463f2d73e01ebbc12a5494ff9a06b666c55c00a63ba"
+  },
+  {
+   "from": "assets/adapted/moss_boulder_07.glb",
+   "to": "assets/homestead/adapted/moss_boulder_07.glb",
+   "bytes": 14051736,
+   "sha256": "4ec296f34f752173eab6875174bfa10ccb28902e2ba333cecfdbfd4ed6d35270"
+  },
+  {
+   "from": "assets/adapted/thaelun_background.glb",
+   "to": "assets/homestead/adapted/thaelun_background.glb",
+   "bytes": 22993232,
+   "sha256": "caf50a581fe1226a50006afb044b83e2ed0799662fdd762412818904a0f5750d"
+  },
+  {
+   "from": "assets/adapted/thaelun_canopy.glb",
+   "to": "assets/homestead/adapted/thaelun_canopy.glb",
+   "bytes": 31831116,
+   "sha256": "10a849b6bf95eaa860a9c64ffe2b8dcc83a77850ec3bbea225e4e2b3532d64dd"
+  },
+  {
+   "from": "assets/adapted/thaelun_high_crown.glb",
+   "to": "assets/homestead/adapted/thaelun_high_crown.glb",
+   "bytes": 31831124,
+   "sha256": "3e1934c0a0eb663d0c751d599e0548e71476b448c0e1839ddffeba9b0b9496c5"
+  },
+  {
+   "from": "assets/adapted/thaelun_native_specimen.glb",
+   "to": "assets/homestead/adapted/thaelun_native_specimen.glb",
+   "bytes": 3087192,
+   "sha256": "25985f4371ef210da0b10dd568790becc9e1b010fe0095075bbbaf529197bf11"
+  },
+  {
+   "from": "assets/adapted/thaelun_young_01.glb",
+   "to": "assets/homestead/adapted/thaelun_young_01.glb",
+   "bytes": 190572,
+   "sha256": "2100acd41ba25eff0a328b071fd9fa6efafcc5d3b52c6a4d78dca4cbc65268f8"
+  },
+  {
+   "from": "assets/adapted/thaelun_young_02.glb",
+   "to": "assets/homestead/adapted/thaelun_young_02.glb",
+   "bytes": 262872,
+   "sha256": "474b2ee35ce36ac6992ead7bce2625a9c83af91694dd44cac2e363b6a3ab845a"
+  },
+  {
+   "from": "assets/adapted/thaelun_young_03.glb",
+   "to": "assets/homestead/adapted/thaelun_young_03.glb",
+   "bytes": 304632,
+   "sha256": "002cf1ef58c9ec1588c907fbc05d31a3f9592be97b638dadd202144871992904"
+  },
+  {
+   "from": "assets/adapted/thaelun-pivot.json",
+   "to": "assets/homestead/adapted/thaelun-pivot.json",
+   "bytes": 413,
+   "sha256": "c70bd9f0c58f51dc247b2c767c838d56180d20929abfde9185663debece2bf14"
+  },
+  {
+   "from": "assets/adapted/catalogue_axe_working.glb",
+   "to": "assets/gathering/tools/catalogue_axe_working.glb",
+   "bytes": 9758028,
+   "sha256": "fa6607fbe99112dee6f17f19dd2982319d6d329f695facb9e42387cf70f2e753"
+  },
+  {
+   "from": "assets/adapted/catalogue_pick_working.glb",
+   "to": "assets/gathering/tools/catalogue_pick_working.glb",
+   "bytes": 9757644,
+   "sha256": "84a82239ed2a5ce8189f0be1d6d0b0129706dae76f3413549b918da8f5a11168"
+  },
+  {
+   "from": "assets/catalogue/coast_land_rocks_02/coast_land_rocks_02.bin",
+   "to": "assets/homestead/catalogue/coast_land_rocks_02/coast_land_rocks_02.bin",
+   "bytes": 36700376,
+   "sha256": "e981af395c1a546c2244d95954b8d4406bd11e26047975772b88418f3728adc6"
+  },
+  {
+   "from": "assets/catalogue/coast_land_rocks_02/coast_land_rocks_02_2k.gltf",
+   "to": "assets/homestead/catalogue/coast_land_rocks_02/coast_land_rocks_02_2k.gltf",
+   "bytes": 2851,
+   "sha256": "976262bd7e645710ae85d94b76f5c84538684a0fede22ccfcdda5c49a6e21c4b"
+  },
+  {
+   "from": "assets/catalogue/coast_land_rocks_02/textures/coast_land_rocks_02_arm_2k.jpg",
+   "to": "assets/homestead/catalogue/coast_land_rocks_02/textures/coast_land_rocks_02_arm_2k.jpg",
+   "bytes": 2946981,
+   "sha256": "e2271f9b0db4646b5d38586495c7ecba627d880f80706048751e5a61ec7736bd"
+  },
+  {
+   "from": "assets/catalogue/coast_land_rocks_02/textures/coast_land_rocks_02_diff_2k.jpg",
+   "to": "assets/homestead/catalogue/coast_land_rocks_02/textures/coast_land_rocks_02_diff_2k.jpg",
+   "bytes": 3236496,
+   "sha256": "a8561f7a988646fb76d2d837c11fa76dbc88c52c7d9ed615ac6eb094cf47a666"
+  },
+  {
+   "from": "assets/catalogue/coast_land_rocks_02/textures/coast_land_rocks_02_nor_gl_2k.jpg",
+   "to": "assets/homestead/catalogue/coast_land_rocks_02/textures/coast_land_rocks_02_nor_gl_2k.jpg",
+   "bytes": 4651001,
+   "sha256": "cd2090efca0ec0faa94d67bd1c1e188b6452910d67a756244ef91fc19066b56d"
+  },
+  {
+   "from": "assets/catalogue/dining_table/dining_table.bin",
+   "to": "assets/homestead/catalogue/dining_table/dining_table.bin",
+   "bytes": 30992,
+   "sha256": "63a493a0bf2eeea4ecc94e5e4cb90c7780fd6cb79e82feed1d3db89ed2b63305"
+  },
+  {
+   "from": "assets/catalogue/dining_table/dining_table_2k.gltf",
+   "to": "assets/homestead/catalogue/dining_table/dining_table_2k.gltf",
+   "bytes": 4165,
+   "sha256": "694264f7637b0bb68e1f54483a43d95d1ac41c26993b5b8f63ed8a5fc4e9e366"
+  },
+  {
+   "from": "assets/catalogue/dining_table/textures/dining_table_arm_2k.jpg",
+   "to": "assets/homestead/catalogue/dining_table/textures/dining_table_arm_2k.jpg",
+   "bytes": 2386874,
+   "sha256": "68e05c23755446328d9cb85d017ce55626ad847ec989908dedb4002f74b4404f"
+  },
+  {
+   "from": "assets/catalogue/dining_table/textures/dining_table_diff_2k.jpg",
+   "to": "assets/homestead/catalogue/dining_table/textures/dining_table_diff_2k.jpg",
+   "bytes": 3345927,
+   "sha256": "47dc7c58b5c37193195cbf91068134562bc6becbd0a2ab5da44bed858b841110"
+  },
+  {
+   "from": "assets/catalogue/dining_table/textures/dining_table_nor_gl_2k.jpg",
+   "to": "assets/homestead/catalogue/dining_table/textures/dining_table_nor_gl_2k.jpg",
+   "bytes": 3225592,
+   "sha256": "1c3a85fce0878216bd28e33afaf8305d674489486c0a78396ce0bd3d45c3c74f"
+  },
+  {
+   "from": "assets/catalogue/fern_02/fern_02.bin",
+   "to": "assets/homestead/catalogue/fern_02/fern_02.bin",
+   "bytes": 176176,
+   "sha256": "fe1abb762bcbbc7ad9e86925c8080437a62add257d9280e9142fdc85c226e64c"
+  },
+  {
+   "from": "assets/catalogue/fern_02/fern_02_1k.gltf",
+   "to": "assets/homestead/catalogue/fern_02/fern_02_1k.gltf",
+   "bytes": 6899,
+   "sha256": "33974295ee19670af4877705fc7d91f33f42d6302f0d44a625e072271223031f"
+  },
+  {
+   "from": "assets/catalogue/fern_02/info.json",
+   "to": "assets/homestead/catalogue/fern_02/info.json",
+   "bytes": 524,
+   "sha256": "6a56e4763edcfa366455b30b89655743282d4a6ce4f693913ec0c6079554748b"
+  },
+  {
+   "from": "assets/catalogue/fern_02/textures/fern_02_arm_1k.jpg",
+   "to": "assets/homestead/catalogue/fern_02/textures/fern_02_arm_1k.jpg",
+   "bytes": 280359,
+   "sha256": "ebfb5d76ce9cbdaec20bcd22dce9b755f0b1b8650ef29ca13555e3e6961025d7"
+  },
+  {
+   "from": "assets/catalogue/fern_02/textures/fern_02_diff_1k.jpg",
+   "to": "assets/homestead/catalogue/fern_02/textures/fern_02_diff_1k.jpg",
+   "bytes": 315705,
+   "sha256": "a828a6e7b4c01c826911e2eac4b3afc7457dab7b3b392a31c681ed88b7d50029"
+  },
+  {
+   "from": "assets/catalogue/fern_02/textures/fern_02_nor_gl_1k.jpg",
+   "to": "assets/homestead/catalogue/fern_02/textures/fern_02_nor_gl_1k.jpg",
+   "bytes": 367222,
+   "sha256": "45bce132c6e96a0864bc89ab5da51361ab3f4afa83a6669ae499ab5ca811f621"
+  },
+  {
+   "from": "assets/materials/bark_brown_02/bark_brown_02_arm_2k.jpg",
+   "to": "assets/homestead/materials/bark_brown_02/bark_brown_02_arm_2k.jpg",
+   "bytes": 849538,
+   "sha256": "d04abcb75755426cb9ae4f3190d5149f631ac35d100b921caeb565e44cd7365a"
+  },
+  {
+   "from": "assets/materials/bark_brown_02/bark_brown_02_diff_2k.jpg",
+   "to": "assets/homestead/materials/bark_brown_02/bark_brown_02_diff_2k.jpg",
+   "bytes": 2356592,
+   "sha256": "285051e34826ace29f4ab438ad35cc1201b2aae0a6157a5f3c0bf6667bbc539e"
+  },
+  {
+   "from": "assets/materials/bark_brown_02/bark_brown_02_nor_gl_2k.jpg",
+   "to": "assets/homestead/materials/bark_brown_02/bark_brown_02_nor_gl_2k.jpg",
+   "bytes": 3707907,
+   "sha256": "aaba4529c3167a7811b4dbf5b4327d054a166c2fc8ea08ebd249a2692adace41"
+  },
+  {
+   "from": "assets/materials/brown_planks_03/brown_planks_03_arm_2k.jpg",
+   "to": "assets/homestead/materials/brown_planks_03/brown_planks_03_arm_2k.jpg",
+   "bytes": 600422,
+   "sha256": "ee1e6f626913af7b56268ac396d887b941f27efc85006f0ec22b416e5d50e570"
+  },
+  {
+   "from": "assets/materials/brown_planks_03/brown_planks_03_diff_2k.jpg",
+   "to": "assets/homestead/materials/brown_planks_03/brown_planks_03_diff_2k.jpg",
+   "bytes": 2411538,
+   "sha256": "1140ceac531c2dfe2e714357e34cd81cce62878ced24fa711b87c4ca24416058"
+  },
+  {
+   "from": "assets/materials/brown_planks_03/brown_planks_03_nor_gl_2k.jpg",
+   "to": "assets/homestead/materials/brown_planks_03/brown_planks_03_nor_gl_2k.jpg",
+   "bytes": 2425492,
+   "sha256": "4aa94e511dda5ed998194debaf6049806f44a0afd3b750168efcd7a35bc0ff4a"
+  },
+  {
+   "from": "assets/materials/dark_wood/dark_wood_arm_2k.jpg",
+   "to": "assets/homestead/materials/dark_wood/dark_wood_arm_2k.jpg",
+   "bytes": 2604559,
+   "sha256": "92583d92c722eb58db4c5e32e35041898f7fee1ce9eca2ae63250ffb7a286fdb"
+  },
+  {
+   "from": "assets/materials/dark_wood/dark_wood_diff_2k.jpg",
+   "to": "assets/homestead/materials/dark_wood/dark_wood_diff_2k.jpg",
+   "bytes": 2894186,
+   "sha256": "ff811f97ab46f1148f2753451fd9d64abf0ab9101e85922ed9f45fc3595a3cf2"
+  },
+  {
+   "from": "assets/materials/dark_wood/dark_wood_nor_gl_2k.jpg",
+   "to": "assets/homestead/materials/dark_wood/dark_wood_nor_gl_2k.jpg",
+   "bytes": 1603278,
+   "sha256": "624c7262c726cbc7da8ad02941dc6c95dec104fdc20e2804560ea112814b1d5d"
+  },
+  {
+   "from": "assets/materials/forest_floor/forest_floor_arm_2k.jpg",
+   "to": "assets/homestead/materials/forest_floor/forest_floor_arm_2k.jpg",
+   "bytes": 3926636,
+   "sha256": "c5d7ae6d2f6a5b801235b0592e62e67c05f25d41d3f5abd8a68565fdec52fbe9"
+  },
+  {
+   "from": "assets/materials/forest_floor/forest_floor_diff_2k.jpg",
+   "to": "assets/homestead/materials/forest_floor/forest_floor_diff_2k.jpg",
+   "bytes": 5452936,
+   "sha256": "308bc5f916dcc113bf276cbfdc411bed48b6a9ce5e3bc0c228faa3d54acf125d"
+  },
+  {
+   "from": "assets/materials/forest_floor/forest_floor_nor_gl_2k.jpg",
+   "to": "assets/homestead/materials/forest_floor/forest_floor_nor_gl_2k.jpg",
+   "bytes": 5367757,
+   "sha256": "27ea9cf7778fd3f5eacc24159d2cfc040878125c2289c3bccc49be5806e87bd1"
+  },
+  {
+   "from": "assets/materials/brown_mud_leaves_01/brown_mud_leaves_01_diff_2k.jpg",
+   "to": "assets/homestead/materials/brown_mud_leaves_01/brown_mud_leaves_01_diff_2k.jpg",
+   "bytes": 4539452,
+   "sha256": "29c997d77f56e4ea16d3e998a306be0c17fddb28ab4822657c7cd8249040ffda"
+  },
+  {
+   "from": "assets/materials/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_2k.jpg",
+   "to": "assets/homestead/materials/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_2k.jpg",
+   "bytes": 5688696,
+   "sha256": "b6ec386e00d9d2a1c3a1da6a98a67066b0dfaa88ddb779341df29700cf081bdf"
+  },
+  {
+   "from": "assets/materials/forest_ground_04/forest_ground_04_diff_2k.jpg",
+   "to": "assets/homestead/materials/forest_ground_04/forest_ground_04_diff_2k.jpg",
+   "bytes": 4529321,
+   "sha256": "24b8aaf4c8547305d80b0e029ec365219ab1b90748d4ca5651bdc9e75bfde5e6"
+  },
+  {
+   "from": "assets/materials/forest_ground_04/forest_ground_04_nor_gl_2k.jpg",
+   "to": "assets/homestead/materials/forest_ground_04/forest_ground_04_nor_gl_2k.jpg",
+   "bytes": 5288849,
+   "sha256": "b37ac799ed410976541e0011c246fca254e74eaa3f096ae7a7d74178db5a6d9b"
+  },
+  {
+   "from": "assets/audio/kenney-impact/impactMining_000.ogg",
+   "to": "assets/audio/gathering/kenney-impact/impactMining_000.ogg",
+   "bytes": 12035,
+   "sha256": "36b4ea107222d073c67ca64dde26944975609202d5090b2f2021213c1a7e35cd"
+  },
+  {
+   "from": "assets/audio/kenney-impact/impactMining_001.ogg",
+   "to": "assets/audio/gathering/kenney-impact/impactMining_001.ogg",
+   "bytes": 11481,
+   "sha256": "61235a18de3f3d92118235398222dbf51d448f1be70b1c8bc962b10b86f2d9c6"
+  },
+  {
+   "from": "assets/audio/kenney-impact/impactMining_002.ogg",
+   "to": "assets/audio/gathering/kenney-impact/impactMining_002.ogg",
+   "bytes": 11235,
+   "sha256": "059558ec751115ca6b1441e00f0adc837c1a3eeb0a066b109e0fd879fc5d0b0c"
+  },
+  {
+   "from": "assets/audio/kenney-impact/impactMining_003.ogg",
+   "to": "assets/audio/gathering/kenney-impact/impactMining_003.ogg",
+   "bytes": 12160,
+   "sha256": "4237fa2cd80364ad81cd0af44f67d7497f1c5edcc7bdb02cd22be2ba4580c83d"
+  },
+  {
+   "from": "assets/audio/kenney-impact/impactMining_004.ogg",
+   "to": "assets/audio/gathering/kenney-impact/impactMining_004.ogg",
+   "bytes": 11668,
+   "sha256": "8ca3a99d85d845751ad8ce7b40509da58263a62e48cde70e5a30b5ccef4c9a3b"
+  },
+  {
+   "from": "assets/audio/kenney-impact/impactWood_heavy_000.ogg",
+   "to": "assets/audio/gathering/kenney-impact/impactWood_heavy_000.ogg",
+   "bytes": 6233,
+   "sha256": "15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d"
+  },
+  {
+   "from": "assets/audio/kenney-impact/impactWood_heavy_001.ogg",
+   "to": "assets/audio/gathering/kenney-impact/impactWood_heavy_001.ogg",
+   "bytes": 6239,
+   "sha256": "f1b07a53ac10c615fff9ba470511fdeb722b5902e1a8520759fc20ad6f546015"
+  },
+  {
+   "from": "assets/audio/kenney-impact/impactWood_heavy_002.ogg",
+   "to": "assets/audio/gathering/kenney-impact/impactWood_heavy_002.ogg",
+   "bytes": 6146,
+   "sha256": "ce1e06f2a05f2634c645cb72f6a1623e64bc2d92be34917430a61031fb6597d4"
+  },
+  {
+   "from": "assets/audio/kenney-impact/impactWood_heavy_003.ogg",
+   "to": "assets/audio/gathering/kenney-impact/impactWood_heavy_003.ogg",
+   "bytes": 6181,
+   "sha256": "af07511902b309b3f6d8f0e1fafbe93869127fb88099ebdc0aa6a00a98dc3cb0"
+  },
+  {
+   "from": "assets/audio/kenney-impact/impactWood_heavy_004.ogg",
+   "to": "assets/audio/gathering/kenney-impact/impactWood_heavy_004.ogg",
+   "bytes": 6253,
+   "sha256": "2c647ae6bd29c72ae2523f7e16e325d8d331b75cc99ab4f637c48a0e11c34677"
+  },
+  {
+   "from": "assets/audio/kenney-impact/kenney-impact-sounds-License.txt",
+   "to": "assets/audio/gathering/kenney-impact/kenney-impact-sounds-License.txt",
+   "bytes": 608,
+   "sha256": "b49aa9c56b04528b95913de13e506a0f7c5e807b9925db9bfef86af1f91120db"
+  },
+  {
+   "from": "assets/audio/wood_chop_cc0.ogg",
+   "to": "assets/audio/gathering/wood_chop_cc0.ogg",
+   "bytes": 9370,
+   "sha256": "d00c2b3c9fff07e376145c8c8c45c90e5084ec192f6ce0387db233f7b86f1486"
+  },
+  {
+   "from": "assets/audio/kenney-rpg-license.txt",
+   "to": "assets/audio/gathering/kenney-rpg-license.txt",
+   "bytes": 478,
+   "sha256": "5735dfd72cb64cbbceda4ebc00c380c41ca680edb82ff153aa7c9ab97614c539"
+  },
+  {
+   "from": "data/pilot.json",
+   "to": "data/homestead/site.json",
+   "bytes": 3217,
+   "sha256": "16bbe200b735560e3c15d74bd557664e65200f13e9241847688c1793c2ea0bd9"
+  },
+  {
+   "from": "data/starter_resources.json",
+   "to": "data/homestead/starter_resources.json",
+   "bytes": 7204,
+   "sha256": "574eb104aee0e60cd0c71e77fd076dadb80928a2d9d56bb003eedc913664722a",
+   "copy_note": "A3 fix round 2026-10-20: provenance \"path\" fields rewritten from absolute machine paths to repo-relative (docs/review/...) or res:// forms; sha256 above is the pilot source",
+   "copy_bytes": 7099,
+   "copy_sha256": "63d725d379ec60688cbfa7007c8f5e582729acb2f51af72baa334bc895bc789b"
+  },
+  {
+   "from": "data/gathering_equipment.json",
+   "to": "data/homestead/gathering_equipment.json",
+   "bytes": 74554,
+   "sha256": "d8cf11a09392accbb92e653a5374df8e4bbc3277b2425c39174017c1d7ffd5f9",
+   "copy_note": "A3 fix round 2026-10-20: provenance \"path\" fields rewritten from absolute machine paths to repo-relative (docs/review/...) or res:// forms; sha256 above is the pilot source",
+   "copy_bytes": 74533,
+   "copy_sha256": "57b66b8d24c476bb0bd5977e5a2b4ebfa65315545e7c126a5818742975d5b534"
+  },
+  {
+   "from": "data/input_contract.json",
+   "to": "data/homestead/input_contract.json",
+   "bytes": 3653,
+   "sha256": "eaa88f5e5bcb65a5710096010e9cbeb988c2ea0f07412f11d80e7cd2a73ff27e",
+   "copy_note": "A3 fix round 2026-10-20: provenance \"path\" fields rewritten from absolute machine paths to repo-relative (docs/review/...) or res:// forms; sha256 above is the pilot source",
+   "copy_bytes": 3493,
+   "copy_sha256": "ad1f42acfc6ac40a3a6f07d2a9afc00a4192163a8c0403cf201c1f42d717ddf2"
+  },
+  {
+   "from": "data/terrain.f32",
+   "to": "data/homestead/terrain.f32",
+   "bytes": 412164,
+   "sha256": "1dcf8eb7100802eabf12bc9c957227c0d438bd62cdf75922baa9f25dbc9d6f2a"
+  },
+  {
+   "from": "shaders/catalogue_tool_reskin.gdshader",
+   "to": "shaders/homestead/catalogue_tool_reskin.gdshader",
+   "bytes": 633,
+   "sha256": "2726ff9b6c741abe48286934ca59eed368ef0f3039b4d34d9a12a8971c051dc2"
+  },
+  {
+   "from": "shaders/flower_spire.gdshader",
+   "to": "shaders/homestead/flower_spire.gdshader",
+   "bytes": 347,
+   "sha256": "7ca90212ca38f24da963107a1ca89341f303e43ff54ea624e4778aed3a811f48"
+  },
+  {
+   "from": "shaders/foliage.gdshader",
+   "to": "shaders/homestead/foliage.gdshader",
+   "bytes": 588,
+   "sha256": "2e9074ba509d8041a6d1bede3e57ddb0792bae3f7f0a22a8a4c71792c8c016a4"
+  },
+  {
+   "from": "shaders/ground.gdshader",
+   "to": "shaders/homestead/ground.gdshader",
+   "bytes": 1305,
+   "sha256": "74f8dd4a5eef025bec717ab80f90e07fc28d1c1204504718e2b6bdf012f7f216"
+  },
+  {
+   "from": "shaders/house_cladding.gdshader",
+   "to": "shaders/homestead/house_cladding.gdshader",
+   "bytes": 580,
+   "sha256": "8554b0442599f4d1dbef4e17075604f5c3ebb45a992da17fc936c5d7842aadd7"
+  },
+  {
+   "from": "shaders/moss_boulder.gdshader",
+   "to": "shaders/homestead/moss_boulder.gdshader",
+   "bytes": 1367,
+   "sha256": "16e47cd3234400025fe90089917b13885713c4ecfaf1dad8af8dabf6f9ed5816"
+  },
+  {
+   "from": "shaders/native_bark.gdshader",
+   "to": "shaders/homestead/native_bark.gdshader",
+   "bytes": 2110,
+   "sha256": "0d355c7303341261607512b2bd2ca687871e3292ba868544f05ff369d5cbac0b"
+  },
+  {
+   "from": "shaders/native_leaf.gdshader",
+   "to": "shaders/homestead/native_leaf.gdshader",
+   "bytes": 1283,
+   "sha256": "c6c0bb4cb54ed533ad82f66df27b77b7d30cda72625e7731ec0edd12811b18a6"
+  },
+  {
+   "from": "shaders/trail_flora.gdshader",
+   "to": "shaders/homestead/trail_flora.gdshader",
+   "bytes": 743,
+   "sha256": "31b131e89da6225ad06760705f15c4c6a0cd6eab774e33491e89baf1a8042fa1"
+  },
+  {
+   "from": "shaders/veyrite_seam.gdshader",
+   "to": "shaders/homestead/veyrite_seam.gdshader",
+   "bytes": 515,
+   "sha256": "4ee9e4fde63b970cc0d2e5538c12959a457459c271eb809e7782ba601ea637a4"
+  },
+  {
+   "from": "shaders/violet_cup.gdshader",
+   "to": "shaders/homestead/violet_cup.gdshader",
+   "bytes": 531,
+   "sha256": "a7ff7734205c5301d901d868b5003d5a8dd851ed7259f6563f46e4da34f2bbb0"
+  }
+ ],
+ "scripts": [
+  {
+   "from": "scripts/pilot.gd",
+   "to": "scripts/homestead/homestead_site.gd (ported, edited)",
+   "sha256": "82767ce48f955ddf6a133fd03bf6942c07cc0b81128f509a6b44921b45f3f248"
+  },
+  {
+   "from": "scripts/starter_resources.gd",
+   "to": "scripts/homestead/starter_resources.gd (ported, edited)",
+   "sha256": "2a1ea22c31d858a416d8553aad42b45901dfeda1b55c6e444767d2225bb26226"
+  },
+  {
+   "from": "scripts/forest_accents.gd",
+   "to": "scripts/homestead/forest_accents.gd (paths only)",
+   "sha256": "d8c9f11c64e339c06676002d939785d0d1a3a6fce00be363146de3ba734d2b81"
+  },
+  {
+   "from": "scripts/gathering_visual.gd",
+   "to": "scripts/gathering_motion/gathering_visual.gd (ported, edited)",
+   "sha256": "9fba04b4c4fa0489b898ef1d7e25ee58274971c895d3fc6cfb63a654164847d0"
+  },
+  {
+   "from": "scripts/gathering_contact_feedback.gd",
+   "to": "scripts/gathering_motion/gathering_contact_feedback.gd (ported, edited)",
+   "sha256": "e6f656876b3fb04e960399507c1aaa6ba6f04e3414b078c1bdeb5e64d2d50db4"
+  },
+  {
+   "from": "scripts/gathering_contact_modifier.gd",
+   "to": "scripts/gathering_motion/gathering_contact_modifier.gd (switches frozen)",
+   "sha256": "17002b8521ffddab968440745c1a271d7c8ad4b4edf670b9d75bda922b574ad2"
+  },
+  {
+   "from": "scripts/gathering_grip_modifier.gd",
+   "to": "scripts/gathering_motion/gathering_grip_modifier.gd (switches frozen)",
+   "sha256": "ca6a3fc1694630c410415082f116c175ea15289fce90caf57226cbd02a95725e"
+  },
+  {
+   "from": "scripts/gathering_body_modifier.gd",
+   "to": "scripts/gathering_motion/gathering_body_modifier.gd (switches frozen)",
+   "sha256": "2981b1adda657156654d38c00a0b9d919fc9da3c24369db7ae55fc8fe5d68409"
+  }
+ ]
+}

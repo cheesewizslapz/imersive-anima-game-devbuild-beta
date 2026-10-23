@@ -1,0 +1,407 @@
+[
+  {
+    "id": "OPEN01",
+    "order": 1,
+    "name": "Family morning",
+    "quest": "MQ01",
+    "stage": "MQ01_01",
+    "source_scene": "OPN01",
+    "site": "SITE_OPEN_HOME",
+    "requires_all": [],
+    "completion_event": "family_morning_finished",
+    "grants_flags": [
+      "home_morning_seen"
+    ],
+    "completes_stage": false,
+    "action": "Speak at breakfast or choose Ready to pack. Optional family conversations remain available; never require exhausting every dialogue branch.",
+    "guard": "The family is alive, affectionate and curious about the journey.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN02",
+    "order": 2,
+    "name": "Pack for departure",
+    "quest": "MQ01",
+    "stage": "MQ01_01",
+    "source_scene": "OPN01",
+    "site": "SITE_OPEN_HOME",
+    "requires_all": [
+      "home_morning_seen"
+    ],
+    "completion_event": "starter_pack_committed",
+    "grants_flags": [
+      "home_packed"
+    ],
+    "completes_stage": false,
+    "action": "Interact with the half-ready pack. Grant the selected class starter kit and common supplies once by receipt.",
+    "guard": "Show actual bag entries and one class-level ability; a catalog preview does not count as owned equipment.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN03",
+    "order": 3,
+    "name": "Choose a keepsake",
+    "quest": "MQ01",
+    "stage": "MQ01_01",
+    "source_scene": "OPN02",
+    "site": "SITE_OPEN_HOME",
+    "requires_all": [
+      "home_packed"
+    ],
+    "completion_event": "keepsake_decision_committed",
+    "grants_flags": [
+      "keepsake_decided"
+    ],
+    "completes_stage": false,
+    "action": "Choose the family letter, small tool or token, or explicitly leave them here. All four outcomes satisfy the same non-power decision.",
+    "guard": "Only one optional keepsake instance; no secret key, stat boost or penalty for declining.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN04",
+    "order": 4,
+    "name": "Say goodbye and leave",
+    "quest": "MQ01",
+    "stage": "MQ01_01",
+    "source_scene": "OPN02",
+    "site": "SITE_OPEN_HOME",
+    "requires_all": [
+      "keepsake_decided"
+    ],
+    "completion_event": "homestead_gate_crossed",
+    "grants_flags": [
+      "home_departed",
+      "MQ01_01_complete"
+    ],
+    "completes_stage": true,
+    "action": "Say goodbye or use the brief farewell, then cross the garden gate. Commit the first main stage after the actual crossing.",
+    "guard": "Family remains reachable; no forced gender, race, surname or garage origin.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN05",
+    "order": 5,
+    "name": "Find a usable camp",
+    "quest": "MQ01",
+    "stage": "MQ01_02",
+    "source_scene": "OPN03",
+    "site": "SITE_OPEN_TRAIL",
+    "requires_all": [
+      "MQ01_01_complete"
+    ],
+    "completion_event": "camp_site_inspected",
+    "grants_flags": [
+      "camp_water_known",
+      "camp_shelter_known",
+      "MQ01_02_complete"
+    ],
+    "completes_stage": true,
+    "action": "Inspect both the water and dry shelter markers. Optional discoveries do not block the usable path.",
+    "guard": "Do not reveal the World Tree through a scenic camera cut.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN06",
+    "order": 6,
+    "name": "Choose the evening meal",
+    "quest": "MQ01",
+    "stage": "MQ01_03",
+    "source_scene": "OPN03",
+    "site": "SITE_OPEN_CAMP",
+    "requires_all": [
+      "MQ01_02_complete"
+    ],
+    "completion_event": "camp_food_resolved",
+    "grants_flags": [
+      "camp_food_ready",
+      "MQ01_03_complete"
+    ],
+    "completes_stage": true,
+    "action": "Set aside supplied food, cook from supplied ingredients, or resolve a local optional food activity. Supplied food always provides a non-hunt route.",
+    "guard": "No mandatory Hunting, Fishing, Cooking or crafting level.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN07",
+    "order": 7,
+    "name": "Settle into camp",
+    "quest": "MQ01",
+    "stage": "MQ01_04",
+    "source_scene": "OPN03",
+    "site": "SITE_OPEN_CAMP",
+    "requires_all": [
+      "MQ01_03_complete"
+    ],
+    "completion_event": "camp_evening_confirmed",
+    "grants_flags": [
+      "camp_ready",
+      "MQ01_04_complete"
+    ],
+    "completes_stage": true,
+    "action": "Use the prepared camp and choose Rest until evening when ready. Allow a quiet moment with firelight and forest sound before the event.",
+    "guard": "Wait for player confirmation; no event starts while a bag/menu obscures the escape prompt.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN08",
+    "order": 8,
+    "name": "Reach shelter during the clash",
+    "quest": "MQ01",
+    "stage": "MQ01_05",
+    "source_scene": "OPN04",
+    "site": "SITE_OPEN_CAMP",
+    "requires_all": [
+      "MQ01_04_complete"
+    ],
+    "completion_event": "clash_shelter_secured",
+    "grants_flags": [
+      "clash_shelter_reached",
+      "MQ01_05_complete"
+    ],
+    "completes_stage": true,
+    "action": "React to readable falling debris, reach solid shelter, and remain safe through the final visible impact.",
+    "guard": "Neither divine manifestation is an attack target or identified as Salarn.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN09",
+    "order": 9,
+    "name": "Recover at dawn",
+    "quest": "MQ01",
+    "stage": "MQ01_06",
+    "source_scene": "OPN04",
+    "site": "SITE_OPEN_CAMP",
+    "requires_all": [
+      "MQ01_05_complete"
+    ],
+    "completion_event": "dawn_recovery_finished",
+    "grants_flags": [
+      "clash_survived",
+      "MQ01_06_complete"
+    ],
+    "completes_stage": true,
+    "action": "Inspect the damaged camp and recover the visible personal pack, then take the road. Its inventory is retained ownership, not another starter grant.",
+    "guard": "Complete MQ01 once; store any pending equipment choice rather than dropping it into scenery.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN10",
+    "order": 10,
+    "name": "Meet Bartle",
+    "quest": "MQ02",
+    "stage": "MQ02_01",
+    "source_scene": "OPN05",
+    "site": "SITE_OPEN_ROAD",
+    "requires_all": [
+      "MQ01_06_complete"
+    ],
+    "completion_event": "bartle_road_offer_accepted",
+    "grants_flags": [
+      "bartle_met",
+      "MQ02_01_complete"
+    ],
+    "completes_stage": true,
+    "action": "Approach the wagon and speak to Bartle while he holds the already-safe frightened animal.",
+    "guard": "Accept when ready; no escort clock or cargo decay.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN11",
+    "order": 11,
+    "name": "Secure the wagon approach",
+    "quest": "MQ02",
+    "stage": "MQ02_02",
+    "source_scene": "OPN05",
+    "site": "SITE_OPEN_ROAD",
+    "requires_all": [
+      "MQ02_01_complete"
+    ],
+    "completion_event": "road_scavenger_group_resolved",
+    "grants_flags": [
+      "bartle_approach_safe",
+      "MQ02_02_complete"
+    ],
+    "completes_stage": true,
+    "action": "Resolve all three members of the local dangerous scavenger group. Use the specified first encounter; defeat or a completed retreat resolves an individual once.",
+    "guard": "Bartle and his animal remain in the safe bay. The later market escape is a different event.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN12",
+    "order": 12,
+    "name": "Recover marked cargo",
+    "quest": "MQ02",
+    "stage": "MQ02_03",
+    "source_scene": "OPN05",
+    "site": "SITE_OPEN_ROAD",
+    "requires_all": [
+      "MQ02_02_complete"
+    ],
+    "completion_event": "bartle_three_cargo_secured",
+    "grants_flags": [
+      "bartle_cargo_recovered",
+      "MQ02_03_complete"
+    ],
+    "completes_stage": true,
+    "action": "Recover the three uniquely identified cargo props beside the road. Record each identity in quest escrow, independent of bag capacity.",
+    "guard": "Generic materials cannot replace quest cargo, and cargo cannot be sold or consumed in crafting.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN13",
+    "order": 13,
+    "name": "Choose the first load",
+    "quest": "MQ02",
+    "stage": "MQ02_04",
+    "source_scene": "OPN05",
+    "site": "SITE_OPEN_ROAD",
+    "requires_all": [
+      "MQ02_03_complete"
+    ],
+    "completion_event": "bartle_load_order_committed",
+    "grants_flags": [
+      "bartle_load_order_set",
+      "MQ02_04_complete"
+    ],
+    "completes_stage": true,
+    "action": "Choose lamp stock, food parcel or workshop fittings first. Bartle acknowledges that choice and all three are loaded.",
+    "guard": "Only a short reaction changes; no hidden starving-household consequence.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN14",
+    "order": 14,
+    "name": "Share the road",
+    "quest": "MQ02",
+    "stage": "MQ02_05",
+    "source_scene": "OPN05",
+    "site": "SITE_OPEN_ESCORT",
+    "requires_all": [
+      "MQ02_04_complete"
+    ],
+    "completion_event": "bartle_two_road_legs_finished",
+    "grants_flags": [
+      "wagon_leg_a_done",
+      "wagon_leg_b_done",
+      "MQ02_05_complete"
+    ],
+    "completes_stage": true,
+    "action": "Complete two short active stretches. Wagon waits at each visible bay, catches up safely after path interruption and never traps a player behind it.",
+    "guard": "No added ambush, forced miles-long escort or repeated combat reward.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN15",
+    "order": 15,
+    "name": "Arrive beneath the town trees",
+    "quest": "MQ02",
+    "stage": "MQ02_06",
+    "source_scene": "OPN05",
+    "site": "SITE_OPEN_TOWN",
+    "requires_all": [
+      "MQ02_05_complete"
+    ],
+    "completion_event": "ford_trading_yard_entered",
+    "grants_flags": [
+      "ford_arrived"
+    ],
+    "completes_stage": false,
+    "action": "Enter the trading yard. Frame giant local trees first, then bring in market sounds. Bartle introduces the help he received.",
+    "guard": "Confluence and its Guild investigation still arrive around forty; this is Old Crown Ford.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN16",
+    "order": 16,
+    "name": "Meet Ketta and reach the inn",
+    "quest": "MQ02",
+    "stage": "MQ02_06",
+    "source_scene": "OPN05",
+    "site": "SITE_OPEN_TOWN",
+    "requires_all": [
+      "ford_arrived"
+    ],
+    "completion_event": "wagon_introductions_finished",
+    "grants_flags": [
+      "ketta_met",
+      "inn_invitation_received"
+    ],
+    "completes_stage": false,
+    "action": "Ketta checks the damaged wheel, Elda hears the useful road account and Bartle directs the player to Dena. Explain the public bench if inspected.",
+    "guard": "No one explains the divine identities. The first room and meal are available without an unrelated money grind.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  },
+  {
+    "id": "OPEN17",
+    "order": 17,
+    "name": "Supper and first safe night",
+    "quest": "MQ02",
+    "stage": "MQ02_06",
+    "source_scene": "OPN07",
+    "site": "SITE_OPEN_INN",
+    "requires_all": [
+      "inn_invitation_received"
+    ],
+    "completion_event": "first_inn_rest_finished",
+    "grants_flags": [
+      "first_inn_rest",
+      "opening_slice_complete",
+      "MQ02_06_complete"
+    ],
+    "completes_stage": true,
+    "action": "Share or briefly acknowledge the toast, optionally talk with travelers, then use the bed. Save a safe town morning with the next story hook available.",
+    "guard": "Warmth, pride and uncertainty coexist. Later visits use ordinary greetings and do not repeat the first toast.",
+    "interaction": "Actual world actor/prop within three metres, or a reached authored trigger. Pause the prompt while typing or in modal dialogue. Server/host validates the relevant entity and active stage.",
+    "event_policy": "One authoritative event ID and monotonic campaign revision. Duplicate or stale events return the original result without reissuing XP, items or dialogue outcomes.",
+    "autosave": "Critical atomic campaign checkpoint: persist matching quest/inventory/economy revision immediately and acknowledge durable completion; autosave_soon periodic throttling is not sufficient. See OPEN_SAVE_CRITICAL.",
+    "retry": "Preserve committed flags, cargo identities and receipts. Genuine death uses chapter 43 and a safe physical grave; failed choreography resumes only its active attempt."
+  }
+]

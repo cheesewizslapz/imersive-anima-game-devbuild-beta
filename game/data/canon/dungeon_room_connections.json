@@ -1,0 +1,450 @@
+[
+  {
+    "id": "D01_EDGE01",
+    "dungeon": "D01",
+    "origin": "D01_ROOM01",
+    "destination": "D01_ROOM02",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D01_EDGE02",
+    "dungeon": "D01",
+    "origin": "D01_ROOM02",
+    "destination": "D01_ROOM03",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D01_EDGE03",
+    "dungeon": "D01",
+    "origin": "D01_ROOM03",
+    "destination": "D01_ROOM04",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D02_EDGE01",
+    "dungeon": "D02",
+    "origin": "D02_ROOM01",
+    "destination": "D02_ROOM02",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D02_EDGE02",
+    "dungeon": "D02",
+    "origin": "D02_ROOM02",
+    "destination": "D02_ROOM03",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D02_EDGE03",
+    "dungeon": "D02",
+    "origin": "D02_ROOM03",
+    "destination": "D02_ROOM04",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D03_EDGE01",
+    "dungeon": "D03",
+    "origin": "D03_ROOM01",
+    "destination": "D03_ROOM02",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D03_EDGE02",
+    "dungeon": "D03",
+    "origin": "D03_ROOM02",
+    "destination": "D03_ROOM03",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D03_EDGE03",
+    "dungeon": "D03",
+    "origin": "D03_ROOM03",
+    "destination": "D03_ROOM04",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D04_EDGE01",
+    "dungeon": "D04",
+    "origin": "D04_ROOM01",
+    "destination": "D04_ROOM02",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D04_EDGE02",
+    "dungeon": "D04",
+    "origin": "D04_ROOM02",
+    "destination": "D04_ROOM03",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D04_EDGE03",
+    "dungeon": "D04",
+    "origin": "D04_ROOM03",
+    "destination": "D04_ROOM04",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D05_EDGE01",
+    "dungeon": "D05",
+    "origin": "D05_ROOM01",
+    "destination": "D05_ROOM02",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D05_EDGE02",
+    "dungeon": "D05",
+    "origin": "D05_ROOM02",
+    "destination": "D05_ROOM03",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D05_EDGE03",
+    "dungeon": "D05",
+    "origin": "D05_ROOM03",
+    "destination": "D05_ROOM04",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D06_EDGE01",
+    "dungeon": "D06",
+    "origin": "D06_ROOM01",
+    "destination": "D06_ROOM02",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D06_EDGE02",
+    "dungeon": "D06",
+    "origin": "D06_ROOM02",
+    "destination": "D06_ROOM03",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D06_EDGE03",
+    "dungeon": "D06",
+    "origin": "D06_ROOM03",
+    "destination": "D06_ROOM04",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D07_EDGE01",
+    "dungeon": "D07",
+    "origin": "D07_ROOM01",
+    "destination": "D07_ROOM02",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D07_EDGE02",
+    "dungeon": "D07",
+    "origin": "D07_ROOM02",
+    "destination": "D07_ROOM03",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D07_EDGE03",
+    "dungeon": "D07",
+    "origin": "D07_ROOM03",
+    "destination": "D07_ROOM04",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D08_EDGE01",
+    "dungeon": "D08",
+    "origin": "D08_ROOM01",
+    "destination": "D08_ROOM02",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D08_EDGE02",
+    "dungeon": "D08",
+    "origin": "D08_ROOM02",
+    "destination": "D08_ROOM03",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D08_EDGE03",
+    "dungeon": "D08",
+    "origin": "D08_ROOM03",
+    "destination": "D08_ROOM04",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D09_EDGE01",
+    "dungeon": "D09",
+    "origin": "D09_ROOM01",
+    "destination": "D09_ROOM02",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D09_EDGE02",
+    "dungeon": "D09",
+    "origin": "D09_ROOM02",
+    "destination": "D09_ROOM03",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D09_EDGE03",
+    "dungeon": "D09",
+    "origin": "D09_ROOM03",
+    "destination": "D09_ROOM04",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D10_EDGE01",
+    "dungeon": "D10",
+    "origin": "D10_ROOM01",
+    "destination": "D10_ROOM02",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D10_EDGE02",
+    "dungeon": "D10",
+    "origin": "D10_ROOM02",
+    "destination": "D10_ROOM03",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D10_EDGE03",
+    "dungeon": "D10",
+    "origin": "D10_ROOM03",
+    "destination": "D10_ROOM04",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D11_EDGE01",
+    "dungeon": "D11",
+    "origin": "D11_ROOM01",
+    "destination": "D11_ROOM02",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D11_EDGE02",
+    "dungeon": "D11",
+    "origin": "D11_ROOM02",
+    "destination": "D11_ROOM03",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D11_EDGE03",
+    "dungeon": "D11",
+    "origin": "D11_ROOM03",
+    "destination": "D11_ROOM04",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D12_EDGE01",
+    "dungeon": "D12",
+    "origin": "D12_ROOM01",
+    "destination": "D12_ROOM02",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D12_EDGE02",
+    "dungeon": "D12",
+    "origin": "D12_ROOM02",
+    "destination": "D12_ROOM03",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D12_EDGE03",
+    "dungeon": "D12",
+    "origin": "D12_ROOM03",
+    "destination": "D12_ROOM04",
+    "width_m": 6,
+    "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+    "id": "D13_EDGE01",
+    "dungeon": "D13",
+    "origin": "D13_ROOM01",
+    "destination": "D13_ROOM02",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": false,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D13_EDGE02",
+    "dungeon": "D13",
+    "origin": "D13_ROOM02",
+    "destination": "D13_ROOM03",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": false,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D13_EDGE03",
+    "dungeon": "D13",
+    "origin": "D13_ROOM02",
+    "destination": "D13_ROOM04",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": false,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D13_EDGE04",
+    "dungeon": "D13",
+    "origin": "D13_ROOM04",
+    "destination": "D13_ROOM01",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": true,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D14_EDGE01",
+    "dungeon": "D14",
+    "origin": "D14_ROOM01",
+    "destination": "D14_ROOM02",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": false,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D14_EDGE02",
+    "dungeon": "D14",
+    "origin": "D14_ROOM02",
+    "destination": "D14_ROOM03",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": false,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D14_EDGE03",
+    "dungeon": "D14",
+    "origin": "D14_ROOM02",
+    "destination": "D14_ROOM04",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": false,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D14_EDGE04",
+    "dungeon": "D14",
+    "origin": "D14_ROOM04",
+    "destination": "D14_ROOM01",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": true,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D15_EDGE01",
+    "dungeon": "D15",
+    "origin": "D15_ROOM01",
+    "destination": "D15_ROOM02",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": false,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D15_EDGE02",
+    "dungeon": "D15",
+    "origin": "D15_ROOM02",
+    "destination": "D15_ROOM03",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": false,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D15_EDGE03",
+    "dungeon": "D15",
+    "origin": "D15_ROOM02",
+    "destination": "D15_ROOM04",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": false,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D15_EDGE04",
+    "dungeon": "D15",
+    "origin": "D15_ROOM04",
+    "destination": "D15_ROOM01",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": true,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D16_EDGE01",
+    "dungeon": "D16",
+    "origin": "D16_ROOM01",
+    "destination": "D16_ROOM02",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": false,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D16_EDGE02",
+    "dungeon": "D16",
+    "origin": "D16_ROOM02",
+    "destination": "D16_ROOM03",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": false,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D16_EDGE03",
+    "dungeon": "D16",
+    "origin": "D16_ROOM02",
+    "destination": "D16_ROOM04",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": false,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  },
+  {
+    "id": "D16_EDGE04",
+    "dungeon": "D16",
+    "origin": "D16_ROOM04",
+    "destination": "D16_ROOM01",
+    "width_m": 6,
+    "return_route": "Last edge is a clear-triggered shortcut; side room is never required for the boss.",
+    "requires_clear": true,
+    "geometry_status": "Local topology only; fit passage curves during blockout."
+  }
+]

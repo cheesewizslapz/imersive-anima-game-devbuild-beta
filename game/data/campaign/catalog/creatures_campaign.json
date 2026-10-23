@@ -1,0 +1,1568 @@
+{
+ "note": "Canon creatures up to level 40 (regions R01-R03) as data/life/monsters.json-style kind dictionaries: the keys AmbientMonster.setup and its states read (hp, damage, windup_s, recover_s, reach_m, notice_m, lose_m, speed_*, temper, level_band, models, model_scale, bar_y, respawn_s, chase_leash_m ...). Canon numbers: hp = round((100+24*(L-1)) * health_multiplier); move damage = (12+4*(L-1)) * attack_multiplier * damage_coefficient; windup_s/recover_s/reach_m = the first damaging move; all three canon moves are in \"moves\". Movement feel, size and the model come from an existing v4.3 kind (\"standin\"): every model is a STAND-IN (accepted false) until canon creature art exists. weight 0, rings [] and biomes [] keep the legacy ambient spawner from ever picking these; the campaign encounter director spawns them. drop_table names a canon loot_tables id (LOOT_*) that data/economy/drops.json does not have yet; \"\" = ordinary enemy rates (no canon numbers). | build-1-40 C0b (2026-10-20): ordinary species name their campaign table (drop_table = CAMP_SPECIES_<canon id>) instead of relying on the adapter default; tools/canon_to_game.py must write the same before a regeneration. | canon audit 2026-10-20: dungeon boss kinds now carry the dungeon_encounters.json level/hp/multipliers (they disagreed).",
+ "revision": "2026-10-18-consolidated-v1",
+ "generated_by": "tools/canon_to_game.py",
+ "provisional": true,
+ "generated_utc": "2026-10-20T05:23:55Z",
+ "level_cap": 40,
+ "regions": [
+  "R01",
+  "R02",
+  "R03"
+ ],
+ "counts": {
+  "kinds": 15,
+  "species": 8,
+  "by_variant": {
+   "species": 8,
+   "dungeon_boss": 4,
+   "wilderness_boss": 2,
+   "opening_encounter": 1
+  }
+ },
+ "kinds": {
+  "cr001_ruvashi": {
+   "name": "Ruvashi",
+   "canon_id": "CR001",
+   "models": [
+    "res://assets/creatures_v4/mirror_boar.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 10,
+   "level_band": [
+    10,
+    10
+   ],
+   "size": "medium",
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/mirror_boar.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/mirror_boar.glb": 2.66
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 1.4,
+   "notice_m": 20,
+   "lose_m": 34.0,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 5.2,
+   "cone_deg": 70,
+   "knockback": 6.0,
+   "stagger": 0.35,
+   "stagger_s": 0.45,
+   "hp": 632,
+   "health_multiplier": 2,
+   "attack_multiplier": 1.2,
+   "damage": 46.1,
+   "windup_s": 0.7,
+   "recover_s": 0.9,
+   "reach_m": 4,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 300,
+   "moves": [
+    {
+     "id": "CR001_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "coefficient": 0.8,
+     "reach_m": 4,
+     "damage": 46.1,
+     "warning": "Raised tail and a short bark before defending its nest.",
+     "counter": "Step outside the nest radius; a local hunt uses a different dangerous pack."
+    },
+    {
+     "id": "CR001_MOVE2",
+     "name": "Territorial Sweep",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "coefficient": 1.6,
+     "reach_m": 14,
+     "damage": 92.2,
+     "warning": "Raised tail and a short bark before defending its nest.",
+     "counter": "Step outside the nest radius; a local hunt uses a different dangerous pack."
+    },
+    {
+     "id": "CR001_MOVE3",
+     "name": "Committed Territorial Sweep",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "coefficient": 2.2,
+     "reach_m": 18,
+     "damage": 126.7,
+     "warning": "Raised tail and a short bark before defending its nest.",
+     "counter": "Step outside the nest radius; a local hunt uses a different dangerous pack."
+    }
+   ],
+   "drop_table": "CAMP_SPECIES_CR001",
+   "standin": {
+    "kind": "mirror_boar",
+    "model": "res://assets/creatures_v4/mirror_boar.glb",
+    "label": "STAND-IN: Ruvashi",
+    "accepted": false
+   },
+   "region": "R01",
+   "role": "Root-fruit scavenger",
+   "tell": "Raised tail and a short bark before defending its nest.",
+   "counter": "Step outside the nest radius; a local hunt uses a different dangerous pack.",
+   "material_band": 1,
+   "retreat_rule": "Visible territory boundary; ordinary animals stop pursuit after twenty metres beyond it.",
+   "loot_rule": "Guaranteed material and base equipment if named boss; ordinary family uses normal enemy rates.",
+   "habitat_cells": 7,
+   "pack_size": [
+    3,
+    5
+   ],
+   "variant": "species"
+  },
+  "cr002_varesh": {
+   "name": "Varesh",
+   "canon_id": "CR002",
+   "models": [
+    "res://assets/creatures_v4/rift_hound.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 20,
+   "level_band": [
+    20,
+    20
+   ],
+   "size": "medium",
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/rift_hound.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/rift_hound.glb": 2.28
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 1.4,
+   "notice_m": 20,
+   "lose_m": 38,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 4.6,
+   "cone_deg": 70,
+   "knockback": 4.0,
+   "stagger": 0.35,
+   "stagger_s": 0.45,
+   "hp": 1112,
+   "health_multiplier": 2,
+   "attack_multiplier": 1.2,
+   "damage": 84.5,
+   "windup_s": 0.7,
+   "recover_s": 0.9,
+   "reach_m": 4,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 300,
+   "moves": [
+    {
+     "id": "CR002_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "coefficient": 0.8,
+     "reach_m": 4,
+     "damage": 84.5,
+     "warning": "Two flankers separate while the leader lowers its head.",
+     "counter": "Face the leader, keep clear of the flank and interrupt the pounce."
+    },
+    {
+     "id": "CR002_MOVE2",
+     "name": "Territorial Sweep",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "coefficient": 1.6,
+     "reach_m": 14,
+     "damage": 169.0,
+     "warning": "Two flankers separate while the leader lowers its head.",
+     "counter": "Face the leader, keep clear of the flank and interrupt the pounce."
+    },
+    {
+     "id": "CR002_MOVE3",
+     "name": "Committed Territorial Sweep",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "coefficient": 2.2,
+     "reach_m": 18,
+     "damage": 232.3,
+     "warning": "Two flankers separate while the leader lowers its head.",
+     "counter": "Face the leader, keep clear of the flank and interrupt the pounce."
+    }
+   ],
+   "drop_table": "CAMP_SPECIES_CR002",
+   "standin": {
+    "kind": "rift_hound",
+    "model": "res://assets/creatures_v4/rift_hound.glb",
+    "label": "STAND-IN: Varesh",
+    "accepted": false
+   },
+   "region": "R02",
+   "role": "Pack hunter",
+   "tell": "Two flankers separate while the leader lowers its head.",
+   "counter": "Face the leader, keep clear of the flank and interrupt the pounce.",
+   "material_band": 2,
+   "retreat_rule": "Visible territory boundary; ordinary animals stop pursuit after twenty metres beyond it.",
+   "loot_rule": "Guaranteed material and base equipment if named boss; ordinary family uses normal enemy rates.",
+   "habitat_cells": 9,
+   "pack_size": [
+    3,
+    5
+   ],
+   "variant": "species"
+  },
+  "cr003_khorvask": {
+   "name": "Khorvask",
+   "canon_id": "CR003",
+   "models": [
+    "res://assets/creatures_v4/geode_golem.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 20,
+   "level_band": [
+    20,
+    20
+   ],
+   "size": "large",
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/geode_golem.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/geode_golem.glb": 3.87
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 2.4,
+   "notice_m": 22,
+   "lose_m": 36.0,
+   "roar_s": 1.6,
+   "speed_walk": 1.1,
+   "speed_chase": 2.8,
+   "cone_deg": 80,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "stagger_s": 0.35,
+   "hp": 4448,
+   "health_multiplier": 8,
+   "attack_multiplier": 1.2,
+   "damage": 84.5,
+   "windup_s": 0.7,
+   "recover_s": 0.9,
+   "reach_m": 4,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 300,
+   "moves": [
+    {
+     "id": "CR003_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "coefficient": 0.8,
+     "reach_m": 4,
+     "damage": 84.5,
+     "warning": "Stone dust falls before a straight charge.",
+     "counter": "Move sideways and punish the exposed shoulder after collision."
+    },
+    {
+     "id": "CR003_MOVE2",
+     "name": "Charge",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "coefficient": 1.6,
+     "reach_m": 14,
+     "damage": 169.0,
+     "warning": "Stone dust falls before a straight charge.",
+     "counter": "Move sideways and punish the exposed shoulder after collision."
+    },
+    {
+     "id": "CR003_MOVE3",
+     "name": "Committed Charge",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "coefficient": 2.2,
+     "reach_m": 18,
+     "damage": 232.3,
+     "warning": "Stone dust falls before a straight charge.",
+     "counter": "Move sideways and punish the exposed shoulder after collision."
+    }
+   ],
+   "drop_table": "CAMP_SPECIES_CR003",
+   "standin": {
+    "kind": "geode_golem",
+    "model": "res://assets/creatures_v4/geode_golem.glb",
+    "label": "STAND-IN: Khorvask",
+    "accepted": false
+   },
+   "region": "R02",
+   "role": "Heavy territorial excavator",
+   "tell": "Stone dust falls before a straight charge.",
+   "counter": "Move sideways and punish the exposed shoulder after collision.",
+   "material_band": 2,
+   "retreat_rule": "Visible territory boundary; ordinary animals stop pursuit after twenty metres beyond it.",
+   "loot_rule": "Guaranteed material and base equipment if named boss; ordinary family uses normal enemy rates.",
+   "habitat_cells": 9,
+   "pack_size": [
+    3,
+    5
+   ],
+   "variant": "species"
+  },
+  "cr004_oruveth": {
+   "name": "Oruveth",
+   "canon_id": "CR004",
+   "models": [
+    "res://assets/creatures_v4/split_worm.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 30,
+   "level_band": [
+    30,
+    30
+   ],
+   "size": "large",
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/split_worm.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/split_worm.glb": 2.13
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 2.4,
+   "notice_m": 10,
+   "lose_m": 42,
+   "roar_s": 1.6,
+   "speed_walk": 1.1,
+   "speed_chase": 4.8,
+   "cone_deg": 80,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "stagger_s": 0.35,
+   "hp": 6368,
+   "health_multiplier": 8,
+   "attack_multiplier": 1.2,
+   "damage": 122.9,
+   "windup_s": 0.7,
+   "recover_s": 0.9,
+   "reach_m": 4,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 300,
+   "moves": [
+    {
+     "id": "CR004_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "coefficient": 0.8,
+     "reach_m": 4,
+     "damage": 122.9,
+     "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+     "counter": "Use stable slabs; strike during the surfaced feeding pause."
+    },
+    {
+     "id": "CR004_MOVE2",
+     "name": "Burrow Surge",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "coefficient": 1.6,
+     "reach_m": 14,
+     "damage": 245.8,
+     "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+     "counter": "Use stable slabs; strike during the surfaced feeding pause."
+    },
+    {
+     "id": "CR004_MOVE3",
+     "name": "Committed Burrow Surge",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "coefficient": 2.2,
+     "reach_m": 18,
+     "damage": 337.9,
+     "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+     "counter": "Use stable slabs; strike during the surfaced feeding pause."
+    }
+   ],
+   "drop_table": "CAMP_SPECIES_CR004",
+   "standin": {
+    "kind": "burrow_worm",
+    "model": "res://assets/creatures_v4/split_worm.glb",
+    "label": "STAND-IN: Oruveth",
+    "accepted": false
+   },
+   "region": "R02",
+   "role": "Burrowing scavenger",
+   "tell": "Bubbles and scraping mark its route beneath loose rubble.",
+   "counter": "Use stable slabs; strike during the surfaced feeding pause.",
+   "material_band": 3,
+   "retreat_rule": "Visible territory boundary; ordinary animals stop pursuit after twenty metres beyond it.",
+   "loot_rule": "Guaranteed material and base equipment if named boss; ordinary family uses normal enemy rates.",
+   "habitat_cells": 9,
+   "pack_size": [
+    3,
+    5
+   ],
+   "variant": "species"
+  },
+  "cr005_vharok": {
+   "name": "Vharok",
+   "canon_id": "CR005",
+   "models": [
+    "res://assets/creatures/giant_mossback.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 40,
+   "level_band": [
+    40,
+    40
+   ],
+   "size": "very_large",
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures/giant_mossback.glb": 0.7
+   },
+   "bar_y": {
+    "res://assets/creatures/giant_mossback.glb": 5.75
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 4.0,
+   "notice_m": 28,
+   "lose_m": 52,
+   "roar_s": 2.2,
+   "speed_walk": 0.8,
+   "speed_chase": 2.2,
+   "cone_deg": 90,
+   "knockback": 10.0,
+   "stagger": 0.8,
+   "stagger_s": 0.25,
+   "hp": 8288,
+   "health_multiplier": 8,
+   "attack_multiplier": 1.2,
+   "damage": 161.3,
+   "windup_s": 0.7,
+   "recover_s": 0.9,
+   "reach_m": 4,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 300,
+   "moves": [
+    {
+     "id": "CR005_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "coefficient": 0.8,
+     "reach_m": 4,
+     "damage": 161.3,
+     "warning": "Raised spines and a visible snort precede a sweep.",
+     "counter": "Open the escape route and draw it away from trapped workers; never make rescue wait for a trophy."
+    },
+    {
+     "id": "CR005_MOVE2",
+     "name": "Territorial Sweep",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "coefficient": 1.6,
+     "reach_m": 14,
+     "damage": 322.6,
+     "warning": "Raised spines and a visible snort precede a sweep.",
+     "counter": "Open the escape route and draw it away from trapped workers; never make rescue wait for a trophy."
+    },
+    {
+     "id": "CR005_MOVE3",
+     "name": "Committed Territorial Sweep",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "coefficient": 2.2,
+     "reach_m": 18,
+     "damage": 443.5,
+     "warning": "Raised spines and a visible snort precede a sweep.",
+     "counter": "Open the escape route and draw it away from trapped workers; never make rescue wait for a trophy."
+    }
+   ],
+   "drop_table": "CAMP_SPECIES_CR005",
+   "standin": {
+    "kind": "moss_behemoth",
+    "model": "res://assets/creatures/giant_mossback.glb",
+    "label": "STAND-IN: Vharok",
+    "accepted": false
+   },
+   "region": "R02",
+   "role": "Great smoke-driven woodland animal",
+   "tell": "Raised spines and a visible snort precede a sweep.",
+   "counter": "Open the escape route and draw it away from trapped workers; never make rescue wait for a trophy.",
+   "material_band": 4,
+   "retreat_rule": "Visible territory boundary; ordinary animals stop pursuit after twenty metres beyond it.",
+   "loot_rule": "Guaranteed material and base equipment if named boss; ordinary family uses normal enemy rates.",
+   "habitat_cells": 0,
+   "pack_size": [
+    3,
+    5
+   ],
+   "variant": "species"
+  },
+  "cr006_zhessik": {
+   "name": "Zhessik",
+   "canon_id": "CR006",
+   "models": [
+    "res://assets/creatures_v4/ember_gator.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 40,
+   "level_band": [
+    40,
+    40
+   ],
+   "size": "large",
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/ember_gator.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/ember_gator.glb": 1.9
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 1.6,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 4.2,
+   "cone_deg": 70,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "stagger_s": 0.45,
+   "head_beast": true,
+   "hp": 8288,
+   "health_multiplier": 8,
+   "attack_multiplier": 1.2,
+   "damage": 161.3,
+   "windup_s": 0.7,
+   "recover_s": 0.9,
+   "reach_m": 4,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 300,
+   "moves": [
+    {
+     "id": "CR006_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "coefficient": 0.8,
+     "reach_m": 4,
+     "damage": 161.3,
+     "warning": "Vents glow before the animal crosses a steam channel.",
+     "counter": "Use the cooling side path and interrupt its braced attack."
+    },
+    {
+     "id": "CR006_MOVE2",
+     "name": "Territorial Sweep",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "coefficient": 1.6,
+     "reach_m": 14,
+     "damage": 322.6,
+     "warning": "Vents glow before the animal crosses a steam channel.",
+     "counter": "Use the cooling side path and interrupt its braced attack."
+    },
+    {
+     "id": "CR006_MOVE3",
+     "name": "Committed Territorial Sweep",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "coefficient": 2.2,
+     "reach_m": 18,
+     "damage": 443.5,
+     "warning": "Vents glow before the animal crosses a steam channel.",
+     "counter": "Use the cooling side path and interrupt its braced attack."
+    }
+   ],
+   "drop_table": "CAMP_SPECIES_CR006",
+   "standin": {
+    "kind": "ember_gator",
+    "model": "res://assets/creatures_v4/ember_gator.glb",
+    "label": "STAND-IN: Zhessik",
+    "accepted": false
+   },
+   "region": "R03",
+   "role": "Heat-adapted scavenger",
+   "tell": "Vents glow before the animal crosses a steam channel.",
+   "counter": "Use the cooling side path and interrupt its braced attack.",
+   "material_band": 4,
+   "retreat_rule": "Visible territory boundary; ordinary animals stop pursuit after twenty metres beyond it.",
+   "loot_rule": "Guaranteed material and base equipment if named boss; ordinary family uses normal enemy rates.",
+   "habitat_cells": 6,
+   "pack_size": [
+    3,
+    5
+   ],
+   "variant": "species"
+  },
+  "cr021_tervuun": {
+   "name": "Tervuun",
+   "canon_id": "CR021",
+   "models": [
+    "res://assets/creatures_v4/void_bear.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 30,
+   "level_band": [
+    30,
+    30
+   ],
+   "size": "very_large",
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/void_bear.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/void_bear.glb": 4.68
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 4.0,
+   "notice_m": 28,
+   "lose_m": 42.0,
+   "roar_s": 2.2,
+   "speed_walk": 1.2,
+   "speed_chase": 3.0,
+   "cone_deg": 90,
+   "knockback": 10.0,
+   "stagger": 0.8,
+   "stagger_s": 0.25,
+   "hp": 6368,
+   "health_multiplier": 8,
+   "attack_multiplier": 1.2,
+   "damage": 122.9,
+   "windup_s": 0.7,
+   "recover_s": 0.9,
+   "reach_m": 4,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 300,
+   "moves": [
+    {
+     "id": "CR021_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "coefficient": 0.8,
+     "reach_m": 4,
+     "damage": 122.9,
+     "warning": "Broken saplings and fresh gouges warn before the arena.",
+     "counter": "Return later, sidestep the committed charge and avoid cornering it on the road."
+    },
+    {
+     "id": "CR021_MOVE2",
+     "name": "Charge",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "coefficient": 1.6,
+     "reach_m": 14,
+     "damage": 245.8,
+     "warning": "Broken saplings and fresh gouges warn before the arena.",
+     "counter": "Return later, sidestep the committed charge and avoid cornering it on the road."
+    },
+    {
+     "id": "CR021_MOVE3",
+     "name": "Committed Charge",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "coefficient": 2.2,
+     "reach_m": 18,
+     "damage": 337.9,
+     "warning": "Broken saplings and fresh gouges warn before the arena.",
+     "counter": "Return later, sidestep the committed charge and avoid cornering it on the road."
+    }
+   ],
+   "drop_table": "CAMP_SPECIES_CR021",
+   "standin": {
+    "kind": "void_bear",
+    "model": "res://assets/creatures_v4/void_bear.glb",
+    "label": "STAND-IN: Tervuun",
+    "accepted": false
+   },
+   "region": "R01",
+   "role": "Massive woodland territorial animal",
+   "tell": "Broken saplings and fresh gouges warn before the arena.",
+   "counter": "Return later, sidestep the committed charge and avoid cornering it on the road.",
+   "material_band": 3,
+   "retreat_rule": "Visible territory boundary; ordinary animals stop pursuit after twenty metres beyond it.",
+   "loot_rule": "Guaranteed material and base equipment if named boss; ordinary family uses normal enemy rates.",
+   "habitat_cells": 7,
+   "pack_size": [
+    3,
+    5
+   ],
+   "variant": "species"
+  },
+  "cr022_vareshan": {
+   "name": "Vareshan",
+   "canon_id": "CR022",
+   "models": [
+    "res://assets/creatures_v4/razor_raptor.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 40,
+   "level_band": [
+    40,
+    40
+   ],
+   "size": "medium",
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/razor_raptor.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/razor_raptor.glb": 3.2
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 1.1,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 7.0,
+   "cone_deg": 70,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "stagger_s": 0.45,
+   "head_beast": true,
+   "hp": 8288,
+   "health_multiplier": 8,
+   "attack_multiplier": 1.2,
+   "damage": 161.3,
+   "windup_s": 0.7,
+   "recover_s": 0.9,
+   "reach_m": 4,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 300,
+   "moves": [
+    {
+     "id": "CR022_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "coefficient": 0.8,
+     "reach_m": 4,
+     "damage": 161.3,
+     "warning": "The pack pauses while the dominant animal lifts its muzzle.",
+     "counter": "Separate pack pressure using the ravine's broad ledges, not a lethal jump requirement."
+    },
+    {
+     "id": "CR022_MOVE2",
+     "name": "Burrow Surge",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "coefficient": 1.6,
+     "reach_m": 14,
+     "damage": 322.6,
+     "warning": "The pack pauses while the dominant animal lifts its muzzle.",
+     "counter": "Separate pack pressure using the ravine's broad ledges, not a lethal jump requirement."
+    },
+    {
+     "id": "CR022_MOVE3",
+     "name": "Committed Burrow Surge",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "coefficient": 2.2,
+     "reach_m": 18,
+     "damage": 443.5,
+     "warning": "The pack pauses while the dominant animal lifts its muzzle.",
+     "counter": "Separate pack pressure using the ravine's broad ledges, not a lethal jump requirement."
+    }
+   ],
+   "drop_table": "CAMP_SPECIES_CR022",
+   "standin": {
+    "kind": "razor_raptor",
+    "model": "res://assets/creatures_v4/razor_raptor.glb",
+    "label": "STAND-IN: Vareshan",
+    "accepted": false
+   },
+   "region": "R02",
+   "role": "Ravine pack dominant",
+   "tell": "The pack pauses while the dominant animal lifts its muzzle.",
+   "counter": "Separate pack pressure using the ravine's broad ledges, not a lethal jump requirement.",
+   "material_band": 4,
+   "retreat_rule": "Visible territory boundary; ordinary animals stop pursuit after twenty metres beyond it.",
+   "loot_rule": "Guaranteed material and base equipment if named boss; ordinary family uses normal enemy rates.",
+   "habitat_cells": 0,
+   "pack_size": [
+    3,
+    5
+   ],
+   "variant": "species"
+  },
+  "d13_boss_ruvashi": {
+   "name": "Rootwarden Ruvashi",
+   "canon_id": "CR001",
+   "models": [
+    "res://assets/creatures_v4/mirror_boar.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 11,
+   "level_band": [
+    11,
+    11
+   ],
+   "size": "medium",
+   "scale": 1.4,
+   "model_scale": {
+    "res://assets/creatures_v4/mirror_boar.glb": 1.4
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/mirror_boar.glb": 2.66
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 1.96,
+   "notice_m": 20,
+   "lose_m": 34.0,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 5.2,
+   "cone_deg": 70,
+   "knockback": 6.0,
+   "stagger": 0.35,
+   "stagger_s": 0.45,
+   "hp": 3400,
+   "health_multiplier": 10,
+   "attack_multiplier": 1.3,
+   "damage": 54.1,
+   "windup_s": 0.7,
+   "recover_s": 0.9,
+   "reach_m": 4,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 0,
+   "moves": [
+    {
+     "id": "CR001_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "coefficient": 0.8,
+     "reach_m": 4,
+     "damage": 54.1,
+     "warning": "Raised tail and a short bark before defending its nest.",
+     "counter": "Step outside the nest radius; a local hunt uses a different dangerous pack."
+    },
+    {
+     "id": "CR001_MOVE2",
+     "name": "Territorial Sweep",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "coefficient": 1.6,
+     "reach_m": 14,
+     "damage": 108.2,
+     "warning": "Raised tail and a short bark before defending its nest.",
+     "counter": "Step outside the nest radius; a local hunt uses a different dangerous pack."
+    },
+    {
+     "id": "CR001_MOVE3",
+     "name": "Committed Territorial Sweep",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "coefficient": 2.2,
+     "reach_m": 18,
+     "damage": 148.7,
+     "warning": "Raised tail and a short bark before defending its nest.",
+     "counter": "Step outside the nest radius; a local hunt uses a different dangerous pack."
+    }
+   ],
+   "drop_table": "LOOT_D13",
+   "standin": {
+    "kind": "mirror_boar",
+    "model": "res://assets/creatures_v4/mirror_boar.glb",
+    "label": "STAND-IN: Rootwarden Ruvashi",
+    "accepted": false
+   },
+   "region": "R01",
+   "dungeon": "D13",
+   "variant": "dungeon_boss",
+   "boss_phases": [
+    {
+     "hp": "100–65%",
+     "objective": "Root dust rises and the head lowers for 1.8s; dash 12m along a fixed 3m lane, then recover for 2.5s. Sidestep, guard or use the outer refuge. "
+    },
+    {
+     "hp": "65–30%",
+     "objective": " add one juvenile every 25s, cap two; "
+    },
+    {
+     "hp": "30–0%",
+     "objective": " two sequential rushes separated by 1.5s. No unavoidable overlap."
+    }
+   ],
+   "audit_note": "Canon audit 2026-10-20: level and multipliers aligned with dungeon_encounters.json (the runtime source); PROVISIONAL, boss multiplier conflict open in OPEN-QUESTIONS."
+  },
+  "d01_boss_khorvask": {
+   "name": "Khorvask",
+   "canon_id": "CR003",
+   "models": [
+    "res://assets/creatures_v4/geode_golem.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 20,
+   "level_band": [
+    20,
+    20
+   ],
+   "size": "large",
+   "scale": 1.4,
+   "model_scale": {
+    "res://assets/creatures_v4/geode_golem.glb": 1.4
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/geode_golem.glb": 3.87
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 3.36,
+   "notice_m": 22,
+   "lose_m": 36.0,
+   "roar_s": 1.6,
+   "speed_walk": 1.1,
+   "speed_chase": 2.8,
+   "cone_deg": 80,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "stagger_s": 0.35,
+   "hp": 4448,
+   "health_multiplier": 8,
+   "attack_multiplier": 1.2,
+   "damage": 84.5,
+   "windup_s": 0.7,
+   "recover_s": 0.9,
+   "reach_m": 4,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 0,
+   "moves": [
+    {
+     "id": "CR003_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "coefficient": 0.8,
+     "reach_m": 4,
+     "damage": 84.5,
+     "warning": "Stone dust falls before a straight charge.",
+     "counter": "Move sideways and punish the exposed shoulder after collision."
+    },
+    {
+     "id": "CR003_MOVE2",
+     "name": "Charge",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "coefficient": 1.6,
+     "reach_m": 14,
+     "damage": 169.0,
+     "warning": "Stone dust falls before a straight charge.",
+     "counter": "Move sideways and punish the exposed shoulder after collision."
+    },
+    {
+     "id": "CR003_MOVE3",
+     "name": "Committed Charge",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "coefficient": 2.2,
+     "reach_m": 18,
+     "damage": 232.3,
+     "warning": "Stone dust falls before a straight charge.",
+     "counter": "Move sideways and punish the exposed shoulder after collision."
+    }
+   ],
+   "drop_table": "LOOT_D01",
+   "standin": {
+    "kind": "geode_golem",
+    "model": "res://assets/creatures_v4/geode_golem.glb",
+    "label": "STAND-IN: Khorvask",
+    "accepted": false
+   },
+   "region": "R02",
+   "dungeon": "D01",
+   "variant": "dungeon_boss",
+   "boss_phases": [
+    {
+     "hp": "100–65%",
+     "objective": "Read and counter the signature tell using the shown safe response.",
+     "response": "Move sideways and punish the exposed shoulder after collision."
+    },
+    {
+     "hp": "65–30%",
+     "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+    },
+    {
+     "hp": "30–0%",
+     "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+    }
+   ],
+   "audit_note": "Canon audit 2026-10-20: level and multipliers aligned with dungeon_encounters.json (the runtime source); PROVISIONAL, boss multiplier conflict open in OPEN-QUESTIONS."
+  },
+  "d02_boss_oruveth": {
+   "name": "Oruveth",
+   "canon_id": "CR004",
+   "models": [
+    "res://assets/creatures_v4/split_worm.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 30,
+   "level_band": [
+    30,
+    30
+   ],
+   "size": "large",
+   "scale": 1.4,
+   "model_scale": {
+    "res://assets/creatures_v4/split_worm.glb": 1.4
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/split_worm.glb": 2.13
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 3.36,
+   "notice_m": 10,
+   "lose_m": 42,
+   "roar_s": 1.6,
+   "speed_walk": 1.1,
+   "speed_chase": 4.8,
+   "cone_deg": 80,
+   "knockback": 7.0,
+   "stagger": 0.6,
+   "stagger_s": 0.35,
+   "hp": 6368,
+   "health_multiplier": 8,
+   "attack_multiplier": 1.2,
+   "damage": 122.9,
+   "windup_s": 0.7,
+   "recover_s": 0.9,
+   "reach_m": 4,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 0,
+   "moves": [
+    {
+     "id": "CR004_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "coefficient": 0.8,
+     "reach_m": 4,
+     "damage": 122.9,
+     "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+     "counter": "Use stable slabs; strike during the surfaced feeding pause."
+    },
+    {
+     "id": "CR004_MOVE2",
+     "name": "Burrow Surge",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "coefficient": 1.6,
+     "reach_m": 14,
+     "damage": 245.8,
+     "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+     "counter": "Use stable slabs; strike during the surfaced feeding pause."
+    },
+    {
+     "id": "CR004_MOVE3",
+     "name": "Committed Burrow Surge",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "coefficient": 2.2,
+     "reach_m": 18,
+     "damage": 337.9,
+     "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+     "counter": "Use stable slabs; strike during the surfaced feeding pause."
+    }
+   ],
+   "drop_table": "LOOT_D02",
+   "standin": {
+    "kind": "burrow_worm",
+    "model": "res://assets/creatures_v4/split_worm.glb",
+    "label": "STAND-IN: Oruveth",
+    "accepted": false
+   },
+   "region": "R02",
+   "dungeon": "D02",
+   "variant": "dungeon_boss",
+   "boss_phases": [
+    {
+     "hp": "100–65%",
+     "objective": "Read and counter the signature tell using the shown safe response.",
+     "response": "Use stable slabs; strike during the surfaced feeding pause."
+    },
+    {
+     "hp": "65–30%",
+     "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+    },
+    {
+     "hp": "30–0%",
+     "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+    }
+   ],
+   "audit_note": "Canon audit 2026-10-20: level and multipliers aligned with dungeon_encounters.json (the runtime source); PROVISIONAL, boss multiplier conflict open in OPEN-QUESTIONS."
+  },
+  "d03_boss_lieutenant": {
+   "name": "Cistern Lieutenant",
+   "canon_id": "ENEMY_SMUGGLER_LIEUTENANT",
+   "models": [
+    "res://assets/creatures_night/hollow_archon.glb"
+   ],
+   "temper": "aggressive",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 40,
+   "level_band": [
+    40,
+    40
+   ],
+   "size": "medium",
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_night/hollow_archon.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_night/hollow_archon.glb": 2.9
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 0.9,
+   "notice_m": 20,
+   "lose_m": 38,
+   "roar_s": 1.2,
+   "speed_walk": 1.1,
+   "speed_chase": 4.0,
+   "cone_deg": 70,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "stagger_s": 0.45,
+   "hover_m": 0.4,
+   "hp": 12432,
+   "health_multiplier": 12,
+   "attack_multiplier": 1.4,
+   "damage": 329.3,
+   "windup_s": 1.0,
+   "recover_s": 1.4,
+   "reach_m": 3.0,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 0,
+   "moves": [
+    {
+     "id": "LIEUTENANT_MOVE1",
+     "name": "Hooked Sweep",
+     "tell_s": 1.0,
+     "active_s": null,
+     "recover_s": 1.4,
+     "coefficient": 1.4,
+     "reach_m": null,
+     "damage": 329.3,
+     "warning": "",
+     "counter": "Step outside the shown hook arc."
+    },
+    {
+     "id": "LIEUTENANT_MOVE2",
+     "name": "Loading Signal",
+     "tell_s": 1.6,
+     "active_s": null,
+     "recover_s": 2,
+     "coefficient": 0,
+     "reach_m": null,
+     "damage": 0.0,
+     "warning": "",
+     "counter": "Interrupt the call or deal with two ordinary reinforcements."
+    },
+    {
+     "id": "LIEUTENANT_MOVE3",
+     "name": "Last Crate",
+     "tell_s": 1.8,
+     "active_s": null,
+     "recover_s": 2.4,
+     "coefficient": 2,
+     "reach_m": null,
+     "damage": 470.4,
+     "warning": "",
+     "counter": "Leave the marked falling-crate lane."
+    }
+   ],
+   "drop_table": "LOOT_D03",
+   "standin": {
+    "kind": "hollow_archon",
+    "model": "res://assets/creatures_night/hollow_archon.glb",
+    "label": "STAND-IN: Cistern Lieutenant",
+    "accepted": false
+   },
+   "region": "R02",
+   "dungeon": "D03",
+   "variant": "dungeon_boss",
+   "humanoid": true,
+   "surrender_below": 0.1,
+   "surrender_rule": "At 10% health, disarm and secure custody; loot/reward comes from recovered cargo and earned payment.",
+   "motive": "Profit from identified stolen cargo; not divine service."
+  },
+  "w01_tervuun": {
+   "name": "Tervuun",
+   "canon_id": "CR021",
+   "models": [
+    "res://assets/creatures_v4/void_bear.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 30,
+   "level_band": [
+    30,
+    30
+   ],
+   "size": "very_large",
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/void_bear.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/void_bear.glb": 4.68
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 4.0,
+   "notice_m": 28,
+   "lose_m": 42.0,
+   "roar_s": 2.2,
+   "speed_walk": 1.2,
+   "speed_chase": 3.0,
+   "cone_deg": 90,
+   "knockback": 10.0,
+   "stagger": 0.8,
+   "stagger_s": 0.25,
+   "hp": 6368,
+   "health_multiplier": 8,
+   "attack_multiplier": 1.2,
+   "damage": 122.9,
+   "windup_s": 0.7,
+   "recover_s": 0.9,
+   "reach_m": 4,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 1200,
+   "moves": [
+    {
+     "id": "CR021_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "coefficient": 0.8,
+     "reach_m": 4,
+     "damage": 122.9,
+     "warning": "Broken saplings and fresh gouges warn before the arena.",
+     "counter": "Return later, sidestep the committed charge and avoid cornering it on the road."
+    },
+    {
+     "id": "CR021_MOVE2",
+     "name": "Charge",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "coefficient": 1.6,
+     "reach_m": 14,
+     "damage": 245.8,
+     "warning": "Broken saplings and fresh gouges warn before the arena.",
+     "counter": "Return later, sidestep the committed charge and avoid cornering it on the road."
+    },
+    {
+     "id": "CR021_MOVE3",
+     "name": "Committed Charge",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "coefficient": 2.2,
+     "reach_m": 18,
+     "damage": 337.9,
+     "warning": "Broken saplings and fresh gouges warn before the arena.",
+     "counter": "Return later, sidestep the committed charge and avoid cornering it on the road."
+    }
+   ],
+   "drop_table": "LOOT_W01",
+   "standin": {
+    "kind": "void_bear",
+    "model": "res://assets/creatures_v4/void_bear.glb",
+    "label": "STAND-IN: Tervuun",
+    "accepted": false
+   },
+   "region": "R01",
+   "variant": "wilderness_boss",
+   "wilderness_id": "W01",
+   "warning": "Broken saplings and fresh gouges warn before the arena.",
+   "response": "Return later, sidestep the committed charge and avoid cornering it on the road.",
+   "spawn_safety": "No respawn within eighty metres of active players; no main-road hard block."
+  },
+  "w02_vareshan": {
+   "name": "Vareshan",
+   "canon_id": "CR022",
+   "models": [
+    "res://assets/creatures_v4/razor_raptor.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 40,
+   "level_band": [
+    40,
+    40
+   ],
+   "size": "medium",
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/razor_raptor.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/razor_raptor.glb": 3.2
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 1.1,
+   "notice_m": 22,
+   "lose_m": 40,
+   "roar_s": 1.2,
+   "speed_walk": 1.2,
+   "speed_chase": 7.0,
+   "cone_deg": 70,
+   "knockback": 5.0,
+   "stagger": 0.35,
+   "stagger_s": 0.45,
+   "head_beast": true,
+   "hp": 8288,
+   "health_multiplier": 8,
+   "attack_multiplier": 1.2,
+   "damage": 161.3,
+   "windup_s": 0.7,
+   "recover_s": 0.9,
+   "reach_m": 4,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 1200,
+   "moves": [
+    {
+     "id": "CR022_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "coefficient": 0.8,
+     "reach_m": 4,
+     "damage": 161.3,
+     "warning": "The pack pauses while the dominant animal lifts its muzzle.",
+     "counter": "Separate pack pressure using the ravine's broad ledges, not a lethal jump requirement."
+    },
+    {
+     "id": "CR022_MOVE2",
+     "name": "Burrow Surge",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "coefficient": 1.6,
+     "reach_m": 14,
+     "damage": 322.6,
+     "warning": "The pack pauses while the dominant animal lifts its muzzle.",
+     "counter": "Separate pack pressure using the ravine's broad ledges, not a lethal jump requirement."
+    },
+    {
+     "id": "CR022_MOVE3",
+     "name": "Committed Burrow Surge",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "coefficient": 2.2,
+     "reach_m": 18,
+     "damage": 443.5,
+     "warning": "The pack pauses while the dominant animal lifts its muzzle.",
+     "counter": "Separate pack pressure using the ravine's broad ledges, not a lethal jump requirement."
+    }
+   ],
+   "drop_table": "LOOT_W02",
+   "standin": {
+    "kind": "razor_raptor",
+    "model": "res://assets/creatures_v4/razor_raptor.glb",
+    "label": "STAND-IN: Vareshan",
+    "accepted": false
+   },
+   "region": "R02",
+   "variant": "wilderness_boss",
+   "wilderness_id": "W02",
+   "warning": "The pack pauses while the dominant animal lifts its muzzle.",
+   "response": "Separate pack pressure using the ravine's broad ledges, not a lethal jump requirement.",
+   "spawn_safety": "No respawn within eighty metres of active players; no main-road hard block."
+  },
+  "cr001_open_scavenger": {
+   "name": "Roadside Ruvashi",
+   "canon_id": "CR001",
+   "models": [
+    "res://assets/creatures_v4/mirror_boar.glb"
+   ],
+   "temper": "territorial",
+   "rings": [],
+   "biomes": [],
+   "weight": 0,
+   "level": 3,
+   "level_band": [
+    3,
+    3
+   ],
+   "size": "medium",
+   "scale": 1.0,
+   "model_scale": {
+    "res://assets/creatures_v4/mirror_boar.glb": 1.0
+   },
+   "bar_y": {
+    "res://assets/creatures_v4/mirror_boar.glb": 2.66
+   },
+   "yaw_deg": 0.0,
+   "hit_radius": 1.4,
+   "notice_m": 20,
+   "lose_m": 34.0,
+   "roar_s": 1.2,
+   "speed_walk": 1.3,
+   "speed_chase": 5.2,
+   "cone_deg": 70,
+   "knockback": 6.0,
+   "stagger": 0.35,
+   "stagger_s": 0.45,
+   "hp": 89,
+   "health_multiplier": 0.6,
+   "attack_multiplier": 1.0,
+   "damage": 10,
+   "windup_s": 0.95,
+   "recover_s": 1.2,
+   "reach_m": 2.0,
+   "flee_below": 0.0,
+   "flee_s": 0,
+   "chase_leash_m": 20.0,
+   "respawn_s": 0,
+   "moves": [
+    {
+     "id": "OPEN_SCAVENGER_LUNGE",
+     "name": "Lunge",
+     "tell_s": 0.95,
+     "active_s": null,
+     "recover_s": 1.2,
+     "coefficient": 1.0,
+     "reach_m": 2.0,
+     "damage": 10,
+     "warning": "",
+     "counter": "Move aside, defend or use a valid learned technique."
+    }
+   ],
+   "drop_table": "",
+   "standin": {
+    "kind": "mirror_boar",
+    "model": "res://assets/creatures_v4/mirror_boar.glb",
+    "label": "STAND-IN: Roadside Ruvashi",
+    "accepted": false
+   },
+   "region": "R01",
+   "variant": "opening_encounter",
+   "encounter": "OPEN_ENCOUNTER_SCAVENGERS",
+   "attack_interval_s": 2.8,
+   "retreat_below": 0.2,
+   "individual_ids": [
+    "OPEN_SCAVENGER_A",
+    "OPEN_SCAVENGER_B",
+    "OPEN_SCAVENGER_C"
+   ],
+   "waves": [
+    [
+     "OPEN_SCAVENGER_A"
+    ],
+    [
+     "OPEN_SCAVENGER_B",
+     "OPEN_SCAVENGER_C"
+    ]
+   ]
+  }
+ }
+}

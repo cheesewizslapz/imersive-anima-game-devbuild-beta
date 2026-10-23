@@ -95,6 +95,13 @@
   "y": -14.33,
   "pad_r": 26
  },
+ "homestead_patch": {
+  "x": -1482.0,
+  "z": 925.0,
+  "y": -14.0,
+  "pad_r": 74,
+  "note": "build-1-40 A3 (2026-10-20): keep-out for the woodland homestead's own forest, trail and gathering patch (pilot-local centre (14, 21); covers local x -52..80, z -35..77). Readers add +6 m (wild_flora, flora_chunk) or +30 m (ambient_life monsters/packs). start_human is unchanged."
+ },
  "start_elf": {
   "x": -1864,
   "z": -376,
