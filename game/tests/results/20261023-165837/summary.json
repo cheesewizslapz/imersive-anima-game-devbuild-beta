@@ -1,0 +1,72 @@
+{
+ "run_id": "20261023-165837",
+ "tier": "smoke",
+ "jobs": [
+  "opening",
+  "cford",
+  "watchdog_real"
+ ],
+ "passed": 0,
+ "total": 3,
+ "results": [
+  {
+   "name": "opening",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 3,
+   "first_errors": [
+    "debug> SCRIPT ERROR: Parse Error: Cannot infer the type of \"drop\" variable because the value doesn't have a set type.",
+    "ERROR: Failed to load script \"res://scripts/campaign/settlement_ford.gd\" with error \"Parse error\".",
+    "SCRIPT ERROR: Invalid call. Nonexistent function 'mount (via call)' in base 'GDScript'."
+   ],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 19.0,
+   "tail": [
+    "OPENING PASS  the Campaign and QuestRunner autoloads exist  "
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-165837/opening.log"
+  },
+  {
+   "name": "cford",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": -6,
+   "seconds": 4.2,
+   "tail": [
+    "[15] 42bf87 (main+2bf87) - /usr/local/bin/godot() [0x42bf87]",
+    "[16] 7f8be622a1ca (libc.so.6+2a1ca) - /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7f8be622a1ca]",
+    "[17] 7f8be622a28b (libc.so.6+2a28b) - /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7f8be622a28b]",
+    "[18] 48a6da (main+8a6da) - /usr/local/bin/godot() [0x48a6da]",
+    "-- END OF C++ BACKTRACE --",
+    "================================================================"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-165837/cford.log"
+  },
+  {
+   "name": "watchdog_real",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 3,
+   "first_errors": [
+    "debug> SCRIPT ERROR: Parse Error: Cannot infer the type of \"drop\" variable because the value doesn't have a set type.",
+    "ERROR: Failed to load script \"res://scripts/campaign/settlement_ford.gd\" with error \"Parse error\".",
+    "SCRIPT ERROR: Invalid call. Nonexistent function 'mount (via call)' in base 'GDScript'."
+   ],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 19.9,
+   "tail": [
+    "WATCHREAL PASS  the Campaign and QuestRunner autoloads exist  "
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-165837/watchdog_real.log"
+  }
+ ],
+ "known_errors": {}
+}

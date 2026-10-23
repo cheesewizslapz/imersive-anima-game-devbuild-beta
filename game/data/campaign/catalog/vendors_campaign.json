@@ -3816,7 +3816,14 @@
      "price_copper": 180000,
      "stock": "Permanent collection unlock",
      "requirement": "Complete the first-mount qualification quest, hold the ground license, meet overall level twenty and pay the substantial purchase price; prevent duplicate account purchase.",
-     "acquisition_rule": "MOUNT_ACQUIRE_FIRST"
+     "acquisition_rule": "MOUNT_ACQUIRE_FIRST",
+     "service": "mount",
+     "requires_flags": [
+      "ground_qualified",
+      "LICENSE_GROUND_owned"
+     ],
+     "owned_flag": "MOUNT08_owned",
+     "overall_level": 20
     }
    ]
   },

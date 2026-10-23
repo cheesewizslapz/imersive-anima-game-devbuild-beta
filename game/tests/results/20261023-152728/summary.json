@@ -1,0 +1,53 @@
+{
+ "run_id": "20261023-152728",
+ "tier": "smoke",
+ "jobs": [
+  "canon_data",
+  "d2run"
+ ],
+ "passed": 1,
+ "total": 2,
+ "results": [
+  {
+   "name": "canon_data",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 2.6,
+   "tail": [
+    "CANONDATA PASS  class curve: 1-100 strictly rises  ",
+    "CANONDATA PASS  class curve: equals canon at every level  ",
+    "CANONDATA PASS  class curve: level 40 = 116480 XP  116480.0",
+    "CANONDATA PASS  creatures: species count equals canon (level <= 40, R01-R03)  8 / 8",
+    "CANONDATA PASS  creatures: AmbientMonster keys, canon hp, 3 moves, stand-in model exists, weight 0  []",
+    "CANONDATA RESULT FAIL"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-152728/canon_data.log"
+  },
+  {
+   "name": "d2run",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 61.8,
+   "tail": [
+    "D2RUN PASS  holding the escape ramp (D02_ROOM04) completes MQ05_05  hold 20.1 s, cur MQ05_06",
+    "D2RUN PASS  E at Eris returns the crew home: MQ05 completes and pays  +32800 copper, level 28",
+    "D2RUN PASS  class level 31 by the end of MQ05: canon sums plus at most 120 ordinary R02 kills  quests and clears: level 28 (49127 XP); 79 ordinary level-28 kills added; now level 31, xp 59621",
+    "D2RUN FURTHEST MQ05 complete",
+    "D2RUN PASS  no script errors from scripts/campaign, and no warnings from the depot module or this test  ",
+    "D2RUN RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-152728/d2run.log"
+  }
+ ],
+ "known_errors": {}
+}

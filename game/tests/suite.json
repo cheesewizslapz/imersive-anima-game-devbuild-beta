@@ -797,22 +797,6 @@
    "status": "active"
   },
   {
-   "name": "watchdog_real",
-   "prefix": "WATCHREAL",
-   "pass": "WATCHREAL RESULT PASS",
-   "args": [
-    "--headless",
-    "--debug",
-    "--fixed-fps",
-    "60",
-    "--script",
-    "res://tests/campaign/test_watchdog_real_play.gd"
-   ],
-   "tier": "core",
-   "timeout": 900,
-   "status": "active"
-  },
-  {
    "name": "landings",
    "prefix": "LANDING",
    "pass": "LANDING RESULT PASS",
@@ -935,6 +919,86 @@
     "60",
     "--script",
     "res://tests/campaign/test_d5run.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "d3run",
+   "prefix": "D3RUN",
+   "pass": "D3RUN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_d3run.gd"
+   ],
+   "tier": "core",
+   "timeout": 1200,
+   "status": "active"
+  },
+  {
+   "name": "d4run",
+   "prefix": "D4RUN",
+   "pass": "D4RUN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_d4run.gd"
+   ],
+   "tier": "core",
+   "timeout": 1500,
+   "status": "active"
+  },
+  {
+   "name": "watchdog_real",
+   "prefix": "WATCHREAL",
+   "pass": "WATCHREAL RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_watchdog_real_play.gd"
+   ],
+   "tier": "core",
+   "timeout": 3000,
+   "status": "active"
+  },
+  {
+   "name": "sidewalk",
+   "prefix": "SIDEWALK",
+   "pass": "SIDEWALK RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_side_walk.gd"
+   ],
+   "tier": "core",
+   "timeout": 3000,
+   "status": "active"
+  },
+  {
+   "name": "campaign_audio",
+   "prefix": "CAUDIO",
+   "pass": "CAUDIO RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_campaign_audio.gd"
    ],
    "tier": "core",
    "timeout": 900,

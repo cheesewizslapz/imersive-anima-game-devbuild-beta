@@ -90,3 +90,6 @@ All in `assets/art/` with `data/campaign/art_manifest.json`. My read: the flora 
   - Stopped the workflow and resumed it with the edited script (completed agents are cached).
   - Killed the orphaned test Godot from the stopped run and cleared its lock.
   - The art track's work is saved on its branch and in assets/art/, and is not wired in.
+
+## Paused 2026-10-21 (Tyler)
+Next: when Tyler frees the PC, run the smoke and core tiers plus watchdog_real (headless, low priority); fix what the untested code broke; extend real play past MQ03; then hand it over to play.

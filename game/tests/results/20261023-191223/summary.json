@@ -1,0 +1,112 @@
+{
+ "run_id": "20261023-191223",
+ "tier": "smoke",
+ "jobs": [
+  "compile",
+  "canon_data",
+  "scene_load",
+  "vendor_ui",
+  "d4run"
+ ],
+ "passed": 5,
+ "total": 5,
+ "results": [
+  {
+   "name": "compile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 8.5,
+   "tail": [
+    "COMPILE scripts=408 failed=0 []",
+    "COMPILE RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-191223/compile.log"
+  },
+  {
+   "name": "scene_load",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 38.2,
+   "tail": [
+    "TEST script/engine problems from res:// (errors and warnings): 0",
+    "TEST other engine messages (not from our files): 3",
+    "TEST   (engine) WARNING servers/rendering/rendering_server.compat.inc:62 instance_reset_physics_interpolation() is deprecated. ",
+    "TEST   (engine) WARNING core/variant/variant_utility.cpp:1033 region_r02_quarry: no dry ground for the S77 theft camp within 48 m of (-560.0, 1290.0) ",
+    "TEST   (engine) WARNING core/variant/variant_utility.cpp:1033 wild_flora: no Terrain3D found; off ",
+    "TEST 16/16 checks passed in 36.2 s; RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-191223/scene_load.log"
+  },
+  {
+   "name": "canon_data",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.7,
+   "tail": [
+    "CANONDATA PASS  class curve: 1-100 strictly rises  ",
+    "CANONDATA PASS  class curve: equals canon at every level  ",
+    "CANONDATA PASS  class curve: level 40 = 116480 XP  116480.0",
+    "CANONDATA PASS  creatures: species count equals canon (level <= 40, R01-R03)  8 / 8",
+    "CANONDATA PASS  creatures: AmbientMonster keys, canon hp, 3 moves, stand-in model exists, weight 0  []",
+    "CANONDATA RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-191223/canon_data.log"
+  },
+  {
+   "name": "vendor_ui",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 4.0,
+   "tail": [
+    "VENDORUI PASS  the real spawner's Orla (placements.json SET01_BLOCK04) is hooked and opens her 38-row window  spawned true, hooked this call 16, on_use true, rows 38",
+    "VENDORUI PASS  the real spawner's Sella is hooked  ",
+    "VENDORUI PASS  with the game attached a demo spell and a demo item are refused and land nothing  refused / refused",
+    "VENDORUI PASS  the purse is a HUD panel above the bag bar with the copper  Purse: 60 copper at (-88.0, -128.0) (bags at (-162.0, -86.0))",
+    "VENDORUI PASS  no script warnings or errors from the vendor, HUD and test files  ",
+    "VENDORUI RESULT PASS (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-191223/vendor_ui.log"
+  },
+  {
+   "name": "d4run",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 57.1,
+   "tail": [
+    "D4RUN PASS  S30 The Morning After the Road Opens by the real path (escort, talk, escort)  cur ",
+    "D4RUN PASS  S22 Someone Who Still Knows the Song by the real E path  cur ",
+    "D4RUN PASS  S24 Work on Their Own Terms by the real E path  cur ",
+    "D4RUN FURTHEST MQ07 complete",
+    "D4RUN PASS  no script errors from scripts/campaign, and no warnings from the depot module or this test  ",
+    "D4RUN RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-191223/d4run.log"
+  }
+ ],
+ "known_errors": {}
+}

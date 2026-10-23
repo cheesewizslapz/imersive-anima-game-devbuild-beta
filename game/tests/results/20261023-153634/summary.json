@@ -1,0 +1,32 @@
+{
+ "run_id": "20261023-153634",
+ "tier": "smoke",
+ "jobs": [
+  "d3run"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "d3run",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 52.5,
+   "tail": [
+    "D3RUN FAIL  the cargo and its proof go back to their owners: S80 completes  cur S80_3",
+    "D3RUN PASS  the 31-38 sides S04 S08 S18 S20 S23 complete through the runner (stated)  []",
+    "D3RUN PASS  class level 38 by the end of the 31-38 band: canon sums plus at most 150 ordinary kills  quests and clears: level 37 (97279 XP); 22 ordinary kills added; now level 38, xp 101657",
+    "D3RUN FURTHEST S80_3",
+    "D3RUN PASS  no script errors from scripts/campaign, and no warnings from the depot module or this test  ",
+    "D3RUN RESULT FAIL  (1 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-153634/d3run.log"
+  }
+ ],
+ "known_errors": {}
+}

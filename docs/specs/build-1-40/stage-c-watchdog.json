@@ -1,0 +1,50 @@
+{
+ "files_new": [],
+ "files_changed": [],
+ "files_moved_to_to_delete": [],
+ "tests_added": [],
+ "suite_runs": [
+  "NONE. Tyler asked to stop heavy work and free the PC, so the core tier and the headless play-through were not run."
+ ],
+ "done_criteria": [
+  {
+   "criterion": "(1) Core tier run and regressions listed",
+   "met": false,
+   "evidence": "Not run, on purpose, because Tyler asked to free the PC. The last known result is run 20261020-150347 at 35/46. The map job was reported red at 75/76 in run 182601 because of the test_map.gd:184 exact list."
+  },
+  {
+   "criterion": "(2) Headless real-E play from level 1",
+   "met": false,
+   "evidence": "Not run. Going by the task reports only: the SET01 Ford, R02 quarry, R02 depot and the D5 arena are NOT mounted in hub_main.gd, so real play stalls around MQ03 at the Ford. D3 and D4 were never built. D2 reaches about level 28 of a 31 target, and only in a test."
+  },
+  {
+   "criterion": "(3) How-to-play written",
+   "met": true,
+   "evidence": "In the summary."
+  },
+  {
+   "criterion": "(4) Prioritized Needs Tyler list",
+   "met": true,
+   "evidence": "In records_to_add."
+  }
+ ],
+ "provisional_choices": [
+  "Tyler's latest request (stop heavy work, save, free the PC) outranks the watchdog's run steps, so this report comes from the task reports only and nothing was verified."
+ ],
+ "records_to_add": [
+  "NEEDS TYLER 1: Say when the PC is free so the final watchdog can run. Then: smoke, the 8 must-stay-green jobs, and a headless real-E play-through from level 1.",
+  "NEEDS TYLER 2 (one patch, hub_main.gd owner): mount settlement_ford.gd (C2), region_r02_quarry.gd (D1), region_r02_depot.gd (D2) and the D5 arena. Until then the build-1-40 content is not reachable in real play.",
+  "NEEDS TYLER 3: decide whether to resume D3 (MQ06, D03 Cistern) and D4 (confluence, MQ07, World Tree, level-40 top-up, riding loan) as new tasks. Without them the run stops near level 28.",
+  "NEEDS TYLER 4: fix the controls_enabled hand-back after leaving D01 in Loader/dungeon_instance. D1RUN currently works around it.",
+  "NEEDS TYLER 5: change test_map.gd:184 to a superset check (C4 has the patch text), so the map job goes green.",
+  "NEEDS TYLER 6: add an NPC101 Sella Reed placement row at the Ford, plus Eris and Nell stations.",
+  "NEEDS TYLER 7: once compute is free, do a lookdev and performance check of SET01 and R01 (2748 flora instances, 886 stones). The first knob to turn is the shrub layer.",
+  "NEEDS TYLER 8, lower priority: a coordinated PROV_* to HUM_* rename; generator rules, so a regeneration does not revert data edits; the playthrough grip at 0.096 m against a 0.08 m limit; the fish-in-water check (life3); legacy ambient drops during an adventure."
+ ],
+ "open_problems": [
+  "Nothing was verified this round. Every status above comes from the builders' reports.",
+  "Stopping the art and asset processes and committing their work is up to the orchestrator or the main session. This agent started no processes."
+ ],
+ "api_for_others": "none",
+ "summary": "VERDICT: NOT PLAYABLE TO 40 YET. This is untested: no Godot runs were made, because you asked to free the PC.\n\nFrom the task reports: the opening and the early quests work, but the new areas (Ford town, R02 quarry and depot, the D5 arena) are not hooked into hub_main.gd, so real play stalls around MQ03. D3 and D4 are not built, and the test-only progress tops out near level 28.\n\nHOW TO PLAY IT NOW: there is no launcher file. Open C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3 in Godot 4.7.2 and press Play (F5). Move with WASD and the mouse camera, and press E to talk or interact. The WoW-style HUD and the loading screens are in place.\n\nWhat works: the opening, the homestead, the first graves and the early quests. What is rough: stand-in mobs and labels, the new regions not reachable until they are mounted, and vendor Sella missing.\n\nNext: when the PC is free, apply the hub_main mount patch, then run the final watchdog."
+}

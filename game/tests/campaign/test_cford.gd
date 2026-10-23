@@ -402,6 +402,8 @@ func _mq03() -> void:
 	var cu0 := _copper()
 	# Elda's offer (the yard), accepted by E
 	await _talk("NPC004", ["accept"])
+	if str(qr.call("quest_status", "MQ03")) == "offered":   # 2026-10-23: a waiting reward choice is offered first
+		await _talk("NPC004", ["accept"])
 	if not _check(str(qr.call("quest_status", "MQ03")) == "active" and _cur("MQ03") == "MQ03_01_A", "E at Elda offers MQ03; accepting makes it active", str(qr.call("quest_status", "MQ03"))):
 		return
 	# MQ03_01_A: the escaped animal at the outer edge (started by the Ford module on dry ground, not in the ford)
@@ -614,6 +616,11 @@ func _d13() -> void:
 	var gained := _xp() - xp0
 	_check(cleared and bool(camp.call("has_receipt", key)) and gained > 0, "the D13 boss falls through its phases and the first clear is paid",
 		"%d hits, outcome %s, +%d XP" % [hits, str((inst.get("progress") as Dictionary).get("boss_outcome", "")), gained])
+	var eco := root.get_node_or_null("Economy")
+	var wl_axe := int(eco.call("count_item", "EQ_WL_BATTLE_AXE", str(camp.call("character_uid")))) if eco else 0
+	var wl_blades := int(eco.call("count_item", "EQ_WL_CHAIN_BLADES", str(camp.call("character_uid")))) if eco else 0
+	_check(wl_axe == 1 and wl_blades == 0 and _flag("woodland_set_d13_first_clear"),
+		"Tyler's woodland set: the D13 boss's first clear drops the battle-axe for a Warrior (and sets the first-clear flag)", "axe %d, blades %d" % [wl_axe, wl_blades])
 	var xp1 := _xp()
 	var again: Dictionary = inst.call("mark_cleared", "killed")
 	_check(again.is_empty() and _xp() == xp1, "a second clear pays nothing")

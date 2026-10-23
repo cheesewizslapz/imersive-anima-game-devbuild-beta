@@ -28,6 +28,10 @@ static func on(enemy: Node3D, seconds: float, reach_m: float, head: float) -> No
 	t.set("reach", maxf(reach_m, 0.8))
 	enemy.add_child(t)
 	t.call("_build", head)
+	# build-1-40 audio pass 1 (2026-10-23): the preparatory sound that goes with the visual warning (campaign only)
+	var ca: Node = enemy.get_tree().get_first_node_in_group(&"campaign_audio")
+	if ca != null:
+		ca.call("windup", enemy, seconds)
 	return t
 
 

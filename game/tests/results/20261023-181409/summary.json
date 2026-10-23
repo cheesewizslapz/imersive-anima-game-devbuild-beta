@@ -1,0 +1,70 @@
+{
+ "run_id": "20261023-181409",
+ "tier": "smoke",
+ "jobs": [
+  "compile",
+  "d3run",
+  "scene_load"
+ ],
+ "passed": 3,
+ "total": 3,
+ "results": [
+  {
+   "name": "compile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 8.1,
+   "tail": [
+    "COMPILE scripts=407 failed=0 []",
+    "COMPILE RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-181409/compile.log"
+  },
+  {
+   "name": "scene_load",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 35.0,
+   "tail": [
+    "TEST script/engine problems from res:// (errors and warnings): 0",
+    "TEST other engine messages (not from our files): 3",
+    "TEST   (engine) WARNING servers/rendering/rendering_server.compat.inc:62 instance_reset_physics_interpolation() is deprecated. ",
+    "TEST   (engine) WARNING core/variant/variant_utility.cpp:1033 region_r02_quarry: no dry ground for the S77 theft camp within 48 m of (-560.0, 1290.0) ",
+    "TEST   (engine) WARNING core/variant/variant_utility.cpp:1033 wild_flora: no Terrain3D found; off ",
+    "TEST 16/16 checks passed in 32.8 s; RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-181409/scene_load.log"
+  },
+  {
+   "name": "d3run",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 46.0,
+   "tail": [
+    "D3RUN PASS  the cargo and its proof go back to their owners: S80 completes  cur ",
+    "D3RUN PASS  the 31-38 sides S04 S08 S18 S20 S23 complete through the runner (stated)  []",
+    "D3RUN PASS  class level 38 by the end of the 31-38 band: canon sums plus at most 150 ordinary kills  quests and clears: level 37 (98530 XP); 16 ordinary kills added; now level 38, xp 101714",
+    "D3RUN FURTHEST S80 complete",
+    "D3RUN PASS  no script errors from scripts/campaign, and no warnings from the depot module or this test  ",
+    "D3RUN RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-181409/d3run.log"
+  }
+ ],
+ "known_errors": {}
+}

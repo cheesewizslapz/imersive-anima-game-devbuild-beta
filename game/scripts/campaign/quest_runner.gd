@@ -287,7 +287,9 @@ func available_quests() -> Array[String]:
 	var out: Array[String] = []
 	for q: String in quest_order:
 		var s := quest_status(q)
-		if s == "available" or s == "abandoned" or (s == "offered" and str(quests[q]["kind"]) == "main"):
+		# an offered side quest stays on offer until accepted: a talk event with its giver (another quest's step) marks
+		# it offered, and leaving it out here meant the giver never offered it again (soft lock, fixed 2026-10-23)
+		if s == "available" or s == "abandoned" or s == "offered":
 			out.append(q)
 	return out
 
@@ -411,10 +413,12 @@ func _match(r: Dictionary, ids: Array[String], data: Dictionary) -> Dictionary:
 	var targets: Array = ob.get("targets", [])
 	var site := str(ob.get("site_id", ""))
 	var hit := ""
+	# prefer a target this record has not counted yet: one event naming several targets (a hand-over of the cargo
+	# and its proof) then advances a distinct-count objective instead of repeating the first target
+	var done: Array = (entry(str(r.get("quest", ""))) as Dictionary).get("done", [])
 	for t: Variant in targets:
-		if ids.has(str(t)):
+		if ids.has(str(t)) and (hit == "" or (done.has(hit) and not done.has(str(t)))):
 			hit = str(t)
-			break
 	var amount := maxi(int(data.get("count", 1)), 1)
 	var no := {"ok": false}
 	match typ:
@@ -454,6 +458,12 @@ func _match(r: Dictionary, ids: Array[String], data: Dictionary) -> Dictionary:
 				return no
 			var to: Variant = r.get("turn_in")
 			var handed: Array[String] = [str(data.get("npc", "")), str(data.get("role", ""))]
+			var many: Array = r.get("deliver_to", [])
+			if not many.is_empty():   # one hand-over to each of several recipients (S24_2: each worker at their workspace)
+				var who := str(data.get("npc", ""))
+				if not many.has(who):
+					return no
+				return {"ok": true, "key": who, "amount": 1, "distinct": true}
 			if to != null and str(to) != "" and not handed.has(str(to)):
 				return no
 			return {"ok": true, "key": hit, "amount": amount, "distinct": targets.size() > 1}

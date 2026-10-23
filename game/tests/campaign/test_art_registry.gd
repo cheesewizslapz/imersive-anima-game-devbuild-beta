@@ -306,11 +306,18 @@ func _woodland() -> void:
 	if drops:
 		var res: Dictionary = drops.call("roll_campaign", "LOOT_D13", {"rng": rng})
 		_check(not res.has("error") and (res.get("items", []) as Array).size() > 0, "Drops.roll_campaign(LOOT_D13) still rolls the canon grant", str(res.get("items", [])).left(160))
-		var has_wl := false
+		var wl_ids: Array[String] = []
 		for it: Variant in res.get("items", []):
 			if str((it as Dictionary).get("id", "")).begins_with("EQ_WL_"):
-				has_wl = true
-		_info("Drops.roll_campaign hook for the woodland rule present: %s (expected false until drops.gd calls WoodlandSet.roll_d13)" % has_wl)
+				wl_ids.append(str((it as Dictionary)["id"]))
+		_check(wl_ids.is_empty() or wl_ids.size() == 1, "Drops.roll_campaign(LOOT_D13) without a class still gives at most one woodland weapon on a first clear", str(wl_ids))
+		var warrior: Dictionary = drops.call("roll_campaign", "LOOT_D13", {"rng": rng, "class_id": "CL01"})
+		var got: Array[String] = []
+		for it: Variant in warrior.get("items", []):
+			if str((it as Dictionary).get("id", "")).begins_with("EQ_WL_"):
+				got.append(str((it as Dictionary)["id"]))
+		_check(got == ["EQ_WL_BATTLE_AXE"] and (warrior.get("flags", []) as Array).has("woodland_set_d13_first_clear"),
+			"Drops.roll_campaign(LOOT_D13) for a Warrior's first clear adds the woodland battle-axe and returns the first-clear flag", "%s / flags %s" % [str(got), str(warrior.get("flags", []))])
 
 
 # --- 5 ---------------------------------------------------------------------------------------------------------------------

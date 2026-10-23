@@ -112,7 +112,11 @@ static func objective_pins(tree: SceneTree) -> Array[Dictionary]:
 		var ob: Dictionary = r.get("objective", {})
 		var done: Array = (qr.call("entry", str(r.get("quest", ""))) as Dictionary).get("done", [])
 		var want: Array[Array] = []   # [id, kind]
-		if str(ob.get("type", "")) == "deliver" and r.get("turn_in") != null and str(r.get("turn_in")) != "":
+		if str(ob.get("type", "")) == "deliver" and not (r.get("deliver_to", []) as Array).is_empty():
+			for to: Variant in r.get("deliver_to", []):
+				if not done.has(str(to)):
+					want.append([str(to), "turn_in"])
+		elif str(ob.get("type", "")) == "deliver" and r.get("turn_in") != null and str(r.get("turn_in")) != "":
 			want.append([str(r["turn_in"]), "turn_in"])
 		else:
 			for tg: Variant in ob.get("targets", []):

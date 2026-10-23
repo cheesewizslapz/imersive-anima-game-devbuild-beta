@@ -1,0 +1,1112 @@
+{
+ "run_id": "20261023-144826",
+ "tier": "all",
+ "jobs": [],
+ "passed": 43,
+ "total": 55,
+ "results": [
+  {
+   "name": "_import",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [
+    "Terrain3D addon double_slider.gd:25 (Nil to int) in its editor tool settings"
+   ],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 268.1,
+   "tail": [
+    "   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)",
+    "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "   at: cleanup (core/object/object.cpp:2536)",
+    "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+    "   at: clear (core/io/resource.cpp:822)",
+    "ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit."
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/_import.log"
+  },
+  {
+   "name": "compile",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 2,
+   "first_errors": [
+    "SCRIPT ERROR: Parse Error: Could not find type \"DBoss\" in the current scope.",
+    "ERROR: Failed to load script \"res://scripts/dungeon/dungeon_runner.gd\" with error \"Parse error\"."
+   ],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 8.5,
+   "tail": [
+    "COMPILE scripts=422 failed=1 [\"res://scripts/dungeon/dungeon_runner.gd\"]",
+    "COMPILE RESULT FAIL"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/compile.log"
+  },
+  {
+   "name": "scene_load",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 2,
+   "first_errors": [
+    "debug> SCRIPT ERROR: Parse Error: Could not find type \"DBoss\" in the current scope.",
+    "ERROR: Failed to load script \"res://scripts/dungeon/dungeon_runner.gd\" with error \"Parse error\"."
+   ],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 46.4,
+   "tail": [
+    "         [5] _run (res://tests/test_scene_load.gd:63)",
+    "VILLAGES placed 3: village_glade, village_floodplain, village_mistwood",
+    "WARNING: wild_flora: no Terrain3D found; off",
+    "     at: push_warning (core/variant/variant_utility.cpp:1033)",
+    "     GDScript backtrace (most recent call first):",
+    "         [0] _find_terrain (res://scripts/flora/wild_flora.gd:62)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/scene_load.log"
+  },
+  {
+   "name": "life",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 20.3,
+   "tail": [
+    "LIFE PASS  pet: follows loosely, greets you at the door, sleeps in its bed at night, sits on the bench  avg distance 2.29 m; greeted=true (0.80 m from the door spot); in bed=true; sat=true",
+    "LIFE PASS  flyer: drifts on smooth curves inside its box, bobs, tentacles sway  inside=true sharpest turn per frame 0.058 rad, swayed=true",
+    "LIFE PASS  real hub stations: triggers on every zone, animators, terminal heartbeat, skill-tree zone fix, orbs, holotable E, bot dock pads  kinds [\"bot_dock\", \"card\", \"holotable\", \"skill_tree\", \"terminal\"]; animators 4; heartbeat true; skill zone (0.0, 4.0, -12.9375); rail level 3; orbs ok true; globe true; bot dock (-9.4, 0.17, -11.65)",
+    "LIFE PASS  demo scene: walker loop, door greeting, terminal celebration + rail level, bots, jellies, night life  waypoint 9, rail level 4, triggers 9, home 1, celebrate 1, lines 17 (pet spoke: true), moved true, crawlies 14",
+    "LIFE script errors/warnings from res://life: 0",
+    "LIFE 21/22 tests passed in 18.3 s; scripts clean: true; RESULT FAIL"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/life.log"
+  },
+  {
+   "name": "polish",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 20.5,
+   "tail": [
+    "POLISH PASS  polish plants built (pebbles, stones, reeds, sandbars, lily pads, rim moss)  387 chunks, 384 with plants; missing []",
+    "POLISH PASS  clearing stone switched on for the terrain  applied 5, live value <null> (headless runs have no live terrain material)",
+    "POLISH PASS  waterfall mist and foam ring  (705.0253, 23.5, -879.3817)",
+    "POLISH PASS  the garage, its bot dock, bots and interior culler are gone  ",
+    "POLISH 4/4 checks passed in 18.3 s; RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/polish.log"
+  },
+  {
+   "name": "nile",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 23.5,
+   "tail": [
+    "NILE PASS  every node has a real position (night)  []",
+    "NILE PASS  night: nothing floats or sinks  []",
+    "NILE script/engine problems from res:// (errors and warnings): 0",
+    "NILE other engine messages (not from our files): 1",
+    "NILE   (engine) WARNING servers/rendering/rendering_server.compat.inc:62 instance_reset_physics_interpolation() is deprecated. ",
+    "NILE 26/27 checks passed in 21.6 s; RESULT FAIL"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/nile.log"
+  },
+  {
+   "name": "regions",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 105.6,
+   "tail": [
+    "REGIONS PASS  Hollowmaw: at the beacon the hint says 'E: travel home'  target TravelBeacon, hint 'E: travel home'",
+    "REGIONS PASS  Hollowmaw: E at the beacon opens the portal home  ",
+    "REGIONS PASS  Hollowmaw: back at the hub (region freed), portal ok  res://scenes/hub/hub_main.tscn { \"swirl_in\": 0.11, \"card\": 0.88, \"change\": 15.94, \"arrive\": 1.45, \"reveal\": 4.01 }",
+    "REGIONS PASS  Hollowmaw: home on the ground at the clearing, facing north (-Z, where the garage stood)  at (0.0, 0.02, 26.0)",
+    "REGIONS PASS  no script errors or warnings from our files  0",
+    "REGIONS 37/37 checks passed in 103.3 s (real time); RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/regions.log"
+  },
+  {
+   "name": "map",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 66.2,
+   "tail": [
+    "MAP PASS  hollowmaw fast travel 7: Lantern Butte  at (953.0, 561.94, 488.0), 0.00 m off, 0.00 m above ground 561.94, on floor true, hold 147 ms",
+    "MAP PASS  hollowmaw fast travel 8: East rim  at (1300.0, 728.82, 972.0), 0.00 m off, 0.00 m above ground 728.82, on floor true, hold 160 ms",
+    "MAP PASS  TRAVEL hub: the button starts the portal and closes the map  ",
+    "MAP PASS  TRAVEL hub: home again  res://scenes/hub/hub_main.tscn",
+    "MAP PASS  no script errors or warnings from our files  0",
+    "MAP 76/76 checks passed in 64.2 s (real time); RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/map.log"
+  },
+  {
+   "name": "god_mode",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 26.1,
+   "tail": [
+    "GOD PASS  god mode is on the player  ",
+    "GOD PASS  G starts flying  ",
+    "GOD PASS  Space and W fly up and forward  from (0.0, 0.019375, 26.0) to (0.0, 13.90272, 12.11665)",
+    "GOD PASS  G lands and walking comes back  ",
+    "GOD PASS  standing on the ground after landing  at (0.0, -0.000561, 12.11665)",
+    "GOD RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/god_mode.log"
+  },
+  {
+   "name": "avatar",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 42.4,
+   "tail": [
+    "AVATAR PASS  flying: take_hit does nothing and F does nothing  ",
+    "AVATAR PASS  flying holds a calm pose  fly",
+    "AVATAR PASS  card station use (mounted by the test) is usable  ",
+    "AVATAR PASS  picker shows the cards  ",
+    "AVATAR PASS  picking a card switches  ",
+    "AVATAR RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/avatar.log"
+  },
+  {
+   "name": "picker",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 30.6,
+   "tail": [
+    "PICKER PASS  the toggle is in Settings (registry)  ",
+    "PICKER PASS  importer copies a new GLB and writes its default record  exit 0, [\"copied zed_07.glb\\nwrote record data/characters/zed_07.json (2.60 m, card none)\\nlisted zed_07 in the assets group\\nCHARRECORDS 1 ids seen, 1 new records, 10 listed\\n\"]",
+    "PICKER PASS  importer lists it in assets and skips clip tests  ",
+    "PICKER PASS  the new record loads with no code  [\"warrior_orange\", \"s09_drak\", \"s19_valka\", \"s11_orra\", \"s11_vex\", \"s12_sable\", \"s21_szyra\", \"korvax_card\", \"gorran_card\", \"zed_07\"]",
+    "PICKER failures: 3",
+    "PICKER RESULT FAIL"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/picker.log"
+  },
+  {
+   "name": "life3",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 42.5,
+   "tail": [
+    "LIFE3 PASS  an aggressive monster fights on at low health, no flee (creature-behaviour fix, Oct 14)  hp 26 state 5",
+    "LIFE3 PASS  it dies  died 1",
+    "LIFE3 PASS  it comes back after a while  respawns 1",
+    "LIFE3 PASS  somewhere else in its zone  95 m from where it fell",
+    "LIFE3 PASS  no script errors or warnings from our files  ",
+    "LIFE3 RESULT FAIL"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/life3.log"
+  },
+  {
+   "name": "planet",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 39.0,
+   "tail": [
+    "PLANET PASS  a Sefarrun pin click starts the portal and closes the map  ",
+    "PLANET PASS  arrived in Sefarrun  res://scenes/regions/nile_main.tscn",
+    "PLANET FAIL  in Sefarrun the planet view puts you on Sefarrun's pin, routes from there  ",
+    "PLANET FAIL  the hub's pin is home, not here  ",
+    "PLANET PASS  no script errors or warnings from the planet files  0 (other files: 0)",
+    "PLANET 41/43 checks passed in 37.0 s (real time); RESULT FAIL"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/planet.log"
+  },
+  {
+   "name": "menus",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 35.3,
+   "tail": [
+    "MENUS PASS  resume from Settings  ",
+    "MENUS PASS  save manager present  ",
+    "MENUS PASS  version label in the corner  v4.3 \u00b7 build 2026-10-17",
+    "MENUS PASS  a save made in Sefarrun loads through the portal onto its spot, not the landing pad  region nile, 0.0 m from the plaza, 4.3 s",
+    "MENUS PASS  the save's health and discoveries come with it  hp 50.0",
+    "MENUS 67/67 checks passed; RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/menus.log"
+  },
+  {
+   "name": "charscreen",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 50.9,
+   "tail": [
+    "CHARSCREEN PASS  s19_valka: the weapon's handle lies within 6 cm of the hand bone  own 3.6, maul 3.6, axe 3.6 cm",
+    "CHARSCREEN PASS  s21_szyra loads (its own model, 65 bones)  ",
+    "CHARSCREEN PASS  s21_szyra walks, runs and attacks with the game's animations  11.1 m, states [\"idle\", \"walk\", \"jog\", \"sprint\", \"action\"], action Sword_Regular_A",
+    "CHARSCREEN PASS  s21_szyra: the weapon's handle lies within 6 cm of the hand bone  own 3.6, maul 3.6, axe 3.6 cm",
+    "CHARSCREEN failures: 0",
+    "CHARSCREEN RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/charscreen.log"
+  },
+  {
+   "name": "photos",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 26.1,
+   "tail": [
+    "PHOTOS PASS  the record command runs the shipped Game Bar script  /tmp/anima_photos_eyu8c65p/godot/app_userdata/Immersive Anima/capture/gamebar_toggle.ps1",
+    "PHOTOS PASS  the clip is copied only once it stops growing  6 polls, anima_clip_2026-10-23_15-02-37.mp4",
+    "PHOTOS PASS  the clip has its .json  ",
+    "PHOTOS PASS  F12, Shift+F12 and F10 are bound with no conflicts  { \"photo\": { \"t\": \"key\", \"code\": 4194343 }, \"photo_clean\": { \"t\": \"key\", \"code\": 4194343, \"s\": true }, \"record_clip\": { \"t\": \"key\", \"code\": 4194341 } }",
+    "PHOTOS failures: 0",
+    "PHOTOS RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/photos.log"
+  },
+  {
+   "name": "bag",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 28.3,
+   "tail": [
+    "BAG PASS  nothing drops inside the home safe zone, except at the sparring targets  sparring_dummy",
+    "BAG PASS  pickups last 2 minutes  120.0 s",
+    "BAG PASS  walking over a pickup puts it in the bag (auto-loot on)  crystal_shard_violet",
+    "BAG PASS  a pickup disappears when its time is up  ",
+    "BAG failures: 0",
+    "BAG RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/bag.log"
+  },
+  {
+   "name": "start_screen",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 77.5,
+   "tail": [
+    "START PASS  the trip's bar reached full  8 samples, last 1.00",
+    "START PASS  after the trip the screen is gone and the player is free  after 0.3 s",
+    "START PASS  with the skip switch on, the start screen builds nothing  ",
+    "START PASS  and the game boots straight into the hub  res://scenes/hub/hub_main.tscn",
+    "START PASS  no script errors or warnings from the start screen, loader, loading screen or portal  ",
+    "START RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/start_screen.log"
+  },
+  {
+   "name": "void_glass",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.5,
+   "tail": [
+    "VOID PASS  leaving: pull drops back to 0  ",
+    "VOID PASS  near the tree trunk: its pull rises  1.00",
+    "VOID PASS  test scene: Pillar wears void glass with a VoidPull  ",
+    "VOID PASS  test scene: Rock/rock_medium_outcrop_stone wears void glass with a VoidPull  ",
+    "VOID PASS  test scene: Tree/lantern_twist_wood wears void glass with a VoidPull  ",
+    "VOID RESULT PASS (0 failed)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/void_glass.log"
+  },
+  {
+   "name": "adventure_skills",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 45.4,
+   "tail": [
+    "ADVSKILLS PASS  Learn its look moves the appearance id to looks_learned and removes the piece  left 1",
+    "ADVSKILLS PASS  Send to stash puts it in the shared stash, marked for who can wear it  ",
+    "ADVSKILLS PASS  the stash and the learned looks survive a reload  ",
+    "ADVSKILLS PASS  the drop dial favours the active character (about 85 percent over 600 seeded picks)  85.3 %",
+    "ADVSKILLS failures: 0",
+    "ADVSKILLS RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/adventure_skills.log"
+  },
+  {
+   "name": "save_mirror",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.0,
+   "tail": [
+    "MIRROR PASS  a save that already had a short uid is left untouched  ",
+    "MIRROR PASS  characters/inventory.json follows  ",
+    "MIRROR PASS  the card picture is renamed and the portrait path follows  ",
+    "MIRROR PASS  loading again migrates nothing and keeps the uids  ",
+    "MIRROR PASS  the same old uid always becomes the same new uid  ",
+    "MIRROR RESULT PASS (0 failed)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/save_mirror.log"
+  },
+  {
+   "name": "terrain8k",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 59.3,
+   "tail": [
+    "T8K PASS  fly to corner_nw and land  at (-4066.0, 338.436, -4034.0), ground 338.43",
+    "T8K PASS  the flights stay above the ground  0 hops below",
+    "T8K PASS  save at the far corner  (-4066.0, 338.436, -4034.0)",
+    "T8K PASS  the far-corner save loads back to the same spot  (-4066.0, 338.4527, -4034.0) vs (-4066.0, 338.436, -4034.0)",
+    "T8K INFO memory after the tour: static 2835.4 MB, objects 36436",
+    "T8K RESULT FAIL"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/terrain8k.log"
+  },
+  {
+   "name": "gear_grip",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 34.3,
+   "tail": [
+    "GEARGRIP PASS  one _migrate path takes a v1, v2 or v3 save to v3 and maps the old body  v1 ok  v2 ok  v3 ok  ",
+    "GEARGRIP PASS  a roster entry wearing an old body loads on the card body  ",
+    "GEARGRIP PASS  the clearing's stone disc is hidden while the live world is the stage backdrop, Notify waits, both come back on close  mode world, stone_hidden true, stone while shown -1.00, notify hidden true, after -1.0 (shader value not readable headless: backdrop state only)",
+    "GEARGRIP PASS  SaveManager.skip_next_autosave() exists and the Loader uses it  ",
+    "GEARGRIP failures: 0",
+    "GEARGRIP RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/gear_grip.log"
+  },
+  {
+   "name": "v40_ui",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 28.7,
+   "tail": [
+    "UI40 PASS  Cancel keeps the game  pause",
+    "UI40 PASS  no two default bindings clash, and god mode's G, J and H are free and reserved  66 bindings; []",
+    "UI40 PASS  only final bodies in the picker, K and the start screen; the debug setting shows the test bodies (Valka is one)  [\"warrior_orange\", \"korvax_card\", \"gorran_card\"]; hidden [\"s09_drak\", \"s19_valka\", \"s11_orra\", \"s11_vex\", \"s12_sable\", \"s21_szyra\"]; with the setting 9",
+    "UI40 PASS  the gear slot cards are staggered (every other card steps in toward the body)  [450.0, 518.0, 450.0, 518.0, 450.0, 518.0]",
+    "UI40 PASS  the skill book opened from the Skills tab draws above the Character screen (stage and boards behind it)  book 85, menus 80",
+    "UI40 RESULT PASS (0 failed)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/v40_ui.log"
+  },
+  {
+   "name": "playthrough",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 105.0,
+   "tail": [
+    "PLAY PASS  Return to title goes to the start screen through the Loader  res://scenes/ui/start_screen.tscn",
+    "PLAY PASS  the title is back on the main roster, untouched (no characters, no legacy Continue)  active false, 0 characters",
+    "PLAY PASS  the start screen now offers Continue adventure for the profile  [\"play-tester-20261023-150718\"]",
+    "PLAY PASS  Continue adventure resumes that profile as that character  play-tester-20261023-150718 / chr-6e77d81e",
+    "PLAY 39 steps, 1 failed",
+    "PLAY RESULT FAIL"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/playthrough.log"
+  },
+  {
+   "name": "standins",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 3.6,
+   "tail": [
+    "STANDIN PASS  BLD_CONF_TOWER shows its STAND-IN label  ",
+    "STANDIN PASS  BLD_CONF_TOWER expected clips resolve  ",
+    "STANDIN PASS  BLD_CONF_TOWER triangles within budget  2138 / 15000",
+    "STANDIN PASS  BLD_CONF_TOWER is not a combat target  ",
+    "STANDIN rows=131 bound_ok=131 missing_listed=3 warnings=2 time_ms=1728",
+    "STANDIN RESULT PASS (0 failed, 2 warnings)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/standins.log"
+  },
+  {
+   "name": "canon_dungeons",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.2,
+   "tail": [
+    "CDUNGEON PASS  D03: one boss in the boss room  ENEMY_SMUGGLER_LIEUTENANT",
+    "CDUNGEON PASS  D03: encounters list every room  ",
+    "CDUNGEON PASS  D03: encounter creatures and counts match the slots  []",
+    "CDUNGEON PASS  D03: boss has a 3-phase attack timeline with tells and recoveries  Cistern Lieutenant, hp 12432 (x12.0, dungeons.json (no catalog row for ENEMY_SMUGGLER_LIEUTENANT))",
+    "CDUNGEON INFO layout code used: layout section of res://scripts/campaign/dungeon_instance.gd",
+    "CDUNGEON RESULT PASS (0 failed)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/canon_dungeons.log"
+  },
+  {
+   "name": "canon_data",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 2.3,
+   "tail": [
+    "CANONDATA PASS  class curve: 1-100 strictly rises  ",
+    "CANONDATA PASS  class curve: equals canon at every level  ",
+    "CANONDATA PASS  class curve: level 40 = 116480 XP  116480.0",
+    "CANONDATA PASS  creatures: species count equals canon (level <= 40, R01-R03)  8 / 8",
+    "CANONDATA PASS  creatures: AmbientMonster keys, canon hp, 3 moves, stand-in model exists, weight 0  []",
+    "CANONDATA RESULT FAIL"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/canon_data.log"
+  },
+  {
+   "name": "stage_scripts",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.0,
+   "tail": [
+    "STAGES NOTE  canon found at res://data/canon/",
+    "STAGES records 177, quests 44, provisional 173 (97.7 %), warnings 0",
+    "STAGES failures: 0",
+    "STAGES RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/stage_scripts.log"
+  },
+  {
+   "name": "campaign_profile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 57.7,
+   "tail": [
+    "CPROFILE PASS  Characters offers Begin the adventure for the picked character  ",
+    "CPROFILE PASS  Begin the adventure clones the look into a new profile and launches it at opening_home  { \"profile\": \"kira-vale-20261023-151007\", \"uid\": \"chr-8442aa8e\", \"spawn\": \"opening_home\" }",
+    "CPROFILE PASS  Start a new character makes the character in a new adventure profile and launches it at opening_home   { \"profile\": \"nova-reed-20261023-151008\", \"uid\": \"chr-93da88ea\", \"spawn\": \"opening_home\" }",
+    "CPROFILE PASS  after the start-screen flows the main inventory and saves are byte-identical and the main roster differs only in the legacy play time; three profiles exist  [], 1 characters, 3 profiles; roster unchanged after [\"continue false\", \"leave false\", \"begin false\"]; roster diff [\"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\"]",
+    "CPROFILE PASS  no script errors or warnings from the campaign, saves, inventory, economy, skills, loader, mirror or start screen  ",
+    "CPROFILE RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/campaign_profile.log"
+  },
+  {
+   "name": "campaign_gates",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 35.3,
+   "tail": [
+    "CGATE PASS  a campaign-owned actor's death pays no legacy drops  paid 0 -> 0",
+    "CGATE PASS  an ordinary target still pays (the hook is live)  paid 0 -> 1",
+    "CGATE PASS  a discovered campaign site can be travelled to (provisional rule)  { \"ok\": true, \"type\": \"flag\", \"request_id\": \"cgate-discover-1\", \"digest\": \"627cd07743ccfaf8f280129cc2f17ff90a9bdaf7f83da5ff2bd9361802662a58\", \"revision\": 1, \"saved\": false }",
+    "CGATE PASS  outside the adventure god mode, the tree builder and the old multiplier are back  flew true built true x10.0",
+    "CGATE PASS  no script errors or warnings from the campaign or the gated files  ",
+    "CGATE RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/campaign_gates.log"
+  },
+  {
+   "name": "homestead",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 35.7,
+   "tail": [
+    "HOMESTEAD PASS  the adventure starts standing on the homestead floor at opening_home  at (-1496.0, -14.02568, 904.0), on_floor true, floor top -14.045, ground @StaticBody3D@162:<StaticBody3D#509087854363>",
+    "HOMESTEAD PASS  and stays there (no fall through the floor)  -14.026 -> -14.026",
+    "HOMESTEAD PASS  at least 8 Thaelun trees and 3 Veyrite seams  8 trees, 3 ore",
+    "HOMESTEAD PASS  every node has a walkable stance (not on the node itself) within tool reach  []",
+    "HOMESTEAD PASS  no script errors or warnings from the homestead, gathering, hub or player scripts  ",
+    "HOMESTEAD RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/homestead.log"
+  },
+  {
+   "name": "gathering_rules",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 30.2,
+   "tail": [
+    "GATHER PASS  a depleted node or an ore seam without a pick does not swallow E  depleted false, no pick false",
+    "GATHER PASS  the HUD cast starts once per work cycle and ends with the work  starts 2",
+    "GATHER PASS  a work animation exists for this body (pilot motion chain or the game's own chop clip)  motion chain true; missing bones []; fallback clip ''",
+    "GATHER INFO motion_ok=true rebuilds=2 body=?",
+    "GATHER PASS  no script errors or warnings from the gathering, campaign or inventory scripts  ",
+    "GATHER RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/gathering_rules.log"
+  },
+  {
+   "name": "watchdog_start",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 55.2,
+   "tail": [
+    "WATCHSTART PASS  a checkpoint save is written in the profile  ",
+    "WATCHSTART PASS  the title shows a Continue adventure card for the profile  [\"watch-dog-20261023-151152\"]",
+    "WATCHSTART PASS  Continue adventure reloads the hub in the same profile at the saved revision  profile watch-dog-20261023-151152 rev 0",
+    "WATCHSTART PASS  ...and puts the player back on the homestead floor  at (-1496.0, -14.02568, 904.0), 0.00 m from the house centre, on_floor true, floor top -14.045, ground @StaticBody3D@13436",
+    "WATCHSTART PASS  no script errors or warnings from the campaign, homestead, start screen, loader or hub scripts  ",
+    "WATCHSTART RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/watchdog_start.log"
+  },
+  {
+   "name": "quest_runner",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.0,
+   "tail": [
+    "QUESTRUN PASS  add_class_xp pays once per receipt; class_xp_for_level(40) = 116480  lv 4",
+    "QUESTRUN PASS  AnimaTravel.go is gated in the adventure: refused unless approved (once), the way back into the hub allowed  went false blocked true approved true once true home true",
+    "QUESTRUN PASS  outside the adventure the travel gate is open  ",
+    "QUESTRUN PASS  leaving the adventure clears the campaign tracker feed  ",
+    "QUESTRUN PASS  no script errors or warnings from the campaign, quest runner, travel gate or this test  ",
+    "QUESTRUN RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/quest_runner.log"
+  },
+  {
+   "name": "quest_side",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.1,
+   "tail": [
+    "QUESTSIDE PASS  MQ07_01-04 run (escort, talk, goto, talk) and leave an A, level-40 choice from EQ_05  MQ07_01,MQ07_02,MQ07_03,MQ07_04, 18 items",
+    "QUESTSIDE PASS  completion_level_floor_40 tops class XP up to exactly level 40  7795 -> 116480 (level-40 XP 116480)",
+    "QUESTSIDE PASS  a lower floor never lowers class XP  ",
+    "QUESTSIDE PASS  MQ08 opens at level 40 (active_beat MQ08_01) and QRIDE01 becomes available  MQ08_01 available",
+    "QUESTSIDE PASS  no script errors or warnings from the campaign, the quest runner or this test  ",
+    "QUESTSIDE RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/quest_side.log"
+  },
+  {
+   "name": "campaign_xref",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.3,
+   "tail": [
+    "XREF canon ids 10961, items 554, campaign tables 18, checks 46, time_ms 453",
+    "XREF failures: 0",
+    "XREF RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/campaign_xref.log"
+  },
+  {
+   "name": "dialogue",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.3,
+   "tail": [
+    "DIALOGUE PASS  the world map script (objective pins) loads  ",
+    "DIALOGUE PASS  a DIA_MQ talk record shows the canon offer and the three canon choices  [{ \"t\": \"line\", \"speaker\": \"NPC004\", \"name\": \"Elda Marsh\", \"title\": \"Old Crown Ford civic leader\", \"text\": \"We are trying to make a gathering happen before the weather makes a decision for us. There i",
+    "DIALOGUE PASS  a side offer uses side_conversations (accept / come back)  [{ \"text\": \"I can help.\", \"act\": \"accept\", \"value\": \"S01\" }, { \"text\": \"I will come back.\", \"act\": \"later\", \"value\": \"S01\" }]",
+    "DIALOGUE PASS  the keepsake, meal, rest, load-order, clash and bed prompts match the stage scripts and canon lines  []",
+    "DIALOGUE PASS  no script errors or warnings from the dialogue, interaction, HUD pin scripts or this test  ",
+    "DIALOGUE RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/dialogue.log"
+  },
+  {
+   "name": "professions",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.5,
+   "tail": [
+    "PROFESSIONS PASS  the Professions window lists 17 skills, 12 tool slots and the copper  17 rows, 12 slots, Purse: 10 silver 15 copper",
+    "PROFESSIONS PASS  the rod slot shows the equipped rod  ",
+    "PROFESSIONS PASS  the Currency tab and the Bags window show copper; the Crafting tab lists the stations  10 silver 15 copper",
+    "PROFESSIONS PASS  mount places every field node, 12 stations, the custodian table and the agility routes, all labelled STAND-IN  300 nodes, 12 stations, 329 labels, 0 unlabelled",
+    "PROFESSIONS PASS  no script errors or warnings from the professions files  ",
+    "PROFESSIONS RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/professions.log"
+  },
+  {
+   "name": "class_combat",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 28.2,
+   "tail": [
+    "CLASSCOMBAT PASS  F, R, a direct legacy strike and the V/X keys deal no damage in an adventure  target hits 0, landed 0->0, strike 0, fired 0->0",
+    "CLASSCOMBAT PASS  bar slot 1 (key 1) runs Measured Blow: one campaign hit at attack rating 168 x 1.0  slot CL01_A01 (), ran true, hits 1, 168.0",
+    "CLASSCOMBAT PASS  the auto-attack (combat.light) repeats Measured Blow through the authority  hits 2",
+    "CLASSCOMBAT PASS  take_hit passes through the authority: no legacy defence, Iron Guard 45% frontal  100.0 / 55.0",
+    "CLASSCOMBAT PASS  no script warnings or errors from the class combat files  ",
+    "CLASSCOMBAT RESULT PASS (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/class_combat.log"
+  },
+  {
+   "name": "encounters",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.2,
+   "tail": [
+    "ENCOUNTER PASS  activate(ENC_D02_WORK_SPINE) spawns the room's own individuals (D02_ROOM02#1-4) with the stage spec's 20% retreat  [\"D02_ROOM02#1\", \"D02_ROOM02#2\", \"D02_ROOM02#3\", \"D02_ROOM02#4\"]",
+    "ENCOUNTER PASS  when the room's last individual resolves, 'survive' carries ENC_D02_WORK_SPINE and the room spawns nothing again  true",
+    "ENCOUNTER PASS  spawn_room(D13, D13_ROOM02) spawns its four level-11 Ruvashi (680 HP) from dungeon_encounters.json  4",
+    "ENCOUNTER PASS  leaving the adventure removes every campaign individual  ",
+    "ENCOUNTER PASS  no script errors or warnings from the director, the adapter, Drops or this test  ",
+    "ENCOUNTER RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/encounters.log"
+  },
+  {
+   "name": "npcs",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 46.2,
+   "tail": [
+    "NPCS PASS  it holds once the player is more than 18 m away  18.01 m, moved 0.000 m while holding",
+    "NPCS PASS  it goes on when the player catches up  1.10 m in 0.5 s",
+    "NPCS PASS  the leash brings an actor back inside its radius  0.00 m from the anchor after 8.3 s",
+    "NPCS PASS  the wagon path follows the terrain_fit road: its bay, bay A, then bay B  45 points, 211 m, 0.0 m from bay A",
+    "NPCS PASS  no script errors or warnings from the spawner, story NPC, route follower or stand-in scripts  ",
+    "NPCS RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/npcs.log"
+  },
+  {
+   "name": "hud_targeting",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 27.5,
+   "tail": [
+    "HUDTARGET PASS  a secondary-bar technique with a gathering cast showing is not 'Already casting'; it goes to the authority and ends the gathering  CL01_A21 -> ok, casts 1 -> 2, gathering reset true",
+    "HUDTARGET PASS  a refused class press reports why (no target / locked) and lands nothing  no_target / locked",
+    "HUDTARGET PASS  a unit technique out of range is refused (no hit)  out_of_range",
+    "HUDTARGET PASS  a demo spell can't be put on a bar in an adventure  refused",
+    "HUDTARGET PASS  no script warnings or errors from the HUD and targeting files  ",
+    "HUDTARGET RESULT PASS (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/hud_targeting.log"
+  },
+  {
+   "name": "defeat",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 31.3,
+   "tail": [
+    "DEFEAT PASS  a newer good save is the latest slot of the character  slot_1",
+    "DEFEAT PASS  a newer save with a mixed campaign revision is refused and skipped: Continue takes the checkpoint  the inventory section is at another campaign revision; latest checkpoint",
+    "DEFEAT PASS  a save of another adventure run is skipped too  another adventure; latest checkpoint",
+    "DEFEAT PASS  the checkpoint itself loads  ",
+    "DEFEAT PASS  no script warnings or errors from the grave service, player combat, loader or this test  ",
+    "DEFEAT RESULT PASS (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/defeat.log"
+  },
+  {
+   "name": "dungeon_instance",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 16.5,
+   "tail": [
+    "DUNGEONRUN PASS  D03: reloaded and re-entered: no boss spawns, visits, checkpoint kept, a repeat clear does nothing  clears 1, checkpoint 'pre-boss'",
+    "DUNGEONRUN PASS  D03: the exit works at once on a cleared dungeon  ",
+    "DUNGEONRUN PASS  a player found inside D01's band (a save loaded there) is resumed: the hub builds D01 around them without moving them  D01",
+    "DUNGEONRUN PASS  leaving the adventure removes every campaign individual and hides the doors  ",
+    "DUNGEONRUN PASS  no script errors or warnings from the dungeon instance or this test  ",
+    "DUNGEONRUN RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/dungeon_instance.log"
+  },
+  {
+   "name": "opening",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 78.7,
+   "tail": [
+    "OPENING CASE OPEN_TEST21  partial  ran=true  Slept, saved, reloaded the checkpoint in the running game (not a process restart); morning state, MQ03 at step 0 (QuestRunner shows main quests as active, there is no main-quest offer state: see the C1 report), Dena's talk has no toast.",
+    "OPENING CASE OPEN_TEST22  not_runnable  ran=false  Menu interruption and focus recovery need a play session.",
+    "OPENING CASE OPEN_TEST23  not_run  ran=false  Disk failure and backup recovery are the save jobs' scope.",
+    "OPENING CASE OPEN_TEST24  not_applicable  ran=false  Solo-only candidate: co-op is not implemented.",
+    "OPENING RESULTS_JSON {\"body\":\"warrior_orange\",\"cases\":[{\"evidence\":\"Process termination between two beats was not exercised.\",\"id\":\"OPEN_EXTRA_01\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"A modal menu before Rest until evening needs a play session (the director defers the start while a menu or conversation is open).\",\"id\":\"OPEN_EXTRA_02\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"Stayed outside 4 s (sim) after the passes: no new debris events, phase await_shelter; entered (hold 1.60 s), left: hold reset to 0, phase await_shelter. No forced death.\",\"id\":\"OPEN_EXTRA_03\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"Reload during the debris passes: phase quiet, 0 live hit volumes, no duplicate kit, warning restarts. Reloads during the warning and during the final hold were not run; cooldown deadlines not exercised here.\",\"id\":\"OPEN_EXTRA_04\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Spending the food before camp (cache route) did not run.\",\"id\":\"OPEN_EXTRA_05\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Warrior ability cadence is the class_combat job's scope.\",\"id\":\"OPEN_EXTRA_06\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Shield Turn is the class_combat job's scope.\",\"id\":\"OPEN_EXTRA_07\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Iron Guard facing is the class_combat job's scope.\",\"id\":\"OPEN_EXTRA_08\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Rank investment is the class_combat / HUD jobs' scope.\",\"id\":\"OPEN_EXTRA_09\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"C retreated at 15% health: resolved, no kill receipt, still resolved after three reloads. 'Other unresolved members remain fightable' did not apply (both others were already defeated).\",\"id\":\"OPEN_EXTRA_10\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Only one of the final equipment options was claimed, once.\",\"id\":\"OPEN_EXTRA_11\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"The wagon was never blocked in this run, so Regroup was not exercised.\",\"id\":\"OPEN_EXTRA_12\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Grave rest is the defeat job's scope.\",\"id\":\"OPEN_EXTRA_13\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Bed used before any optional town talk or supper: the brief toast path ran, the town morning and the MQ03 hook persisted, no fee or profession step.\",\"id\":\"OPEN_EXTRA_14\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"Covered by the campaign_profile job, not by this playthrough.\",\"id\":\"OPEN_EXTRA_15\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Stand-in copies spawned and stayed non-targets (0 combat targets under the director); motion, materials and cues at game camera distance need a play session with the approved creatures.\",\"id\":\"OPEN_EXTRA_16\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"HUD tabs and unimplemented actions need a play session.\",\"id\":\"OPEN_EXTRA_17\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"Interrupted reward writes were not exercised.\",\"id\":\"OPEN_EXTRA_18\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Covered by the campaign_profile and watchdog_start jobs, not by this playthrough.\",\"id\":\"OPEN_TEST01\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Origin ORIGIN_HUMAN: four family roles visible with actors [\\\"ROLE_PARENT_A=NPC251\\\", \\\"ROLE_PARENT_B=NPC_ORIGIN_HUMAN_P2\\\", \\\"ROLE_BROTHER=NPC_ORIGIN_HUMAN_BROTHER\\\", \\\"ROLE_SISTER=NPC_ORIGIN_HUMAN_SISTER\\\"] (headless; faces/appearance not reviewed).\",\"id\":\"OPEN_TEST02[ORIGIN_HUMAN]\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Only the chosen origin was exercised.\",\"id\":\"OPEN_TEST02[other six origins]\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"The letter branch ran (one keepsake saved, beat moved on); tool, token and decline on fresh runs did not run.\",\"id\":\"OPEN_TEST03\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Reloaded checkpoint after OPEN02, pressed the pack again: 1 longsword, bag 11 -> 11 cards, receipt present, beat OPEN03.\",\"id\":\"OPEN_TEST04\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"With 0 general-skill XP, the supplied meal completed preparation (route supplied); no gathering, hunting or profession step was needed.\",\"id\":\"OPEN_TEST05\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"warrior_orange body only: the warned footprints, a clear 3 m corridor and the shelter 13.4 m from the hearth gave a route with no ability used (teleported moves, clocks at 3x). Other body sizes not run.\",\"id\":\"OPEN_TEST06\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Death during the clash was not exercised here (the grave path is covered by the defeat job, not in this playthrough).\",\"id\":\"OPEN_TEST07\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Headless: 0 visible World Tree nodes and 1 concealed holder(s) through the opening; the camera-turn views and the forest reference comparison need a play session.\",\"id\":\"OPEN_TEST08\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"Click, Tab and camera-turn targeting needs a play session (hud_targeting job covers parts).\",\"id\":\"OPEN_TEST09\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"Main slots 11 and 12 are the HUD job's scope.\",\"id\":\"OPEN_TEST10\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Wave order verified (A alone, then B and C after the regroup), but the members were struck with debug damage; a solo fight in starting gear needs a play session.\",\"id\":\"OPEN_TEST11\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"Retry after defeating one member was not exercised.\",\"id\":\"OPEN_TEST12\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Bag rule set to slots with max = current cards (full: true); A, B, C entered Campaign cargo escrow (3), bag unchanged at 14 cards, quest moved to OPEN13.\",\"id\":\"OPEN_TEST13\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"Cargo A used twice: MQ02 collect count 1 (bounded 0..3), one escrow entry.\",\"id\":\"OPEN_TEST14\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"The food-first choice ran (its line shown, all loads aboard, no food consumed). Lamps and fittings on fresh runs did not run.\",\"id\":\"OPEN_TEST15\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Reload during leg B: wagon back at its last safe bay (A), leg A not replayed, player not blocked. Reload during leg A did not run.\",\"id\":\"OPEN_TEST16\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"MQ01 choice EQ_01_LONGSWORD claimed with a full bag: held in pending_rewards; currency and XP were granted once by the stage receipt. Reload with the pending claim and the later delivery when space frees were not run.\",\"id\":\"OPEN_TEST17\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Stage receipts: MQ01 774 XP 12000 copper, MQ02 2044 XP 16000 copper. Class XP total 2840 = stage 2818 + kill receipts 22; quest-level receipts []; other XP receipts [].\",\"id\":\"OPEN_TEST18\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"The public bench here only explains itself; REC_ASSEMBLY_01 belongs to the professions job.\",\"id\":\"OPEN_TEST19\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"The personal workbench preview belongs to the professions job.\",\"id\":\"OPEN_TEST20\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Slept, saved, reloaded the checkpoint in the running game (not a process restart); morning state, MQ03 at step 0 (QuestRunner shows main quests as active, there is no main-quest offer state: see the C1 report), Dena's talk has no toast.\",\"id\":\"OPEN_TEST21\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Menu interruption and focus recovery need a play session.\",\"id\":\"OPEN_TEST22\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"Disk failure and backup recovery are the save jobs' scope.\",\"id\":\"OPEN_TEST23\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Solo-only candidate: co-op is not implemented.\",\"id\":\"OPEN_TEST24\",\"ran\":false,\"status\":\"not_applicable\"}],\"class\":\"CL01\",\"headless\":true,\"mode\":\"solo\",\"playthrough_failures\":0,\"suite_job\":\"opening\",\"test\":\"res://tests/campaign/test_opening_playthrough.gd\"}",
+    "OPENING RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/opening.log"
+  },
+  {
+   "name": "watchdog_real",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 110.9,
+   "tail": [
+    "WATCHREAL PASS  the D13 door is shown in the adventure  ",
+    "WATCHREAL PASS  the D13 door is the E focus beside it  (-1400.0, -39.4008, 1390.0)",
+    "WATCHREAL PASS  E at the D13 door enters the instance and the grave service follows it  inside true, grave instance D13",
+    "WATCHREAL PASS  leaving D13 puts the player outside its door and leaves the grave instance  5.0 m from the door",
+    "WATCHREAL PASS  no script errors or warnings from scripts/campaign, scripts/homestead or this test  ",
+    "WATCHREAL RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/watchdog_real.log"
+  },
+  {
+   "name": "landings",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 30.7,
+   "tail": [
+    "LANDING PASS  Reedwater Camp: the map's landing stands the player on the floor  drift 0.00 m, dy 0.00 m, on floor true",
+    "LANDING PASS  Mistwood Watch is on gentle ground  slope 0.9 deg at (1322.0, -2038.0), ground 110.56",
+    "LANDING PASS  Mistwood Watch: the map's landing stands the player on the floor  drift 0.00 m, dy 0.00 m, on floor true",
+    "LANDING PASS  no script errors or warnings from this test  []",
+    "LANDING 25/25 checks passed",
+    "LANDING RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/landings.log"
+  },
+  {
+   "name": "vendor_ui",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 4.3,
+   "tail": [
+    "VENDORUI PASS  the real spawner's Orla (placements.json SET01_BLOCK04) is hooked and opens her 38-row window  spawned true, hooked this call 16, on_use true, rows 38",
+    "VENDORUI PASS  the real spawner's Sella is hooked  ",
+    "VENDORUI PASS  with the game attached a demo spell and a demo item are refused and land nothing  refused / refused",
+    "VENDORUI PASS  the purse is a HUD panel above the bag bar with the copper  Purse: 60 copper at (-88.0, -128.0) (bags at (-162.0, -86.0))",
+    "VENDORUI PASS  no script warnings or errors from the vendor, HUD and test files  ",
+    "VENDORUI RESULT PASS (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/vendor_ui.log"
+  },
+  {
+   "name": "campaign_travel",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 47.4,
+   "tail": [
+    "CTRAVEL PASS  ROUTE02: installed terrain under every 2 m, no hole, steepest grade 1.01 at (2990, 1974) (player walks 46 degrees = 1.04), 25 m above 0.6  0 holes, 4270 m sampled",
+    "CTRAVEL PASS  steer_route walks an actor the whole of ROUTE02 with RouteFollower on the ground  1283 frames, 4272 m walked, end 0.0 m off, ground deviation max 0.00 m, line offset max 0.00 m",
+    "CTRAVEL PASS  steer_route walks an actor the whole of ROUTE01 with RouteFollower on the ground  2017 frames, 6723 m walked, end 0.0 m off, ground deviation max 0.77 m, line offset max 0.00 m",
+    "CTRAVEL PASS  after leave_profile the map and Waypoints are the legacy hub places again  11 / 11 (legacy 11)",
+    "CTRAVEL PASS  no script errors or warnings from the travel files  ",
+    "CTRAVEL RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/campaign_travel.log"
+  },
+  {
+   "name": "art_registry",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.9,
+   "tail": [
+    "ARTREG PASS  every group is art-track accepted=false  1216 groups",
+    "ARTREG PASS  no STAND-IN labels on art-track dressing  ",
+    "ARTREG PASS  draw groups within the provisional 1500 cap (multimesh per mesh per 30 m cell; most are hidden by visibility range)  1216",
+    "ARTREG PASS  placement is deterministic (seed 20261020)  ",
+    "ARTREG INFO  time_ms=862",
+    "ARTREG RESULT PASS (0 failed)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/art_registry.log"
+  },
+  {
+   "name": "cford",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 56.4,
+   "tail": [
+    "CFORD PASS  the class level reaches 17 with the canon XP sums (MQ01-03, the 14 sides, D13) plus ordinary R01 kills  level 17, 14758 XP from quests and D13, 0 ordinary level-15 kills added (+0 XP)",
+    "CFORD PASS  GRAVE_R01 has a rest point  ",
+    "CFORD PASS  OPEN_GRAVE_REST: E at the grave, 8 s of rest complete and heal to full  started true, completed 1, hp 484 / 484",
+    "CFORD PASS  a hit stops the rest (no heal)  hp 194 -> 193",
+    "CFORD PASS  no script errors or warnings from scripts/campaign or this test  ",
+    "CFORD RESULT FAIL  (2 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/cford.log"
+  },
+  {
+   "name": "d1run",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 53.6,
+   "tail": [
+    "D1RUN PASS  GRAVE_D01 has a rest point  ",
+    "D1RUN INFO  grave rest focus  true on Use_REST_GRAVE_D01, since combat 10.1 s",
+    "D1RUN PASS  OPEN_GRAVE_REST at GRAVE_D01: E, 8 s of rest, healed to full  started true, hp 268 / 268",
+    "D1RUN FURTHEST S78 complete",
+    "D1RUN PASS  no script errors from scripts/campaign, and no warnings from the quarry module or this test  ",
+    "D1RUN RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/d1run.log"
+  },
+  {
+   "name": "d2run",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 57.4,
+   "tail": [
+    "D2RUN PASS  holding the escape ramp (D02_ROOM04) completes MQ05_05  hold 20.1 s, cur MQ05_06",
+    "D2RUN PASS  E at Eris returns the crew home: MQ05 completes and pays  +32800 copper, level 28",
+    "D2RUN FAIL  class level 31 or more by the canon sums at the end of MQ05  level 28, xp 49127",
+    "D2RUN FURTHEST MQ05 complete",
+    "D2RUN PASS  no script errors from scripts/campaign, and no warnings from the depot module or this test  ",
+    "D2RUN RESULT FAIL  (1 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/d2run.log"
+  },
+  {
+   "name": "d5run",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 39.8,
+   "tail": [
+    "D5RUN PASS  Vareshan falls once in the arena and pays kill XP  +1140 XP, 0.0 m from the arena centre, outcome killed",
+    "D5RUN PASS  Vareshan does not respawn at once or pay twice  spawns 1, outcome killed, +0 XP after",
+    "D5RUN PASS  class level 40 or more at the end of D5  level 40, xp 179680",
+    "D5RUN FURTHEST MQ08_03 complete",
+    "D5RUN PASS  no script errors from scripts/campaign, and no warnings from the arena module or this test  ",
+    "D5RUN RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-144826/d5run.log"
+  }
+ ],
+ "known_errors": {
+  "_import": [
+   "Terrain3D addon double_slider.gd:25 (Nil to int) in its editor tool settings"
+  ]
+ }
+}

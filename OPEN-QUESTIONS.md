@@ -56,3 +56,18 @@ Skill-data note: the report says the skill-to-motion map should be generated fro
 36. **DECIDED 2026-10-19 by Tyler: option (b), build 1-40 into v4.3 with the pilot start (DECISION-LOG).** **Scope: play through to level 40.** Tyler (2026-10-19, in chat): "I want to play through to level 40." The adventure build (chapters 00-60) is on hold under AGENTS.md rule 7; only the woodland pilot is allowed. Options: (a) keep polishing the pilot first; (b) stop pilot polish at "good enough" and plan a playable vertical slice toward level 40 (scope-and-risk plan first). Recommendation: (b) with a scope plan before any build. Tyler decides; no agent widens scope until then.
     Canon already has the plan (docs/specs/2026-10-19-play-plan-to-level-40.md): pilot -> visual OK -> home-to-inn first playable (ch56) -> expand toward forty (ch44, ch17). The release Tyler gives is the one COMPLETION-AUDIT para 4 names: authorize the build lead to use chapters 44/55/56 and the chapter 48 workflow. After that, ch59 line 107 says ask Tyler only for real design conflicts.
 
+
+## Added 2026-10-20 by the build 1-40 canon audit (inside canon only; provisional choice applied, Tyler decides)
+37. **Dungeon boss multipliers.** dungeons.json gives D01/D02 bosses 12 HP / 1.4 damage; creatures.json gives the same CR003/CR004 8 / 1.2. Applied (PROVISIONAL): species row when it is boss-class (D01, D02 = 8 / 1.2), dungeon values for D13 (10 / 1.3) and D03 (12 / 1.4). Option: use dungeons.json everywhere (+50% boss HP). Recommend keeping the species row until a playtest.
+38. **Vharok (CR005, level 40) in MQ06 (band 31-38).** Canon fixes Vharok at 40 but MQ06 drives it off at 31-38. Applied: level 40, retreats at a threshold (drive-off, not a kill). Options: keep (hard but no kill needed), or an explicit MQ06 variant level 38. Recommend keep.
+39. **Givers outside their home region.** Gale (NPC005, R02) gives S01 in R01; Pellow (NPC015, R04) gives S09/S10 in R01 at levels 10-17. Applied: both stand in Old Crown Ford (SET01) while those quests run. Tyler to confirm they visit the ford.
+40. **QRIDE01 licence purchase.** The loan now ends at ground_qualified and no longer grants LICENSE_GROUND; the Basic Riding licence (120000 copper, canon "draft test price") still has no purchase step built. Needed before owned mounts work.
+41. **S31 (levels 40-45)** sits on the level-40 line and is not built; MQ08 is. Build with MQ08 or leave for 40+?
+
+## Decided 2026-10-23 under Tyler's delegation (studio/DECISION-LOG.md)
+- 2 (first-mount affordability): measured, not a gap. A character who has played the story and sides reaches level 38 with about 41 gold; Basic Riding (12 gold) plus the Varushi (18 gold) cost 30 gold (d4run).
+- 37: species row for D01/D02 bosses (x8 / x1.2); D13 x10 / x1.3, D03 x12 / x1.4. Kept for playtest.
+- 38: Vharok stays level 40 and is driven off at 30% (d3run).
+- 39: Gale and Pellow visit Old Crown Ford while their quests run.
+- 40: Basic Riding and the first Varushi are sold at Nalo's stable, once each, after QRIDE01 (d4run).
+- 41: S31 waits with the rest of MQ08_04+ (40-45, outside the 1-40 scope).

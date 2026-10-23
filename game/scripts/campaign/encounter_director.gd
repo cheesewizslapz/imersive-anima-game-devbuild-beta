@@ -649,6 +649,8 @@ func resolve(individual_id: String, how: String) -> Dictionary:
 			if int(roll.get("copper", 0)) > 0:
 				g["copper"] = int(roll["copper"])
 		cmds.append(g)
+		for f: Variant in roll.get("flags", []):   # e.g. the woodland set's first-clear flag, set with the items
+			cmds.append({"type": "flag", "flag": str(f), "value": true})
 	var res := {}
 	if camp and active() and not cmds.is_empty():
 		res = camp.call("submit", "enc:" + individual_id, -1, {"type": "batch", "commands": cmds, "save": scripted})
