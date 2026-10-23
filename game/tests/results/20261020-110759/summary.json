@@ -1,0 +1,34 @@
+{
+ "run_id": "20261020-110759",
+ "tier": "smoke",
+ "jobs": [
+  "defeat"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "defeat",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 1,
+   "first_errors": [
+    "SCRIPT ERROR: Left operand of 'is' is a previously freed instance."
+   ],
+   "known_errors": [],
+   "timed_out": true,
+   "exit": 1,
+   "seconds": 600.9,
+   "tail": [
+    "DEFEAT PASS  every cooldown deadline is kept (class technique UTC deadline, the legacy move and skill clocks)  ",
+    "DEFEAT PASS  the buff, the shield and the aura are gone and Resolve is back at its idle value  aura '' resource 0.0",
+    "DEFEAT PASS  the whole bag, the gear, copper and class XP are kept  ",
+    "DEFEAT FAIL  the damaged individual of the failed fight is reset (unresolved, it comes back fresh); the far one is untouched  ",
+    "DEFEAT PASS  Campaign stores the recovery (death event, revision, grave, transform, health, cooldown deadlines, reset)  {\"at_ms\":1792516117791,\"character_revision\":2,\"cleared\":{\"aura\":\"DEFEAT_TEST_AURA\",\"shield\":0.0,\"statuses\":1,\"summons\":0},\"cooldown_ready_utc_ms\":{\"CL01_A03\":1792516206823},\"death_event_id\":\"4e9303d16b46faa9fa55e21ae3dec143:death:1\",\"dungeon_id\":\"\",\"grave_id\":\"OPEN_GRAVE_CAMP\",\"health\":25.0,\"health_fraction\":0.25,\"instance_id\":\"\",\"layer\":\"world\",\"max_health\":100.0,\"reset\":{\"individuals\":[\"DEFEAT_T",
+    "DEFEAT PASS  one revision and one critical checkpoint, whose player stands at the grave  rev 2->3, checkpoints 2->3, save rev 3 at [-1412.0, -18.46, 989.0]"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-110759\\defeat.log"
+  }
+ ],
+ "known_errors": {}
+}

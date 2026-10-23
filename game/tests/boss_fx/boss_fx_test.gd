@@ -40,7 +40,7 @@ func _ready() -> void:
 		var m := gl.instantiate() as Node3D
 		holder.add_child(m)
 		var ap := _find_ap(m)
-		print("BOSSTEST ", k, " clips: ", ap.get_animation_list() if ap else "NO AP")
+		print("BOSSTEST ", k, " clips: ", str(ap.get_animation_list()) if ap else "NO AP")
 		_ap.append(ap)
 		var fx := load("res://scripts/bosses/world_boss_fx.gd")
 		fx.call("attach", holder, m, k, 1.0, {"damage": 50.0})

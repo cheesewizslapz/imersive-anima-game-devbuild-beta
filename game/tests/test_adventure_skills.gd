@@ -3,7 +3,8 @@ extends SceneTree
 ## Checks: the Notify lanes (no overwrite, merging, queue order, the old Hud.flash callers); the XP table (levels 2, 10,
 ## 50, 92, 99) and the test multiplier; chopping a real hub tree (a log, XP, the tree falls and grows back), mining,
 ## foraging and fishing (a bite answered in time lands a fish, a missed one does not); the level requirement; the tool
-## in the hand and back; combat XP to the chosen style; the magic bolt and the ranged shot hitting a sparring target
+## in the hand and back; combat XP to the chosen style; the magic bolt and the ranged shot hitting a
+## training dummy (build-1-40 A1: the test stands its own on the old garage pad)
 ## for XP; the arc (a thrown shot rises and falls, a bolt barely drops, a shot stops at the ground); level-ups once per
 ## level; XP per character through a save and a load; O opens the Skills tab; right-click targets and left-drag still
 ## orbits; a left click on the target starts the loop and moving stops it; "Too far"; XBUTTON1 guards; Tab cycles;
@@ -385,15 +386,8 @@ func _run() -> void:
 	player.get_node("god_mode").call("set_flying", false)
 
 	# --- combat XP and projectiles at a sparring target ------------------------------------------------------------------
-	var dummy: Node3D = null
-	for t: Node in get_nodes_in_group(&"combat_target"):
-		if str(t.get("section_name")) == "dummy":
-			dummy = t as Node3D
-			break
-	if dummy == null:
-		for t: Node in get_nodes_in_group(&"combat_target"):
-			dummy = t as Node3D
-			break
+	var dummy: Node3D = _training_dummy(current_scene)
+	await _frames(2)
 	var comb := player.get_node("combat")
 	if dummy:
 		await _land_at(_clear_side(dummy, 2.2))
@@ -798,3 +792,21 @@ func _run() -> void:
 	print("ADVSKILLS failures: %d" % fails)
 	print("ADVSKILLS RESULT %s" % ("PASS" if fails == 0 else "FAIL"))
 	quit(0 if fails == 0 else 1)
+
+
+## build-1-40 A1 (2026-10-19): the Sparring Grounds left the hub with the garage, so the combat checks stand their
+## own training dummy (the same script and data the grounds used) on the old garage pad: open, flat ground at y 0
+## with the clearing behind it (+Z), so nothing stands between the player and the dummy.
+func _training_dummy(host: Node) -> Node3D:
+	for t: Node in get_nodes_in_group(&"combat_target"):
+		if str(t.get("section_name")) == "dummy":
+			return t as Node3D
+	var n := Node3D.new()
+	n.set_script(load("res://scripts/sparring/training_dummy.gd"))
+	n.name = "test_training_dummy"
+	n.set("section_name", "dummy")
+	n.set("home", Vector3(0.0, 0.0, 2.0))
+	host.add_child(n)
+	n.global_position = Vector3(0.0, 0.0, 2.0)
+	n.rotation.y = 0.0   # faces +Z, toward the clearing
+	return n

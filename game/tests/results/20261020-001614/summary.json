@@ -1,0 +1,51 @@
+{
+ "run_id": "20261020-001614",
+ "tier": "smoke",
+ "jobs": [
+  "standins"
+ ],
+ "passed": 1,
+ "total": 2,
+ "results": [
+  {
+   "name": "_import",
+   "ok": false,
+   "pass_found": true,
+   "script_errors": 1,
+   "first_errors": [
+    "SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'int'."
+   ],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 11.6,
+   "tail": [
+    "WARNING: 1 RID of type \"CanvasItem\" was leaked.",
+    "   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)",
+    "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "   at: cleanup (core/object/object.cpp:2536)",
+    "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+    "   at: clear (core/io/resource.cpp:822)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-001614\\_import.log"
+  },
+  {
+   "name": "standins",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 7.4,
+   "tail": [
+    "STANDIN PASS  BLD_CONF_TOWER shows its STAND-IN label  ",
+    "STANDIN PASS  BLD_CONF_TOWER expected clips resolve  ",
+    "STANDIN PASS  BLD_CONF_TOWER triangles within budget  2138 / 15000",
+    "STANDIN PASS  BLD_CONF_TOWER is not a combat target  ",
+    "STANDIN rows=128 bound_ok=128 missing_listed=5 warnings=2 time_ms=5599",
+    "STANDIN RESULT PASS (0 failed, 2 warnings)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-001614\\standins.log"
+  }
+ ]
+}

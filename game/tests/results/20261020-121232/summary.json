@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-121232",
+ "tier": "smoke",
+ "jobs": [
+  "dungeon_instance"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "dungeon_instance",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 14.4,
+   "tail": [
+    "DUNGEONRUN FAIL  D03: reloaded and re-entered: no boss spawns, visits, checkpoint kept, a repeat clear does nothing  clears 1, checkpoint 'pre-boss'",
+    "DUNGEONRUN PASS  D03: the exit works at once on a cleared dungeon  ",
+    "DUNGEONRUN PASS  a player found inside D01's band (a save loaded there) is resumed: the hub builds D01 around them without moving them  D01",
+    "DUNGEONRUN PASS  leaving the adventure removes every campaign individual and hides the doors  ",
+    "DUNGEONRUN FAIL  no script errors or warnings from the dungeon instance or this test  WARNING res://scripts/campaign/dungeon_instance.gd:606 SHADOWED_VARIABLE The local variable \"start\" is shadowing an already-declared function at line 836 in the current class.",
+    "DUNGEONRUN RESULT FAIL  (5 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-121232\\dungeon_instance.log"
+  }
+ ],
+ "known_errors": {}
+}

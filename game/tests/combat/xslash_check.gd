@@ -143,10 +143,10 @@ func _pictures() -> void:
 	await get_tree().process_frame
 
 
-func _shot(name: String) -> void:
+func _shot(shot_name: String) -> void:
 	for i in 4:
 		await get_tree().process_frame
-	get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path("%s/%s.png" % [OUT, name]))
+	get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path("%s/%s.png" % [OUT, shot_name]))
 
 
 ## The real combat node on stand-ins.

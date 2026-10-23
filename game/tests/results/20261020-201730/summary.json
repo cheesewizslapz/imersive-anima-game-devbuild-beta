@@ -1,0 +1,34 @@
+{
+ "run_id": "20261020-201730",
+ "tier": "smoke",
+ "jobs": [
+  "d2run"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "d2run",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 1,
+   "first_errors": [
+    "SCRIPT ERROR: Trying to call an async function without \"await\"."
+   ],
+   "known_errors": [],
+   "timed_out": true,
+   "exit": 1,
+   "seconds": 900.7,
+   "tail": [
+    "D2RUN PASS  all six SET02 blocks have greybox buildings  { \"SET02_BLOCK01\": 3, \"SET02_BLOCK02\": 4, \"SET02_BLOCK03\": 3, \"SET02_BLOCK04\": 4, \"SET02_BLOCK05\": 3, \"SET02_BLOCK06\": 4 }",
+    "D2RUN PASS  the depot spans its canon height (blocks from about y 37 to y 271)  234.3 m",
+    "D2RUN PASS  layered flora encloses the blocks (tall, mid, understory)  tall 156 mid 144 shrub 420 ground 300 rock 60",
+    "D2RUN PASS  the abandoned tools settle and the OP_OBJ11 barricade stands at BLOCK05  []",
+    "D2RUN INFO  fast-forward incomplete  MQ03 at : MQ03_06_B is not the current record of MQ03",
+    "D2RUN FAIL  fast-forward: the opening and MQ01-MQ03 complete (stated)  level 8"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-201730\\d2run.log"
+  }
+ ],
+ "known_errors": {}
+}

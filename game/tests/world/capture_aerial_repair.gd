@@ -16,7 +16,7 @@ func run() -> void:
 		if n.get_script() == load("res://scripts/world/world_tree_v4_prop.gd"): prop = n
 	var repairs: Array = JSON.parse_string(FileAccess.get_file_as_string("C:/LocalStudio/Assets/original/props/world_tree_v4/pass19/aerial_root_repairs.json"))
 	var representative: Dictionary = repairs[0]
-	for r in repairs:
+	for r: Variant in repairs:
 		if r.old_drop > representative.old_drop: representative = r
 	var top: Array = representative.top
 	var origin := Vector3(top[0], top[2], -top[1])
@@ -29,7 +29,7 @@ func run() -> void:
 	player.set_physics_process(false)
 	var tag := "before" if OS.get_cmdline_user_args().has("--before") else "after"
 	for light in get_nodes_in_group("day_night"): light.call("snap_to", 0.0)
-	for view in [["upper", origin + Vector3(260, -90, 380), origin - Vector3.UP * 150], ["column", origin + Vector3(260, -780, 380), origin - Vector3.UP * 780]]:
+	for view: Array in [["upper", origin + Vector3(260, -90, 380), origin - Vector3.UP * 150], ["column", origin + Vector3(260, -780, 380), origin - Vector3.UP * 780]]:
 		camera.global_position = prop.to_global(view[1])
 		camera.look_at(prop.to_global(view[2]))
 		player.global_position = camera.global_position - Vector3.UP * 3

@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-061827",
+ "tier": "smoke",
+ "jobs": [
+  "professions"
+ ],
+ "passed": 1,
+ "total": 1,
+ "results": [
+  {
+   "name": "professions",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.6,
+   "tail": [
+    "PROFESSIONS PASS  the Professions window lists 17 skills, 12 tool slots and the copper  17 rows, 12 slots, Purse: 10 silver 15 copper",
+    "PROFESSIONS PASS  the rod slot shows the equipped rod  ",
+    "PROFESSIONS PASS  the Currency tab and the Bags window show copper; the Crafting tab lists the stations  10 silver 15 copper",
+    "PROFESSIONS PASS  mount places every field node, 12 stations, the custodian table and the agility routes, all labelled STAND-IN  300 nodes, 12 stations, 329 labels, 0 unlabelled",
+    "PROFESSIONS PASS  no script errors or warnings from the professions files  ",
+    "PROFESSIONS RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-061827\\professions.log"
+  }
+ ],
+ "known_errors": {}
+}

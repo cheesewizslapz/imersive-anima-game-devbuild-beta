@@ -42,7 +42,7 @@ func run() -> void:
 	cam.position = Vector3(2.6, 1.6, -4)
 	cam.look_at(Vector3(0, 0.95, 0))
 	cam.current = true
-	var avatar = load("res://scripts/avatar/avatar.gd").new()
+	var avatar: Variant = load("res://scripts/avatar/avatar.gd").new()
 	stage.add_child(avatar)
 	var rec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/characters/warrior_orange.json"))
 	avatar.build(rec)
@@ -53,7 +53,7 @@ func run() -> void:
 	check(avatar.weapons.size() == 2, "both original swords remain equipped")
 	await shot("warrior-relaxed-idle")
 	var arm_index := -1
-	for i in avatar.skeleton.get_bone_count():
+	for i: int in avatar.skeleton.get_bone_count():
 		var bone_name: String = avatar.skeleton.get_bone_name(i).to_lower()
 		if "upperarm" in bone_name or "upper_arm" in bone_name or "leftarm" in bone_name:
 			arm_index = i

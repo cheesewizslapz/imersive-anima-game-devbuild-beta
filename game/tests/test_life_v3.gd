@@ -3,7 +3,8 @@ extends SceneTree
 ##   godot --headless --debug --fixed-fps 60 --path <proj> --script res://tests/test_life_v3.gd
 ## Loads the hub, then moves the life spawner's focus (and the player) to the river, a lake, a far monster zone
 ## and the night valley, and checks: the right kinds appear within the caps; fish stay inside the water; things
-## far behind are freed; nothing ambient comes within the clearing's keep-out. Then a monster fights a stub
+## far behind are freed; nothing ambient comes within the clearing's keep-out (build-1-40 B0: the radius the spawner's
+## keep-out rules guarantee, about 100 m; the 150 m count is INFO only). Then a monster fights a stub
 ## player: it notices, roars, winds up, hits through take_hit, is hit, flees, dies and comes back; and it leaves
 ## a flying stub alone. Counts live things and physics bodies near the clearing with and without the spawner.
 ## No script errors or warnings from our files. Prints LIFE3 lines; exit 0 = pass.
@@ -88,7 +89,23 @@ func _run() -> void:
 	var st: Dictionary = life.call("stats")
 	var near := _near_clearing(hub, life)
 	print("LIFE3 INFO clearing (150 m): animation players %d active %d, physics bodies %d; ambient within 150 m: %d animated, %d bodies; ambient overall %s" % [near[0], near[1], near[2], near[3], near[4], str(st)])
-	_check(near[3] == 0 and near[4] == 0, "no ambient life or bodies within 150 m of the clearing", "animated %d bodies %d" % [near[3], near[4]])
+	# build-1-40 B0 (Oct 20, 2026): the old check counted ambient life within 150 m of the clearing, but monsters may
+	# legally roam from monster_min_from_garage_m (130 m) of the old garage pad, which is only ~104 m from the clearing,
+	# so it failed whenever a near-home monster wandered past (2 of 5 core runs on Oct 20). Now: the keep-out rules
+	# themselves, and no ambient life inside the radius those rules guarantee (see _safe_radius).
+	var keep := float(budget["monster_min_from_garage_m"])
+	var inside: Array[String] = []
+	for zid: String in (life.get("monsters") as Dictionary).keys():
+		var mv: Variant = (life.get("monsters") as Dictionary)[zid]
+		if not is_instance_valid(mv):
+			continue
+		var mp := (mv as Node3D).global_position
+		if LifeUtil.flat_distance(mp, Vector3.ZERO) < keep - 1.0:
+			inside.append("%s %.0f m" % [zid, LifeUtil.flat_distance(mp, Vector3.ZERO)])
+	_check(inside.is_empty(), "every ambient monster stays outside the home keep-out (%.0f m from the old garage pad)" % keep, str(inside))
+	var safe := _safe_radius()
+	var near_safe := _near_clearing(hub, life, safe)
+	_check(near_safe[3] == 0 and near_safe[4] == 0, "no ambient life or bodies within %.0f m of the clearing (the radius the keep-outs guarantee)" % safe, "animated %d bodies %d" % [near_safe[3], near_safe[4]])
 	# 2) the river
 	var river := _find_water(hab, "river", 350.0, 900.0)
 	_check(river != Vector3.INF, "found a river spot", str(river))
@@ -198,7 +215,28 @@ func _watch() -> void:
 			keep_out_breaks += 1
 
 
-func _near_clearing(hub: Node, amb: Node) -> Array:
+## The distance from the clearing that no ambient thing may come inside, from the spawner's own rules: monsters keep
+## monster_min_from_garage_m from the garage pad (origin) and pack homes keep clearing_keep_out_m from the clearing,
+## their members roaming at most the largest roam_m in ambient_kinds.json; 4 m of margin.
+func _safe_radius() -> float:
+	var roam := 0.0
+	var kinds: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/life/ambient_kinds.json"))
+	var todo: Array = [kinds]
+	while not todo.is_empty():
+		var v: Variant = todo.pop_back()
+		if v is Dictionary:
+			var dv: Dictionary = v
+			if dv.has("roam_m"):
+				roam = maxf(roam, float(dv["roam_m"]))
+			todo.append_array(dv.values())
+		elif v is Array:
+			todo.append_array(v as Array)
+	var monsters := float(budget["monster_min_from_garage_m"]) - Vector2(CLEARING.x, CLEARING.z).length()
+	var packs := float(budget["clearing_keep_out_m"]) - roam
+	return minf(monsters, packs) - 4.0
+
+
+func _near_clearing(hub: Node, amb: Node, radius: float = 150.0) -> Array:
 	var aps := 0
 	var active := 0
 	var bodies := 0
@@ -206,7 +244,7 @@ func _near_clearing(hub: Node, amb: Node) -> Array:
 	var amb_bodies := 0
 	for n: Node in hub.find_children("*", "AnimationPlayer", true, false):
 		var p := _pos_of(n)
-		if LifeUtil.flat_distance(p, CLEARING) > 150.0:
+		if LifeUtil.flat_distance(p, CLEARING) > radius:
 			continue
 		if amb.is_ancestor_of(n):
 			amb_anim += 1 if (n as AnimationPlayer).active else 0
@@ -214,7 +252,7 @@ func _near_clearing(hub: Node, amb: Node) -> Array:
 		aps += 1
 		active += 1 if (n as AnimationPlayer).active and (n as AnimationPlayer).is_playing() else 0
 	for n: Node in hub.find_children("*", "CollisionObject3D", true, false):
-		if LifeUtil.flat_distance((n as Node3D).global_position, CLEARING) > 150.0:
+		if LifeUtil.flat_distance((n as Node3D).global_position, CLEARING) > radius:
 			continue
 		if amb.is_ancestor_of(n):
 			amb_bodies += 1

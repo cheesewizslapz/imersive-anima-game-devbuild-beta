@@ -1,0 +1,116 @@
+{
+ "run_id": "20261020-055755",
+ "tier": "smoke",
+ "jobs": [
+  "map",
+  "life3",
+  "god_mode",
+  "avatar",
+  "charscreen"
+ ],
+ "passed": 3,
+ "total": 5,
+ "results": [
+  {
+   "name": "map",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 72.8,
+   "tail": [
+    "MAP   WARNING res://scripts/tests/wt_flora.gd:102 UNTYPED_DECLARATION Variable \"ps\" has no static type.",
+    "MAP   WARNING res://scripts/tests/wt_flora.gd:123 UNTYPED_DECLARATION Variable \"data\" has no static type.",
+    "MAP   WARNING res://scripts/tests/wt_flora.gd:132 UNTYPED_DECLARATION \"for\" iterator variable \"iname\" has no static type.",
+    "MAP   WARNING res://scripts/tests/wt_flora.gd:163 UNTYPED_DECLARATION \"for\" iterator variable \"P\" has no static type.",
+    "MAP   WARNING res://scripts/tests/wt_flora.gd:167 UNTYPED_DECLARATION \"for\" iterator variable \"k\" has no static type.",
+    "MAP 75/77 checks passed in 70.3 s (real time); RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-055755\\map.log"
+  },
+  {
+   "name": "god_mode",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 28.5,
+   "tail": [
+    "GOD PASS  god mode is on the player  ",
+    "GOD PASS  G starts flying  ",
+    "GOD PASS  Space and W fly up and forward  from (0.0, 0.019375, 26.0) to (0.0, 13.90272, 12.11665)",
+    "GOD PASS  G lands and walking comes back  ",
+    "GOD PASS  standing on the ground after landing  at (0.0, -0.000561, 12.11665)",
+    "GOD RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-055755\\god_mode.log"
+  },
+  {
+   "name": "avatar",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 46.4,
+   "tail": [
+    "AVATAR PASS  flying: take_hit does nothing and F does nothing  ",
+    "AVATAR PASS  flying holds a calm pose  fly",
+    "AVATAR PASS  card station use (mounted by the test) is usable  ",
+    "AVATAR PASS  picker shows the cards  ",
+    "AVATAR PASS  picking a card switches  ",
+    "AVATAR RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-055755\\avatar.log"
+  },
+  {
+   "name": "life3",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 44.5,
+   "tail": [
+    "LIFE3 PASS  an aggressive monster fights on at low health, no flee (creature-behaviour fix, Oct 14)  hp 26 state 5",
+    "LIFE3 PASS  it dies  died 1",
+    "LIFE3 PASS  it comes back after a while  respawns 1",
+    "LIFE3 PASS  somewhere else in its zone  95 m from where it fell",
+    "LIFE3 PASS  no script errors or warnings from our files  ",
+    "LIFE3 RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-055755\\life3.log"
+  },
+  {
+   "name": "charscreen",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 62.9,
+   "tail": [
+    "CHARSCREEN PASS  s19_valka: the weapon's handle lies within 6 cm of the hand bone  own 3.6, maul 3.6, axe 3.6 cm",
+    "CHARSCREEN PASS  s21_szyra loads (its own model, 65 bones)  ",
+    "CHARSCREEN PASS  s21_szyra walks, runs and attacks with the game's animations  11.1 m, states [\"idle\", \"walk\", \"jog\", \"sprint\", \"action\"], action Sword_Regular_A",
+    "CHARSCREEN PASS  s21_szyra: the weapon's handle lies within 6 cm of the hand bone  own 3.6, maul 3.6, axe 3.6 cm",
+    "CHARSCREEN failures: 0",
+    "CHARSCREEN RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-055755\\charscreen.log"
+  }
+ ],
+ "known_errors": {}
+}

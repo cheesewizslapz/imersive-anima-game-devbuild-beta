@@ -1,0 +1,87 @@
+{
+ "run_id": "20261020-011122",
+ "tier": "smoke",
+ "jobs": [
+  "campaign_profile",
+  "campaign_gates",
+  "compile"
+ ],
+ "passed": 3,
+ "total": 4,
+ "results": [
+  {
+   "name": "_import",
+   "ok": false,
+   "pass_found": true,
+   "script_errors": 1,
+   "first_errors": [
+    "SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'int'."
+   ],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 13.0,
+   "tail": [
+    "WARNING: 1 RID of type \"CanvasItem\" was leaked.",
+    "   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)",
+    "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "   at: cleanup (core/object/object.cpp:2536)",
+    "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+    "   at: clear (core/io/resource.cpp:822)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-011122\\_import.log"
+  },
+  {
+   "name": "compile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 7.2,
+   "tail": [
+    "COMPILE scripts=341 failed=0 []",
+    "COMPILE RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-011122\\compile.log"
+  },
+  {
+   "name": "campaign_profile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 21.2,
+   "tail": [
+    "CPROFILE PASS  legacy play again: the old multiplier, and saves carry no campaign  x10.0",
+    "CPROFILE PASS  the checkpoint slot is not listed outside a profile  ",
+    "CPROFILE PASS  a v5 save migrates to v6 with an empty campaign  ",
+    "CPROFILE PASS  the v5 save loads the legacy character at its saved spot, no campaign  0.00 m off",
+    "CPROFILE PASS  no script errors or warnings from the campaign, saves, inventory, economy, skills, loader or mirror  ",
+    "CPROFILE RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-011122\\campaign_profile.log"
+  },
+  {
+   "name": "campaign_gates",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 24.6,
+   "tail": [
+    "CGATE PASS  a campaign-owned actor's death pays no legacy drops  paid 0 -> 0",
+    "CGATE PASS  an ordinary target still pays (the hook is live)  paid 0 -> 1",
+    "CGATE PASS  a discovered campaign site can be travelled to (provisional rule)  { \"ok\": true, \"type\": \"flag\", \"request_id\": \"cgate-discover-1\", \"digest\": \"627cd07743ccfaf8f280129cc2f17ff90a9bdaf7f83da5ff2bd9361802662a58\", \"revision\": 1, \"saved\": false }",
+    "CGATE PASS  outside the adventure god mode, the tree builder and the old multiplier are back  flew true built true x10.0",
+    "CGATE PASS  no script errors or warnings from the campaign or the gated files  ",
+    "CGATE RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-011122\\campaign_gates.log"
+  }
+ ]
+}

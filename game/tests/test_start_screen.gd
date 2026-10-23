@@ -389,7 +389,7 @@ func _run() -> void:
 	var pl_c := get_first_node_in_group(&"player") as CharacterBody3D
 	_check(ok_c and current_scene != null and current_scene.scene_file_path == HUB and str(roster.get("active_uid")) == c_uid and pl_c != null and bool(pl_c.get("controls_enabled")),
 		"a character without a save starts in the hub as themselves, free to move", "%s %s" % [roster.get("active_uid"), str(pl_c.global_position) if pl_c else "?"])
-	_check(pl_c != null and pl_c.global_position.y > -5.0 and Vector2(pl_c.global_position.x, pl_c.global_position.z).length() < 40.0, "...at the hub's own spawn (inside the garage / clearing)", str(pl_c.global_position) if pl_c else "?")
+	_check(pl_c != null and absf(pl_c.global_position.y) < 0.5 and Vector2(pl_c.global_position.x, pl_c.global_position.z).distance_to(Vector2(0.0, 26.0)) < 3.0, "...at the hub's own spawn (build-1-40 A1: the clearing centre on the terrain, no garage)", str(pl_c.global_position) if pl_c else "?")
 	_check(_auto_files() == auto_b2, "...and that start makes no autosave either", "%s -> %s" % [auto_b2, _auto_files()])
 	_check(str(loader.call("latest_slot_of", c_uid)) == "" and str(loader.call("latest_slot_of", a_uid)) == "quick", "the newest save of a character is found (and none for one without)", str(loader.call("latest_slot_of", a_uid)))
 

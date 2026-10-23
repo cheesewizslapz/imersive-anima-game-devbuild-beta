@@ -1,0 +1,264 @@
+{
+ "run_id": "20261019-234328",
+ "tier": "smoke",
+ "jobs": [
+  "compile",
+  "scene_load",
+  "menus",
+  "bag",
+  "adventure_skills",
+  "canon_data",
+  "stage_scripts",
+  "polish",
+  "avatar",
+  "start_screen",
+  "playthrough",
+  "regions"
+ ],
+ "passed": 6,
+ "total": 13,
+ "results": [
+  {
+   "name": "_import",
+   "ok": false,
+   "pass_found": true,
+   "script_errors": 1,
+   "first_errors": [
+    "SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'int'."
+   ],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 13.3,
+   "tail": [
+    "WARNING: 1 RID of type \"CanvasItem\" was leaked.",
+    "   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)",
+    "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "   at: cleanup (core/object/object.cpp:2536)",
+    "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+    "   at: clear (core/io/resource.cpp:822)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234328\\_import.log"
+  },
+  {
+   "name": "compile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 9.5,
+   "tail": [
+    "COMPILE scripts=357 failed=0 []",
+    "COMPILE RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234328\\compile.log"
+  },
+  {
+   "name": "scene_load",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 31.1,
+   "tail": [
+    "TEST   WARNING res://tools/terrain8k/build_water8k_v8.gd:39 INTEGER_DIVISION Integer division. Decimal part will be discarded.",
+    "TEST   WARNING res://tools/terrain8k/scenes/export_raw.gd:9 SHADOWED_GLOBAL_IDENTIFIER The variable \"log\" has the same name as a built-in function.",
+    "TEST other engine messages (not from our files): 2",
+    "TEST   (engine) WARNING servers/rendering/rendering_server.compat.inc:62 instance_reset_physics_interpolation() is deprecated. ",
+    "TEST   (engine) WARNING core/variant/variant_utility.cpp:1033 wild_flora: no Terrain3D found; off ",
+    "TEST 13/16 checks passed in 29.1 s; RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234328\\scene_load.log"
+  },
+  {
+   "name": "polish",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 12.9,
+   "tail": [
+    "POLISH PASS  polish plants built (pebbles, stones, reeds, sandbars, lily pads, rim moss)  387 chunks, 384 with plants; missing []",
+    "POLISH PASS  clearing stone switched on for the terrain  applied 5, live value <null> (headless runs have no live terrain material)",
+    "POLISH PASS  waterfall mist and foam ring  (705.0253, 23.5, -879.3817)",
+    "POLISH FAIL  the garage, its bot dock, bots and interior culler are gone  ",
+    "POLISH 3/4 checks passed in 10.5 s; RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234328\\polish.log"
+  },
+  {
+   "name": "regions",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 88.4,
+   "tail": [
+    "REGIONS   WARNING res://scripts/world/world_tree_v4_prop.gd:229 UNTYPED_DECLARATION Function \"<anonymous lambda>()\" has no static return type.",
+    "REGIONS   WARNING res://scripts/world/world_tree_v4_prop.gd:230 UNTYPED_DECLARATION Function \"<anonymous lambda>()\" has no static return type.",
+    "REGIONS   WARNING res://scripts/world/world_tree_v4_prop.gd:231 UNTYPED_DECLARATION Function \"<anonymous lambda>()\" has no static return type.",
+    "REGIONS   WARNING res://scripts/world/world_tree_v4_prop.gd:249 UNTYPED_DECLARATION Function \"<anonymous lambda>()\" has no static return type.",
+    "REGIONS   WARNING res://scripts/ui/loading_screen.gd:421 UNUSED_VARIABLE The local variable \"art_spot\" is declared but never used in the block. If this is intended, prefix it with an underscore: \"_art_spot\".",
+    "REGIONS 36/37 checks passed in 86.2 s (real time); RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234328\\regions.log"
+  },
+  {
+   "name": "avatar",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 42.9,
+   "tail": [
+    "AVATAR PASS  flying: take_hit does nothing and F does nothing  ",
+    "AVATAR PASS  flying holds a calm pose  fly",
+    "AVATAR PASS  card station is usable  ",
+    "AVATAR PASS  picker shows the cards  ",
+    "AVATAR PASS  picking a card switches  ",
+    "AVATAR RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234328\\avatar.log"
+  },
+  {
+   "name": "menus",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 36.1,
+   "tail": [
+    "MENUS PASS  resume from Settings  ",
+    "MENUS PASS  save manager present  ",
+    "MENUS PASS  version label in the corner  v4.3 \u00b7 build 2026-10-17",
+    "MENUS PASS  a save made in Sefarrun loads through the portal onto its spot, not the landing pad  region nile, 0.0 m from the plaza, 7.7 s",
+    "MENUS PASS  the save's health and discoveries come with it  hp 50.0",
+    "MENUS 67/67 checks passed; RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234328\\menus.log"
+  },
+  {
+   "name": "bag",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 22.9,
+   "tail": [
+    "BAG PASS  nothing drops inside the home safe zone, except at the sparring targets  sparring_dummy",
+    "BAG PASS  pickups last 2 minutes  120.0 s",
+    "BAG PASS  walking over a pickup puts it in the bag (auto-loot on)  crystal_shard_violet",
+    "BAG PASS  a pickup disappears when its time is up  ",
+    "BAG failures: 0",
+    "BAG RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234328\\bag.log"
+  },
+  {
+   "name": "start_screen",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 57.9,
+   "tail": [
+    "START PASS  the trip's bar reached full  18 samples, last 1.00",
+    "START PASS  after the trip the screen is gone and the player is free  after 0.4 s",
+    "START PASS  with the skip switch on, the start screen builds nothing  ",
+    "START PASS  and the game boots straight into the hub  res://scenes/hub/hub_main.tscn",
+    "START FAIL  no script errors or warnings from the start screen, loader, loading screen or portal  WARNING res://scripts/ui/loading_screen.gd:421 UNUSED_VARIABLE The local variable \"art_spot\" is declared but never used in the block. If this is intended, prefix it with an underscore: \"_art_spot\".",
+    "START RESULT FAIL  (1 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234328\\start_screen.log"
+  },
+  {
+   "name": "adventure_skills",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 49.0,
+   "tail": [
+    "ADVSKILLS PASS  Learn its look moves the appearance id to looks_learned and removes the piece  left 1",
+    "ADVSKILLS PASS  Send to stash puts it in the shared stash, marked for who can wear it  ",
+    "ADVSKILLS PASS  the stash and the learned looks survive a reload  ",
+    "ADVSKILLS PASS  the drop dial favours the active character (about 85 percent over 600 seeded picks)  85.3 %",
+    "ADVSKILLS failures: 0",
+    "ADVSKILLS RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234328\\adventure_skills.log"
+  },
+  {
+   "name": "playthrough",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 87.8,
+   "tail": [
+    "PLAY PASS  Return to title asks first  @Control@11255:<Control#3739104606310>",
+    "PLAY PASS  Return to title goes to the start screen through the Loader  res://scenes/ui/start_screen.tscn",
+    "PLAY PASS  the start screen now offers Continue (with a save)  ",
+    "PLAY PASS  Continue starts that save as that character  chr-018a08a6",
+    "PLAY 37 steps, 4 failed",
+    "PLAY RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234328\\playthrough.log"
+  },
+  {
+   "name": "canon_data",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.7,
+   "tail": [
+    "CANONDATA PASS  class curve: 1-100 strictly rises  ",
+    "CANONDATA PASS  class curve: equals canon at every level  ",
+    "CANONDATA PASS  class curve: level 40 = 116480 XP  116480.0",
+    "CANONDATA PASS  creatures: species count equals canon (level <= 40, R01-R03)  8 / 8",
+    "CANONDATA PASS  creatures: AmbientMonster keys, canon hp, 3 moves, stand-in model exists, weight 0  []",
+    "CANONDATA RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234328\\canon_data.log"
+  },
+  {
+   "name": "stage_scripts",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.1,
+   "tail": [
+    "STAGES NOTE  canon found at res://data/canon/",
+    "STAGES records 177, quests 44, provisional 154 (87.0 %), warnings 0",
+    "STAGES failures: 0",
+    "STAGES RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234328\\stage_scripts.log"
+  }
+ ]
+}

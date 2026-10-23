@@ -1,0 +1,18 @@
+run 20261020-164054 tier=smoke passed 16/17
+PASS scene_load
+PASS map
+PASS menus
+PASS v40_ui
+PASS canon_dungeons
+PASS canon_data
+PASS campaign_profile
+PASS campaign_gates
+PASS homestead
+PASS gathering_rules
+PASS watchdog_start
+PASS quest_runner
+PASS campaign_xref
+PASS encounters
+PASS opening
+PASS watchdog_real
+FAIL landings

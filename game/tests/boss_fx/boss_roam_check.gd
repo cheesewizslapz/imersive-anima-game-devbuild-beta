@@ -8,7 +8,7 @@ func _ready() -> void:
 	_run()
 
 func _find_boss(life: Node3D, zid: String) -> Node3D:
-	for k in (life.get("monsters") as Dictionary).keys():
+	for k: Variant in (life.get("monsters") as Dictionary).keys():
 		if str(k).begins_with(zid):
 			return (life.get("monsters") as Dictionary)[k]
 	return null
@@ -28,7 +28,7 @@ func _run() -> void:
 		await get_tree().process_frame
 	if lw:
 		print("ROAM layout props=", lw.get("placed_props"), " blocks=", lw.get("placed_blocks"), " missing=", (lw.get("missing_models") as Array).size())
-	for zid in ["w8_boss_dragon", "w8_boss_demon"]:
+	for zid: String in ["w8_boss_dragon", "w8_boss_demon"]:
 		var z: Dictionary = hab.call("find_zone", zid)
 		var zc := Hab.v3(z["centre"])
 		var spot := zc + Vector3(110.0, 0.0, 0.0)
@@ -57,5 +57,5 @@ func _run() -> void:
 				await get_tree().process_frame
 				player.global_position = Vector3(spot.x, y + 1.0, spot.z)
 			var ap: AnimationPlayer = boss.get("ap")
-			print("ROAM ", zid, " t=", (t + 1) * 2, "s pos ", boss.global_position.snapped(Vector3(0.1, 0.1, 0.1)), " moved ", snappedf(boss.global_position.distance_to(p0), 0.1), " state ", boss.get("state"), " leg ", boss.get("_route_i"), " clip ", ap.current_animation if ap else "none", " playing ", ap.is_playing() if ap else false)
+			print("ROAM ", zid, " t=", (t + 1) * 2, "s pos ", boss.global_position.snapped(Vector3(0.1, 0.1, 0.1)), " moved ", snappedf(boss.global_position.distance_to(p0), 0.1), " state ", boss.get("state"), " leg ", boss.get("_route_i"), " clip ", str(ap.current_animation) if ap else "none", " playing ", ap.is_playing() if ap else false)
 	get_tree().quit()

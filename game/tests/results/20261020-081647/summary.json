@@ -1,0 +1,34 @@
+{
+ "run_id": "20261020-081647",
+ "tier": "smoke",
+ "jobs": [
+  "hud_targeting"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "hud_targeting",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 1,
+   "first_errors": [
+    "SCRIPT ERROR: Invalid call. Nonexistent 'bool' constructor."
+   ],
+   "known_errors": [],
+   "timed_out": true,
+   "exit": 1,
+   "seconds": 600.7,
+   "tail": [
+    "HUDTARGET PASS  a right drag across another hostile neither retargets nor attacks  Hostile10",
+    "HUDTARGET PASS  a right release on a hostile out of reach arms the auto-attack, which waits (no hit, no walk, no turn)  target Hostile6, armed true, wait out_of_range, hits 0, moved 0.00 m",
+    "HUDTARGET PASS  moving keeps the auto-attack armed in an adventure  ",
+    "HUDTARGET PASS  in reach the armed auto-attack swings through the combat authority (campaign hits only)  hits 1",
+    "HUDTARGET PASS  the target's death stops the auto-attack and selects nobody else  -",
+    "HUDTARGET PASS  no other hostile was hit by any click  "
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-081647\\hud_targeting.log"
+  }
+ ],
+ "known_errors": {}
+}

@@ -1,0 +1,34 @@
+{
+ "run_id": "20261020-050930",
+ "tier": "smoke",
+ "jobs": [
+  "professions"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "professions",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 1,
+   "first_errors": [
+    "SCRIPT ERROR: Compile Error: Identifier not found: UiActions"
+   ],
+   "known_errors": [],
+   "timed_out": true,
+   "exit": 1,
+   "seconds": 600.5,
+   "tail": [
+    "Enter \"help\" for assistance.",
+    "debug> ",
+    "Debugger Break, Reason: 'Parser Error: Identifier not found: UiActions'",
+    "*Frame 0 - res://scripts/hud/window_pages.gd:551 in function ''",
+    "Enter \"help\" for assistance.",
+    "debug> "
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-050930\\professions.log"
+  }
+ ],
+ "known_errors": {}
+}

@@ -1,0 +1,944 @@
+{
+ "note": "Jobs for tests/run_suite.py. status: active | retired_with_garage | needs_rewrite. Add every new test here (tier smoke for fast must-pass checks).",
+ "jobs": [
+  {
+   "name": "compile",
+   "prefix": "COMPILE",
+   "pass": "COMPILE RESULT PASS",
+   "args": [
+    "--headless",
+    "--script",
+    "res://tests/compile_all.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 300,
+   "status": "active"
+  },
+  {
+   "name": "scene_load",
+   "prefix": "TEST",
+   "pass": "TEST .*RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_scene_load.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "walk",
+   "prefix": "WALK",
+   "pass": "WALK .*RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "120",
+    "--script",
+    "res://tests/test_walk.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "retired_with_garage"
+  },
+  {
+   "name": "life",
+   "prefix": "LIFE",
+   "pass": "LIFE .*RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://life/tests/run_tests.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "polish",
+   "prefix": "POLISH",
+   "pass": "POLISH .*RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_polish.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "travel",
+   "prefix": "TRAVEL",
+   "pass": "TRAVEL .*RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_travel.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "retired_with_garage"
+  },
+  {
+   "name": "nile",
+   "prefix": "NILE",
+   "pass": "NILE .*RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "120",
+    "--script",
+    "res://tests/test_nile.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "regions",
+   "prefix": "REGIONS",
+   "pass": "REGIONS .*RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_regions.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "map",
+   "prefix": "MAP",
+   "pass": "MAP .*RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_map.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "god_mode",
+   "prefix": "GOD",
+   "pass": "GOD RESULT PASS",
+   "args": [
+    "--headless",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_god_mode.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "avatar",
+   "prefix": "AVATAR",
+   "pass": "AVATAR RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_avatar.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "picker",
+   "prefix": "PICKER",
+   "pass": "PICKER RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_picker.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "sparring",
+   "prefix": "SPARRING",
+   "pass": "SPARRING RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_sparring.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "retired_with_garage"
+  },
+  {
+   "name": "life3",
+   "prefix": "LIFE3",
+   "pass": "LIFE3 RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_life_v3.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "planet",
+   "prefix": "PLANET",
+   "pass": "PLANET .*RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_planet.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "menus",
+   "prefix": "MENUS",
+   "pass": "MENUS .*RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_menus.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "charscreen",
+   "prefix": "CHARSCREEN",
+   "pass": "CHARSCREEN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_character_screen.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "photos",
+   "prefix": "PHOTOS",
+   "pass": "PHOTOS RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_game_photos.gd"
+   ],
+   "tier": "core",
+   "timeout": 300,
+   "status": "active"
+  },
+  {
+   "name": "bag",
+   "prefix": "BAG",
+   "pass": "BAG RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_bag.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "gazebo",
+   "prefix": "GAZEBO",
+   "pass": "GAZEBO .*RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_gazebo.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "retired_with_garage"
+  },
+  {
+   "name": "holo",
+   "prefix": "HOLO",
+   "pass": "HOLO .*RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_holo.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "retired_with_garage"
+  },
+  {
+   "name": "start_screen",
+   "prefix": "START",
+   "pass": "START RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_start_screen.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "void_glass",
+   "prefix": "VOID",
+   "pass": "VOID RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_void_glass.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "void_room",
+   "prefix": "VROOM",
+   "pass": "VROOM RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_void_room.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "retired_with_garage"
+  },
+  {
+   "name": "adventure_skills",
+   "prefix": "ADVSKILLS",
+   "pass": "ADVSKILLS RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_adventure_skills.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "save_mirror",
+   "prefix": "MIRROR",
+   "pass": "MIRROR RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_save_mirror.gd"
+   ],
+   "tier": "core",
+   "timeout": 300,
+   "status": "active"
+  },
+  {
+   "name": "terrain8k",
+   "prefix": "T8K",
+   "pass": "T8K RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_terrain8k.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "gear_grip",
+   "prefix": "GEARGRIP",
+   "pass": "GEARGRIP RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_gear_grip.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "v40_ui",
+   "prefix": "UI40",
+   "pass": "UI40 RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_v40_ui.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "playthrough",
+   "prefix": "PLAY",
+   "pass": "PLAY RESULT PASS",
+   "args": [
+    "--headless",
+    "--script",
+    "res://tests/test_playthrough.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "standins",
+   "prefix": "STANDIN",
+   "pass": "STANDIN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_standins.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "canon_dungeons",
+   "prefix": "CDUNGEON",
+   "pass": "CDUNGEON RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/campaign/test_canon_dungeons.gd"
+   ],
+   "tier": "core",
+   "timeout": 300,
+   "status": "active"
+  },
+  {
+   "name": "canon_data",
+   "prefix": "CANONDATA",
+   "pass": "CANONDATA RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_canon_data.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 300,
+   "status": "active"
+  },
+  {
+   "name": "stage_scripts",
+   "prefix": "STAGES",
+   "pass": "STAGES RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_stage_scripts.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 300,
+   "status": "active"
+  },
+  {
+   "name": "campaign_profile",
+   "prefix": "CPROFILE",
+   "pass": "CPROFILE RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_campaign_profile.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "campaign_gates",
+   "prefix": "CGATE",
+   "pass": "CGATE RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_campaign_gates.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "homestead",
+   "prefix": "HOMESTEAD",
+   "pass": "HOMESTEAD RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_homestead.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "gathering_rules",
+   "prefix": "GATHER",
+   "pass": "GATHER RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_gathering_rules.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "watchdog_start",
+   "prefix": "WATCHSTART",
+   "pass": "WATCHSTART RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_watchdog_start.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "quest_runner",
+   "prefix": "QUESTRUN",
+   "pass": "QUESTRUN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_quest_runner.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 300,
+   "status": "active"
+  },
+  {
+   "name": "quest_side",
+   "prefix": "QUESTSIDE",
+   "pass": "QUESTSIDE RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_quest_side.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 300,
+   "status": "active"
+  },
+  {
+   "name": "campaign_xref",
+   "prefix": "XREF",
+   "pass": "XREF RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_campaign_xref.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "dialogue",
+   "prefix": "DIALOGUE",
+   "pass": "DIALOGUE RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_dialogue.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "professions",
+   "prefix": "PROFESSIONS",
+   "pass": "PROFESSIONS RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_professions.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "class_combat",
+   "prefix": "CLASSCOMBAT",
+   "pass": "CLASSCOMBAT RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_class_combat.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "encounters",
+   "prefix": "ENCOUNTER",
+   "pass": "ENCOUNTER RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_encounters.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "npcs",
+   "prefix": "NPCS",
+   "pass": "NPCS RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_npcs.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "hud_targeting",
+   "prefix": "HUDTARGET",
+   "pass": "HUDTARGET RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_hud_targeting.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "defeat",
+   "prefix": "DEFEAT",
+   "pass": "DEFEAT RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_defeat.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "dungeon_instance",
+   "prefix": "DUNGEONRUN",
+   "pass": "DUNGEONRUN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_dungeon_instance.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "opening",
+   "prefix": "OPENING",
+   "pass": "OPENING RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_opening_playthrough.gd"
+   ],
+   "tier": "core",
+   "timeout": 1200,
+   "status": "active"
+  },
+  {
+   "name": "watchdog_real",
+   "prefix": "WATCHREAL",
+   "pass": "WATCHREAL RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_watchdog_real_play.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "landings",
+   "prefix": "LANDING",
+   "pass": "LANDING RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/test_hub_landings.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "vendor_ui",
+   "prefix": "VENDORUI",
+   "pass": "VENDORUI RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_vendor_ui.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "campaign_travel",
+   "prefix": "CTRAVEL",
+   "pass": "CTRAVEL RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_travel.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "art_registry",
+   "prefix": "ARTREG",
+   "pass": "ARTREG RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_art_registry.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "cford",
+   "prefix": "CFORD",
+   "pass": "CFORD RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_cford.gd"
+   ],
+   "tier": "core",
+   "timeout": 1500,
+   "status": "active"
+  },
+  {
+   "name": "d1run",
+   "prefix": "D1RUN",
+   "pass": "D1RUN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_d1run.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "d2run",
+   "prefix": "D2RUN",
+   "pass": "D2RUN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_d2run.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  },
+  {
+   "name": "d5run",
+   "prefix": "D5RUN",
+   "pass": "D5RUN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_d5run.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
+  }
+ ]
+}

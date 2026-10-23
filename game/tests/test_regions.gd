@@ -62,7 +62,8 @@ func _run() -> void:
 	current_scene = hub
 	for _i: int in 90:
 		await physics_frame
-	# the travel panel lists the new regions too (opened straight on the holotable, no key presses)
+	# the travel panel lists the new regions too (opened straight on the holotable, no key presses).
+	# build-1-40 A1: the holotable travel is removed with the garage, so this block is skipped when it is absent.
 	var ht: Node = hub.find_child("HolotableTravel", true, false)
 	if ht and ht.has_method("open"):
 		ht.call("open")
@@ -208,7 +209,7 @@ func _trip(region: String) -> void:
 	p = player.global_position
 	fwd = -player.global_basis.z
 	var ground: float = home.get_node("Terrain/Terrain3D").get("data").call("get_height", Vector3(p.x, 0.0, p.z))
-	_check("%s: home on the ground at the clearing, facing the garage" % tag, player.is_on_floor() and Vector2(p.x - HUB_ARRIVAL.x, p.z - HUB_ARRIVAL.z).length() < 1.6
+	_check("%s: home on the ground at the clearing, facing north (-Z, where the garage stood)" % tag, player.is_on_floor() and Vector2(p.x - HUB_ARRIVAL.x, p.z - HUB_ARRIVAL.z).length() < 1.6
 		and absf(p.y - ground) < 0.3 and fwd.dot(Vector3(0.0, 0.0, -1.0)) > 0.98, "at %s" % str(p.snapped(Vector3.ONE * 0.01)))
 	for _i: int in 30:
 		await physics_frame

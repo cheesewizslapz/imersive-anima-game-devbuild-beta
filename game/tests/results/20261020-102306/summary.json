@@ -1,0 +1,300 @@
+{
+ "run_id": "20261020-102306",
+ "tier": "smoke",
+ "jobs": [
+  "encounters",
+  "menus",
+  "watchdog_start",
+  "campaign_profile",
+  "campaign_gates",
+  "homestead",
+  "gathering_rules",
+  "polish",
+  "god_mode",
+  "avatar",
+  "charscreen",
+  "bag",
+  "quest_runner",
+  "compile"
+ ],
+ "passed": 14,
+ "total": 14,
+ "results": [
+  {
+   "name": "compile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 11.3,
+   "tail": [
+    "COMPILE scripts=374 failed=0 []",
+    "COMPILE RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\compile.log"
+  },
+  {
+   "name": "polish",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 26.5,
+   "tail": [
+    "POLISH PASS  polish plants built (pebbles, stones, reeds, sandbars, lily pads, rim moss)  387 chunks, 384 with plants; missing []",
+    "POLISH PASS  clearing stone switched on for the terrain  applied 5, live value <null> (headless runs have no live terrain material)",
+    "POLISH PASS  waterfall mist and foam ring  (705.0253, 23.5, -879.3817)",
+    "POLISH PASS  the garage, its bot dock, bots and interior culler are gone  ",
+    "POLISH 4/4 checks passed in 23.5 s; RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\polish.log"
+  },
+  {
+   "name": "god_mode",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 32.6,
+   "tail": [
+    "GOD PASS  god mode is on the player  ",
+    "GOD PASS  G starts flying  ",
+    "GOD PASS  Space and W fly up and forward  from (0.0, 0.019375, 26.0) to (0.0, 13.90272, 12.11665)",
+    "GOD PASS  G lands and walking comes back  ",
+    "GOD PASS  standing on the ground after landing  at (0.0, -0.000561, 12.11665)",
+    "GOD RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\god_mode.log"
+  },
+  {
+   "name": "avatar",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 60.8,
+   "tail": [
+    "AVATAR PASS  flying: take_hit does nothing and F does nothing  ",
+    "AVATAR PASS  flying holds a calm pose  fly",
+    "AVATAR PASS  card station use (mounted by the test) is usable  ",
+    "AVATAR PASS  picker shows the cards  ",
+    "AVATAR PASS  picking a card switches  ",
+    "AVATAR RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\avatar.log"
+  },
+  {
+   "name": "menus",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 56.8,
+   "tail": [
+    "MENUS PASS  resume from Settings  ",
+    "MENUS PASS  save manager present  ",
+    "MENUS PASS  version label in the corner  v4.3 \u00b7 build 2026-10-17",
+    "MENUS PASS  a save made in Sefarrun loads through the portal onto its spot, not the landing pad  region nile, 0.0 m from the plaza, 8.0 s",
+    "MENUS PASS  the save's health and discoveries come with it  hp 50.0",
+    "MENUS 67/67 checks passed; RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\menus.log"
+  },
+  {
+   "name": "charscreen",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 104.0,
+   "tail": [
+    "CHARSCREEN PASS  s19_valka: the weapon's handle lies within 6 cm of the hand bone  own 3.6, maul 3.6, axe 3.6 cm",
+    "CHARSCREEN PASS  s21_szyra loads (its own model, 65 bones)  ",
+    "CHARSCREEN PASS  s21_szyra walks, runs and attacks with the game's animations  11.1 m, states [\"idle\", \"walk\", \"jog\", \"sprint\", \"action\"], action Sword_Regular_A",
+    "CHARSCREEN PASS  s21_szyra: the weapon's handle lies within 6 cm of the hand bone  own 3.6, maul 3.6, axe 3.6 cm",
+    "CHARSCREEN failures: 0",
+    "CHARSCREEN RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\charscreen.log"
+  },
+  {
+   "name": "bag",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 40.1,
+   "tail": [
+    "BAG PASS  nothing drops inside the home safe zone, except at the sparring targets  sparring_dummy",
+    "BAG PASS  pickups last 2 minutes  120.0 s",
+    "BAG PASS  walking over a pickup puts it in the bag (auto-loot on)  crystal_shard_violet",
+    "BAG PASS  a pickup disappears when its time is up  ",
+    "BAG failures: 0",
+    "BAG RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\bag.log"
+  },
+  {
+   "name": "campaign_profile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 68.2,
+   "tail": [
+    "CPROFILE PASS  Characters offers Begin the adventure for the picked character  ",
+    "CPROFILE PASS  Begin the adventure clones the look into a new profile and launches it at opening_home  { \"profile\": \"kira-vale-20261020-102947\", \"uid\": \"chr-0b44d0d4\", \"spawn\": \"opening_home\" }",
+    "CPROFILE PASS  Start a new character makes the character in a new adventure profile and launches it at opening_home   { \"profile\": \"nova-reed-20261020-102947\", \"uid\": \"chr-c65de81f\", \"spawn\": \"opening_home\" }",
+    "CPROFILE PASS  after the start-screen flows the main inventory and saves are byte-identical and the main roster differs only in the legacy play time; three profiles exist  [], 1 characters, 3 profiles; roster unchanged after [\"continue false\", \"leave false\", \"begin false\"]; roster diff [\"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\"]",
+    "CPROFILE PASS  no script errors or warnings from the campaign, saves, inventory, economy, skills, loader, mirror or start screen  ",
+    "CPROFILE RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\campaign_profile.log"
+  },
+  {
+   "name": "campaign_gates",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 39.4,
+   "tail": [
+    "CGATE PASS  a campaign-owned actor's death pays no legacy drops  paid 0 -> 0",
+    "CGATE PASS  an ordinary target still pays (the hook is live)  paid 0 -> 1",
+    "CGATE PASS  a discovered campaign site can be travelled to (provisional rule)  { \"ok\": true, \"type\": \"flag\", \"request_id\": \"cgate-discover-1\", \"digest\": \"627cd07743ccfaf8f280129cc2f17ff90a9bdaf7f83da5ff2bd9361802662a58\", \"revision\": 1, \"saved\": false }",
+    "CGATE PASS  outside the adventure god mode, the tree builder and the old multiplier are back  flew true built true x10.0",
+    "CGATE PASS  no script errors or warnings from the campaign or the gated files  ",
+    "CGATE RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\campaign_gates.log"
+  },
+  {
+   "name": "homestead",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 42.4,
+   "tail": [
+    "HOMESTEAD PASS  the adventure starts standing on the homestead floor at opening_home  at (-1496.0, -14.02568, 904.0), on_floor true, floor top -14.045, ground @StaticBody3D@163:<StaticBody3D#528482316053>",
+    "HOMESTEAD PASS  and stays there (no fall through the floor)  -14.026 -> -14.026",
+    "HOMESTEAD PASS  at least 8 Thaelun trees and 3 Veyrite seams  8 trees, 3 ore",
+    "HOMESTEAD PASS  every node has a walkable stance (not on the node itself) within tool reach  []",
+    "HOMESTEAD PASS  no script errors or warnings from the homestead, gathering, hub or player scripts  ",
+    "HOMESTEAD RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\homestead.log"
+  },
+  {
+   "name": "gathering_rules",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 34.1,
+   "tail": [
+    "GATHER PASS  a depleted node or an ore seam without a pick does not swallow E  depleted false, no pick false",
+    "GATHER PASS  the HUD cast starts once per work cycle and ends with the work  starts 2",
+    "GATHER PASS  a work animation exists for this body (pilot motion chain or the game's own chop clip)  motion chain true; missing bones []; fallback clip ''",
+    "GATHER INFO motion_ok=true rebuilds=2 body=?",
+    "GATHER PASS  no script errors or warnings from the gathering, campaign or inventory scripts  ",
+    "GATHER RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\gathering_rules.log"
+  },
+  {
+   "name": "watchdog_start",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 49.0,
+   "tail": [
+    "WATCHSTART PASS  a checkpoint save is written in the profile  ",
+    "WATCHSTART PASS  the title shows a Continue adventure card for the profile  [\"watch-dog-20261020-103147\"]",
+    "WATCHSTART PASS  Continue adventure reloads the hub in the same profile at the saved revision  profile watch-dog-20261020-103147 rev 0",
+    "WATCHSTART PASS  ...and puts the player back on the homestead floor  at (-1496.0, -14.02568, 904.0), 0.00 m from the house centre, on_floor true, floor top -14.045, ground @StaticBody3D@6406",
+    "WATCHSTART PASS  no script errors or warnings from the campaign, homestead, start screen, loader or hub scripts  ",
+    "WATCHSTART RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\watchdog_start.log"
+  },
+  {
+   "name": "quest_runner",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.4,
+   "tail": [
+    "QUESTRUN PASS  add_class_xp pays once per receipt; class_xp_for_level(40) = 116480  lv 4",
+    "QUESTRUN PASS  AnimaTravel.go is gated in the adventure: refused unless approved (once), the way back into the hub allowed  went false blocked true approved true once true home true",
+    "QUESTRUN PASS  outside the adventure the travel gate is open  ",
+    "QUESTRUN PASS  leaving the adventure clears the campaign tracker feed  ",
+    "QUESTRUN PASS  no script errors or warnings from the campaign, quest runner, travel gate or this test  ",
+    "QUESTRUN RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\quest_runner.log"
+  },
+  {
+   "name": "encounters",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.4,
+   "tail": [
+    "ENCOUNTER PASS  activate(ENC_D02_WORK_SPINE) spawns the room's own individuals (D02_ROOM02#1-4) with the stage spec's 20% retreat  [\"D02_ROOM02#1\", \"D02_ROOM02#2\", \"D02_ROOM02#3\", \"D02_ROOM02#4\"]",
+    "ENCOUNTER PASS  when the room's last individual resolves, 'survive' carries ENC_D02_WORK_SPINE and the room spawns nothing again  true",
+    "ENCOUNTER PASS  spawn_room(D13, D13_ROOM02) spawns its four level-11 Ruvashi (680 HP) from dungeon_encounters.json  4",
+    "ENCOUNTER PASS  leaving the adventure removes every campaign individual  ",
+    "ENCOUNTER PASS  no script errors or warnings from the director, the adapter, Drops or this test  ",
+    "ENCOUNTER RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-102306\\encounters.log"
+  }
+ ],
+ "known_errors": {}
+}

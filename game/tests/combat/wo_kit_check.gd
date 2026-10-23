@@ -112,12 +112,12 @@ func _wait(s: float) -> void:
 	await get_tree().create_timer(s, true, false, true).timeout
 
 
-func _shot(name: String) -> void:
+func _shot(shot_name: String) -> void:
 	cam.position = pl.global_position + Vector3(-5.5, 3.2, -6.0)
 	cam.look_at(pl.global_position + Vector3(0, 1.2, 0))
 	await get_tree().process_frame
 	await get_tree().process_frame
-	get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path("%s/%s.png" % [OUT, name]))
+	get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path("%s/%s.png" % [OUT, shot_name]))
 
 
 func _reset(target_at: Vector3 = Vector3(0, 0, -2.5)) -> void:
@@ -132,10 +132,10 @@ func _reset(target_at: Vector3 = Vector3(0, 0, -2.5)) -> void:
 	await _wait(0.25)
 
 
-func _count(name: String) -> int:
+func _count(prefix: String) -> int:
 	var n := 0
 	for c: Node in get_children():
-		if str(c.name).begins_with(name):
+		if str(c.name).begins_with(prefix):
 			n += 1
 	return n
 

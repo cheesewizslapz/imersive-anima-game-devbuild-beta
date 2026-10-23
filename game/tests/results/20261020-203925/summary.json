@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-203925",
+ "tier": "smoke",
+ "jobs": [
+  "d2run"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "d2run",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 26.8,
+   "tail": [
+    "D2RUN PASS  the abandoned tools settle and the OP_OBJ11 barricade stands at BLOCK05  []",
+    "D2RUN INFO  fast-forward incomplete  MQ03 status offered at '': MQ03_06_B is not the current record of MQ03; active []",
+    "D2RUN FAIL  fast-forward: the opening and MQ01-MQ03 complete (stated)  level 8",
+    "D2RUN FURTHEST ",
+    "D2RUN PASS  no script errors from scripts/campaign, and no warnings from the depot module or this test  ",
+    "D2RUN RESULT FAIL  (1 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-203925\\d2run.log"
+  }
+ ],
+ "known_errors": {}
+}

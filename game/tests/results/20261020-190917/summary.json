@@ -1,0 +1,443 @@
+{
+ "run_id": "20261020-190917",
+ "tier": "smoke",
+ "jobs": [
+  "vendor_ui",
+  "hud_targeting",
+  "professions",
+  "dialogue",
+  "watchdog_start",
+  "watchdog_real",
+  "campaign_profile",
+  "campaign_gates",
+  "homestead",
+  "gathering_rules",
+  "quest_runner",
+  "opening",
+  "compile",
+  "scene_load",
+  "menus",
+  "bag",
+  "adventure_skills",
+  "canon_data",
+  "stage_scripts",
+  "quest_side",
+  "campaign_xref"
+ ],
+ "passed": 21,
+ "total": 21,
+ "results": [
+  {
+   "name": "compile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 7.0,
+   "tail": [
+    "COMPILE scripts=393 failed=0 []",
+    "COMPILE RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\compile.log"
+  },
+  {
+   "name": "scene_load",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 32.2,
+   "tail": [
+    "TEST PASS  night: crawlers come out, all at finite positions  16 crawlers out; bad []",
+    "TEST script/engine problems from res:// (errors and warnings): 0",
+    "TEST other engine messages (not from our files): 2",
+    "TEST   (engine) WARNING servers/rendering/rendering_server.compat.inc:62 instance_reset_physics_interpolation() is deprecated. ",
+    "TEST   (engine) WARNING core/variant/variant_utility.cpp:1033 wild_flora: no Terrain3D found; off ",
+    "TEST 16/16 checks passed in 30.0 s; RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\scene_load.log"
+  },
+  {
+   "name": "menus",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 29.2,
+   "tail": [
+    "MENUS PASS  resume from Settings  ",
+    "MENUS PASS  save manager present  ",
+    "MENUS PASS  version label in the corner  v4.3 \u00b7 build 2026-10-17",
+    "MENUS PASS  a save made in Sefarrun loads through the portal onto its spot, not the landing pad  region nile, 0.0 m from the plaza, 3.8 s",
+    "MENUS PASS  the save's health and discoveries come with it  hp 50.0",
+    "MENUS 67/67 checks passed; RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\menus.log"
+  },
+  {
+   "name": "bag",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 22.9,
+   "tail": [
+    "BAG PASS  nothing drops inside the home safe zone, except at the sparring targets  sparring_dummy",
+    "BAG PASS  pickups last 2 minutes  120.0 s",
+    "BAG PASS  walking over a pickup puts it in the bag (auto-loot on)  crystal_shard_violet",
+    "BAG PASS  a pickup disappears when its time is up  ",
+    "BAG failures: 0",
+    "BAG RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\bag.log"
+  },
+  {
+   "name": "adventure_skills",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 34.1,
+   "tail": [
+    "ADVSKILLS PASS  Learn its look moves the appearance id to looks_learned and removes the piece  left 1",
+    "ADVSKILLS PASS  Send to stash puts it in the shared stash, marked for who can wear it  ",
+    "ADVSKILLS PASS  the stash and the learned looks survive a reload  ",
+    "ADVSKILLS PASS  the drop dial favours the active character (about 85 percent over 600 seeded picks)  85.3 %",
+    "ADVSKILLS failures: 0",
+    "ADVSKILLS RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\adventure_skills.log"
+  },
+  {
+   "name": "canon_data",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.5,
+   "tail": [
+    "CANONDATA PASS  class curve: 1-100 strictly rises  ",
+    "CANONDATA PASS  class curve: equals canon at every level  ",
+    "CANONDATA PASS  class curve: level 40 = 116480 XP  116480.0",
+    "CANONDATA PASS  creatures: species count equals canon (level <= 40, R01-R03)  8 / 8",
+    "CANONDATA PASS  creatures: AmbientMonster keys, canon hp, 3 moves, stand-in model exists, weight 0  []",
+    "CANONDATA RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\canon_data.log"
+  },
+  {
+   "name": "stage_scripts",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.0,
+   "tail": [
+    "STAGES NOTE  canon found at res://data/canon/",
+    "STAGES records 177, quests 44, provisional 154 (87.0 %), warnings 0",
+    "STAGES failures: 0",
+    "STAGES RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\stage_scripts.log"
+  },
+  {
+   "name": "campaign_profile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 43.6,
+   "tail": [
+    "CPROFILE PASS  Characters offers Begin the adventure for the picked character  ",
+    "CPROFILE PASS  Begin the adventure clones the look into a new profile and launches it at opening_home  { \"profile\": \"kira-vale-20261020-191210\", \"uid\": \"chr-73533c14\", \"spawn\": \"opening_home\" }",
+    "CPROFILE PASS  Start a new character makes the character in a new adventure profile and launches it at opening_home   { \"profile\": \"nova-reed-20261020-191211\", \"uid\": \"chr-8849486e\", \"spawn\": \"opening_home\" }",
+    "CPROFILE PASS  after the start-screen flows the main inventory and saves are byte-identical and the main roster differs only in the legacy play time; three profiles exist  [], 1 characters, 3 profiles; roster unchanged after [\"continue false\", \"leave false\", \"begin false\"]; roster diff [\"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\"]",
+    "CPROFILE PASS  no script errors or warnings from the campaign, saves, inventory, economy, skills, loader, mirror or start screen  ",
+    "CPROFILE RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\campaign_profile.log"
+  },
+  {
+   "name": "campaign_gates",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 26.9,
+   "tail": [
+    "CGATE PASS  a campaign-owned actor's death pays no legacy drops  paid 0 -> 0",
+    "CGATE PASS  an ordinary target still pays (the hook is live)  paid 0 -> 1",
+    "CGATE PASS  a discovered campaign site can be travelled to (provisional rule)  { \"ok\": true, \"type\": \"flag\", \"request_id\": \"cgate-discover-1\", \"digest\": \"627cd07743ccfaf8f280129cc2f17ff90a9bdaf7f83da5ff2bd9361802662a58\", \"revision\": 1, \"saved\": false }",
+    "CGATE PASS  outside the adventure god mode, the tree builder and the old multiplier are back  flew true built true x10.0",
+    "CGATE PASS  no script errors or warnings from the campaign or the gated files  ",
+    "CGATE RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\campaign_gates.log"
+  },
+  {
+   "name": "homestead",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 28.0,
+   "tail": [
+    "HOMESTEAD PASS  the adventure starts standing on the homestead floor at opening_home  at (-1496.0, -14.02568, 904.0), on_floor true, floor top -14.045, ground @StaticBody3D@162:<StaticBody3D#568932183835>",
+    "HOMESTEAD PASS  and stays there (no fall through the floor)  -14.026 -> -14.026",
+    "HOMESTEAD PASS  at least 8 Thaelun trees and 3 Veyrite seams  8 trees, 3 ore",
+    "HOMESTEAD PASS  every node has a walkable stance (not on the node itself) within tool reach  []",
+    "HOMESTEAD PASS  no script errors or warnings from the homestead, gathering, hub or player scripts  ",
+    "HOMESTEAD RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\homestead.log"
+  },
+  {
+   "name": "gathering_rules",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 24.3,
+   "tail": [
+    "GATHER PASS  a depleted node or an ore seam without a pick does not swallow E  depleted false, no pick false",
+    "GATHER PASS  the HUD cast starts once per work cycle and ends with the work  starts 2",
+    "GATHER PASS  a work animation exists for this body (pilot motion chain or the game's own chop clip)  motion chain true; missing bones []; fallback clip ''",
+    "GATHER INFO motion_ok=true rebuilds=2 body=?",
+    "GATHER PASS  no script errors or warnings from the gathering, campaign or inventory scripts  ",
+    "GATHER RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\gathering_rules.log"
+  },
+  {
+   "name": "watchdog_start",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 42.0,
+   "tail": [
+    "WATCHSTART PASS  a checkpoint save is written in the profile  ",
+    "WATCHSTART PASS  the title shows a Continue adventure card for the profile  [\"watch-dog-20261020-191333\"]",
+    "WATCHSTART PASS  Continue adventure reloads the hub in the same profile at the saved revision  profile watch-dog-20261020-191333 rev 0",
+    "WATCHSTART PASS  ...and puts the player back on the homestead floor  at (-1496.0, -14.02568, 904.0), 0.00 m from the house centre, on_floor true, floor top -14.045, ground @StaticBody3D@7221",
+    "WATCHSTART PASS  no script errors or warnings from the campaign, homestead, start screen, loader or hub scripts  ",
+    "WATCHSTART RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\watchdog_start.log"
+  },
+  {
+   "name": "quest_runner",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.2,
+   "tail": [
+    "QUESTRUN PASS  add_class_xp pays once per receipt; class_xp_for_level(40) = 116480  lv 4",
+    "QUESTRUN PASS  AnimaTravel.go is gated in the adventure: refused unless approved (once), the way back into the hub allowed  went false blocked true approved true once true home true",
+    "QUESTRUN PASS  outside the adventure the travel gate is open  ",
+    "QUESTRUN PASS  leaving the adventure clears the campaign tracker feed  ",
+    "QUESTRUN PASS  no script errors or warnings from the campaign, quest runner, travel gate or this test  ",
+    "QUESTRUN RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\quest_runner.log"
+  },
+  {
+   "name": "quest_side",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.1,
+   "tail": [
+    "QUESTSIDE PASS  MQ07_01-04 run (escort, talk, goto, talk) and leave an A, level-40 choice from EQ_05  MQ07_01,MQ07_02,MQ07_03,MQ07_04, 18 items",
+    "QUESTSIDE PASS  completion_level_floor_40 tops class XP up to exactly level 40  7795 -> 116480 (level-40 XP 116480)",
+    "QUESTSIDE PASS  a lower floor never lowers class XP  ",
+    "QUESTSIDE PASS  MQ08 opens at level 40 (active_beat MQ08_01) and QRIDE01 becomes available  MQ08_01 available",
+    "QUESTSIDE PASS  no script errors or warnings from the campaign, the quest runner or this test  ",
+    "QUESTSIDE RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\quest_side.log"
+  },
+  {
+   "name": "campaign_xref",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.7,
+   "tail": [
+    "XREF canon ids 10961, items 554, campaign tables 18, checks 46, time_ms 604",
+    "XREF failures: 0",
+    "XREF RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\campaign_xref.log"
+  },
+  {
+   "name": "dialogue",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.2,
+   "tail": [
+    "DIALOGUE PASS  the world map script (objective pins) loads  ",
+    "DIALOGUE PASS  a DIA_MQ talk record shows the canon offer and the three canon choices  [{ \"t\": \"line\", \"speaker\": \"NPC004\", \"name\": \"Elda Marsh\", \"title\": \"Old Crown Ford civic leader\", \"text\": \"We are trying to make a gathering happen before the weather makes a decision for us. There i",
+    "DIALOGUE PASS  a side offer uses side_conversations (accept / come back)  [{ \"text\": \"I can help.\", \"act\": \"accept\", \"value\": \"S01\" }, { \"text\": \"I will come back.\", \"act\": \"later\", \"value\": \"S01\" }]",
+    "DIALOGUE PASS  the keepsake, meal, rest, load-order, clash and bed prompts match the stage scripts and canon lines  []",
+    "DIALOGUE PASS  no script errors or warnings from the dialogue, interaction, HUD pin scripts or this test  ",
+    "DIALOGUE RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\dialogue.log"
+  },
+  {
+   "name": "professions",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.5,
+   "tail": [
+    "PROFESSIONS PASS  the Professions window lists 17 skills, 12 tool slots and the copper  17 rows, 12 slots, Purse: 10 silver 15 copper",
+    "PROFESSIONS PASS  the rod slot shows the equipped rod  ",
+    "PROFESSIONS PASS  the Currency tab and the Bags window show copper; the Crafting tab lists the stations  10 silver 15 copper",
+    "PROFESSIONS PASS  mount places every field node, 12 stations, the custodian table and the agility routes, all labelled STAND-IN  300 nodes, 12 stations, 329 labels, 0 unlabelled",
+    "PROFESSIONS PASS  no script errors or warnings from the professions files  ",
+    "PROFESSIONS RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\professions.log"
+  },
+  {
+   "name": "hud_targeting",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 21.3,
+   "tail": [
+    "HUDTARGET PASS  a secondary-bar technique with a gathering cast showing is not 'Already casting'; it goes to the authority and ends the gathering  CL01_A21 -> ok, casts 1 -> 2, gathering reset true",
+    "HUDTARGET PASS  a refused class press reports why (no target / locked) and lands nothing  no_target / locked",
+    "HUDTARGET PASS  a unit technique out of range is refused (no hit)  out_of_range",
+    "HUDTARGET PASS  a demo spell can't be put on a bar in an adventure  refused",
+    "HUDTARGET PASS  no script warnings or errors from the HUD and targeting files  ",
+    "HUDTARGET RESULT PASS (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\hud_targeting.log"
+  },
+  {
+   "name": "opening",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 50.9,
+   "tail": [
+    "OPENING CASE OPEN_TEST21  partial  ran=true  Slept, saved, reloaded the checkpoint in the running game (not a process restart); morning state, MQ03 at step 0 (QuestRunner shows main quests as active, there is no main-quest offer state: see the C1 report), Dena's talk has no toast.",
+    "OPENING CASE OPEN_TEST22  not_runnable  ran=false  Menu interruption and focus recovery need a play session.",
+    "OPENING CASE OPEN_TEST23  not_run  ran=false  Disk failure and backup recovery are the save jobs' scope.",
+    "OPENING CASE OPEN_TEST24  not_applicable  ran=false  Solo-only candidate: co-op is not implemented.",
+    "OPENING RESULTS_JSON {\"body\":\"warrior_orange\",\"cases\":[{\"evidence\":\"Process termination between two beats was not exercised.\",\"id\":\"OPEN_EXTRA_01\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"A modal menu before Rest until evening needs a play session (the director defers the start while a menu or conversation is open).\",\"id\":\"OPEN_EXTRA_02\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"Stayed outside 4 s (sim) after the passes: no new debris events, phase await_shelter; entered (hold 1.60 s), left: hold reset to 0, phase await_shelter. No forced death.\",\"id\":\"OPEN_EXTRA_03\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"Reload during the debris passes: phase quiet, 0 live hit volumes, no duplicate kit, warning restarts. Reloads during the warning and during the final hold were not run; cooldown deadlines not exercised here.\",\"id\":\"OPEN_EXTRA_04\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Spending the food before camp (cache route) did not run.\",\"id\":\"OPEN_EXTRA_05\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Warrior ability cadence is the class_combat job's scope.\",\"id\":\"OPEN_EXTRA_06\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Shield Turn is the class_combat job's scope.\",\"id\":\"OPEN_EXTRA_07\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Iron Guard facing is the class_combat job's scope.\",\"id\":\"OPEN_EXTRA_08\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Rank investment is the class_combat / HUD jobs' scope.\",\"id\":\"OPEN_EXTRA_09\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"C retreated at 15% health: resolved, no kill receipt, still resolved after three reloads. 'Other unresolved members remain fightable' did not apply (both others were already defeated).\",\"id\":\"OPEN_EXTRA_10\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Only one of the final equipment options was claimed, once.\",\"id\":\"OPEN_EXTRA_11\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"The wagon was never blocked in this run, so Regroup was not exercised.\",\"id\":\"OPEN_EXTRA_12\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Grave rest is the defeat job's scope.\",\"id\":\"OPEN_EXTRA_13\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Bed used before any optional town talk or supper: the brief toast path ran, the town morning and the MQ03 hook persisted, no fee or profession step.\",\"id\":\"OPEN_EXTRA_14\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"Covered by the campaign_profile job, not by this playthrough.\",\"id\":\"OPEN_EXTRA_15\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Stand-in copies spawned and stayed non-targets (0 combat targets under the director); motion, materials and cues at game camera distance need a play session with the approved creatures.\",\"id\":\"OPEN_EXTRA_16\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"HUD tabs and unimplemented actions need a play session.\",\"id\":\"OPEN_EXTRA_17\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"Interrupted reward writes were not exercised.\",\"id\":\"OPEN_EXTRA_18\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Covered by the campaign_profile and watchdog_start jobs, not by this playthrough.\",\"id\":\"OPEN_TEST01\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Origin ORIGIN_HUMAN: four family roles visible with actors [\\\"ROLE_PARENT_A=NPC251\\\", \\\"ROLE_PARENT_B=NPC_ORIGIN_HUMAN_P2\\\", \\\"ROLE_BROTHER=NPC_ORIGIN_HUMAN_BROTHER\\\", \\\"ROLE_SISTER=NPC_ORIGIN_HUMAN_SISTER\\\"] (headless; faces/appearance not reviewed).\",\"id\":\"OPEN_TEST02[ORIGIN_HUMAN]\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Only the chosen origin was exercised.\",\"id\":\"OPEN_TEST02[other six origins]\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"The letter branch ran (one keepsake saved, beat moved on); tool, token and decline on fresh runs did not run.\",\"id\":\"OPEN_TEST03\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Reloaded checkpoint after OPEN02, pressed the pack again: 1 longsword, bag 11 -> 11 cards, receipt present, beat OPEN03.\",\"id\":\"OPEN_TEST04\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"With 0 general-skill XP, the supplied meal completed preparation (route supplied); no gathering, hunting or profession step was needed.\",\"id\":\"OPEN_TEST05\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"warrior_orange body only: the warned footprints, a clear 3 m corridor and the shelter 13.4 m from the hearth gave a route with no ability used (teleported moves, clocks at 3x). Other body sizes not run.\",\"id\":\"OPEN_TEST06\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Death during the clash was not exercised here (the grave path is covered by the defeat job, not in this playthrough).\",\"id\":\"OPEN_TEST07\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Headless: 0 visible World Tree nodes and 1 concealed holder(s) through the opening; the camera-turn views and the forest reference comparison need a play session.\",\"id\":\"OPEN_TEST08\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"Click, Tab and camera-turn targeting needs a play session (hud_targeting job covers parts).\",\"id\":\"OPEN_TEST09\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"Main slots 11 and 12 are the HUD job's scope.\",\"id\":\"OPEN_TEST10\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Wave order verified (A alone, then B and C after the regroup), but the members were struck with debug damage; a solo fight in starting gear needs a play session.\",\"id\":\"OPEN_TEST11\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"Retry after defeating one member was not exercised.\",\"id\":\"OPEN_TEST12\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Bag rule set to slots with max = current cards (full: true); A, B, C entered Campaign cargo escrow (3), bag unchanged at 13 cards, quest moved to OPEN13.\",\"id\":\"OPEN_TEST13\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"Cargo A used twice: MQ02 collect count 1 (bounded 0..3), one escrow entry.\",\"id\":\"OPEN_TEST14\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"The food-first choice ran (its line shown, all loads aboard, no food consumed). Lamps and fittings on fresh runs did not run.\",\"id\":\"OPEN_TEST15\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Reload during leg B: wagon back at its last safe bay (A), leg A not replayed, player not blocked. Reload during leg A did not run.\",\"id\":\"OPEN_TEST16\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"MQ01 choice EQ_01_LONGSWORD claimed with a full bag: held in pending_rewards; currency and XP were granted once by the stage receipt. Reload with the pending claim and the later delivery when space frees were not run.\",\"id\":\"OPEN_TEST17\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Stage receipts: MQ01 774 XP 12000 copper, MQ02 2044 XP 16000 copper. Class XP total 2840 = stage 2818 + kill receipts 22; quest-level receipts []; other XP receipts [].\",\"id\":\"OPEN_TEST18\",\"ran\":true,\"status\":\"pass\"},{\"evidence\":\"The public bench here only explains itself; REC_ASSEMBLY_01 belongs to the professions job.\",\"id\":\"OPEN_TEST19\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"The personal workbench preview belongs to the professions job.\",\"id\":\"OPEN_TEST20\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Slept, saved, reloaded the checkpoint in the running game (not a process restart); morning state, MQ03 at step 0 (QuestRunner shows main quests as active, there is no main-quest offer state: see the C1 report), Dena's talk has no toast.\",\"id\":\"OPEN_TEST21\",\"ran\":true,\"status\":\"partial\"},{\"evidence\":\"Menu interruption and focus recovery need a play session.\",\"id\":\"OPEN_TEST22\",\"ran\":false,\"status\":\"not_runnable\"},{\"evidence\":\"Disk failure and backup recovery are the save jobs' scope.\",\"id\":\"OPEN_TEST23\",\"ran\":false,\"status\":\"not_run\"},{\"evidence\":\"Solo-only candidate: co-op is not implemented.\",\"id\":\"OPEN_TEST24\",\"ran\":false,\"status\":\"not_applicable\"}],\"class\":\"CL01\",\"headless\":true,\"mode\":\"solo\",\"playthrough_failures\":0,\"suite_job\":\"opening\",\"test\":\"res://tests/campaign/test_opening_playthrough.gd\"}",
+    "OPENING RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\opening.log"
+  },
+  {
+   "name": "watchdog_real",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 76.7,
+   "tail": [
+    "WATCHREAL PASS  the D13 door is shown in the adventure  ",
+    "WATCHREAL PASS  the D13 door is the E focus beside it  (-1400.0, -39.4008, 1390.0)",
+    "WATCHREAL PASS  E at the D13 door enters the instance and the grave service follows it  inside true, grave instance D13",
+    "WATCHREAL PASS  leaving D13 puts the player outside its door and leaves the grave instance  5.0 m from the door",
+    "WATCHREAL PASS  no script errors or warnings from scripts/campaign, scripts/homestead or this test  ",
+    "WATCHREAL RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\watchdog_real.log"
+  },
+  {
+   "name": "vendor_ui",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 3.1,
+   "tail": [
+    "VENDORUI PASS  the switch asks once, then pays 22 gold and makes a Warrior  CL01, copper 220060 -> 60",
+    "VENDORUI PASS  Learn is refused at level 1 (no class point yet), then learns Shield Turn rank 1 at level 2  Your class level is too low for that. / Learned Shield Turn (rank 1).",
+    "VENDORUI PASS  with the game attached a demo spell and a demo item are refused and land nothing  refused / refused",
+    "VENDORUI PASS  the purse is a HUD panel above the bag bar with the copper  Purse: 60 copper at (-88.0, -128.0) (bags at (-162.0, -86.0))",
+    "VENDORUI PASS  no script warnings or errors from the vendor, HUD and test files  ",
+    "VENDORUI RESULT PASS (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-190917\\vendor_ui.log"
+  }
+ ],
+ "known_errors": {}
+}

@@ -1,0 +1,71 @@
+{
+ "run_id": "20261020-022111",
+ "tier": "smoke",
+ "jobs": [
+  "homestead",
+  "gathering_rules"
+ ],
+ "passed": 0,
+ "total": 3,
+ "results": [
+  {
+   "name": "_import",
+   "ok": false,
+   "pass_found": true,
+   "script_errors": 1,
+   "first_errors": [
+    "SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'int'."
+   ],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 140.8,
+   "tail": [
+    "WARNING: 1 RID of type \"CanvasItem\" was leaked.",
+    "   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)",
+    "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "   at: cleanup (core/object/object.cpp:2536)",
+    "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+    "   at: clear (core/io/resource.cpp:822)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-022111\\_import.log"
+  },
+  {
+   "name": "homestead",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 44.1,
+   "tail": [
+    "HOMESTEAD PASS  the adventure starts standing on the homestead floor at opening_home  at (-1496.0, -14.02568, 904.0), on_floor true, floor top -14.045, ground @StaticBody3D@166:<StaticBody3D#618458525461>",
+    "HOMESTEAD PASS  and stays there (no fall through the floor)  -14.026 -> -14.026",
+    "HOMESTEAD PASS  at least 8 Thaelun trees and 3 Veyrite seams  8 trees, 3 ore",
+    "HOMESTEAD FAIL  every node has a walkable, open stance within tool reach  [\"PILOT_VEYRITE_01: walkable true reach false open true\", \"PILOT_VEYRITE_03: no work surface\"]",
+    "HOMESTEAD FAIL  no script errors or warnings from the homestead, gathering, hub or player scripts  WARNING res://scripts/homestead/forest_accents.gd:3 UNTYPED_DECLARATION Variable \"host\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:4 UNTYPED_DECLARATION Variable \"resource_reserves\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:5 UNTYPED_DECLARATION Variable \"random\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:13 UNTYPED_DECLARATION Variable \"hulls\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:14 UNTYPED_DECLARATION Variable \"moss_materials\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:15 UNTYPED_DECLARATION Variable \"stats\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:18 UNTYPED_DECLARATION Variable \"distance\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:19 UNTYPED_DECLARATION Variable \"route\" has n",
+    "HOMESTEAD RESULT FAIL  (2 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-022111\\homestead.log"
+  },
+  {
+   "name": "gathering_rules",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 38.9,
+   "tail": [
+    "GATHER PASS  the interaction prompt reads the rebound action  ",
+    "GATHER PASS  E belongs to the homestead gathering while a node is selected, and not otherwise  ",
+    "GATHER PASS  a work animation exists for this body (pilot motion chain or the game's own chop clip)  motion chain true; missing bones []; fallback clip ''",
+    "GATHER INFO motion_ok=true rebuilds=2 body=?",
+    "GATHER FAIL  no script errors or warnings from the gathering, campaign or inventory scripts  WARNING res://scripts/homestead/forest_accents.gd:3 UNTYPED_DECLARATION Variable \"host\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:4 UNTYPED_DECLARATION Variable \"resource_reserves\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:5 UNTYPED_DECLARATION Variable \"random\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:13 UNTYPED_DECLARATION Variable \"hulls\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:14 UNTYPED_DECLARATION Variable \"moss_materials\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:15 UNTYPED_DECLARATION Variable \"stats\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:18 UNTYPED_DECLARATION Variable \"distance\" has no static type. / WARNING res://scripts/homestead/forest_accents.gd:19 UNTYPED_DECLARATION Variable \"route\" has n",
+    "GATHER RESULT FAIL  (3 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-022111\\gathering_rules.log"
+  }
+ ]
+}

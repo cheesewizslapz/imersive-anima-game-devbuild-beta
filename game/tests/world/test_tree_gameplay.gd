@@ -56,7 +56,7 @@ func run() -> void:
 		climber.step(body, 1.0 / Engine.physics_ticks_per_second, true, Vector2(0, 1), false)
 	check(climber.active and body.position.y > 3.0, "climbs a vertical tagged surface")
 	var first_x := body.position.x
-	for i in int(Engine.physics_ticks_per_second / 2):
+	for i in int(Engine.physics_ticks_per_second / 2.0):
 		await physics_frame
 		climber.step(body, 1.0 / Engine.physics_ticks_per_second, true, Vector2(1, 0), false)
 	check(body.position.x > first_x + 1.0, "traverses sideways while attached")

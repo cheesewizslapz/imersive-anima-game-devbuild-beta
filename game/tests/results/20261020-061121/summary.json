@@ -1,0 +1,29 @@
+{
+ "run_id": "20261020-061121",
+ "tier": "smoke",
+ "jobs": [
+  "campaign_xref"
+ ],
+ "passed": 1,
+ "total": 1,
+ "results": [
+  {
+   "name": "campaign_xref",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.7,
+   "tail": [
+    "XREF canon ids 10961, items 554, campaign tables 18, checks 47, time_ms 583",
+    "XREF failures: 0",
+    "XREF RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-061121\\campaign_xref.log"
+  }
+ ],
+ "known_errors": {}
+}

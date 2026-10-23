@@ -3,7 +3,8 @@ extends SceneTree
 ##   godot --headless --debug --path <project> --script res://tests/test_scene_load.gd [-- --preview]
 ## 1) catches every engine error and warning (a Logger), 2) compiles every script under res://scripts,
 ## res://life, res://tests and res://tools, 3) loads and runs res://scenes/hub/hub_main.tscn for 4 seconds,
-## 4) checks the wiring (player, life director, triggers, animators, flora, lights), 5) prints TEST lines and
+## 4) checks the wiring (player on Terrain3D at the clearing spawn; build-1-40 A1: no garage features left and the
+## old garage pad has ground; flora, lights, night life), 5) prints TEST lines and
 ## exits 0 when there were no script errors or warnings and every check passed.
 
 const SCENE := "res://scenes/hub/hub_main.tscn"
@@ -67,19 +68,38 @@ func _run() -> void:
 	var player := hub.get_node_or_null(^"Player") as CharacterBody3D
 	_check("player exists, in group player, on layer 2", player != null and player.is_in_group(&"player") and player.collision_layer == 2,
 		"layer %d" % (player.collision_layer if player else -1))
+	var t3d_node := hub.get_node_or_null(^"Terrain/Terrain3D")
 	if player:
-		_check("player stands on the floor after 2 s", player.is_on_floor() and absf(player.global_position.y) < 0.2,
-			"y %.3f on_floor %s" % [player.global_position.y, player.is_on_floor()])
+		# build-1-40 A1: the default (non-campaign) spawn is the old clearing centre (0, 0, 26), on Terrain3D
+		var pp := player.global_position
+		var under := _ray_down(hub as Node3D, pp + Vector3.UP * 0.5, 3.0, [player.get_rid()])
+		_check("player stands on Terrain3D at the clearing spawn after 2 s", player.is_on_floor() and absf(pp.y) < 0.2
+			and Vector2(pp.x, pp.z).distance_to(Vector2(0.0, 26.0)) < 1.5 and _is_terrain(under, t3d_node),
+			"at %s on_floor %s, ground under: %s" % [str(pp.snapped(Vector3.ONE * 0.01)), player.is_on_floor(),
+			str(under.get("collider")) if not under.is_empty() else "nothing"])
+	# build-1-40 A1 (2026-10-19, Tyler): the garage hub and its system features are gone from the world
+	var left := PackedStringArray()
+	if hub.get_node_or_null(^"Garage"):
+		left.append("Garage")
+	for nm: String in ["gazebo_holotable", "HolotableTravel", "sparring_grounds", "NightLights", "DoorTrigger", "Pets", "Bots"]:
+		if hub.find_child(nm, true, false):
+			left.append(nm)
+	if not get_nodes_in_group(&"void_door").is_empty():
+		left.append("void_door")
+	if _has_script_node(root, "echo_follower.gd"):
+		left.append("echo_follower")
+	if not root.find_children("*", "NavigationRegion3D", true, false).is_empty():
+		left.append("NavigationRegion3D")
+	_check("no garage, gazebo, holotable travel, sparring grounds, void door, Echo follower or garage navmesh", left.is_empty(), str(left))
+	var hole_filled := int(hub.get_meta(&"garage_hole_filled", -1))
+	var data0: Object = t3d_node.get("data") if t3d_node else null
+	var pad_hole := bool(data0.call("get_control_hole", Vector3(0.0, 0.0, 0.0))) if data0 else true
+	var pad := _ray_down(hub as Node3D, Vector3(0.0, 6.0, 0.0), 12.0, [])
+	var pad_ok := _is_terrain(pad, t3d_node) and absf((pad["position"] as Vector3).y) < 0.2
+	_check("the old garage pad has ground (hole filled in memory, terrain collision at y 0)", not pad_hole and pad_ok,
+		"filled %d vertices, hole at origin %s, ray hit %s" % [hole_filled, pad_hole, str(pad.get("position", "nothing"))])
 	var ld := hub.get_node_or_null(^"Life/LifeDirector")
-	_check("life director wired triggers", ld != null and int(ld.get("triggers_made")) >= 8, "triggers %s" % (ld.get("triggers_made") if ld else "-"))
-	_check("station animators", ld != null and int(ld.get("animators_made")) >= 4, "animators %s" % (ld.get("animators_made") if ld else "-"))
-	_check("terminal heartbeat", ld != null and int(ld.get("heartbeats_made")) >= 1)
-	var zones := get_nodes_in_group(&"reactors")
-	_check("react zones present", zones.size() >= 9, "%d zones" % zones.size())
-	var pets := hub.get_node_or_null(^"Life/Pets")
-	_check("three pets", pets != null and pets.get_child_count() == 3)
-	var beds := root.find_children("prop_pet_bed*", "Node3D", true, false)
-	_check("pet beds", beds.size() >= 2, "%d" % beds.size())
+	_check("life director present", ld != null)
 	var dn := get_first_node_in_group(&"day_night")
 	_check("day/night controller", dn != null)
 	var drivers := root.find_children("*", "ShaderGlobalsDriver", true, false)
@@ -105,14 +125,6 @@ func _run() -> void:
 		var data: Object = t3d.get("data")
 		var h: float = data.call("get_height", Vector3(0, 0, 26)) if data else NAN
 		_check("terrain loaded (clearing at 0 m)", absf(h) < 0.01, "h %.3f regions %d" % [h, int(data.call("get_region_count")) if data else 0])
-	var map: RID = (hub as Node3D).get_world_3d().navigation_map
-	var path := NavigationServer3D.map_get_path(map, Vector3(-4.0, 0.0, 3.0), Vector3(-8.0, 4.0, -10.0), true)
-	var end_ok := path.size() > 1 and path[path.size() - 1].distance_to(Vector3(-8.0, 4.0, -10.0)) < 0.8
-	var into_pit := NavigationServer3D.map_get_path(map, Vector3(-4.0, 0.0, 9.0), Vector3(2.5, -0.9, 3.5), true)
-	var pit_ok := into_pit.size() > 1 and into_pit[into_pit.size() - 1].distance_to(Vector3(2.5, -0.9, 3.5)) < 0.8
-	_check("navigation: ground floor -> loft (pets can follow you up) and into the pit", end_ok and pit_ok,
-		"loft path %d points ends %s; pit path ends %s" % [path.size(), str(path[path.size() - 1].snapped(Vector3.ONE * 0.01)) if path.size() > 0 else "-",
-		str(into_pit[into_pit.size() - 1].snapped(Vector3.ONE * 0.01)) if into_pit.size() > 0 else "-"])
 	var sun := hub.get_node_or_null(^"Sky/Sun") as DirectionalLight3D
 	_check("sun: shadows, 4 splits, ~150 m", sun != null and sun.shadow_enabled and sun.directional_shadow_mode == DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS and absf(sun.directional_shadow_max_distance - 150.0) < 1.0)
 	_check("every node has a finite position (nothing placed on missing ground)", _bad_transforms(hub).is_empty(), str(_bad_transforms(hub).slice(0, 4)))
@@ -161,6 +173,31 @@ func _scripts_under(dir_path: String) -> PackedStringArray:
 	for sub: String in d.get_directories():
 		out.append_array(_scripts_under(dir_path.path_join(sub)))
 	return out
+
+
+## First physics hit straight down from `from` (world layer 1), or {} when there is none.
+func _ray_down(hub: Node3D, from: Vector3, length: float, exclude: Array[RID]) -> Dictionary:
+	var q := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * length, 1, exclude)
+	return hub.get_world_3d().direct_space_state.intersect_ray(q)
+
+
+## True when a ray hit is the Terrain3D collision (the body carries the Terrain3D node, or a child of it).
+func _is_terrain(hit: Dictionary, t3d: Node) -> bool:
+	if hit.is_empty() or t3d == null:
+		return false
+	var c: Object = hit.get("collider")
+	return c == t3d or (c is Node and t3d.is_ancestor_of(c as Node))
+
+
+## True when any node under `n` runs a script whose file name is `file`.
+func _has_script_node(n: Node, file: String) -> bool:
+	var s: Script = n.get_script() as Script
+	if s and s.resource_path.get_file() == file:
+		return true
+	for k: Node in n.get_children():
+		if _has_script_node(k, file):
+			return true
+	return false
 
 
 ## Paths of 3D nodes whose global position is not a real number (NaN or infinite).

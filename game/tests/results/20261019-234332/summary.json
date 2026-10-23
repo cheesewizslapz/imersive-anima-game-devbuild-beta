@@ -1,0 +1,49 @@
+{
+ "run_id": "20261019-234332",
+ "tier": "smoke",
+ "jobs": [
+  "stage_scripts"
+ ],
+ "passed": 1,
+ "total": 2,
+ "results": [
+  {
+   "name": "_import",
+   "ok": false,
+   "pass_found": true,
+   "script_errors": 1,
+   "first_errors": [
+    "SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'int'."
+   ],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 13.4,
+   "tail": [
+    "WARNING: 1 RID of type \"CanvasItem\" was leaked.",
+    "   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)",
+    "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "   at: cleanup (core/object/object.cpp:2536)",
+    "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+    "   at: clear (core/io/resource.cpp:822)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234332\\_import.log"
+  },
+  {
+   "name": "stage_scripts",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.1,
+   "tail": [
+    "STAGES NOTE  canon found at res://data/canon/",
+    "STAGES records 177, quests 44, provisional 154 (87.0 %), warnings 0",
+    "STAGES failures: 0",
+    "STAGES RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261019-234332\\stage_scripts.log"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "run_id": "20261020-151552",
+ "tier": "smoke",
+ "jobs": [
+  "compile"
+ ],
+ "passed": 2,
+ "total": 2,
+ "results": [
+  {
+   "name": "_import",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [
+    "Terrain3D addon double_slider.gd:25 (Nil to int) in its editor tool settings"
+   ],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 34.7,
+   "tail": [
+    "WARNING: 1 RID of type \"CanvasItem\" was leaked.",
+    "   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)",
+    "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+    "   at: cleanup (core/object/object.cpp:2536)",
+    "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+    "   at: clear (core/io/resource.cpp:822)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-151552\\_import.log"
+  },
+  {
+   "name": "compile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 11.8,
+   "tail": [
+    "COMPILE scripts=383 failed=0 []",
+    "COMPILE RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-151552\\compile.log"
+  }
+ ],
+ "known_errors": {
+  "_import": [
+   "Terrain3D addon double_slider.gd:25 (Nil to int) in its editor tool settings"
+  ]
+ }
+}

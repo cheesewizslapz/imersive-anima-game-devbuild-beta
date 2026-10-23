@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-163955",
+ "tier": "smoke",
+ "jobs": [
+  "scene_load"
+ ],
+ "passed": 1,
+ "total": 1,
+ "results": [
+  {
+   "name": "scene_load",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 58.0,
+   "tail": [
+    "TEST PASS  night: crawlers come out, all at finite positions  16 crawlers out; bad []",
+    "TEST script/engine problems from res:// (errors and warnings): 0",
+    "TEST other engine messages (not from our files): 2",
+    "TEST   (engine) WARNING servers/rendering/rendering_server.compat.inc:62 instance_reset_physics_interpolation() is deprecated. ",
+    "TEST   (engine) WARNING core/variant/variant_utility.cpp:1033 wild_flora: no Terrain3D found; off ",
+    "TEST 16/16 checks passed in 54.3 s; RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-163955\\scene_load.log"
+  }
+ ],
+ "known_errors": {}
+}

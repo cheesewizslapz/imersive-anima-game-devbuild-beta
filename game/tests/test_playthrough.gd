@@ -1,12 +1,16 @@
 extends SceneTree
 ## The play-through check (bugs40, v4.0, Oct 13, 2026): "does everything work", the way a player meets it, in one run.
-## Boots the real start screen (a fresh install: no characters, no saves), creates a character there and plays it
-## through the Loader into the hub; plays as each playable body (K); opens and closes every screen by its key (I, O, L,
-## M, Esc pause, F2 Settings, Save / Load, Controls, F1); equips three weapons and checks the hand; chops a tree, fast
-## travels to the river bank and fishes, mines, forages; targets and hits a training dummy with melee, the bolt and the
-## shot; drops a boss chest in god mode and opens it, picks a drop up by target and click; F5 saves, F9 loads; travels to
-## Sefarrun and back through the loading screen; walks into the void hall and out; returns to title from the pause menu
-## (it asks first), and the start screen then offers Continue, which starts that save.
+## build-1-40 B0 (Oct 20, 2026): rewritten for the adventure start. "Start a new character" now makes an adventure
+## profile (Campaign autoload, user://profiles/<name>/) and begins at the family homestead; the legacy walk-through
+## (body cycling, river fast travel and fishing, god-mode chest, Sefarrun trip) is in the pre-build-1-40 backup.
+## Boots the real start screen (a fresh install: no characters, no saves); Start a new character -> name and body ->
+## Create begins the adventure through the Loader at the homestead (OPEN01); the adventure keeps its body (K); every
+## screen opens and closes by its key (C, K, L, F1, F2, Esc pause, M map, Save / Load, Controls); the map does not
+## teleport; three weapons in the hand; with the loaned tools the homestead's starter tree and ore seam give their
+## canon materials by holding Use; targets the training dummy and hits it with the class auto-attack (the legacy
+## bolt and shot deal nothing in an adventure); no god mode;
+## F5 saves into the profile, F9 loads; region travel is refused (one campaign world); Return to title asks first,
+## the title is back on the untouched main roster and offers the adventure's Continue card, which resumes it.
 ## Every step prints PASS or FAIL with what it saw. Waits are by the clock (slow frames under load never fail a step).
 ##   godot --headless --path <proj> --script res://tests/test_playthrough.gd
 const DIR := "user://playthrough_test"
@@ -17,7 +21,7 @@ var steps := 0
 var roster: Node
 var saves: Node
 var inv: Node
-var ads: Node
+var camp: Node
 var player: CharacterBody3D
 var sk: Node
 var g: Node
@@ -104,47 +108,14 @@ func _top() -> String:
 	return str(st.call("top_name")) if st and bool(st.call("is_open")) else ""
 
 
-func _nearest_node(kind_or_skill: String, by_skill: bool) -> Node3D:
-	var best: Node3D = null
-	for n: Node in get_nodes_in_group(&"gather_node"):
-		var v := str(n.get("skill")) if by_skill else str(n.get("kind"))
-		if v != kind_or_skill or int(n.get("level_needed")) > 1 or bool(n.get("is_depleted")):
-			continue
-		if best == null or (n as Node3D).global_position.distance_to(player.global_position) < best.global_position.distance_to(player.global_position):
-			best = n as Node3D
-	return best
-
-
-func _stand_by(n: Node3D, dist: float = 1.2) -> void:
-	var god := player.get_node("god_mode")
-	if not bool(god.get("flying")):
-		god.call("set_flying", true)
-	var r := float(n.get("radius")) if n.get("radius") != null else 0.5
-	player.global_position = n.global_position + Vector3(1, 0, 0.3).normalized() * (r + dist)
-	player.look_at(Vector3(n.global_position.x, player.global_position.y, n.global_position.z), Vector3.UP)
-	await _frames(3)
-
-
-## Gathers once from the nearest node of a skill: target, act, wait for the item.
-func _gather(skill: String, item: String, label: String, near: Node3D = null) -> void:
-	var n := near if near else _nearest_node(skill, true)
-	if n == null:
-		_check(false, label, "no %s node" % skill)
-		return
-	await _stand_by(n)
-	var c0 := _count(item)
-	sk.call("set_target", n)
-	g.set("force_roll", 0.0)
-	sk.call("act")
-	var ok: bool = await _until(func() -> bool: return _count(item) > c0, 12.0)
-	_check(ok, label, "%s +%d (%s)" % [item, _count(item) - c0, str(n.get("kind"))])
-	sk.call("stop_acting")
-
-
 func _wait_scene(path_end: String, limit_s: float) -> bool:
 	return await _until(func() -> bool:
 		return current_scene != null and is_instance_valid(current_scene) and current_scene.scene_file_path.ends_with(path_end) \
 			and not bool(root.get_node("Loader").get("showing")) and not bool(load("res://scripts/travel/anima_travel.gd").call("is_busy")), limit_s)
+
+
+func _flat(a: Vector3, b: Vector3) -> float:
+	return Vector2(a.x - b.x, a.z - b.z).length()
 
 
 func _run() -> void:
@@ -152,7 +123,7 @@ func _run() -> void:
 	roster = root.get_node("CharacterRoster")
 	saves = root.get_node("SaveManager")
 	inv = root.get_node("Inventory")
-	ads = root.get_node("AdventureSkills")
+	camp = root.get_node_or_null("Campaign")
 	var reg := root.get_node("SettingsRegistry")
 	var gd := ProjectSettings.globalize_path(DIR)
 	OS.execute("rm", ["-rf", gd])
@@ -167,22 +138,25 @@ func _run() -> void:
 	reg.call("set_value", "auto_loot_walk", false)
 	reg.call("set_value", "adventure_xp_mult", "10")
 	root.get_node("SaveMirror").set("folder_override", gd + "/mirror/")   # never the real mirror folder
+	_check(camp != null, "the Campaign autoload exists")
+	if camp == null:
+		return _end()
+	camp.set("profiles_dir", DIR + "/profiles/")   # never the real adventure profiles
 
-	# --- 1) the start screen, a fresh install --------------------------------------------------------------------------
+	# --- 1) the start screen, a fresh install, then Start a new character -> the adventure at home ----------------------
 	var ss := (load(START) as PackedScene).instantiate() as Control
 	ss.set_meta(&"no_skip", true)
 	root.add_child(ss)
 	current_scene = ss
 	await _frames(4)
-	_check(int(roster.call("count")) == 0 and ss.get("continue_button") == null and (ss.get("main_buttons") as Dictionary).has("new"),
-		"fresh install: the start screen shows, no Continue, a 'Start a new character' button", "%d characters" % int(roster.call("count")))
+	_check(int(roster.call("count")) == 0 and ss.get("continue_button") == null and (ss.get("adventure_buttons") as Dictionary).is_empty()
+		and (ss.get("main_buttons") as Dictionary).has("new"),
+		"fresh install: the start screen shows, no Continue, no adventure, a 'Start a new character' button", "%d characters" % int(roster.call("count")))
 	((ss.get("main_buttons") as Dictionary)["new"] as Button).emit_signal("pressed")
 	await _frames(3)
-	if str(ss.get("page")) != "new" and ss.get("new_card_button") != null:
-		(ss.get("new_card_button") as Button).emit_signal("pressed")
-		await _frames(3)
 	var ne := ss.get("name_edit") as LineEdit
-	_check(str(ss.get("page")) == "new" and ne != null, "the create page opens with a name box", str(ss.get("page")))
+	_check(str(ss.get("page")) == "new" and ne != null and str(ss.get("new_mode")) == "adventure",
+		"the create page opens with a name box, in adventure mode", "%s / %s" % [str(ss.get("page")), str(ss.get("new_mode"))])
 	var chooser: Node = ss.call("open_chooser")
 	await _frames(3)
 	var offered: Array = (chooser.get("controller").get("records") as Dictionary).keys() if chooser else []
@@ -193,38 +167,40 @@ func _run() -> void:
 	await _frames(3)
 	ne = ss.get("name_edit") as LineEdit   # choosing a body rebuilds the create page (a new name box)
 	ne.text = "Play Tester"
-	var why := str(ss.call("create_character"))
-	_check(why == "" and int(roster.call("count")) == 1, "a character is created on the start screen", why)
-	ss.call("play_selected")
+	var why := str(ss.call("create_character"))   # Create: a new adventure profile, then the Loader into the hub
+	var prof := str(camp.get("profile"))
+	_check(why == "" and bool(camp.call("is_active")) and prof != "" and int(roster.call("count")) == 1
+		and str(roster.get("path")).begins_with(str(camp.call("profile_dir", prof))),
+		"Create makes the character in a new adventure profile (its own roster)", "%s profile '%s', roster %s" % [why, prof, str(roster.get("path"))])
 	var in_hub: bool = await _wait_scene("hub_main.tscn", 240.0)
-	_check(in_hub, "Play goes through the Loader into the hub", current_scene.scene_file_path if current_scene else "none")
+	_check(in_hub, "the adventure begins through the Loader in the hub", current_scene.scene_file_path if current_scene else "none")
 	if not in_hub:
 		return _end()
 	await _secs(2.0)
 	_hub_bits()
 	_check(player != null and sk != null and g != null, "the hub has the player, its skills and the gathering")
+	var home := current_scene.find_child("Homestead", false, false) as Node3D
+	var st: Dictionary = camp.get("state")
+	_check(home != null and player != null and _flat(player.global_position, home.global_position) < 3.0
+		and str(st.get("active_beat", "")) == "OPEN01",
+		"the adventure starts at the family homestead (OPEN01)", "player %s, home %s, beat %s" % [
+			str(player.global_position) if player else "none", str(home.global_position) if home else "none", str(st.get("active_beat", ""))])
 	var ctl: Node = player.get_node("avatar_controller")
 	var uid := str(roster.get("active_uid"))
+	_check(uid != "" and uid == str(camp.call("character_uid")), "the adventure plays its own character", uid)
 
-	# --- 2) every playable body (K) ---------------------------------------------------------------------------------------
-	var playable: Array = ctl.get("playable")
-	var worn: Array[String] = []
-	for _i in playable.size():
-		var before := str(ctl.get("current_id"))
-		var k := await _key("switch_character")
-		await _until(func() -> bool: return str(ctl.get("current_id")) != before, 5.0)
-		await _frames(10)
-		var av: Node3D = ctl.get("avatar")
-		player.set("auto_dir", Vector3(0, 0, 1))
-		var p0 := player.global_position
-		await _secs(0.6)
-		player.set("auto_dir", Vector3.ZERO)
-		var moved := player.global_position.distance_to(p0)
-		var cur := str(ctl.get("current_id"))
-		worn.append(cur)
-		_check(cur != before and av != null and is_instance_valid(av) and moved > 0.3, "%s plays as %s (built, walks)" % [k, cur], "moved %.2f m" % moved)
-	_check(playable.all(func(id: Variant) -> bool: return worn.has(str(id))) and (ctl.get("hidden_test") as Array).size() > 0,
-		"K cycles every playable body and no test body", "%s; hidden %s" % [str(worn), str(ctl.get("hidden_test"))])
+	# --- 2) the adventure keeps its body (K) and walks -------------------------------------------------------------------
+	var before := str(ctl.get("current_id"))
+	var k := await _key("switch_character")
+	await _secs(0.5)
+	player.set("auto_dir", Vector3(0, 0, 1))
+	var p0 := player.global_position
+	await _secs(0.6)
+	player.set("auto_dir", Vector3.ZERO)
+	var moved := player.global_position.distance_to(p0)
+	var av0: Node3D = ctl.get("avatar")
+	_check(str(ctl.get("current_id")) == before and av0 != null and is_instance_valid(av0) and moved > 0.3,
+		"%s keeps the adventure's body (%s), and it walks" % [k, before], "moved %.2f m" % moved)
 
 	# --- 3) every screen by its key ---------------------------------------------------------------------------------------
 	var map: Node = current_scene.find_child("WorldMap", true, false)
@@ -241,7 +217,7 @@ func _run() -> void:
 		["menu", func() -> bool: return _top() == "pause", "the pause menu"],
 	]
 	for s: Array in screens:
-		var k := await _key(str(s[0]))
+		var ks := await _key(str(s[0]))
 		var opened: bool = await _until(s[1], 3.0)
 		var closer := str(s[0]) if str(s[0]) in ["skill_book", "help", "settings_panel", "character_screen"] else "menu"
 		await _key(closer)
@@ -252,9 +228,8 @@ func _run() -> void:
 			await _key("menu")
 			await _frames(4)
 		var closed: bool = await _until(func() -> bool: return not bool((s[1] as Callable).call()) and _top() == "", 3.0)
-		_check(opened and closed and bool(player.get("controls_enabled")), "%s opens and closes %s" % [k, s[2]], "open %s, closed %s, top '%s'" % [opened, closed, _top()])
+		_check(opened and closed and bool(player.get("controls_enabled")), "%s opens and closes %s" % [ks, s[2]], "open %s, closed %s, top '%s'" % [opened, closed, _top()])
 	if map:
-		var km := "M"
 		var ev := InputEventKey.new()
 		ev.keycode = KEY_M
 		ev.physical_keycode = KEY_M
@@ -270,7 +245,15 @@ func _run() -> void:
 			Input.flush_buffered_events()
 			await process_frame
 		var mc: bool = await _until(func() -> bool: return not bool(map.call("is_open")), 3.0)
-		_check(mo and mc, "%s opens and closes the map" % km)
+		_check(mo and mc, "M opens and closes the map")
+		# the adventure has no map teleport (it would skip the opening): a fast-travel pick leaves the player where they are
+		var places: Array = map.get("places")
+		var here0 := player.global_position
+		if not places.is_empty():
+			map.call("_travel", places.size() - 1)
+		await _secs(1.2)
+		_check(not places.is_empty() and _flat(player.global_position, here0) < 1.0, "the map does not teleport during the adventure",
+			"%.1f m moved" % _flat(player.global_position, here0))
 	else:
 		_check(false, "M opens and closes the map", "no map in the hub")
 	# Save / Load and Controls from the pause menu
@@ -311,71 +294,57 @@ func _run() -> void:
 	_check(seen.size() == 3 and seen[0] != seen[1] and seen[1] != seen[2] and seen.all(func(s: String) -> bool: return s != "") and worst < 0.08 * maxf(1.0, h / 1.9),
 		"three weapons equipped, each one in the right hand", "%s, farthest %.3f m from the hand bone" % [str(seen), worst])
 
-	# --- 5) gathering: chop, fish at the river bank (fast travel), mine, forage ---------------------------------------
-	await _gather("woodcutting", "logs", "chops a tree: a log")
-	var places: Array = map.get("places") if map else []
-	var ri := -1
-	for i in places.size():
-		if str((places[i] as Dictionary).get("id", "")) == "river":
-			ri = i
-	if ri >= 0:
-		player.get_node("god_mode").call("set_flying", false)
-		map.call("_travel", ri)
-		await _secs(1.2)
-		var rp := Vector2(float(places[ri]["x"]), float(places[ri]["z"]))
-		var there := Vector2(player.global_position.x, player.global_position.z).distance_to(rp)
-		_check(there < 3.0, "fast travel lands at the river bank", "%.1f m from it" % there)
-		var spot := _nearest_node("river", false)
-		if spot == null:
-			spot = _nearest_node("fishing", true)
-		if spot:
-			await _stand_by(spot, 1.5)
-			sk.call("set_target", spot)
-			var f0 := _count("fish")
-			sk.call("act")
-			var waiting: bool = await _until(func() -> bool: return str(g.get("state")) == "waiting", 8.0)
-			g.set("bite_left", 0.01)
-			var bite: bool = await _until(func() -> bool: return str(g.get("state")) == "bite", 4.0)
-			var e := InputEventAction.new()
-			e.action = "use"
-			e.pressed = true
-			player.call("_unhandled_input", e)
-			var fished: bool = await _until(func() -> bool: return _count("fish") > f0, 3.0)
-			sk.call("stop_acting")
-			_check(waiting and bite and fished, "fishes at the river: casts, a bite, E lands a fish", "spot %.0f m from the bank, fish +%d" % [Vector2(spot.global_position.x, spot.global_position.z).distance_to(rp), _count("fish") - f0])
-		else:
-			_check(false, "fishes at the river", "no fishing spot")
-	else:
-		_check(false, "fast travel to the river bank", "no river place on the map")
-	await _gather("mining", _mining_item(), "mines a rock")
-	await _gather("foraging", _foraging_item(), "forages a plant")
+	# --- 5) gathering at home: the homestead's starter tree and ore seam, holding Use with the loaned tools ----------
+	var res: Node = home.get("starter_resources") if home else null
+	var rnodes: Array = res.get("nodes") if res else []
+	_check(res != null and rnodes.size() >= 4, "the homestead gathering is there (starter trees and ore near home)", "%d nodes" % rnodes.size())
+	if res:
+		var none_yet := true
+		for n: Dictionary in rnodes:
+			none_yet = none_yet and _count(str(n["item"])) == 0
+		_check((res.get("owned_tools") as Dictionary).is_empty() and none_yet, "a new adventure starts with no tools and no materials")
+		# PROVISIONAL: the axe and pick an opening beat loans (B1 grants them through the Campaign); given here directly
+		inv.call("add", "TOOL_01_AXE", 1)
+		inv.call("add", "TOOL_01_PICK", 1)
+		await _frames(3)
+		await _gather_home(res, "SK08", "chops a starter tree at home by holding Use (the loaned axe)")
+		await _gather_home(res, "SK03", "mines a starter ore seam at home by holding Use (the loaned pick)")
 
-	# --- 6) the training dummy: target, melee, bolt, shot ------------------------------------------------------------
-	var dummy: Node3D = null
-	for t: Node in get_nodes_in_group(&"combat_target"):
-		if str(t.get("section_name")) == "dummy":
-			dummy = t as Node3D
-			break
+	# --- 6) the training dummy: target, the class auto-attack, and the legacy bolt and shot deal nothing ----------------
+	# In an adventure the class combat authority (B5, scripts/campaign/combat_authority.gd) is the only source of
+	# damage: F (player_combat.light) runs the class's level-1 technique as one campaign event, and the legacy V / X
+	# projectiles deal nothing. Outside an adventure the legacy melee, bolt and shot are checked as before.
+	var in_adv := bool(camp.call("is_active"))
+	var ads_n := root.get_node_or_null(^"AdventureSkills")
+	var au: Node = ads_n.call("combat") as Node if ads_n and ads_n.has_method("combat") else null
+	var dummy: Node3D = _training_dummy(current_scene)
+	await _frames(2)
 	if dummy:
-		var god := player.get_node("god_mode")
-		god.call("set_flying", true)
 		var away := _clear_dir(dummy)   # the side away from the other targets: nothing between the player and the dummy
 		player.global_position = dummy.global_position + away * 2.2 + Vector3.UP * 0.5
-		await _frames(2)
-		god.call("set_flying", false)
+		player.velocity = Vector3.ZERO
 		await _secs(1.0)
 		player.look_at(Vector3(dummy.global_position.x, player.global_position.y, dummy.global_position.z), Vector3.UP)
 		sk.call("set_target", dummy)
 		var targeted: bool = sk.get("target") == dummy
 		var comb := player.get_node("combat")
-		var h0 := int(comb.get("hits_landed"))
-		comb.call("light")
-		var melee: bool = await _until(func() -> bool: return int(comb.get("hits_landed")) > h0, 3.0)
-		_check(targeted and melee, "targets the training dummy and hits it in melee", "hits %d" % (int(comb.get("hits_landed")) - h0))
-		god.call("set_flying", true)
+		if in_adv:
+			var class_hit := [0]
+			if au:
+				au.connect("ability_hit", func(t: Node, _h: Dictionary) -> void:
+					if t == dummy:
+						class_hit[0] += 1)
+			comb.call("light")
+			var struck: bool = await _until(func() -> bool: return int(class_hit[0]) > 0, 3.0)
+			_check(targeted and au != null and struck, "targets the training dummy and hits it with the class auto-attack (one CombatAuthority event)",
+				"authority %s, class %s, hits %d" % [au != null, str(au.call("class_id")) if au else "?", int(class_hit[0])])
+		else:
+			var h0 := int(comb.get("hits_landed"))
+			comb.call("light")
+			var melee: bool = await _until(func() -> bool: return int(comb.get("hits_landed")) > h0, 3.0)
+			_check(targeted and melee, "targets the training dummy and hits it in melee", "hits %d" % (int(comb.get("hits_landed")) - h0))
 		player.global_position = dummy.global_position + away * 14.0 + Vector3.UP * 0.5
-		await _frames(2)
-		god.call("set_flying", false)
+		player.velocity = Vector3.ZERO
 		await _secs(1.0)
 		player.look_at(Vector3(dummy.global_position.x, player.global_position.y, dummy.global_position.z), Vector3.UP)
 		sk.call("set_target", dummy)
@@ -388,65 +357,49 @@ func _run() -> void:
 					hit[0] = pr.get("hit_target") == dummy
 					hit[1] = w)
 			var landed: bool = await _until(func() -> bool: return bool(hit[0]), 4.0)
-			_check(ok and landed, "the %s hits the dummy" % ("magic bolt" if ab == "tide_bolt" else "ranged shot"), "fired %s, hit %s" % [ok, hit[1]])
+			var what := "magic bolt" if ab == "tide_bolt" else "ranged shot"
+			if in_adv:
+				_check(not (ok and landed), "the legacy %s does not land on the dummy in an adventure (class abilities only)" % what, "fired %s, hit %s" % [ok, hit[1]])
+			else:
+				_check(ok and landed, "the %s hits the dummy" % what, "fired %s, hit %s" % [ok, hit[1]])
 			await _secs(0.4)
 	else:
 		_check(false, "the training dummy", "none in the hub")
 
-	# --- 7) god mode: the boss chest, then a drop by target and click --------------------------------------------------
-	player.get_node("god_mode").call("set_flying", true)
+	# --- 7) no god mode in the adventure (G does nothing) ---------------------------------------------------------------
+	var god := player.get_node("god_mode")
+	for down: bool in [true, false]:
+		var kg := InputEventKey.new()
+		kg.keycode = KEY_G
+		kg.physical_keycode = KEY_G
+		kg.pressed = down
+		Input.parse_input_event(kg)
+		Input.flush_buffered_events()
+		await process_frame
+	god.call("set_flying", true)
 	await _frames(3)
-	var tools := current_scene.find_child("GodTools", true, false)
-	var chest: Node3D = tools.call("drop_chest") if tools else null
-	if chest:
-		await _frames(3)
-		player.global_position = chest.global_position + Vector3(1.2, 0, 0)
-		await _frames(2)
-		var pk0 := get_nodes_in_group(&"bag_pickup").size()
-		sk.call("set_target", chest)
-		sk.call("act")
-		var opened: bool = await _until(func() -> bool: return bool(chest.get("opened")) and get_nodes_in_group(&"bag_pickup").size() > pk0, 3.0)
-		_check(opened, "god mode: a boss chest drops and opens, scattering drops", str(chest.get("rolled")))
-		var drop: Node3D = null
-		for d: Node in get_nodes_in_group(&"bag_pickup"):
-			drop = d as Node3D
-		if drop:
-			var id := str(drop.get("item_id"))
-			var n0 := _count(id)
-			var dref: WeakRef = weakref(drop)   # the drop frees itself when picked up
-			player.global_position = drop.global_position + Vector3(1.0, 0.0, 0.0)
-			player.look_at(Vector3(drop.global_position.x, player.global_position.y, drop.global_position.z), Vector3.UP)
-			await _frames(3)
-			var cam: Camera3D = player.call("active_camera")
-			var at := cam.unproject_position(drop.global_position + Vector3.UP * 0.2)
-			for b: MouseButton in [MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_LEFT]:
-				for down: bool in [true, false]:
-					var mb := InputEventMouseButton.new()
-					mb.button_index = b
-					mb.pressed = down
-					mb.position = at
-					player.call("_unhandled_input", mb)
-				await _frames(2)
-			var picked: bool = await _until(func() -> bool: return dref.get_ref() == null and _count(id) > n0, 3.0)
-			_check(picked, "a drop is picked up by right-click target and left-click", "%s +%d" % [id, _count(id) - n0])
-		else:
-			_check(false, "a drop to pick up", "none")
-	else:
-		_check(false, "god mode's boss chest", "no GodTools button")
-	player.get_node("god_mode").call("set_flying", false)
-	await _secs(1.0)
+	_check(not bool(god.get("flying")), "no god mode during the adventure (G and set_flying refused)")
+	if bool(god.get("flying")):
+		god.call("set_flying", false)
+	# back home before saving: the save holds the homestead spot
+	if home:
+		player.global_position = home.global_position + Vector3(0.0, 0.6, 0.0)
+		player.velocity = Vector3.ZERO
+	await _secs(1.5)
 
-	# --- 8) F5 saves, F9 loads ---------------------------------------------------------------------------------------------
+	# --- 8) F5 saves into the profile, F9 loads ------------------------------------------------------------------------
 	await _until(func() -> bool: return player.is_on_floor(), 5.0)
+	var quick := str(saves.get("save_dir")) + "quick.json"
+	var in_profile := quick.begins_with(str(camp.call("profile_dir", prof)))
 	var k5 := await _key("quicksave")
-	var saved: bool = await _until(func() -> bool: return FileAccess.file_exists(DIR + "/saves/quick.json"), 5.0)
+	var saved: bool = await _until(func() -> bool: return FileAccess.file_exists(quick), 5.0)
 	var here := player.global_position
 	if saved:   # the spot the save itself holds (the player may still settle by a hair between frames)
-		var js: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIR + "/saves/quick.json"))
+		var js: Variant = JSON.parse_string(FileAccess.get_file_as_string(quick))
 		if js is Dictionary and (js as Dictionary).get("player") is Dictionary:
 			var pa: Array = js["player"]["position"]
 			here = Vector3(float(pa[0]), float(pa[1]), float(pa[2]))
-	_check(saved, "%s quicksaves" % k5, str(saves.call("slot_info", "quick").get("location", "")) if saved else "no quick.json")
+	_check(saved and in_profile and not FileAccess.file_exists(DIR + "/saves/quick.json"), "%s quicksaves into the adventure profile" % k5, quick if saved else "no " + quick)
 	player.global_position = here + Vector3(6, 2, 6)
 	var loaded := [false]
 	saves.connect("loaded", func(_s: String, ok: bool, _i: String) -> void: loaded[0] = ok, CONNECT_ONE_SHOT)
@@ -455,62 +408,34 @@ func _run() -> void:
 	await _wait_scene("hub_main.tscn", 60.0)
 	await _secs(1.0)
 	_hub_bits()
-	_check(l_ok and player != null and Vector2(player.global_position.x, player.global_position.z).distance_to(Vector2(here.x, here.z)) < 1.5,
-		"%s quickloads back to the saved spot" % k9, "saved at %s, now %s" % [str(here), str(player.global_position) if player else "no player"])
+	_check(l_ok and player != null and _flat(player.global_position, here) < 1.5 and bool(camp.call("is_active")) and str(camp.get("profile")) == prof,
+		"%s quickloads back to the saved spot, still in the adventure" % k9, "saved at %s, now %s" % [str(here), str(player.global_position) if player else "no player"])
 
-	# --- 9) Sefarrun and back through the loading screen ------------------------------------------------------------------
-	var shown := [0]
-	var ld := root.get_node("Loader")
-	var count_shown := func() -> void: shown[0] += 1
-	if ld.has_signal("screen_shown"):
-		ld.connect("screen_shown", count_shown)
-	var watch := [false]
-	var poll_show := func() -> bool:
-		watch[0] = watch[0] or bool(ld.get("showing"))
-		return false
+	# --- 9) one campaign world: region travel is refused during the adventure ---------------------------------------------
 	var trav: Script = load("res://scripts/travel/anima_travel.gd")
-	for leg: Array in [["nile", "Sefarrun"], ["hub", "the hub"]]:
-		watch[0] = false
-		var went := bool(trav.call("go", self, str(leg[0])))
+	var went := bool(trav.call("go", self, "nile"))
+	await _secs(1.0)
+	if went:   # not refused: follow the trip and come home so the rest of the run still means something
 		var t0 := Time.get_ticks_msec()
 		while bool(trav.call("is_busy")) and Time.get_ticks_msec() - t0 < 240000:
-			poll_show.call()
 			await process_frame
+		_check(false, "travel to Sefarrun is refused during the adventure (one campaign world)", "went to %s" % str(trav.call("current_region", self)))
+		trav.call("go", self, "hub")
+		await _wait_scene("hub_main.tscn", 240.0)
 		await _secs(1.0)
-		var reg_now := str(trav.call("current_region", self))
-		_hub_bits()
-		_check(went and watch[0] and reg_now == str(leg[0]) and player != null, "travels to %s through the loading screen" % leg[1], "region %s, screen seen %s" % [reg_now, watch[0]])
-
-	# --- 10) the void hall: walk in and out ----------------------------------------------------------------------------------
-	await _secs(1.5)
-	var door: Node3D = null
-	for d: Node in get_nodes_in_group(&"void_door"):
-		door = d as Node3D
-	if door:
-		var front := door.global_transform.basis.z
-		player.global_position = door.global_position + front * 3.0 + Vector3.UP * 0.4
-		await _secs(1.0)
-		player.global_position = door.global_position + front * 0.1 + Vector3.UP * 0.1
-		await _until(func() -> bool: return bool(trav.call("is_busy")), 5.0)
-		var in_hall: bool = await _until(func() -> bool:
-			return not bool(trav.call("is_busy")) and current_scene and current_scene.get_script() and str(current_scene.get_script().resource_path).ends_with("void_room.gd"), 240.0)
-		_check(in_hall, "walks into the void hall through its glass door", str(current_scene.name) if current_scene else "none")
-		if in_hall:
-			await _secs(2.5)   # the hall's door arms itself after a moment
-			_hub_bits()
-			var back: Node3D = (current_scene.get("doors") as Array)[0]
-			player.global_position = back.global_position + back.global_transform.basis.z * 0.1 + Vector3.UP * 0.1
-			await _until(func() -> bool: return bool(trav.call("is_busy")), 5.0)
-			var out: bool = await _wait_scene("hub_main.tscn", 240.0)
-			_check(out, "walks out of the void hall back to the hub", current_scene.scene_file_path if current_scene else "none")
 	else:
-		_check(false, "the void hall door", "none in the hub")
-
-	# --- 11) Return to title, then Continue -------------------------------------------------------------------------------
-	await _secs(1.5)
+		_check(str(trav.call("current_region", self)) == "hub", "travel to Sefarrun is refused during the adventure (one campaign world)")
 	_hub_bits()
+	_check(get_nodes_in_group(&"void_door").is_empty(), "no void hall door in the hub (removed with the garage, A1)",
+		"%d doors" % get_nodes_in_group(&"void_door").size())
+
+	# --- 10) Return to title, then the adventure's Continue card ----------------------------------------------------------
+	await _secs(1.0)
 	await _key("menu")
-	await _until(func() -> bool: return _top() == "pause", 3.0)
+	var pause_open: bool = await _until(func() -> bool: return _top() == "pause", 2.0)
+	if not pause_open:   # with a target still picked (the dummy), the first Esc drops the target, as in play; the second pauses
+		await _key("menu")
+		await _until(func() -> bool: return _top() == "pause", 3.0)
 	var pm: Node = null
 	if _stack().has_method("top"):
 		pm = _stack().call("top")
@@ -518,21 +443,53 @@ func _run() -> void:
 		pm = current_scene.find_child("*Pause*", true, false)
 	var dlg: Variant = pm.call("ask_title") if pm and pm.has_method("ask_title") else null
 	_check(dlg != null and _top() != "", "Return to title asks first", str(dlg))
+	if pm == null or not pm.has_method("go_to_title"):
+		return _end()
 	saves.call("autosave", "title")
 	pm.call("go_to_title")
 	var at_title: bool = await _wait_scene("start_screen.tscn", 120.0)
 	_check(at_title, "Return to title goes to the start screen through the Loader", current_scene.scene_file_path if current_scene else "none")
 	if at_title:
 		await _frames(4)
-		var cb := current_scene.get("continue_button") as Button
-		_check(cb != null, "the start screen now offers Continue (with a save)")
-		if cb:
-			cb.emit_signal("pressed")
+		_check(not bool(camp.call("is_active")) and int(roster.call("count")) == 0 and current_scene.get("continue_button") == null,
+			"the title is back on the main roster, untouched (no characters, no legacy Continue)", "active %s, %d characters" % [bool(camp.call("is_active")), int(roster.call("count"))])
+		var cards: Dictionary = current_scene.get("adventure_buttons")
+		_check(cards.has(prof), "the start screen now offers Continue adventure for the profile", str(cards.keys()))
+		if cards.has(prof):
+			(cards[prof] as Button).emit_signal("pressed")
 			var back_in: bool = await _wait_scene("hub_main.tscn", 240.0)
 			await _secs(1.0)
 			_hub_bits()
-			_check(back_in and player != null and str(roster.get("active_uid")) == uid, "Continue starts that save as that character", str(roster.get("active_uid")))
+			_check(back_in and player != null and bool(camp.call("is_active")) and str(camp.get("profile")) == prof and str(roster.get("active_uid")) == uid,
+				"Continue adventure resumes that profile as that character", "%s / %s" % [str(camp.get("profile")), str(roster.get("active_uid"))])
 	_end()
+
+
+## Holds Use beside the first live homestead node of a general skill (SK08 woodcutting, SK03 mining) until its canon
+## material lands in the bag, the way a player does it: stand within reach, face it, hold the key.
+func _gather_home(res: Node, skill: String, label: String) -> void:
+	var node: Dictionary = {}
+	for n: Dictionary in res.get("nodes"):
+		if str((n["contract"] as Dictionary)["gathering_skill"]) == skill and not (res.get("depleted") as Dictionary).has(n["id"]):
+			node = n
+			break
+	if node.is_empty():
+		_check(false, label, "no %s node" % skill)
+		return
+	var root3: Node3D = node["root"]
+	var item := str(node["item"])
+	var c0 := _count(item)
+	player.global_position = root3.global_position + Vector3(1.1, 0.3, 0.0)
+	player.velocity = Vector3.ZERO
+	await _secs(0.6)
+	player.look_at(Vector3(root3.global_position.x, player.global_position.y, root3.global_position.z), Vector3.UP)
+	await _frames(2)
+	Input.action_press("use")
+	var ok: bool = await _until(func() -> bool: return _count(item) > c0, 16.0)
+	Input.action_release("use")
+	await _frames(3)
+	_check(ok, label, "%s +%d, %.2f m from the node, block '%s', '%s'" % [item, _count(item) - c0,
+		_flat(player.global_position, root3.global_position), str(res.get("last_block")), str(res.get("message"))])
 
 
 func _clear_dir(t: Node3D) -> Vector3:
@@ -549,18 +506,28 @@ func _clear_dir(t: Node3D) -> Vector3:
 	return d.normalized() if d.length() > 0.1 else Vector3(0, 0, 1)
 
 
-func _mining_item() -> String:
-	var n := _nearest_node("mining", true)
-	return str(n.get("item")) if n and n.get("item") != null else "copper_ore"
-
-
-func _foraging_item() -> String:
-	var n := _nearest_node("foraging", true)
-	return str(n.get("item")) if n and n.get("item") != null else "herb"
-
-
 func _end() -> void:
+	if camp and bool(camp.call("is_active")):
+		camp.call("leave_profile")
 	OS.execute("rm", ["-rf", ProjectSettings.globalize_path(DIR)])
 	print("PLAY %d steps, %d failed" % [steps, fails])
 	print("PLAY RESULT %s" % ("PASS" if fails == 0 else "FAIL"))
 	quit(0 if fails == 0 else 1)
+
+
+## build-1-40 A1 (2026-10-19): the Sparring Grounds left the hub with the garage, so the combat checks stand their
+## own training dummy (the same script and data the grounds used) on the old garage pad: open, flat ground at y 0
+## with the clearing behind it (+Z), so nothing stands between the player and the dummy.
+func _training_dummy(host: Node) -> Node3D:
+	for t: Node in get_nodes_in_group(&"combat_target"):
+		if str(t.get("section_name")) == "dummy":
+			return t as Node3D
+	var n := Node3D.new()
+	n.set_script(load("res://scripts/sparring/training_dummy.gd"))
+	n.name = "test_training_dummy"
+	n.set("section_name", "dummy")
+	n.set("home", Vector3(0.0, 0.0, 2.0))
+	host.add_child(n)
+	n.global_position = Vector3(0.0, 0.0, 2.0)
+	n.rotation.y = 0.0   # faces +Z, toward the clearing
+	return n

@@ -100,14 +100,13 @@ func _run() -> void:
 		"bare and missing records get safe defaults", "%s / %s" % [bare.get("status"), none.get("model")])
 	_check(bool(ctl.call("has_model", "f01")) and not bool(ctl.call("has_model", "f02")), "has_model sees the real model and the missing one")
 	# --- the grid ---
-	var st := hub.find_child("station_card", true, false)
-	var use := st.get_node_or_null("character_picker_use") if st else null
-	_check(use != null and use.is_in_group(&"usable"), "card station is usable")
+	var use := _card_station(hub, ctl)   # A1: the garage's card station is gone (see _card_station)
+	_check(use != null and use.is_in_group(&"usable"), "card station use (mounted by the test) is usable")
 	if use:
 		use.call("use")
 	await _frames(4)
 	var picker := root.get_node_or_null("character_picker")
-	_check(picker != null and not bool(player.get("controls_enabled")), "E at the station opens the grid and stops the player")
+	_check(picker != null and not bool(player.get("controls_enabled")), "E at the card station use opens the grid and stops the player")
 	if picker == null:
 		_finish()
 		return
@@ -205,3 +204,13 @@ func _finish() -> void:
 	print("PICKER failures: %d" % fails)
 	print("PICKER RESULT %s" % ("PASS" if fails == 0 else "FAIL"))
 	quit(0 if fails == 0 else 1)
+
+
+## build-1-40 A1 (2026-10-19): the garage and its card station are gone. The station's use script (card_station.gd)
+## still opens the body chooser, so the test mounts one on its own in the hub.
+func _card_station(where: Node, controller: Node) -> Node3D:
+	var u: Node3D = load("res://scripts/avatar/card_station.gd").new()
+	u.name = "character_picker_use"
+	u.set("controller", controller)
+	where.add_child(u)
+	return u

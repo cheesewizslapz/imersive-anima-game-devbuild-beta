@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-155723",
+ "tier": "smoke",
+ "jobs": [
+  "landings"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "landings",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 50.5,
+   "tail": [
+    "LANDING CANDIDATE demon_home x 2845.0 z -3276.2  342.0 m away, slope 5.0 deg, ground 1264.17 -> drift 0.00 m, dy 0.00 m, on floor true",
+    "LANDING CANDIDATE demon_home x 2794.6 z -3153.3  234.0 m away, slope 7.5 deg, ground 1264.19 -> drift 0.00 m, dy 0.00 m, on floor true",
+    "LANDING CANDIDATE demon_home x 2862.5 z -3283.1  360.0 m away, slope 5.0 deg, ground 1264.09 -> drift 0.00 m, dy 0.00 m, on floor true",
+    "LANDING CANDIDATE demon_home x 2834.1 z -3270.6  330.0 m away, slope 6.7 deg, ground 1264.76 -> drift 0.00 m, dy 0.00 m, on floor true",
+    "LANDING PASS  no script errors or warnings from this test  []",
+    "LANDING 23/25 checks passed; RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-155723\\landings.log"
+  }
+ ],
+ "known_errors": {}
+}
