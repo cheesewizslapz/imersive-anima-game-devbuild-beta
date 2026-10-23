@@ -1,0 +1,46 @@
+{
+  "format": "anima.item_markers",
+  "format_version": "0.1.0",
+  "status": "PROVISIONAL, UNTESTED (build-1-40 C5, 2026-10-20): positions read from the GLB vertices with Python; no hold-validator run (the validator lives in the visual pilot, not in this game)",
+  "axis_rule": {"id": "oq20-provisional-1", "origin": "Grip_Main", "up": "+Y up the haft", "edge": "+Z toward the edge"},
+  "units": "m",
+  "notes": [
+    "Tyler's exports are LEGACY frame: origin at the butt of the haft, +Y up the haft, edges on +X (hatchet, pick spikes, battle-axe wings, dagger edges). No marker empties are in the files.",
+    "mesh_correction maps a source point to the rule frame: rule = R_y(yaw_deg) * (source - grip) * scale.",
+    "The equip wrappers WL_BattleAxe.tscn / WL_ChainBlades.tscn apply the weapon corrections. The gathering belt keeps the pilot's legacy tool frame (edge +X, grip at origin, scale 0.7): data/campaign/catalog/woodland_set.json 'belt'."
+  ],
+  "items": [
+    {"item_id": "eq_wl_battle_axe", "kind": "weapon", "form": "FORM_GREATBLADE", "hold_class": "two_hand", "hand": "both",
+      "asset": {"path": "res://assets/art/woodland_set/Anima_WoodlandBattleAxe_v7.glb", "frame": "legacy", "mesh_correction": {"yaw_deg": 90, "grip_source_m": [0.0, 0.22, 0.0], "scale": 1.0}},
+      "dimensions": {"length_m": {"value": 1.634, "source": "derived"}, "grip_from_butt_m": {"value": 0.296, "source": "assumed"}},
+      "markers": [
+        {"name": "Grip_Main", "role": "grip", "position_m": [0, 0, 0], "source": "assumed"},
+        {"name": "Grip_Off", "role": "grip", "position_m": [0, 0.38, 0], "source": "assumed"},
+        {"name": "Edge", "role": "contact", "position_m": [0, 1.03, 0.41], "direction": [0, 0, 1], "source": "derived"},
+        {"name": "Head_Top", "role": "anchor", "position_m": [0, 1.337, 0], "source": "derived"},
+        {"name": "Butt", "role": "anchor", "position_m": [0, -0.296, 0], "source": "derived"}
+      ]},
+    {"item_id": "eq_wl_chain_blades", "kind": "weapon", "form": "FORM_TWIN_BLADES", "hold_class": "dagger_chain", "hand": "main",
+      "asset": {"path": "res://assets/art/woodland_set/Anima_WoodlandRogueChainBlades_v9.glb", "frame": "legacy", "mesh_correction": {"yaw_deg": 90, "grip_source_m": [0.0, 0.08, 0.0], "scale": 1.0}},
+      "dimensions": {"length_m": {"value": 0.925, "source": "derived"}},
+      "markers": [
+        {"name": "Grip_Main", "role": "grip", "position_m": [0, 0, 0], "source": "assumed"},
+        {"name": "Tip", "role": "contact", "position_m": [0, 0.796, 0], "source": "derived"},
+        {"name": "Butt", "role": "anchor", "position_m": [0, -1.503, 0], "source": "derived", "note": "the second dagger hangs on the chain below the hand"}
+      ]},
+    {"item_id": "tool_wl_axe", "kind": "tool", "form": "AXE", "hold_class": "one_hand_tool", "hand": "main",
+      "asset": {"path": "res://assets/art/woodland_set/Anima_WoodlandGatherAxe_v7.glb", "frame": "legacy", "mesh_correction": {"yaw_deg": 0, "grip_source_m": [0.008, 0.12, 0.0], "scale": 0.7}},
+      "dimensions": {"length_m": {"value": 0.692, "source": "derived", "note": "0.99 m in the source, shown at 0.7"}},
+      "markers": [
+        {"name": "Grip_Main", "role": "grip", "position_m": [0, 0, 0], "source": "assumed"},
+        {"name": "Edge", "role": "contact", "position_m": [0.204, 0.434, 0.0], "direction": [1, 0, 0], "source": "derived", "note": "legacy belt frame: edge toward +X"}
+      ]},
+    {"item_id": "tool_wl_pick", "kind": "tool", "form": "PICK", "hold_class": "one_hand_tool", "hand": "main",
+      "asset": {"path": "res://assets/art/woodland_set/Anima_WoodlandPickaxe_v7.glb", "frame": "legacy", "mesh_correction": {"yaw_deg": 0, "grip_source_m": [0.008, 0.12, 0.004], "scale": 0.7}},
+      "dimensions": {"length_m": {"value": 0.76, "source": "derived", "note": "1.08 m in the source, shown at 0.7"}},
+      "markers": [
+        {"name": "Grip_Main", "role": "grip", "position_m": [0, 0, 0], "source": "assumed"},
+        {"name": "Tip", "role": "contact", "position_m": [0.257, 0.428, -0.003], "direction": [1, 0, 0], "source": "derived", "note": "legacy belt frame: point toward +X"}
+      ]}
+  ]
+}

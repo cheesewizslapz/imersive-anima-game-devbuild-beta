@@ -1,0 +1,2731 @@
+{
+ "format": "anima.item_markers",
+ "format_version": "0.1.0",
+ "status": "untested",
+ "axis_rule": {
+  "id": "oq20-provisional-1",
+  "origin": "Grip_Main",
+  "up_axis": "+Y",
+  "edge_axis": "+Z",
+  "status": "PROVISIONAL (OQ 20)"
+ },
+ "units": {
+  "length": "m",
+  "angle": "deg"
+ },
+ "notes": [
+  "Written by the art track generator gen_tools.py from the Blender marker empties (positions converted to the glTF/Godot frame).",
+  "Kits carry an off-hand part as a child mesh node named Off_<Family> with a Grip_Off marker; per the socket spec the off hand is an IK/validator target, not parented.",
+  "Not schema-validated against docs/specs/data/weapon-socket-format.schema.json yet; dimensions/display_scale/validator blocks are omitted."
+ ],
+ "items": [
+  {
+   "item_id": "TOOL_01_PICK",
+   "kind": "tool",
+   "form": "pick",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_01_PICK.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.53,
+      0.24
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_Start",
+     "position_m": [
+      0,
+      0.6,
+      0.144
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_End",
+     "position_m": [
+      0,
+      0.53,
+      0.24
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Head_Top",
+     "position_m": [
+      0,
+      0.72,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.18,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_01_AXE",
+   "kind": "tool",
+   "form": "axe",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_01_AXE.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Edge",
+     "position_m": [
+      0,
+      0.53,
+      0.2
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_Start",
+     "position_m": [
+      0,
+      0.53,
+      0.12
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_End",
+     "position_m": [
+      0,
+      0.53,
+      0.21
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Head_Top",
+     "position_m": [
+      0,
+      0.66,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.16,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_01_FISHING_ROD",
+   "kind": "tool",
+   "form": "fishing_rod",
+   "hold_class": "two_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_01_FISHING_ROD.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0.0,
+      1.75,
+      -0.03
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Reel_Handle",
+     "position_m": [
+      0.04,
+      0.055,
+      0.065
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Head_Top",
+     "position_m": [
+      0.0,
+      1.75,
+      -0.03
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.32,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_01_FIELD_KNIFE",
+   "kind": "tool",
+   "form": "field_knife",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_01_FIELD_KNIFE.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Edge_Mid",
+     "position_m": [
+      0,
+      0.16,
+      0.03
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.25,
+      0.0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.07,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_01_FORAGE_SHEARS",
+   "kind": "tool",
+   "form": "forage_shears",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_01_FORAGE_SHEARS.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Cut_Point",
+     "position_m": [
+      0,
+      0.09,
+      0.004
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.18,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.08,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_01_SURVEY_BRUSH",
+   "kind": "tool",
+   "form": "survey_brush",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_01_SURVEY_BRUSH.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Bristle_Tip",
+     "position_m": [
+      0,
+      0.205,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.08,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_01_TENDING_GAUGE",
+   "kind": "tool",
+   "form": "tending_gauge",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_01_TENDING_GAUGE.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.08,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Face_Centre",
+     "position_m": [
+      0,
+      0,
+      0.024
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_01_FARMING_TROWEL",
+   "kind": "tool",
+   "form": "farming_trowel",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_01_FARMING_TROWEL.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.26,
+      0.04
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.07,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_01_FIRE_KIT",
+   "kind": "tool",
+   "form": "fire_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_01_FIRE_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Spark_Point",
+     "position_m": [
+      0,
+      0.185,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.05,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_FireKit",
+    "offset_m_godot": [
+     0.09,
+     -0.06,
+     -0.02
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.09,
+       -0.06,
+       -0.02
+      ]
+     },
+     {
+      "name": "Edge_Off",
+      "position_m": [
+       0.09,
+       -0.06,
+       0.015
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_01_COOKING_KIT",
+   "kind": "tool",
+   "form": "cooking_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_01_COOKING_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Pan_Centre",
+     "position_m": [
+      0,
+      0.19,
+      0.006
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.06,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_CookingKit",
+    "offset_m_godot": [
+     0.16,
+     0.0,
+     -0.0
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.16,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "name": "Tip_Off",
+      "position_m": [
+       0.16,
+       0.16,
+       0.03
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_01_LAPIDARY_KIT",
+   "kind": "tool",
+   "form": "lapidary_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_01_LAPIDARY_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Lens",
+     "position_m": [
+      0,
+      0.035,
+      0.006
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_LapidaryKit",
+    "offset_m_godot": [
+     0.07,
+     0.0,
+     0
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.07,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "name": "Tip_Off",
+      "position_m": [
+       0.07,
+       0.045,
+       -0.0
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_01_INSCRIPTION_KIT",
+   "kind": "tool",
+   "form": "inscription_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_01_INSCRIPTION_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Nib",
+     "position_m": [
+      0,
+      0.095,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.11,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_InscriptionKit",
+    "offset_m_godot": [
+     0.08,
+     -0.05,
+     0
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.08,
+       -0.05,
+       -0.0
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_02_PICK",
+   "kind": "tool",
+   "form": "pick",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_02_PICK.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.53,
+      0.26
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_Start",
+     "position_m": [
+      0,
+      0.6,
+      0.156
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_End",
+     "position_m": [
+      0,
+      0.53,
+      0.26
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Head_Top",
+     "position_m": [
+      0,
+      0.72,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.18,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_02_AXE",
+   "kind": "tool",
+   "form": "axe",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_02_AXE.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Edge",
+     "position_m": [
+      0,
+      0.53,
+      0.2
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_Start",
+     "position_m": [
+      0,
+      0.53,
+      0.12
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_End",
+     "position_m": [
+      0,
+      0.53,
+      0.21
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Head_Top",
+     "position_m": [
+      0,
+      0.66,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.16,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_02_FISHING_ROD",
+   "kind": "tool",
+   "form": "fishing_rod",
+   "hold_class": "two_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_02_FISHING_ROD.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0.0,
+      1.75,
+      -0.03
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Reel_Handle",
+     "position_m": [
+      0.04,
+      0.055,
+      0.065
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Head_Top",
+     "position_m": [
+      0.0,
+      1.75,
+      -0.03
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.32,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_02_FIELD_KNIFE",
+   "kind": "tool",
+   "form": "field_knife",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_02_FIELD_KNIFE.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Edge_Mid",
+     "position_m": [
+      0,
+      0.16,
+      0.03
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.25,
+      0.0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.07,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_02_FORAGE_SHEARS",
+   "kind": "tool",
+   "form": "forage_shears",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_02_FORAGE_SHEARS.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Cut_Point",
+     "position_m": [
+      0,
+      0.09,
+      0.004
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.18,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.08,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_02_SURVEY_BRUSH",
+   "kind": "tool",
+   "form": "survey_brush",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_02_SURVEY_BRUSH.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Bristle_Tip",
+     "position_m": [
+      0,
+      0.205,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.08,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_02_TENDING_GAUGE",
+   "kind": "tool",
+   "form": "tending_gauge",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_02_TENDING_GAUGE.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.08,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Face_Centre",
+     "position_m": [
+      0,
+      0,
+      0.024
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_02_FARMING_TROWEL",
+   "kind": "tool",
+   "form": "farming_trowel",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_02_FARMING_TROWEL.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.26,
+      0.04
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.07,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_02_FIRE_KIT",
+   "kind": "tool",
+   "form": "fire_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_02_FIRE_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Spark_Point",
+     "position_m": [
+      0,
+      0.185,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.05,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_FireKit",
+    "offset_m_godot": [
+     0.09,
+     -0.06,
+     -0.02
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.09,
+       -0.06,
+       -0.02
+      ]
+     },
+     {
+      "name": "Edge_Off",
+      "position_m": [
+       0.09,
+       -0.06,
+       0.015
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_02_COOKING_KIT",
+   "kind": "tool",
+   "form": "cooking_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_02_COOKING_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Pan_Centre",
+     "position_m": [
+      0,
+      0.19,
+      0.006
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.06,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_CookingKit",
+    "offset_m_godot": [
+     0.16,
+     0.0,
+     -0.0
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.16,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "name": "Tip_Off",
+      "position_m": [
+       0.16,
+       0.16,
+       0.03
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_02_LAPIDARY_KIT",
+   "kind": "tool",
+   "form": "lapidary_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_02_LAPIDARY_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Lens",
+     "position_m": [
+      0,
+      0.035,
+      0.006
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_LapidaryKit",
+    "offset_m_godot": [
+     0.07,
+     0.0,
+     0
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.07,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "name": "Tip_Off",
+      "position_m": [
+       0.07,
+       0.045,
+       -0.0
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_02_INSCRIPTION_KIT",
+   "kind": "tool",
+   "form": "inscription_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_02_INSCRIPTION_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Nib",
+     "position_m": [
+      0,
+      0.095,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.11,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_InscriptionKit",
+    "offset_m_godot": [
+     0.08,
+     -0.05,
+     0
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.08,
+       -0.05,
+       -0.0
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_03_PICK",
+   "kind": "tool",
+   "form": "pick",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_03_PICK.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.53,
+      0.25
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_Start",
+     "position_m": [
+      0,
+      0.6,
+      0.15
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_End",
+     "position_m": [
+      0,
+      0.53,
+      0.25
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Head_Top",
+     "position_m": [
+      0,
+      0.72,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.18,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_03_AXE",
+   "kind": "tool",
+   "form": "axe",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_03_AXE.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Edge",
+     "position_m": [
+      0,
+      0.53,
+      0.2
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_Start",
+     "position_m": [
+      0,
+      0.53,
+      0.12
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_End",
+     "position_m": [
+      0,
+      0.53,
+      0.21
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Head_Top",
+     "position_m": [
+      0,
+      0.66,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.16,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_03_FISHING_ROD",
+   "kind": "tool",
+   "form": "fishing_rod",
+   "hold_class": "two_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_03_FISHING_ROD.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0.0,
+      1.75,
+      -0.03
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Reel_Handle",
+     "position_m": [
+      0.04,
+      0.055,
+      0.065
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Head_Top",
+     "position_m": [
+      0.0,
+      1.75,
+      -0.03
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.32,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_03_FIELD_KNIFE",
+   "kind": "tool",
+   "form": "field_knife",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_03_FIELD_KNIFE.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Edge_Mid",
+     "position_m": [
+      0,
+      0.16,
+      0.03
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.25,
+      0.0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.07,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_03_FORAGE_SHEARS",
+   "kind": "tool",
+   "form": "forage_shears",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_03_FORAGE_SHEARS.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Cut_Point",
+     "position_m": [
+      0,
+      0.09,
+      0.004
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.18,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.08,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_03_SURVEY_BRUSH",
+   "kind": "tool",
+   "form": "survey_brush",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_03_SURVEY_BRUSH.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Bristle_Tip",
+     "position_m": [
+      0,
+      0.205,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.08,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_03_TENDING_GAUGE",
+   "kind": "tool",
+   "form": "tending_gauge",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_03_TENDING_GAUGE.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.08,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Face_Centre",
+     "position_m": [
+      0,
+      0,
+      0.024
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_03_FARMING_TROWEL",
+   "kind": "tool",
+   "form": "farming_trowel",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_03_FARMING_TROWEL.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.26,
+      0.04
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.07,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_03_FIRE_KIT",
+   "kind": "tool",
+   "form": "fire_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_03_FIRE_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Spark_Point",
+     "position_m": [
+      0,
+      0.185,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.05,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_FireKit",
+    "offset_m_godot": [
+     0.09,
+     -0.06,
+     -0.02
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.09,
+       -0.06,
+       -0.02
+      ]
+     },
+     {
+      "name": "Edge_Off",
+      "position_m": [
+       0.09,
+       -0.06,
+       0.015
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_03_COOKING_KIT",
+   "kind": "tool",
+   "form": "cooking_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_03_COOKING_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Pan_Centre",
+     "position_m": [
+      0,
+      0.19,
+      0.006
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.06,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_CookingKit",
+    "offset_m_godot": [
+     0.16,
+     0.0,
+     -0.0
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.16,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "name": "Tip_Off",
+      "position_m": [
+       0.16,
+       0.16,
+       0.03
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_03_LAPIDARY_KIT",
+   "kind": "tool",
+   "form": "lapidary_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_03_LAPIDARY_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Lens",
+     "position_m": [
+      0,
+      0.035,
+      0.006
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_LapidaryKit",
+    "offset_m_godot": [
+     0.07,
+     0.0,
+     0
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.07,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "name": "Tip_Off",
+      "position_m": [
+       0.07,
+       0.045,
+       -0.0
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_03_INSCRIPTION_KIT",
+   "kind": "tool",
+   "form": "inscription_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_03_INSCRIPTION_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Nib",
+     "position_m": [
+      0,
+      0.095,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.11,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_InscriptionKit",
+    "offset_m_godot": [
+     0.08,
+     -0.05,
+     0
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.08,
+       -0.05,
+       -0.0
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_04_PICK",
+   "kind": "tool",
+   "form": "pick",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_04_PICK.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.53,
+      0.28
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_Start",
+     "position_m": [
+      0,
+      0.6,
+      0.168
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_End",
+     "position_m": [
+      0,
+      0.53,
+      0.28
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Head_Top",
+     "position_m": [
+      0,
+      0.72,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.18,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_04_AXE",
+   "kind": "tool",
+   "form": "axe",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_04_AXE.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Edge",
+     "position_m": [
+      0,
+      0.53,
+      0.2
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_Start",
+     "position_m": [
+      0,
+      0.53,
+      0.12
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Trail_End",
+     "position_m": [
+      0,
+      0.53,
+      0.21
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Head_Top",
+     "position_m": [
+      0,
+      0.66,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.16,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_04_FISHING_ROD",
+   "kind": "tool",
+   "form": "fishing_rod",
+   "hold_class": "two_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_04_FISHING_ROD.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0.0,
+      1.75,
+      -0.03
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Reel_Handle",
+     "position_m": [
+      0.04,
+      0.055,
+      0.065
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Head_Top",
+     "position_m": [
+      0.0,
+      1.75,
+      -0.03
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.32,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_04_FIELD_KNIFE",
+   "kind": "tool",
+   "form": "field_knife",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_04_FIELD_KNIFE.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Edge_Mid",
+     "position_m": [
+      0,
+      0.16,
+      0.03
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.25,
+      0.0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.07,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_04_FORAGE_SHEARS",
+   "kind": "tool",
+   "form": "forage_shears",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_04_FORAGE_SHEARS.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Cut_Point",
+     "position_m": [
+      0,
+      0.09,
+      0.004
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.18,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.08,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_04_SURVEY_BRUSH",
+   "kind": "tool",
+   "form": "survey_brush",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_04_SURVEY_BRUSH.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Bristle_Tip",
+     "position_m": [
+      0,
+      0.205,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.08,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_04_TENDING_GAUGE",
+   "kind": "tool",
+   "form": "tending_gauge",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_04_TENDING_GAUGE.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.08,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Face_Centre",
+     "position_m": [
+      0,
+      0,
+      0.024
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_04_FARMING_TROWEL",
+   "kind": "tool",
+   "form": "farming_trowel",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_04_FARMING_TROWEL.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Tip",
+     "position_m": [
+      0,
+      0.26,
+      0.04
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.07,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": null,
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_04_FIRE_KIT",
+   "kind": "tool",
+   "form": "fire_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_04_FIRE_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Spark_Point",
+     "position_m": [
+      0,
+      0.185,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.05,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_FireKit",
+    "offset_m_godot": [
+     0.09,
+     -0.06,
+     -0.02
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.09,
+       -0.06,
+       -0.02
+      ]
+     },
+     {
+      "name": "Edge_Off",
+      "position_m": [
+       0.09,
+       -0.06,
+       0.015
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_04_COOKING_KIT",
+   "kind": "tool",
+   "form": "cooking_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_04_COOKING_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Pan_Centre",
+     "position_m": [
+      0,
+      0.19,
+      0.006
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.06,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_CookingKit",
+    "offset_m_godot": [
+     0.16,
+     0.0,
+     -0.0
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.16,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "name": "Tip_Off",
+      "position_m": [
+       0.16,
+       0.16,
+       0.03
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_04_LAPIDARY_KIT",
+   "kind": "tool",
+   "form": "lapidary_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_04_LAPIDARY_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Lens",
+     "position_m": [
+      0,
+      0.035,
+      0.006
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_LapidaryKit",
+    "offset_m_godot": [
+     0.07,
+     0.0,
+     0
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.07,
+       0.0,
+       -0.0
+      ]
+     },
+     {
+      "name": "Tip_Off",
+      "position_m": [
+       0.07,
+       0.045,
+       -0.0
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  },
+  {
+   "item_id": "TOOL_04_INSCRIPTION_KIT",
+   "kind": "tool",
+   "form": "inscription_kit",
+   "hold_class": "one_hand",
+   "hand": "main",
+   "asset": {
+    "path": "res://assets/art/tools/PRP_TOOL_04_INSCRIPTION_KIT.gltf",
+    "frame": "rule"
+   },
+   "markers": [
+    {
+     "name": "Nib",
+     "position_m": [
+      0,
+      0.095,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Butt",
+     "position_m": [
+      0,
+      -0.11,
+      0
+     ],
+     "source": "authored"
+    },
+    {
+     "name": "Grip_Main",
+     "position_m": [
+      0,
+      0,
+      0
+     ],
+     "source": "authored"
+    }
+   ],
+   "off_part": {
+    "node_name": "Off_InscriptionKit",
+    "offset_m_godot": [
+     0.08,
+     -0.05,
+     0
+    ],
+    "markers": [
+     {
+      "name": "Grip_Off",
+      "position_m": [
+       0.08,
+       -0.05,
+       -0.0
+      ]
+     }
+    ]
+   },
+   "status": "untested"
+  }
+ ]
+}
