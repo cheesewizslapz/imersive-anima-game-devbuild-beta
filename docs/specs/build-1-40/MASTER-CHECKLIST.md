@@ -30,7 +30,12 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since
 | Art manifest wired (real assets, stand-in fallback) | [B] partial | Ford: 13 art buildings + art inn (cford). woodland_dressing now mounted in hub_main (item art, woodland set, homestead set dressing; switch anima/art/woodland_dressing). Not yet looked at rendered; GPU unmeasured. |
 | Tyler's woodland set (D13 drop, hatchet+pick at Crafting 10, no abilities) | [T] | art_registry (items, recipes at bench/Crafting 10, drop rule, no abilities, roll_campaign hook); cford (real D13 first clear gives a Warrior the battle-axe) |
 | Real-key watchdog | [T] to level 40 | watchdog_real: OPEN01 -> inn morning -> D13 in/out -> MQ03..MQ07 by E (generic tracker-follower), level 40 at Confluence, 0 filler kills |
-| Performance at the homestead / Ford | [ ] | not measured since the build (no GPU here) |
+| Quest reward choices (C/A item choice) claimable in play | [T] | watchdog_real: all 7 main-quest choices taken by E (before 2026-10-23 no player path existed) |
+| Audio: place ambience, music cues, enemy wind-up/impact, boss stings, quest chimes, UI clicks | [T] wiring / not listened | campaign_audio job; studio-original synthesised library (docs/specs/build-1-40/audio-pass-1.md) |
+| VFX: MQ06 depot fires (particles, smoke, embers, crackle, steam puff) | [B] | d3run passes with them; screenshot pending |
+| VFX: boss landing dust, death dust, phase shake | [T] wiring | campaign_audio |
+| World Tree reveal at MQ07_05 | [T] | d4run |
+| Performance at the homestead / Ford | [ ] | not measured since the build (no GPU here); TESTS-TO-RUN for Tyler |
 
 ## Band 1-5: home (R01)
 | Item | Status | Evidence |
@@ -69,7 +74,7 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since
 | Zone: Lantern Depot SET02 | [T] | d2run |
 | MQ04 Beyond the Warning Stones (Ketta, CR002 pack) | [T] real E path | d2run |
 | Sides S02 S10 S12 S13 S14 S17 S19 S21 S79 | [T] real E path | sidewalk |
-| W01 Tervuun (CR021, L30, R01) | [B] | placements + encounter_director; no test |
+| W01 Tervuun (CR021, L30) | [T] real E path | sidewalk (S79_2 kills it) |
 
 ## Band 24-31: MQ05
 | Item | Status | Evidence |
@@ -92,7 +97,7 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since
 | Item | Status | Evidence |
 |---|---|---|
 | MQ07 A Road with Your Name, Confluence arrival | [T] real path | d4run (escorts at stated test speed) |
-| World Tree reveal at MQ07_05 start | [B] | opening_director; not asserted yet |
+| World Tree reveal at MQ07_05 start | [T] | d4run |
 | Level-40 floor at MQ07_06 | [T] | d4run: 110136 -> 116480 (top-up ~6.3k XP); the module's own top-up report does not capture "before" (minor) |
 | Sides S22 S24 S30 | [T] real E path | d4run, sidewalk (S24_2 gained deliver_to; MK_S30_STOP moved onto the reopened road) |
 | QRIDE01 A Road Shared (Varushi loan, Z rides 1.6x) | [T] real E path | d4run (Varushi stand-in object added) |
