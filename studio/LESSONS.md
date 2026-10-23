@@ -63,3 +63,4 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - Run the compile job first after any GDScript edit; a parse error in one hub module crashes every scene test after it. (2026-10-23, build-1-40)
 - A quest-state flag that hides an offer must have a path back to the offer; test every side quest by the real accept path, not only through the runner. (2026-10-23, build-1-40 sidewalk)
 - Sync tools can rewrite file bytes (JSON re-indented) without changing content; hash-checked copies must be compared by bytes after every sync. (2026-10-23, merge of main)
+- Never edit project files while a long test run holds the lock; queue the edit or the run tests a half-changed tree. (2026-10-23, build-1-40)
