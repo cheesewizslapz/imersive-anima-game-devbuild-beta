@@ -133,14 +133,22 @@ func _build_fire(id: String) -> void:
 	n.name = "Fire_" + id
 	add_child(n)
 	n.global_position = at
-	var flame := _mat(Color(1.0, 0.45, 0.1), 3.0)
-	var core := _mat(Color(1.0, 0.85, 0.3), 4.0)
-	var smoke := _mat(Color(0.12, 0.12, 0.12, 0.55), 0.0)
-	_box(n, Vector3(0.0, 0.6, 0.0), Vector3(1.4, 1.2, 1.4), flame, "Flame")
-	_box(n, Vector3(0.0, 1.2, 0.0), Vector3(0.7, 1.4, 0.7), core, "Core")
-	for i: int in 5:
-		var s := 1.6 + i * 0.7
-		_box(n, Vector3(sin(i * 1.3) * 0.6, 3.0 + i * 2.2, cos(i * 1.1) * 0.6), Vector3(s, 1.6, s), smoke, "Smoke%d" % i)
+	# 2026-10-23 VFX pass: particle flames, a leaning smoke column and embers replace the greybox boxes; a crackle loop
+	n.add_child(_particles("Flames", 70, 0.9, Vector3(0.7, 0.2, 0.7), Vector3(0, 2.6, 0), 0.9, Color(1.0, 0.55, 0.15), Color(1.0, 0.2, 0.02, 0.0), true, 0.9))
+	n.add_child(_particles("Core", 30, 0.6, Vector3(0.35, 0.1, 0.35), Vector3(0, 1.8, 0), 0.6, Color(1.0, 0.9, 0.5), Color(1.0, 0.5, 0.1, 0.0), true, 0.5))
+	n.add_child(_particles("Smoke", 40, 6.0, Vector3(0.8, 0.3, 0.8), Vector3(0.5, 1.6, 0.2), 2.6, Color(0.16, 0.15, 0.14, 0.55), Color(0.3, 0.3, 0.3, 0.0), false, 1.6, 2.4))
+	n.add_child(_particles("Embers", 24, 2.5, Vector3(0.6, 0.2, 0.6), Vector3(0, 3.5, 0), 0.08, Color(1.0, 0.7, 0.2), Color(1.0, 0.3, 0.0, 0.0), true, 0.06))
+	var snd := AudioStreamPlayer3D.new()
+	snd.name = "Crackle"
+	snd.bus = &"Effects"
+	snd.max_distance = 35.0
+	snd.unit_size = 5.0
+	var st: AudioStream = load("res://assets/audio/campaign/spot_fire.ogg") as AudioStream if ResourceLoader.exists("res://assets/audio/campaign/spot_fire.ogg") else null
+	if st is AudioStreamOggVorbis:
+		(st as AudioStreamOggVorbis).loop = true
+	snd.stream = st
+	n.add_child(snd)
+	snd.position = Vector3(0, 0.8, 0)
 	var l := OmniLight3D.new()
 	l.name = "FireLight"
 	l.light_color = Color(1.0, 0.55, 0.2)
@@ -161,6 +169,47 @@ func _build_fire(id: String) -> void:
 	lab.position = Vector3(0.0, 3.0, 0.0)
 	n.visible = false
 	fires[id] = {"node": n, "light": l, "lit": true, "pos": at}
+
+
+## One billboarded particle layer (CPU particles: no GPU readback, works headless and on every renderer).
+func _particles(nm: String, amount: int, life: float, box: Vector3, vel: Vector3, size: float, c0: Color, c1: Color,
+		glow: bool, size_end: float = 0.0, spread_v: float = 0.4) -> CPUParticles3D:
+	var p := CPUParticles3D.new()
+	p.name = nm
+	p.amount = amount
+	p.lifetime = life
+	p.randomness = 0.5
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	p.emission_box_extents = box
+	p.direction = vel.normalized()
+	p.spread = 18.0
+	p.initial_velocity_min = vel.length() * (1.0 - spread_v * 0.5)
+	p.initial_velocity_max = vel.length() * (1.0 + spread_v * 0.5)
+	p.gravity = Vector3(0.0, 0.6 if glow else 0.25, 0.0)
+	p.scale_amount_min = size * 0.7
+	p.scale_amount_max = size * 1.2
+	var curve := Curve.new()
+	curve.add_point(Vector2(0.0, 1.0))
+	curve.add_point(Vector2(1.0, (size_end / size) if size_end > 0.0 else 0.2))
+	p.scale_amount_curve = curve
+	var g := Gradient.new()
+	g.set_color(0, c0)
+	g.set_color(1, c1)
+	p.color_ramp = g
+	var q := QuadMesh.new()
+	q.size = Vector2(1.0, 1.0)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.vertex_color_use_as_albedo = true
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	if glow:
+		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	q.material = m
+	p.mesh = q
+	p.visibility_range_end = 220.0
+	return p
 
 
 func _ensure_fires() -> void:
@@ -205,7 +254,13 @@ func _put_out(id: String) -> void:
 	f["lit"] = false
 	var n := f["node"] as Node3D
 	if is_instance_valid(n):
+		# the last breath: a white steam puff where the fire was (dust slam from combat_fx, reused)
+		var fx: Object = (load("res://scripts/combat/combat_fx.gd") as GDScript).new()
+		fx.call("slam", get_tree(), n.global_position, 0.6, 2.5)
 		n.visible = false
+		var c := n.get_node_or_null(^"Crackle") as AudioStreamPlayer3D
+		if c:
+			c.stop()
 	_flash("Fire point out.")
 
 
@@ -215,6 +270,12 @@ func _show_fires(on: bool) -> void:
 		var n := f["node"] as Node3D
 		if is_instance_valid(n):
 			n.visible = on and bool(f["lit"])
+			var c := n.get_node_or_null(^"Crackle") as AudioStreamPlayer3D
+			if c and c.playing != n.visible:
+				if n.visible:
+					c.play()
+				else:
+					c.stop()
 
 
 # --- per frame -----------------------------------------------------------------------------------------------------

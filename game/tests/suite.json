@@ -987,6 +987,22 @@
    "tier": "core",
    "timeout": 3000,
    "status": "active"
+  },
+  {
+   "name": "campaign_audio",
+   "prefix": "CAUDIO",
+   "pass": "CAUDIO RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_campaign_audio.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
   }
  ]
 }

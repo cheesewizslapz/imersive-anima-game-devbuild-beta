@@ -416,6 +416,14 @@ func _mq07() -> void:
 	if not _check(_flag("guild_recommendation_received") and _copper() - cu0 >= 40000, "Ketta... the Guild recommendation is given and paid (MQ07_04)",
 		"+%d copper, cur %s" % [_copper() - cu0, _cur("MQ07")]):
 		return
+	# canon audit 2026-10-20: the World Tree is revealed when MQ07_05 starts (MQ07_04_complete), hidden before
+	await _frames(70)
+	var trees: Array[Node] = root.find_children("world_tree*", "Node3D", true, false)
+	var shown := 0
+	for t: Node in trees:
+		if (t as Node3D).is_visible_in_tree() and not t.has_meta(&"campaign_concealed") or t.has_meta(&"campaign_revealed"):
+			shown += 1
+	_check(not trees.is_empty() and shown == trees.size(), "the World Tree is revealed when MQ07_05 begins (MQ07_04 done)", "%d of %d tree nodes shown" % [shown, trees.size()])
 	furthest = "MQ07_05"
 	var xp_before := _xp()
 	ok = await _escort("MQ07_05", "NPC001", 12000)

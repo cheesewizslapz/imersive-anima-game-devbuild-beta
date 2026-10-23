@@ -129,13 +129,13 @@ func _build_defs() -> void:
 	_def("vol_master", "Master volume", "audio", "slider", 1.0, {"min": 0.0, "max": 1.0, "step": 0.05, "format": "pct",
 		"apply": _apply_volumes})
 	_def("vol_music", "Music", "audio", "slider", 0.8, {"min": 0.0, "max": 1.0, "step": 0.05, "format": "pct",
-		"apply": _apply_volumes, "wired": false, "desc": "The Music bus. No music plays on it yet."})
+		"apply": _apply_volumes, "desc": "Place music, the dungeon drone and boss music (adventure)."})
 	_def("vol_effects", "Sound effects", "audio", "slider", 1.0, {"min": 0.0, "max": 1.0, "step": 0.05, "format": "pct",
-		"apply": _apply_volumes, "wired": false, "desc": "The Effects bus. The game's few sounds still play on Master."})
+		"apply": _apply_volumes, "desc": "Ambience, enemy wind-ups and impacts, boss sounds (adventure)."})
 	_def("vol_voice", "Voices", "audio", "slider", 1.0, {"min": 0.0, "max": 1.0, "step": 0.05, "format": "pct",
 		"apply": _apply_volumes, "wired": false, "desc": "The Voice bus. No voiced lines yet."})
 	_def("vol_ui", "Menu sounds", "audio", "slider", 0.8, {"min": 0.0, "max": 1.0, "step": 0.05, "format": "pct",
-		"apply": _apply_volumes, "wired": false, "desc": "The UI bus. The menus have no sounds yet."})
+		"apply": _apply_volumes, "desc": "Button clicks and quest chimes (adventure)."})
 	# Gameplay
 	_def("mouse_sensitivity", "Mouse sensitivity", "gameplay", "slider", 0.0025, {"min": 0.0005, "max": 0.01, "step": 0.0001,
 		"format": "x1000", "desc": "How far the camera turns per mouse move."})

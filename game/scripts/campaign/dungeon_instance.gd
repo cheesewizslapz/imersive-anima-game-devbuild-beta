@@ -1846,6 +1846,10 @@ class BossPhases extends Node:
 		to.y = float(inst.call("floor_y_world", to.x, to.z))
 		var tw := boss.create_tween()
 		tw.tween_property(boss, "global_position", to, maxf(seconds, 0.15))
+		tw.tween_callback(func() -> void:   # build-1-40 audio pass 1: the landing thud, dust and shake
+			var ca: Node = get_tree().get_first_node_in_group(&"campaign_audio") if is_inside_tree() else null
+			if ca != null and is_instance_valid(boss):
+				ca.call("boss_landed", boss.global_position))
 
 	## The authored end: at ends_at of its health the boss surrenders (never dies) and the director resolves it so.
 	func _on_hit(_hit: Dictionary) -> void:

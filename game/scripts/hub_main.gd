@@ -103,7 +103,8 @@ func _ready() -> void:
 	(load("res://scripts/campaign/region_r02_fire.gd") as GDScript).call("mount", self)   # D3 (Oct 20, UNTESTED): MQ06 depot fire, enforcers, Vharok drive-off
 	(load("res://scripts/campaign/region_r02_vareshan.gd") as GDScript).call("mount_vareshan", self)   # D5: W02 arena (after the depot)
 	(load("res://scripts/campaign/settlement_confluence.gd") as GDScript).call("mount", self)   # D4 (Oct 20, UNTESTED): Confluence SET03 greybox, MQ07 arrival, top-up report
-	(load("res://scripts/campaign/mount_controller.gd") as GDScript).call("mount", self)   # D4 (Oct 20, UNTESTED): QRIDE01 Varushi loan, Z to ride
+	(load("res://scripts/campaign/mount_controller.gd") as GDScript).call("mount", self)
+	(load("res://scripts/campaign/campaign_audio.gd") as GDScript).call("mount", self)   # build-1-40 audio pass 1 (2026-10-23): ambience, music cues, enemy wind-ups and impacts, boss stings, quest chimes, button clicks   # D4 (Oct 20, UNTESTED): QRIDE01 Varushi loan, Z to ride
 	add_child(load("res://scripts/campaign/npc_spawner.gd").new())   # build-1-40 B3/C0 (Oct 20): story NPCs, quest objects and escorts (after the homestead: its floor colliders must exist; idle outside an adventure)
 	(load("res://scripts/campaign/profession_actions.gd") as GDScript).call("mount", self)   # build-1-40 B9/C0: profession field nodes, public and family stations, agility routes
 	(load("res://scripts/campaign/dungeon_instance.gd") as GDScript).call("mount", self)   # build-1-40 B8/C0: the dungeon entrance doors (shown in an adventure) and the running instance
