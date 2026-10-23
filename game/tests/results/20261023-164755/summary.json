@@ -1,0 +1,53 @@
+{
+ "run_id": "20261023-164755",
+ "tier": "smoke",
+ "jobs": [
+  "sidewalk",
+  "d1run"
+ ],
+ "passed": 2,
+ "total": 2,
+ "results": [
+  {
+   "name": "d1run",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 53.4,
+   "tail": [
+    "D1RUN PASS  GRAVE_D01 has a rest point  ",
+    "D1RUN INFO  grave rest focus  true on Use_REST_GRAVE_D01, since combat 10.1 s",
+    "D1RUN PASS  OPEN_GRAVE_REST at GRAVE_D01: E, 8 s of rest, healed to full  started true, hp 268 / 268",
+    "D1RUN FURTHEST S78 complete",
+    "D1RUN PASS  no script errors from scripts/campaign, and no warnings from the quarry module or this test  ",
+    "D1RUN RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-164755/d1run.log"
+  },
+  {
+   "name": "sidewalk",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 107.2,
+   "tail": [
+    "SIDEWALK PASS  S24 Work on Their Own Terms by the real E path  ",
+    "SIDEWALK PASS  S30 The Morning After the Road Opens by the real E path  ",
+    "SIDEWALK INFO  summary  35 of 35 side quests completed by the real E path; 0 stated filler kills",
+    "SIDEWALK FURTHEST ",
+    "SIDEWALK PASS  no script errors from scripts/campaign, and no warnings from the depot module or this test  ",
+    "SIDEWALK RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-164755/sidewalk.log"
+  }
+ ],
+ "known_errors": {}
+}

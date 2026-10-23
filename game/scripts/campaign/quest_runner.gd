@@ -287,7 +287,9 @@ func available_quests() -> Array[String]:
 	var out: Array[String] = []
 	for q: String in quest_order:
 		var s := quest_status(q)
-		if s == "available" or s == "abandoned" or (s == "offered" and str(quests[q]["kind"]) == "main"):
+		# an offered side quest stays on offer until accepted: a talk event with its giver (another quest's step) marks
+		# it offered, and leaving it out here meant the giver never offered it again (soft lock, fixed 2026-10-23)
+		if s == "available" or s == "abandoned" or s == "offered":
 			out.append(q)
 	return out
 

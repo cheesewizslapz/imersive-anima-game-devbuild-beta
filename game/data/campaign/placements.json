@@ -1850,7 +1850,7 @@
      "type": "choose"
     }
    ],
-   "spawn": "pin",
+   "spawn": "use",
    "display_name": "The unusual fish's actual habitat, a later",
    "binding": "",
    "site": "P01",
@@ -1865,7 +1865,7 @@
    "label": "STAND-IN: The unusual fish's actual habitat, a later",
    "accepted": false,
    "provisional": true,
-   "rule": "PROVISIONAL (B3): 70.0 m from P01 at 200 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+   "rule": "PROVISIONAL (B3): 70.0 m from P01 at 200 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry | 2026-10-23: spawn use, so S10_2 (choose at the habitat) has something to press E at"
   },
   {
    "id": "MK_S13_BELL",
@@ -2329,7 +2329,12 @@
    "id": "MK_S76_DEN",
    "kind": "marker",
    "use": "site",
-   "uses": [],
+   "uses": [
+    {
+     "record": "S76_2",
+     "type": "site"
+    }
+   ],
    "spawn": "pin",
    "display_name": "The pack den off the supply path",
    "binding": "",
@@ -2345,7 +2350,7 @@
    "label": "STAND-IN: The pack den off the supply path",
    "accepted": false,
    "provisional": true,
-   "rule": "PROVISIONAL (B3): 75.0 m from SITE_OPEN_TOWN at 200 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+   "rule": "PROVISIONAL (B3): 75.0 m from SITE_OPEN_TOWN at 200 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry | 2026-10-23: tied to S76_2 so the tracker shows where the pack den is"
   },
   {
    "id": "MK_S79_OBSERVATION",
@@ -4321,6 +4326,33 @@
    "accepted": false,
    "provisional": true,
    "rule": "PROVISIONAL (2026-10-23, Claude): QRIDE01_S02 targets MOUNT08 but no world object existed; a stand-in beside Nalo at the public stable"
+  },
+  {
+   "id": "MK_S77_CAMP",
+   "kind": "marker",
+   "use": "site",
+   "uses": [
+    {
+     "record": "S77_2",
+     "type": "site"
+    }
+   ],
+   "spawn": "pin",
+   "display_name": "The theft camp on the quarry road",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 10,
+   "pos": [
+    -560.0,
+    -39.2,
+    1290.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The theft camp on the quarry road",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (2026-10-23, Claude): tracker pin for S77_2 at region_r02_quarry.gd CAMP_HINT (the module starts the camp on dry ground within 48 m)"
   }
  ],
  "escorts": {

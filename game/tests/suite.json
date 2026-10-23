@@ -971,6 +971,22 @@
    "tier": "core",
    "timeout": 3000,
    "status": "active"
+  },
+  {
+   "name": "sidewalk",
+   "prefix": "SIDEWALK",
+   "pass": "SIDEWALK RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_side_walk.gd"
+   ],
+   "tier": "core",
+   "timeout": 3000,
+   "status": "active"
   }
  ]
 }

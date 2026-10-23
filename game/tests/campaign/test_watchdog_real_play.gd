@@ -807,7 +807,9 @@ func _do_record(rid: String) -> void:
 				for n: Node3D in await _answering(str(who)):
 					await _e_at(n, ["deliver"])
 		"goto":
-			var pos: Variant = qr.call("site_position", site)
+			var pos: Variant = qr.call("site_position", str(targets[0])) if not targets.is_empty() else null
+			if not pos is Vector3:
+				pos = qr.call("site_position", site)
 			if pos is Vector3:
 				await _put(pos as Vector3)
 				await _until(func() -> bool: return _rec_done(rid), 300)
