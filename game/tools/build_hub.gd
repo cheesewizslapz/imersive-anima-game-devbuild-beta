@@ -68,8 +68,9 @@ func _main() -> void:
 	_sky()
 	var terr := _terrain()
 	_water(terr)
-	_garage(hub)
-	_navigation()
+	_world_instances(terr)
+	# build-1-40 A1 (2026-10-19, Tyler): the garage (_garage), its navigation mesh (_navigation) and the terrain
+	# hole under it are no longer built. The old builder is in the pre-build-1-40 backup.
 	_outdoor(hub)
 	_flora()
 	_life(life, hub)
@@ -180,14 +181,13 @@ func _ray_down(x: float, z: float, from_y: float = 40.0) -> float:
 
 
 # --------------------------------------------------------------------------------------------- probe world
-## A throw-away copy of the building (for its collision) and the terrain data, used to snap plants.
-func _make_probe_world(hub: Dictionary) -> void:
+## The terrain data, used to snap plants. build-1-40 A1: the garage building (and its mound) is no longer added
+## to the probe world, and no terrain hole is cut under it any more (the shipped data still has the old hole;
+## scripts/hub_main.gd fills it in memory when the game runs).
+func _make_probe_world(_hub: Dictionary) -> void:
 	phys = Node3D.new()
 	phys.name = "ProbeWorld"
 	get_root().add_child(phys)
-	for b: Dictionary in hub["building"]:
-		var ps: PackedScene = load(b["file"])
-		phys.add_child(ps.instantiate())
 	var cam := Camera3D.new()
 	cam.position = Vector3(0, 30, 60)
 	phys.add_child(cam)
@@ -199,28 +199,13 @@ func _make_probe_world(hub: Dictionary) -> void:
 	terrain_probe.set("data_directory", "res://world_data/region_data")
 	print("BUILD terrain probe: regions=", (terrain_probe.call("get_data") as Object).call("get_region_count"),
 		" h(clearing)=", _height(0, 26), " h(river)=", _height(-646, 775))
-	_cut_garage_hole()
 
 
-## The terrain is flat at the garage pad (y = 0): it would cover the pit and fight with the floor. Cut a hole
-## (no ground, no collision) under the whole interior and save the touched regions. Safe to run again.
-func _cut_garage_hole() -> void:
-	var data: Object = terrain_probe.call("get_data")
-	var locs: Dictionary = {}
-	var holes := 0
-	for x in range(-13, 14):
-		for z in range(-12, 13):
-			var p := Vector3(float(x), 0.0, float(z))
-			if not bool(data.call("get_control_hole", p)):
-				data.call("set_control_hole", p, true)
-				holes += 1
-			locs[data.call("get_region_location", p)] = true
-	if holes > 0:
-		for loc: Variant in locs:
-			data.call("set_region_modified", loc, true)
-			data.call("save_region", loc, "res://world_data/region_data", false)
-	stats["terrain_holes_cut"] = holes
-	print("BUILD garage hole: %d new hole vertices in %d regions" % [holes, locs.size()])
+## build-1-40 A1: Water8k and LayoutWorld were added to hub_main.tscn by hand after this builder last ran; they
+## are built here too now, so a re-run no longer drops them (same scenes, same parent, same order).
+func _world_instances(terr: Node3D) -> void:
+	_add(terr, (load("res://assets/generated/water8k_v10/water8k_v10_orc.tscn") as PackedScene).instantiate(), "Water8k")
+	_add(terr, (load("res://scenes/world/layout_world.tscn") as PackedScene).instantiate(), "LayoutWorld")
 
 
 # --------------------------------------------------------------------------------------------- sky
@@ -504,6 +489,9 @@ func _cut_fall_chute(verts: PackedVector3Array, idx: PackedInt32Array, wf: Dicti
 
 
 # --------------------------------------------------------------------------------------------- garage
+# RETIRED (build-1-40 A1, 2026-10-19): _garage, _navigation and their helpers below (_occluders, _station_collision,
+# _prop_collision, _bench) are no longer called; the garage is not part of the world any more. Kept only so the
+# old layout data can still be read; delete with the rest of the garage code when Tyler clears _to_delete/.
 func _garage(hub: Dictionary) -> void:
 	var g := _group(scene_root, "Garage")
 	var bld := _group(g, "Building")
@@ -844,23 +832,10 @@ func _quad(st: SurfaceTool, a: Vector3, b: Vector3, cc: Vector3, d: Vector3, out
 
 
 # --------------------------------------------------------------------------------------------- outdoor
-func _outdoor(hub: Dictionary) -> void:
+func _outdoor(_hub: Dictionary) -> void:
 	var g := _group(scene_root, "Outdoor")
-	for s: Dictionary in hub["stations"]:
-		if String(s["file"]).ends_with("gazebo_holotable.glb"):
-			var pos := _v3(s["pos"])
-			pos.y = _height(pos.x, pos.z)
-			var inst := _instance(g, s["file"], pos, float(s["rot_y"]), "gazebo_holotable")
-			_station_collision(inst, s["file"])
-	var lights := _group(g, "NightLights")
-	for l: Dictionary in hub["lights"]:
-		if l["group"] != "night_lights":
-			continue
-		var o := _omni(l)
-		o.distance_fade_begin = 120.0
-		_add(lights, o, String(l["what"]).replace(" ", "_"))
-	var gl := lights.get_child_count()
-	stats["night_lights"] = gl
+	# build-1-40 A1 (2026-10-19): the gazebo (holotable) and the night lights (garage facade, door ring, gazebo
+	# lanterns and braziers) are no longer built; hub_layout.json keeps their data.
 	var gp := MultiMeshInstance3D.new()
 	gp.set_script(load("res://scripts/grass_patch.gd"))
 	gp.material_override = _grass_material()
@@ -1283,76 +1258,14 @@ func _wrapped(file: String, moving: PackedStringArray, still: PackedStringArray,
 	return load(path) as PackedScene
 
 
-func _life(life: Dictionary, hub: Dictionary) -> void:
+func _life(life: Dictionary, _hub: Dictionary) -> void:
 	var g := _group(scene_root, "Life")
 	var ld := Node.new()
 	ld.set_script(load("res://life/life_director.gd"))
 	ld.set("radius_overrides", {"terminal": 4.5})
 	_add(g, ld, "LifeDirector")
-	# door: coming home
-	var door := Node3D.new()
-	door.position = _v3(hub["markers"]["door_trigger"]["pos"])
-	_add(g, door, "DoorTrigger")
-	var t := ProximityTrigger.new()
-	t.kind = "door"
-	t.radius = 3.0
-	t.door_mode = true
-	t.outside_direction = Vector3(0, 0, 1)
-	t.cooldown = 20.0
-	_add(door, t, "Talk")
-	# pets
-	var pets := _group(g, "Pets")
-	var perch := _group(g, "PetPerches")
-	for pp: Variant in hub["markers"]["pet_perch"]:
-		var m := Marker3D.new()
-		m.position = _v3(pp)
-		m.add_to_group(&"pet_perch", true)
-		_add(perch, m, "perch")
-	for p: Dictionary in life["pets"]:
-		var pet := Node3D.new()
-		pet.set_script(load("res://life/pet.gd"))
-		pet.position = _v3(p["pos"])
-		pet.rotation_degrees.y = float(p["rot_y"])
-		pet.set("kind", "pet")
-		pet.set("follow_player", bool(p["follow"]))
-		pet.set("greet_at_door", bool(p["follow"]))
-		pet.set("home_is_spawn", false)
-		pet.set("home_position", _v3(p["home"]))
-		pet.set("home_radius", float(p["home_radius"]))
-		if not bool(p["follow"]):
-			pet.set("perch_chance", 0.0)
-		var nm := String(p["file"]).get_file().get_basename()
-		_add(pets, pet, nm)
-		_instance(pet, p["file"], Vector3.ZERO, 0.0, "model")
-		_view_range(pet, 70.0, false, p["file"])
-	# cleaner bots and their dirty spots
-	var bots := _group(g, "Bots")
-	var spots := _group(g, "DirtySpots")
-	for s: Variant in life["dirty_spots"]:
-		var m := Marker3D.new()
-		m.position = _v3(s)
-		m.add_to_group(&"dirty_spots", true)
-		_add(spots, m, "spot")
-	for b: Dictionary in life["bots"]:
-		var bot := Node3D.new()
-		bot.set_script(load("res://life/cleaner_bot.gd"))
-		bot.position = _v3(b["pos"])
-		bot.rotation_degrees.y = float(b["rot_y"])
-		bot.set("kind", b["kind"])
-		bot.set("dock_pad", int(b["pad"]))
-		bot.set("work_center_is_spawn", false)
-		bot.set("work_center", Vector3.ZERO)
-		bot.set("work_radius", 11.0)
-		bot.set("avoid_center", Vector3(0, 0, 1))
-		bot.set("avoid_radius", 5.6)
-		_add(bots, bot, String(b["file"]).get_file().get_basename())
-		_instance(bot, b["file"], Vector3.ZERO, 0.0, "body")
-		var ca := Node.new()
-		ca.set_script(load("res://scripts/creature_anim.gd"))
-		ca.set("moving_clips", PackedStringArray(["move"]))
-		ca.set("still_clips", PackedStringArray(["idle"]))
-		_add(bot, ca, "CreatureAnim")
-		_view_range(bot, 70.0, false, b["file"])
+	# build-1-40 A1 (2026-10-19): the garage's own life is no longer built: the door trigger, the pets and their
+	# perches, the cleaner bots and their dirty spots (life_layout.json keeps the data; life/ keeps the scripts).
 	# flyers
 	var flyers := _group(g, "Flyers")
 	var rng := RandomNumberGenerator.new()
@@ -1361,6 +1274,10 @@ func _life(life: Dictionary, hub: Dictionary) -> void:
 		var centre := _v3(f["centre"])
 		var size := _v3(f["size"])
 		for i in int(f["count"]):
+			# the random draws come first so the outdoor flyers and beasts keep their old places
+			var at := centre + Vector3(rng.randf_range(-0.4, 0.4) * size.x, rng.randf_range(-0.4, 0.4) * size.y, rng.randf_range(-0.4, 0.4) * size.z)
+			if _in_old_garage(centre):
+				continue   # build-1-40 A1: the jellies that lived inside the hangar are gone with it
 			var fly := Node3D.new()
 			fly.set_script(load("res://life/flyer.gd"))
 			fly.set("style", 0 if f["style"] == "jelly" else 1)
@@ -1369,7 +1286,7 @@ func _life(life: Dictionary, hub: Dictionary) -> void:
 			fly.set("speed", float(f["speed"]))
 			fly.set("sway_amount", 0.12)
 			fly.set("rng_seed", 100 + i + int(centre.x * 10.0))
-			fly.position = centre + Vector3(rng.randf_range(-0.4, 0.4) * size.x, rng.randf_range(-0.4, 0.4) * size.y, rng.randf_range(-0.4, 0.4) * size.z)
+			fly.position = at
 			_add(flyers, fly, String(f["file"]).get_file().get_basename())
 			_instance(fly, f["file"], Vector3.ZERO, 0.0, "model")
 			var ca := Node.new()
@@ -1459,8 +1376,10 @@ func _life(life: Dictionary, hub: Dictionary) -> void:
 	nl.set("count", 16)
 	_add(g, nl, "NightLife")
 	for s: Dictionary in life["night_spawns"]:
-		var m := Marker3D.new()
 		var p := _v3(s["pos"])
+		if _in_old_garage(p):
+			continue   # build-1-40 A1: the violet cracks and walls inside the garage are gone
+		var m := Marker3D.new()
 		if s.get("snap", false):
 			p.y = _height(p.x, p.z) + 0.02
 			if is_nan(p.y):
@@ -1474,6 +1393,11 @@ func _life(life: Dictionary, hub: Dictionary) -> void:
 			m.basis = Basis(axis, Vector3.UP.angle_to(up))
 		m.add_to_group(&"night_spawn", true)
 		_add(nl, m, "spawn")
+
+
+## build-1-40 A1: inside the removed garage's footprint (the box hub_main.gd used for its interior layer).
+func _in_old_garage(p: Vector3) -> bool:
+	return absf(p.x) < 14.0 and absf(p.z) < 13.0
 
 
 func _view_range(parent: Node, range_end: float, shadows: bool, file: String = "") -> void:
@@ -1604,11 +1528,12 @@ func _wanderer(kind: String, pos: Vector3, radius: float, walk: float, run: floa
 
 
 # --------------------------------------------------------------------------------------------- player
-func _player(hub: Dictionary) -> void:
+func _player(_hub: Dictionary) -> void:
 	var p := CharacterBody3D.new()
 	p.set_script(load("res://scripts/player.gd"))
-	var sp: Dictionary = hub["markers"]["player_spawn"]
-	p.position = _v3(sp["pos"]) + Vector3(0, 0.05, 0)
+	# build-1-40 A1: the default spawn is the clearing centre on Terrain3D (terrain 0 m there), not inside the
+	# removed garage (hub_layout.json markers.player_spawn, kept as data, is no longer used).
+	p.position = CLEARING + Vector3(0, 0.05, 0)
 	p.rotation_degrees.y = 0.0
 	_add(scene_root, p, "Player")
 

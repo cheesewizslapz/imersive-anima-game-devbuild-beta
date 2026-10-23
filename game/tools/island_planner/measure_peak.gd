@@ -16,7 +16,7 @@ func _initialize() -> void:
 			if is_finite(values[i]) and values[i] > peak:
 				peak = values[i]
 				peak_region = name
-				peak_pixel = Vector2i(i % image.get_width(), i / image.get_width())
+				peak_pixel = Vector2i(i % image.get_width(), int(i / float(image.get_width())))
 		count += values.size()
 		region_count += 1
 	var report := {"highest_y": peak, "region": peak_region, "pixel": [peak_pixel.x, peak_pixel.y], "sample_count": count, "regions": region_count}

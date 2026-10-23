@@ -36,7 +36,7 @@ func _ready() -> void:
 		mi.mesh = load(OUT + nm + ".res")
 		mi.layers = 16; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		root.add_child(mi); mi.owner = root
-		n += 1; tris += ni / 3
+		n += 1; tris += int(ni / 3.0)
 	var ps := PackedScene.new(); ps.pack(root)
 	var err := ResourceSaver.save(ps, OUT + "water8k.tscn")
 	var rep := FileAccess.open("C:/LocalStudio/GameEngine/_terrain_work/v8/water_build_report.txt", FileAccess.WRITE)

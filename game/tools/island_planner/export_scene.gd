@@ -40,11 +40,11 @@ func run() -> void:
 	var islands := []
 	var parent := tree.get_node("Islands") as Node3D
 	var heads := {"ISLAND_28": "West tarn", "ISLAND_29": "Central tarn", "ISLAND_30": "East snowmelt"}
-	for id in flora:
+	for id: Variant in flora:
 		var origin: Array = flora[id].origin
 		var center := parent.to_global(Vector3(origin[0], origin[2], -origin[1]))
 		var boulders := []
-		for rock in collision[id]:
+		for rock: Variant in collision[id]:
 			var offset: Array = rock.center
 			var p := parent.to_global(Vector3(origin[0] + offset[0], origin[2] + offset[2], -origin[1] - offset[1]))
 			boulders.append({"dx": snappedf(p.x - center.x, 0.1), "dz": snappedf(p.z - center.z, 0.1), "radius": rock.radius})
