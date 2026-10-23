@@ -37,7 +37,7 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since
 |---|---|---|
 | Zone: family homestead, woodland, gathering | [T] | homestead, gathering_rules, watchdog_start |
 | MQ01 A Fire of Your Own (6 stages, OPEN01-09) | [T] real keys | opening, watchdog_real |
-| S25 The Camp Above the Mist (NPC001) | [T] scripted | cford fast-forward |
+| S25 The Camp Above the Mist (NPC001; opens after Bartle is met) | [T] real E path | sidewalk |
 | Family NPCs (ROLE_PARENT_A/B, BROTHER, SISTER) | [T] | opening |
 | MQ01 reward: C item choice, 12000 copper, 774 XP | [T] | opening (exact canon XP/copper) |
 
@@ -45,8 +45,8 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since
 | Item | Status | Evidence |
 |---|---|---|
 | MQ02 The Road Without Lanterns (Bartle, the clash) | [T] real keys | opening, watchdog_real |
-| S26 The Locked Cupboard (NPC323) | [T] scripted | cford |
-| S76 Marks on the Pasture Road (NPC004) | [T] scripted | cford |
+| S26 The Locked Cupboard (NPC323) | [T] real E path | sidewalk |
+| S76 Marks on the Pasture Road (NPC004) | [T] real E path | sidewalk (den pin added) |
 | Old Crown Ford arrival + Dena's inn | [T] | opening, cford (art inn since 2026-10-23) |
 
 ## Band 10-17: Old Crown Ford (R01, SET01)
@@ -55,7 +55,7 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since
 | Zone: SET01 blocks, streets, flora, art buildings | [T] | cford |
 | MQ03 A Place at the Table | [T] scripted | cford, opening |
 | D13 Rootshelter Grotto, boss CR001 Ruvashi | [T] | cford, watchdog_real (door in/out) |
-| Sides S01 S03 S05 S06 S07 S09 S11 S15 S16 S28 S29 S77 | [T] scripted | cford |
+| Sides S01 S03 S05 S06 S07 S09 S11 S15 S16 S28 S29 S77 | [T] real E path | sidewalk (fixed: offered sides could never be accepted; S77 camp pin added) |
 | Level 17 by quest sums | [T] | cford |
 | Tyler woodland battle-axe + chain blades (D13 first clear by class, 15% after) | [T] | cford, art_registry |
 | Woodland hatchet + pickaxe (Crafting 10) | [T] data/rules | art_registry (recipe book, locked below 10); crafting it in play not walked |
@@ -65,10 +65,10 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since
 |---|---|---|
 | Zone: R02 quarry, S77 camp | [T] | d1run |
 | D01 Lantern Quarry, boss CR003 Khorvask | [T] | d1run |
-| S27 S78 | [T] | d1run |
+| S27 S78 | [T] real E path | d1run, sidewalk |
 | Zone: Lantern Depot SET02 | [T] | d2run |
 | MQ04 Beyond the Warning Stones (Ketta, CR002 pack) | [T] real E path | d2run |
-| Sides S02 S10 S12 S13 S14 S17 S19 S21 S79 | data only | d2run fast-forwards them; world walk untested |
+| Sides S02 S10 S12 S13 S14 S17 S19 S21 S79 | [T] real E path | sidewalk |
 | W01 Tervuun (CR021, L30, R01) | [B] | placements + encounter_director; no test |
 
 ## Band 24-31: MQ05
@@ -84,7 +84,7 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since
 | MQ06 The Last Lantern: contract, team, enforcers (surrender), fires, Vharok drive-off, Ketta | [T] real E path | d3run (fixed: last fire stayed lit; OP_OBJ14 had no world object) |
 | D03 Underford Cistern, boss Cistern Lieutenant (stand-in) | [T] | d3run: rooms 1-3, first clear once |
 | S80 A Debt Beneath the Ford | [T] real path | d3run (fixed: two-item hand-over counted only one) |
-| Sides S04 S08 S18 S20 S23 | data only | d3run completes them through the runner; 5 of their objects had no placement (added 2026-10-23) |
+| Sides S04 S08 S18 S20 S23 | [T] real E path | sidewalk (5 of their objects had no placement; added 2026-10-23) |
 | CR005 Vharok drive-off at 30% | [T] | d3run: level 40, outcome retreated |
 | Level 38 by the band end | [T] | d3run: quests reach 37, ~22 ordinary kills close it |
 
@@ -94,7 +94,7 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since
 | MQ07 A Road with Your Name, Confluence arrival | [T] real path | d4run (escorts at stated test speed) |
 | World Tree reveal at MQ07_05 start | [B] | opening_director; not asserted yet |
 | Level-40 floor at MQ07_06 | [T] | d4run: 110136 -> 116480 (top-up ~6.3k XP); the module's own top-up report does not capture "before" (minor) |
-| Sides S22 S24 S30 | [T] real E path | d4run (S24_2 gained deliver_to; MK_S30_STOP moved onto the reopened road) |
+| Sides S22 S24 S30 | [T] real E path | d4run, sidewalk (S24_2 gained deliver_to; MK_S30_STOP moved onto the reopened road) |
 | QRIDE01 A Road Shared (Varushi loan, Z rides 1.6x) | [T] real E path | d4run (Varushi stand-in object added) |
 | Basic Riding licence + first Varushi purchase | [T] | d4run: 120000 + 180000 copper, once each; savings at 38 were 41 gold, so affordable (answers OQ 2) |
 | W02 Vareshan (CR022) | [T] | d5run |

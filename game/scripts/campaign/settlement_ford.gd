@@ -1188,6 +1188,16 @@ func _retire_greybox_inn() -> bool:
 		return false
 	inn["greybox_colliders_disabled"] = _retire_greybox(dena)
 	inn["greybox_hidden"] = true
+	# the art storey is 2.46 m (canon finished floor +3 m): the bed's use spot moves down onto the art upper floor
+	if inn.has("bed_floor_y"):
+		var spot0: Vector3 = (ford.get("spots") as Dictionary).get("OPEN_INN_BED", Vector3.ZERO)
+		var drop: float = float(inn["bed_floor_y"]) - spot0.y
+		var bu := (ford.get("uses") as Dictionary).get("OPEN_INN_BED") as Node3D
+		if bu != null and absf(drop) < 2.0:
+			bu.global_position.y += drop
+			var sp: Vector3 = (ford.get("spots") as Dictionary)["OPEN_INN_BED"]
+			(ford.get("spots") as Dictionary)["OPEN_INN_BED"] = Vector3(sp.x, float(inn["bed_floor_y"]), sp.z)
+			inn["bed_spot_moved_m"] = drop
 	return true
 
 

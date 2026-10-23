@@ -60,3 +60,6 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - Read the decision log before proposing work, not only the status page. (2026-10-19, open-questions memo)
 - Before working in a shared master folder, list files changed since the last seal; another session may be mid-change under the same checkpoint number. (2026-10-19, pilot hip/torso)
 - Ship engine changes from the cloud as anchor-checked patch scripts with dry runs, not edited copies of PC-owned files that sync would overwrite. (2026-10-19, pilot perf patch 1)
+- Run the compile job first after any GDScript edit; a parse error in one hub module crashes every scene test after it. (2026-10-23, build-1-40)
+- A quest-state flag that hides an offer must have a path back to the offer; test every side quest by the real accept path, not only through the runner. (2026-10-23, build-1-40 sidewalk)
+- Sync tools can rewrite file bytes (JSON re-indented) without changing content; hash-checked copies must be compared by bytes after every sync. (2026-10-23, merge of main)

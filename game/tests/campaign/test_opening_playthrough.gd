@@ -311,11 +311,19 @@ func _layout_and_staging() -> void:
 	var bed: Vector3 = (ford.get("spots") as Dictionary).get("OPEN_INN_BED", Vector3.ZERO)
 	var hit := _ray_down(bed + Vector3(1.0, 1.5, 0.0), 3.0)
 	var top := (hit["position"] as Vector3).y if not hit.is_empty() else NAN
-	_check(absf(bed.y - (-22.982)) < 0.01 and absf(top - (-22.982)) < 0.05, "Dena's inn has its upper floor at the canon bed height (floor + 3 m)", "bed %.3f, floor hit %.3f" % [bed.y, top])
-	var io: Vector3 = ford.get("inn_origin")
-	var stair_mid := Vector3(io.x + 1.8, -22.0, io.z - 5.15)
-	var sh := _ray_down(stair_mid, 6.0)
-	_check(not sh.is_empty() and (sh["position"] as Vector3).y > -25.0 and (sh["position"] as Vector3).y < -23.0, "a public stair climbs from the hall to the upper floor", str(sh.get("position")))
+	# 2026-10-23: when the art track's inn stands (settlement_ford.gd), its upper floor (art storey 2.46 m) replaces the
+	# greybox's canon floor + 3 m and the bed spot follows it (DECISION-LOG); the greybox keeps the canon height.
+	var sf := current_scene.get_node_or_null(^"OldCrownFord")
+	var art_inn: Dictionary = sf.get("inn") if sf != null and sf.get("inn") is Dictionary else {}
+	var want_y := float(art_inn["bed_floor_y"]) if bool(art_inn.get("greybox_hidden", false)) and art_inn.has("bed_floor_y") else -22.982
+	_check(absf(bed.y - want_y) < 0.01 and absf(top - want_y) < 0.05, "Dena's inn has its upper floor at the bed height (canon floor + 3 m, or the art inn's storey)", "bed %.3f, floor hit %.3f, want %.3f" % [bed.y, top, want_y])
+	if art_inn.get("greybox_hidden", false):
+		_check(art_inn.get("node") is Node3D and (art_inn["node"] as Node3D).find_child("InnStairRamp", true, false) != null, "a public stair climbs from the hall to the upper floor (the art inn's ramp)")
+	else:
+		var io: Vector3 = ford.get("inn_origin")
+		var stair_mid := Vector3(io.x + 1.8, -22.0, io.z - 5.15)
+		var sh := _ray_down(stair_mid, 6.0)
+		_check(not sh.is_empty() and (sh["position"] as Vector3).y > -25.0 and (sh["position"] as Vector3).y < -23.0, "a public stair climbs from the hall to the upper floor", str(sh.get("position")))
 	var dena := _npc("NPC323")
 	_check(dena != null and absf(dena.global_position.y - (-25.982)) < 0.2, "Dena stands on the inn's ground floor", str(dena.global_position) if dena else "null")
 	# the World Tree: concealed after the layout pass has placed it
