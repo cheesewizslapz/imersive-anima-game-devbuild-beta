@@ -862,6 +862,10 @@ func claims_use() -> bool:
 	if conv.is_empty():
 		return false
 	var st := current_step()
+	# a reward-choice pop-up never blocks the world: E on something else sets it aside (still claimable at the giver)
+	if str(conv.get("target", "")) == "JOURNAL" and not st.is_empty() and str(st["t"]) == "choices":
+		close(false)
+		return false
 	if not st.is_empty() and str(st["t"]) == "line":
 		advance()
 	return true

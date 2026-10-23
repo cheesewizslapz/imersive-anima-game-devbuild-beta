@@ -1,0 +1,158 @@
+{
+ "run_id": "20261023-174007",
+ "tier": "smoke",
+ "jobs": [
+  "sidewalk",
+  "watchdog_real",
+  "cford",
+  "d2run",
+  "d3run",
+  "quest_side",
+  "quest_runner"
+ ],
+ "passed": 4,
+ "total": 7,
+ "results": [
+  {
+   "name": "quest_runner",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.2,
+   "tail": [
+    "QUESTRUN PASS  add_class_xp pays once per receipt; class_xp_for_level(40) = 116480  lv 4",
+    "QUESTRUN PASS  AnimaTravel.go is gated in the adventure: refused unless approved (once), the way back into the hub allowed  went false blocked true approved true once true home true",
+    "QUESTRUN PASS  outside the adventure the travel gate is open  ",
+    "QUESTRUN PASS  leaving the adventure clears the campaign tracker feed  ",
+    "QUESTRUN PASS  no script errors or warnings from the campaign, quest runner, travel gate or this test  ",
+    "QUESTRUN RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-174007/quest_runner.log"
+  },
+  {
+   "name": "quest_side",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.0,
+   "tail": [
+    "QUESTSIDE PASS  MQ07_01-04 run (escort, talk, goto, talk) and leave an A, level-40 choice from EQ_05  MQ07_01,MQ07_02,MQ07_03,MQ07_04, 18 items",
+    "QUESTSIDE PASS  completion_level_floor_40 tops class XP up to exactly level 40  7795 -> 116480 (level-40 XP 116480)",
+    "QUESTSIDE PASS  a lower floor never lowers class XP  ",
+    "QUESTSIDE PASS  MQ08 opens at level 40 (active_beat MQ08_01) and QRIDE01 becomes available  MQ08_01 available",
+    "QUESTSIDE PASS  no script errors or warnings from the campaign, the quest runner or this test  ",
+    "QUESTSIDE RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-174007/quest_side.log"
+  },
+  {
+   "name": "cford",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 55.7,
+   "tail": [
+    "CFORD FAIL  the class level reaches 17 with the canon XP sums (MQ01-03, the 14 sides, D13) plus ordinary R01 kills  level 12, 5041 XP from quests and D13, 60 ordinary level-15 kills added (+1837 XP)",
+    "CFORD PASS  GRAVE_R01 has a rest point  ",
+    "CFORD PASS  OPEN_GRAVE_REST: E at the grave, 8 s of rest complete and heal to full  started true, completed 1, hp 364 / 364",
+    "CFORD PASS  a hit stops the rest (no heal)  hp 146 -> 145",
+    "CFORD PASS  no script errors or warnings from scripts/campaign or this test  ",
+    "CFORD RESULT FAIL  (2 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-174007/cford.log"
+  },
+  {
+   "name": "d2run",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 43.4,
+   "tail": [
+    "D2RUN FAIL  E at Ketta plans the outing (MQ04_01)  MQ04_01",
+    "D2RUN FAIL  MQ05 is open at MQ05_01  locked / ",
+    "D2RUN FAIL  class level 31 by the end of MQ05: canon sums plus at most 120 ordinary R02 kills  quests and clears: level 19 (18588 XP); 150 ordinary level-28 kills added; now level 23, xp 30139",
+    "D2RUN FURTHEST MQ04_01",
+    "D2RUN PASS  no script errors from scripts/campaign, and no warnings from the depot module or this test  ",
+    "D2RUN RESULT FAIL  (3 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-174007/d2run.log"
+  },
+  {
+   "name": "d3run",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 51.0,
+   "tail": [
+    "D3RUN PASS  the cargo and its proof go back to their owners: S80 completes  cur ",
+    "D3RUN PASS  the 31-38 sides S04 S08 S18 S20 S23 complete through the runner (stated)  []",
+    "D3RUN FAIL  class level 38 by the end of the 31-38 band: canon sums plus at most 150 ordinary kills  quests and clears: level 32 (66772 XP); 196 ordinary kills added; now level 38, xp 101566",
+    "D3RUN FURTHEST S80 complete",
+    "D3RUN PASS  no script errors from scripts/campaign, and no warnings from the depot module or this test  ",
+    "D3RUN RESULT FAIL  (2 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-174007/d3run.log"
+  },
+  {
+   "name": "watchdog_real",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 250.1,
+   "tail": [
+    "WATCHREAL PASS  part 4: the spawner, encounters and dungeons are mounted by the real hub  ",
+    "WATCHREAL MAIN FURTHEST MQ07 complete (level 40, 0 stated filler kills)",
+    "WATCHREAL PASS  every main-quest reward choice (MQ01-MQ07) was offered in conversation and taken by E  claimed 7, still pending []",
+    "WATCHREAL PASS  a real player goes from MQ03 to MQ07's end at Confluence (level 40) by the E path  furthest MQ07 complete, level 40, stalls []",
+    "WATCHREAL PASS  no script errors or warnings from scripts/campaign, scripts/homestead or this test  ",
+    "WATCHREAL RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-174007/watchdog_real.log"
+  },
+  {
+   "name": "sidewalk",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 112.8,
+   "tail": [
+    "SIDEWALK PASS  S24 Work on Their Own Terms by the real E path  ",
+    "SIDEWALK PASS  S30 The Morning After the Road Opens by the real E path  ",
+    "SIDEWALK INFO  summary  35 of 35 side quests completed by the real E path; 0 stated filler kills",
+    "SIDEWALK FURTHEST ",
+    "SIDEWALK PASS  no script errors from scripts/campaign, and no warnings from the depot module or this test  ",
+    "SIDEWALK RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-174007/sidewalk.log"
+  }
+ ],
+ "known_errors": {}
+}

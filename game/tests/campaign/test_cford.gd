@@ -402,6 +402,8 @@ func _mq03() -> void:
 	var cu0 := _copper()
 	# Elda's offer (the yard), accepted by E
 	await _talk("NPC004", ["accept"])
+	if str(qr.call("quest_status", "MQ03")) == "offered":   # 2026-10-23: a waiting reward choice is offered first
+		await _talk("NPC004", ["accept"])
 	if not _check(str(qr.call("quest_status", "MQ03")) == "active" and _cur("MQ03") == "MQ03_01_A", "E at Elda offers MQ03; accepting makes it active", str(qr.call("quest_status", "MQ03"))):
 		return
 	# MQ03_01_A: the escaped animal at the outer edge (started by the Ford module on dry ground, not in the ford)
