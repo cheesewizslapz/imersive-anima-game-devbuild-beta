@@ -13,6 +13,11 @@ extends SceneTree
 ## It prints "WATCHREAL FURTHEST <beat>" and "WATCHREAL STALL <beat> <reason>".
 ## Part 3 (C0): a public station, the family hearth and a field node are the player's E target where they stand; E at the
 ## D13 door enters the instance (the grave service follows it) and leaving puts the player back outside.
+## Part 4 (2026-10-23): the main story from MQ03 to MQ07 by a generic tracker-follower that does what a player does:
+## it reads the active record and goes to its target (teleport, stated), presses E at the NPC or object that answers to
+## the target id, picks the dialogue option, strikes the encounter's individuals (take_hit, stated), enters dungeons by
+## E at their doors, follows escorts and holds survive rooms. When the next quest is gated by level it adds stated
+## ordinary kills and counts them. It prints "WATCHREAL MAIN FURTHEST <record>" and stalls like part 2.
 ## Hard checks: the hub loads a new adventure; the opening completes (the saved town morning, OPEN17) by the real E path
 ## with nothing mounted by the test; part 3; no script errors or warnings from scripts/campaign or scripts/homestead.
 ## Saves, roster, inventory and profiles live in a scratch user:// folder.
@@ -60,6 +65,11 @@ var runner: Node
 var player: CharacterBody3D
 var furthest := ""
 var stalls: Array[String] = []
+var sp: Node
+var ed: Node
+var dhub: Node3D
+var main_furthest := ""
+var filler_kills := 0
 
 
 func _initialize() -> void:
@@ -254,6 +264,8 @@ func _run() -> void:
 	_check(ORDER.find(furthest) >= ORDER.find("OPEN09"), "a real player reaches at least OPEN09 by the E path (no test-mounted modules)", "furthest %s" % furthest)
 	_check(done, "a real player completes the opening (OPEN17, the saved town morning) by the E path with no test-mounted modules", "furthest %s" % furthest)
 	await _reach_world()
+	if done:
+		await _campaign_walk()
 	_end()
 
 
@@ -602,6 +614,348 @@ func _reach_world() -> void:
 		var d_door := player.global_position.distance_to(door.global_position)
 		_check(hub.get("current") == null and gi.is_empty() and d_door < 12.0,
 			"leaving D13 puts the player outside its door and leaves the grave instance", "%.1f m from the door" % d_door)
+
+
+# --- part 4: MQ03-MQ07 by the generic tracker-follower --------------------------------------------------------------------
+
+const MAIN_ORDER: Array[String] = ["MQ03", "MQ04", "MQ05", "MQ06", "MQ07"]
+
+
+var _markers: Dictionary = {}   ## record id -> placement ids (markers, objects) that serve it
+
+
+func _record_markers(rid: String) -> Array:
+	if _markers.is_empty():
+		var doc: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/campaign/placements.json"))
+		for row: Variant in (doc as Dictionary).get("objects", []):
+			for u: Variant in (row as Dictionary).get("uses", []):
+				var k := str((u as Dictionary).get("record", ""))
+				if not _markers.has(k):
+					_markers[k] = []
+				(_markers[k] as Array).append(str((row as Dictionary)["id"]))
+		_markers["_loaded"] = []
+	return _markers.get(rid, [])
+
+
+func _rec(rid: String) -> Dictionary:
+	return (qr.get("records") as Dictionary).get(rid, {})
+
+
+func _rec_done(rid: String) -> bool:
+	return _flag(rid + "_complete") or _flag(rid + "_done")
+
+
+## Every visible campaign interactable (or story NPC) that answers to `id`. Far things are hidden (visibility ranges,
+## the spawner's distance rule), so when nothing answers the player first walks (teleport) to where the thing stands.
+func _answering(id: String) -> Array[Node3D]:
+	var out := _answering_now(id)
+	if out.is_empty():
+		var at: Variant = null
+		var npc := sp.call("npc", id) as Node3D if sp else null
+		var obj := sp.call("object_node", id) as Node3D if sp else null
+		if npc != null:
+			at = npc.global_position
+		elif obj != null:
+			at = obj.global_position
+		else:
+			at = qr.call("site_position", id)
+		if at is Vector3:
+			await _put((at as Vector3) + Vector3(3.0, 0.0, 0.0))
+			await _frames(30)
+			if npc != null:
+				await _until(func() -> bool: return int(npc.get("station")) >= 0 and npc.is_visible_in_tree(), 900)
+			out = _answering_now(id)
+	return out
+
+
+func _answering_now(id: String) -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	for n: Node in get_nodes_in_group(Interaction.CAMPAIGN_GROUP):
+		var n3 := n as Node3D
+		if n3 == null or not n3.is_visible_in_tree():
+			continue
+		var ids: Array = n.call("ids") if n.has_method("ids") else []
+		if ids.has(id):
+			out.append(n3)
+	if out.is_empty() and sp != null:
+		var npc := sp.call("npc", id) as Node3D
+		if npc != null and npc.is_visible_in_tree():
+			out.append(npc)
+	return out
+
+
+func _e_at(n: Node3D, want: Array) -> bool:
+	if not await _stand_at(n):
+		for off: Vector3 in [Vector3(2.0, 0, 0), Vector3(0, 0, 2.0), Vector3(-2.0, 0, 0)]:
+			await _put(n.global_position + off)
+			await _frames(2)
+			if Interaction.focus(player) == n:
+				break
+		if Interaction.focus(player) != n:
+			return false
+	await _press_e(want)
+	return true
+
+
+func _kill_filler(level: int) -> void:
+	var at := player.global_position + Vector3(6.0, 0.0, 0.0)
+	at.y = RouteFollower.terrain_y(current_scene, at.x, at.z)
+	var lv := int(camp.call("level_of_class"))
+	var k := 0
+	while int(camp.call("level_of_class")) < level and k < 400:
+		var m := ed.call("spawn_individual", "WATCH_FILL#%d" % filler_kills, "CR002" if lv >= 17 else "CR001", at + Vector3(float(k % 5) * 2.0, 0.0, 3.0), maxi(lv, 5), {}) as Node3D
+		filler_kills += 1
+		k += 1
+		if m == null:
+			return
+		m.call("take_hit", {"amount": 999999.0, "source": player})
+		await _frames(3)
+
+
+func _strike_encounter(enc: String, frac: float) -> void:
+	for _round: int in 60:
+		var any := false
+		for i: int in 12:
+			var iid := "%s#%d" % [enc, i + 1]
+			var m := ed.call("live_node", iid) as Node3D
+			if m != null and not bool(ed.call("is_resolved", iid)):
+				m.call("take_hit", {"amount": float(m.get("max_hp")) * frac, "source": player})
+				any = true
+		await _frames(4)
+		if not any:
+			return
+
+
+func _dungeon_door(did: String) -> Node3D:
+	var door := (dhub.get("portals") as Dictionary).get(did) as Node3D
+	if door:
+		for ch: Node in door.get_children():
+			if ch.has_method("ids") and (ch.call("ids") as Array).has("DUNGEON_" + did):
+				return ch as Node3D
+	return null
+
+
+func _inside() -> Node3D:
+	var cur: Variant = dhub.get("current")
+	return cur as Node3D if is_instance_valid(cur) and cur is Node3D and bool((cur as Node3D).get("active")) else null
+
+
+func _enter(did: String) -> Node3D:
+	if _inside() != null:
+		return _inside()
+	var use := _dungeon_door(did)
+	if use == null or not await _stand_at(use):
+		return null
+	Interaction.use_pressed(player)
+	await _until(func() -> bool: return _inside() != null, 900)
+	return _inside()
+
+
+func _leave_dungeon() -> void:
+	var inst := _inside()
+	if inst == null:
+		return
+	inst.call("leave_to_surface")
+	await _until(func() -> bool: return dhub.get("current") == null, 600)
+	await _frames(10)
+	if not await _until(func() -> bool: return bool(player.get("controls_enabled")), 600):
+		stalls.append("controls stayed off after leaving a dungeon (the test turned them back on)")
+		player.set("controls_enabled", true)
+
+
+func _room(inst: Node3D, rid: String) -> void:
+	await _put(inst.to_global((inst.call("room_origin", rid) as Vector3) + Vector3(0.0, 1.5, 0.0)))
+	await _frames(30)
+
+
+## One attempt at record `rid` the way a player would do it. Returns when the attempt is over (done or not).
+func _do_record(rid: String) -> void:
+	var r := _rec(rid)
+	var ob: Dictionary = r.get("objective", {})
+	var typ := str(ob.get("type", ""))
+	var targets: Array = ob.get("targets", [])
+	var site := str(ob.get("site_id", ""))
+	var opts: Array = ob.get("options", [])
+	var done: Array = (qr.call("entry", str(r.get("quest", ""))) as Dictionary).get("done", [])
+	var enc := str(r.get("encounter_ref", "")) if r.get("encounter_ref") != null else ""
+	var dungeon_site := site if site.begins_with("D") and site.length() == 3 else ""
+	if (dungeon_site == "" or not ["kill", "dungeon", "survive"].has(typ)) and _inside() != null:
+		await _leave_dungeon()
+	match typ:
+		"talk", "interact", "collect", "choose", "rest":
+			var want: Array = opts.duplicate()
+			want.append_array(["deliver", "food", "brief", "rest"])
+			for t: Variant in targets:
+				if done.has(str(t)) or _rec_done(rid):
+					continue
+				var ns := await _answering(str(t))
+				for n: Node3D in ns:
+					if _rec_done(rid):
+						break
+					await _e_at(n, want)
+		"deliver":
+			var to: Variant = r.get("turn_in")
+			var recips: Array = r.get("deliver_to", [])
+			if to != null and str(to) != "":
+				recips = [str(to)]
+			if recips.is_empty():
+				for t: Variant in targets:
+					for n: Node3D in await _answering(str(t)):
+						if not _rec_done(rid):
+							await _e_at(n, ["deliver"])
+			for who: Variant in recips:
+				for n: Node3D in await _answering(str(who)):
+					await _e_at(n, ["deliver"])
+		"goto":
+			var pos: Variant = qr.call("site_position", site)
+			if pos is Vector3:
+				await _put(pos as Vector3)
+				await _until(func() -> bool: return _rec_done(rid), 300)
+		"kill":
+			if dungeon_site != "" and (enc == dungeon_site or enc.begins_with("ENC_" + dungeon_site)):
+				var inst := await _enter(dungeon_site)
+				if inst == null:
+					return
+				if enc == dungeon_site:   # the boss
+					await _room(inst, str((inst.get("data") as Dictionary).get("boss_room", "")))
+					var bid := str(inst.call("boss_individual"))
+					for i: int in 3000:
+						if _rec_done(rid) or bool((inst.get("progress") as Dictionary).get("cleared", false)):
+							break
+						var b := ed.call("live_node", bid) as Node3D
+						if b != null and i % 20 == 0:
+							b.call("take_hit", {"amount": float(b.get("max_hp")) * 0.22, "source": player})
+						await process_frame
+				else:
+					var rooms_v: Variant = (inst.get("data") as Dictionary).get("rooms", [])
+					var room_ids: Array[String] = []
+					if rooms_v is Dictionary:
+						for k: Variant in (rooms_v as Dictionary).keys():
+							room_ids.append(str(k))
+					else:
+						for rv: Variant in rooms_v:
+							room_ids.append(str((rv as Dictionary).get("id", "")) if rv is Dictionary else str(rv))
+					for room: String in room_ids:
+						if _rec_done(rid):
+							break
+						await _room(inst, room)
+						var inds: Dictionary = inst.call("room_individuals", room)
+						for iid: String in inds:
+							var m := ed.call("live_node", iid) as Node3D
+							if m != null:
+								m.call("take_hit", {"amount": 999999.0, "source": player})
+						await _frames(10)
+			else:
+				var pos: Variant = qr.call("site_position", site)
+				for mk: Variant in _record_markers(rid):   # the encounter's own marker (MK_MQ03_OUTER_EDGE) beats the site
+					var mp: Variant = qr.call("site_position", str(mk))
+					if mp is Vector3:
+						pos = mp
+						break
+				if pos is Vector3:
+					await _put((pos as Vector3) + Vector3(8.0, 0.0, 0.0))
+				# region modules start their encounters on an approach near the site: look around it
+				for ring: float in [0.0, 25.0, 45.0]:
+					if enc != "" and ed.call("live_node", enc + "#1") == null and pos is Vector3:
+						for a: float in [0.0, 1.57, 3.14, 4.71]:
+							await _put((pos as Vector3) + Vector3(cos(a) * ring, 0.0, sin(a) * ring))
+							await _frames(40)
+							if ed.call("live_node", enc + "#1") != null:
+								break
+				await _strike_encounter(enc, 0.3)
+				await _until(func() -> bool: return _rec_done(rid), 300)
+		"dungeon":
+			var inst := await _enter(dungeon_site if dungeon_site != "" else site)
+			if inst == null:
+				return
+			for room: Variant in targets:
+				await _room(inst, str(room))
+				var inds: Dictionary = inst.call("room_individuals", str(room))
+				for iid: String in inds:
+					var m := ed.call("live_node", iid) as Node3D
+					if m != null:
+						m.call("take_hit", {"amount": 999999.0, "source": player})
+				await _frames(20)
+		"survive":
+			var inst := await _enter(dungeon_site if dungeon_site != "" else site)
+			if inst == null:
+				return
+			await _room(inst, str(targets[0]) if not targets.is_empty() else "")
+			await _until(func() -> bool: return _rec_done(rid), 2400)
+		"escort":
+			var a := sp.call("escort_actor", str(targets[0])) as Node3D if not targets.is_empty() else null
+			if a == null:
+				return
+			for i: int in 15000:
+				if _rec_done(rid):
+					break
+				var f := a.get_node_or_null(^"Route")
+				if f != null:
+					f.set("speed_mps", 40.0)
+				if i % 10 == 0:
+					player.global_position = a.global_position + Vector3(2.0, 1.0, 0.0)
+					player.velocity = Vector3.ZERO
+				await physics_frame
+
+
+func _campaign_walk() -> void:
+	sp = current_scene.get_node_or_null(^"CampaignNpcs")
+	ed = root.get_node("Drops").call("encounters") as Node
+	dhub = current_scene.find_child("CampaignDungeons", false, false) as Node3D
+	if not _check(sp != null and ed != null and dhub != null, "part 4: the spawner, encounters and dungeons are mounted by the real hub"):
+		return
+	var walk_stalls: Array[String] = []
+	for q: String in MAIN_ORDER:
+		for _attempt: int in 3:
+			var st := str(qr.call("quest_status", q))
+			if st == "complete":
+				break
+			if st == "locked":
+				var lv := int(camp.call("level_of_class"))
+				await _kill_filler(lv + 1)
+				continue
+			if st == "offered" or st == "available":
+				var giver := str(((qr.get("quests") as Dictionary).get(q, {}) as Dictionary).get("giver", ""))
+				var found := await _answering(giver)
+				var pressed: Array[String] = []
+				for n: Node3D in found:
+					if str(qr.call("quest_status", q)) == "active":
+						break
+					pressed.append("%s:%s" % [str(n.name), str(await _e_at(n, ["accept"]))])
+				if str(qr.call("quest_status", q)) != "active":
+					qr.call("accept", q)
+					_info("part 4: %s accepted through the runner (no offer by E)" % q, "giver %s, pressed %s, status was %s" % [giver, str(pressed), st])
+			break
+		var tries := 0
+		while str(qr.call("quest_status", q)) == "active" and tries < 40:
+			var rid := str(qr.call("current_record", q))
+			if rid == "":
+				break
+			main_furthest = rid
+			var before := rid
+			await _do_record(rid)
+			await _frames(10)
+			if str(qr.call("current_record", q)) == before and not _rec_done(before):
+				# a second try (an NPC walking to a station, an encounter spawning on a poll), then give up
+				await _frames(60)
+				await _do_record(rid)
+				await _frames(10)
+				if str(qr.call("current_record", q)) == before and not _rec_done(before):
+					var ob: Dictionary = _rec(rid).get("objective", {})
+					walk_stalls.append("%s (%s %s at %s)" % [rid, str(ob.get("type", "")), str(ob.get("targets", [])), str(ob.get("site_id", ""))])
+					break
+			tries += 1
+		if str(qr.call("quest_status", q)) == "complete":
+			main_furthest = q + " complete"
+		else:
+			break
+	if _inside() != null:
+		await _leave_dungeon()
+	print("WATCHREAL MAIN FURTHEST %s (level %d, %d stated filler kills)" % [main_furthest, int(camp.call("level_of_class")), filler_kills])
+	for w: String in walk_stalls:
+		print("WATCHREAL MAIN STALL %s" % w)
+	_check(main_furthest == "MQ07 complete" and int(camp.call("level_of_class")) >= 40,
+		"a real player goes from MQ03 to MQ07's end at Confluence (level 40) by the E path", "furthest %s, level %d, stalls %s" % [main_furthest, int(camp.call("level_of_class")), str(walk_stalls)])
 
 
 func _end() -> void:

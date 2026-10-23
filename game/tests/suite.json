@@ -797,22 +797,6 @@
    "status": "active"
   },
   {
-   "name": "watchdog_real",
-   "prefix": "WATCHREAL",
-   "pass": "WATCHREAL RESULT PASS",
-   "args": [
-    "--headless",
-    "--debug",
-    "--fixed-fps",
-    "60",
-    "--script",
-    "res://tests/campaign/test_watchdog_real_play.gd"
-   ],
-   "tier": "core",
-   "timeout": 900,
-   "status": "active"
-  },
-  {
    "name": "landings",
    "prefix": "LANDING",
    "pass": "LANDING RESULT PASS",
@@ -970,6 +954,22 @@
    ],
    "tier": "core",
    "timeout": 1500,
+   "status": "active"
+  },
+  {
+   "name": "watchdog_real",
+   "prefix": "WATCHREAL",
+   "pass": "WATCHREAL RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_watchdog_real_play.gd"
+   ],
+   "tier": "core",
+   "timeout": 3000,
    "status": "active"
   }
  ]

@@ -1,0 +1,32 @@
+{
+ "run_id": "20261023-155902",
+ "tier": "smoke",
+ "jobs": [
+  "watchdog_real"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "watchdog_real",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 120.6,
+   "tail": [
+    "WATCHREAL INFO  part 4: MQ03 accepted through the runner (no offer by E)  NPC004",
+    "WATCHREAL MAIN FURTHEST MQ03_01_A (level 8, 0 stated filler kills)",
+    "WATCHREAL MAIN STALL MQ03_01_A (kill [\"CR001\"] at P01)",
+    "WATCHREAL FAIL  a real player goes from MQ03 to MQ07's end at Confluence (level 40) by the E path  furthest MQ03_01_A, level 8, stalls [\"MQ03_01_A (kill [\\\"CR001\\\"] at P01)\"]",
+    "WATCHREAL PASS  no script errors or warnings from scripts/campaign, scripts/homestead or this test  ",
+    "WATCHREAL RESULT FAIL  (1 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-155902/watchdog_real.log"
+  }
+ ],
+ "known_errors": {}
+}
