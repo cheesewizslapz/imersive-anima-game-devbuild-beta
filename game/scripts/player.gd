@@ -28,6 +28,7 @@ const STEP_HEIGHT := 0.42
 const LAYER_WORLD := 1
 const LAYER_PLAYER := 2
 const TreeClimber := preload("res://scripts/world/tree_climber.gd")
+const Interaction := preload("res://scripts/campaign/interaction.gd")
 var tree_climber := TreeClimber.new()
 
 var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity", 9.8))
@@ -222,12 +223,16 @@ func _unhandled_input(event: InputEvent) -> void:
 				if mb.pressed:
 					_zoom(0.3)
 		if mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed and not _dragging:
-			# skills (Oct 12): a click on the current target acts on it (attack / gather / pick up); else the old pick
+			# build-1-40 B6 (ch39, in an adventure): a left release without a drag only SELECTS what is under the cursor
+			# (no new attack); outside one it acts on the current target as before. Nothing handled: the old click pick
 			var sk := get_node_or_null(^"skills")
 			if not (sk and bool(sk.call("left_click", mb.position))):
 				_click_pick(mb.position)
 		if mb.button_index == MOUSE_BUTTON_RIGHT and not mb.pressed and not _dragging:
-			var sk2 := get_node_or_null(^"skills")   # skills (Oct 12): right-click without a drag targets
+			# build-1-40 B6 (ch39, in an adventure): a right release without a drag selects and ACTS (auto-attack on a
+			# hostile, a friendly service, an object); empty ground does nothing. Outside one it only targets, as before.
+			# A right drag steers and never counts.
+			var sk2 := get_node_or_null(^"skills")
 			if sk2:
 				sk2.call("right_click", mb.position)
 		if not (_lmb or _rmb) and _dragging:
@@ -251,7 +256,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pitch = clampf(_pitch - m.relative.y * sens * inv, deg_to_rad(-80), deg_to_rad(80))
 		head.rotation.x = _pitch
 	elif event.is_action_pressed("use"):
-		# skills (Oct 12): E uses the current target in reach, else the nearest gathering node, drop or chest in reach
+		# build-1-40 A3: the single 'use' owner first (scripts/campaign/interaction.gd: the homestead gathering, later
+		# campaign interactables); then skills (Oct 12): the current target in reach, the nearest gathering node, drop or chest
+		if Interaction.use_pressed(self):
+			return
 		var sk := get_node_or_null(^"skills")
 		if sk and bool(sk.call("use_pressed")):
 			return

@@ -4,6 +4,10 @@ extends Control
 ## above, a clock below and four side buttons (zoom in, zoom out, world map, tracking). No second 3D render: the map
 ## is a picture, so it costs almost nothing. Reads UiState.minimap: image, map_px, map_size_m, origin [x, z],
 ## player [x, z], heading_deg, zone.
+## build-1-40 B2 (2026-10-20, PROVISIONAL): objective pins from UiState.minimap.pins ([{x, z, kind, title}], written by
+## the game bridge from Interaction.objective_pins). A pin inside the circle is a gold diamond ("objective") or a gold
+## ring with a dot ("turn_in"), outlined in ink so shape and colour both read; a pin beyond the edge sits on the rim
+## as a small arrow pointing its way.
 
 const MAP_PX := 200.0
 const SHADER := """shader_type canvas_item;
@@ -160,6 +164,7 @@ func _draw_ring() -> void:
 		_arrow.draw_circle(p, 5.0, dark)
 		_arrow.draw_circle(p, 3.5, bright)
 	_arrow.draw_string(get_theme_font("font", "HudKey"), c + Vector2(-6, -r + 16), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, bright)
+	_draw_pins(c, r)
 	# the player arrow
 	var h := deg_to_rad(float(UiState.minimap.get("heading_deg", 0.0)))
 	var fwd := Vector2(sin(h), -cos(h))
@@ -168,3 +173,57 @@ func _draw_ring() -> void:
 	_arrow.draw_colored_polygon(pts, Color.BLACK)
 	var pts2 := PackedVector2Array([c + fwd * 8.0, c - fwd * 5.5 + side * 5.5, c - fwd * 2.0, c - fwd * 5.5 - side * 5.5])
 	_arrow.draw_colored_polygon(pts2, bright)
+
+
+## B2: where each objective pin sits on the minimap drawing: [{p: Vector2 (in the map square), edge: bool, kind,
+## title}]. Empty without a player position or a map frame.
+func pin_points() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var m: Dictionary = UiState.minimap
+	var pins: Variant = m.get("pins", [])
+	var origin: Array = m.get("origin", [])
+	var pl: Array = m.get("player", [])
+	if not (pins is Array) or origin.size() != 2 or pl.size() != 2:
+		return out
+	var size_m := maxf(float(m.get("map_size_m", 1024.0)), 1.0)
+	var span := ZOOMS[_zoom_i] / size_m
+	var r := MAP_PX * 0.5
+	var c := Vector2(r, r)
+	for v: Variant in pins:
+		if not (v is Dictionary):
+			continue
+		var pin: Dictionary = v
+		# the shader shows uv = center_uv + (UV - 0.5) * span, so a world offset d (in uv) sits at d / span of the square
+		var d := Vector2(float(pin.get("x", 0.0)) - float(pl[0]), float(pin.get("z", 0.0)) - float(pl[1])) / size_m / span * MAP_PX
+		var edge := d.length() > r - 9.0
+		if edge:
+			d = d.normalized() * (r - 9.0)
+		out.append({"p": c + d, "edge": edge, "kind": str(pin.get("kind", "objective")), "title": str(pin.get("title", ""))})
+	return out
+
+
+func _draw_pins(c: Vector2, r: float) -> void:
+	# a "quest_marker" token when the HUD look has one; else an opaque quest gold (the void rim colours are see-through)
+	var gold := Color(1.0, 0.83, 0.42)
+	if has_theme_color("quest_marker", "HudColors"):
+		gold = get_theme_color("quest_marker", "HudColors")
+	var ink := Color(0.05, 0.04, 0.03)
+	for pp: Dictionary in pin_points():
+		var p: Vector2 = pp["p"]
+		if bool(pp["edge"]):
+			var out_dir := (p - c).normalized()
+			var side := Vector2(-out_dir.y, out_dir.x)
+			var tip := p + out_dir * 6.0
+			var tri := PackedVector2Array([tip, p - out_dir * 3.0 + side * 5.0, p - out_dir * 3.0 - side * 5.0])
+			_arrow.draw_colored_polygon(PackedVector2Array([tip + out_dir * 1.5, tri[1] + (tri[1] - p).normalized() * 1.5, tri[2] + (tri[2] - p).normalized() * 1.5]), ink)
+			_arrow.draw_colored_polygon(tri, gold)
+		elif str(pp["kind"]) == "turn_in":
+			_arrow.draw_circle(p, 7.0, ink)
+			_arrow.draw_arc(p, 5.0, 0.0, TAU, 20, gold, 2.5, true)
+			_arrow.draw_circle(p, 1.8, gold)
+		else:
+			var g := 7.0
+			_arrow.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -g - 1.5), p + Vector2(g + 1.5, 0), p + Vector2(0, g + 1.5), p + Vector2(-g - 1.5, 0)]), ink)
+			_arrow.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -g), p + Vector2(g, 0), p + Vector2(0, g), p + Vector2(-g, 0)]), gold)
+			_arrow.draw_line(p + Vector2(0, -3.5), p + Vector2(0, 1.0), ink, 1.6)
+			_arrow.draw_circle(p + Vector2(0, 3.0), 0.9, ink)

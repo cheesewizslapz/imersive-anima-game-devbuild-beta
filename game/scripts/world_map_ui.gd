@@ -18,6 +18,12 @@ extends CanvasLayer
 ## menus_v1 (Oct 11): a WAYPOINTS tab beside the place list (the saved locations from the Waypoints autoload: the
 ## ones found here, your own marks with rename / delete, and the ones found in other regions, each with travel), and
 ## markers on the map: a gold ring on every unlocked place, a violet pin for each of your marks.
+## build-1-40 C4 (2026-10-20, PROVISIONAL): while an adventure profile is entered (Campaign.is_active()) the hub map
+## reads data/map/hub_places_campaign.json instead (reloaded when a profile is entered or left): the campaign sites and
+## waygraves, each shown from its reveal_class_level or once discovered, and the surveyed ROUTE01/ROUTE02 lines once
+## revealed (Waypoints.route_revealed). Clicking a place (or its number, or its row) SELECTS it: the side panel says
+## whether it is discovered and its FAST TRAVEL button travels there through Waypoints.travel_to (discovered places
+## only, under the loading screen). No click-a-place teleport and no region travel in the adventure.
 
 const TEAL := Color(0.25, 0.94, 0.85)
 const VIOLET := Color(0.71, 0.36, 1.0)
@@ -27,17 +33,25 @@ const TYPE_COLOUR := {
 	"home": Color(0.71, 0.36, 1.0), "pad": Color(0.25, 0.94, 0.85), "plaza": Color(0.98, 0.72, 0.45),
 	"landmark": Color(1.0, 0.58, 0.62), "view": Color(0.62, 0.86, 1.0), "water": Color(0.36, 0.7, 1.0),
 	"falls": Color(0.82, 0.97, 1.0), "trail": Color(0.93, 0.82, 0.6), "creature": Color(0.62, 0.95, 0.45),
+	"grave": Color(0.78, 0.86, 0.74), "town": Color(1.0, 0.78, 0.5),
 }
 const TYPE_NAME := {
 	"home": "Home", "pad": "Travel point", "plaza": "Plaza", "landmark": "Landmark", "view": "Viewpoint",
 	"water": "Water", "falls": "Waterfall", "trail": "Trail end", "creature": "Creature home",
+	"grave": "Waygrave", "town": "Town",
 }
+## build-1-40 C4: the adventure's map file (hub only) and the route line colours.
+const CAMPAIGN_FILE := "res://data/map/hub_places_campaign.json"
+const ROUTE_COLOUR := Color(1.0, 0.83, 0.42, 0.9)
+const ROUTE_INK := Color(0.05, 0.06, 0.1, 0.75)
 const LABEL_STYLE := {   # kind: [font size, colour]
 	"region": [30, Color(1.0, 0.95, 0.82, 0.9)], "area": [20, Color(1.0, 0.94, 0.8)],
 	"district": [17, Color(0.78, 1.0, 0.8)], "water": [18, Color(0.72, 0.9, 1.0)],
 	"feature": [15, Color(0.95, 0.95, 0.98)], "trail": [14, Color(0.96, 0.86, 0.66)],
 	"landmark": [15, Color(1.0, 0.8, 0.78)],
 }
+## build-1-40 B2: campaign objective pins (the same feed as the minimap: Interaction.objective_pins).
+const Interaction := preload("res://scripts/campaign/interaction.gd")
 const DOT_GIANT := 0
 const DOT_CREATURE := 1
 const DOT_NPC := 2
@@ -98,6 +112,16 @@ var _wp_list: VBoxContainer
 var _tab_places: Button
 var _tab_wp: Button
 var _wp_tab_on: bool = false
+## build-1-40 C4: the adventure branch.
+var campaign_map: bool = false             ## the places come from the adventure's map file now
+var selected: int = -1                     ## the selected place (adventure: click selects, FAST TRAVEL goes)
+var _title_label: Label
+var _sub_label: Label
+var _help_label: Label
+var _travel_head: Label
+var _sel_box: VBoxContainer
+var _sel_label: Label
+var _sel_btn: Button
 
 
 func _ready() -> void:
@@ -117,6 +141,11 @@ func _ready() -> void:
 	if scene:
 		hud = scene.get_node_or_null(^"Hud")
 	_find_terrain()
+	var camp := get_node_or_null(^"/root/Campaign")   # build-1-40 C4: the adventure's own map while a profile is in
+	if camp:
+		for sig: StringName in [&"profile_entered", &"profile_left"]:
+			if camp.has_signal(sig):
+				camp.connect(sig, _on_campaign_profile)
 	set_physics_process(false)
 	set_process(_task >= 0)
 	get_tree().create_timer(4.0 if region_id == "hub" else 9.0).timeout.connect(func() -> void:
@@ -144,11 +173,52 @@ func _find_terrain() -> void:
 
 
 func _places_file() -> String:
+	if _wants_campaign_map():
+		return CAMPAIGN_FILE
 	return "res://data/map/%s_places.json" % region_id
+
+
+## build-1-40 C4: the hub map uses the adventure's file while a profile is entered.
+func _wants_campaign_map() -> bool:
+	return region_id == "hub" and _campaign_active() and FileAccess.file_exists(CAMPAIGN_FILE)
+
+
+func _on_campaign_profile(_profile_name: String) -> void:
+	_sync_campaign_map()
+
+
+## build-1-40 C4: a profile was entered or left while this map exists: reload the places (same picture) and the list.
+func _sync_campaign_map() -> void:
+	if _wants_campaign_map() == campaign_map or not is_inside_tree():
+		return
+	var path := _places_file()
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+	if not (d is Dictionary):
+		return
+	var dd: Dictionary = d
+	campaign_map = path == CAMPAIGN_FILE
+	places = dd.get("places", [])
+	labels = dd.get("labels", [])
+	title = str(dd.get("title", region_id.to_upper()))
+	subtitle = str(dd.get("subtitle", ""))
+	near_size = float(dd.get("near_size_m", 0.0)) if str(dd.get("near_image", "")) != "" else 0.0   # same main picture
+	selected = -1
+	_hover = -1
+	_clusters.clear()
+	_anchors.clear()
+	_shown.clear()
+	_cluster_of = PackedInt32Array()
+	if _title_label:
+		_title_label.text = title
+		_sub_label.text = subtitle
+	_fill_place_list()
+	if _view:
+		_view.queue_redraw()
 
 
 func _load_data() -> void:
 	var path := _places_file()
+	campaign_map = path == CAMPAIGN_FILE
 	if not FileAccess.file_exists(path):
 		push_warning("world map: no map data for region '%s' (%s)" % [region_id, path])
 		return
@@ -248,11 +318,13 @@ func _build_ui() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 7)
 	side.add_child(box)
-	box.add_child(_label(title, 28, TEAL))
+	_title_label = _label(title, 28, TEAL)
+	box.add_child(_title_label)
 	var sub := _label(subtitle, 14, Color(0.8, 0.85, 0.95))
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sub.custom_minimum_size.x = 240
 	box.add_child(sub)
+	_sub_label = sub
 	# menus_v1 (Oct 11): PLACES (fast travel, as before) | WAYPOINTS (saved locations)
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 4)
@@ -286,16 +358,21 @@ func _build_ui() -> void:
 	_list.add_theme_constant_override("separation", 4)
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_list)
-	for i in places.size():
-		var p: Dictionary = places[i]
-		var key := "%d  " % (i + 1) if i < 9 else ("0  " if i == 9 else "    ")
-		var b := _button(key + String(p.get("name", "?")), String(p.get("note", "")))
-		b.pressed.connect(_travel.bind(i))
-		b.mouse_entered.connect(func() -> void:
-			_hover = i
-			_view.queue_redraw())
-		_list.add_child(b)
-	box.add_child(_label("TRAVEL", 17, GOLD))
+	_fill_place_list()
+	# build-1-40 C4: the selected place and its FAST TRAVEL button (adventure only)
+	_sel_box = VBoxContainer.new()
+	_sel_box.add_theme_constant_override("separation", 4)
+	box.add_child(_sel_box)
+	_sel_label = _label("", 14, Color(0.85, 0.92, 1.0))
+	_sel_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_sel_label.custom_minimum_size.x = 240
+	_sel_box.add_child(_sel_label)
+	_sel_btn = _button("➜  FAST TRAVEL", "Travel to the selected place (discovered places only)")
+	_sel_btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_sel_btn.pressed.connect(func() -> void: fast_travel(selected))
+	_sel_box.add_child(_sel_btn)
+	_travel_head = _label("TRAVEL", 17, GOLD)
+	box.add_child(_travel_head)
 	_travel_list = VBoxContainer.new()
 	_travel_list.add_theme_constant_override("separation", 4)
 	box.add_child(_travel_list)
@@ -311,15 +388,107 @@ func _build_ui() -> void:
 	_planet_btn = _button("◎  PLANET VIEW  (zoom out)", "The whole planet with every region pinned on it: click a pin to travel there")
 	_planet_btn.pressed.connect(func() -> void: set_planet(not is_planet()))
 	box.add_child(_planet_btn)
-	var help: Label = _label("M close  ·  wheel zoom  ·  drag to pan  ·  C centre on you\nclick a place or a number key to fast travel\nzoom out past the edge, or P: the planet", 12, Color(0.75, 0.8, 0.9))
+	var help: Label = _label("", 12, Color(0.75, 0.8, 0.9))
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	help.custom_minimum_size.x = 240
 	box.add_child(help)
+	_help_label = help
+	_update_side()
 	_flash = ColorRect.new()
 	_flash.color = Color(TEAL.r, TEAL.g, TEAL.b, 0.0)
 	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_flash)
+
+
+## The place rows of the FAST TRAVEL tab (adventure: only the places shown on the map, each marked found or not).
+func _fill_place_list() -> void:
+	if _list == null:
+		return
+	for c: Node in _list.get_children():
+		_list.remove_child(c)
+		c.queue_free()
+	var wps := get_node_or_null(^"/root/Waypoints")
+	for i in places.size():
+		if not _place_visible(i):
+			continue
+		var p: Dictionary = places[i]
+		var key := "%d  " % (i + 1) if i < 9 else ("0  " if i == 9 else "    ")
+		var text := key + String(p.get("name", "?"))
+		var tip := String(p.get("note", ""))
+		if campaign_map and wps:
+			var open := bool(wps.call("can_fast_travel", _place_wp_id(i)))
+			text = key + ("◆  " if open else "?  ") + String(p.get("name", "?"))
+			tip += "\n" + ("Found: select it, then FAST TRAVEL" if open else "Not found yet: walk within 8 m of it to open fast travel")
+		var b := _button(text, tip)
+		b.pressed.connect(_travel.bind(i))
+		b.mouse_entered.connect(func() -> void:
+			_hover = i
+			_view.queue_redraw())
+		_list.add_child(b)
+
+
+## build-1-40 C4: the Waypoints id of place i ("waypoint.<region>.<id>").
+func _place_wp_id(i: int) -> String:
+	return "waypoint.%s.%s" % [region_id, str((places[i] as Dictionary).get("id", ""))] if i >= 0 and i < places.size() else ""
+
+
+## build-1-40 C4: in the adventure a place shows from its reveal level or once found (Waypoints.place_revealed).
+func _place_visible(i: int) -> bool:
+	if not campaign_map:
+		return true
+	var wps := get_node_or_null(^"/root/Waypoints")
+	if wps == null:
+		return true
+	var w: Dictionary = wps.call("get_waypoint", _place_wp_id(i))
+	return w.is_empty() or bool(wps.call("place_revealed", w))
+
+
+## The side panel's adventure parts: the selection and its FAST TRAVEL button; region travel hidden; the help line.
+func _update_side() -> void:
+	if _help_label == null:
+		return
+	if campaign_map:
+		_help_label.text = "M close  ·  wheel zoom  ·  drag to pan  ·  C centre on you\nclick a place (or its number) to select it, then FAST TRAVEL: only places you have found\nthe gold lines are the long roads between regions"
+	else:
+		_help_label.text = "M close  ·  wheel zoom  ·  drag to pan  ·  C centre on you\nclick a place or a number key to fast travel\nzoom out past the edge, or P: the planet"
+	_travel_head.visible = not campaign_map
+	_travel_list.visible = not campaign_map
+	_sel_box.visible = campaign_map
+	if not campaign_map:
+		return
+	var wps := get_node_or_null(^"/root/Waypoints")
+	if selected < 0 or selected >= places.size() or wps == null:
+		_sel_label.text = "Select a place on the map or in the list."
+		_sel_btn.disabled = true
+		return
+	var p: Dictionary = places[selected]
+	var open := bool(wps.call("can_fast_travel", _place_wp_id(selected)))
+	_sel_label.text = "%s\n%s\n%s" % [String(p.get("name", "")), String(p.get("note", "")),
+		"Found: fast travel is open." if open else "Not found yet: walk within 8 m of it to open fast travel."]
+	_sel_btn.disabled = not open
+
+
+## build-1-40 C4: select place i (adventure).
+func select_place(i: int) -> void:
+	selected = i if i >= 0 and i < places.size() and _place_visible(i) else -1
+	_update_side()
+	if _view:
+		_view.queue_redraw()
+
+
+## build-1-40 C4: fast travel to place i in the adventure (discovered places only, Waypoints.travel_to). False if not.
+func fast_travel(i: int) -> bool:
+	if not campaign_map or i < 0 or i >= places.size():
+		return false
+	var wps := get_node_or_null(^"/root/Waypoints")
+	var id := _place_wp_id(i)
+	if wps == null or not bool(wps.call("can_fast_travel", id)):
+		if hud and is_instance_valid(hud) and hud.has_method("flash"):
+			hud.call("flash", "You have not found that place yet: walk there first", 3.0)
+		return false
+	set_open(false)
+	return bool(wps.call("travel_to", id))
 
 
 func _button(text: String, tip: String) -> Button:
@@ -410,6 +579,9 @@ func set_open(on: bool) -> void:
 	if on:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		_refresh_waypoints()   # menus_v1: the waypoints tab shows what is unlocked now
+		if campaign_map:   # build-1-40 C4: what is revealed and found changes as you play
+			_fill_place_list()
+			_update_side()
 		_hover = -1
 		_zoom = _min_zoom()            # opens on the whole region; wheel zooms in, C centres on you
 		_center = Vector2(map_px, map_px) * 0.5
@@ -483,9 +655,11 @@ func _draw_map() -> void:
 		_view.draw_texture_rect(near_tex, Rect2(a, b - a), false, Color(1, 1, 1, fade))
 	var tier := zoom_tier()
 	_draw_labels(tier)
+	_draw_routes(tier)      # build-1-40 C4: the revealed long roads (ROUTE01, ROUTE02)
 	_draw_dots(tier)
 	_draw_places(tier)
 	_draw_waypoints(tier)   # menus_v1: unlocked places and your marks
+	_draw_objectives(tier)  # build-1-40 B2: the tracked campaign stages
 	_draw_player()
 	_draw_scale_and_north(sz)
 	_draw_legend(sz)
@@ -518,12 +692,14 @@ func _draw_places(tier: int) -> void:
 		if members.size() == 1:
 			var i: int = members[0]
 			var p: Dictionary = places[i]
+			if i == selected:   # build-1-40 C4: the selected place
+				_view.draw_arc(s, 17.0, 0.0, TAU, 28, GOLD, 3.0)
 			_icon(str(p.get("type", "view")), s, 11.0 if hot else 9.0, hot, bool(p.get("interior", false)))
 			if i < 10:
 				_text(str((i + 1) % 10), s + Vector2(-16, -10), 11, Color(1, 1, 1, 0.8))
 			_text(String(p.get("name", "")), s + Vector2(15, 6), 17 if hot else 15, GOLD if hot else Color.WHITE)
 			if hot:
-				_text("%s  ·  click to fast travel" % String(p.get("note", "")), s + Vector2(15, 25), 13, Color(0.8, 0.95, 1.0))
+				_text("%s  ·  %s" % [String(p.get("note", "")), "click to select" if campaign_map else "click to fast travel"], s + Vector2(15, 25), 13, Color(0.8, 0.95, 1.0))
 		else:
 			var r2 := 15.0 if hot else 13.0
 			_view.draw_circle(s, r2 + 3.0, INK)
@@ -577,6 +753,15 @@ func _icon(type: String, s: Vector2, r: float, hot: bool, interior: bool = false
 			_view.draw_circle(s + Vector2(0, g * 0.3), g * 0.4, INK)
 			for k in 3:
 				_view.draw_circle(s + Vector2((float(k) - 1.0) * g * 0.55, -g * 0.45), g * 0.2, INK)
+		"grave":   # build-1-40 C4: a waygrave stone (rounded top) on a ledge
+			_view.draw_circle(s + Vector2(0, -g * 0.3), g * 0.45, INK)
+			_view.draw_rect(Rect2(s + Vector2(-g * 0.45, -g * 0.3), Vector2(g * 0.9, g * 0.95)), INK)
+			_view.draw_line(s + Vector2(-g * 0.85, g * 0.75), s + Vector2(g * 0.85, g * 0.75), INK, 2.0)
+		"town":    # build-1-40 C4: two roofs
+			for k in 2:
+				var o := s + Vector2((float(k) - 0.5) * g * 0.95, g * 0.15 - float(k) * g * 0.25)
+				_view.draw_colored_polygon(PackedVector2Array([o + Vector2(0, -g * 0.55), o + Vector2(g * 0.45, -g * 0.1),
+					o + Vector2(g * 0.45, g * 0.5), o + Vector2(-g * 0.45, g * 0.5), o + Vector2(-g * 0.45, -g * 0.1)]), INK)
 		_:
 			_view.draw_circle(s, g * 0.4, INK)
 
@@ -624,9 +809,9 @@ func _draw_scale_and_north(sz: Vector2) -> void:
 ## A small legend in the corner: the icon types this map uses, the live dots, the zoom hint.
 func _draw_legend(sz: Vector2) -> void:
 	var types: Array[String] = []
-	for p: Dictionary in places:
-		var t := str(p.get("type", "view"))
-		if not types.has(t):
+	for i in places.size():
+		var t := str((places[i] as Dictionary).get("type", "view"))
+		if not types.has(t) and (not campaign_map or _place_visible(i)):
 			types.append(t)
 	var rows := types.size() + (1 if not _dots.is_empty() else 0)
 	var h := 22.0 * rows + 38.0
@@ -643,6 +828,42 @@ func _draw_legend(sz: Vector2) -> void:
 		_view.draw_circle(Vector2(o.x + 14, y - 5), 4.0, Color(0.62, 0.95, 0.45))
 		_view.draw_circle(Vector2(o.x + 26, y - 5), 4.0, Color(1.0, 0.7, 0.85))
 		_text("creatures, people", Vector2(o.x + 36, y), 13, Color.WHITE)
+
+
+## build-1-40 C4: the long roads between regions the adventure has revealed (Waypoints.route_revealed): an ink casing
+## and a dashed gold line, the road's name at its middle once zoomed in.
+func _draw_routes(tier: int) -> void:
+	if not campaign_map:
+		return
+	var wps := get_node_or_null(^"/root/Waypoints")
+	if wps == null:
+		return
+	for rid: String in revealed_routes():
+		var r: Dictionary = wps.call("route", rid)
+		var pts: PackedVector3Array = r.get("points", PackedVector3Array())
+		if pts.size() < 2:
+			continue
+		var sp := PackedVector2Array()
+		for p: Vector3 in pts:
+			sp.append(_img_to_screen(_world_to_img(p)))
+		_view.draw_polyline(sp, ROUTE_INK, 5.0, true)
+		for k in sp.size() - 1:
+			_view.draw_dashed_line(sp[k], sp[k + 1], ROUTE_COLOUR, 2.5, 7.0, false)
+		if tier >= 1:
+			var mid := sp[sp.size() >> 1]
+			_text(str(r.get("name", rid)), mid + Vector2(10, -8), 13, ROUTE_COLOUR)
+
+
+## build-1-40 C4: the ids of the routes the map draws now (tests).
+func revealed_routes() -> Array[String]:
+	var out: Array[String] = []
+	var wps := get_node_or_null(^"/root/Waypoints")
+	if not campaign_map or wps == null:
+		return out
+	for rid: String in wps.call("route_ids"):
+		if bool(wps.call("route_revealed", rid)):
+			out.append(rid)
+	return out
 
 
 func _draw_dots(tier: int) -> void:
@@ -676,6 +897,8 @@ func _make_clusters(tier: int) -> void:
 	for i in places.size():
 		var p: Dictionary = places[i]
 		if int(p.get("tier", 0)) > tier and i != _hover:
+			continue
+		if campaign_map and not _place_visible(i):   # build-1-40 C4: not revealed yet
 			continue
 		_shown.append(i)
 		var s := _place_screen(i)
@@ -862,6 +1085,9 @@ func planet_view() -> Control:
 func travel_to_region(id: String) -> bool:
 	if id == region_id or AnimaTravel.is_busy():
 		return false
+	if _campaign_active():   # build-1-40 A2: no region travel during the adventure
+		_campaign_flash()
+		return false
 	set_open(false)
 	var ok := AnimaTravel.go(get_tree(), id)
 	if hud and is_instance_valid(hud) and hud.has_method("flash"):
@@ -872,6 +1098,12 @@ func travel_to_region(id: String) -> bool:
 
 func _travel(i: int) -> void:
 	if i < 0 or i >= places.size():
+		return
+	if campaign_map:   # build-1-40 C4: a click selects; FAST TRAVEL (discovered places only) goes
+		select_place(i)
+		return
+	if _campaign_active():   # build-1-40 A2: no map teleport during the adventure (it skipped the opening)
+		_campaign_flash()
 		return
 	_find_player()
 	if player == null:
@@ -975,6 +1207,8 @@ func _refresh_waypoints() -> void:
 		_wp_list.add_child(_label("Saved locations are off (no Waypoints autoload).", 13, Color(0.8, 0.85, 0.95)))
 		return
 	var here: Array = wps.call("in_region", region_id, false)
+	if campaign_map:   # build-1-40 C4: places not revealed yet stay off the list too
+		here = here.filter(func(w: Dictionary) -> bool: return not bool(w.get("campaign", false)) or bool(wps.call("place_revealed", w)))
 	var found := 0
 	for w: Dictionary in here:
 		if bool(wps.call("is_unlocked", str(w["id"]))):
@@ -1066,3 +1300,40 @@ func _draw_waypoints(tier: int) -> void:
 ## Number of rows in the waypoints tab (tests).
 func waypoint_rows() -> int:
 	return _wp_list.get_child_count() if _wp_list else 0
+
+
+## build-1-40 A2: true while an adventure profile is entered (Campaign autoload).
+func _campaign_active() -> bool:
+	var c := get_node_or_null(^"/root/Campaign")
+	return c != null and bool(c.call("is_active"))
+
+
+func _campaign_flash() -> void:
+	if hud and is_instance_valid(hud) and hud.has_method("flash"):
+		hud.call("flash", "Fast travel is closed during the adventure: walk there", 3.0)
+
+
+## build-1-40 B2: objective pins of the tracked campaign stages (hub only: canon positions are hub coordinates).
+## A gold diamond with an ink "!" for an objective, a gold ring for a hand-in; the quest's name beside it once zoomed
+## in (tier 1+; the whole-region view shows the shapes only, to stay readable).
+func objective_pins() -> Array[Dictionary]:
+	if region_id != "hub" or not _campaign_active() or not is_inside_tree():
+		return []
+	return Interaction.objective_pins(get_tree())
+
+
+func _draw_objectives(tier: int) -> void:
+	for pin: Dictionary in objective_pins():
+		var s := _img_to_screen(_xz_to_img(float(pin["x"]), float(pin["z"])))
+		var g := 9.0
+		if str(pin["kind"]) == "turn_in":
+			_view.draw_circle(s, g + 2.0, INK)
+			_view.draw_arc(s, g - 1.0, 0.0, TAU, 24, GOLD, 3.0)
+			_view.draw_circle(s, 2.5, GOLD)
+		else:
+			_view.draw_colored_polygon(PackedVector2Array([s + Vector2(0, -g - 2), s + Vector2(g + 2, 0), s + Vector2(0, g + 2), s + Vector2(-g - 2, 0)]), INK)
+			_view.draw_colored_polygon(PackedVector2Array([s + Vector2(0, -g), s + Vector2(g, 0), s + Vector2(0, g), s + Vector2(-g, 0)]), GOLD)
+			_view.draw_line(s + Vector2(0, -5), s + Vector2(0, 1.5), INK, 2.0)
+			_view.draw_circle(s + Vector2(0, 4.2), 1.3, INK)
+		if tier >= 1:
+			_text(str(pin["title"]), s + Vector2(14, -2), 13, GOLD)

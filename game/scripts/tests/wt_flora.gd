@@ -99,7 +99,7 @@ func _plant(name: String) -> Dictionary:
 	if plant_cache.has(name):
 		return plant_cache[name]
 	var res := {}
-	var ps = load(LIB + name + ".gltf")
+	var ps := load(LIB + name + ".gltf") as PackedScene
 	if ps != null:
 		var n: Node = ps.instantiate()
 		var mi := _first_mesh(n)
@@ -120,7 +120,7 @@ func _first_mesh(n: Node) -> MeshInstance3D:
 
 func build(islands: Dictionary, json_path: String) -> Dictionary:
 	var txt := FileAccess.get_file_as_string(json_path)
-	var data = JSON.parse_string(txt)
+	var data: Variant = JSON.parse_string(txt)
 	if typeof(data) != TYPE_DICTIONARY:
 		push_error("bad flora json " + json_path)
 		return {}
@@ -129,7 +129,7 @@ func build(islands: Dictionary, json_path: String) -> Dictionary:
 	rng.seed = 11
 	var n_leaf := 0
 	var n_plant := 0
-	for iname in data.keys():
+	for iname: String in (data as Dictionary).keys():
 		if not islands.has(iname): continue
 		var host: Node3D = islands[iname]
 		var rec: Dictionary = data[iname]
@@ -160,11 +160,11 @@ func build(islands: Dictionary, json_path: String) -> Dictionary:
 			n_leaf += leaves.size()
 		# plants: one MultiMesh per kind
 		var by_kind := {}
-		for P in rec.get("plants", []):
+		for P: Array in rec.get("plants", []):
 			var k: String = P[0]
 			if not by_kind.has(k): by_kind[k] = []
 			by_kind[k].append(P)
-		for k in by_kind.keys():
+		for k: String in by_kind.keys():
 			var pl := _plant(k)
 			if pl.is_empty(): continue
 			var arr: Array = by_kind[k]

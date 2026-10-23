@@ -23,6 +23,14 @@ signal mirrored(from_path: String, to_path: String)
 
 ## Tests point the mirror at a scratch folder with this.
 var folder_override: String = ""
+## build-1-40 A2: "profiles/<name>/" while the Campaign autoload's paths point at an adventure profile (its
+## paths_profile), else "". The profile's saves, roster and inventory then never overwrite the mirror copies of the main
+## ones (the mirror flattens by file name). Read-only: the mirror works it out itself, nothing sets it.
+var subfolder: String:
+	get:
+		var c := get_node_or_null(^"/root/Campaign")
+		var p := str(c.get("paths_profile")) if c and c.get("paths_profile") != null else ""
+		return "profiles/%s/" % p if p != "" else ""
 ## A failed copy is reported once per session (warned); warnings_logged counts what was reported (tests read it).
 var warned: bool = false
 var warnings_logged: int = 0
@@ -62,6 +70,10 @@ func mirror_dir() -> String:
 		d = STUDIO_DIR if OS.get_name() == "Windows" and DirAccess.dir_exists_absolute("C:/LocalStudio") else ""
 	if d != "" and not d.ends_with("/") and not d.ends_with("\\"):
 		d += "/"
+	if d != "" and subfolder != "":
+		d = d.path_join(subfolder)   # build-1-40 A2: an adventure profile mirrors into its own subfolder
+		if not d.ends_with("/"):
+			d += "/"
 	return d
 
 

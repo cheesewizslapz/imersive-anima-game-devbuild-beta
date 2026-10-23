@@ -7,15 +7,23 @@ extends RefCounted
 ## armour pieces have no 3D files yet and change nothing on the body.
 ## merge v3.4 (Oct 12): a held item with no 3D model shows the plain stand-in of its kind (assets/gear/standins/), so a
 ## pick always changes what is in the hand; only an empty slot gives the body's own weapon back.
+## build-1-40 B0-data (Oct 20): item() also resolves the canon campaign equipment (the EQ_* weapons and armour and the
+## TRINKET_* pieces in data/campaign/catalog/items_campaign.json, every record whose "slot" a paper-doll slot accepts), so
+## the Bag can equip them. items() stays the legacy list (starting kit, Gear picker, collection page are unchanged);
+## canon_items() lists the canon pieces. A legacy id always wins over a canon one. Tools (TOOL_*) have no paper-doll
+## slot: they are profession tools, not gear here.
 
 const SLOTS := "res://data/gear/slots.json"
 const ITEMS := "res://data/gear/items.json"
+const CANON_ITEMS := "res://data/campaign/catalog/items_campaign.json"
 const STANDINS := "res://assets/gear/standins/%s.tscn"
 const STANDIN_KINDS: Array[String] = ["sword", "axe", "hammer", "bow", "staff", "shield", "gauntlet"]
 const STANDIN_HEIGHT := 2.05   ## the stand-ins are made for a 2.05 m body and scaled by height like the real items
 
 static var _slots: Array = []
 static var _items: Dictionary = {}
+static var _canon: Dictionary = {}
+static var _canon_loaded: bool = false
 
 
 static func _json(path: String) -> Dictionary:
@@ -54,8 +62,27 @@ static func items() -> Dictionary:
 	return _items
 
 
+## The canon campaign pieces a paper-doll slot can hold (id -> items_campaign record), read once.
+static func canon_items() -> Dictionary:
+	if not _canon_loaded:
+		_canon_loaded = true
+		var accepted := {}
+		for s: Dictionary in slots():
+			for a: Variant in s.get("accepts", []):
+				accepted[str(a)] = true
+		for v: Variant in _json(CANON_ITEMS).get("items", []):
+			if v is Dictionary and accepted.has(str((v as Dictionary).get("slot", ""))):
+				_canon[str((v as Dictionary).get("id", ""))] = v
+	return _canon
+
+
+static func is_canon(id: String) -> bool:
+	return not items().has(id) and canon_items().has(id)
+
+
 static func item(id: String) -> Dictionary:
-	return items().get(id, {})
+	var it: Dictionary = items().get(id, {})
+	return it if not it.is_empty() else canon_items().get(id, {})
 
 
 static func has_3d(id: String) -> bool:

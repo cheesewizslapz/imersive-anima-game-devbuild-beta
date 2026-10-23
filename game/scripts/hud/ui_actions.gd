@@ -5,7 +5,10 @@ extends Node
 ## cooldowns, the global cooldown). In the real game the HUD's game bridge (scripts/hud/game_bridge.gd) takes the
 ## game's own abilities and windows; later a server can answer the same requests and the HUD never notices.
 ## Every request returns a short result word: "ok", "unknown", "cooldown", "gcd", "busy", "no_resource",
-## "no_target", "empty", "locked", "refused".
+## "no_target", "out_of_range", "empty", "locked", "refused", "later" (a window that comes in a later phase).
+## build-1-40 C3 (2026-10-20): while a game bridge is attached (the real game) nothing is simulated here any more: a
+## spell or item the game has no runner for is refused ("refused", "Not available here") instead of landing on the
+## local stand-in, and a cast whose time runs out ends without a local landing (the game owns the result).
 
 signal requested(what: String, args: Dictionary)   ## every request, for tests and logs
 signal window_requested(window: String)
@@ -51,6 +54,9 @@ func request_cast(spell_id: String, target_id: String = "target") -> String:
 		return _log("cast", args, "unknown")
 	if bridge != null and str(def.get("source", "")) == "game" and bridge.has_method("run_spell"):
 		return _log("cast", args, str(bridge.call("run_spell", spell_id)))
+	if bridge != null:   # build-1-40 C3: no local stand-in success while the real game is attached
+		UiState.push_error("Not available here")
+		return _log("cast", args, "refused")
 	if not UiState.cast_of("player").is_empty():
 		UiState.push_error("Already casting")
 		return _log("cast", args, "busy")
@@ -109,7 +115,8 @@ func update() -> void:
 	if not c.is_empty() and UiState.now() >= float(c["start"]) + float(c["duration"]):
 		var sid := str(c["spell_id"])
 		UiState.end_cast("player", true)
-		_land(sid)
+		if bridge == null:   # build-1-40 C3: with the real game attached the game lands its own casts
+			_land(sid)
 	UiState.expire_auras()
 
 
@@ -125,6 +132,11 @@ func request_use_item(item_id: String) -> String:
 	var args := {"item": item_id}
 	if def.is_empty():
 		return _log("use_item", args, "unknown")
+	if bridge != null:   # build-1-40 C3: the real game's items go through the game; nothing lands locally
+		if bridge.has_method("use_item"):
+			return _log("use_item", args, str(bridge.call("use_item", item_id)))
+		UiState.push_error("Not available here")
+		return _log("use_item", args, "refused")
 	if UiState.cooldown_left(item_id) > 0.0:
 		UiState.push_error("Not ready yet")
 		return _log("use_item", args, "cooldown")

@@ -49,7 +49,7 @@ const ACTIONS: Dictionary = {
 	"run": [KEY_SHIFT],
 	"jump": [KEY_SPACE],
 	"tree_climb": [KEY_Z],
-	"tree_build": [KEY_U],
+	"tree_build": [KEY_INSERT],
 	"tree_place": [KEY_ENTER],
 	"tree_rotate": [KEY_PAGEUP],
 	"tree_remove": [KEY_DELETE],

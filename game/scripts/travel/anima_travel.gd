@@ -40,6 +40,11 @@ static func go(tree: SceneTree, region_id: String, spawn: String = "") -> bool:
 		return false
 	if region_id == current_region(tree) and spawn == "":
 		return false
+	# build-1-40 B1: the one travel gate while an adventure is entered (map, holotable, beacons, void doors and saves
+	# all come through here); only trips the Campaign approves (or the way back into its world) go ahead.
+	var camp := tree.root.get_node_or_null(^"Campaign")
+	if camp != null and bool(camp.call("is_active")) and not bool(camp.call("travel_allowed", region_id, spawn, current_region(tree))):
+		return false
 	var p := TravelPortal.new()
 	p.name = "TravelPortal"
 	tree.root.add_child(p)

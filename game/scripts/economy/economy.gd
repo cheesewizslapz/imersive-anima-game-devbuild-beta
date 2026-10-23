@@ -9,6 +9,7 @@ extends Node
 ## Nothing here draws anything: messages go through Notify (see Drops).
 
 signal balance_changed(uid: String, balance: int)
+signal copper_changed(uid: String, copper: int)   ## build-1-40 A2: the campaign's integer copper
 
 const SafeFile := preload("res://scripts/save/safe_file.gd")
 const CONFIG := "res://data/economy/economy.json"
@@ -86,6 +87,13 @@ func _fix(e: Dictionary) -> void:
 	e["pity"] = py
 	var fc: Dictionary = e["first_clears"] if e.get("first_clears") is Dictionary else {}
 	e["first_clears"] = fc
+	# build-1-40 A2: campaign copper sits beside the shards (only on records that have it; shards never revalued)
+	if e.has("copper") or e.has("copper_receipts"):
+		e["copper"] = clampi(int(e.get("copper", 0)), 0, top)
+		var cr: Dictionary = e["copper_receipts"] if e.get("copper_receipts") is Dictionary else {}
+		for k: String in cr.keys():
+			cr[k] = int(cr[k])
+		e["copper_receipts"] = cr
 
 
 ## The live record of `uid` (the roster character's own dictionary, made on first use). Edit it only through this API.
@@ -152,6 +160,66 @@ func _change(delta: int, reason: String, uid: String) -> Dictionary:
 ## The last (up to 50) changes of a character, newest last: [{"t", "delta", "reason", "balance"}].
 func receipts(uid: String = "") -> Array:
 	return (record(uid)["receipts"] as Array).duplicate(true)
+
+
+# --- campaign copper (build-1-40 A2, PROVISIONAL) -------------------------------------------------------------------------
+# The adventure's currency: whole copper, 100 copper = 1 silver, 100 silver = 1 gold (canon opening_content_subset).
+# Kept in the same character record as "copper" with a ledger "copper_receipts" {receipt_key: delta}: a receipt key
+# pays once, ever. A new profile starts at 0. Legacy shards are untouched.
+
+func copper(uid: String = "") -> int:
+	return int(record(uid).get("copper", 0))
+
+
+## Adds `amount` copper once per receipt key. {"key", "delta", "copper"}, or {} when refused (bad amount, empty or
+## already used key).
+func add_copper(receipt_key: String, amount: int, uid: String = "") -> Dictionary:
+	if amount <= 0 or receipt_key == "":
+		return {}
+	return _copper_change(receipt_key, amount, uid)
+
+
+## Spends `amount` copper once per receipt key if the character has it. Same result shape as add_copper.
+func spend_copper(receipt_key: String, amount: int, uid: String = "") -> Dictionary:
+	if amount <= 0 or receipt_key == "" or copper(uid) < amount:
+		return {}
+	return _copper_change(receipt_key, -amount, uid)
+
+
+func has_copper_receipt(receipt_key: String, uid: String = "") -> bool:
+	var cr: Variant = record(uid).get("copper_receipts", {})
+	return cr is Dictionary and (cr as Dictionary).has(receipt_key)
+
+
+func _copper_change(key: String, delta: int, uid: String) -> Dictionary:
+	var u := resolve_uid(uid)
+	var e := record(u)
+	if not (e.get("copper_receipts") is Dictionary):
+		e["copper_receipts"] = {}
+	var cr: Dictionary = e["copper_receipts"]
+	if cr.has(key):
+		return {}
+	var after := clampi(int(e.get("copper", 0)) + delta, 0, int(config.get("max_balance", 999999999)))
+	cr[key] = after - int(e.get("copper", 0))
+	e["copper"] = after
+	_mark_dirty()
+	copper_changed.emit(u, after)
+	return {"key": key, "delta": int(cr[key]), "copper": after}
+
+
+## 12000 -> "1 gold 20 silver"; 0 -> "0 copper"; 105 -> "1 silver 5 copper".
+static func format_copper(n: int) -> String:
+	var v := maxi(n, 0)
+	var gold := floori(v / 10000.0)
+	var silver := floori(v / 100.0) % 100
+	var parts: PackedStringArray = []
+	if gold > 0:
+		parts.append("%d gold" % gold)
+	if silver > 0:
+		parts.append("%d silver" % silver)
+	if v % 100 > 0 or parts.is_empty():
+		parts.append("%d copper" % (v % 100))
+	return " ".join(parts)
 
 
 # --- counters kept per character ----------------------------------------------------------------------------------------

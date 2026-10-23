@@ -7,6 +7,7 @@ const DIR := "res://assets/world_tree_v4/"
 const ISLAND_EXPORT_ELEVATION := 322.72
 const WalkingCollision := preload("res://scripts/world/world_tree_collision.gd")
 const IslandBlendShader := preload("res://shaders/world_tree/island_rock_moss.gdshader")
+const WtFlora := preload("res://scripts/tests/wt_flora.gd")
 @export var walking_collision_enabled := true
 const GLASS := [
 	"res://materials/void_glass.tres",
@@ -47,7 +48,7 @@ func _ready() -> void:
 	_collect_islands(isl, rng)
 	_build_island_collision()
 	if not has_meta("no_flora"):
-		var fl = preload("res://scripts/tests/wt_flora.gd").new()
+		var fl := WtFlora.new()
 		fl.build(island_nodes, DIR + "island_flora_instances_lod1.json")
 	_build_anima_contacts.call_deferred()
 
@@ -57,19 +58,20 @@ func _build_tree_canopy(tree: Node3D) -> void:
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not data is Dictionary: return
 	var chunks := {}
-	for key in data:
+	for key: String in (data as Dictionary):
 		var host := Node3D.new()
 		host.name = key
 		tree.add_child(host)
 		chunks[key] = host
-	preload("res://scripts/tests/wt_flora.gd").new().build(chunks, path)
+	WtFlora.new().build(chunks, path)
 
 func _build_anima_contacts() -> void:
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIR + "waterfalls_lod1.json"))
 	if not data is Array: return
 	var islands := get_node("Islands") as Node3D
-	for fall in data:
-		var p := Vector3(float(fall.pool[0]), float(fall.terrain_y) - ISLAND_EXPORT_ELEVATION, -float(fall.pool[1]))
+	for fall: Dictionary in (data as Array):
+		var pool: Array = fall["pool"]
+		var p := Vector3(float(pool[0]), float(fall["terrain_y"]) - ISLAND_EXPORT_ELEVATION, -float(pool[1]))
 		preload("res://scripts/world/anima_contact.gd").make(self, islands.to_global(p))
 
 func _anchor_island_elevation(islands: Node3D) -> void:
@@ -112,7 +114,7 @@ func _finish_grounded_tree(tree: Node3D) -> void:
 		WalkingCollision.build(tree)
 
 func _load_scene(path: String) -> Node:
-	var ps = load(path)
+	var ps := load(path) as PackedScene
 	if ps == null:
 		push_error("missing " + path)
 		return null
@@ -121,7 +123,7 @@ func _load_scene(path: String) -> Node:
 func _process(dt: float) -> void:
 	t_total += dt
 	if drift_on:
-		for d in drift:
+		for d: Dictionary in drift:
 			var n: Node3D = d["n"]
 			var t: float = t_total * d["sp"] + d["ph"]
 			n.position = d["p"] + Vector3(sin(t) * d["amp"], sin(t * 1.3 + 1.0) * d["amp"] * 0.7, cos(t * 0.8) * d["amp"])
@@ -135,10 +137,10 @@ func _collect_islands(n: Node, rng: RandomNumberGenerator) -> void:
 			_collect_islands(c, rng)
 
 func _build_island_collision() -> void:
-	for id in island_nodes:
+	for id: String in island_nodes:
 		var island := island_nodes[id] as Node3D
 		var faces := PackedVector3Array()
-		for mi in _meshes(island):
+		for mi: MeshInstance3D in _meshes(island):
 			var transform_to_island: Transform3D = island.global_transform.affine_inverse() * mi.global_transform
 			var mesh: Mesh = mi.mesh
 			for surface in mesh.get_surface_count():
@@ -205,7 +207,7 @@ func _living_bark() -> ShaderMaterial:
 
 func _restyle(root: Node) -> void:
 	var cache := {}
-	for mi in _meshes(root):
+	for mi: MeshInstance3D in _meshes(root):
 		var m: Mesh = mi.mesh
 		if m == null: continue
 		for s in m.get_surface_count():
@@ -222,13 +224,13 @@ func _restyle(root: Node) -> void:
 				mi.set_surface_override_material(s, rep)
 				continue
 			match nm:
-				"M_Anima": rep = _cached(cache, nm, func(): return _emissive(Color(0.25, 0.82, 0.65), 0.85))
-				"M_AnimaViolet": rep = _cached(cache, nm, func(): return _emissive(Color(0.52, 0.32, 0.82), 0.75))
-				"M_Bloom": rep = _cached(cache, nm, func(): return _emissive(Color(1.0, 0.4, 0.85), 2.6, 0.2))
-				"M_VineIndigo": rep = _cached(cache, nm, func(): return _emissive(Color(0.25, 0.2, 0.55), 1.0 if root.name == "Islands" else 0.35, 0.65))
-				"M_VineViolet": rep = _cached(cache, nm, func(): return _emissive(Color(0.4, 0.25, 0.65), 1.3 if root.name == "Islands" else 0.4, 0.65))
-				"M_VineTeal": rep = _cached(cache, nm, func(): return _emissive(Color(0.18, 0.6, 0.45), 1.5 if root.name == "Islands" else 0.45, 0.65))
-				"M_Water": rep = _cached(cache, nm, func(): return _water())
+				"M_Anima": rep = _cached(cache, nm, func() -> Material: return _emissive(Color(0.25, 0.82, 0.65), 0.85))
+				"M_AnimaViolet": rep = _cached(cache, nm, func() -> Material: return _emissive(Color(0.52, 0.32, 0.82), 0.75))
+				"M_Bloom": rep = _cached(cache, nm, func() -> Material: return _emissive(Color(1.0, 0.4, 0.85), 2.6, 0.2))
+				"M_VineIndigo": rep = _cached(cache, nm, func() -> Material: return _emissive(Color(0.25, 0.2, 0.55), 1.0 if root.name == "Islands" else 0.35, 0.65))
+				"M_VineViolet": rep = _cached(cache, nm, func() -> Material: return _emissive(Color(0.4, 0.25, 0.65), 1.3 if root.name == "Islands" else 0.4, 0.65))
+				"M_VineTeal": rep = _cached(cache, nm, func() -> Material: return _emissive(Color(0.18, 0.6, 0.45), 1.5 if root.name == "Islands" else 0.45, 0.65))
+				"M_Water": rep = _cached(cache, nm, func() -> Material: return _water())
 				"M_VoidGlass":
 					var gi := int(abs(hash(String(mi.get_path())))) % GLASS.size()
 					if ResourceLoader.exists(GLASS[gi]) and not _flag("_wt_noglass.flag"):
@@ -246,7 +248,7 @@ func _restyle(root: Node) -> void:
 						b.cull_mode = BaseMaterial3D.CULL_DISABLED
 						if b.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
 							b.alpha_scissor_threshold = 0.5
-						rep = _cached(cache, String(mat.resource_path) + nm + str(mat.get_instance_id()), func(): return b)
+						rep = _cached(cache, String(mat.resource_path) + nm + str(mat.get_instance_id()), func() -> Material: return b)
 			if rep != null:
 				mi.set_surface_override_material(s, rep)
 

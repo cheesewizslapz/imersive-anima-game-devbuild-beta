@@ -23,7 +23,13 @@ signal slot_deleting(slot: String, path: String)   ## v4.0: about to delete a sl
 
 const SafeFile := preload("res://scripts/save/safe_file.gd")
 const BodyAlias := preload("res://scripts/character/body_alias.gd")   ## merge v3.4: old body ids -> the bodies that replaced them
-const SAVE_VERSION := 5   ## v5 adds saved tree/branch platforms; older saves start with none.
+const SAVE_VERSION := 6   ## v5 adds saved tree/branch platforms; older saves start with none.
+## build-1-40 A2 (Oct 20): v6 fills "quests" with {"campaign": Campaign.save_state()} inside an adventure profile and
+## stamps campaign_revision / campaign_uid on the player, inventory, economy and adventure sections (a save whose
+## stamps differ is refused). Older saves migrate with an empty campaign (legacy play, no adventure).
+## The adventure's critical checkpoint (Campaign.critical_save) writes this slot directly, never through the
+## throttled autosave; it is listed only while a profile is entered (its saves live in the profile's own folder).
+const CHECKPOINT_SLOT := "checkpoint"
 ## skills (Oct 12): v3 adds the "adventure" section (every character's adventure skills, AdventureSkills.save_state)
 ## economy (Oct 13): v4 adds the "economy" section (every character's shards, receipts, pity and first clears, Economy.save_state)
 const GAME := "Immersive Anima"
@@ -86,13 +92,18 @@ func auto_ids() -> Array[String]:
 
 
 func all_ids() -> Array[String]:
-	var out: Array[String] = ["quick"]
+	var out: Array[String] = []
+	if _campaign_active():
+		out.append(CHECKPOINT_SLOT)
+	out.append("quick")
 	out.append_array(auto_ids())
 	out.append_array(manual_ids())
 	return out
 
 
 func slot_title(id: String) -> String:
+	if id == CHECKPOINT_SLOT:
+		return "Checkpoint"
 	if id == "quick":
 		return "Quicksave"
 	if id.begins_with("auto_"):
@@ -153,7 +164,7 @@ func save_slot(id: String, kind: String = "manual") -> bool:
 	var e := SafeFile.write_atomic(slot_path(id), text)
 	var ok := e == OK
 	if ok:
-		var img := _capture()
+		var img := _capture() if kind != "critical" else null   # A2: a checkpoint never stalls on a GPU readback
 		if img:
 			img.save_png(thumb_path(id))
 		elif FileAccess.file_exists(thumb_path(id)):
@@ -275,7 +286,7 @@ func gather(id: String = "", kind: String = "manual") -> Dictionary:
 	visited.sort()
 	var disc: Dictionary = wp.call("discoveries_state") if wp else {"waypoints": []}
 	disc["regions_visited"] = Array(visited)
-	return {
+	var out := {
 		"meta": {"version": SAVE_VERSION, "game": GAME, "game_version": _game_version(), "kind": kind, "slot": id,
 			"saved_at": now, "saved_unix": Time.get_unix_time_from_system(), "playtime_s": snappedf(playtime, 0.1),
 			"region_id": region, "region_name": rname, "location": place if place != "" else rname,
@@ -289,6 +300,37 @@ func gather(id: String = "", kind: String = "manual") -> Dictionary:
 		"adventure": _adventure().call("save_state") if _adventure() else {},
 		"economy": _economy().call("save_state") if _economy() else {},
 	}
+	# build-1-40 A2: the adventure's state, at one revision with the sections it pays into
+	var camp := _campaign()
+	var cs: Dictionary = camp.call("save_state") if camp else {}
+	if not cs.is_empty():
+		out["quests"] = {"campaign": cs}
+		for sec: String in CAMPAIGN_STAMPED:
+			if out.get(sec) is Dictionary:
+				(out[sec] as Dictionary)["campaign_revision"] = int(cs.get("revision", 0))
+				(out[sec] as Dictionary)["campaign_uid"] = str(cs.get("character_uid", ""))
+	return out
+
+
+## The sections a v6 campaign save stamps with the campaign's revision and character (a mixed save is refused).
+const CAMPAIGN_STAMPED: Array[String] = ["player", "inventory", "economy", "adventure"]
+
+
+## "" when a save's campaign section and its stamped sections agree (or it has no campaign), else why not.
+func campaign_mismatch(data: Dictionary) -> String:
+	var q: Variant = data.get("quests", {})
+	var cs: Variant = (q as Dictionary).get("campaign", {}) if q is Dictionary else {}
+	if not (cs is Dictionary) or (cs as Dictionary).is_empty():
+		return ""
+	var rev := int((cs as Dictionary).get("revision", -1))
+	var uid := str((cs as Dictionary).get("character_uid", ""))
+	for sec: String in CAMPAIGN_STAMPED:
+		var s: Variant = data.get(sec)
+		if not (s is Dictionary) or not (s as Dictionary).has("campaign_revision"):
+			return "the %s section has no campaign revision" % sec
+		if int((s as Dictionary)["campaign_revision"]) != rev or str((s as Dictionary).get("campaign_uid", "")) != uid:
+			return "the %s section is at another campaign revision" % sec
+	return ""
 
 
 # --- loading ----------------------------------------------------------------------------------------------------
@@ -350,6 +392,12 @@ func _migrate(d: Dictionary) -> Dictionary:
 	if v < 5:
 		d["building"] = {}
 		meta["version"] = 5
+		v = 5
+	if v < 6:
+		# build-1-40 A2 (Oct 20): an older save has no campaign; it loads as legacy play (Campaign stays inactive)
+		if not (d.get("quests") is Dictionary):
+			d["quests"] = {}
+		meta["version"] = 6
 	var plm: Dictionary = d["player"]
 	plm["character"] = BodyAlias.resolve(str(plm.get("character", "")))
 	if meta.has("character"):
@@ -369,9 +417,15 @@ func load_slot(id: String) -> bool:
 		_flash("Busy travelling: try again in a moment", 2.0)
 		loaded.emit(id, false, "busy")
 		return false
+	var data: Dictionary = r["data"]
+	var mixed := campaign_mismatch(data)   # build-1-40 A2: one revision across the campaign and what it paid into
+	if mixed != "":
+		print("SaveManager: %s refused: %s" % [id, mixed])
+		_flash("That adventure save is not consistent (%s); load another save" % mixed, 3.5)
+		loaded.emit(id, false, "mixed revision")
+		return false
 	last_load = {"slot": id, "from": r["from"]}
 	_resume_game()
-	var data: Dictionary = r["data"]
 	var meta: Dictionary = data["meta"]
 	playtime = float(meta.get("playtime_s", 0.0))
 	_since_auto = 0.0
@@ -396,6 +450,12 @@ func load_slot(id: String) -> bool:
 	var eco := _economy()
 	if eco and data.get("economy") is Dictionary and not (data["economy"] as Dictionary).is_empty():
 		eco.call("load_state", data["economy"])
+	# build-1-40 A2: the adventure's state ({} = none: an old save, or legacy play)
+	var camp := _campaign()
+	if camp:
+		var q: Variant = data.get("quests", {})
+		var cs: Variant = (q as Dictionary).get("campaign", {}) if q is Dictionary else {}
+		camp.call("load_state", cs if cs is Dictionary else {})
 	var pl: Dictionary = data["player"]
 	var pa: Array = pl["position"]
 	var xf := Transform3D(Basis(Vector3.UP, deg_to_rad(float(pl.get("facing_deg", 0.0)))), Vector3(float(pa[0]), float(pa[1]), float(pa[2])))
@@ -664,6 +724,15 @@ func _economy() -> Node:
 
 func _inventory() -> Node:
 	return get_node_or_null(^"/root/Inventory")
+
+
+func _campaign() -> Node:
+	return get_node_or_null(^"/root/Campaign")
+
+
+func _campaign_active() -> bool:
+	var c := _campaign()
+	return c != null and bool(c.call("is_active"))
 
 
 func _region() -> String:

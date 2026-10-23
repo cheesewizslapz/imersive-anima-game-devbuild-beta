@@ -17,8 +17,16 @@ signal ability_unlocked(id: String, uid: String)
 signal bars_changed(uid: String)
 signal style_changed(style: String)
 signal data_changed(uid: String)
+signal class_xp_gained(amount: int, receipt_key: String, uid: String)   ## build-1-40 A2: the canon class track
+signal class_level_up(level: int, uid: String)
+## build-1-40 B5: the class techniques of an adventure run in scripts/campaign/combat_authority.gd (our child
+## "CombatAuthority", reached through combat()). In an adventure the legacy abilities are locked (is_unlocked false),
+## the legacy body kit is never applied, the legacy skill multipliers are 1.0, bar set 1 holds the class techniques
+## (campaign_bar_sync) and class levels stop at the build's campaign_level_cap (40).
 
 const SKILLS := "res://data/skills/adventure_skills.json"
+## build-1-40 A2: canon class XP track (xp_curves.json, track "class"): one class level = the overall level.
+const CLASS_CURVE := "res://data/campaign/class_curve.json"
 const NODES := "res://data/skills/nodes.json"
 const TOOLS := "res://data/skills/tools.json"
 const EFFECTS := "res://data/skills/combat_effects.json"
@@ -27,6 +35,7 @@ const PROJECTILES := "res://data/projectiles/projectiles.json"
 const RECORD_VERSION := 1
 const BAR_SLOTS := 10
 const BAR_SETS := 3
+const COMBAT_AUTHORITY := "res://scripts/campaign/combat_authority.gd"   ## build-1-40 B5
 const SET_NAME_MAX := 16
 
 var data: Dictionary = {}
@@ -42,6 +51,12 @@ var last_unlock: String = ""                         ## the newest unlocked abil
 ## Records of characters the roster does not hold (tests, or no roster): uid -> record.
 var _loose: Dictionary = {}
 var _abilities: Dictionary = {}
+## build-1-40 A2: class_curve[L] = cumulative class XP needed for level L (index 0 unused); empty without the file.
+var class_curve: PackedInt64Array = PackedInt64Array()
+## build-1-40 B5: the highest class level of this build (class_curve.json "campaign_level_cap"; 0 = the curve's top).
+var campaign_level_cap: int = 0
+var combat_authority: Node = null
+var _class_defs: Dictionary = {}   ## B5: class technique id -> its projection as an ability def (ability())
 
 
 func _ready() -> void:
@@ -57,7 +72,16 @@ func _ready() -> void:
 	for a: Dictionary in abilities_data.get("abilities", []):
 		_abilities[str(a["id"])] = a
 	build_table(int(data.get("max_level", 99)))
+	_load_class_curve()
+	combat_authority = (load(COMBAT_AUTHORITY) as GDScript).new()   # build-1-40 B5
+	combat_authority.name = "CombatAuthority"
+	add_child(combat_authority)
 	get_tree().node_added.connect(_on_node_added)
+
+
+## build-1-40 B5: the class combat authority (scripts/campaign/combat_authority.gd).
+func combat() -> Node:
+	return combat_authority
 
 
 static func _json(p: String) -> Dictionary:
@@ -117,8 +141,10 @@ func skill_icon(id: String) -> Texture2D:
 	return load(p) as Texture2D if p != "" and ResourceLoader.exists(p) else null
 
 
-## The XP multiplier from Settings > Gameplay > "Adventure skills: test speed".
+## The XP multiplier from Settings > Gameplay > "Adventure skills: test speed". Always 1 in an adventure profile.
 func multiplier() -> float:
+	if _campaign_active():
+		return 1.0   # build-1-40 A2: the x10 test speed never applies to the campaign
 	var reg := get_node_or_null(^"/root/SettingsRegistry")
 	if reg and bool(reg.call("has_setting", "adventure_xp_mult")):
 		return maxf(float(str(reg.call("get_value", "adventure_xp_mult"))), 0.0)
@@ -191,6 +217,8 @@ func normalise(r: Dictionary) -> Dictionary:
 	out["bars"] = bars
 	if not (out.get("seen") is Array):
 		out["seen"] = []
+	if out.get("class") is Dictionary:   # build-1-40 A2: the class track (only a campaign character has one)
+		out["class"] = _clean_class(out["class"])
 	return out
 
 
@@ -231,7 +259,7 @@ var _kit_cache: Dictionary = {}
 ## test moves on keys 1-9. The old set 1 is kept in set 2 when set 2 is empty. Marked in the record's "kits_given".
 func _apply_kit(c: Dictionary) -> void:
 	var body := str(c.get("body", ""))
-	if body == "":
+	if body == "" or c.get("campaign") is Dictionary or _campaign_active():   # build-1-40 B5: never in an adventure
 		return
 	if not _kit_cache.has(body):
 		var path := "res://data/characters/%s.json" % body
@@ -394,6 +422,131 @@ func _notify(lane: String, text: String, opts: Dictionary) -> void:
 		n.call("post", lane, text, opts)
 
 
+# --- the class track (build-1-40 A2, PROVISIONAL scaffold) -----------------------------------------------------------------
+# The campaign's level: one class (CL01..CL07) with XP on the canon class curve (data/campaign/class_curve.json, copied
+# from canon xp_curves.json). Stored in the character's adventure record as "class" {class_id, xp, level, receipts}.
+# XP is only added by receipt (add_class_xp): a receipt key counts once, ever, and no multiplier applies.
+
+func _load_class_curve() -> void:
+	class_curve = PackedInt64Array()
+	var doc := _json(CLASS_CURVE)
+	campaign_level_cap = int(doc.get("campaign_level_cap", 0))
+	var rows: Array = doc.get("levels", [])
+	if rows.is_empty():
+		return
+	class_curve.resize(rows.size() + 1)
+	class_curve[0] = 0
+	for r: Variant in rows:
+		var lv := int((r as Dictionary).get("level", 0))
+		if lv >= 1 and lv < class_curve.size():
+			class_curve[lv] = int((r as Dictionary).get("cumulative_xp", 0))
+
+
+## The top class level: the curve's last level, held at campaign_level_cap (40 in this build; B5).
+func class_cap() -> int:
+	var top := maxi(class_curve.size() - 1, 1)
+	return mini(top, campaign_level_cap) if campaign_level_cap > 0 else top
+
+
+## The class level for a cumulative class XP (1 without the curve).
+func class_level_for_xp(amount: int) -> int:
+	var lv := 1
+	while lv < class_cap() and class_curve[lv + 1] <= amount:
+		lv += 1
+	return lv
+
+
+func _clean_class(v: Variant) -> Dictionary:
+	var d: Dictionary = (v as Dictionary).duplicate(true) if v is Dictionary else {}
+	d["class_id"] = str(d.get("class_id", ""))
+	d["xp"] = maxi(int(d.get("xp", 0)), 0)
+	d["level"] = class_level_for_xp(int(d["xp"]))
+	var rc: Dictionary = d["receipts"] if d.get("receipts") is Dictionary else {}
+	for k: String in rc.keys():
+		rc[k] = int(rc[k])
+	d["receipts"] = rc
+	# build-1-40 B5: learned tree ranks, the class resource, cooldown deadlines (Unix ms), the selected aura
+	var rk: Dictionary = d["ranks"] if d.get("ranks") is Dictionary else {}
+	for k: String in rk.keys():
+		rk[k] = maxi(int(rk[k]), 0)
+	d["ranks"] = rk
+	var cd: Dictionary = d["cooldown_ready_utc_ms"] if d.get("cooldown_ready_utc_ms") is Dictionary else {}
+	for k: String in cd.keys():
+		cd[k] = int(cd[k])
+	d["cooldown_ready_utc_ms"] = cd
+	if d.has("resource"):
+		d["resource"] = clampf(float(d["resource"]), 0.0, 100.0)
+	d["aura"] = str(d.get("aura", ""))
+	d["changes"] = maxi(int(d.get("changes", 0)), 0)
+	return d
+
+
+## The class record of `uid` (made on first use with no class chosen).
+func class_record(uid: String = "") -> Dictionary:
+	var rec := record(uid)
+	if not (rec.get("class") is Dictionary):
+		rec["class"] = _clean_class({})
+	return rec["class"]
+
+
+func set_class(class_id: String, uid: String = "") -> void:
+	class_record(uid)["class_id"] = class_id
+	_touched(uid if uid != "" else active_uid())
+
+
+## Read-only view of the class record: {} when `uid` has none (a legacy character is never given one by a read).
+func _class_peek(uid: String = "") -> Dictionary:
+	var c: Variant = record(uid).get("class")
+	return c if c is Dictionary else {}
+
+
+func class_id_of(uid: String = "") -> String:
+	return str(_class_peek(uid).get("class_id", ""))
+
+
+func class_xp(uid: String = "") -> int:
+	return int(_class_peek(uid).get("xp", 0))
+
+
+func class_level(uid: String = "") -> int:
+	return class_level_for_xp(class_xp(uid))
+
+
+## Class XP still needed for the next level (0 at the cap).
+func class_xp_to_next(uid: String = "") -> int:
+	var lv := class_level(uid)
+	if lv >= class_cap():
+		return 0
+	return int(class_curve[lv + 1]) - class_xp(uid)
+
+
+## Adds `amount` class XP once for `receipt_key` (no multiplier, ever). Returns the XP added (0 when refused: no
+## amount, no key, or the key was already paid).
+func add_class_xp(amount: int, receipt_key: String, uid: String = "") -> int:
+	if amount <= 0 or receipt_key == "":
+		return 0
+	var u := uid if uid != "" else active_uid()
+	var c := class_record(u)
+	var rc: Dictionary = c["receipts"]
+	if rc.has(receipt_key):
+		return 0
+	var before := class_level_for_xp(int(c["xp"]))
+	c["xp"] = int(c["xp"]) + amount
+	rc[receipt_key] = amount
+	var after := class_level_for_xp(int(c["xp"]))
+	c["level"] = after
+	class_xp_gained.emit(amount, receipt_key, u)
+	for lv: int in range(before + 1, after + 1):
+		class_level_up.emit(lv, u)
+	_touched(u)
+	return amount
+
+
+func _campaign_active() -> bool:
+	var camp := get_node_or_null(^"/root/Campaign")
+	return camp != null and bool(camp.call("is_active"))
+
+
 # --- combat style and effects -------------------------------------------------------------------------------------------
 
 func style(uid: String = "") -> String:
@@ -414,13 +567,15 @@ func style_skill(uid: String = "") -> String:
 
 ## Melee damage dealt landed on a target: 4 XP per point to the style's skill.
 func on_melee_damage(amount: float) -> void:
-	if amount <= 0.0:
+	if amount <= 0.0 or _campaign_active():   # build-1-40 A2: no per-damage XP in the campaign
 		return
 	add_xp(style_skill(), amount * float((data.get("xp_per_damage", {}) as Dictionary).get("melee", 4.0)))
 
 
 ## A projectile hit: ranged 4 XP per point; magic a base amount plus 2 per point.
 func on_projectile_damage(skill_id: String, amount: float) -> void:
+	if _campaign_active():   # build-1-40 A2: no per-damage XP in the campaign
+		return
 	var per := float((data.get("xp_per_damage", {}) as Dictionary).get(skill_id, 4.0))
 	var base := float(data.get("magic_base_xp", 0.0)) if skill_id == "magic" else 0.0
 	add_xp(skill_id, base + amount * per)
@@ -428,7 +583,7 @@ func on_projectile_damage(skill_id: String, amount: float) -> void:
 
 ## Multiplier on melee damage dealt (strength; attack decides clean vs glancing hits). 1.0 when the setting is off.
 func melee_damage_mult(rng_value: float = -1.0) -> float:
-	if not affects_combat():
+	if not affects_combat() or _campaign_active():   # build-1-40 B5: the legacy skills never scale adventure combat
 		return 1.0
 	var acc: Dictionary = effects.get("accuracy", {})
 	var chance := minf(float(acc.get("base", 0.8)) + float(acc.get("per_attack_level", 0.0)) * (level("attack") - 1), float(acc.get("max", 0.99)))
@@ -438,13 +593,13 @@ func melee_damage_mult(rng_value: float = -1.0) -> float:
 
 
 func projectile_damage_mult(skill_id: String) -> float:
-	if not affects_combat():
+	if not affects_combat() or _campaign_active():
 		return 1.0
 	return 1.0 + float(effects.get("damage_per_%s_level" % skill_id, 0.0)) * (level(skill_id) - 1)
 
 
 func damage_taken_mult() -> float:
-	if not affects_combat():
+	if not affects_combat() or _campaign_active():
 		return 1.0
 	return maxf(1.0 - float(effects.get("taken_per_defence_level", 0.0)) * (level("defence") - 1), float(effects.get("taken_min_mult", 0.6)))
 
@@ -452,7 +607,30 @@ func damage_taken_mult() -> float:
 # --- abilities and bars -------------------------------------------------------------------------------------------------
 
 func ability(id: String) -> Dictionary:
-	return _abilities.get(id, {})
+	if _abilities.has(id):
+		return _abilities[id]
+	return _class_def(id)
+
+
+## build-1-40 B5: a class technique (CL01_A01 ..) as an ability def, so the existing bar, book and HUD route reach
+## it: its "move" is its own id, which player_combat.start_ability_move hands to the combat authority. Cooldowns, cost
+## and range live in the authority (cooldown_s 0 and needs_target false here, so the legacy runner adds nothing).
+func _class_def(id: String) -> Dictionary:
+	if _class_defs.has(id):
+		return _class_defs[id]
+	var row: Dictionary = combat_authority.call("ability", id) if combat_authority else {}
+	if row.is_empty():
+		return {}
+	var d := {"id": id, "name": str(row.get("name", id)), "icon": str(row.get("icon", "")), "skill": "class",
+		"unlock_level": int(row.get("level", 1)), "cooldown_s": 0.0, "needs_target": false, "range": "",
+		"class_id": str(row.get("class_id", "")), "campaign": true, "text": str(row.get("effect", "")),
+		"does": {"kind": "move", "id": id}}
+	_class_defs[id] = d
+	return d
+
+
+func is_class_ability(id: String) -> bool:
+	return not _abilities.has(id) and not _class_def(id).is_empty()
 
 
 func ability_list() -> Array:
@@ -466,6 +644,10 @@ func ability_icon(id: String) -> Texture2D:
 
 ## Unlocked for this character (level reached) and a move that exists now (not "later").
 func is_unlocked(id: String, uid: String = "") -> bool:
+	if is_class_ability(id):   # build-1-40 B5: a class technique is open when the authority says it is known
+		return combat_authority != null and bool(combat_authority.call("knows", id))
+	if _campaign_active():   # build-1-40 B5: no legacy ability (V/X bolts, the body kit) runs in an adventure
+		return false
 	var a := ability(id)
 	if a.is_empty():
 		return false
@@ -509,6 +691,31 @@ func set_slot(set_i: int, index: int, slot: Variant, uid: String = "") -> bool:
 	_touched(u)
 	bars_changed.emit(u)
 	return true
+
+
+## build-1-40 B5: bar set 1 of an adventure character holds the techniques its class knows (catalog order, first
+## BAR_SLOTS), named after the class; called on entering a profile, a level-up, learning and a class change.
+func campaign_bar_sync(uid: String = "") -> void:
+	var u := uid if uid != "" else active_uid()
+	if combat_authority == null:
+		return
+	var ids: Array[String] = combat_authority.call("known_abilities")
+	var slots: Array = []
+	for id: String in ids:
+		if slots.size() < BAR_SLOTS:
+			slots.append({"kind": "ability", "id": id})
+	slots.resize(BAR_SLOTS)
+	var nm := str((combat_authority.call("class_info", "") as Dictionary).get("name", "Class")).left(SET_NAME_MAX)
+	var rec := record(u)
+	var bars: Dictionary = rec["bars"]
+	var sets: Array = bars["sets"]
+	var now := {"name": nm, "slots": slots}
+	if JSON.stringify(sets[0]) == JSON.stringify(now) and int(bars.get("active", 0)) == 0:
+		return
+	sets[0] = now
+	bars["active"] = 0
+	_touched(u)
+	bars_changed.emit(u)
 
 
 func rename_set(set_i: int, new_name: String, uid: String = "") -> void:
@@ -570,6 +777,8 @@ func load_state(d: Dictionary) -> void:
 			_loose[u] = clean
 		_touched(u)
 		bars_changed.emit(u)
+	if _campaign_active() and combat_authority:   # build-1-40 B5: a loaded adventure shows its class's bar
+		combat_authority.call("sync_bar")
 
 
 # --- hooking the world ----------------------------------------------------------------------------------------------------

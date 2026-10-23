@@ -256,24 +256,70 @@ func _settle(scene: Node, after: Callable) -> void:
 # --- starting a game ------------------------------------------------------------------------------------------------
 
 ## The newest save made as this roster character ("" when there is none). Reads saves only through SaveManager.
+## build-1-40 B7: a save that would be refused is skipped and the next newest one is taken, so Continue never lands
+## on a refusal (see refused_save).
 func latest_slot_of(uid: String) -> String:
-	var best := ""
-	var bt := -1.0
+	var found: Array = []
 	for id: String in SaveManager.all_ids():
 		var m: Dictionary = SaveManager.slot_info(id)
 		if m.is_empty() or m.has("damaged") or str(m.get("roster_uid", "")) != uid:
 			continue
-		if float(m.get("saved_unix", 0.0)) > bt:
-			bt = float(m.get("saved_unix", 0.0))
-			best = id
-	return best
+		found.append([float(m.get("saved_unix", 0.0)), id])
+	found.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) > float(b[0]))
+	for f: Array in found:
+		if refused_save(str(f[1])) == "":
+			return str(f[1])
+	return ""
+
+
+## build-1-40 B7: why a save would not load as itself ("" = it loads): unreadable; SaveManager refuses its campaign
+## section at another revision than the sections it paid into; or Campaign.load_state would refuse its campaign
+## (another schema, no run, outside an adventure profile, or another adventure's run).
+func refused_save(id: String) -> String:
+	var r: Dictionary = SaveManager.read_save(id)
+	if r.is_empty():
+		return "unreadable"
+	var data: Dictionary = r["data"]
+	var mixed := str(SaveManager.campaign_mismatch(data))
+	if mixed != "":
+		return mixed
+	var q: Variant = data.get("quests", {})
+	var cs: Variant = (q as Dictionary).get("campaign", {}) if q is Dictionary else {}
+	if not (cs is Dictionary) or (cs as Dictionary).is_empty():
+		return ""
+	var c: Dictionary = cs
+	var camp: Node = get_node_or_null(^"/root/Campaign")
+	if camp == null or not bool(camp.call("is_active")):
+		return "an adventure save outside its profile"
+	var schema: Variant = (camp.get_script() as Script).get_script_constant_map().get("SCHEMA_VERSION", 1)
+	if int(c.get("schema_version", -1)) != int(schema) or str(c.get("run_id", "")) == "" or str(c.get("character_uid", "")) == "":
+		return "another campaign schema"
+	var info: Dictionary = camp.call("profile_info", str(camp.get("profile")))
+	if str(info.get("run_id", "")) != "" and str(info.get("run_id", "")) != str(c["run_id"]):
+		return "another adventure"
+	return ""
 
 
 ## Launches the game from the start screen: opts {"slot": id} loads that save (into the hub or the region it was made
 ## in); opts {"uid": uid} plays that roster character at their newest save, or at the hub's own spawn without one.
+## build-1-40 A2: opts "profile": enter that adventure profile first (its own roster and saves; the newest save of its
+## character is the slot); without "profile" any entered profile is left (legacy play). opts "spawn": a spawn id of
+## the region (AnimaTravelPoints spawn_points, e.g. "opening_home") used when there is no slot to load; the player is
+## put there through TravelArrival, and the loading screen stays up until they stand on the ground.
 func start_game(opts: Dictionary) -> bool:
 	var slot := str(opts.get("slot", ""))
 	var uid := str(opts.get("uid", ""))
+	var spawn := str(opts.get("spawn", ""))
+	var camp: Node = get_node_or_null(^"/root/Campaign")
+	if camp:
+		var prof := str(opts.get("profile", ""))
+		if prof != "":
+			if not bool(camp.call("enter_profile", prof)):
+				return false
+			if uid == "":
+				uid = str(camp.call("character_uid"))
+		elif bool(camp.call("is_active")):
+			camp.call("leave_profile")
 	if slot == "" and uid != "":
 		slot = latest_slot_of(uid)
 	var region := "hub"
@@ -291,9 +337,14 @@ func start_game(opts: Dictionary) -> bool:
 		ros.call("switch_to", uid)
 	var words := destination_opts(region)
 	words["caption"] = "Loading"
-	var after := func(_scene: Node) -> void:
+	var after := func(scene: Node) -> void:
 		if slot != "":
 			SaveManager.load_slot(slot)
+			await get_tree().process_frame
+		elif spawn != "":
+			var p := get_tree().get_first_node_in_group(&"player") as CharacterBody3D
+			if p:
+				TravelArrival.place(p, AnimaTravelPoints.arrival_transform(region, spawn), scene if scene else self)
 			await get_tree().process_frame
 	words["after_ready"] = after
 	# the scene change would make SaveManager autosave "entered the hub" a moment later, and that autosave would
