@@ -41,6 +41,12 @@ const REGIONS := {
 			"garage_floor": {"position": Vector3(0.0, 0.0, 0.0), "yaw_deg": 180.0},
 			"void_door": {"position": Vector3(VOID_DOOR_LANDING_X, 0.0, VOID_DOOR_LANDING_Z), "yaw_deg": VOID_DOOR_LANDING_YAW},   # voidroom (Oct 12): by the glass door near the Sparring Grounds
 			"gazebo_holotable": {"position": Vector3(-14.24, 0.0, 36.68), "yaw_deg": -53.13},   # gazebo v2 (Oct 12): on the deck by the floor projector (2.2 m from the centre), facing the clearing
+			# build-1-40 A2 (Oct 20): the adventure's start and the three opening graves, from canon terrain_fit.json
+			# (survey_xyz; the home uses proposed_finished_floor_y). Yaw 0 faces -Z: at home, toward OPEN_HOME_TABLE.
+			"opening_home": {"position": Vector3(-1496.0, -14.125, 904.0), "yaw_deg": 0.0},
+			"opening_grave_home": {"position": Vector3(-1484.0, -14.356, 936.0), "yaw_deg": 0.0},
+			"opening_grave_camp": {"position": Vector3(-1412.0, -18.51, 989.0), "yaw_deg": 0.0},
+			"opening_grave_road": {"position": Vector3(-1284.0, -19.914, 1086.0), "yaw_deg": 0.0},
 		},
 		"planet": {"lat": -2.6488, "lon": -60.0044, "uv": Vector2(0.3333, 0.5147)},
 		"size_m": Vector2(4096, 4096),
