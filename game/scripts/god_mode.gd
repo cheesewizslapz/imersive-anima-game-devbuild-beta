@@ -76,6 +76,8 @@ func _cycle_floor_lattice() -> void:
 func set_flying(on: bool) -> void:
 	if on == flying or player == null:
 		return
+	if on and _campaign_active():   # build-1-40 A2: no god mode during the adventure
+		return
 	if on:
 		flying = true
 		_hold_t = -1.0
@@ -156,3 +158,9 @@ func _flash(text: String, seconds: float) -> void:
 		hud = scene.find_child("Hud", true, false)
 	if hud and hud.has_method("flash"):
 		hud.call("flash", text, seconds)
+
+
+## build-1-40 A2: true while an adventure profile is entered (Campaign autoload).
+func _campaign_active() -> bool:
+	var c := get_node_or_null(^"/root/Campaign")
+	return c != null and bool(c.call("is_active"))

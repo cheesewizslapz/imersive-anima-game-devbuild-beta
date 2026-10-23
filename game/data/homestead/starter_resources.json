@@ -1,0 +1,234 @@
+{
+  "scope": "Local starter resource study; placements are pilot-local, not atlas nodes relocated. No campaign or original save changes.",
+  "references": [
+    {
+      "path": "docs/review/full-game-design/data/native_resource_names.json",
+      "sha256": "fe86ccc3f15c892e33740abc46eaa1cf089a21d84d4a2dfe9cab30f07d3b8879"
+    },
+    {
+      "path": "docs/review/full-game-design/data/resource_node_contracts.json",
+      "sha256": "f3eeea7f10d2be0f93bffbcabde2c2d5bfe87b80e73031d5ecf3f1c3d90e9cde"
+    },
+    {
+      "path": "docs/review/full-game-design/data/material_acquisition.json",
+      "sha256": "6895b346b6962412464b6cb1ff2f728350d8fcdcbd7f121ef2440ca1fd369bbb"
+    },
+    {
+      "path": "docs/review/full-game-design/data/skill_activity_specs.json",
+      "sha256": "c70bbbe3ca40dece874265a8a12f4646e270868e9d1c74948c07ffb7d92585e5"
+    },
+    {
+      "path": "docs/review/full-game-design/data/recipes.json",
+      "sha256": "7df67284f1582fe5ec817aecfb6b55d0fa18fae6aac45a306a0ad31d3a1aec72"
+    }
+  ],
+  "contracts": {
+    "M_WOODCUTTING_01": {
+      "id": "CELL_53_WOODCUTTING_1",
+      "region": "R01",
+      "source_cell": "CELL_53",
+      "x": 723.13,
+      "z": 1242.03,
+      "biome": "floodplain_jungle",
+      "cluster": "NAT_R01_WOODCUTTING_resource__02",
+      "output_item_id": "M_WOODCUTTING_01",
+      "gathering_skill": "SK08",
+      "minimum_skill_level": 1,
+      "material_tier": 1,
+      "tool_rule": {
+        "required_family": "AXE",
+        "minimum_band": 1,
+        "higher_band_effect": "2% faster per band after first, within global 30% cap; no resource unlock bypass"
+      },
+      "yield_count": 3,
+      "seconds": 10,
+      "xp": 15,
+      "ownership": "Personal per-character depletion; nearby players do not steal reserved yield.",
+      "renewal_seconds": 300,
+      "renewal_condition": "Out of combat; do not pop visible mature growth into existence within 20m. Depletion timestamp persists.",
+      "placement_status": "Terrain-conditioned 2D candidate; exact ground, approach and visibility remain blockout tests.",
+      "supporting_source_ids": [
+        "SOURCE_M_WOODCUTTING_01"
+      ],
+      "revision": "2026-10-18-consolidated-v1"
+    },
+    "M_MINING_01": {
+      "id": "CELL_74_MINING_1",
+      "region": "R01",
+      "source_cell": "CELL_74",
+      "x": -424.55,
+      "z": 4005.58,
+      "biome": "scree",
+      "cluster": "NAT_R01_MINING_resource__02",
+      "output_item_id": "M_MINING_01",
+      "gathering_skill": "SK03",
+      "minimum_skill_level": 1,
+      "material_tier": 1,
+      "tool_rule": {
+        "required_family": "PICK",
+        "minimum_band": 1,
+        "higher_band_effect": "2% faster per band after first, within global 30% cap; no resource unlock bypass"
+      },
+      "yield_count": 3,
+      "seconds": 10,
+      "xp": 15,
+      "ownership": "Personal per-character depletion; nearby players do not steal reserved yield.",
+      "renewal_seconds": 300,
+      "renewal_condition": "Out of combat; do not pop visible mature growth into existence within 20m. Depletion timestamp persists.",
+      "placement_status": "Terrain-conditioned 2D candidate; exact ground, approach and visibility remain blockout tests.",
+      "supporting_source_ids": [
+        "SOURCE_M_MINING_01",
+        "SOURCE_MAT_01_STONE"
+      ],
+      "revision": "2026-10-18-consolidated-v1"
+    }
+  },
+  "names": {
+    "M_WOODCUTTING_01": {
+      "id": "NAME_M_WOODCUTTING_01",
+      "item": "M_WOODCUTTING_01",
+      "name": "Thaelun",
+      "family": "WOODCUTTING",
+      "material_band": 1,
+      "former_draft_label": "River Willow",
+      "description": "Pale segmented trunks carry broad layered fan leaves. Long inner fibers make the permitted young growth flexible; keep enormous civic and canopy trees intact.",
+      "authority": "Authored replacement under Tylers October 17 original-world naming instruction",
+      "reference": "33-Native-Names-and-Materials.md"
+    },
+    "M_MINING_01": {
+      "id": "NAME_M_MINING_01",
+      "item": "M_MINING_01",
+      "name": "Veyrite Ore",
+      "family": "MINING",
+      "material_band": 1,
+      "former_draft_label": "River Copper",
+      "description": "Native mineral deposit used in the corresponding prepared stock; its extraction, work heat and recipes follow this item ID, not an assumed Earth-metal property.",
+      "authority": "Authored replacement under Tylers October 17 original-world naming instruction",
+      "reference": "33-Native-Names-and-Materials.md"
+    }
+  },
+  "nodes": [
+    {
+      "id": "PILOT_THAELUN_01",
+      "item": "M_WOODCUTTING_01",
+      "xz": [
+        13,
+        10
+      ],
+      "variant": 1,
+      "yaw": 0.0,
+      "scale": 0.88
+    },
+    {
+      "id": "PILOT_THAELUN_02",
+      "item": "M_WOODCUTTING_01",
+      "xz": [
+        16,
+        21
+      ],
+      "variant": 2,
+      "yaw": 2.39,
+      "scale": 0.98
+    },
+    {
+      "id": "PILOT_THAELUN_03",
+      "item": "M_WOODCUTTING_01",
+      "xz": [
+        28,
+        17
+      ],
+      "variant": 3,
+      "yaw": 4.78,
+      "scale": 1.08
+    },
+    {
+      "id": "PILOT_THAELUN_04",
+      "item": "M_WOODCUTTING_01",
+      "xz": [
+        28,
+        30
+      ],
+      "variant": 1,
+      "yaw": 7.17,
+      "scale": 0.88
+    },
+    {
+      "id": "PILOT_THAELUN_05",
+      "item": "M_WOODCUTTING_01",
+      "xz": [
+        40,
+        25
+      ],
+      "variant": 2,
+      "yaw": 9.56,
+      "scale": 0.98
+    },
+    {
+      "id": "PILOT_THAELUN_06",
+      "item": "M_WOODCUTTING_01",
+      "xz": [
+        47,
+        36
+      ],
+      "variant": 3,
+      "yaw": 11.950000000000001,
+      "scale": 1.08
+    },
+    {
+      "id": "PILOT_THAELUN_07",
+      "item": "M_WOODCUTTING_01",
+      "xz": [
+        52,
+        51
+      ],
+      "variant": 1,
+      "yaw": 14.34,
+      "scale": 0.88
+    },
+    {
+      "id": "PILOT_THAELUN_08",
+      "item": "M_WOODCUTTING_01",
+      "xz": [
+        62,
+        43
+      ],
+      "variant": 2,
+      "yaw": 16.73,
+      "scale": 0.98
+    },
+    {
+      "id": "PILOT_VEYRITE_01",
+      "item": "M_MINING_01",
+      "xz": [
+        18,
+        33
+      ],
+      "variant": 2,
+      "yaw": 0.0,
+      "scale": 1.35
+    },
+    {
+      "id": "PILOT_VEYRITE_02",
+      "item": "M_MINING_01",
+      "xz": [
+        35,
+        12
+      ],
+      "variant": 4,
+      "yaw": 1.73,
+      "scale": 1.52
+    },
+    {
+      "id": "PILOT_VEYRITE_03",
+      "item": "M_MINING_01",
+      "xz": [
+        49,
+        52
+      ],
+      "variant": 6,
+      "yaw": 3.46,
+      "scale": 1.6900000000000002
+    }
+  ],
+  "visual_rule": "Thaelun growth forms are original young/forked/spreading meshes, not scales of the scanned giants. Veyrite muted teal-grey seams are an authored visual study, not an asserted canonical colour or Earth mineral. Oruvai requires shallow water and is not forced onto this dry homestead patch."
+}

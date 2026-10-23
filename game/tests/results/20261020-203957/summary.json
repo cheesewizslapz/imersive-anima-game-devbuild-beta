@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-203957",
+ "tier": "smoke",
+ "jobs": [
+  "d2run"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "d2run",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 39.2,
+   "tail": [
+    "D2RUN PASS  the braced threshold is secured (MQ05_01)  MQ05_02",
+    "D2RUN FAIL  the work spine (ENC_D02_WORK_SPINE, four CR001) is cleared (MQ05_02)  4 struck, cur MQ05_02",
+    "D2RUN FAIL  class level 31 or more by the canon sums at the end of MQ05  level 24, xp 32356",
+    "D2RUN FURTHEST MQ05_02",
+    "D2RUN PASS  no script errors from scripts/campaign, and no warnings from the depot module or this test  ",
+    "D2RUN RESULT FAIL  (2 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-203957\\d2run.log"
+  }
+ ],
+ "known_errors": {}
+}

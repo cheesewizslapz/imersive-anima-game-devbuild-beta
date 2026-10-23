@@ -52,7 +52,7 @@ static func build(root: Node3D) -> Dictionary:
 		body.add_child(collider)
 		mi.add_child(body)
 		result["bodies"] += 1
-		result["triangles"] += faces.size() / 3
+		result["triangles"] += int(faces.size() / 3.0)
 	return result
 
 
@@ -75,19 +75,19 @@ static func _build_entrance_floor(root: Node3D) -> void:
 	arrays[Mesh.ARRAY_INDEX] = PackedInt32Array([0, 1, 2, 0, 2, 3, 3, 2, 4, 3, 4, 5])
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	var floor := MeshInstance3D.new()
-	floor.name = "EntranceFloor"
-	floor.mesh = mesh
+	var floor_mi := MeshInstance3D.new()
+	floor_mi.name = "EntranceFloor"
+	floor_mi.mesh = mesh
 	# The terrain supplies the visible ground; this shallow support is only collision.
-	floor.visible = false
+	floor_mi.visible = false
 	for child in root.find_children("WT4_Interior", "MeshInstance3D", true, false):
 		var interior := child as MeshInstance3D
 		for surface in interior.mesh.get_surface_count():
 			var material := interior.get_active_material(surface)
 			if material != null and String(material.resource_name) == "M_Moss":
-				floor.material_override = material.duplicate()
-				if floor.material_override is BaseMaterial3D:
-					(floor.material_override as BaseMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
+				floor_mi.material_override = material.duplicate()
+				if floor_mi.material_override is BaseMaterial3D:
+					(floor_mi.material_override as BaseMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
 	var body := StaticBody3D.new()
 	body.name = "WalkingCollision"
 	body.collision_layer = 1
@@ -97,5 +97,5 @@ static func _build_entrance_floor(root: Node3D) -> void:
 	shape.backface_collision = true
 	collider.shape = shape
 	body.add_child(collider)
-	floor.add_child(body)
-	root.add_child(floor)
+	floor_mi.add_child(body)
+	root.add_child(floor_mi)

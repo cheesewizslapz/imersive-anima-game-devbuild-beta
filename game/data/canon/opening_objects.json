@@ -1,0 +1,122 @@
+[
+  {
+    "id": "OP_OBJ01",
+    "label": "Personal keepsake",
+    "state_key": "home_keepsake_chosen",
+    "purpose": "Optional personal memory selected at home; no stat or secret key.",
+    "persistence": "Issued once; cannot block main progression if absent.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ02",
+    "label": "Bartles marked road cargo",
+    "state_key": "bartle_cargo_recovered",
+    "purpose": "Three identifiable cargo pieces recovered beside the stranded wagon.",
+    "persistence": "Quest escrow; never interchangeable with generic crafting materials.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ03",
+    "label": "Scattered town deliveries",
+    "state_key": "market_parcels_returned",
+    "purpose": "Parcels carried during the later market escape; returned to their recipients.",
+    "persistence": "Separate flags from roadside cargo and S77 shipment.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ04",
+    "label": "Torn harness strap",
+    "state_key": "market_animal_returned",
+    "purpose": "NPC story prop showing a sore shoulder and the missed check.",
+    "persistence": "No player durability or paid repair service introduced.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ05",
+    "label": "Quarry lamp supplies",
+    "state_key": "quarry_lead_heard",
+    "purpose": "A town delivery prompts an optional conversation about the old quarry.",
+    "persistence": "Lead only; no trapped crew or forced dungeon immediately.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ06",
+    "label": "Kettas stamped material load",
+    "state_key": "forge_load_returned",
+    "purpose": "Identifiable shipment stolen in S77.",
+    "persistence": "Return once for payment; generic ore cannot satisfy its identity.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ07",
+    "label": "Quarry route record",
+    "state_key": "quarry_route_known",
+    "purpose": "Evidence from the theft camp or prior quarry exploration.",
+    "persistence": "Record retained in journal; no repeat camp required.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ08",
+    "label": "Quarry workers personal marker",
+    "state_key": "quarry_marker_returned",
+    "purpose": "Personal history for S27 and S78 at the same site.",
+    "persistence": "One recovery can satisfy both accounts; no duplicate physical token.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ09",
+    "label": "Reachable quarry work crate",
+    "state_key": "quarry_crate_returned",
+    "purpose": "Lawful recoverable property distinct from the marker and boss loot.",
+    "persistence": "Return to claimant; cannot consume it to construct a bench.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ10",
+    "label": "Copied watchtower marks",
+    "state_key": "gale_record_copied",
+    "purpose": "Gales optional preserved record.",
+    "persistence": "Source stays intact; rescue route has independent information.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ11",
+    "label": "Outside barricade fastening",
+    "state_key": "rescue_route_known",
+    "purpose": "Physical proof of deliberate closure.",
+    "persistence": "Evidence persists through failed rescue attempts.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ12",
+    "label": "Supplied rescue braces",
+    "state_key": "rescue_support_dispatched",
+    "purpose": "Essential expedition stock, not a player profession contribution.",
+    "persistence": "Replenish at checkpoint; not sellable for a softlock.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ13",
+    "label": "Nells passage marks",
+    "state_key": "nell_refuge_reached",
+    "purpose": "Directions created by the recent crew in the refuge.",
+    "persistence": "Do not mislabel as ancient food stores or a magic portal key.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ14",
+    "label": "Revoked salvage contract",
+    "state_key": "iven_contract_revoked",
+    "purpose": "Evidence-backed local authority for recovery.",
+    "persistence": "Ivens legal status and civic dialogue change together.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  },
+  {
+    "id": "OP_OBJ15",
+    "label": "Guild recommendation",
+    "state_key": "guild_recommendation_received",
+    "purpose": "Eldas account of completed useful deeds.",
+    "persistence": "Reissuable journal credential; no world-saving title or early archive access.",
+    "reference": "32-Opening-Campaign-Continuity.md"
+  }
+]

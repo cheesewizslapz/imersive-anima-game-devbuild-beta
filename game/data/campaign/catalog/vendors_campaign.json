@@ -1,0 +1,3960 @@
+{
+ "note": "Vendors of regions R01-R03 (levels 1-40) and their full canon stock, prices in integer copper (100 copper = 1 silver, 100 silver = 1 gold; 12000 copper shows as \"1 gold 20 silver\"). Shape follows data/economy/vendors.json ({vendors: {id: {name, sell_rate, stock: [{item, price}]}}}) with canon extras; price = price_copper. sell_rate here keeps the vendors.gd meaning (what the vendor pays: floor(item value_copper * sell_rate)), which is canon buy_rate 0.25; canon_rates keeps both canon names. Rounding: buyer totals round up, vendor proceeds round down (canon COMMERCE_FRACTION). Claim exchanges cost 0 copper plus required_item. Trainers (R03) and riding licences are services.",
+ "revision": "2026-10-18-consolidated-v1",
+ "generated_by": "tools/canon_to_game.py",
+ "provisional": true,
+ "generated_utc": "2026-10-20T05:23:55Z",
+ "currency": "copper",
+ "copper_per_silver": 100,
+ "silver_per_gold": 100,
+ "vendors": {
+  "VENDOR01": {
+   "name": "Sella Reed",
+   "actor": "NPC101",
+   "region": "R01",
+   "stock_group": "field supplies",
+   "bands": [
+    1,
+    2
+   ],
+   "sell_rate": 0.25,
+   "canon_rates": {
+    "buy_rate": 0.25,
+    "sell_rate": 1.0
+   },
+   "buyback_slots": 10,
+   "buyback_minutes": 60,
+   "greeting": "Wants visitors to leave with enough food rather than an impressive receipt.",
+   "display": "Show item, unit and total price, owned amount, use requirement and comparison before confirmation. Quantity starts at one.",
+   "stock": [
+    {
+     "id": "VENDOR01_M_COOKING_01",
+     "item": "M_COOKING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_M_COOKING_02",
+     "item": "M_COOKING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_M_ALCHEMY_01",
+     "item": "M_ALCHEMY_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_M_ALCHEMY_02",
+     "item": "M_ALCHEMY_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_SEED_01",
+     "item": "SEED_01",
+     "price": 5,
+     "price_copper": 5,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_SEED_02",
+     "item": "SEED_02",
+     "price": 10,
+     "price_copper": 10,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_01_PICK",
+     "item": "TOOL_01_PICK",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_01_AXE",
+     "item": "TOOL_01_AXE",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_01_FISHING_ROD",
+     "item": "TOOL_01_FISHING_ROD",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_01_FIELD_KNIFE",
+     "item": "TOOL_01_FIELD_KNIFE",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_01_FORAGE_SHEARS",
+     "item": "TOOL_01_FORAGE_SHEARS",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_01_SURVEY_BRUSH",
+     "item": "TOOL_01_SURVEY_BRUSH",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_01_TENDING_GAUGE",
+     "item": "TOOL_01_TENDING_GAUGE",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_01_FARMING_TROWEL",
+     "item": "TOOL_01_FARMING_TROWEL",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_01_FIRE_KIT",
+     "item": "TOOL_01_FIRE_KIT",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_01_COOKING_KIT",
+     "item": "TOOL_01_COOKING_KIT",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_01_LAPIDARY_KIT",
+     "item": "TOOL_01_LAPIDARY_KIT",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_01_INSCRIPTION_KIT",
+     "item": "TOOL_01_INSCRIPTION_KIT",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_02_PICK",
+     "item": "TOOL_02_PICK",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_02_AXE",
+     "item": "TOOL_02_AXE",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_02_FISHING_ROD",
+     "item": "TOOL_02_FISHING_ROD",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_02_FIELD_KNIFE",
+     "item": "TOOL_02_FIELD_KNIFE",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_02_FORAGE_SHEARS",
+     "item": "TOOL_02_FORAGE_SHEARS",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_02_SURVEY_BRUSH",
+     "item": "TOOL_02_SURVEY_BRUSH",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_02_TENDING_GAUGE",
+     "item": "TOOL_02_TENDING_GAUGE",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_02_FARMING_TROWEL",
+     "item": "TOOL_02_FARMING_TROWEL",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_02_FIRE_KIT",
+     "item": "TOOL_02_FIRE_KIT",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_02_COOKING_KIT",
+     "item": "TOOL_02_COOKING_KIT",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_02_LAPIDARY_KIT",
+     "item": "TOOL_02_LAPIDARY_KIT",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_TOOL_02_INSCRIPTION_KIT",
+     "item": "TOOL_02_INSCRIPTION_KIT",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR01_M_FISHING_01",
+     "item": "M_FISHING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_M_MINING_01",
+     "item": "M_MINING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_M_SMITHING_01",
+     "item": "M_SMITHING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_M_CRAFTING_01",
+     "item": "M_CRAFTING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_M_RUNECRAFT_01",
+     "item": "M_RUNECRAFT_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_M_GEMCUTTING_01",
+     "item": "M_GEMCUTTING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_M_WOODCUTTING_01",
+     "item": "M_WOODCUTTING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_M_FIREMAKING_01",
+     "item": "M_FIREMAKING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_M_FORAGING_01",
+     "item": "M_FORAGING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_M_FARMING_01",
+     "item": "M_FARMING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_M_HUNTING_01",
+     "item": "M_HUNTING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_M_RELIC_RECOVERY_01",
+     "item": "M_RELIC_RECOVERY_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_M_ANIMA_TENDING_01",
+     "item": "M_ANIMA_TENDING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_M_BEASTKEEPING_01",
+     "item": "M_BEASTKEEPING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_RAW_GEM_01",
+     "item": "RAW_GEM_01",
+     "price": 15,
+     "price_copper": 15,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_MAT_01_FIBER",
+     "item": "MAT_01_FIBER",
+     "price": 6,
+     "price_copper": 6,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_MAT_01_CLOTH",
+     "item": "MAT_01_CLOTH",
+     "price": 24,
+     "price_copper": 24,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_MAT_01_LEATHER",
+     "item": "MAT_01_LEATHER",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR01_MAT_01_ELEMENTAL_ARROW_BUNDLE",
+     "item": "MAT_01_ELEMENTAL_ARROW_BUNDLE",
+     "price": 30,
+     "price_copper": 30,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "REV_STOCK_M_FISHING_02",
+     "item": "M_FISHING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_MINING_02",
+     "item": "M_MINING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_WOODCUTTING_02",
+     "item": "M_WOODCUTTING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_FORAGING_02",
+     "item": "M_FORAGING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_HUNTING_02",
+     "item": "M_HUNTING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_RELIC_RECOVERY_02",
+     "item": "M_RELIC_RECOVERY_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_RAW_GEM_02",
+     "item": "RAW_GEM_02",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_FIBER",
+     "item": "MAT_02_FIBER",
+     "price": 24,
+     "price_copper": 24,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_STONE",
+     "item": "MAT_01_STONE",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_CLAY",
+     "item": "MAT_01_CLAY",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_SAND",
+     "item": "MAT_01_SAND",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_PROTEIN",
+     "item": "MAT_01_PROTEIN",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_PLANK",
+     "item": "MAT_01_PLANK",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_GRIP",
+     "item": "MAT_01_GRIP",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_BLADE",
+     "item": "MAT_01_BLADE",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_PLATE",
+     "item": "MAT_01_PLATE",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_FITTING",
+     "item": "MAT_01_FITTING",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_BRICK",
+     "item": "MAT_01_BRICK",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_GLASS",
+     "item": "MAT_01_GLASS",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_VESSEL",
+     "item": "MAT_01_VESSEL",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_EXTRACT",
+     "item": "MAT_01_EXTRACT",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_INK",
+     "item": "MAT_01_INK",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_TRAIL_MEAL",
+     "item": "MAT_01_TRAIL_MEAL",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_GARDEN_MEAL",
+     "item": "MAT_01_GARDEN_MEAL",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_FEAST",
+     "item": "MAT_01_FEAST",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_WARD_BREW",
+     "item": "MAT_01_WARD_BREW",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_01_RECOVERY_BREW",
+     "item": "MAT_01_RECOVERY_BREW",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_STONE",
+     "item": "MAT_02_STONE",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_CLAY",
+     "item": "MAT_02_CLAY",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_SAND",
+     "item": "MAT_02_SAND",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_PROTEIN",
+     "item": "MAT_02_PROTEIN",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_PLANK",
+     "item": "MAT_02_PLANK",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_GRIP",
+     "item": "MAT_02_GRIP",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_BLADE",
+     "item": "MAT_02_BLADE",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_PLATE",
+     "item": "MAT_02_PLATE",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_FITTING",
+     "item": "MAT_02_FITTING",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_BRICK",
+     "item": "MAT_02_BRICK",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_GLASS",
+     "item": "MAT_02_GLASS",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_VESSEL",
+     "item": "MAT_02_VESSEL",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_EXTRACT",
+     "item": "MAT_02_EXTRACT",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_INK",
+     "item": "MAT_02_INK",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_TRAIL_MEAL",
+     "item": "MAT_02_TRAIL_MEAL",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_GARDEN_MEAL",
+     "item": "MAT_02_GARDEN_MEAL",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_FEAST",
+     "item": "MAT_02_FEAST",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_WARD_BREW",
+     "item": "MAT_02_WARD_BREW",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_02_RECOVERY_BREW",
+     "item": "MAT_02_RECOVERY_BREW",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    }
+   ]
+  },
+  "VENDOR02": {
+   "name": "Orla",
+   "actor": "NPC030",
+   "region": "R01",
+   "stock_group": "equipment",
+   "bands": [
+    1,
+    2
+   ],
+   "sell_rate": 0.25,
+   "canon_rates": {
+    "buy_rate": 0.25,
+    "sell_rate": 1.0
+   },
+   "buyback_slots": 10,
+   "buyback_minutes": 60,
+   "greeting": "Make repair work affordable without having it dismissed as careless.",
+   "display": "Show item, unit and total price, owned amount, use requirement and comparison before confirmation. Quantity starts at one.",
+   "stock": [
+    {
+     "id": "VENDOR02_EQ_01_LONGSWORD",
+     "item": "EQ_01_LONGSWORD",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_GREATBLADE",
+     "item": "EQ_01_GREATBLADE",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_TWIN_BLADES",
+     "item": "EQ_01_TWIN_BLADES",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_GLAIVE",
+     "item": "EQ_01_GLAIVE",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_BOW",
+     "item": "EQ_01_BOW",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_CROSSBOW",
+     "item": "EQ_01_CROSSBOW",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_CHANNEL_STAFF",
+     "item": "EQ_01_CHANNEL_STAFF",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_CHANNEL_FOCUS",
+     "item": "EQ_01_CHANNEL_FOCUS",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_WARHAMMER",
+     "item": "EQ_01_WARHAMMER",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_SHIELD",
+     "item": "EQ_01_SHIELD",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_LIVING_FOCUS",
+     "item": "EQ_01_LIVING_FOCUS",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_DEVICE_BRACER",
+     "item": "EQ_01_DEVICE_BRACER",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_HEADGUARD",
+     "item": "EQ_01_HEADGUARD",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_COAT",
+     "item": "EQ_01_COAT",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_GLOVES",
+     "item": "EQ_01_GLOVES",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_LEGGUARDS",
+     "item": "EQ_01_LEGGUARDS",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_BOOTS",
+     "item": "EQ_01_BOOTS",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_01_MANTLE",
+     "item": "EQ_01_MANTLE",
+     "price": 120,
+     "price_copper": 120,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_LONGSWORD",
+     "item": "EQ_02_LONGSWORD",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_GREATBLADE",
+     "item": "EQ_02_GREATBLADE",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_TWIN_BLADES",
+     "item": "EQ_02_TWIN_BLADES",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_GLAIVE",
+     "item": "EQ_02_GLAIVE",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_BOW",
+     "item": "EQ_02_BOW",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_CROSSBOW",
+     "item": "EQ_02_CROSSBOW",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_CHANNEL_STAFF",
+     "item": "EQ_02_CHANNEL_STAFF",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_CHANNEL_FOCUS",
+     "item": "EQ_02_CHANNEL_FOCUS",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_WARHAMMER",
+     "item": "EQ_02_WARHAMMER",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_SHIELD",
+     "item": "EQ_02_SHIELD",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_LIVING_FOCUS",
+     "item": "EQ_02_LIVING_FOCUS",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_DEVICE_BRACER",
+     "item": "EQ_02_DEVICE_BRACER",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_HEADGUARD",
+     "item": "EQ_02_HEADGUARD",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_COAT",
+     "item": "EQ_02_COAT",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_GLOVES",
+     "item": "EQ_02_GLOVES",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_LEGGUARDS",
+     "item": "EQ_02_LEGGUARDS",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_BOOTS",
+     "item": "EQ_02_BOOTS",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_EQ_02_MANTLE",
+     "item": "EQ_02_MANTLE",
+     "price": 480,
+     "price_copper": 480,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_TRINKET_01",
+     "item": "TRINKET_01",
+     "price": 90,
+     "price_copper": 90,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR02_TRINKET_02",
+     "item": "TRINKET_02",
+     "price": 360,
+     "price_copper": 360,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    }
+   ]
+  },
+  "VENDOR03": {
+   "name": "Deme Vale",
+   "actor": "NPC103",
+   "region": "R02",
+   "stock_group": "field supplies",
+   "bands": [
+    2,
+    3,
+    4
+   ],
+   "sell_rate": 0.25,
+   "canon_rates": {
+    "buy_rate": 0.25,
+    "sell_rate": 1.0
+   },
+   "buyback_slots": 10,
+   "buyback_minutes": 60,
+   "greeting": "Wants the reopened depot to become steady work rather than another heroic emergency.",
+   "display": "Show item, unit and total price, owned amount, use requirement and comparison before confirmation. Quantity starts at one.",
+   "stock": [
+    {
+     "id": "VENDOR03_M_COOKING_02",
+     "item": "M_COOKING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_M_COOKING_03",
+     "item": "M_COOKING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_M_COOKING_04",
+     "item": "M_COOKING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_M_ALCHEMY_02",
+     "item": "M_ALCHEMY_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_M_ALCHEMY_03",
+     "item": "M_ALCHEMY_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_M_ALCHEMY_04",
+     "item": "M_ALCHEMY_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_SEED_02",
+     "item": "SEED_02",
+     "price": 10,
+     "price_copper": 10,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_SEED_03",
+     "item": "SEED_03",
+     "price": 15,
+     "price_copper": 15,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_SEED_04",
+     "item": "SEED_04",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_02_PICK",
+     "item": "TOOL_02_PICK",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_02_AXE",
+     "item": "TOOL_02_AXE",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_02_FISHING_ROD",
+     "item": "TOOL_02_FISHING_ROD",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_02_FIELD_KNIFE",
+     "item": "TOOL_02_FIELD_KNIFE",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_02_FORAGE_SHEARS",
+     "item": "TOOL_02_FORAGE_SHEARS",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_02_SURVEY_BRUSH",
+     "item": "TOOL_02_SURVEY_BRUSH",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_02_TENDING_GAUGE",
+     "item": "TOOL_02_TENDING_GAUGE",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_02_FARMING_TROWEL",
+     "item": "TOOL_02_FARMING_TROWEL",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_02_FIRE_KIT",
+     "item": "TOOL_02_FIRE_KIT",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_02_COOKING_KIT",
+     "item": "TOOL_02_COOKING_KIT",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_02_LAPIDARY_KIT",
+     "item": "TOOL_02_LAPIDARY_KIT",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_02_INSCRIPTION_KIT",
+     "item": "TOOL_02_INSCRIPTION_KIT",
+     "price": 200,
+     "price_copper": 200,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_03_PICK",
+     "item": "TOOL_03_PICK",
+     "price": 450,
+     "price_copper": 450,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_03_AXE",
+     "item": "TOOL_03_AXE",
+     "price": 450,
+     "price_copper": 450,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_03_FISHING_ROD",
+     "item": "TOOL_03_FISHING_ROD",
+     "price": 450,
+     "price_copper": 450,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_03_FIELD_KNIFE",
+     "item": "TOOL_03_FIELD_KNIFE",
+     "price": 450,
+     "price_copper": 450,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_03_FORAGE_SHEARS",
+     "item": "TOOL_03_FORAGE_SHEARS",
+     "price": 450,
+     "price_copper": 450,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_03_SURVEY_BRUSH",
+     "item": "TOOL_03_SURVEY_BRUSH",
+     "price": 450,
+     "price_copper": 450,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_03_TENDING_GAUGE",
+     "item": "TOOL_03_TENDING_GAUGE",
+     "price": 450,
+     "price_copper": 450,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_03_FARMING_TROWEL",
+     "item": "TOOL_03_FARMING_TROWEL",
+     "price": 450,
+     "price_copper": 450,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_03_FIRE_KIT",
+     "item": "TOOL_03_FIRE_KIT",
+     "price": 450,
+     "price_copper": 450,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_03_COOKING_KIT",
+     "item": "TOOL_03_COOKING_KIT",
+     "price": 450,
+     "price_copper": 450,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_03_LAPIDARY_KIT",
+     "item": "TOOL_03_LAPIDARY_KIT",
+     "price": 450,
+     "price_copper": 450,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_03_INSCRIPTION_KIT",
+     "item": "TOOL_03_INSCRIPTION_KIT",
+     "price": 450,
+     "price_copper": 450,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_04_PICK",
+     "item": "TOOL_04_PICK",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_04_AXE",
+     "item": "TOOL_04_AXE",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_04_FISHING_ROD",
+     "item": "TOOL_04_FISHING_ROD",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_04_FIELD_KNIFE",
+     "item": "TOOL_04_FIELD_KNIFE",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_04_FORAGE_SHEARS",
+     "item": "TOOL_04_FORAGE_SHEARS",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_04_SURVEY_BRUSH",
+     "item": "TOOL_04_SURVEY_BRUSH",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_04_TENDING_GAUGE",
+     "item": "TOOL_04_TENDING_GAUGE",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_04_FARMING_TROWEL",
+     "item": "TOOL_04_FARMING_TROWEL",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_04_FIRE_KIT",
+     "item": "TOOL_04_FIRE_KIT",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_04_COOKING_KIT",
+     "item": "TOOL_04_COOKING_KIT",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_04_LAPIDARY_KIT",
+     "item": "TOOL_04_LAPIDARY_KIT",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_TOOL_04_INSCRIPTION_KIT",
+     "item": "TOOL_04_INSCRIPTION_KIT",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR03_M_FISHING_01",
+     "item": "M_FISHING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_COOKING_01",
+     "item": "M_COOKING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_MINING_01",
+     "item": "M_MINING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_SMITHING_01",
+     "item": "M_SMITHING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_CRAFTING_01",
+     "item": "M_CRAFTING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_RUNECRAFT_01",
+     "item": "M_RUNECRAFT_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_GEMCUTTING_01",
+     "item": "M_GEMCUTTING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_WOODCUTTING_01",
+     "item": "M_WOODCUTTING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_FIREMAKING_01",
+     "item": "M_FIREMAKING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_FORAGING_01",
+     "item": "M_FORAGING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_ALCHEMY_01",
+     "item": "M_ALCHEMY_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_FARMING_01",
+     "item": "M_FARMING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_HUNTING_01",
+     "item": "M_HUNTING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_RELIC_RECOVERY_01",
+     "item": "M_RELIC_RECOVERY_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_ANIMA_TENDING_01",
+     "item": "M_ANIMA_TENDING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_M_BEASTKEEPING_01",
+     "item": "M_BEASTKEEPING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_RAW_GEM_01",
+     "item": "RAW_GEM_01",
+     "price": 15,
+     "price_copper": 15,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_SEED_01",
+     "item": "SEED_01",
+     "price": 5,
+     "price_copper": 5,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_TOOL_01_PICK",
+     "item": "TOOL_01_PICK",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_TOOL_01_AXE",
+     "item": "TOOL_01_AXE",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_TOOL_01_FISHING_ROD",
+     "item": "TOOL_01_FISHING_ROD",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_TOOL_01_FIELD_KNIFE",
+     "item": "TOOL_01_FIELD_KNIFE",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_TOOL_01_FORAGE_SHEARS",
+     "item": "TOOL_01_FORAGE_SHEARS",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_TOOL_01_SURVEY_BRUSH",
+     "item": "TOOL_01_SURVEY_BRUSH",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_TOOL_01_TENDING_GAUGE",
+     "item": "TOOL_01_TENDING_GAUGE",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_TOOL_01_FARMING_TROWEL",
+     "item": "TOOL_01_FARMING_TROWEL",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_TOOL_01_FIRE_KIT",
+     "item": "TOOL_01_FIRE_KIT",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_TOOL_01_COOKING_KIT",
+     "item": "TOOL_01_COOKING_KIT",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_TOOL_01_LAPIDARY_KIT",
+     "item": "TOOL_01_LAPIDARY_KIT",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_TOOL_01_INSCRIPTION_KIT",
+     "item": "TOOL_01_INSCRIPTION_KIT",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_MAT_01_FIBER",
+     "item": "MAT_01_FIBER",
+     "price": 6,
+     "price_copper": 6,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_MAT_01_CLOTH",
+     "item": "MAT_01_CLOTH",
+     "price": 24,
+     "price_copper": 24,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_MAT_01_LEATHER",
+     "item": "MAT_01_LEATHER",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR03_MAT_01_ELEMENTAL_ARROW_BUNDLE",
+     "item": "MAT_01_ELEMENTAL_ARROW_BUNDLE",
+     "price": 30,
+     "price_copper": 30,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "REV_STOCK_M_FISHING_03",
+     "item": "M_FISHING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_FISHING_04",
+     "item": "M_FISHING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_MINING_03",
+     "item": "M_MINING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_MINING_04",
+     "item": "M_MINING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_WOODCUTTING_03",
+     "item": "M_WOODCUTTING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_WOODCUTTING_04",
+     "item": "M_WOODCUTTING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_FORAGING_03",
+     "item": "M_FORAGING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_FORAGING_04",
+     "item": "M_FORAGING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_HUNTING_03",
+     "item": "M_HUNTING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_HUNTING_04",
+     "item": "M_HUNTING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_RELIC_RECOVERY_03",
+     "item": "M_RELIC_RECOVERY_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_RELIC_RECOVERY_04",
+     "item": "M_RELIC_RECOVERY_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_RAW_GEM_03",
+     "item": "RAW_GEM_03",
+     "price": 135,
+     "price_copper": 135,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_RAW_GEM_04",
+     "item": "RAW_GEM_04",
+     "price": 240,
+     "price_copper": 240,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_FIBER",
+     "item": "MAT_03_FIBER",
+     "price": 54,
+     "price_copper": 54,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_FIBER",
+     "item": "MAT_04_FIBER",
+     "price": 96,
+     "price_copper": 96,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_STONE",
+     "item": "MAT_03_STONE",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_CLAY",
+     "item": "MAT_03_CLAY",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_SAND",
+     "item": "MAT_03_SAND",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_PROTEIN",
+     "item": "MAT_03_PROTEIN",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_PLANK",
+     "item": "MAT_03_PLANK",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_GRIP",
+     "item": "MAT_03_GRIP",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_BLADE",
+     "item": "MAT_03_BLADE",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_PLATE",
+     "item": "MAT_03_PLATE",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_FITTING",
+     "item": "MAT_03_FITTING",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_BRICK",
+     "item": "MAT_03_BRICK",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_GLASS",
+     "item": "MAT_03_GLASS",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_VESSEL",
+     "item": "MAT_03_VESSEL",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_EXTRACT",
+     "item": "MAT_03_EXTRACT",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_INK",
+     "item": "MAT_03_INK",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_TRAIL_MEAL",
+     "item": "MAT_03_TRAIL_MEAL",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_GARDEN_MEAL",
+     "item": "MAT_03_GARDEN_MEAL",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_FEAST",
+     "item": "MAT_03_FEAST",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_WARD_BREW",
+     "item": "MAT_03_WARD_BREW",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_03_RECOVERY_BREW",
+     "item": "MAT_03_RECOVERY_BREW",
+     "price": 100,
+     "price_copper": 100,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_STONE",
+     "item": "MAT_04_STONE",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_CLAY",
+     "item": "MAT_04_CLAY",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_SAND",
+     "item": "MAT_04_SAND",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_PROTEIN",
+     "item": "MAT_04_PROTEIN",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_PLANK",
+     "item": "MAT_04_PLANK",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_GRIP",
+     "item": "MAT_04_GRIP",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_BLADE",
+     "item": "MAT_04_BLADE",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_PLATE",
+     "item": "MAT_04_PLATE",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_FITTING",
+     "item": "MAT_04_FITTING",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_BRICK",
+     "item": "MAT_04_BRICK",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_GLASS",
+     "item": "MAT_04_GLASS",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_VESSEL",
+     "item": "MAT_04_VESSEL",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_EXTRACT",
+     "item": "MAT_04_EXTRACT",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_INK",
+     "item": "MAT_04_INK",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_TRAIL_MEAL",
+     "item": "MAT_04_TRAIL_MEAL",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_GARDEN_MEAL",
+     "item": "MAT_04_GARDEN_MEAL",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_FEAST",
+     "item": "MAT_04_FEAST",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_WARD_BREW",
+     "item": "MAT_04_WARD_BREW",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_04_RECOVERY_BREW",
+     "item": "MAT_04_RECOVERY_BREW",
+     "price": 140,
+     "price_copper": 140,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    }
+   ]
+  },
+  "VENDOR04": {
+   "name": "Ketta",
+   "actor": "NPC003",
+   "region": "R02",
+   "stock_group": "materials",
+   "bands": [
+    2,
+    3,
+    4
+   ],
+   "sell_rate": 0.25,
+   "canon_rates": {
+    "buy_rate": 0.25,
+    "sell_rate": 1.0
+   },
+   "buyback_slots": 10,
+   "buyback_minutes": 60,
+   "greeting": "Build something dependable and give credit accurately.",
+   "display": "Show item, unit and total price, owned amount, use requirement and comparison before confirmation. Quantity starts at one.",
+   "stock": [
+    {
+     "id": "VENDOR04_M_MINING_02",
+     "item": "M_MINING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_MINING_03",
+     "item": "M_MINING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_MINING_04",
+     "item": "M_MINING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_SMITHING_02",
+     "item": "M_SMITHING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_SMITHING_03",
+     "item": "M_SMITHING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_SMITHING_04",
+     "item": "M_SMITHING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_CRAFTING_02",
+     "item": "M_CRAFTING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_CRAFTING_03",
+     "item": "M_CRAFTING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_CRAFTING_04",
+     "item": "M_CRAFTING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_GEMCUTTING_02",
+     "item": "M_GEMCUTTING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_GEMCUTTING_03",
+     "item": "M_GEMCUTTING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_GEMCUTTING_04",
+     "item": "M_GEMCUTTING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_WOODCUTTING_02",
+     "item": "M_WOODCUTTING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_WOODCUTTING_03",
+     "item": "M_WOODCUTTING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_WOODCUTTING_04",
+     "item": "M_WOODCUTTING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_FIREMAKING_02",
+     "item": "M_FIREMAKING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_FIREMAKING_03",
+     "item": "M_FIREMAKING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_FIREMAKING_04",
+     "item": "M_FIREMAKING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_FORAGING_02",
+     "item": "M_FORAGING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_FORAGING_03",
+     "item": "M_FORAGING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_FORAGING_04",
+     "item": "M_FORAGING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_HUNTING_02",
+     "item": "M_HUNTING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_HUNTING_03",
+     "item": "M_HUNTING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_HUNTING_04",
+     "item": "M_HUNTING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_ANIMA_TENDING_02",
+     "item": "M_ANIMA_TENDING_02",
+     "price": 56,
+     "price_copper": 56,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_ANIMA_TENDING_03",
+     "item": "M_ANIMA_TENDING_03",
+     "price": 108,
+     "price_copper": 108,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_M_ANIMA_TENDING_04",
+     "item": "M_ANIMA_TENDING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_RAW_GEM_02",
+     "item": "RAW_GEM_02",
+     "price": 60,
+     "price_copper": 60,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_RAW_GEM_03",
+     "item": "RAW_GEM_03",
+     "price": 135,
+     "price_copper": 135,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_RAW_GEM_04",
+     "item": "RAW_GEM_04",
+     "price": 240,
+     "price_copper": 240,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR04_MAT_02_FIBER",
+     "item": "MAT_02_FIBER",
+     "price": 24,
+     "price_copper": 24,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR04_MAT_02_CLOTH",
+     "item": "MAT_02_CLOTH",
+     "price": 96,
+     "price_copper": 96,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR04_MAT_02_LEATHER",
+     "item": "MAT_02_LEATHER",
+     "price": 80,
+     "price_copper": 80,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR04_MAT_03_FIBER",
+     "item": "MAT_03_FIBER",
+     "price": 54,
+     "price_copper": 54,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR04_MAT_03_CLOTH",
+     "item": "MAT_03_CLOTH",
+     "price": 216,
+     "price_copper": 216,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR04_MAT_03_LEATHER",
+     "item": "MAT_03_LEATHER",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR04_MAT_04_FIBER",
+     "item": "MAT_04_FIBER",
+     "price": 96,
+     "price_copper": 96,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR04_MAT_04_CLOTH",
+     "item": "MAT_04_CLOTH",
+     "price": 384,
+     "price_copper": 384,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR04_MAT_04_LEATHER",
+     "item": "MAT_04_LEATHER",
+     "price": 320,
+     "price_copper": 320,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    }
+   ]
+  },
+  "VENDOR05": {
+   "name": "Iria Fen",
+   "actor": "NPC105",
+   "region": "R03",
+   "stock_group": "materials",
+   "bands": [
+    4,
+    5
+   ],
+   "sell_rate": 0.25,
+   "canon_rates": {
+    "buy_rate": 0.25,
+    "sell_rate": 1.0
+   },
+   "buyback_slots": 10,
+   "buyback_minutes": 60,
+   "greeting": "Checks provenance before buying salvage from occupied homes.",
+   "display": "Show item, unit and total price, owned amount, use requirement and comparison before confirmation. Quantity starts at one.",
+   "stock": [
+    {
+     "id": "VENDOR05_M_MINING_04",
+     "item": "M_MINING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_MINING_05",
+     "item": "M_MINING_05",
+     "price": 260,
+     "price_copper": 260,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_SMITHING_04",
+     "item": "M_SMITHING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_SMITHING_05",
+     "item": "M_SMITHING_05",
+     "price": 260,
+     "price_copper": 260,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_CRAFTING_04",
+     "item": "M_CRAFTING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_CRAFTING_05",
+     "item": "M_CRAFTING_05",
+     "price": 260,
+     "price_copper": 260,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_GEMCUTTING_04",
+     "item": "M_GEMCUTTING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_GEMCUTTING_05",
+     "item": "M_GEMCUTTING_05",
+     "price": 260,
+     "price_copper": 260,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_WOODCUTTING_04",
+     "item": "M_WOODCUTTING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_WOODCUTTING_05",
+     "item": "M_WOODCUTTING_05",
+     "price": 260,
+     "price_copper": 260,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_FIREMAKING_04",
+     "item": "M_FIREMAKING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_FIREMAKING_05",
+     "item": "M_FIREMAKING_05",
+     "price": 260,
+     "price_copper": 260,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_FORAGING_04",
+     "item": "M_FORAGING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_FORAGING_05",
+     "item": "M_FORAGING_05",
+     "price": 260,
+     "price_copper": 260,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_HUNTING_04",
+     "item": "M_HUNTING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_HUNTING_05",
+     "item": "M_HUNTING_05",
+     "price": 260,
+     "price_copper": 260,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_ANIMA_TENDING_04",
+     "item": "M_ANIMA_TENDING_04",
+     "price": 176,
+     "price_copper": 176,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_M_ANIMA_TENDING_05",
+     "item": "M_ANIMA_TENDING_05",
+     "price": 260,
+     "price_copper": 260,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_RAW_GEM_04",
+     "item": "RAW_GEM_04",
+     "price": 240,
+     "price_copper": 240,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_RAW_GEM_05",
+     "item": "RAW_GEM_05",
+     "price": 375,
+     "price_copper": 375,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR05_MAT_04_FIBER",
+     "item": "MAT_04_FIBER",
+     "price": 96,
+     "price_copper": 96,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR05_MAT_04_CLOTH",
+     "item": "MAT_04_CLOTH",
+     "price": 384,
+     "price_copper": 384,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR05_MAT_04_LEATHER",
+     "item": "MAT_04_LEATHER",
+     "price": 320,
+     "price_copper": 320,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR05_MAT_05_FIBER",
+     "item": "MAT_05_FIBER",
+     "price": 150,
+     "price_copper": 150,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR05_MAT_05_CLOTH",
+     "item": "MAT_05_CLOTH",
+     "price": 600,
+     "price_copper": 600,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR05_MAT_05_LEATHER",
+     "item": "MAT_05_LEATHER",
+     "price": 500,
+     "price_copper": 500,
+     "stock": "unlimited common/catalog",
+     "requirement": "Crafting skill for self-production; use is not class restricted."
+    },
+    {
+     "id": "VENDOR05_M_FISHING_01",
+     "item": "M_FISHING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_COOKING_01",
+     "item": "M_COOKING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_MINING_01",
+     "item": "M_MINING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_SMITHING_01",
+     "item": "M_SMITHING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_CRAFTING_01",
+     "item": "M_CRAFTING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_RUNECRAFT_01",
+     "item": "M_RUNECRAFT_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_GEMCUTTING_01",
+     "item": "M_GEMCUTTING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_WOODCUTTING_01",
+     "item": "M_WOODCUTTING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_FIREMAKING_01",
+     "item": "M_FIREMAKING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_FORAGING_01",
+     "item": "M_FORAGING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_ALCHEMY_01",
+     "item": "M_ALCHEMY_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_FARMING_01",
+     "item": "M_FARMING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_HUNTING_01",
+     "item": "M_HUNTING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_RELIC_RECOVERY_01",
+     "item": "M_RELIC_RECOVERY_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_ANIMA_TENDING_01",
+     "item": "M_ANIMA_TENDING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_M_BEASTKEEPING_01",
+     "item": "M_BEASTKEEPING_01",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_RAW_GEM_01",
+     "item": "RAW_GEM_01",
+     "price": 15,
+     "price_copper": 15,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_SEED_01",
+     "item": "SEED_01",
+     "price": 5,
+     "price_copper": 5,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_TOOL_01_PICK",
+     "item": "TOOL_01_PICK",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_TOOL_01_AXE",
+     "item": "TOOL_01_AXE",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_TOOL_01_FISHING_ROD",
+     "item": "TOOL_01_FISHING_ROD",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_TOOL_01_FIELD_KNIFE",
+     "item": "TOOL_01_FIELD_KNIFE",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_TOOL_01_FORAGE_SHEARS",
+     "item": "TOOL_01_FORAGE_SHEARS",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_TOOL_01_SURVEY_BRUSH",
+     "item": "TOOL_01_SURVEY_BRUSH",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_TOOL_01_TENDING_GAUGE",
+     "item": "TOOL_01_TENDING_GAUGE",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_TOOL_01_FARMING_TROWEL",
+     "item": "TOOL_01_FARMING_TROWEL",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_TOOL_01_FIRE_KIT",
+     "item": "TOOL_01_FIRE_KIT",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_TOOL_01_COOKING_KIT",
+     "item": "TOOL_01_COOKING_KIT",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_TOOL_01_LAPIDARY_KIT",
+     "item": "TOOL_01_LAPIDARY_KIT",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_TOOL_01_INSCRIPTION_KIT",
+     "item": "TOOL_01_INSCRIPTION_KIT",
+     "price": 50,
+     "price_copper": 50,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_MAT_01_FIBER",
+     "item": "MAT_01_FIBER",
+     "price": 6,
+     "price_copper": 6,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_MAT_01_CLOTH",
+     "item": "MAT_01_CLOTH",
+     "price": 24,
+     "price_copper": 24,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_MAT_01_LEATHER",
+     "item": "MAT_01_LEATHER",
+     "price": 20,
+     "price_copper": 20,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "VENDOR05_MAT_01_ELEMENTAL_ARROW_BUNDLE",
+     "item": "MAT_01_ELEMENTAL_ARROW_BUNDLE",
+     "price": 30,
+     "price_copper": 30,
+     "stock": "Common first-family supply imported for universal skill access",
+     "requirement": "No class or advanced-skill gate on purchase; ordinary recipe requirements apply."
+    },
+    {
+     "id": "REV_STOCK_M_FISHING_05",
+     "item": "M_FISHING_05",
+     "price": 260,
+     "price_copper": 260,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_M_RELIC_RECOVERY_05",
+     "item": "M_RELIC_RECOVERY_05",
+     "price": 260,
+     "price_copper": 260,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_SEED_05",
+     "item": "SEED_05",
+     "price": 25,
+     "price_copper": 25,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_STONE",
+     "item": "MAT_05_STONE",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_CLAY",
+     "item": "MAT_05_CLAY",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_SAND",
+     "item": "MAT_05_SAND",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_PROTEIN",
+     "item": "MAT_05_PROTEIN",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_PLANK",
+     "item": "MAT_05_PLANK",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_GRIP",
+     "item": "MAT_05_GRIP",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_BLADE",
+     "item": "MAT_05_BLADE",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_PLATE",
+     "item": "MAT_05_PLATE",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_FITTING",
+     "item": "MAT_05_FITTING",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_BRICK",
+     "item": "MAT_05_BRICK",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_GLASS",
+     "item": "MAT_05_GLASS",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_VESSEL",
+     "item": "MAT_05_VESSEL",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_EXTRACT",
+     "item": "MAT_05_EXTRACT",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_INK",
+     "item": "MAT_05_INK",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_TRAIL_MEAL",
+     "item": "MAT_05_TRAIL_MEAL",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_GARDEN_MEAL",
+     "item": "MAT_05_GARDEN_MEAL",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_FEAST",
+     "item": "MAT_05_FEAST",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_WARD_BREW",
+     "item": "MAT_05_WARD_BREW",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    },
+    {
+     "id": "REV_STOCK_MAT_05_RECOVERY_BREW",
+     "item": "MAT_05_RECOVERY_BREW",
+     "price": 180,
+     "price_copper": 180,
+     "stock": "unlimited ordinary stock",
+     "requirement": "Public access; purchase does not bypass skill/equip requirements."
+    }
+   ]
+  },
+  "VENDOR06": {
+   "name": "Rovan Pike",
+   "actor": "NPC106",
+   "region": "R03",
+   "stock_group": "equipment",
+   "bands": [
+    4,
+    5
+   ],
+   "sell_rate": 0.25,
+   "canon_rates": {
+    "buy_rate": 0.25,
+    "sell_rate": 1.0
+   },
+   "buyback_slots": 10,
+   "buyback_minutes": 60,
+   "greeting": "Lets new fighters test a loan weapon before choosing an expensive one.",
+   "display": "Show item, unit and total price, owned amount, use requirement and comparison before confirmation. Quantity starts at one.",
+   "stock": [
+    {
+     "id": "VENDOR06_EQ_04_LONGSWORD",
+     "item": "EQ_04_LONGSWORD",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_GREATBLADE",
+     "item": "EQ_04_GREATBLADE",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_TWIN_BLADES",
+     "item": "EQ_04_TWIN_BLADES",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_GLAIVE",
+     "item": "EQ_04_GLAIVE",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_BOW",
+     "item": "EQ_04_BOW",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_CROSSBOW",
+     "item": "EQ_04_CROSSBOW",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_CHANNEL_STAFF",
+     "item": "EQ_04_CHANNEL_STAFF",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_CHANNEL_FOCUS",
+     "item": "EQ_04_CHANNEL_FOCUS",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_WARHAMMER",
+     "item": "EQ_04_WARHAMMER",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_SHIELD",
+     "item": "EQ_04_SHIELD",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_LIVING_FOCUS",
+     "item": "EQ_04_LIVING_FOCUS",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_DEVICE_BRACER",
+     "item": "EQ_04_DEVICE_BRACER",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_HEADGUARD",
+     "item": "EQ_04_HEADGUARD",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_COAT",
+     "item": "EQ_04_COAT",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_GLOVES",
+     "item": "EQ_04_GLOVES",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_LEGGUARDS",
+     "item": "EQ_04_LEGGUARDS",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_BOOTS",
+     "item": "EQ_04_BOOTS",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_04_MANTLE",
+     "item": "EQ_04_MANTLE",
+     "price": 1920,
+     "price_copper": 1920,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_LONGSWORD",
+     "item": "EQ_05_LONGSWORD",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_GREATBLADE",
+     "item": "EQ_05_GREATBLADE",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_TWIN_BLADES",
+     "item": "EQ_05_TWIN_BLADES",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_GLAIVE",
+     "item": "EQ_05_GLAIVE",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_BOW",
+     "item": "EQ_05_BOW",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_CROSSBOW",
+     "item": "EQ_05_CROSSBOW",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_CHANNEL_STAFF",
+     "item": "EQ_05_CHANNEL_STAFF",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_CHANNEL_FOCUS",
+     "item": "EQ_05_CHANNEL_FOCUS",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_WARHAMMER",
+     "item": "EQ_05_WARHAMMER",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_SHIELD",
+     "item": "EQ_05_SHIELD",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_LIVING_FOCUS",
+     "item": "EQ_05_LIVING_FOCUS",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_DEVICE_BRACER",
+     "item": "EQ_05_DEVICE_BRACER",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_HEADGUARD",
+     "item": "EQ_05_HEADGUARD",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_COAT",
+     "item": "EQ_05_COAT",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_GLOVES",
+     "item": "EQ_05_GLOVES",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_LEGGUARDS",
+     "item": "EQ_05_LEGGUARDS",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_BOOTS",
+     "item": "EQ_05_BOOTS",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_EQ_05_MANTLE",
+     "item": "EQ_05_MANTLE",
+     "price": 3000,
+     "price_copper": 3000,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_TRINKET_04",
+     "item": "TRINKET_04",
+     "price": 1440,
+     "price_copper": 1440,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR06_TRINKET_05",
+     "item": "TRINKET_05",
+     "price": 2250,
+     "price_copper": 2250,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    }
+   ]
+  },
+  "VENDOR07": {
+   "name": "Nessa Coil",
+   "actor": "NPC107",
+   "region": "R03",
+   "stock_group": "enhancements",
+   "bands": [
+    4,
+    5
+   ],
+   "sell_rate": 0.25,
+   "canon_rates": {
+    "buy_rate": 0.25,
+    "sell_rate": 1.0
+   },
+   "buyback_slots": 10,
+   "buyback_minutes": 60,
+   "greeting": "Explains slot effects without claiming every purchase is a necessity.",
+   "display": "Show item, unit and total price, owned amount, use requirement and comparison before confirmation. Quantity starts at one.",
+   "stock": [
+    {
+     "id": "VENDOR07_GEM_04_HEART",
+     "item": "GEM_04_HEART",
+     "price": 720,
+     "price_copper": 720,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_GEM_04_EDGE",
+     "item": "GEM_04_EDGE",
+     "price": 720,
+     "price_copper": 720,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_GEM_04_VEIL",
+     "item": "GEM_04_VEIL",
+     "price": 720,
+     "price_copper": 720,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_GEM_04_LENS",
+     "item": "GEM_04_LENS",
+     "price": 720,
+     "price_copper": 720,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_RUNE_04_TIDE",
+     "item": "RUNE_04_TIDE",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_RUNE_04_CINDER",
+     "item": "RUNE_04_CINDER",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_RUNE_04_ROOT",
+     "item": "RUNE_04_ROOT",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_RUNE_04_STORM",
+     "item": "RUNE_04_STORM",
+     "price": 800,
+     "price_copper": 800,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_DECO_04_TRAIL_BELL",
+     "item": "DECO_04_TRAIL_BELL",
+     "price": 720,
+     "price_copper": 720,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_DECO_04_RESCUE_CORD",
+     "item": "DECO_04_RESCUE_CORD",
+     "price": 720,
+     "price_copper": 720,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_DECO_04_SURVEY_WING",
+     "item": "DECO_04_SURVEY_WING",
+     "price": 720,
+     "price_copper": 720,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_DECO_04_STEADY_GRIP",
+     "item": "DECO_04_STEADY_GRIP",
+     "price": 720,
+     "price_copper": 720,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_GEM_05_HEART",
+     "item": "GEM_05_HEART",
+     "price": 1125,
+     "price_copper": 1125,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_GEM_05_EDGE",
+     "item": "GEM_05_EDGE",
+     "price": 1125,
+     "price_copper": 1125,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_GEM_05_VEIL",
+     "item": "GEM_05_VEIL",
+     "price": 1125,
+     "price_copper": 1125,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_GEM_05_LENS",
+     "item": "GEM_05_LENS",
+     "price": 1125,
+     "price_copper": 1125,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_RUNE_05_TIDE",
+     "item": "RUNE_05_TIDE",
+     "price": 1250,
+     "price_copper": 1250,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_RUNE_05_CINDER",
+     "item": "RUNE_05_CINDER",
+     "price": 1250,
+     "price_copper": 1250,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_RUNE_05_ROOT",
+     "item": "RUNE_05_ROOT",
+     "price": 1250,
+     "price_copper": 1250,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_RUNE_05_STORM",
+     "item": "RUNE_05_STORM",
+     "price": 1250,
+     "price_copper": 1250,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_DECO_05_TRAIL_BELL",
+     "item": "DECO_05_TRAIL_BELL",
+     "price": 1125,
+     "price_copper": 1125,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_DECO_05_RESCUE_CORD",
+     "item": "DECO_05_RESCUE_CORD",
+     "price": 1125,
+     "price_copper": 1125,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_DECO_05_SURVEY_WING",
+     "item": "DECO_05_SURVEY_WING",
+     "price": 1125,
+     "price_copper": 1125,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    },
+    {
+     "id": "VENDOR07_DECO_05_STEADY_GRIP",
+     "item": "DECO_05_STEADY_GRIP",
+     "price": 1125,
+     "price_copper": 1125,
+     "stock": "unlimited common/catalog",
+     "requirement": "equip/skill requirements apply to use, not purchase"
+    }
+   ]
+  },
+  "VENDOR08": {
+   "name": "Dara Bell",
+   "actor": "NPC108",
+   "region": "R03",
+   "stock_group": "quartermaster",
+   "bands": [
+    4,
+    5
+   ],
+   "sell_rate": 0.25,
+   "canon_rates": {
+    "buy_rate": 0.25,
+    "sell_rate": 1.0
+   },
+   "buyback_slots": 10,
+   "buyback_minutes": 60,
+   "greeting": "Keeps token exchanges independent of political allegiance.",
+   "display": "Show item, unit and total price, owned amount, use requirement and comparison before confirmation. Quantity starts at one.",
+   "stock": [
+    {
+     "id": "VENDOR08_BOSS_COMPONENT_04",
+     "item": "BOSS_COMPONENT_04",
+     "price": 0,
+     "price_copper": 0,
+     "stock": "claim exchange",
+     "requirement": "equip/skill requirements apply to use, not purchase",
+     "required_item": "BOSS_TOKEN_04",
+     "required_count": 1
+    },
+    {
+     "id": "VENDOR08_BOSS_COMPONENT_05",
+     "item": "BOSS_COMPONENT_05",
+     "price": 0,
+     "price_copper": 0,
+     "stock": "claim exchange",
+     "requirement": "equip/skill requirements apply to use, not purchase",
+     "required_item": "BOSS_TOKEN_05",
+     "required_count": 1
+    }
+   ]
+  },
+  "VENDOR26": {
+   "name": "Nalo's public stable",
+   "actor": "NPC322",
+   "region": "R01",
+   "stock_group": "basic riding and animal care",
+   "bands": [
+    1,
+    2
+   ],
+   "sell_rate": 0.25,
+   "canon_rates": {
+    "buy_rate": 0.25,
+    "sell_rate": 1
+   },
+   "buyback_slots": 10,
+   "buyback_minutes": 60,
+   "greeting": "Teach useful care before giving a creature a new home.",
+   "display": "Show item, unit and total price, owned amount, use requirement and comparison before confirmation. Quantity starts at one.",
+   "stock": [
+    {
+     "id": "VENDOR26_MOUNT08",
+     "item": "MOUNT08",
+     "price": 180000,
+     "price_copper": 180000,
+     "stock": "Permanent collection unlock",
+     "requirement": "Complete the first-mount qualification quest, hold the ground license, meet overall level twenty and pay the substantial purchase price; prevent duplicate account purchase.",
+     "acquisition_rule": "MOUNT_ACQUIRE_FIRST"
+    }
+   ]
+  },
+  "VENDOR_FAC01": {
+   "name": "Free Town Assembly counter",
+   "actor": "NPC004",
+   "region": "R01",
+   "stock_group": "faction rewards and catalog access",
+   "bands": [],
+   "sell_rate": 0.25,
+   "canon_rates": {
+    "buy_rate": 0.25,
+    "sell_rate": 1
+   },
+   "buyback_slots": 10,
+   "buyback_minutes": 60,
+   "greeting": "Keep the town viable without declaring a success people cannot safely use.",
+   "display": "Show item, unit and total price, owned amount, use requirement and comparison before confirmation. Quantity starts at one.",
+   "stock": [
+    {
+     "id": "VENDOR_FAC01_MOUNT01",
+     "item": "MOUNT01",
+     "price": 600000,
+     "price_copper": 600000,
+     "stock": "Faction mount collection",
+     "requirement": "FAC01 Champion plus matching character riding/flight license; no duplicate account purchase."
+    }
+   ]
+  }
+ },
+ "trainers": [
+  {
+   "id": "TRAINER01",
+   "actor": "NPC151",
+   "class_name": "Warrior",
+   "region": "R03",
+   "fee_gold": "20 + 2 * overall level",
+   "fee_copper": "(20 + 2*L) * 10000",
+   "retains_level": true,
+   "refund": "all points",
+   "loan_weapon": true
+  },
+  {
+   "id": "TRAINER02",
+   "actor": "NPC152",
+   "class_name": "Ninja",
+   "region": "R03",
+   "fee_gold": "20 + 2 * overall level",
+   "fee_copper": "(20 + 2*L) * 10000",
+   "retains_level": true,
+   "refund": "all points",
+   "loan_weapon": true
+  },
+  {
+   "id": "TRAINER03",
+   "actor": "NPC153",
+   "class_name": "Anima Weaver",
+   "region": "R03",
+   "fee_gold": "20 + 2 * overall level",
+   "fee_copper": "(20 + 2*L) * 10000",
+   "retains_level": true,
+   "refund": "all points",
+   "loan_weapon": true
+  },
+  {
+   "id": "TRAINER04",
+   "actor": "NPC154",
+   "class_name": "Ranger",
+   "region": "R03",
+   "fee_gold": "20 + 2 * overall level",
+   "fee_copper": "(20 + 2*L) * 10000",
+   "retains_level": true,
+   "refund": "all points",
+   "loan_weapon": true
+  },
+  {
+   "id": "TRAINER05",
+   "actor": "NPC155",
+   "class_name": "Warden",
+   "region": "R03",
+   "fee_gold": "20 + 2 * overall level",
+   "fee_copper": "(20 + 2*L) * 10000",
+   "retains_level": true,
+   "refund": "all points",
+   "loan_weapon": true
+  },
+  {
+   "id": "TRAINER06",
+   "actor": "NPC156",
+   "class_name": "Wildcaller",
+   "region": "R03",
+   "fee_gold": "20 + 2 * overall level",
+   "fee_copper": "(20 + 2*L) * 10000",
+   "retains_level": true,
+   "refund": "all points",
+   "loan_weapon": true
+  },
+  {
+   "id": "TRAINER07",
+   "actor": "NPC157",
+   "class_name": "Artificer",
+   "region": "R03",
+   "fee_gold": "20 + 2 * overall level",
+   "fee_copper": "(20 + 2*L) * 10000",
+   "retains_level": true,
+   "refund": "all points",
+   "loan_weapon": true
+  }
+ ],
+ "licences": [
+  {
+   "id": "LICENSE_GROUND",
+   "name": "Basic Riding",
+   "overall_level": 20,
+   "trainer": "NPC322",
+   "price_copper": 120000,
+   "effect": "Ground mount speed 1.6 times ordinary running; no profession gate.",
+   "price_status": "Draft test price; exact gold amount not approved by this timing decision."
+  }
+ ],
+ "commerce_rules": [
+  "COMMERCE_BUY",
+  "COMMERCE_SELL",
+  "COMMERCE_BUYBACK",
+  "COMMERCE_FULL",
+  "COMMERCE_EXCHANGE",
+  "COMMERCE_CUSTOM",
+  "COMMERCE_MARKET",
+  "COMMERCE_MATCH",
+  "COMMERCE_TRADE",
+  "COMMERCE_DISCONNECT",
+  "COMMERCE_FRACTION",
+  "COMMERCE_DEMAND"
+ ],
+ "counts": {
+  "vendors": 10,
+  "stock_rows": 453,
+  "trainers": 7,
+  "licences": 1
+ }
+}

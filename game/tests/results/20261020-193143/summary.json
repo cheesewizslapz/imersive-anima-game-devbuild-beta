@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-193143",
+ "tier": "smoke",
+ "jobs": [
+  "campaign_travel"
+ ],
+ "passed": 1,
+ "total": 1,
+ "results": [
+  {
+   "name": "campaign_travel",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 27.1,
+   "tail": [
+    "CTRAVEL PASS  ROUTE02: installed terrain under every 2 m, no hole, steepest grade 1.01 at (2990, 1974) (player walks 46 degrees = 1.04), 25 m above 0.6  0 holes, 4270 m sampled",
+    "CTRAVEL PASS  steer_route walks an actor the whole of ROUTE02 with RouteFollower on the ground  1283 frames, 4272 m walked, end 0.0 m off, ground deviation max 0.00 m, line offset max 0.00 m",
+    "CTRAVEL PASS  steer_route walks an actor the whole of ROUTE01 with RouteFollower on the ground  2017 frames, 6723 m walked, end 0.0 m off, ground deviation max 0.77 m, line offset max 0.00 m",
+    "CTRAVEL PASS  after leave_profile the map and Waypoints are the legacy hub places again  11 / 11 (legacy 11)",
+    "CTRAVEL PASS  no script errors or warnings from the travel files  ",
+    "CTRAVEL RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-193143\\campaign_travel.log"
+  }
+ ],
+ "known_errors": {}
+}

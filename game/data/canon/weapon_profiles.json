@@ -1,0 +1,153 @@
+[
+  {
+    "id": "FORM_LONGSWORD",
+    "name": "Longsword",
+    "classes": [
+      "Warrior",
+      "Ninja",
+      "Warden"
+    ],
+    "hands": 1,
+    "power_multiplier": 1,
+    "basic_recovery_multiplier": 1,
+    "offhand_power_fraction": 0.15,
+    "range_m": 3
+  },
+  {
+    "id": "FORM_GREATBLADE",
+    "name": "Greatblade",
+    "classes": [
+      "Warrior"
+    ],
+    "hands": 2,
+    "power_multiplier": 1.35,
+    "basic_recovery_multiplier": 1.25,
+    "offhand_power_fraction": 0.15,
+    "range_m": 3
+  },
+  {
+    "id": "FORM_TWIN_BLADES",
+    "name": "Twin Blades",
+    "classes": [
+      "Ninja"
+    ],
+    "hands": 2,
+    "power_multiplier": 1,
+    "basic_recovery_multiplier": 0.9,
+    "offhand_power_fraction": 0.15,
+    "range_m": 3
+  },
+  {
+    "id": "FORM_GLAIVE",
+    "name": "Glaive",
+    "classes": [
+      "Warrior",
+      "Ninja"
+    ],
+    "hands": 2,
+    "power_multiplier": 1.2,
+    "basic_recovery_multiplier": 1.15,
+    "offhand_power_fraction": 0.15,
+    "range_m": 3.5
+  },
+  {
+    "id": "FORM_BOW",
+    "name": "Bow",
+    "classes": [
+      "Ranger"
+    ],
+    "hands": 2,
+    "power_multiplier": 1.1,
+    "basic_recovery_multiplier": 1,
+    "offhand_power_fraction": 0.15,
+    "range_m": 22
+  },
+  {
+    "id": "FORM_CROSSBOW",
+    "name": "Crossbow",
+    "classes": [
+      "Ranger",
+      "Artificer"
+    ],
+    "hands": 2,
+    "power_multiplier": 1.2,
+    "basic_recovery_multiplier": 1.1,
+    "offhand_power_fraction": 0.15,
+    "range_m": 22
+  },
+  {
+    "id": "FORM_CHANNEL_STAFF",
+    "name": "Channel Staff",
+    "classes": [
+      "Anima Weaver",
+      "Wildcaller"
+    ],
+    "hands": 2,
+    "power_multiplier": 1.15,
+    "basic_recovery_multiplier": 1,
+    "offhand_power_fraction": 0.15,
+    "range_m": 22
+  },
+  {
+    "id": "FORM_CHANNEL_FOCUS",
+    "name": "Channel Focus",
+    "classes": [
+      "Anima Weaver"
+    ],
+    "hands": 1,
+    "power_multiplier": 1,
+    "basic_recovery_multiplier": 1,
+    "offhand_power_fraction": 0.15,
+    "range_m": 22
+  },
+  {
+    "id": "FORM_WARHAMMER",
+    "name": "Warhammer",
+    "classes": [
+      "Warrior",
+      "Warden"
+    ],
+    "hands": 1,
+    "power_multiplier": 1.1,
+    "basic_recovery_multiplier": 1.1,
+    "offhand_power_fraction": 0.15,
+    "range_m": 3
+  },
+  {
+    "id": "FORM_SHIELD",
+    "name": "Shield",
+    "classes": [
+      "Warrior",
+      "Warden"
+    ],
+    "hands": 1,
+    "power_multiplier": 0.4,
+    "basic_recovery_multiplier": 1,
+    "offhand_power_fraction": 0.15,
+    "range_m": 3
+  },
+  {
+    "id": "FORM_LIVING_FOCUS",
+    "name": "Living Focus",
+    "classes": [
+      "Wildcaller"
+    ],
+    "hands": 2,
+    "power_multiplier": 1.15,
+    "basic_recovery_multiplier": 1,
+    "offhand_power_fraction": 0.15,
+    "range_m": 22
+  },
+  {
+    "id": "FORM_DEVICE_BRACER",
+    "name": "Device Bracer",
+    "classes": [
+      "Artificer"
+    ],
+    "hands": 1,
+    "power_multiplier": 1,
+    "basic_recovery_multiplier": 1,
+    "offhand_power_fraction": 0.15,
+    "range_m": 22
+  }
+]

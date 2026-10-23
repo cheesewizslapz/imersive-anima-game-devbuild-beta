@@ -1,0 +1,336 @@
+{
+ "id": "humanoid_enemies",
+ "revision": "build-1-40 B0-data 2026-10-20 (provisional)",
+ "provisional": true,
+ "generated_by": "tools/campaign/gen_humanoid_enemies.py",
+ "note": "One HUM_* id per canon-less enemy type (canon gives these no stat row). Resolve any actor id through \"aliases\" (PROV_* in data/dungeons/canon and dungeon_encounters, ENEMY_* from the first stand-in pass). Stand-ins: standin_role is a row role in data/campaign/asset_bindings.json, which also lists the HUM_ id as an alias. Loot: drop_table is a campaign table in data/economy/drops.json. Every value is ours: tune in playtest.",
+ "formulas": {
+  "hp": "round((100 + 24*(L-1)) * hp_multiplier)  (ch01 line 35)",
+  "move_damage": "round((12 + 4*(L-1)) * attack_multiplier * coefficient)  (ch01 line 35)",
+  "material_band": "min(5, 1 + floor(highest level used / 10))",
+  "group_scaling": "runtime, as dungeon_encounters.formulas.group_scaling",
+  "copper": "2 + L copper per kill (canon ch20 line 49: armed crews). build-1-40 C0b PROVISIONAL: the CAMP_HUM_* table pays 2 + the highest level used, every kill; per-actor 2 + L needs scripts/economy/drops.gd."
+ },
+ "aliases": {
+  "ENEMY_CARGO_THIEF": "HUM_CARGO_THIEF",
+  "ENEMY_SMUGGLER_WATCH": "HUM_SMUGGLING_WATCH",
+  "PROV_CARGO_THIEF": "HUM_CARGO_THIEF",
+  "PROV_HOSTILE_SCAVENGER": "HUM_HOSTILE_SCAVENGER",
+  "PROV_SMUGGLING_WATCH": "HUM_SMUGGLING_WATCH"
+ },
+ "enemies": {
+  "HUM_CARGO_THIEF": {
+   "name": "Cargo thief",
+   "label_text": "STAND-IN: Cargo thief",
+   "body": "humanoid",
+   "provisional": true,
+   "aliases": [
+    "PROV_CARGO_THIEF",
+    "ENEMY_CARGO_THIEF"
+   ],
+   "standin_role": "PROV_CARGO_THIEF",
+   "canon_text": "Specific cargo thieves: D01 Sorting Yard (two thieves, ch18) and the S77 theft camp holding Ketta's stamped load.",
+   "levels_used": [
+    14,
+    17
+   ],
+   "used_by": [
+    "D01 D01_ROOM01 x2",
+    "stage_scripts_side ENC_S77_THEFT_CAMP x3"
+   ],
+   "hp_multiplier": 1.0,
+   "attack_multiplier": 1.0,
+   "scale_ref": {
+    "creature": "CR002",
+    "name": "Varesh",
+    "level": 20,
+    "health_multiplier": 2,
+    "attack_multiplier": 1.2,
+    "note": "Nearest canon creature (levels 1-40, R01-R03) to level 17; for comparison only."
+   },
+   "surrender_at": 0.1,
+   "retreat_at": null,
+   "end_note": "People, not monsters: a genuine surrender at 10% health ends the fight (the ENEMY_SMUGGLER_LIEUTENANT rule).",
+   "moves": [
+    {
+     "id": "HUM_CARGO_THIEF_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "reach_m": 4,
+     "coefficient": 0.8,
+     "template": "creature_attacks MOVE1"
+    },
+    {
+     "id": "HUM_CARGO_THIEF_MOVE2",
+     "name": "Pressing Attack",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "reach_m": 14,
+     "coefficient": 1.6,
+     "template": "creature_attacks MOVE2"
+    },
+    {
+     "id": "HUM_CARGO_THIEF_MOVE3",
+     "name": "Committed Attack",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "reach_m": 18,
+     "coefficient": 2.2,
+     "template": "creature_attacks MOVE3"
+    }
+   ],
+   "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap.",
+   "stats_by_level": {
+    "14": {
+     "hp": 412,
+     "move_damage": [
+      51,
+      102,
+      141
+     ]
+    },
+    "17": {
+     "hp": 484,
+     "move_damage": [
+      61,
+      122,
+      167
+     ]
+    }
+   },
+   "material_band": 2,
+   "drop_table": "CAMP_HUM_CARGO_THIEF"
+  },
+  "HUM_HOSTILE_SCAVENGER": {
+   "name": "Hostile scavenger",
+   "label_text": "STAND-IN: Hostile scavenger",
+   "body": "animal",
+   "provisional": true,
+   "aliases": [
+    "PROV_HOSTILE_SCAVENGER"
+   ],
+   "standin_role": "PROV_HOSTILE_SCAVENGER",
+   "canon_text": "Hostile scavengers (D02 minor threats; canon names no species).",
+   "levels_used": [
+    27
+   ],
+   "used_by": [
+    "D02 D02_ROOM02 x4",
+    "D02 D02_ROOM04 x4"
+   ],
+   "hp_multiplier": 1.0,
+   "attack_multiplier": 1.0,
+   "scale_ref": {
+    "creature": "CR004",
+    "name": "Oruveth",
+    "level": 30,
+    "health_multiplier": 8,
+    "attack_multiplier": 1.2,
+    "note": "Nearest canon creature (levels 1-40, R01-R03) to level 27; for comparison only."
+   },
+   "surrender_at": null,
+   "retreat_at": null,
+   "end_note": "Task D4 chose an animal body (a smaller, darker cousin of the CR004 stand-in). It keeps the HUM_ id because it is one of the four canon-less enemy types; whether canon means people or animals is an open question.",
+   "moves": [
+    {
+     "id": "HUM_HOSTILE_SCAVENGER_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "reach_m": 4,
+     "coefficient": 0.8,
+     "template": "creature_attacks MOVE1"
+    },
+    {
+     "id": "HUM_HOSTILE_SCAVENGER_MOVE2",
+     "name": "Pressing Attack",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "reach_m": 14,
+     "coefficient": 1.6,
+     "template": "creature_attacks MOVE2"
+    },
+    {
+     "id": "HUM_HOSTILE_SCAVENGER_MOVE3",
+     "name": "Committed Attack",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "reach_m": 18,
+     "coefficient": 2.2,
+     "template": "creature_attacks MOVE3"
+    }
+   ],
+   "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap.",
+   "stats_by_level": {
+    "27": {
+     "hp": 724,
+     "move_damage": [
+      93,
+      186,
+      255
+     ]
+    }
+   },
+   "material_band": 3,
+   "drop_table": "CAMP_HUM_HOSTILE_SCAVENGER"
+  },
+  "HUM_SMUGGLING_WATCH": {
+   "name": "Smuggling watch",
+   "label_text": "STAND-IN: Smuggling watch",
+   "body": "humanoid",
+   "provisional": true,
+   "aliases": [
+    "PROV_SMUGGLING_WATCH",
+    "ENEMY_SMUGGLER_WATCH"
+   ],
+   "standin_role": "PROV_SMUGGLING_WATCH",
+   "canon_text": "Smuggling watch (D03): the Store Shell lookout, the smugglers in the cistern and the two ordinary reinforcements the lieutenant's Loading Signal calls.",
+   "levels_used": [
+    36
+   ],
+   "used_by": [
+    "D03 D03_ROOM01 x1",
+    "D03 D03_ROOM02 x3",
+    "D03 D03_ROOM03 boss reinforcements x2"
+   ],
+   "hp_multiplier": 1.0,
+   "attack_multiplier": 1.0,
+   "scale_ref": {
+    "creature": "CR005",
+    "name": "Vharok",
+    "level": 40,
+    "health_multiplier": 8,
+    "attack_multiplier": 1.2,
+    "note": "Nearest canon creature (levels 1-40, R01-R03) to level 36; for comparison only."
+   },
+   "surrender_at": 0.1,
+   "retreat_at": null,
+   "end_note": "People: surrender at 10% health like their lieutenant (PROVISIONAL; canon states it only for the lieutenant).",
+   "moves": [
+    {
+     "id": "HUM_SMUGGLING_WATCH_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "reach_m": 4,
+     "coefficient": 0.8,
+     "template": "creature_attacks MOVE1"
+    },
+    {
+     "id": "HUM_SMUGGLING_WATCH_MOVE2",
+     "name": "Pressing Attack",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "reach_m": 14,
+     "coefficient": 1.6,
+     "template": "creature_attacks MOVE2"
+    },
+    {
+     "id": "HUM_SMUGGLING_WATCH_MOVE3",
+     "name": "Committed Attack",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "reach_m": 18,
+     "coefficient": 2.2,
+     "template": "creature_attacks MOVE3"
+    }
+   ],
+   "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap.",
+   "stats_by_level": {
+    "36": {
+     "hp": 940,
+     "move_damage": [
+      122,
+      243,
+      334
+     ]
+    }
+   },
+   "material_band": 4,
+   "drop_table": "CAMP_HUM_SMUGGLING_WATCH"
+  },
+  "HUM_IVEN_ENFORCER": {
+   "name": "Iven's enforcer",
+   "label_text": "STAND-IN: Iven's enforcer",
+   "body": "humanoid",
+   "provisional": true,
+   "aliases": [],
+   "standin_role": "HUM_IVEN_ENFORCER",
+   "canon_text": "Iven's paid enforcers resist on the depot work approach (MQ06_03); they are paid rather than possessed and a genuine surrender is accepted (ch08, ch32).",
+   "levels_used": [
+    33
+   ],
+   "used_by": [
+    "stage_scripts_main ENC_MQ06_03_ENFORCERS x4"
+   ],
+   "hp_multiplier": 1.0,
+   "attack_multiplier": 1.0,
+   "scale_ref": {
+    "creature": "CR004",
+    "name": "Oruveth",
+    "level": 30,
+    "health_multiplier": 8,
+    "attack_multiplier": 1.2,
+    "note": "Nearest canon creature (levels 1-40, R01-R03) to level 33; for comparison only."
+   },
+   "surrender_at": 0.1,
+   "retreat_at": null,
+   "end_note": "Canon: accept a genuine surrender instead of requiring every person to die.",
+   "moves": [
+    {
+     "id": "HUM_IVEN_ENFORCER_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "reach_m": 4,
+     "coefficient": 0.8,
+     "template": "creature_attacks MOVE1"
+    },
+    {
+     "id": "HUM_IVEN_ENFORCER_MOVE2",
+     "name": "Pressing Attack",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "reach_m": 14,
+     "coefficient": 1.6,
+     "template": "creature_attacks MOVE2"
+    },
+    {
+     "id": "HUM_IVEN_ENFORCER_MOVE3",
+     "name": "Committed Attack",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "reach_m": 18,
+     "coefficient": 2.2,
+     "template": "creature_attacks MOVE3"
+    }
+   ],
+   "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap.",
+   "stats_by_level": {
+    "33": {
+     "hp": 868,
+     "move_damage": [
+      112,
+      224,
+      308
+     ]
+    }
+   },
+   "material_band": 4,
+   "drop_table": "CAMP_HUM_IVEN_ENFORCER"
+  }
+ }
+}

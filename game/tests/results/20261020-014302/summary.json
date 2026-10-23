@@ -1,0 +1,572 @@
+{
+ "run_id": "20261020-014302",
+ "tier": "core",
+ "jobs": [],
+ "passed": 17,
+ "total": 30,
+ "results": [
+  {
+   "name": "compile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 6.4,
+   "tail": [
+    "COMPILE scripts=341 failed=0 []",
+    "COMPILE RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\compile.log"
+  },
+  {
+   "name": "scene_load",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 23.4,
+   "tail": [
+    "TEST   WARNING res://tools/terrain8k/build_water8k_v8.gd:39 INTEGER_DIVISION Integer division. Decimal part will be discarded.",
+    "TEST   WARNING res://tools/terrain8k/scenes/export_raw.gd:9 SHADOWED_GLOBAL_IDENTIFIER The variable \"log\" has the same name as a built-in function.",
+    "TEST other engine messages (not from our files): 2",
+    "TEST   (engine) WARNING servers/rendering/rendering_server.compat.inc:62 instance_reset_physics_interpolation() is deprecated. ",
+    "TEST   (engine) WARNING core/variant/variant_utility.cpp:1033 wild_flora: no Terrain3D found; off ",
+    "TEST 16/16 checks passed in 21.8 s; RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\scene_load.log"
+  },
+  {
+   "name": "life",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 20.7,
+   "tail": [
+    "LIFE PASS  pet: follows loosely, greets you at the door, sleeps in its bed at night, sits on the bench  avg distance 2.29 m; greeted=true (0.80 m from the door spot); in bed=true; sat=true",
+    "LIFE PASS  flyer: drifts on smooth curves inside its box, bobs, tentacles sway  inside=true sharpest turn per frame 0.058 rad, swayed=true",
+    "LIFE PASS  real hub stations: triggers on every zone, animators, terminal heartbeat, skill-tree zone fix, orbs, holotable E, bot dock pads  kinds [\"bot_dock\", \"card\", \"holotable\", \"skill_tree\", \"terminal\"]; animators 4; heartbeat true; skill zone (0.0, 4.0, -12.9375); rail level 3; orbs ok true; globe true; bot dock (-9.4, 0.17, -11.65)",
+    "LIFE PASS  demo scene: walker loop, door greeting, terminal celebration + rail level, bots, jellies, night life  waypoint 9, rail level 4, triggers 9, home 1, celebrate 1, lines 19 (pet spoke: true), moved true, crawlies 14",
+    "LIFE script errors/warnings from res://life: 0",
+    "LIFE 21/22 tests passed in 19.0 s; scripts clean: true; RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\life.log"
+  },
+  {
+   "name": "polish",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 8.7,
+   "tail": [
+    "POLISH PASS  polish plants built (pebbles, stones, reeds, sandbars, lily pads, rim moss)  387 chunks, 384 with plants; missing []",
+    "POLISH PASS  clearing stone switched on for the terrain  applied 5, live value <null> (headless runs have no live terrain material)",
+    "POLISH PASS  waterfall mist and foam ring  (705.0253, 23.5, -879.3817)",
+    "POLISH PASS  the garage, its bot dock, bots and interior culler are gone  ",
+    "POLISH 4/4 checks passed in 6.8 s; RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\polish.log"
+  },
+  {
+   "name": "nile",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 23.8,
+   "tail": [
+    "NILE PASS  every node has a real position (night)  []",
+    "NILE PASS  night: nothing floats or sinks  []",
+    "NILE script/engine problems from res:// (errors and warnings): 0",
+    "NILE other engine messages (not from our files): 1",
+    "NILE   (engine) WARNING servers/rendering/rendering_server.compat.inc:62 instance_reset_physics_interpolation() is deprecated. ",
+    "NILE 26/27 checks passed in 22.1 s; RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\nile.log"
+  },
+  {
+   "name": "regions",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 67.0,
+   "tail": [
+    "REGIONS   WARNING res://scripts/world/world_tree_v4_prop.gd:229 UNTYPED_DECLARATION Function \"<anonymous lambda>()\" has no static return type.",
+    "REGIONS   WARNING res://scripts/world/world_tree_v4_prop.gd:230 UNTYPED_DECLARATION Function \"<anonymous lambda>()\" has no static return type.",
+    "REGIONS   WARNING res://scripts/world/world_tree_v4_prop.gd:231 UNTYPED_DECLARATION Function \"<anonymous lambda>()\" has no static return type.",
+    "REGIONS   WARNING res://scripts/world/world_tree_v4_prop.gd:249 UNTYPED_DECLARATION Function \"<anonymous lambda>()\" has no static return type.",
+    "REGIONS   WARNING res://scripts/ui/loading_screen.gd:421 UNUSED_VARIABLE The local variable \"art_spot\" is declared but never used in the block. If this is intended, prefix it with an underscore: \"_art_spot\".",
+    "REGIONS 36/37 checks passed in 65.0 s (real time); RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\regions.log"
+  },
+  {
+   "name": "map",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 48.6,
+   "tail": [
+    "MAP   WARNING res://scripts/world/world_tree_v4_prop.gd:50 UNTYPED_DECLARATION Variable \"fl\" has no static type.",
+    "MAP   WARNING res://scripts/world/world_tree_v4_prop.gd:60 UNTYPED_DECLARATION \"for\" iterator variable \"key\" has no static type.",
+    "MAP   WARNING res://scripts/world/world_tree_v4_prop.gd:71 UNTYPED_DECLARATION \"for\" iterator variable \"fall\" has no static type.",
+    "MAP   WARNING res://scripts/world/world_tree_v4_prop.gd:115 UNTYPED_DECLARATION Variable \"ps\" has no static type.",
+    "MAP   WARNING res://scripts/world/world_tree_v4_prop.gd:124 UNTYPED_DECLARATION \"for\" iterator variable \"d\" has no static type.",
+    "MAP 75/78 checks passed in 46.7 s (real time); RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\map.log"
+  },
+  {
+   "name": "god_mode",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 15.2,
+   "tail": [
+    "GOD PASS  god mode is on the player  ",
+    "GOD PASS  G starts flying  ",
+    "GOD PASS  Space and W fly up and forward  from (0.0, 0.019375, 26.0) to (0.0, 13.90272, 12.11665)",
+    "GOD PASS  G lands and walking comes back  ",
+    "GOD PASS  standing on the ground after landing  at (0.0, -0.000561, 12.11665)",
+    "GOD RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\god_mode.log"
+  },
+  {
+   "name": "avatar",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 27.1,
+   "tail": [
+    "AVATAR PASS  flying: take_hit does nothing and F does nothing  ",
+    "AVATAR PASS  flying holds a calm pose  fly",
+    "AVATAR PASS  card station use (mounted by the test) is usable  ",
+    "AVATAR PASS  picker shows the cards  ",
+    "AVATAR PASS  picking a card switches  ",
+    "AVATAR RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\avatar.log"
+  },
+  {
+   "name": "picker",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 17.6,
+   "tail": [
+    "PICKER PASS  the toggle is in Settings (registry)  ",
+    "PICKER PASS  importer copies a new GLB and writes its default record  exit 0, [\"copied zed_07.glb\\nwrote record data/characters/zed_07.json (2.60 m, card none)\\r\\nlisted zed_07 in the assets group\\r\\nCHARRECORDS 1 ids seen, 1 new records, 10 listed\\r\\n\"]",
+    "PICKER PASS  importer lists it in assets and skips clip tests  ",
+    "PICKER PASS  the new record loads with no code  [\"warrior_orange\", \"s09_drak\", \"s19_valka\", \"s11_orra\", \"s11_vex\", \"s12_sable\", \"s21_szyra\", \"korvax_card\", \"gorran_card\", \"zed_07\"]",
+    "PICKER failures: 3",
+    "PICKER RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\picker.log"
+  },
+  {
+   "name": "life3",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 32.5,
+   "tail": [
+    "LIFE3 PASS  an aggressive monster fights on at low health, no flee (creature-behaviour fix, Oct 14)  hp 26 state 5",
+    "LIFE3 PASS  it dies  died 1",
+    "LIFE3 PASS  it comes back after a while  respawns 1",
+    "LIFE3 PASS  somewhere else in its zone  95 m from where it fell",
+    "LIFE3 PASS  no script errors or warnings from our files  ",
+    "LIFE3 RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\life3.log"
+  },
+  {
+   "name": "planet",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 30.0,
+   "tail": [
+    "PLANET PASS  a Sefarrun pin click starts the portal and closes the map  ",
+    "PLANET PASS  arrived in Sefarrun  res://scenes/regions/nile_main.tscn",
+    "PLANET FAIL  in Sefarrun the planet view puts you on Sefarrun's pin, routes from there  ",
+    "PLANET FAIL  the hub's pin is home, not here  ",
+    "PLANET PASS  no script errors or warnings from the planet files  0 (other files: 24)",
+    "PLANET 41/43 checks passed in 27.9 s (real time); RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\planet.log"
+  },
+  {
+   "name": "menus",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 28.8,
+   "tail": [
+    "MENUS PASS  resume from Settings  ",
+    "MENUS PASS  save manager present  ",
+    "MENUS PASS  version label in the corner  v4.3 \u00b7 build 2026-10-17",
+    "MENUS PASS  a save made in Sefarrun loads through the portal onto its spot, not the landing pad  region nile, 0.0 m from the plaza, 5.4 s",
+    "MENUS PASS  the save's health and discoveries come with it  hp 50.0",
+    "MENUS 67/67 checks passed; RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\menus.log"
+  },
+  {
+   "name": "charscreen",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 39.0,
+   "tail": [
+    "CHARSCREEN PASS  s19_valka: the weapon's handle lies within 6 cm of the hand bone  own 3.6, maul 3.6, axe 3.6 cm",
+    "CHARSCREEN PASS  s21_szyra loads (its own model, 65 bones)  ",
+    "CHARSCREEN PASS  s21_szyra walks, runs and attacks with the game's animations  11.1 m, states [\"idle\", \"walk\", \"jog\", \"sprint\", \"action\"], action Sword_Regular_A",
+    "CHARSCREEN PASS  s21_szyra: the weapon's handle lies within 6 cm of the hand bone  own 3.6, maul 3.6, axe 3.6 cm",
+    "CHARSCREEN failures: 0",
+    "CHARSCREEN RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\charscreen.log"
+  },
+  {
+   "name": "photos",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 15.9,
+   "tail": [
+    "PHOTOS PASS  the record command runs the shipped Game Bar script  %USERPROFILE%/AppData/Local/Temp/anima_photos_y8y_49rw/Godot/app_userdata/Immersive Anima/capture/gamebar_toggle.ps1",
+    "PHOTOS PASS  the clip is copied only once it stops growing  6 polls, anima_clip_2026-10-20_01-49-47.mp4",
+    "PHOTOS PASS  the clip has its .json  ",
+    "PHOTOS PASS  F12, Shift+F12 and F10 are bound with no conflicts  { \"photo\": { \"t\": \"key\", \"code\": 4194343 }, \"photo_clean\": { \"t\": \"key\", \"code\": 4194343, \"s\": true }, \"record_clip\": { \"t\": \"key\", \"code\": 4194341 } }",
+    "PHOTOS failures: 1",
+    "PHOTOS RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\photos.log"
+  },
+  {
+   "name": "bag",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 20.0,
+   "tail": [
+    "BAG PASS  nothing drops inside the home safe zone, except at the sparring targets  sparring_dummy",
+    "BAG PASS  pickups last 2 minutes  120.0 s",
+    "BAG PASS  walking over a pickup puts it in the bag (auto-loot on)  crystal_shard_violet",
+    "BAG PASS  a pickup disappears when its time is up  ",
+    "BAG failures: 0",
+    "BAG RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\bag.log"
+  },
+  {
+   "name": "start_screen",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 45.3,
+   "tail": [
+    "START PASS  the trip's bar reached full  14 samples, last 1.00",
+    "START PASS  after the trip the screen is gone and the player is free  after 0.4 s",
+    "START PASS  with the skip switch on, the start screen builds nothing  ",
+    "START PASS  and the game boots straight into the hub  res://scenes/hub/hub_main.tscn",
+    "START FAIL  no script errors or warnings from the start screen, loader, loading screen or portal  WARNING res://scripts/ui/loading_screen.gd:421 UNUSED_VARIABLE The local variable \"art_spot\" is declared but never used in the block. If this is intended, prefix it with an underscore: \"_art_spot\".",
+    "START RESULT FAIL  (1 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\start_screen.log"
+  },
+  {
+   "name": "void_glass",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.0,
+   "tail": [
+    "VOID PASS  leaving: pull drops back to 0  ",
+    "VOID PASS  near the tree trunk: its pull rises  1.00",
+    "VOID PASS  test scene: Pillar wears void glass with a VoidPull  ",
+    "VOID PASS  test scene: Rock/rock_medium_outcrop_stone wears void glass with a VoidPull  ",
+    "VOID PASS  test scene: Tree/lantern_twist_wood wears void glass with a VoidPull  ",
+    "VOID RESULT PASS (0 failed)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\void_glass.log"
+  },
+  {
+   "name": "adventure_skills",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 36.0,
+   "tail": [
+    "ADVSKILLS PASS  Learn its look moves the appearance id to looks_learned and removes the piece  left 1",
+    "ADVSKILLS PASS  Send to stash puts it in the shared stash, marked for who can wear it  ",
+    "ADVSKILLS PASS  the stash and the learned looks survive a reload  ",
+    "ADVSKILLS PASS  the drop dial favours the active character (about 85 percent over 600 seeded picks)  85.3 %",
+    "ADVSKILLS failures: 0",
+    "ADVSKILLS RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\adventure_skills.log"
+  },
+  {
+   "name": "save_mirror",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.3,
+   "tail": [
+    "MIRROR PASS  a save that already had a short uid is left untouched  ",
+    "MIRROR PASS  characters/inventory.json follows  ",
+    "MIRROR PASS  the card picture is renamed and the portrait path follows  ",
+    "MIRROR PASS  loading again migrates nothing and keeps the uids  ",
+    "MIRROR PASS  the same old uid always becomes the same new uid  ",
+    "MIRROR RESULT PASS (0 failed)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\save_mirror.log"
+  },
+  {
+   "name": "terrain8k",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 47.6,
+   "tail": [
+    "T8K PASS  fly to corner_nw and land  at (-4066.0, 338.436, -4034.0), ground 338.43",
+    "T8K PASS  the flights stay above the ground  0 hops below",
+    "T8K PASS  save at the far corner  (-4066.0, 338.436, -4034.0)",
+    "T8K PASS  the far-corner save loads back to the same spot  (-4066.0, 338.4527, -4034.0) vs (-4066.0, 338.436, -4034.0)",
+    "T8K INFO memory after the tour: static 1510.6 MB, objects 28446",
+    "T8K RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\terrain8k.log"
+  },
+  {
+   "name": "gear_grip",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 20.3,
+   "tail": [
+    "GEARGRIP PASS  one _migrate path takes a v1, v2 or v3 save to v3 and maps the old body  v1 ok  v2 ok  v3 ok  ",
+    "GEARGRIP PASS  a roster entry wearing an old body loads on the card body  ",
+    "GEARGRIP PASS  the clearing's stone disc is hidden while the live world is the stage backdrop, Notify waits, both come back on close  mode world, stone_hidden true, stone while shown -1.00, notify hidden true, after -1.0 (shader value not readable headless: backdrop state only)",
+    "GEARGRIP PASS  SaveManager.skip_next_autosave() exists and the Loader uses it  ",
+    "GEARGRIP failures: 0",
+    "GEARGRIP RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\gear_grip.log"
+  },
+  {
+   "name": "v40_ui",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 18.7,
+   "tail": [
+    "UI40 PASS  Cancel keeps the game  pause",
+    "UI40 FAIL  no two default bindings clash, and god mode's G, J and H are free and reserved  65 bindings; [\"key 85: tree_build and third_person\"]",
+    "UI40 PASS  only final bodies in the picker, K and the start screen; the debug setting shows the test bodies (Valka is one)  [\"warrior_orange\", \"korvax_card\", \"gorran_card\"]; hidden [\"s09_drak\", \"s19_valka\", \"s11_orra\", \"s11_vex\", \"s12_sable\", \"s21_szyra\"]; with the setting 9",
+    "UI40 PASS  the gear slot cards are staggered (every other card steps in toward the body)  [450.0, 518.0, 450.0, 518.0, 450.0, 518.0]",
+    "UI40 PASS  the skill book opened from the Skills tab draws above the Character screen (stage and boards behind it)  book 85, menus 80",
+    "UI40 RESULT FAIL (1 failed)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\v40_ui.log"
+  },
+  {
+   "name": "playthrough",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 70.4,
+   "tail": [
+    "PLAY PASS  no void hall door in the hub (removed with the garage, A1)  0 doors",
+    "PLAY PASS  Return to title asks first  @Control@11917:<Control#4039903308974>",
+    "PLAY PASS  Return to title goes to the start screen through the Loader  res://scenes/ui/start_screen.tscn",
+    "PLAY FAIL  the start screen now offers Continue (with a save)  ",
+    "PLAY 36 steps, 6 failed",
+    "PLAY RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\playthrough.log"
+  },
+  {
+   "name": "standins",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 9.1,
+   "tail": [
+    "STANDIN PASS  BLD_CONF_TOWER shows its STAND-IN label  ",
+    "STANDIN PASS  BLD_CONF_TOWER expected clips resolve  ",
+    "STANDIN PASS  BLD_CONF_TOWER triangles within budget  2138 / 15000",
+    "STANDIN PASS  BLD_CONF_TOWER is not a combat target  ",
+    "STANDIN rows=130 bound_ok=130 missing_listed=3 warnings=2 time_ms=7195",
+    "STANDIN RESULT PASS (0 failed, 2 warnings)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\standins.log"
+  },
+  {
+   "name": "canon_dungeons",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 1.9,
+   "tail": [
+    "CDUNGEON PASS  D03: one boss in the boss room  ENEMY_SMUGGLER_LIEUTENANT",
+    "CDUNGEON PASS  D03: encounters list every room  ",
+    "CDUNGEON PASS  D03: encounter creatures and counts match the slots  []",
+    "CDUNGEON PASS  D03: boss has a 3-phase attack timeline with tells and recoveries  Cistern Lieutenant, hp 12432 (x12.0, dungeons.json (no catalog row for ENEMY_SMUGGLER_LIEUTENANT))",
+    "CDUNGEON INFO layout code used: runner layout section of res://_to_delete/scripts/dungeon/dungeon_runner.gd",
+    "CDUNGEON RESULT PASS (0 failed)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\canon_dungeons.log"
+  },
+  {
+   "name": "canon_data",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.4,
+   "tail": [
+    "CANONDATA PASS  class curve: 1-100 strictly rises  ",
+    "CANONDATA PASS  class curve: equals canon at every level  ",
+    "CANONDATA PASS  class curve: level 40 = 116480 XP  116480.0",
+    "CANONDATA PASS  creatures: species count equals canon (level <= 40, R01-R03)  8 / 8",
+    "CANONDATA PASS  creatures: AmbientMonster keys, canon hp, 3 moves, stand-in model exists, weight 0  []",
+    "CANONDATA RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\canon_data.log"
+  },
+  {
+   "name": "stage_scripts",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 1.9,
+   "tail": [
+    "STAGES NOTE  canon found at res://data/canon/",
+    "STAGES records 177, quests 44, provisional 154 (87.0 %), warnings 0",
+    "STAGES failures: 0",
+    "STAGES RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\stage_scripts.log"
+  },
+  {
+   "name": "campaign_profile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 33.3,
+   "tail": [
+    "CPROFILE PASS  Characters offers Begin the adventure for the picked character  ",
+    "CPROFILE PASS  Begin the adventure clones the look into a new profile and launches it at opening_home  { \"profile\": \"kira-vale-20261020-015458\", \"uid\": \"chr-20885bfb\", \"spawn\": \"opening_home\" }",
+    "CPROFILE PASS  Start a new character makes the character in a new adventure profile and launches it at opening_home   { \"profile\": \"nova-reed-20261020-015458\", \"uid\": \"chr-02eb746b\", \"spawn\": \"opening_home\" }",
+    "CPROFILE PASS  after the start-screen flows the main inventory and saves are byte-identical and the main roster differs only in the legacy play time; three profiles exist  [], 1 characters, 3 profiles; roster unchanged after [\"continue false\", \"leave false\", \"begin false\"]; roster diff [\"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\"]",
+    "CPROFILE PASS  no script errors or warnings from the campaign, saves, inventory, economy, skills, loader, mirror or start screen  ",
+    "CPROFILE RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\campaign_profile.log"
+  },
+  {
+   "name": "campaign_gates",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 22.4,
+   "tail": [
+    "CGATE PASS  a campaign-owned actor's death pays no legacy drops  paid 0 -> 0",
+    "CGATE PASS  an ordinary target still pays (the hook is live)  paid 0 -> 1",
+    "CGATE PASS  a discovered campaign site can be travelled to (provisional rule)  { \"ok\": true, \"type\": \"flag\", \"request_id\": \"cgate-discover-1\", \"digest\": \"627cd07743ccfaf8f280129cc2f17ff90a9bdaf7f83da5ff2bd9361802662a58\", \"revision\": 1, \"saved\": false }",
+    "CGATE PASS  outside the adventure god mode, the tree builder and the old multiplier are back  flew true built true x10.0",
+    "CGATE PASS  no script errors or warnings from the campaign or the gated files  ",
+    "CGATE RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-014302\\campaign_gates.log"
+  }
+ ]
+}

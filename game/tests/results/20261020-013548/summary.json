@@ -1,0 +1,146 @@
+{
+ "run_id": "20261020-013548",
+ "tier": "smoke",
+ "jobs": [
+  "compile",
+  "save_mirror",
+  "campaign_profile",
+  "campaign_gates",
+  "adventure_skills",
+  "bag",
+  "start_screen"
+ ],
+ "passed": 5,
+ "total": 7,
+ "results": [
+  {
+   "name": "compile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 7.7,
+   "tail": [
+    "COMPILE scripts=341 failed=0 []",
+    "COMPILE RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-013548\\compile.log"
+  },
+  {
+   "name": "bag",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 19.2,
+   "tail": [
+    "BAG PASS  nothing drops inside the home safe zone, except at the sparring targets  sparring_dummy",
+    "BAG PASS  pickups last 2 minutes  120.0 s",
+    "BAG PASS  walking over a pickup puts it in the bag (auto-loot on)  crystal_shard_violet",
+    "BAG PASS  a pickup disappears when its time is up  ",
+    "BAG failures: 0",
+    "BAG RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-013548\\bag.log"
+  },
+  {
+   "name": "start_screen",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 45.7,
+   "tail": [
+    "START PASS  the trip's bar reached full  10 samples, last 1.00",
+    "START PASS  after the trip the screen is gone and the player is free  after 0.3 s",
+    "START PASS  with the skip switch on, the start screen builds nothing  ",
+    "START PASS  and the game boots straight into the hub  res://scenes/hub/hub_main.tscn",
+    "START FAIL  no script errors or warnings from the start screen, loader, loading screen or portal  WARNING res://scripts/ui/loading_screen.gd:421 UNUSED_VARIABLE The local variable \"art_spot\" is declared but never used in the block. If this is intended, prefix it with an underscore: \"_art_spot\".",
+    "START RESULT FAIL  (1 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-013548\\start_screen.log"
+  },
+  {
+   "name": "adventure_skills",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 39.0,
+   "tail": [
+    "ADVSKILLS PASS  Learn its look moves the appearance id to looks_learned and removes the piece  left 1",
+    "ADVSKILLS PASS  Send to stash puts it in the shared stash, marked for who can wear it  ",
+    "ADVSKILLS PASS  the stash and the learned looks survive a reload  ",
+    "ADVSKILLS PASS  the drop dial favours the active character (about 85 percent over 600 seeded picks)  85.3 %",
+    "ADVSKILLS failures: 0",
+    "ADVSKILLS RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-013548\\adventure_skills.log"
+  },
+  {
+   "name": "save_mirror",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.6,
+   "tail": [
+    "MIRROR PASS  a save that already had a short uid is left untouched  ",
+    "MIRROR PASS  characters/inventory.json follows  ",
+    "MIRROR PASS  the card picture is renamed and the portrait path follows  ",
+    "MIRROR PASS  loading again migrates nothing and keeps the uids  ",
+    "MIRROR PASS  the same old uid always becomes the same new uid  ",
+    "MIRROR RESULT PASS (0 failed)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-013548\\save_mirror.log"
+  },
+  {
+   "name": "campaign_profile",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 30.3,
+   "tail": [
+    "CPROFILE PASS  Characters offers Begin the adventure for the picked character  ",
+    "CPROFILE PASS  Begin the adventure clones the look into a new profile and launches it at opening_home  { \"profile\": \"kira-vale-20261020-013813\", \"uid\": \"chr-a4d8a4e4\", \"spawn\": \"opening_home\" }",
+    "CPROFILE PASS  Start a new character makes the character in a new adventure profile and launches it at opening_home   { \"profile\": \"nova-reed-20261020-013813\", \"uid\": \"chr-376311b6\", \"spawn\": \"opening_home\" }",
+    "CPROFILE FAIL  the main roster, inventory and saves are byte-identical after the start-screen flows; three profiles exist  [\"characters/roster.json\"], 1 characters, 3 profiles",
+    "CPROFILE PASS  no script errors or warnings from the campaign, saves, inventory, economy, skills, loader, mirror or start screen  ",
+    "CPROFILE RESULT FAIL  (1 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-013548\\campaign_profile.log"
+  },
+  {
+   "name": "campaign_gates",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 20.8,
+   "tail": [
+    "CGATE PASS  a campaign-owned actor's death pays no legacy drops  paid 0 -> 0",
+    "CGATE PASS  an ordinary target still pays (the hook is live)  paid 0 -> 1",
+    "CGATE PASS  a discovered campaign site can be travelled to (provisional rule)  { \"ok\": true, \"type\": \"flag\", \"request_id\": \"cgate-discover-1\", \"digest\": \"627cd07743ccfaf8f280129cc2f17ff90a9bdaf7f83da5ff2bd9361802662a58\", \"revision\": 1, \"saved\": false }",
+    "CGATE PASS  outside the adventure god mode, the tree builder and the old multiplier are back  flew true built true x10.0",
+    "CGATE PASS  no script errors or warnings from the campaign or the gated files  ",
+    "CGATE RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-013548\\campaign_gates.log"
+  }
+ ]
+}

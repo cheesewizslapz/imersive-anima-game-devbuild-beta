@@ -1,0 +1,128 @@
+[
+  {
+    "id": "AMB01",
+    "speaker_a": "Ketta",
+    "speaker_b": "Jory Fen",
+    "line_a": "That brace is not level.",
+    "line_b": "Neither is the wall. I have made them compatible.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  },
+  {
+    "id": "AMB02",
+    "speaker_a": "Orla",
+    "speaker_b": "Ketta",
+    "line_a": "You have priced the fitting like a royal heirloom.",
+    "line_b": "Then I expect the cart to treat it with respect.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  },
+  {
+    "id": "AMB03",
+    "speaker_a": "Bartle",
+    "speaker_b": "Jory Fen",
+    "line_a": "A road is an opportunity wearing a great deal of mud.",
+    "line_b": "You could have said the wagon needs unloading.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  },
+  {
+    "id": "AMB04",
+    "speaker_a": "Hal",
+    "speaker_b": "Wenna",
+    "line_a": "The fish have started ignoring the old bait.",
+    "line_b": "The plants were never listening to your advice either.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  },
+  {
+    "id": "AMB05",
+    "speaker_a": "Old Tobin",
+    "speaker_b": "Breon",
+    "line_a": "The letter is not going to post itself.",
+    "line_b": "I know. I had hoped it might at least finish itself.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  },
+  {
+    "id": "AMB06",
+    "speaker_a": "Maren",
+    "speaker_b": "Sera",
+    "line_a": "You left half this corner blank.",
+    "line_b": "That is the half I could not see.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  },
+  {
+    "id": "AMB07",
+    "speaker_a": "Pellow",
+    "speaker_b": "Ooli",
+    "line_a": "Your guests have put the dry goods under water.",
+    "line_b": "Then we must call them something else until they learn.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  },
+  {
+    "id": "AMB08",
+    "speaker_a": "Nimra",
+    "speaker_b": "Tilli",
+    "line_a": "Was the bypass tested?",
+    "line_b": "Twice. I wrote down the first failure so the success would not look accidental.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  },
+  {
+    "id": "AMB09",
+    "speaker_a": "Brannoch",
+    "speaker_b": "Ketta",
+    "line_a": "I have promised three crews.",
+    "line_b": "Then I shall greet three crews. Try not to send me a fourth promise instead.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  },
+  {
+    "id": "AMB10",
+    "speaker_a": "Vesk",
+    "speaker_b": "Elder Skarra",
+    "line_a": "The shelter windows are lit again.",
+    "line_b": "I know. I have been counting them too.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  },
+  {
+    "id": "AMB11",
+    "speaker_a": "Mazka",
+    "speaker_b": "Rusk",
+    "line_a": "How many stores did the speech provide?",
+    "line_b": "None. The signed allocation has been more generous.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  },
+  {
+    "id": "AMB12",
+    "speaker_a": "Hesta",
+    "speaker_b": "Breon",
+    "line_a": "The room has your name on the invitation.",
+    "line_b": "For once that does not seem to mean I am being summoned.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  },
+  {
+    "id": "AMB13",
+    "speaker_a": "Mother Sentinel",
+    "speaker_b": "Tilli",
+    "line_a": "No active retreat on this channel.",
+    "line_b": "Then you may listen to something else for a while.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  },
+  {
+    "id": "AMB14",
+    "speaker_a": "Bartle",
+    "speaker_b": "Maren",
+    "line_a": "I have a parcel with a perfectly ordinary address.",
+    "line_b": "Put it on the map. I am making room for those.",
+    "cooldown_seconds": 600,
+    "condition": "Both speakers present; no higher-priority conversation; do not repeat on the same visit."
+  }
+]

@@ -38,7 +38,7 @@ func _ready() -> void:
 		cs.transform = mi.global_transform if mi.is_inside_tree() else _xf(mi, near)
 		body.add_child(cs)
 		for s in mi.mesh.get_surface_count():
-			tris += (mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+			tris += int((mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3.0)
 	for n: Node in far.find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
 		mi.visibility_range_begin = SWITCH_M - 300.0

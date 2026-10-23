@@ -29,7 +29,7 @@ The replacement connects private action records, actual material removal, indivi
 
 ## Reading order
 
-- `63-MIND-LOOP-V1.md` (Claude, Oct 19-20): first real chooser; energy body, felt hunger, IBL mind; performance finding; sourced numbers awaiting approval.
+- `63-MIND-LOOP-V1.md` (Claude, Oct 19-20): the first real chooser and everything built on it: energy body, four felt signals (hunger, fullness, tiredness, want for company), chosen sleep with drowsiness, sight with terrain line of sight, a private dead-reckoned map, walking/wandering, speech (saying what you saw), handing food over, a game-neutral learning core (`mind_core.py`), the scene runner with checkpoints (`run_mind_scene.py`) and a run viewer (`mind_scene_viewer.py`). Every number tagged; 1,785 checks pass.
 - `62-OWNED-BODY-THERMAL-INPUTS.md`: owned complete thermal inputs and selected non-hand private memory; whole mind still unfinished.
 - `61-WHOLE-THERMAL-PERCEPTION-STAGE.md`: isolated body-perception prerequisite;43 checks pass, no production mind/feeling/attention change.
 

@@ -1,0 +1,726 @@
+[
+  {
+    "id": "EXTENT_SET01",
+    "settlement": "SET01",
+    "name": "Old Crown Ford",
+    "form": "Roadside ford town with offset garden lanes",
+    "polygon_xz": [
+      [
+        -1400,
+        1020
+      ],
+      [
+        -1130,
+        1020
+      ],
+      [
+        -900,
+        1070
+      ],
+      [
+        -760,
+        1020
+      ],
+      [
+        -710,
+        1140
+      ],
+      [
+        -780,
+        1290
+      ],
+      [
+        -710,
+        1460
+      ],
+      [
+        -850,
+        1570
+      ],
+      [
+        -1140,
+        1530
+      ],
+      [
+        -1370,
+        1490
+      ],
+      [
+        -1340,
+        1260
+      ]
+    ],
+    "colour": "#d4a36c",
+    "look": "Maintained timber and stone, giant trees between uneven plots, covered stalls, kitchens and gardens. Branch streets follow the ford and dry ground.",
+    "boundary_status": "Authoring candidate fitted around the existing anchor; not a surveyed occupied boundary.",
+    "contains": "Districts, streets, household fabric, public work, gardens and terrain gaps; not a wall or one giant building.",
+    "geometry_verified": false
+  },
+  {
+    "id": "EXTENT_SET02",
+    "settlement": "SET02",
+    "name": "Lantern Depot",
+    "form": "Long depot road with separate refuge and work yards",
+    "polygon_xz": [
+      [
+        2595,
+        1868
+      ],
+      [
+        2970,
+        1888
+      ],
+      [
+        3200,
+        1948
+      ],
+      [
+        3245,
+        2148
+      ],
+      [
+        3200,
+        2338
+      ],
+      [
+        3020,
+        2288
+      ],
+      [
+        2930,
+        2158
+      ],
+      [
+        2690,
+        2338
+      ],
+      [
+        2610,
+        2228
+      ]
+    ],
+    "colour": "#c4b185",
+    "look": "A practical route stop grown in stages. Lower refuge passages stay distinct from the occupied surface yard.",
+    "boundary_status": "Authoring candidate fitted around the existing anchor; not a surveyed occupied boundary.",
+    "contains": "Districts, streets, household fabric, public work, gardens and terrain gaps; not a wall or one giant building.",
+    "geometry_verified": false
+  },
+  {
+    "id": "EXTENT_SET03",
+    "settlement": "SET03",
+    "name": "Confluence",
+    "form": "Four uneven city quarters around working roads and water",
+    "polygon_xz": [
+      [
+        -32,
+        -1062
+      ],
+      [
+        298,
+        -1202
+      ],
+      [
+        538,
+        -1032
+      ],
+      [
+        748,
+        -1172
+      ],
+      [
+        1168,
+        -1032
+      ],
+      [
+        1338,
+        -692
+      ],
+      [
+        1228,
+        -452
+      ],
+      [
+        1298,
+        -172
+      ],
+      [
+        888,
+        -82
+      ],
+      [
+        548,
+        -142
+      ],
+      [
+        328,
+        -22
+      ],
+      [
+        28,
+        -272
+      ],
+      [
+        68,
+        -612
+      ]
+    ],
+    "colour": "#e8c481",
+    "look": "A busy regional city with several useful streets, bankside activity, roofed courts and ordinary homes. The central hub is larger than a collection of counters.",
+    "boundary_status": "Authoring candidate fitted around the existing anchor; not a surveyed occupied boundary.",
+    "contains": "Districts, streets, household fabric, public work, gardens and terrain gaps; not a wall or one giant building.",
+    "geometry_verified": false
+  },
+  {
+    "id": "EXTENT_SET04",
+    "settlement": "SET04",
+    "name": "Stillwater stilt town and hidden lake city",
+    "form": "Layered lake settlement with a surface approach and branching submerged galleries",
+    "polygon_xz": [
+      [
+        -3970,
+        1010
+      ],
+      [
+        -3660,
+        970
+      ],
+      [
+        -3440,
+        1060
+      ],
+      [
+        -3090,
+        1150
+      ],
+      [
+        -3050,
+        1450
+      ],
+      [
+        -3220,
+        1670
+      ],
+      [
+        -3510,
+        1710
+      ],
+      [
+        -3640,
+        1610
+      ],
+      [
+        -3880,
+        1670
+      ],
+      [
+        -4000,
+        1350
+      ]
+    ],
+    "colour": "#65c9d7",
+    "look": "Visible inhabited stilt town above a much larger concealed Fish-folk city. Branching living chambers, household galleries, wet routes and sheltered visitor passages form a vast local network; reveal its scale through trusted access.",
+    "boundary_status": "Authoring candidate fitted around the existing anchor; not a surveyed occupied boundary.",
+    "contains": "Districts, streets, household fabric, public work, gardens and terrain gaps; not a wall or one giant building.",
+    "geometry_verified": false
+  },
+  {
+    "id": "EXTENT_SET05",
+    "settlement": "SET05",
+    "name": "Elven first-city and root streets",
+    "form": "Old ground streets branching into inhabited tree levels",
+    "polygon_xz": [
+      [
+        -1229.0,
+        -980.0
+      ],
+      [
+        -1549.0,
+        -850.0
+      ],
+      [
+        -1819.0,
+        -910.0
+      ],
+      [
+        -2069.0,
+        -780.0
+      ],
+      [
+        -2349.0,
+        -920.0
+      ],
+      [
+        -2429.0,
+        -1170.0
+      ],
+      [
+        -2339.0,
+        -1540.0
+      ],
+      [
+        -2039.0,
+        -1640.0
+      ],
+      [
+        -1719.0,
+        -1530.0
+      ],
+      [
+        -1409.0,
+        -1520.0
+      ],
+      [
+        -1289.0,
+        -1300.0
+      ]
+    ],
+    "colour": "#9fcb89",
+    "look": "Ancient masonry in irregular courtyards, later roots and branch houses above, and public lifts joining actual inhabited levels. Preserve the finished World Tree and its supports.",
+    "boundary_status": "Authoring candidate fitted around the existing anchor; not a surveyed occupied boundary.",
+    "contains": "Districts, streets, household fabric, public work, gardens and terrain gaps; not a wall or one giant building.",
+    "geometry_verified": false
+  },
+  {
+    "id": "EXTENT_SET06",
+    "settlement": "SET06",
+    "name": "Sentinel cradle service ring",
+    "form": "Asymmetric three-level cavern with service wings",
+    "polygon_xz": [
+      [
+        2778.0,
+        2030.0
+      ],
+      [
+        3018.0,
+        1970.0
+      ],
+      [
+        3178.0,
+        2030.0
+      ],
+      [
+        3398.0,
+        2050.0
+      ],
+      [
+        3428.0,
+        2300.0
+      ],
+      [
+        3348.0,
+        2480.0
+      ],
+      [
+        3088.0,
+        2470.0
+      ],
+      [
+        3018.0,
+        2380.0
+      ],
+      [
+        2808.0,
+        2400.0
+      ]
+    ],
+    "colour": "#aab4e0",
+    "look": "Large void-glass service spaces and connected levels around Mother, with side workshops and controlled exits. This is a working lair, not a miniature surface town.",
+    "boundary_status": "Authoring candidate fitted around the existing anchor; not a surveyed occupied boundary.",
+    "contains": "Districts, streets, household fabric, public work, gardens and terrain gaps; not a wall or one giant building.",
+    "geometry_verified": false
+  },
+  {
+    "id": "EXTENT_SET07",
+    "settlement": "SET07",
+    "name": "East Range civic interior",
+    "form": "Mountain gate leading to long interior avenues and lower lifts",
+    "polygon_xz": [
+      [
+        1450,
+        -1508
+      ],
+      [
+        1800,
+        -1608
+      ],
+      [
+        2090,
+        -1548
+      ],
+      [
+        2420,
+        -1818
+      ],
+      [
+        2800,
+        -1748
+      ],
+      [
+        2910,
+        -1488
+      ],
+      [
+        2790,
+        -1198
+      ],
+      [
+        2720,
+        -918
+      ],
+      [
+        2370,
+        -848
+      ],
+      [
+        2050,
+        -968
+      ],
+      [
+        1760,
+        -878
+      ],
+      [
+        1520,
+        -1098
+      ]
+    ],
+    "colour": "#c4a49d",
+    "look": "A substantial dwarven interior with inhabited side galleries, deep work floors and a genuine monumental gate. Fit the authored interior behind the existing landmark.",
+    "boundary_status": "Authoring candidate fitted around the existing anchor; not a surveyed occupied boundary.",
+    "contains": "Districts, streets, household fabric, public work, gardens and terrain gaps; not a wall or one giant building.",
+    "geometry_verified": false
+  },
+  {
+    "id": "EXTENT_SET08",
+    "settlement": "SET08",
+    "name": "Dragonite ridge homes and valley refuges",
+    "form": "Mountain homeland with upper ridge homes and sheltered valley-side terraces",
+    "polygon_xz": [
+      [
+        -3950,
+        -1790
+      ],
+      [
+        -3520,
+        -1790
+      ],
+      [
+        -3460,
+        -1470
+      ],
+      [
+        -3750,
+        -1350
+      ],
+      [
+        -3850,
+        -1230
+      ],
+      [
+        -3870,
+        -800
+      ],
+      [
+        -3760,
+        -590
+      ],
+      [
+        -3470,
+        -500
+      ],
+      [
+        -3310,
+        -300
+      ],
+      [
+        -3340,
+        50
+      ],
+      [
+        -3660,
+        210
+      ],
+      [
+        -3900,
+        -30
+      ],
+      [
+        -3990,
+        -430
+      ],
+      [
+        -4020,
+        -980
+      ],
+      [
+        -4000,
+        -1450
+      ]
+    ],
+    "colour": "#d29fc2",
+    "look": "Dragonite homes follow the user-selected western mountain range. Protected upper terraces, recessed workshops, public switchbacks and lower refuge neighbourhoods face the dragon valley without occupying its encounter space. Anima ancestry is not friendship with the chaos-bound dragon.",
+    "boundary_status": "Authoring candidate fitted around the existing anchor; not a surveyed occupied boundary.",
+    "contains": "Districts, streets, household fabric, public work, gardens and terrain gaps; not a wall or one giant building.",
+    "geometry_verified": false
+  },
+  {
+    "id": "EXTENT_SET09",
+    "settlement": "SET09",
+    "name": "Fire-country hold",
+    "form": "Tepui city with wind-sheltered courts and outer supply streets",
+    "polygon_xz": [
+      [
+        -1188.0,
+        -3058.0
+      ],
+      [
+        -1138.0,
+        -3338.0
+      ],
+      [
+        -958.0,
+        -3608.0
+      ],
+      [
+        -818.0,
+        -3848.0
+      ],
+      [
+        -548.0,
+        -3838.0
+      ],
+      [
+        -378.0,
+        -3738.0
+      ],
+      [
+        -108.0,
+        -3888.0
+      ],
+      [
+        -18.0,
+        -3568.0
+      ],
+      [
+        -128.0,
+        -3338.0
+      ],
+      [
+        -258.0,
+        -3028.0
+      ],
+      [
+        -568.0,
+        -2968.0
+      ],
+      [
+        -838.0,
+        -3098.0
+      ]
+    ],
+    "colour": "#e5a46d",
+    "look": "A sizable inhabited fire-country city shaped by shelter, work and tepui access, with covered lanes and safe public routes.",
+    "boundary_status": "Authoring candidate fitted around the existing anchor; not a surveyed occupied boundary.",
+    "contains": "Districts, streets, household fabric, public work, gardens and terrain gaps; not a wall or one giant building.",
+    "geometry_verified": false
+  },
+  {
+    "id": "EXTENT_SET10",
+    "settlement": "SET10",
+    "name": "Asgard inhabited terraces",
+    "form": "City of Gods spanning river, ridges and the northern skyline",
+    "polygon_xz": [
+      [
+        -2820,
+        -4096
+      ],
+      [
+        -1120,
+        -4096
+      ],
+      [
+        -1180,
+        -3820
+      ],
+      [
+        -1280,
+        -3560
+      ],
+      [
+        -1180,
+        -3320
+      ],
+      [
+        -1280,
+        -3050
+      ],
+      [
+        -1450,
+        -2830
+      ],
+      [
+        -1640,
+        -2550
+      ],
+      [
+        -1940,
+        -2480
+      ],
+      [
+        -2200,
+        -2510
+      ],
+      [
+        -2450,
+        -2535
+      ],
+      [
+        -2710,
+        -2450
+      ],
+      [
+        -2870,
+        -2600
+      ],
+      [
+        -2770,
+        -2890
+      ],
+      [
+        -2850,
+        -3170
+      ],
+      [
+        -2730,
+        -3460
+      ],
+      [
+        -2860,
+        -3760
+      ]
+    ],
+    "colour": "#f5d36d",
+    "look": "One of the most detailed and magical capitals: pale stone, luminous inlay, controlled gold and crystal reflections, gardens and elegant bridges. Rich shine without eye-searing bloom.",
+    "boundary_status": "North edge and river/ridge intent approved; exact west ridge trace is an interpretation to review on the overlay.",
+    "contains": "Districts, streets, household fabric, public work, gardens and terrain gaps; not a wall or one giant building.",
+    "geometry_verified": false
+  },
+  {
+    "id": "EXTENT_SET11",
+    "settlement": "SET11",
+    "name": "Joint work camp",
+    "form": "Coalition camp with offset work lanes and separated care areas",
+    "polygon_xz": [
+      [
+        1732,
+        -2728
+      ],
+      [
+        2002,
+        -2778
+      ],
+      [
+        2272,
+        -2698
+      ],
+      [
+        2472,
+        -2798
+      ],
+      [
+        2512,
+        -2538
+      ],
+      [
+        2442,
+        -2298
+      ],
+      [
+        2272,
+        -2218
+      ],
+      [
+        2022,
+        -2268
+      ],
+      [
+        1732,
+        -2208
+      ]
+    ],
+    "colour": "#a6bfa4",
+    "look": "Practical temporary lanes and sheltered work, with medical and rest spaces away from machinery and carrier access.",
+    "boundary_status": "Authoring candidate fitted around the existing anchor; not a surveyed occupied boundary.",
+    "contains": "Districts, streets, household fabric, public work, gardens and terrain gaps; not a wall or one giant building.",
+    "geometry_verified": false
+  },
+  {
+    "id": "EXTENT_SET12",
+    "settlement": "SET12",
+    "name": "Neravel stilt town and hidden lake city",
+    "form": "Western ridge-side shore town and a second underwater city",
+    "polygon_xz": [
+      [
+        -3680,
+        -3760
+      ],
+      [
+        -3380,
+        -3760
+      ],
+      [
+        -3330,
+        -3560
+      ],
+      [
+        -3290,
+        -3440
+      ],
+      [
+        -3060,
+        -3300
+      ],
+      [
+        -2970,
+        -3260
+      ],
+      [
+        -3000,
+        -3150
+      ],
+      [
+        -3060,
+        -3120
+      ],
+      [
+        -3140,
+        -2910
+      ],
+      [
+        -3360,
+        -2800
+      ],
+      [
+        -3610,
+        -2880
+      ],
+      [
+        -3520,
+        -3080
+      ],
+      [
+        -3580,
+        -3360
+      ],
+      [
+        -3600,
+        -3540
+      ]
+    ],
+    "colour": "#65c9d7",
+    "look": "A second stilt settlement above the northern lake city west of Asgard. Its hidden civic chambers and household galleries are a distinct inhabited network, not an unverified tunnel connecting distant lakes.",
+    "boundary_status": "Authoring candidate fitted around the existing anchor; not a surveyed occupied boundary.",
+    "contains": "Districts, streets, household fabric, public work, gardens and terrain gaps; not a wall or one giant building.",
+    "geometry_verified": false
+  }
+]

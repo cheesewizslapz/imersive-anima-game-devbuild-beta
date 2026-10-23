@@ -5,7 +5,7 @@ func _initialize() -> void:
 	for iz in range(-3, 0):
 		for ix in range(-3, 0):
 			var path := "res://world_data/region_data/terrain3d%03d%03d.res" % [ix, iz]
-			var region = load(path)
+			var region: Variant = load(path)
 			maps[Vector2i(ix, iz)] = region.get_height_map()
 	var points := []
 	for radius: float in [350.0, 550.0, 720.0, 850.0, 1000.0]:

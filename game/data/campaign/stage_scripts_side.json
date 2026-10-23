@@ -1,0 +1,5441 @@
+{
+ "schema": "anima.stage_scripts/1",
+ "file_role": "side",
+ "revision": "2026-10-19-build-1-40-v1",
+ "canon_revision": "2026-10-18-consolidated-v1",
+ "note": "PROVISIONAL typed layer for the 35 side quests whose canon level band ends at or below 40 (task D3). Canon gives three prose stages per side quest and no typed objectives, so every record is provisional; 60 of 115 records also reference an id we invented (MK_*, OBJ_S*, ENC_*, HUM_*). level_band keeps the side_quests.json DATA band; mismatches with the quest-order prose are listed in OPEN-QUESTIONS. Rewards: one record per quest carries formula:side_class_xp / formula:side_copper; canon also grants three units of the current local common material on completion, which has no item id and is left to the runtime side formula. Requires use canon story flags for the canon window (bands are pacing, not gates). Unnamed canon people (borrowers, gardener, herder...) have no npcs.json row and the checker accepts only canon NPC ids for talk/turn_in, so they are STAND-IN PERSON objects reached with interact. Canon text keeps former creature labels (e.g. \"Mauler\" = CR003 Khorvask); titles use the current names.",
+ "canon_budgets": {
+  "S01": {
+   "formula": "side"
+  },
+  "S02": {
+   "formula": "side"
+  },
+  "S03": {
+   "formula": "side"
+  },
+  "S04": {
+   "formula": "side"
+  },
+  "S05": {
+   "formula": "side"
+  },
+  "S06": {
+   "formula": "side"
+  },
+  "S07": {
+   "formula": "side"
+  },
+  "S08": {
+   "formula": "side"
+  },
+  "S09": {
+   "formula": "side"
+  },
+  "S10": {
+   "formula": "side"
+  },
+  "S11": {
+   "formula": "side"
+  },
+  "S12": {
+   "formula": "side"
+  },
+  "S13": {
+   "formula": "side"
+  },
+  "S14": {
+   "formula": "side"
+  },
+  "S15": {
+   "formula": "side"
+  },
+  "S16": {
+   "formula": "side"
+  },
+  "S17": {
+   "formula": "side"
+  },
+  "S18": {
+   "formula": "side"
+  },
+  "S19": {
+   "formula": "side"
+  },
+  "S20": {
+   "formula": "side"
+  },
+  "S21": {
+   "formula": "side"
+  },
+  "S22": {
+   "formula": "side"
+  },
+  "S23": {
+   "formula": "side"
+  },
+  "S24": {
+   "formula": "side"
+  },
+  "S25": {
+   "formula": "side"
+  },
+  "S26": {
+   "formula": "side"
+  },
+  "S27": {
+   "formula": "side"
+  },
+  "S28": {
+   "formula": "side"
+  },
+  "S29": {
+   "formula": "side"
+  },
+  "S30": {
+   "formula": "side"
+  },
+  "S76": {
+   "formula": "side"
+  },
+  "S77": {
+   "formula": "side"
+  },
+  "S78": {
+   "formula": "side"
+  },
+  "S79": {
+   "formula": "side"
+  },
+  "S80": {
+   "formula": "side"
+  }
+ },
+ "provisional_ids": {
+  "HUM_CARGO_THIEF": {
+   "kind": "humanoid",
+   "note": "Stand-in cargo thief for the S77 theft camp (canon has no humanoid stat row; ch01 formulas, surrender at 10% like ENEMY_SMUGGLER_LIEUTENANT). Stats: res://data/campaign/humanoid_enemies.json (alias PROV_CARGO_THIEF in the D01 data)."
+  },
+  "ENC_S76_PASTURE_PACK": {
+   "kind": "encounter",
+   "note": "The dangerous pack off the pasture supply path; canon names no species. CR001 Ruvashi chosen as the R01 native at level 10.",
+   "spec": {
+    "creature": "CR001",
+    "count": 3,
+    "level": 10,
+    "site_id": "P01",
+    "room": null,
+    "retreat_at": null,
+    "surrender_at": null
+   }
+  },
+  "ENC_S77_THEFT_CAMP": {
+   "kind": "encounter",
+   "note": "The specific theft camp holding Ketta's stamped load; three stand-in thieves.",
+   "spec": {
+    "humanoid": "HUM_CARGO_THIEF",
+    "count": 3,
+    "level": 14,
+    "site_id": "P01",
+    "room": null,
+    "retreat_at": null,
+    "surrender_at": 0.1
+   }
+  },
+  "ENC_S27_WORKFACE": {
+   "kind": "encounter",
+   "note": "The bounded dangerous workface at Lantern Quarry; canon names no species. CR002 Varesh pack (R02, level 20) chosen.",
+   "spec": {
+    "creature": "CR002",
+    "count": 2,
+    "level": 20,
+    "site_id": "D01",
+    "room": null,
+    "retreat_at": null,
+    "surrender_at": null
+   }
+  },
+  "OBJ_S01_BORROWER_A": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): first kettle borrower household."
+  },
+  "OBJ_S01_BORROWER_B": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): second kettle borrower household."
+  },
+  "OBJ_S01_BORROWER_C": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): last borrower household, which has the kettle."
+  },
+  "OBJ_S07_HOUSEHOLD": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): the family quietly included in the third pie; never named to the market."
+  },
+  "OBJ_S09_LOCAL_FISHER": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): the local fisher who remembers the catch differently from Pellow."
+  },
+  "OBJ_S11_GARDENER": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): the gardener who blames a beast for the damaged beds."
+  },
+  "OBJ_S14_WORKER": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): a worker who uses the finished route."
+  },
+  "OBJ_S15_WITNESS": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): a witness to the axe incident."
+  },
+  "OBJ_S15_ACCUSER": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): the local who accused Osk."
+  },
+  "OBJ_S18_RECIPIENT": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): the family the memorial honours."
+  },
+  "OBJ_S19_RECIPIENT": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): the recipient who distrusts the house behind the delivery."
+  },
+  "OBJ_S22_DESCENDANT": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): the living descendant who still knows the song."
+  },
+  "OBJ_S29_CONTESTANT_A": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): first boastful contestant."
+  },
+  "OBJ_S29_CONTESTANT_B": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): second boastful contestant."
+  },
+  "OBJ_S76_HERDER": {
+   "kind": "object",
+   "note": "STAND-IN PERSON (unnamed in canon, no npcs.json row): the herder whose supply path the pack keeps using."
+  },
+  "MK_S02_INSCRIPTION": {
+   "kind": "marker",
+   "note": "Exposed inscription beside Gale's watchtower (OPN12 location \"Gales tower\")."
+  },
+  "OBJ_S02_COVER": {
+   "kind": "object",
+   "note": "Supplied weather cover Gale provides (canon: cover and copying supplies are provided)."
+  },
+  "MK_S05_LOAD_A": {
+   "kind": "marker",
+   "note": "Ketta's part in its intended use."
+  },
+  "MK_S05_LOAD_B": {
+   "kind": "marker",
+   "note": "Orla's part in its intended use."
+  },
+  "OBJ_S06_BLANK": {
+   "kind": "object",
+   "note": "Supplied fitting blank (canon: supplied support; no item id)."
+  },
+  "OBJ_S06_SHARED_BENCH": {
+   "kind": "object",
+   "note": "Shared bench in the workshops where both makers work."
+  },
+  "OBJ_S07_GATHERING_LIST": {
+   "kind": "object",
+   "note": "The gathering order list at the public kitchen."
+  },
+  "OBJ_S08_TABLE_PLACE": {
+   "kind": "object",
+   "note": "A place set at the next shared table on the gathering green."
+  },
+  "MK_S09_BANK_1": {
+   "kind": "marker",
+   "note": "Fishing place 1 on the ford bank."
+  },
+  "MK_S09_BANK_2": {
+   "kind": "marker",
+   "note": "Fishing place 2 on the ford bank."
+  },
+  "MK_S09_BANK_3": {
+   "kind": "marker",
+   "note": "Fishing place 3 on the ford bank."
+  },
+  "MK_S10_HABITAT": {
+   "kind": "marker",
+   "note": "The unusual fish's actual habitat, a later river outing from the ford."
+  },
+  "OBJ_S11_GARDEN_BEDS": {
+   "kind": "object",
+   "note": "The gardener's damaged beds with small sheltered tracks."
+  },
+  "OBJ_S11_YOUNG_SCAVENGER": {
+   "kind": "object",
+   "note": "The young nonhostile scavenger under the beds (observed, never fought); stand-in model."
+  },
+  "MK_S13_BELL": {
+   "kind": "marker",
+   "note": "Town bell reference point."
+  },
+  "MK_S13_BANK": {
+   "kind": "marker",
+   "note": "Bank reference point."
+  },
+  "OBJ_S13_INSTRUMENT": {
+   "kind": "object",
+   "note": "Pem's repaired survey instrument."
+  },
+  "MK_S14_ROUTE_END": {
+   "kind": "marker",
+   "note": "End of the corrected survey route."
+  },
+  "MK_S14_MARKER_1": {
+   "kind": "marker",
+   "note": "Route marker spot 1."
+  },
+  "MK_S14_MARKER_2": {
+   "kind": "marker",
+   "note": "Route marker spot 2."
+  },
+  "MK_S14_MARKER_3": {
+   "kind": "marker",
+   "note": "Route marker spot 3."
+  },
+  "OBJ_S16_BEAM": {
+   "kind": "object",
+   "note": "The beam job Osk came to finish (\"An accusation has not shortened the beam\")."
+  },
+  "MK_S17_MATERIAL_SITE": {
+   "kind": "marker",
+   "note": "Optional exploration stop with memorial-grade material."
+  },
+  "OBJ_S17_MEMORIAL_MATERIAL": {
+   "kind": "object",
+   "note": "Material that will take a name clearly (supplied or gathered)."
+  },
+  "MK_S19_DISRUPTED_ROUTE": {
+   "kind": "marker",
+   "note": "Point on the route where the delivery was disrupted."
+  },
+  "MK_S21_PATH_BEND": {
+   "kind": "marker",
+   "note": "The bend in the path and the plant beside the door Maelin remembers."
+  },
+  "OBJ_S21_HOUSEHOLD_OBJECT": {
+   "kind": "object",
+   "note": "An ordinary household object tied to the remembered friend."
+  },
+  "OBJ_S21_TOWN_RECORD": {
+   "kind": "object",
+   "note": "An ordinary town record kept in Elda's civic room."
+  },
+  "OBJ_S23_WORK_OPTIONS": {
+   "kind": "object",
+   "note": "Recovery work notes for station and surface jobs, kept in Elda's civic room."
+  },
+  "OBJ_S24_STATION_WORKSPACE": {
+   "kind": "object",
+   "note": "Lenn's station workspace at the public waystation."
+  },
+  "OBJ_S24_SURFACE_WORKSPACE": {
+   "kind": "object",
+   "note": "Mila's surface mason workspace in town."
+  },
+  "OBJ_S24_SUPPLIES": {
+   "kind": "object",
+   "note": "Supported supplies for both workplaces (supplied, no item id)."
+  },
+  "MK_S25_MIST_RISE": {
+   "kind": "marker",
+   "note": "Visible rise above the mist seen from Bartle's road."
+  },
+  "OBJ_S25_OLD_CAMP_CACHE": {
+   "kind": "object",
+   "note": "Weathered traveler's mark and modest cache at the old camp (contents not defined by canon)."
+  },
+  "OBJ_S26_CUPBOARD": {
+   "kind": "object",
+   "note": "The \"haunted\" cupboard with a bad latch at Dena's inn."
+  },
+  "MK_S26_SIGN_1": {
+   "kind": "marker",
+   "note": "Small physical sign 1 (scratches)."
+  },
+  "MK_S26_SIGN_2": {
+   "kind": "marker",
+   "note": "Small physical sign 2 (crumbs)."
+  },
+  "MK_S26_SIGN_3": {
+   "kind": "marker",
+   "note": "Small physical sign 3 (the animal's entrance)."
+  },
+  "OBJ_S26_ANIMAL_ENTRANCE": {
+   "kind": "object",
+   "note": "The clever animal's mundane entrance, to be closed after relocating it."
+  },
+  "MK_S27_WORKING_MARKS": {
+   "kind": "marker",
+   "note": "Old working marks at the Lantern Quarry approach."
+  },
+  "MK_S28_LIGHT": {
+   "kind": "marker",
+   "note": "The maintained light at Nell's family home."
+  },
+  "MK_S30_STOP": {
+   "kind": "marker",
+   "note": "Stopping place the worker chooses on the reopened road (ROUTE01 intent line between P01 and the Lantern Depot)."
+  },
+  "MK_S76_TRACKS": {
+   "kind": "marker",
+   "note": "The herder's tracks leading off the supply path to the den."
+  },
+  "OBJ_S76_MARKED_SACK": {
+   "kind": "object",
+   "note": "The marked supply sack in the den."
+  },
+  "MK_S76_DEN": {
+   "kind": "marker",
+   "note": "The pack den off the supply path."
+  },
+  "OBJ_S77_ABANDONED_CART": {
+   "kind": "object",
+   "note": "The abandoned delivery cart that makes the theft specific."
+  },
+  "MK_S79_OBSERVATION": {
+   "kind": "marker",
+   "note": "Safe observation point overlooking the W01 Tervuun territory."
+  },
+  "OBJ_S80_LAWFUL_CARGO": {
+   "kind": "object",
+   "note": "Identifiable lawful cargo recovered from the cistern."
+  },
+  "OBJ_S80_OWNERSHIP_EVIDENCE": {
+   "kind": "object",
+   "note": "Evidence of ownership (cargo list) from the holding bays."
+  }
+ },
+ "records": [
+  {
+   "id": "S01_1",
+   "quest": "S01",
+   "stage": "S01_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Ask the three borrowers",
+   "text": "Ask three nearby borrowers about the kettle",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S01_BORROWER_A",
+     "OBJ_S01_BORROWER_B",
+     "OBJ_S01_BORROWER_C"
+    ],
+    "count": 3,
+    "site_id": "SET01_BLOCK09",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC005",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S01_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S01",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Canon names no borrowers; three stand-in households in the small home plots (count 3 is canon text).",
+   "source": "side_quests.json#S01; opening_side_details.json#DETAIL_S01; side_conversations.json#DIA_S01; 32-Opening-Campaign-Continuity.md#S01"
+  },
+  {
+   "id": "S01_2",
+   "quest": "S01",
+   "stage": "S01_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Compare their accounts",
+   "text": "compare their accounts without accusing a thief",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_KETTLE"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK09",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC005",
+   "turn_in": null,
+   "requires": [
+    "S01_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S01_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Comparing accounts is staged as examining the kettle's tied cloth marks (canon look text); no accusation option.",
+   "source": "side_quests.json#S01; opening_side_details.json#DETAIL_S01; side_conversations.json#DIA_S01; quest_interactables.json#OBJ_KETTLE; 32-Opening-Campaign-Continuity.md#S01"
+  },
+  {
+   "id": "S01_3",
+   "quest": "S01",
+   "stage": "S01_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Return the kettle to Gale",
+   "text": "return the actual kettle from the last household",
+   "objective": {
+    "type": "deliver",
+    "targets": [
+     "OBJ_KETTLE"
+    ],
+    "count": 1,
+    "site_id": "R02",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC005",
+   "turn_in": "NPC005",
+   "requires": [
+    "S01_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S01_3_done",
+     "S01_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S01",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Kettle is taken from the last household and handed to Gale at his watchtower (R02 anchor; Gale is an R02 NPC).",
+   "source": "side_quests.json#S01; opening_side_details.json#DETAIL_S01; side_conversations.json#DIA_S01; quest_interactables.json#OBJ_KETTLE; 32-Opening-Campaign-Continuity.md#S01"
+  },
+  {
+   "id": "S02_1",
+   "quest": "S02",
+   "stage": "S02_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Inspect the old marks",
+   "text": "Inspect exposed inscription marks",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_INSCRIPTION"
+    ],
+    "count": 1,
+    "site_id": "R02",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC005",
+   "turn_in": null,
+   "requires": [
+    "S01_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S02_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S02",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Site is the R02 anchor (watchtower) because canon gives only the regional anchor.",
+   "source": "side_quests.json#S02; opening_side_details.json#DETAIL_S02; side_conversations.json#DIA_S02; quest_interactables.json#OBJ_INSCRIPTION; 32-Opening-Campaign-Continuity.md#S02"
+  },
+  {
+   "id": "S02_2",
+   "quest": "S02",
+   "stage": "S02_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Set the cover with Gale",
+   "text": "set a supplied cover with Gale",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S02_COVER"
+    ],
+    "count": 1,
+    "site_id": "R02",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC005",
+   "turn_in": null,
+   "requires": [
+    "S02_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S02_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The supplied cover is a stand-in quest object; canon gives no item id.",
+   "source": "side_quests.json#S02; opening_side_details.json#DETAIL_S02; side_conversations.json#DIA_S02; 32-Opening-Campaign-Continuity.md#S02"
+  },
+  {
+   "id": "S02_3",
+   "quest": "S02",
+   "stage": "S02_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Copy the readable marks",
+   "text": "copy the readable marks and leave the source intact",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_INSCRIPTION"
+    ],
+    "count": 1,
+    "site_id": "R02",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC005",
+   "turn_in": "NPC005",
+   "requires": [
+    "S02_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S02_3_done",
+     "gale_record_copied",
+     "S02_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S02",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Copying is a second use of OBJ_INSCRIPTION (state authorized work -> resolved); grants the canon OPN12 flag.",
+   "source": "side_quests.json#S02; opening_side_details.json#DETAIL_S02; side_conversations.json#DIA_S02; quest_interactables.json#OBJ_INSCRIPTION; opening_scenes.json#OPN12; opening_objects.json#OP_OBJ10; 32-Opening-Campaign-Continuity.md#S02"
+  },
+  {
+   "id": "S03_1",
+   "quest": "S03",
+   "stage": "S03_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Read the address with permission",
+   "text": "Read the permitted address and forwarding mark",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_LETTER"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC206",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S03_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S03",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Ari Vale has no canon home block; P01 used until NPC placement exists.",
+   "source": "side_quests.json#S03; opening_side_details.json#DETAIL_S03; side_conversations.json#DIA_S03; quest_interactables.json#OBJ_LETTER; 32-Opening-Campaign-Continuity.md#S03"
+  },
+  {
+   "id": "S03_2",
+   "quest": "S03",
+   "stage": "S03_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Ask Bartle about the route",
+   "text": "ask Bartle which route still serves it",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC001"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC206",
+   "turn_in": "NPC001",
+   "requires": [
+    "S03_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S03_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Direct reading of the canon text (Bartle named); type and site chosen by us.",
+   "source": "side_quests.json#S03; opening_side_details.json#DETAIL_S03; side_conversations.json#DIA_S03; 32-Opening-Campaign-Continuity.md#S03"
+  },
+  {
+   "id": "S03_3_A",
+   "quest": "S03",
+   "stage": "S03_3",
+   "order": 3,
+   "completes_stage": false,
+   "title": "Send the letter with Bartle",
+   "text": "arrange delivery to the living household",
+   "objective": {
+    "type": "deliver",
+    "targets": [
+     "OBJ_LETTER"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC206",
+   "turn_in": "NPC001",
+   "requires": [
+    "S03_2_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S03_3_A_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Delivery is arranged through Bartle's route (canon: existing travel network), so the letter goes to Bartle.",
+   "source": "side_quests.json#S03; opening_side_details.json#DETAIL_S03; side_conversations.json#DIA_S03; quest_interactables.json#OBJ_LETTER; 32-Opening-Campaign-Continuity.md#S03"
+  },
+  {
+   "id": "S03_3_B",
+   "quest": "S03",
+   "stage": "S03_3",
+   "order": 4,
+   "completes_stage": true,
+   "title": "Tell Ari it is on its way",
+   "text": "arrange delivery to the living household",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC206"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC206",
+   "turn_in": "NPC206",
+   "requires": [
+    "S03_3_A_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S03_3_B_done",
+     "S03_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S03",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Split so the giver hears the result and the canon completion line plays.",
+   "source": "side_quests.json#S03; opening_side_details.json#DETAIL_S03; side_conversations.json#DIA_S03; 32-Opening-Campaign-Continuity.md#S03"
+  },
+  {
+   "id": "S04_1",
+   "quest": "S04",
+   "stage": "S04_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Receive the reply",
+   "text": "Receive the reply with permission",
+   "objective": {
+    "type": "collect",
+    "targets": [
+     "OBJ_REPLY"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC206",
+   "turn_in": "NPC001",
+   "requires": [
+    "S03_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S04_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S04",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The reply arrives with Bartle's returning route (inference from S03); \"after a natural return interval\" cannot be expressed as a flag and is left to pacing.",
+   "source": "side_quests.json#S04; opening_side_details.json#DETAIL_S04; side_conversations.json#DIA_S04; quest_interactables.json#OBJ_REPLY; 32-Opening-Campaign-Continuity.md#S04"
+  },
+  {
+   "id": "S04_2",
+   "quest": "S04",
+   "stage": "S04_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Bring the reply to Ari",
+   "text": "deliver during the next ordinary return",
+   "objective": {
+    "type": "deliver",
+    "targets": [
+     "OBJ_REPLY"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC206",
+   "turn_in": "NPC206",
+   "requires": [
+    "S04_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S04_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Delivered on the next ordinary return to town; site P01 until NPC placement exists.",
+   "source": "side_quests.json#S04; opening_side_details.json#DETAIL_S04; side_conversations.json#DIA_S04; quest_interactables.json#OBJ_REPLY; 32-Opening-Campaign-Continuity.md#S04"
+  },
+  {
+   "id": "S04_3",
+   "quest": "S04",
+   "stage": "S04_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Let Ari choose",
+   "text": "let the writer choose continued distance or contact",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC206"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC206",
+   "turn_in": "NPC206",
+   "requires": [
+    "S04_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S04_3_done",
+     "S04_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S04",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Ari makes the choice in dialogue; the player cannot force reconciliation (no choose record).",
+   "source": "side_quests.json#S04; opening_side_details.json#DETAIL_S04; side_conversations.json#DIA_S04; 32-Opening-Campaign-Continuity.md#S04"
+  },
+  {
+   "id": "S05_1",
+   "quest": "S05",
+   "stage": "S05_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Inspect both parts",
+   "text": "Inspect Ketta and Orla's replacement parts",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_FITTINGS"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK04",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S05_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S05",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Site is the Ketta and Orla workshops block, read from settlement_blocks names.",
+   "source": "side_quests.json#S05; opening_side_details.json#DETAIL_S05; side_conversations.json#DIA_S05; quest_interactables.json#OBJ_FITTINGS; 32-Opening-Campaign-Continuity.md#S05"
+  },
+  {
+   "id": "S05_2",
+   "quest": "S05",
+   "stage": "S05_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Test each under its load",
+   "text": "test each under its intended load",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "MK_S05_LOAD_A",
+     "MK_S05_LOAD_B"
+    ],
+    "count": 2,
+    "site_id": "SET01_BLOCK04",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": null,
+   "requires": [
+    "S05_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S05_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Two load-test markers stand in for the parts' actual uses; no crafting minigame.",
+   "source": "side_quests.json#S05; opening_side_details.json#DETAIL_S05; side_conversations.json#DIA_S05; 32-Opening-Campaign-Continuity.md#S05"
+  },
+  {
+   "id": "S05_3",
+   "quest": "S05",
+   "stage": "S05_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Show it is a use problem",
+   "text": "show why the mismatch is a use problem",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC003",
+     "NPC030"
+    ],
+    "count": 2,
+    "site_id": "SET01_BLOCK04",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": "NPC003",
+   "requires": [
+    "S05_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S05_3_done",
+     "S05_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S05",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Explaining to both smiths; turn-in to Ketta as giver.",
+   "source": "side_quests.json#S05; opening_side_details.json#DETAIL_S05; side_conversations.json#DIA_S05; 32-Opening-Campaign-Continuity.md#S05"
+  },
+  {
+   "id": "S06_1",
+   "quest": "S06",
+   "stage": "S06_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Bring the blank to the bench",
+   "text": "Bring a supplied blank to the shared bench",
+   "objective": {
+    "type": "deliver",
+    "targets": [
+     "OBJ_S06_BLANK"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK04",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC030",
+   "turn_in": "NPC030",
+   "requires": [
+    "S05_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S06_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S06",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The blank is a stand-in quest object handed over at the shared bench.",
+   "source": "side_quests.json#S06; opening_side_details.json#DETAIL_S06; side_conversations.json#DIA_S06; 32-Opening-Campaign-Continuity.md#S06"
+  },
+  {
+   "id": "S06_2",
+   "quest": "S06",
+   "stage": "S06_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Help finish the fitting",
+   "text": "help finish a fitting both makers accept",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S06_SHARED_BENCH"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK04",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC030",
+   "turn_in": null,
+   "requires": [
+    "S06_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S06_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Helping is one bench interaction; profession mechanics stay open (canon).",
+   "source": "side_quests.json#S06; opening_side_details.json#DETAIL_S06; side_conversations.json#DIA_S06; 32-Opening-Campaign-Continuity.md#S06"
+  },
+  {
+   "id": "S06_3",
+   "quest": "S06",
+   "stage": "S06_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Both marks on the repair",
+   "text": "place both marks on the completed repair",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC003",
+     "NPC030"
+    ],
+    "count": 2,
+    "site_id": "SET01_BLOCK04",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC030",
+   "turn_in": "NPC030",
+   "requires": [
+    "S06_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S06_3_done",
+     "S06_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S06",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Each maker places a mark in conversation; turn-in to Orla as giver.",
+   "source": "side_quests.json#S06; opening_side_details.json#DETAIL_S06; side_conversations.json#DIA_S06; 32-Opening-Campaign-Continuity.md#S06"
+  },
+  {
+   "id": "S07_1",
+   "quest": "S07",
+   "stage": "S07_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Check the order against the list",
+   "text": "Compare the extra order with the gathering list",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_PIE",
+     "OBJ_S07_GATHERING_LIST"
+    ],
+    "count": 2,
+    "site_id": "SET01_BLOCK05",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC002",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S07_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S07",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Public kitchen block chosen for the order list; the list is a stand-in object.",
+   "source": "side_quests.json#S07; opening_side_details.json#DETAIL_S07; side_conversations.json#DIA_S07; quest_interactables.json#OBJ_PIE; 32-Opening-Campaign-Continuity.md#S07"
+  },
+  {
+   "id": "S07_2",
+   "quest": "S07",
+   "stage": "S07_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Find the quiet household",
+   "text": "discover the quietly included household",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S07_HOUSEHOLD"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK09",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC002",
+   "turn_in": null,
+   "requires": [
+    "S07_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S07_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Canon does not name the household; a stand-in in the small home plots. It is never named to the market.",
+   "source": "side_quests.json#S07; opening_side_details.json#DETAIL_S07; side_conversations.json#DIA_S07; 32-Opening-Campaign-Continuity.md#S07"
+  },
+  {
+   "id": "S07_3",
+   "quest": "S07",
+   "stage": "S07_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Get the meal quietly",
+   "text": "obtain a supplied or self-cooked meal without public exposure",
+   "objective": {
+    "type": "collect",
+    "targets": [
+     "OBJ_PIE"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK05",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC002",
+   "turn_in": "NPC002",
+   "requires": [
+    "S07_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S07_3_done",
+     "S07_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S07",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Supplied meal path only for now (self-cooked option waits for cooking); turn-in to Jory.",
+   "source": "side_quests.json#S07; opening_side_details.json#DETAIL_S07; side_conversations.json#DIA_S07; quest_interactables.json#OBJ_PIE; 32-Opening-Campaign-Continuity.md#S07"
+  },
+  {
+   "id": "S08_1",
+   "quest": "S08",
+   "stage": "S08_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Deliver the meal discreetly",
+   "text": "Deliver the meal discreetly",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S07_HOUSEHOLD"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK09",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC002",
+   "turn_in": null,
+   "requires": [
+    "S07_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S08_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S08",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Handing the S07 meal to the stand-in household is one interaction (no canon NPC can receive it).",
+   "source": "side_quests.json#S08; opening_side_details.json#DETAIL_S08; side_conversations.json#DIA_S08; 32-Opening-Campaign-Continuity.md#S08"
+  },
+  {
+   "id": "S08_2",
+   "quest": "S08",
+   "stage": "S08_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Make space at the table",
+   "text": "make space at the next table",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S08_TABLE_PLACE"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC002",
+   "turn_in": null,
+   "requires": [
+    "S08_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S08_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "A table place on the gathering green; a missed festival uses the next ordinary supper (canon).",
+   "source": "side_quests.json#S08; opening_side_details.json#DETAIL_S08; side_conversations.json#DIA_S08; 32-Opening-Campaign-Continuity.md#S08"
+  },
+  {
+   "id": "S08_3",
+   "quest": "S08",
+   "stage": "S08_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "See them included",
+   "text": "return to see the household included without a gratitude speech",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC002"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC002",
+   "turn_in": "NPC002",
+   "requires": [
+    "S08_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S08_3_done",
+     "S08_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S08",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Return visit is a talk with Jory at the table; no public gratitude scene.",
+   "source": "side_quests.json#S08; opening_side_details.json#DETAIL_S08; side_conversations.json#DIA_S08; 32-Opening-Campaign-Continuity.md#S08"
+  },
+  {
+   "id": "S09_1_A",
+   "quest": "S09",
+   "stage": "S09_1",
+   "order": 1,
+   "completes_stage": false,
+   "title": "Hear Pellow's account",
+   "text": "Walk the bank with both catch accounts",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC015"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK08",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC015",
+   "turn_in": "NPC015",
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S09_1_A_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S09",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Split in two: Pellow (canon NPC) then the local fisher stand-in; River store block chosen as the bank start.",
+   "source": "side_quests.json#S09; opening_side_details.json#DETAIL_S09; side_conversations.json#DIA_S09; 32-Opening-Campaign-Continuity.md#S09"
+  },
+  {
+   "id": "S09_1_B",
+   "quest": "S09",
+   "stage": "S09_1",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Hear the fisher's account",
+   "text": "Walk the bank with both catch accounts",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S09_LOCAL_FISHER"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK08",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC015",
+   "turn_in": null,
+   "requires": [
+    "S09_1_A_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S09_1_B_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The local fisher has no canon NPC row; a stand-in person.",
+   "source": "side_quests.json#S09; opening_side_details.json#DETAIL_S09; side_conversations.json#DIA_S09; 32-Opening-Campaign-Continuity.md#S09"
+  },
+  {
+   "id": "S09_2",
+   "quest": "S09",
+   "stage": "S09_2",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Compare three fishing places",
+   "text": "compare fish signs at three nearby places",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "MK_S09_BANK_1",
+     "MK_S09_BANK_2",
+     "MK_S09_BANK_3"
+    ],
+    "count": 3,
+    "site_id": "P01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC015",
+   "turn_in": null,
+   "requires": [
+    "S09_1_B_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S09_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Count 3 is canon text; the three places are stand-in markers along the ford.",
+   "source": "side_quests.json#S09; opening_side_details.json#DETAIL_S09; side_conversations.json#DIA_S09; 32-Opening-Campaign-Continuity.md#S09"
+  },
+  {
+   "id": "S09_3",
+   "quest": "S09",
+   "stage": "S09_3",
+   "order": 4,
+   "completes_stage": true,
+   "title": "Name the unusual animal",
+   "text": "identify the unusual animal without making either fisher foolish",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC015"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK08",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC015",
+   "turn_in": "NPC015",
+   "requires": [
+    "S09_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S09_3_done",
+     "S09_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S09",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Identification closes in conversation with Pellow; neither fisher made foolish.",
+   "source": "side_quests.json#S09; opening_side_details.json#DETAIL_S09; side_conversations.json#DIA_S09; 32-Opening-Campaign-Continuity.md#S09"
+  },
+  {
+   "id": "S10_1",
+   "quest": "S10",
+   "stage": "S10_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Find its habitat",
+   "text": "Find the animal at its actual habitat",
+   "objective": {
+    "type": "goto",
+    "targets": [
+     "MK_S10_HABITAT"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 25.0,
+    "options": []
+   },
+   "giver": "NPC015",
+   "turn_in": null,
+   "requires": [
+    "S09_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S10_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S10",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Habitat is a stand-in marker reached from P01; canon gives no location.",
+   "source": "side_quests.json#S10; opening_side_details.json#DETAIL_S10; side_conversations.json#DIA_S10; 32-Opening-Campaign-Continuity.md#S10"
+  },
+  {
+   "id": "S10_2",
+   "quest": "S10",
+   "stage": "S10_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Document it or catch one",
+   "text": "document it or catch one lawful specimen",
+   "objective": {
+    "type": "choose",
+    "targets": [
+     "MK_S10_HABITAT"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 25.0,
+    "options": [
+     "observe and document",
+     "lawful catch"
+    ]
+   },
+   "giver": "NPC015",
+   "turn_in": null,
+   "requires": [
+    "S10_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S10_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Choice uses the canon BR_FISH options at the habitat marker; a lawful catch yields its fish through the normal fishing rule, not a quest grant.",
+   "source": "side_quests.json#S10; opening_side_details.json#DETAIL_S10; side_conversations.json#DIA_S10; quest_branches.json#BR_FISH; 32-Opening-Campaign-Continuity.md#S10"
+  },
+  {
+   "id": "S10_3_A",
+   "quest": "S10",
+   "stage": "S10_3",
+   "order": 3,
+   "completes_stage": false,
+   "title": "Bring the fisher the account",
+   "text": "share the account and a meal",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S09_LOCAL_FISHER"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK08",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC015",
+   "turn_in": null,
+   "requires": [
+    "S10_2_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S10_3_A_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Split: the local fisher stand-in first, then Pellow closes.",
+   "source": "side_quests.json#S10; opening_side_details.json#DETAIL_S10; side_conversations.json#DIA_S10; 32-Opening-Campaign-Continuity.md#S10"
+  },
+  {
+   "id": "S10_3_B",
+   "quest": "S10",
+   "stage": "S10_3",
+   "order": 4,
+   "completes_stage": true,
+   "title": "Share the account and a meal",
+   "text": "share the account and a meal",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC015"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK08",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC015",
+   "turn_in": "NPC015",
+   "requires": [
+    "S10_3_A_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S10_3_B_done",
+     "S10_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S10",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Shared meal closes with Pellow (giver).",
+   "source": "side_quests.json#S10; opening_side_details.json#DETAIL_S10; side_conversations.json#DIA_S10; 32-Opening-Campaign-Continuity.md#S10"
+  },
+  {
+   "id": "S11_1",
+   "quest": "S11",
+   "stage": "S11_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Inspect beds and tracks",
+   "text": "Inspect damaged beds and sheltered tracks",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S11_GARDEN_BEDS"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK09",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S11_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S11",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Garden placed in the small home plots; canon gives no garden site.",
+   "source": "side_quests.json#S11; opening_side_details.json#DETAIL_S11; side_conversations.json#DIA_S11; 32-Opening-Campaign-Continuity.md#S11"
+  },
+  {
+   "id": "S11_2",
+   "quest": "S11",
+   "stage": "S11_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Observe the young scavenger",
+   "text": "observe the young scavenger",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S11_YOUNG_SCAVENGER"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK09",
+    "radius_m": 8.0,
+    "options": []
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "S11_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S11_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Observation is an interaction at 8 m; the animal is not a combat target.",
+   "source": "side_quests.json#S11; opening_side_details.json#DETAIL_S11; side_conversations.json#DIA_S11; 32-Opening-Campaign-Continuity.md#S11"
+  },
+  {
+   "id": "S11_3",
+   "quest": "S11",
+   "stage": "S11_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Explain it to the gardener",
+   "text": "show the gardener that it is not the dangerous vermin contract",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S11_GARDENER"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK09",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC004",
+   "requires": [
+    "S11_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S11_3_done",
+     "S11_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S11",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The gardener is a stand-in person; Elda (giver) receives the result.",
+   "source": "side_quests.json#S11; opening_side_details.json#DETAIL_S11; side_conversations.json#DIA_S11; 32-Opening-Campaign-Continuity.md#S11"
+  },
+  {
+   "id": "S12_1",
+   "quest": "S12",
+   "stage": "S12_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Build the boundary and shelter",
+   "text": "Build a supplied garden boundary and safe alternate shelter",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_GARDEN_BOUNDARY"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK09",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "S11_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S12_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S12",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Uses canon OBJ_GARDEN_BOUNDARY; site follows S11.",
+   "source": "side_quests.json#S12; opening_side_details.json#DETAIL_S12; side_conversations.json#DIA_S12; quest_interactables.json#OBJ_GARDEN_BOUNDARY; 32-Opening-Campaign-Continuity.md#S12"
+  },
+  {
+   "id": "S12_2",
+   "quest": "S12",
+   "stage": "S12_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Pick the arrangement",
+   "text": "keep the creature's changed body unchanged",
+   "objective": {
+    "type": "choose",
+    "targets": [
+     "OBJ_GARDEN_BOUNDARY"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK09",
+    "radius_m": 4.0,
+    "options": [
+     "new shelter outside beds",
+     "protected gap beneath outer bed"
+    ]
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "S12_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S12_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Keeping the creature unchanged is expressed through the canon BR_GARDEN choice; no option alters the animal.",
+   "source": "side_quests.json#S12; opening_side_details.json#DETAIL_S12; side_conversations.json#DIA_S12; quest_interactables.json#OBJ_GARDEN_BOUNDARY; quest_branches.json#BR_GARDEN; 32-Opening-Campaign-Continuity.md#S12"
+  },
+  {
+   "id": "S12_3",
+   "quest": "S12",
+   "stage": "S12_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Return to a usable garden",
+   "text": "return to a usable garden",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S11_GARDENER"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK09",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC004",
+   "requires": [
+    "S12_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S12_3_done",
+     "S12_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S12",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Return visit to the gardener stand-in; Elda (giver) receives the result.",
+   "source": "side_quests.json#S12; opening_side_details.json#DETAIL_S12; side_conversations.json#DIA_S12; 32-Opening-Campaign-Continuity.md#S12"
+  },
+  {
+   "id": "S13_1",
+   "quest": "S13",
+   "stage": "S13_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Check bell, bank and post",
+   "text": "Compare the instrument against bell, bank and old post",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "MK_S13_BELL",
+     "MK_S13_BANK",
+     "OBJ_SURVEY_POST"
+    ],
+    "count": 3,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC031",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S13_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S13",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Three canon-named references; bell and bank are stand-in markers, the post is canon OBJ_SURVEY_POST.",
+   "source": "side_quests.json#S13; opening_side_details.json#DETAIL_S13; side_conversations.json#DIA_S13; quest_interactables.json#OBJ_SURVEY_POST; 32-Opening-Campaign-Continuity.md#S13"
+  },
+  {
+   "id": "S13_2",
+   "quest": "S13",
+   "stage": "S13_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Find the moved marker",
+   "text": "discover which marker moved",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_SURVEY_POST"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC031",
+   "turn_in": null,
+   "requires": [
+    "S13_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S13_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Second examination of OBJ_SURVEY_POST reveals it moved.",
+   "source": "side_quests.json#S13; opening_side_details.json#DETAIL_S13; side_conversations.json#DIA_S13; quest_interactables.json#OBJ_SURVEY_POST; 32-Opening-Campaign-Continuity.md#S13"
+  },
+  {
+   "id": "S13_3",
+   "quest": "S13",
+   "stage": "S13_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Realign the instrument",
+   "text": "realign the tool using a verified baseline",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S13_INSTRUMENT"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC031",
+   "turn_in": "NPC031",
+   "requires": [
+    "S13_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S13_3_done",
+     "S13_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S13",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Realignment is one interaction with Pem's instrument; no technical minigame.",
+   "source": "side_quests.json#S13; opening_side_details.json#DETAIL_S13; side_conversations.json#DIA_S13; 32-Opening-Campaign-Continuity.md#S13"
+  },
+  {
+   "id": "S14_1",
+   "quest": "S14",
+   "stage": "S14_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Walk the corrected route",
+   "text": "Walk the corrected route",
+   "objective": {
+    "type": "goto",
+    "targets": [
+     "MK_S14_ROUTE_END"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 15.0,
+    "options": []
+   },
+   "giver": "NPC031",
+   "turn_in": null,
+   "requires": [
+    "S13_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S14_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S14",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Route is a stand-in path from P01 to a marker; canon gives no route.",
+   "source": "side_quests.json#S14; opening_side_details.json#DETAIL_S14; side_conversations.json#DIA_S14; 32-Opening-Campaign-Continuity.md#S14"
+  },
+  {
+   "id": "S14_2",
+   "quest": "S14",
+   "stage": "S14_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Place three markers",
+   "text": "place three supplied visible markers",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "MK_S14_MARKER_1",
+     "MK_S14_MARKER_2",
+     "MK_S14_MARKER_3"
+    ],
+    "count": 3,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC031",
+   "turn_in": null,
+   "requires": [
+    "S14_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S14_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Count 3 is canon text; marker spots are stand-ins.",
+   "source": "side_quests.json#S14; opening_side_details.json#DETAIL_S14; side_conversations.json#DIA_S14; 32-Opening-Campaign-Continuity.md#S14"
+  },
+  {
+   "id": "S14_3",
+   "quest": "S14",
+   "stage": "S14_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Watch a worker use it",
+   "text": "watch a worker use the route without a lecture",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S14_WORKER"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 6.0,
+    "options": []
+   },
+   "giver": "NPC031",
+   "turn_in": "NPC031",
+   "requires": [
+    "S14_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S14_3_done",
+     "S14_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S14",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The worker stand-in walks the route; the record completes when the player meets them at the end. Pem receives.",
+   "source": "side_quests.json#S14; opening_side_details.json#DETAIL_S14; side_conversations.json#DIA_S14; 32-Opening-Campaign-Continuity.md#S14"
+  },
+  {
+   "id": "S15_1",
+   "quest": "S15",
+   "stage": "S15_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Inspect the axe and route",
+   "text": "Inspect the damaged tool and witness route",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_AXE"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK04",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC207",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S15_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S15",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Workshop block chosen from the canon window \"Workshop visit\".",
+   "source": "side_quests.json#S15; opening_side_details.json#DETAIL_S15; side_conversations.json#DIA_S15; quest_interactables.json#OBJ_AXE; 32-Opening-Campaign-Continuity.md#S15"
+  },
+  {
+   "id": "S15_2_A",
+   "quest": "S15",
+   "stage": "S15_2",
+   "order": 2,
+   "completes_stage": false,
+   "title": "Hear Osk's reason",
+   "text": "establish why the orc carried it to repair",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC207"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK04",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC207",
+   "turn_in": "NPC207",
+   "requires": [
+    "S15_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S15_2_A_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Split: Osk (canon NPC) then the witness stand-in.",
+   "source": "side_quests.json#S15; opening_side_details.json#DETAIL_S15; side_conversations.json#DIA_S15; 32-Opening-Campaign-Continuity.md#S15"
+  },
+  {
+   "id": "S15_2_B",
+   "quest": "S15",
+   "stage": "S15_2",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Hear the witness",
+   "text": "establish why the orc carried it to repair",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S15_WITNESS"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK04",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC207",
+   "turn_in": null,
+   "requires": [
+    "S15_2_A_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S15_2_B_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Witness has no canon NPC row; a stand-in person.",
+   "source": "side_quests.json#S15; opening_side_details.json#DETAIL_S15; side_conversations.json#DIA_S15; 32-Opening-Campaign-Continuity.md#S15"
+  },
+  {
+   "id": "S15_3",
+   "quest": "S15",
+   "stage": "S15_3",
+   "order": 4,
+   "completes_stage": true,
+   "title": "Show the accuser the facts",
+   "text": "present the concrete account to the accuser",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S15_ACCUSER"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC207",
+   "turn_in": "NPC207",
+   "requires": [
+    "S15_2_B_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S15_3_done",
+     "S15_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S15",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The accuser is a stand-in person; Osk (giver) receives. No combat trial.",
+   "source": "side_quests.json#S15; opening_side_details.json#DETAIL_S15; side_conversations.json#DIA_S15; 32-Opening-Campaign-Continuity.md#S15"
+  },
+  {
+   "id": "S16_1",
+   "quest": "S16",
+   "stage": "S16_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Go with Osk to the job",
+   "text": "Accompany the traveler to the practical job",
+   "objective": {
+    "type": "escort",
+    "targets": [
+     "NPC207"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 12.0,
+    "options": []
+   },
+   "giver": "NPC207",
+   "turn_in": null,
+   "requires": [
+    "S15_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S16_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S16",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Job placed at the gathering green shelter (beam work); canon gives no site.",
+   "source": "side_quests.json#S16; opening_side_details.json#DETAIL_S16; side_conversations.json#DIA_S16; 32-Opening-Campaign-Continuity.md#S16"
+  },
+  {
+   "id": "S16_2",
+   "quest": "S16",
+   "stage": "S16_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Help finish the job",
+   "text": "help finish its ordinary purpose",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S16_BEAM"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC207",
+   "turn_in": null,
+   "requires": [
+    "S16_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S16_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "One practical interaction with the beam.",
+   "source": "side_quests.json#S16; opening_side_details.json#DETAIL_S16; side_conversations.json#DIA_S16; 32-Opening-Campaign-Continuity.md#S16"
+  },
+  {
+   "id": "S16_3_A",
+   "quest": "S16",
+   "stage": "S16_3",
+   "order": 3,
+   "completes_stage": false,
+   "title": "Bring the apology",
+   "text": "allow a voluntary apology without forcing forgiveness",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S15_ACCUSER"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC207",
+   "turn_in": null,
+   "requires": [
+    "S16_2_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S16_3_A_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The accuser stand-in offers the apology.",
+   "source": "side_quests.json#S16; opening_side_details.json#DETAIL_S16; side_conversations.json#DIA_S16; 32-Opening-Campaign-Continuity.md#S16"
+  },
+  {
+   "id": "S16_3_B",
+   "quest": "S16",
+   "stage": "S16_3",
+   "order": 4,
+   "completes_stage": true,
+   "title": "Let Osk answer the apology",
+   "text": "allow a voluntary apology without forcing forgiveness",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC207"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC207",
+   "turn_in": "NPC207",
+   "requires": [
+    "S16_3_A_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S16_3_B_done",
+     "S16_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S16",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Osk decides in dialogue (no forced forgiveness).",
+   "source": "side_quests.json#S16; opening_side_details.json#DETAIL_S16; side_conversations.json#DIA_S16; 32-Opening-Campaign-Continuity.md#S16"
+  },
+  {
+   "id": "S17_1",
+   "quest": "S17",
+   "stage": "S17_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Hear the commission",
+   "text": "Hear the traveling craftsperson's memorial commission",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC208"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC208",
+   "turn_in": "NPC208",
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S17_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S17",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Sirin has no canon home block; P01 used.",
+   "source": "side_quests.json#S17; opening_side_details.json#DETAIL_S17; side_conversations.json#DIA_S17; 32-Opening-Campaign-Continuity.md#S17"
+  },
+  {
+   "id": "S17_2",
+   "quest": "S17",
+   "stage": "S17_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Collect the material",
+   "text": "collect the supplied or personally gathered material",
+   "objective": {
+    "type": "collect",
+    "targets": [
+     "OBJ_S17_MEMORIAL_MATERIAL"
+    ],
+    "count": 1,
+    "site_id": "R01",
+    "radius_m": 20.0,
+    "options": []
+   },
+   "giver": "NPC208",
+   "turn_in": null,
+   "requires": [
+    "S17_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S17_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Material is a stand-in object at an R01 exploration marker; no encounter added (canon: bounded danger only where appropriate).",
+   "source": "side_quests.json#S17; opening_side_details.json#DETAIL_S17; side_conversations.json#DIA_S17; 32-Opening-Campaign-Continuity.md#S17"
+  },
+  {
+   "id": "S17_3",
+   "quest": "S17",
+   "stage": "S17_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Verify the recipient",
+   "text": "verify the intended recipient",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S18_RECIPIENT"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC208",
+   "turn_in": "NPC208",
+   "requires": [
+    "S17_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S17_3_done",
+     "S17_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S17",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The recipient family is a stand-in person; Sirin (giver) receives.",
+   "source": "side_quests.json#S17; opening_side_details.json#DETAIL_S17; side_conversations.json#DIA_S17; 32-Opening-Campaign-Continuity.md#S17"
+  },
+  {
+   "id": "S18_1",
+   "quest": "S18",
+   "stage": "S18_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Inspect the finished piece",
+   "text": "Inspect the finished piece",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_MEMORIAL"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC208",
+   "turn_in": null,
+   "requires": [
+    "S17_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S18_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S18",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "\"After time for the commissioned work\" cannot be expressed as a flag; left to pacing.",
+   "source": "side_quests.json#S18; opening_side_details.json#DETAIL_S18; side_conversations.json#DIA_S18; quest_interactables.json#OBJ_MEMORIAL; 32-Opening-Campaign-Continuity.md#S18"
+  },
+  {
+   "id": "S18_2",
+   "quest": "S18",
+   "stage": "S18_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Ask where it may stand",
+   "text": "ask where it may be displayed",
+   "objective": {
+    "type": "choose",
+    "targets": [
+     "OBJ_MEMORIAL",
+     "OBJ_S18_RECIPIENT"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": [
+     "private delivery",
+     "permitted public display"
+    ]
+   },
+   "giver": "NPC208",
+   "turn_in": null,
+   "requires": [
+    "S18_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S18_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The recipient chooses placement through the canon BR_MEMORIAL options.",
+   "source": "side_quests.json#S18; opening_side_details.json#DETAIL_S18; side_conversations.json#DIA_S18; quest_interactables.json#OBJ_MEMORIAL; quest_branches.json#BR_MEMORIAL; 32-Opening-Campaign-Continuity.md#S18"
+  },
+  {
+   "id": "S18_3",
+   "quest": "S18",
+   "stage": "S18_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Place it, grief kept private",
+   "text": "include the recipient's name and leave the grief private",
+   "objective": {
+    "type": "deliver",
+    "targets": [
+     "OBJ_MEMORIAL"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC208",
+   "turn_in": "NPC208",
+   "requires": [
+    "S18_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S18_3_done",
+     "S18_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S18",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Placement follows the chosen option; not at Nell's reunion.",
+   "source": "side_quests.json#S18; opening_side_details.json#DETAIL_S18; side_conversations.json#DIA_S18; quest_interactables.json#OBJ_MEMORIAL; 32-Opening-Campaign-Continuity.md#S18"
+  },
+  {
+   "id": "S19_1",
+   "quest": "S19",
+   "stage": "S19_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Inspect the parcel",
+   "text": "Inspect the courier's actual parcel",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_COURIER_PARCEL"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC210",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S19_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S19",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Tessa has no canon home block; P01 used.",
+   "source": "side_quests.json#S19; opening_side_details.json#DETAIL_S19; side_conversations.json#DIA_S19; quest_interactables.json#OBJ_COURIER_PARCEL; 32-Opening-Campaign-Continuity.md#S19"
+  },
+  {
+   "id": "S19_2",
+   "quest": "S19",
+   "stage": "S19_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Compare terms and expectation",
+   "text": "compare the recipient's expectation with written terms",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S19_RECIPIENT"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK09",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC210",
+   "turn_in": null,
+   "requires": [
+    "S19_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S19_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The distrustful recipient has no canon NPC row; a stand-in person.",
+   "source": "side_quests.json#S19; opening_side_details.json#DETAIL_S19; side_conversations.json#DIA_S19; 32-Opening-Campaign-Continuity.md#S19"
+  },
+  {
+   "id": "S19_3",
+   "quest": "S19",
+   "stage": "S19_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Trace the disrupted route",
+   "text": "trace the disrupted delivery route",
+   "objective": {
+    "type": "goto",
+    "targets": [
+     "MK_S19_DISRUPTED_ROUTE"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 30.0,
+    "options": []
+   },
+   "giver": "NPC210",
+   "turn_in": "NPC210",
+   "requires": [
+    "S19_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S19_3_done",
+     "S19_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S19",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Tracing is reaching a stand-in route marker; Tessa closes.",
+   "source": "side_quests.json#S19; opening_side_details.json#DETAIL_S19; side_conversations.json#DIA_S19; 32-Opening-Campaign-Continuity.md#S19"
+  },
+  {
+   "id": "S20_1_A",
+   "quest": "S20",
+   "stage": "S20_1",
+   "order": 1,
+   "completes_stage": false,
+   "title": "Agree terms with Tessa",
+   "text": "Agree a specific handover both accept",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC210"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC210",
+   "turn_in": "NPC210",
+   "requires": [
+    "S19_complete"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S20_1_A_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S20",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Split: Tessa (canon NPC) then the recipient stand-in.",
+   "source": "side_quests.json#S20; opening_side_details.json#DETAIL_S20; side_conversations.json#DIA_S20; 32-Opening-Campaign-Continuity.md#S20"
+  },
+  {
+   "id": "S20_1_B",
+   "quest": "S20",
+   "stage": "S20_1",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Agree terms with the recipient",
+   "text": "Agree a specific handover both accept",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S19_RECIPIENT"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK09",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC210",
+   "turn_in": null,
+   "requires": [
+    "S20_1_A_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S20_1_B_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The recipient is a stand-in person.",
+   "source": "side_quests.json#S20; opening_side_details.json#DETAIL_S20; side_conversations.json#DIA_S20; 32-Opening-Campaign-Continuity.md#S20"
+  },
+  {
+   "id": "S20_2",
+   "quest": "S20",
+   "stage": "S20_2",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Deliver the useful item",
+   "text": "deliver the useful item",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S19_RECIPIENT"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK09",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC210",
+   "turn_in": null,
+   "requires": [
+    "S20_1_B_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S20_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Handing over the parcel (OBJ_COURIER_PARCEL) to the recipient stand-in is one interaction.",
+   "source": "side_quests.json#S20; opening_side_details.json#DETAIL_S20; side_conversations.json#DIA_S20; 32-Opening-Campaign-Continuity.md#S20"
+  },
+  {
+   "id": "S20_3",
+   "quest": "S20",
+   "stage": "S20_3",
+   "order": 4,
+   "completes_stage": true,
+   "title": "See the promise kept",
+   "text": "show the courier keeping a modest promise",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC210"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC210",
+   "turn_in": "NPC210",
+   "requires": [
+    "S20_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S20_3_done",
+     "S20_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S20",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Closing talk with Tessa; no treaty.",
+   "source": "side_quests.json#S20; opening_side_details.json#DETAIL_S20; side_conversations.json#DIA_S20; 32-Opening-Campaign-Continuity.md#S20"
+  },
+  {
+   "id": "S21_1",
+   "quest": "S21",
+   "stage": "S21_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Follow the remembered path",
+   "text": "Follow an old traveler's remembered path",
+   "objective": {
+    "type": "goto",
+    "targets": [
+     "MK_S21_PATH_BEND"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 10.0,
+    "options": []
+   },
+   "giver": "NPC209",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S21_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S21",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The path is a stand-in marker near the ford.",
+   "source": "side_quests.json#S21; opening_side_details.json#DETAIL_S21; side_conversations.json#DIA_S21; 32-Opening-Campaign-Continuity.md#S21"
+  },
+  {
+   "id": "S21_2",
+   "quest": "S21",
+   "stage": "S21_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Compare object and record",
+   "text": "compare a household object with an ordinary record",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S21_HOUSEHOLD_OBJECT",
+     "OBJ_S21_TOWN_RECORD"
+    ],
+    "count": 2,
+    "site_id": "SET01_BLOCK02",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC209",
+   "turn_in": null,
+   "requires": [
+    "S21_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S21_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The record sits in the civic room block; both items are stand-ins.",
+   "source": "side_quests.json#S21; opening_side_details.json#DETAIL_S21; side_conversations.json#DIA_S21; 32-Opening-Campaign-Continuity.md#S21"
+  },
+  {
+   "id": "S21_3",
+   "quest": "S21",
+   "stage": "S21_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Name the friend's family",
+   "text": "identify the friend's family without a lore quiz",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC209"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC209",
+   "turn_in": "NPC209",
+   "requires": [
+    "S21_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S21_3_done",
+     "S21_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S21",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Told to Maelin in conversation; no lore quiz.",
+   "source": "side_quests.json#S21; opening_side_details.json#DETAIL_S21; side_conversations.json#DIA_S21; 32-Opening-Campaign-Continuity.md#S21"
+  },
+  {
+   "id": "S22_1",
+   "quest": "S22",
+   "stage": "S22_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Find the living relative",
+   "text": "Find the living relative after the road opens",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S22_DESCENDANT"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC209",
+   "turn_in": null,
+   "requires": [
+    "S21_complete",
+    "road_open"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S22_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S22",
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The descendant is a stand-in person who arrives at P01 once road_open is set.",
+   "source": "side_quests.json#S22; opening_side_details.json#DETAIL_S22; side_conversations.json#DIA_S22; 32-Opening-Campaign-Continuity.md#S22"
+  },
+  {
+   "id": "S22_2",
+   "quest": "S22",
+   "stage": "S22_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Hear their version of the song",
+   "text": "hear their version of the song",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_OLD_SONG"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC209",
+   "turn_in": null,
+   "requires": [
+    "S22_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S22_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Uses canon OBJ_OLD_SONG as the recorded song.",
+   "source": "side_quests.json#S22; opening_side_details.json#DETAIL_S22; side_conversations.json#DIA_S22; quest_interactables.json#OBJ_OLD_SONG; 32-Opening-Campaign-Continuity.md#S22"
+  },
+  {
+   "id": "S22_3",
+   "quest": "S22",
+   "stage": "S22_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Keep the connection, with consent",
+   "text": "preserve the relationship with consent",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC209"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC209",
+   "turn_in": "NPC209",
+   "requires": [
+    "S22_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S22_3_done",
+     "S22_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S22",
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Maelin and the descendant agree in one conversation; no archive pass.",
+   "source": "side_quests.json#S22; opening_side_details.json#DETAIL_S22; side_conversations.json#DIA_S22; 32-Opening-Campaign-Continuity.md#S22"
+  },
+  {
+   "id": "S23_1",
+   "quest": "S23",
+   "stage": "S23_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Hear Lenn and Mila",
+   "text": "Hear two rescued workers' different wishes",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC204",
+     "NPC205"
+    ],
+    "count": 2,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC007",
+   "turn_in": null,
+   "requires": [
+    "crew_rescued"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S23_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S23",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    38
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Lenn and Mila are named by canon detail; site P01 chosen because rescued workers return to town.",
+   "source": "side_quests.json#S23; opening_side_details.json#DETAIL_S23; side_conversations.json#DIA_S23; 32-Opening-Campaign-Continuity.md#S23"
+  },
+  {
+   "id": "S23_2",
+   "quest": "S23",
+   "stage": "S23_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Look at the work options",
+   "text": "inspect surface and station work options",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S23_WORK_OPTIONS"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK02",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC007",
+   "turn_in": null,
+   "requires": [
+    "S23_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S23_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    38
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Options are inspected as one record in the civic room (canon: discuss with the people arranging the recovery).",
+   "source": "side_quests.json#S23; opening_side_details.json#DETAIL_S23; side_conversations.json#DIA_S23; 32-Opening-Campaign-Continuity.md#S23"
+  },
+  {
+   "id": "S23_3",
+   "quest": "S23",
+   "stage": "S23_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Record their choices",
+   "text": "record the choices without another rescue",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC007"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC007",
+   "turn_in": "NPC007",
+   "requires": [
+    "S23_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S23_3_done",
+     "S23_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S23",
+   "encounter_ref": null,
+   "level_band": [
+    31,
+    38
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Recorded with Nell (giver); nobody is sent underground.",
+   "source": "side_quests.json#S23; opening_side_details.json#DETAIL_S23; side_conversations.json#DIA_S23; 32-Opening-Campaign-Continuity.md#S23"
+  },
+  {
+   "id": "S24_1_A",
+   "quest": "S24",
+   "stage": "S24_1",
+   "order": 1,
+   "completes_stage": false,
+   "title": "Pick who to help first",
+   "text": "Help prepare each chosen workspace",
+   "objective": {
+    "type": "choose",
+    "targets": [
+     "NPC204",
+     "NPC205"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": [
+     "help station keeper first",
+     "help surface mason first"
+    ]
+   },
+   "giver": "NPC205",
+   "turn_in": null,
+   "requires": [
+    "S23_complete",
+    "road_open"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S24_1_A_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S24",
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Canon BR_WORK options only change the first return conversation; both workspaces are still required.",
+   "source": "side_quests.json#S24; opening_side_details.json#DETAIL_S24; side_conversations.json#DIA_S24; quest_branches.json#BR_WORK; 32-Opening-Campaign-Continuity.md#S24"
+  },
+  {
+   "id": "S24_1_B",
+   "quest": "S24",
+   "stage": "S24_1",
+   "order": 2,
+   "completes_stage": false,
+   "title": "Prepare the station workspace",
+   "text": "Help prepare each chosen workspace",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S24_STATION_WORKSPACE"
+    ],
+    "count": 1,
+    "site_id": "SET02_BLOCK02",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC205",
+   "turn_in": null,
+   "requires": [
+    "S24_1_A_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S24_1_B_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Station work placed at the public waystation block (Lenn chose the station).",
+   "source": "side_quests.json#S24; opening_side_details.json#DETAIL_S24; side_conversations.json#DIA_S24; 32-Opening-Campaign-Continuity.md#S24"
+  },
+  {
+   "id": "S24_1_C",
+   "quest": "S24",
+   "stage": "S24_1",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Prepare the surface workspace",
+   "text": "Help prepare each chosen workspace",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S24_SURFACE_WORKSPACE"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC205",
+   "turn_in": null,
+   "requires": [
+    "S24_1_B_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S24_1_C_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Surface work placed in town; canon gives no block.",
+   "source": "side_quests.json#S24; opening_side_details.json#DETAIL_S24; side_conversations.json#DIA_S24; 32-Opening-Campaign-Continuity.md#S24"
+  },
+  {
+   "id": "S24_2",
+   "quest": "S24",
+   "stage": "S24_2",
+   "order": 4,
+   "completes_stage": true,
+   "title": "Deliver the supplies",
+   "text": "deliver supported supplies",
+   "objective": {
+    "type": "deliver",
+    "targets": [
+     "OBJ_S24_SUPPLIES"
+    ],
+    "count": 2,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC205",
+   "turn_in": null,
+   "requires": [
+    "S24_1_C_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S24_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Two deliveries (one per workplace) of a stand-in supplies object; turn-in is each worker at their workspace.",
+   "source": "side_quests.json#S24; opening_side_details.json#DETAIL_S24; side_conversations.json#DIA_S24; 32-Opening-Campaign-Continuity.md#S24"
+  },
+  {
+   "id": "S24_3",
+   "quest": "S24",
+   "stage": "S24_3",
+   "order": 5,
+   "completes_stage": true,
+   "title": "See both livelihoods continue",
+   "text": "return later to see both livelihoods continuing",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC204",
+     "NPC205"
+    ],
+    "count": 2,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC205",
+   "turn_in": "NPC205",
+   "requires": [
+    "S24_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S24_3_done",
+     "S24_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S24",
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Later visit is a talk with both; Mila (giver) closes.",
+   "source": "side_quests.json#S24; opening_side_details.json#DETAIL_S24; side_conversations.json#DIA_S24; 32-Opening-Campaign-Continuity.md#S24"
+  },
+  {
+   "id": "S25_1",
+   "quest": "S25",
+   "stage": "S25_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Notice the detour",
+   "text": "Notice a visible detour above mist",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC001"
+    ],
+    "count": 1,
+    "site_id": "SITE_OPEN_ROAD",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC001",
+   "turn_in": "NPC001",
+   "requires": [
+    "bartle_met"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S25_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S25",
+   "encounter_ref": null,
+   "level_band": [
+    1,
+    5
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Offered by Bartle on the road (data giver NPC001) so the canon offer line can play; conflicts with the window \"Before the first clash\" (OPEN-QUESTIONS).",
+   "source": "side_quests.json#S25; opening_side_details.json#DETAIL_S25; side_conversations.json#DIA_S25; 32-Opening-Campaign-Continuity.md#S25"
+  },
+  {
+   "id": "S25_2",
+   "quest": "S25",
+   "stage": "S25_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Climb to the old camp",
+   "text": "reach it using ordinary footing",
+   "objective": {
+    "type": "goto",
+    "targets": [
+     "MK_S25_MIST_RISE"
+    ],
+    "count": 1,
+    "site_id": "SITE_OPEN_ROAD",
+    "radius_m": 10.0,
+    "options": []
+   },
+   "giver": "NPC001",
+   "turn_in": null,
+   "requires": [
+    "S25_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S25_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    1,
+    5
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Ordinary footing only; the rise is a stand-in marker off the road.",
+   "source": "side_quests.json#S25; opening_side_details.json#DETAIL_S25; side_conversations.json#DIA_S25; 32-Opening-Campaign-Continuity.md#S25"
+  },
+  {
+   "id": "S25_3",
+   "quest": "S25",
+   "stage": "S25_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Inspect the camp, take the cache",
+   "text": "inspect the earlier camp and take a modest cache",
+   "objective": {
+    "type": "collect",
+    "targets": [
+     "OBJ_S25_OLD_CAMP_CACHE"
+    ],
+    "count": 1,
+    "site_id": "SITE_OPEN_ROAD",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC001",
+   "turn_in": null,
+   "requires": [
+    "S25_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S25_3_done",
+     "S25_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S25",
+   "encounter_ref": null,
+   "level_band": [
+    1,
+    5
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Completes on taking the cache; the view frames mist and forest, never the whole World Tree.",
+   "source": "side_quests.json#S25; opening_side_details.json#DETAIL_S25; side_conversations.json#DIA_S25; 32-Opening-Campaign-Continuity.md#S25"
+  },
+  {
+   "id": "S26_1",
+   "quest": "S26",
+   "stage": "S26_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Inspect the haunted cupboard",
+   "text": "Inspect the supposedly haunted cupboard",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S26_CUPBOARD"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK03",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC323",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S26_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S26",
+   "encounter_ref": null,
+   "level_band": [
+    5,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Inn block read from settlement_blocks names; cupboard is a stand-in object.",
+   "source": "side_quests.json#S26; opening_side_details.json#DETAIL_S26; side_conversations.json#DIA_S26; 32-Opening-Campaign-Continuity.md#S26"
+  },
+  {
+   "id": "S26_2",
+   "quest": "S26",
+   "stage": "S26_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Follow the small signs",
+   "text": "follow small physical signs",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "MK_S26_SIGN_1",
+     "MK_S26_SIGN_2",
+     "MK_S26_SIGN_3"
+    ],
+    "count": 3,
+    "site_id": "SET01_BLOCK03",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC323",
+   "turn_in": null,
+   "requires": [
+    "S26_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S26_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    5,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Three signs chosen; canon gives no count.",
+   "source": "side_quests.json#S26; opening_side_details.json#DETAIL_S26; side_conversations.json#DIA_S26; 32-Opening-Campaign-Continuity.md#S26"
+  },
+  {
+   "id": "S26_3",
+   "quest": "S26",
+   "stage": "S26_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Move the animal on, no fight",
+   "text": "relocate the clever animal without a fight",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S26_ANIMAL_ENTRANCE"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK03",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC323",
+   "turn_in": "NPC323",
+   "requires": [
+    "S26_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S26_3_done",
+     "S26_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S26",
+   "encounter_ref": null,
+   "level_band": [
+    5,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Relocation is one interaction; no pet award, no combat.",
+   "source": "side_quests.json#S26; opening_side_details.json#DETAIL_S26; side_conversations.json#DIA_S26; 32-Opening-Campaign-Continuity.md#S26"
+  },
+  {
+   "id": "S27_1",
+   "quest": "S27",
+   "stage": "S27_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Follow the old working marks",
+   "text": "Follow old working marks at Lantern Quarry",
+   "objective": {
+    "type": "goto",
+    "targets": [
+     "MK_S27_WORKING_MARKS"
+    ],
+    "count": 1,
+    "site_id": "D01",
+    "radius_m": 20.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S27_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S27",
+   "encounter_ref": null,
+   "level_band": [
+    14,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Marks lead to the D01 site (canon data says \"at Lantern Quarry\").",
+   "source": "side_quests.json#S27; opening_side_details.json#DETAIL_S27; side_conversations.json#DIA_S27; 32-Opening-Campaign-Continuity.md#S27"
+  },
+  {
+   "id": "S27_2",
+   "quest": "S27",
+   "stage": "S27_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Clear the dangerous workface",
+   "text": "clear a bounded dangerous workface",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "CR002"
+    ],
+    "count": 2,
+    "site_id": "D01",
+    "radius_m": 30.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": null,
+   "requires": [
+    "S27_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S27_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": "ENC_S27_WORKFACE",
+   "level_band": [
+    14,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Canon names no species for the workface; ENC_S27_WORKFACE uses two CR002.",
+   "source": "side_quests.json#S27; opening_side_details.json#DETAIL_S27; side_conversations.json#DIA_S27; 32-Opening-Campaign-Continuity.md#S27"
+  },
+  {
+   "id": "S27_3",
+   "quest": "S27",
+   "stage": "S27_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Recover the named token",
+   "text": "recover a named personal token beside its context",
+   "objective": {
+    "type": "collect",
+    "targets": [
+     "OBJ_MINER_TOKEN"
+    ],
+    "count": 1,
+    "site_id": "D01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": "NPC003",
+   "requires": [
+    "S27_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S27_3_done",
+     "quarry_marker_returned",
+     "S27_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S27",
+   "encounter_ref": null,
+   "level_band": [
+    14,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The token is canon OBJ_MINER_TOKEN; recovering it sets the shared canon flag so S78 needs no second token (opening_objects OP_OBJ08).",
+   "source": "side_quests.json#S27; opening_side_details.json#DETAIL_S27; side_conversations.json#DIA_S27; quest_interactables.json#OBJ_MINER_TOKEN; opening_objects.json#OP_OBJ08; 32-Opening-Campaign-Continuity.md#S27"
+  },
+  {
+   "id": "S28_1",
+   "quest": "S28",
+   "stage": "S28_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Follow the maintained light",
+   "text": "Follow the maintained light",
+   "objective": {
+    "type": "goto",
+    "targets": [
+     "MK_S28_LIGHT"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK06",
+    "radius_m": 8.0,
+    "options": []
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S28_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S28",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Light placed at the Nell family home because canon OBJ_LAMP names Eris (Nell's mother) as custodian.",
+   "source": "side_quests.json#S28; opening_side_details.json#DETAIL_S28; side_conversations.json#DIA_S28; 32-Opening-Campaign-Continuity.md#S28"
+  },
+  {
+   "id": "S28_2",
+   "quest": "S28",
+   "stage": "S28_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Meet the keeper",
+   "text": "meet its living keeper",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC203"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK06",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC203",
+   "requires": [
+    "S28_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S28_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Keeper is Eris per OBJ_LAMP custodian.",
+   "source": "side_quests.json#S28; opening_side_details.json#DETAIL_S28; side_conversations.json#DIA_S28; 32-Opening-Campaign-Continuity.md#S28"
+  },
+  {
+   "id": "S28_3",
+   "quest": "S28",
+   "stage": "S28_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Replace the lamp fitting",
+   "text": "help replace a practical lamp fitting without a supernatural twist",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_LAMP"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK06",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC004",
+   "requires": [
+    "S28_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S28_3_done",
+     "S28_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S28",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "One practical fitting; no supernatural twist. Elda (giver) receives the result.",
+   "source": "side_quests.json#S28; opening_side_details.json#DETAIL_S28; side_conversations.json#DIA_S28; quest_interactables.json#OBJ_LAMP; 32-Opening-Campaign-Continuity.md#S28"
+  },
+  {
+   "id": "S29_1",
+   "quest": "S29",
+   "stage": "S29_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Inspect the empty stand",
+   "text": "Inspect the empty trophy stand",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_TROPHY"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC002",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S29_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S29",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Contest placed on the gathering green.",
+   "source": "side_quests.json#S29; opening_side_details.json#DETAIL_S29; side_conversations.json#DIA_S29; quest_interactables.json#OBJ_TROPHY; 32-Opening-Campaign-Continuity.md#S29"
+  },
+  {
+   "id": "S29_2",
+   "quest": "S29",
+   "stage": "S29_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Trace the mix-up",
+   "text": "trace its modest mix-up",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S29_CONTESTANT_A",
+     "OBJ_S29_CONTESTANT_B"
+    ],
+    "count": 2,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC002",
+   "turn_in": null,
+   "requires": [
+    "S29_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S29_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Two competing accounts from stand-in contestants (no canon NPC rows).",
+   "source": "side_quests.json#S29; opening_side_details.json#DETAIL_S29; side_conversations.json#DIA_S29; 32-Opening-Campaign-Continuity.md#S29"
+  },
+  {
+   "id": "S29_3",
+   "quest": "S29",
+   "stage": "S29_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Return the prize",
+   "text": "return the prize and enter the optional contest",
+   "objective": {
+    "type": "deliver",
+    "targets": [
+     "OBJ_TROPHY"
+    ],
+    "count": 1,
+    "site_id": "SET01_BLOCK01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC002",
+   "turn_in": "NPC002",
+   "requires": [
+    "S29_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S29_3_done",
+     "S29_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S29",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Entering the contest stays optional and outside the quest.",
+   "source": "side_quests.json#S29; opening_side_details.json#DETAIL_S29; side_conversations.json#DIA_S29; quest_interactables.json#OBJ_TROPHY; 32-Opening-Campaign-Continuity.md#S29"
+  },
+  {
+   "id": "S30_1",
+   "quest": "S30",
+   "stage": "S30_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Walk with the worker",
+   "text": "Accompany a worker's first safe return along the reopened road",
+   "objective": {
+    "type": "escort",
+    "targets": [
+     "NPC204"
+    ],
+    "count": 1,
+    "site_id": "MK_S30_STOP",
+    "radius_m": 12.0,
+    "options": []
+   },
+   "giver": "NPC007",
+   "turn_in": null,
+   "requires": [
+    "road_open"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S30_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S30",
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Worker is Lenn (station work) by our choice; escort along the reopened road at the worker's pace.",
+   "source": "side_quests.json#S30; opening_side_details.json#DETAIL_S30; side_conversations.json#DIA_S30; 32-Opening-Campaign-Continuity.md#S30"
+  },
+  {
+   "id": "S30_2",
+   "quest": "S30",
+   "stage": "S30_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Let them choose the stop",
+   "text": "let them choose a stopping place",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC204"
+    ],
+    "count": 1,
+    "site_id": "MK_S30_STOP",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC007",
+   "turn_in": "NPC204",
+   "requires": [
+    "S30_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S30_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The worker chooses in dialogue; the player does not.",
+   "source": "side_quests.json#S30; opening_side_details.json#DETAIL_S30; side_conversations.json#DIA_S30; 32-Opening-Campaign-Continuity.md#S30"
+  },
+  {
+   "id": "S30_3",
+   "quest": "S30",
+   "stage": "S30_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Finish the trip safely",
+   "text": "finish without another ambush",
+   "objective": {
+    "type": "escort",
+    "targets": [
+     "NPC204"
+    ],
+    "count": 1,
+    "site_id": "SET02_BLOCK02",
+    "radius_m": 12.0,
+    "options": []
+   },
+   "giver": "NPC007",
+   "turn_in": "NPC007",
+   "requires": [
+    "S30_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S30_3_done",
+     "S30_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S30",
+   "encounter_ref": null,
+   "level_band": [
+    38,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "No ambush may spawn on this escort (canon); ends at the public waystation, Nell closes.",
+   "source": "side_quests.json#S30; opening_side_details.json#DETAIL_S30; side_conversations.json#DIA_S30; 32-Opening-Campaign-Continuity.md#S30"
+  },
+  {
+   "id": "S76_1",
+   "quest": "S76",
+   "stage": "S76_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Follow the herder's tracks",
+   "text": "Follow the herder's tracks",
+   "objective": {
+    "type": "goto",
+    "targets": [
+     "MK_S76_TRACKS"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 15.0,
+    "options": []
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S76_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S76",
+   "encounter_ref": null,
+   "level_band": [
+    8,
+    12
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Track route is a stand-in marker near the ford; canon gives no site.",
+   "source": "side_quests.json#S76; opening_side_details.json#DETAIL_S76; side_conversations.json#DIA_S76; 32-Opening-Campaign-Continuity.md#S76"
+  },
+  {
+   "id": "S76_2",
+   "quest": "S76",
+   "stage": "S76_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Clear the dangerous pack",
+   "text": "defeat the dangerous pack off the supply path",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "CR001"
+    ],
+    "count": 3,
+    "site_id": "P01",
+    "radius_m": 30.0,
+    "options": []
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "S76_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S76_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": "ENC_S76_PASTURE_PACK",
+   "level_band": [
+    8,
+    12
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Canon names no species; ENC_S76_PASTURE_PACK uses three level-10 CR001 Ruvashi.",
+   "source": "side_quests.json#S76; opening_side_details.json#DETAIL_S76; side_conversations.json#DIA_S76; 32-Opening-Campaign-Continuity.md#S76"
+  },
+  {
+   "id": "S76_3_A",
+   "quest": "S76",
+   "stage": "S76_3",
+   "order": 3,
+   "completes_stage": false,
+   "title": "Recover the marked sack",
+   "text": "recover the marked sack and see the path used",
+   "objective": {
+    "type": "collect",
+    "targets": [
+     "OBJ_S76_MARKED_SACK"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "S76_2_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S76_3_A_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    8,
+    12
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The sack waits in the den after the pack is cleared; stand-in object.",
+   "source": "side_quests.json#S76; opening_side_details.json#DETAIL_S76; side_conversations.json#DIA_S76; 32-Opening-Campaign-Continuity.md#S76"
+  },
+  {
+   "id": "S76_3_B",
+   "quest": "S76",
+   "stage": "S76_3",
+   "order": 4,
+   "completes_stage": false,
+   "title": "Return the marked sack",
+   "text": "recover the marked sack and see the path used",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S76_HERDER"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC004",
+   "turn_in": null,
+   "requires": [
+    "S76_3_A_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S76_3_B_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": null,
+   "level_band": [
+    8,
+    12
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "The sack (OBJ_S76_MARKED_SACK, collected at the den) goes back to the herder stand-in.",
+   "source": "side_quests.json#S76; opening_side_details.json#DETAIL_S76; side_conversations.json#DIA_S76; 32-Opening-Campaign-Continuity.md#S76"
+  },
+  {
+   "id": "S76_3_C",
+   "quest": "S76",
+   "stage": "S76_3",
+   "order": 5,
+   "completes_stage": true,
+   "title": "Report the path in use",
+   "text": "recover the marked sack and see the path used",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC004"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC004",
+   "turn_in": "NPC004",
+   "requires": [
+    "S76_3_B_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S76_3_C_done",
+     "S76_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S76",
+   "encounter_ref": null,
+   "level_band": [
+    8,
+    12
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Split so the giver (Elda) hears the result and the canon completion line plays.",
+   "source": "side_quests.json#S76; opening_side_details.json#DETAIL_S76; side_conversations.json#DIA_S76; 32-Opening-Campaign-Continuity.md#S76"
+  },
+  {
+   "id": "S77_1",
+   "quest": "S77",
+   "stage": "S77_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Find the abandoned cart",
+   "text": "Find the abandoned delivery cart",
+   "objective": {
+    "type": "interact",
+    "targets": [
+     "OBJ_S77_ABANDONED_CART"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 3.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S77_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S77",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Cart is a stand-in object near the ford; canon gives no site.",
+   "source": "side_quests.json#S77; opening_side_details.json#DETAIL_S77; side_conversations.json#DIA_S77; 32-Opening-Campaign-Continuity.md#S77"
+  },
+  {
+   "id": "S77_2",
+   "quest": "S77",
+   "stage": "S77_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Fight the theft camp",
+   "text": "fight the specific theft camp",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "HUM_CARGO_THIEF"
+    ],
+    "count": 3,
+    "site_id": "P01",
+    "radius_m": 30.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": null,
+   "requires": [
+    "S77_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S77_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": "ENC_S77_THEFT_CAMP",
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Canon has no humanoid stat row; three stand-in thieves (surrender counts).",
+   "source": "side_quests.json#S77; opening_side_details.json#DETAIL_S77; side_conversations.json#DIA_S77; 32-Opening-Campaign-Continuity.md#S77"
+  },
+  {
+   "id": "S77_3",
+   "quest": "S77",
+   "stage": "S77_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Return the load and route record",
+   "text": "return the identifiable load and quarry route record",
+   "objective": {
+    "type": "deliver",
+    "targets": [
+     "OP_OBJ06",
+     "OP_OBJ07"
+    ],
+    "count": 2,
+    "site_id": "SET01_BLOCK04",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": "NPC003",
+   "requires": [
+    "S77_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S77_3_done",
+     "forge_load_returned",
+     "quarry_route_known",
+     "S77_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S77",
+   "encounter_ref": null,
+   "level_band": [
+    10,
+    17
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Uses canon opening objects OP_OBJ06/OP_OBJ07 and their state keys; evidence found at the quarry first is accepted (OPN10).",
+   "source": "side_quests.json#S77; opening_side_details.json#DETAIL_S77; side_conversations.json#DIA_S77; opening_scenes.json#OPN10; opening_objects.json#OP_OBJ06; opening_objects.json#OP_OBJ07; 32-Opening-Campaign-Continuity.md#S77"
+  },
+  {
+   "id": "S78_1",
+   "quest": "S78",
+   "stage": "S78_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Enter Lantern Quarry",
+   "text": "Enter Lantern Quarry",
+   "objective": {
+    "type": "goto",
+    "targets": [],
+    "count": 1,
+    "site_id": "D01",
+    "radius_m": 20.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": null,
+   "requires": [
+    "first_inn_rest"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S78_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S78",
+   "encounter_ref": null,
+   "level_band": [
+    14,
+    20
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Entering is reaching the D01 site entrance.",
+   "source": "side_quests.json#S78; opening_side_details.json#DETAIL_S78; side_conversations.json#DIA_S78; 32-Opening-Campaign-Continuity.md#S78"
+  },
+  {
+   "id": "S78_2",
+   "quest": "S78",
+   "stage": "S78_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Overcome the occupants and Khorvask",
+   "text": "overcome its dangerous occupants and Mauler",
+   "objective": {
+    "type": "dungeon",
+    "targets": [
+     "D01_ROOM01",
+     "D01_ROOM02",
+     "D01_ROOM03"
+    ],
+    "count": 3,
+    "site_id": "D01",
+    "radius_m": 40.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": null,
+   "requires": [
+    "S78_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S78_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": "D01",
+   "level_band": [
+    14,
+    20
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Canon text says \"Mauler\" (former label of CR003 Khorvask); rooms 1-3 incl. the Dust Court boss.",
+   "source": "side_quests.json#S78; opening_side_details.json#DETAIL_S78; side_conversations.json#DIA_S78; 32-Opening-Campaign-Continuity.md#S78"
+  },
+  {
+   "id": "S78_3",
+   "quest": "S78",
+   "stage": "S78_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Return crate and marker, give the assessment",
+   "text": "return a work crate and personal marker with an honest reuse assessment",
+   "objective": {
+    "type": "deliver",
+    "targets": [
+     "OP_OBJ09",
+     "OP_OBJ08"
+    ],
+    "count": 2,
+    "site_id": "D01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": "NPC003",
+   "requires": [
+    "S78_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S78_3_done",
+     "quarry_crate_returned",
+     "quarry_marker_returned",
+     "quarry_assessed",
+     "S78_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S78",
+   "encounter_ref": null,
+   "level_band": [
+    14,
+    20
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Canon objects OP_OBJ09/OP_OBJ08; a marker already returned by S27 satisfies its half. OPN11's former worker has no NPC row, so Ketta receives.",
+   "source": "side_quests.json#S78; opening_side_details.json#DETAIL_S78; side_conversations.json#DIA_S78; opening_scenes.json#OPN11; opening_objects.json#OP_OBJ08; opening_objects.json#OP_OBJ09; dungeon_rooms.json#D01_ROOM01; dungeon_rooms.json#D01_ROOM02; dungeon_rooms.json#D01_ROOM03; 32-Opening-Campaign-Continuity.md#S78"
+  },
+  {
+   "id": "S79_1",
+   "quest": "S79",
+   "stage": "S79_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Observe the territory from safety",
+   "text": "Observe the heavy animal's territory from safety",
+   "objective": {
+    "type": "goto",
+    "targets": [
+     "MK_S79_OBSERVATION"
+    ],
+    "count": 1,
+    "site_id": "W01",
+    "radius_m": 60.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": null,
+   "requires": [
+    "crew_inquiry_accepted"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S79_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S79",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Observation point is a stand-in marker 60 m around W01; it must stay outside the 20 m-beyond-territory leash.",
+   "source": "side_quests.json#S79; opening_side_details.json#DETAIL_S79; side_conversations.json#DIA_S79; 32-Opening-Campaign-Continuity.md#S79"
+  },
+  {
+   "id": "S79_2",
+   "quest": "S79",
+   "stage": "S79_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Take the Tervuun hunt when ready",
+   "text": "choose when ready to take the Tervuun hunt",
+   "objective": {
+    "type": "kill",
+    "targets": [
+     "CR021"
+    ],
+    "count": 1,
+    "site_id": "W01",
+    "radius_m": 30.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": null,
+   "requires": [
+    "S79_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S79_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": "W01",
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Canon W01 wilderness boss (CR021 Tervuun); the hunt never gates Nell's rescue.",
+   "source": "side_quests.json#S79; opening_side_details.json#DETAIL_S79; side_conversations.json#DIA_S79; 32-Opening-Campaign-Continuity.md#S79"
+  },
+  {
+   "id": "S79_3",
+   "quest": "S79",
+   "stage": "S79_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Report the threat removed",
+   "text": "report that individual threat removed",
+   "objective": {
+    "type": "talk",
+    "targets": [
+     "NPC003"
+    ],
+    "count": 1,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC003",
+   "turn_in": "NPC003",
+   "requires": [
+    "S79_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S79_3_done",
+     "S79_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S79",
+   "encounter_ref": null,
+   "level_band": [
+    17,
+    24
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Report to Ketta; P01 used until NPC placement exists.",
+   "source": "side_quests.json#S79; opening_side_details.json#DETAIL_S79; side_conversations.json#DIA_S79; 32-Opening-Campaign-Continuity.md#S79"
+  },
+  {
+   "id": "S80_1",
+   "quest": "S80",
+   "stage": "S80_1",
+   "order": 1,
+   "completes_stage": true,
+   "title": "Trace the cargo to the cistern",
+   "text": "Trace identified lawful cargo to the Underford Cistern",
+   "objective": {
+    "type": "goto",
+    "targets": [],
+    "count": 1,
+    "site_id": "D03",
+    "radius_m": 20.0,
+    "options": []
+   },
+   "giver": "NPC001",
+   "turn_in": null,
+   "requires": [
+    "crew_rescued"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S80_1_done"
+    ]
+   },
+   "dialogue_ref": "DIA_S80",
+   "encounter_ref": null,
+   "level_band": [
+    32,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Tracing ends at the D03 Underford Cistern entrance; the dockworker who recognised the cargo has no NPC row.",
+   "source": "side_quests.json#S80; opening_side_details.json#DETAIL_S80; side_conversations.json#DIA_S80; 32-Opening-Campaign-Continuity.md#S80"
+  },
+  {
+   "id": "S80_2",
+   "quest": "S80",
+   "stage": "S80_2",
+   "order": 2,
+   "completes_stage": true,
+   "title": "Confront the smugglers",
+   "text": "confront the smugglers",
+   "objective": {
+    "type": "dungeon",
+    "targets": [
+     "D03_ROOM01",
+     "D03_ROOM02",
+     "D03_ROOM03"
+    ],
+    "count": 3,
+    "site_id": "D03",
+    "radius_m": 40.0,
+    "options": []
+   },
+   "giver": "NPC001",
+   "turn_in": null,
+   "requires": [
+    "S80_1_done"
+   ],
+   "grants": {
+    "class_xp": 0,
+    "copper": 0,
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S80_2_done"
+    ]
+   },
+   "dialogue_ref": null,
+   "encounter_ref": "D03",
+   "level_band": [
+    32,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Rooms 1-3 incl. the lieutenant (ENEMY_SMUGGLER_LIEUTENANT, surrender counts).",
+   "source": "side_quests.json#S80; opening_side_details.json#DETAIL_S80; side_conversations.json#DIA_S80; 32-Opening-Campaign-Continuity.md#S80"
+  },
+  {
+   "id": "S80_3",
+   "quest": "S80",
+   "stage": "S80_3",
+   "order": 3,
+   "completes_stage": true,
+   "title": "Return goods with proof of ownership",
+   "text": "return goods with evidence of ownership",
+   "objective": {
+    "type": "deliver",
+    "targets": [
+     "OBJ_S80_LAWFUL_CARGO",
+     "OBJ_S80_OWNERSHIP_EVIDENCE"
+    ],
+    "count": 2,
+    "site_id": "P01",
+    "radius_m": 4.0,
+    "options": []
+   },
+   "giver": "NPC001",
+   "turn_in": "NPC001",
+   "requires": [
+    "S80_2_done"
+   ],
+   "grants": {
+    "class_xp": "formula:side_class_xp",
+    "copper": "formula:side_copper",
+    "items": [],
+    "skill_xp": [],
+    "flags": [
+     "S80_3_done",
+     "S80_complete"
+    ]
+   },
+   "dialogue_ref": "DIA_S80",
+   "encounter_ref": null,
+   "level_band": [
+    32,
+    40
+   ],
+   "urgency": "Safe pause outside the current main rescue/battle",
+   "provisional": true,
+   "provisional_notes": "Cargo and evidence are stand-in objects; Bartle (giver) receives.",
+   "source": "side_quests.json#S80; opening_side_details.json#DETAIL_S80; side_conversations.json#DIA_S80; dungeon_rooms.json#D03_ROOM01; dungeon_rooms.json#D03_ROOM02; dungeon_rooms.json#D03_ROOM03; 32-Opening-Campaign-Continuity.md#S80"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "id": "SITE_OPEN_HOME",
+    "name": "Family homestead",
+    "map_anchor": "R01",
+    "source_xyz": {
+      "x": -1496,
+      "y": -14.33,
+      "z": 904
+    },
+    "candidate_local_offset_metres": [
+      0,
+      0,
+      0
+    ],
+    "root_transform_verified": false,
+    "purpose": "Occupied woodland home, family kitchen, pack, keepsake shelf, gate and usable family bench.",
+    "placement_rule": "Blockout candidate relative to the existing anchor. Survey terrain height, water, path and camera clearance before committing the root transform; preserve installed tree/island geometry.",
+    "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival."
+  },
+  {
+    "id": "SITE_OPEN_TRAIL",
+    "name": "Covered woodland path",
+    "map_anchor": "R01",
+    "source_xyz": {
+      "x": -1496,
+      "y": -14.33,
+      "z": 904
+    },
+    "candidate_local_offset_metres": [
+      55,
+      0,
+      45
+    ],
+    "root_transform_verified": false,
+    "purpose": "Dense overhead and hanging foliage; water and shelter observations lead naturally toward camp.",
+    "placement_rule": "Blockout candidate relative to the existing anchor. Survey terrain height, water, path and camera clearance before committing the root transform; preserve installed tree/island geometry.",
+    "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival."
+  },
+  {
+    "id": "SITE_OPEN_CAMP",
+    "name": "First camp",
+    "map_anchor": "R01",
+    "source_xyz": {
+      "x": -1496,
+      "y": -14.33,
+      "z": 904
+    },
+    "candidate_local_offset_metres": [
+      120,
+      0,
+      100
+    ],
+    "root_transform_verified": false,
+    "purpose": "A modest dry clearing, usable water, supplied-food alternative and a stable escape shelter within sixteen metres.",
+    "placement_rule": "Blockout candidate relative to the existing anchor. Survey terrain height, water, path and camera clearance before committing the root transform; preserve installed tree/island geometry.",
+    "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival."
+  },
+  {
+    "id": "SITE_OPEN_ROAD",
+    "name": "Bartle wagon bend",
+    "map_anchor": "R01",
+    "source_xyz": {
+      "x": -1496,
+      "y": -14.33,
+      "z": 904
+    },
+    "candidate_local_offset_metres": [
+      260,
+      0,
+      210
+    ],
+    "root_transform_verified": false,
+    "purpose": "A sheltered wagon bay, a 30 by 24 metre fight pocket, three reachable cargo props and an open bypass.",
+    "placement_rule": "Blockout candidate relative to the existing anchor. Survey terrain height, water, path and camera clearance before committing the root transform; preserve installed tree/island geometry.",
+    "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival."
+  },
+  {
+    "id": "SITE_OPEN_ESCORT",
+    "name": "Road between wagon and town",
+    "map_anchor": "R01",
+    "source_xyz": {
+      "x": -1496,
+      "y": -14.33,
+      "z": 904
+    },
+    "candidate_local_offset_metres": [
+      355,
+      0,
+      285
+    ],
+    "root_transform_verified": false,
+    "purpose": "Two short player-led wagon stretches with visible resting bays; fit to terrain rather than force a straight road.",
+    "placement_rule": "Blockout candidate relative to the existing anchor. Survey terrain height, water, path and camera clearance before committing the root transform; preserve installed tree/island geometry.",
+    "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival."
+  },
+  {
+    "id": "SITE_OPEN_TOWN",
+    "name": "Old Crown Ford trading yard",
+    "map_anchor": "P01",
+    "source_xyz": {
+      "x": -1040,
+      "y": -39.2,
+      "z": 1260
+    },
+    "candidate_local_offset_metres": [
+      0,
+      0,
+      0
+    ],
+    "root_transform_verified": false,
+    "purpose": "Local giant trees frame arrival; maintained workshops, market sound and Ketta at the damaged wagon.",
+    "placement_rule": "Blockout candidate relative to the existing anchor. Survey terrain height, water, path and camera clearance before committing the root transform; preserve installed tree/island geometry.",
+    "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival."
+  },
+  {
+    "id": "SITE_OPEN_INN",
+    "name": "Dena inn and bed",
+    "map_anchor": "P01",
+    "source_xyz": {
+      "x": -1040,
+      "y": -39.2,
+      "z": 1260
+    },
+    "candidate_local_offset_metres": [
+      55,
+      -1.0,
+      55
+    ],
+    "root_transform_verified": false,
+    "purpose": "Meal and toast downstairs, reachable quiet bed upstairs, ordinary safe morning state.",
+    "placement_rule": "Blockout candidate relative to the existing anchor. Survey terrain height, water, path and camera clearance before committing the root transform; preserve installed tree/island geometry.",
+    "world_tree_visibility": "Conceal the World Tree and late capital skyline. The first broad reveal remains the later approved woodland exit, not this first arrival."
+  }
+]

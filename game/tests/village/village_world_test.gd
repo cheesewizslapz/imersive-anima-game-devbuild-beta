@@ -58,7 +58,7 @@ func _run() -> void:
 				await get_tree().process_frame
 			get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path("res://tests/village/world_%s_%d.png" % [vn.name, i]))
 	var f := FileAccess.open("res://tests/village/village_world_result.txt", FileAccess.WRITE)
-	for l in out:
+	for l: Variant in out:
 		f.store_line(l)
 	f.close()
 	print("VWORLD DONE")

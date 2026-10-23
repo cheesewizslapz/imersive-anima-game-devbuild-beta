@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-155416",
+ "tier": "smoke",
+ "jobs": [
+  "watchdog_real"
+ ],
+ "passed": 1,
+ "total": 1,
+ "results": [
+  {
+   "name": "watchdog_real",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 121.6,
+   "tail": [
+    "WATCHREAL PASS  the D13 door is shown in the adventure  ",
+    "WATCHREAL PASS  the D13 door is the E focus beside it  (-1400.0, -39.4008, 1390.0)",
+    "WATCHREAL PASS  E at the D13 door enters the instance and the grave service follows it  inside true, grave instance D13",
+    "WATCHREAL PASS  leaving D13 puts the player outside its door and leaves the grave instance  5.0 m from the door",
+    "WATCHREAL PASS  no script errors or warnings from scripts/campaign, scripts/homestead or this test  ",
+    "WATCHREAL RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-155416\\watchdog_real.log"
+  }
+ ],
+ "known_errors": {}
+}

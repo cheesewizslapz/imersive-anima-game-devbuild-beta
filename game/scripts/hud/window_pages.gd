@@ -3,14 +3,36 @@ extends RefCounted
 ## data/hud/windows.json from its "page" id. Real pages read the game's own systems (CharacterRoster, Inventory,
 ## AdventureSkills, Economy, UiState, the void glass dungeon's data) and act through them; "layout" pages draw the
 ## planned layout with a clear "not built yet" banner. Everything is styled by the HUD Theme (no colours here).
+## build-1-40 B9 (PROVISIONAL): while an adventure is entered, the Professions window (K) shows the 17 general skills and
+## the profession tool slots (_professions), its second tab the class track, its Crafting tab the stations; the
+## Currency tab, the Record and the Bags window show the adventure's copper ("1 gold 20 silver").
+## build-1-40 C3 (PROVISIONAL): the vendor and trainer window's pages (scripts/hud/widgets/vendor_panel.gd owns the
+## state and the actions): "vendor_buy" (stock, then the canon confirmation detail: unit and total price, quantity from
+## one, owned amount, use requirement, classes and a comparison with the worn piece), "vendor_sell", "vendor_buyback"
+## and "trainer" (class switch with its fee, or the class's tree techniques to learn). Entries and their buttons take
+## keyboard and controller focus (named Row_<id>, BuyButton, SellButton, BuybackButton, LearnButton, SwitchButton,
+## QtyMinus, QtyPlus, QtyMax) so tests and the pad reach the same controls the mouse does.
 
 const Gear := preload("res://scripts/character/gear.gd")
 const SKILLS_FILE := "res://data/skills/adventure_skills.json"
 const DUNGEON_FILE := "res://data/dungeons/void_glass_dungeon.json"
 const WINDOWS_FILE := "res://data/hud/windows.json"
+const ProfessionActions := preload("res://scripts/campaign/profession_actions.gd")   ## build-1-40 B9
+const CraftingStation := preload("res://scripts/campaign/crafting_station.gd")       ## build-1-40 B9
 
 
 static func build(tab: Dictionary, w: Control) -> Control:
+	var page_id := str(tab.get("page", "layout"))
+	if (page_id.begins_with("vendor_") or page_id == "trainer") and w.has_method("press_buy"):   # build-1-40 C3
+		return _trade_page(w, page_id)
+	if _campaign_on(w):   # build-1-40 B9: the adventure's own pages
+		match str(tab.get("page", "layout")):
+			"skills":
+				return _professions(w) if str(tab.get("group", "")) != "combat" else _class_page(w)
+			"currency":
+				return _copper(w)
+		if str(tab.get("layout", "")) == "crafting":
+			return _crafting(w)
 	match str(tab.get("page", "layout")):
 		"gear": return _gear(w)
 		"record": return _record(w)
@@ -231,6 +253,8 @@ static func _record(w: Control) -> Control:
 		rows.append(["Abilities unlocked", "%d of %d" % [unlocked, all.size()]])
 	if eco:
 		rows.append([str(eco.call("currency_name")).capitalize(), str(eco.call("format_amount", int(eco.call("balance"))))])
+		if _campaign_on(w):
+			rows.append(["Copper", _copper_text(w)])
 	if inv:
 		rows.append(["Bag cards", str((inv.call("bag") as Array).size())])
 	for r: Array in rows:
@@ -600,6 +624,11 @@ static func _bag(w: Control, cat: String) -> Control:
 	var hl := _label("%d cards" % shown, "HudName")
 	hl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(hl)
+	if _campaign_on(w):
+		_watch_campaign(w)
+		var purse := _label(_copper_text(w), "HudNumber")
+		purse.name = "Copper"
+		head.add_child(purse)
 	head.add_child(_button("Sort", func() -> void: inv.call("sort_bag")))
 	col.add_child(head)
 	if shown == 0:
@@ -693,3 +722,548 @@ static func _ghost(box: VBoxContainer, kind: String) -> void:
 					r.add_child(sl)
 				r.add_child(_bar(0.0, 1.0))
 				box.add_child(r)
+
+
+# --- the adventure: Professions, copper, crafting (build-1-40 B9, PROVISIONAL) ------------------------------------------
+
+static func _campaign_on(w: Control) -> bool:
+	var camp := _n(w, "/root/Campaign")
+	return camp != null and bool(camp.call("is_active"))
+
+
+## Rebuild the open window when the campaign state or the copper changes (once per window).
+static func _watch_campaign(w: Control) -> void:
+	if w.has_meta(&"b9_watch") or not w.has_method("refresh"):
+		return
+	w.set_meta(&"b9_watch", true)
+	var camp := _n(w, "/root/Campaign")
+	if camp and camp.has_signal("state_changed"):
+		camp.connect("state_changed", Callable(w, "refresh").unbind(1))
+	var eco := _n(w, "/root/Economy")
+	if eco and eco.has_signal("copper_changed"):
+		eco.connect("copper_changed", Callable(w, "refresh").unbind(2))
+
+
+static func _copper_text(w: Control) -> String:
+	var eco := _n(w, "/root/Economy")
+	return str(eco.call("format_copper", int(eco.call("copper")))) if eco else "0 copper"
+
+
+## The adventure's purse: copper in gold/silver/copper and the latest copper receipts.
+static func _copper(w: Control) -> Control:
+	var eco := _n(w, "/root/Economy")
+	if eco == null:
+		return _missing("The economy")
+	_watch_campaign(w)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	var top := _section("", false)
+	(top[1] as VBoxContainer).add_child(_label("Copper (100 copper = 1 silver, 100 silver = 1 gold)", "HudDim"))
+	var big := _label(_copper_text(w), "HudCombat")
+	big.name = "CopperTotal"
+	(top[1] as VBoxContainer).add_child(big)
+	col.add_child(top[0])
+	var hist := _section("Recent copper")
+	var rec: Dictionary = eco.call("record")
+	var cr: Dictionary = rec.get("copper_receipts", {}) if rec.get("copper_receipts") is Dictionary else {}
+	var keys: Array = cr.keys()
+	keys.reverse()
+	if keys.is_empty():
+		(hist[1] as VBoxContainer).add_child(_label("Nothing earned or spent yet.", "HudDim"))
+	for k: Variant in keys.slice(0, 14):
+		var d := int(cr[k])
+		(hist[1] as VBoxContainer).add_child(_label("%s%d   %s" % ["+" if d >= 0 else "", d, str(k)], "HudSmall"))
+	col.add_child(hist[0])
+	return col
+
+
+## The Professions window (K) during an adventure: the 17 general skills (1-100) with what trains each, and the
+## profession tool slots (one owned tool per family, equipped through ProfessionActions.equip_tool, a Campaign command).
+static func _professions(w: Control) -> Control:
+	var camp := _n(w, "/root/Campaign")
+	if camp == null:
+		return _missing("The adventure")
+	_watch_campaign(w)
+	var svc: Node = ProfessionActions.service()
+	var col := VBoxContainer.new()
+	col.name = "Professions"
+	col.add_theme_constant_override("separation", 8)
+	var purse := _label("Purse: " + _copper_text(w), "HudDim")
+	purse.name = "Copper"
+	col.add_child(purse)
+	var ts := _section("Profession tools", false)
+	(ts[1] as VBoxContainer).add_child(_label("Each resource uses the tool equipped for its family. Combat weapons and ability slots stay unchanged.", "HudDim", true))
+	var grid := GridContainer.new()
+	grid.name = "ToolSlots"
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 12)
+	for f: Variant in svc.get("families"):
+		var fam := str(f)
+		grid.add_child(_label(fam.capitalize(), "HudBody"))
+		var ob := OptionButton.new()
+		ob.name = "Tool_" + fam
+		ob.focus_mode = Control.FOCUS_NONE
+		ob.add_item("[Empty]")
+		ob.set_item_metadata(0, "")
+		var cur := str(svc.call("equipped_tool", fam))
+		var owned: Array[String] = svc.call("owned_tools", fam)
+		for id: String in owned:
+			var rec: Dictionary = (_n(w, "/root/Inventory").call("item", id) as Dictionary) if _n(w, "/root/Inventory") else {}
+			ob.add_item("%s (band %d)" % [str(rec.get("name", id)), int(rec.get("material_band", 1))])
+			ob.set_item_metadata(ob.item_count - 1, id)
+			if id == cur:
+				ob.select(ob.item_count - 1)
+		if cur == "":
+			ob.select(0)
+		ob.disabled = owned.is_empty()
+		ob.tooltip_text = "None owned yet" if owned.is_empty() else "Owned tools of this family"
+		var pick := func(i: int) -> void:
+			var r: Dictionary = svc.call("equip_tool", fam, str(ob.get_item_metadata(i)))
+			if not bool(r.get("ok", false)):
+				ob.select(0 if str(svc.call("equipped_tool", fam)) == "" else ob.selected)
+		ob.item_selected.connect(pick)
+		grid.add_child(ob)
+	(ts[1] as VBoxContainer).add_child(grid)
+	col.add_child(ts[0])
+	var ss := _section("General skills (1-100)", false)
+	(ss[0] as Control).name = "Skills"
+	for sid: String in camp.call("general_skill_ids"):
+		var g: Dictionary = camp.call("general_skill", sid)
+		var row := VBoxContainer.new()
+		row.name = "Skill_" + sid
+		var head := HBoxContainer.new()
+		var nm := _label(str(svc.call("skill_name", sid)), "HudName")
+		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(nm)
+		head.add_child(_label("Level %d / %d" % [int(g.get("level", 1)), int(g.get("cap", 100))], "HudNumber"))
+		row.add_child(head)
+		var nxt := int(g.get("to_next", 0))
+		var cur := int(g.get("xp", 0)) - _level_floor(camp, int(g.get("level", 1)))
+		row.add_child(_bar(float(cur), float(cur + nxt)) if nxt > 0 else _bar(1.0, 1.0))
+		row.add_child(_label("%d XP · %s" % [int(g.get("xp", 0)), ("%d to next level" % nxt) if nxt > 0 else "capped"], "HudDim"))
+		row.add_child(_label(str(svc.call("skill_action", sid)), "HudSmall", true))
+		(ss[1] as VBoxContainer).add_child(row)
+	col.add_child(ss[0])
+	return _scroll(col)
+
+
+## Cumulative XP at the start of `level` (from Campaign's general curve).
+static func _level_floor(camp: Node, level: int) -> int:
+	var curve: PackedInt64Array = camp.get("_general_curve")
+	return int(curve[level]) if level >= 1 and level < curve.size() else 0
+
+
+## The second Professions tab during an adventure: the class track (the legacy combat skills do not apply).
+static func _class_page(w: Control) -> Control:
+	var camp := _n(w, "/root/Campaign")
+	_watch_campaign(w)
+	var s := _section("Class")
+	var lv := int(camp.call("level_of_class")) if camp else 1
+	(s[1] as VBoxContainer).add_child(_label("Class level %d" % lv, "HudName"))
+	(s[1] as VBoxContainer).add_child(_label("%d class XP" % (int(camp.call("class_xp_total")) if camp else 0), "HudNumber"))
+	(s[1] as VBoxContainer).add_child(_label("During the adventure combat progress is the class level; the old combat skills do not gain XP.", "HudDim", true))
+	return s[0]
+
+
+## The Crafting tab during an adventure: the ten station kinds, their skills and recipe counts, and where they stand.
+static func _crafting(w: Control) -> Control:
+	_watch_campaign(w)
+	var svc: Node = ProfessionActions.service()
+	var col := VBoxContainer.new()
+	col.name = "Crafting"
+	col.add_theme_constant_override("separation", 6)
+	col.add_child(_label("Craft at a station: Use it to see its recipes. Every station kind stands in the Old Crown Ford public workshop; the family hearth and bench stand outside the homestead gate.", "HudDim", true))
+	for k: String in CraftingStation.station_kinds():
+		var sk: PackedStringArray = []
+		for sid: String in (svc.get("skill_names") as Dictionary).keys():
+			if CraftingStation.stations_for_skill(sid).has(k):
+				sk.append(str(svc.call("skill_name", sid)))
+		col.add_child(_label("%s — %s · %d recipes" % [k.capitalize(), ", ".join(sk), CraftingStation.recipes_at(k).size()], "HudBody", true))
+	return _scroll(col)
+
+
+# --- the vendor and trainer window (build-1-40 C3, PROVISIONAL) --------------------------------------------------------
+
+## A list entry or action button that takes keyboard and controller focus (the window's own buttons do not).
+static func _nav_button(nm: String, text: String, cb: Callable, tip: String = "") -> Button:
+	var b := Button.new()
+	b.name = nm
+	b.text = text
+	b.theme_type_variation = "HudMicro"
+	b.focus_mode = Control.FOCUS_ALL
+	b.tooltip_text = tip
+	b.custom_minimum_size = Vector2(0, 34)
+	b.pressed.connect(cb)
+	return b
+
+
+## One list entry: a swatch (the item's picture or colour), the name and a right-hand value, inside a focusable button.
+static func _entry(nm: String, title: String, value: String, swatch: Control, picked: bool, cb: Callable, dim: bool = false) -> Button:
+	var b := _nav_button(nm, "", cb)
+	b.toggle_mode = true
+	b.button_pressed = picked
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var row := HBoxContainer.new()
+	row.set_anchors_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 6.0
+	row.offset_right = -8.0
+	row.add_theme_constant_override("separation", 8)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if swatch != null:
+		row.add_child(swatch)
+	var t := _label(title, "HudBody")
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	t.clip_text = true
+	row.add_child(t)
+	var v := _label(value, "HudNumber")
+	v.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(v)
+	b.add_child(row)
+	if dim:
+		b.modulate = Color(1, 1, 1, 0.6)
+	return b
+
+
+## The item's picture, else a square of its catalog colour.
+static func _swatch(w: Control, id: String) -> Control:
+	var inv := _n(w, "/root/Inventory")
+	var tex: Texture2D = inv.call("picture", {"id": id}) if inv else null
+	if tex != null:
+		var t := TextureRect.new()
+		t.texture = tex
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		t.custom_minimum_size = Vector2(24, 24)
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		return t
+	var rec: Dictionary = inv.call("item", id) if inv else {}
+	var c := ColorRect.new()
+	var col: Array = rec.get("colour", []) if rec.get("colour") is Array else []
+	c.color = Color(float(col[0]), float(col[1]), float(col[2])) if col.size() >= 3 else Color(0.6, 0.6, 0.6)
+	c.custom_minimum_size = Vector2(18, 18)
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return c
+
+
+static func _fmt_copper(w: Control, n: int) -> String:
+	var eco := _n(w, "/root/Economy")
+	return str(eco.call("format_copper", n)) if eco else "%d copper" % n
+
+
+static func _trade_uid(w: Control) -> String:
+	var camp := _n(w, "/root/Campaign")
+	return str(camp.call("character_uid")) if camp and camp.has_method("character_uid") else ""
+
+
+static func _have_copper(w: Control) -> int:
+	var eco := _n(w, "/root/Economy")
+	return int(eco.call("copper", _trade_uid(w))) if eco else 0
+
+
+## The header (who you trade with, your purse), the last result line, then the tab's page.
+static func _trade_page(w: Control, page: String) -> Control:
+	_watch_campaign(w)
+	var col := VBoxContainer.new()
+	col.name = "Trade"
+	col.add_theme_constant_override("separation", 6)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 10)
+	var vid := str(w.get("vendor_id"))
+	var row: Dictionary = w.call("role_row", vid if vid != "" else str(w.get("trainer_id")))
+	var who := ""
+	if vid != "":
+		who = "%s · %s" % [str(row.get("stock_group", "")).capitalize(), str(row.get("greeting", ""))]
+	else:
+		who = "Teaches the %s path. Switching keeps your level and refunds your class points." % str(row.get("class_name", ""))
+	var gl := _label(who, "HudDim", true)
+	gl.name = "Greeting"
+	head.add_child(gl)
+	var purse := _label("Purse: " + _fmt_copper(w, _have_copper(w)), "HudNumber")
+	purse.name = "Copper"
+	head.add_child(purse)
+	col.add_child(head)
+	var msg := str(w.get("message"))
+	if msg != "":
+		var ml := _label(msg, "HudBody" if bool(w.get("message_ok")) else "HudError", true)
+		ml.name = "Message"
+		col.add_child(ml)
+	var body: Control
+	match page:
+		"vendor_buy":
+			body = _vendor_buy(w)
+		"vendor_sell":
+			body = _vendor_sell(w)
+		"vendor_buyback":
+			body = _vendor_buyback(w)
+		_:
+			body = _trainer(w)
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(body)
+	return col
+
+
+## A list (scrolling, takes the free height) above a detail box.
+static func _list_and_detail(list: VBoxContainer, detail: Control) -> Control:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	list.add_theme_constant_override("separation", 3)
+	var s := _scroll(list)
+	s.follow_focus = true
+	s.custom_minimum_size.y = 200.0
+	col.add_child(s)
+	col.add_child(detail)
+	return col
+
+
+static func _qty_row(w: Control, max_n: int) -> HBoxContainer:
+	var q := int(w.get("qty"))
+	var mx := maxi(max_n, 1)
+	var row := HBoxContainer.new()
+	row.name = "Quantity"
+	row.add_theme_constant_override("separation", 6)
+	row.add_child(_label("Quantity", "HudDim"))
+	var minus := _nav_button("QtyMinus", "-", func() -> void: w.call("set_qty", q - 1), "One less")
+	minus.custom_minimum_size.x = 34.0
+	minus.disabled = q <= 1
+	row.add_child(minus)
+	var n := _label(str(q), "HudNumber")
+	n.name = "QtyValue"
+	n.custom_minimum_size.x = 36.0
+	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	row.add_child(n)
+	var plus := _nav_button("QtyPlus", "+", func() -> void: w.call("set_qty", q + 1), "One more")
+	plus.custom_minimum_size.x = 34.0
+	plus.disabled = q >= mx
+	row.add_child(plus)
+	var most := _nav_button("QtyMax", "Max", func() -> void: w.call("set_qty", mx), "As many as possible (%d)" % mx)
+	most.disabled = q >= mx
+	row.add_child(most)
+	return row
+
+
+## Two columns of "what: value" lines ([what, value, optional theme variation]).
+static func _facts(rows: Array) -> GridContainer:
+	var g := GridContainer.new()
+	g.name = "Facts"
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 16)
+	g.add_theme_constant_override("v_separation", 3)
+	for r: Variant in rows:
+		var a: Array = r
+		g.add_child(_label(str(a[0]), "HudDim"))
+		g.add_child(_label(str(a[1]), str(a[2]) if a.size() > 2 else "HudNumber", str(a[1]).length() > 40))
+	return g
+
+
+static func _vendor_buy(w: Control) -> Control:
+	var vend := _n(w, "/root/Vendors")
+	var inv := _n(w, "/root/Inventory")
+	var vid := str(w.get("vendor_id"))
+	var sel := str(w.get("selected"))
+	var list := VBoxContainer.new()
+	list.name = "Stock"
+	var stock: Array = vend.call("campaign_stock", vid) if vend else []
+	for r: Variant in stock:
+		var rd: Dictionary = r
+		var id := str(rd.get("item", ""))
+		var rec: Dictionary = inv.call("item", id) if inv else {}
+		var pick := func() -> void: w.call("select", id)
+		list.add_child(_entry("Row_" + id, str(rec.get("name", id)), _fmt_copper(w, int(rd.get("price_copper", rd.get("price", 0)))),
+			_swatch(w, id), id == sel, pick))
+	if stock.is_empty():
+		list.add_child(_label("This vendor has nothing to sell right now.", "HudDim"))
+	var ds := _section("", false)
+	(ds[0] as Control).name = "Detail"
+	var box: VBoxContainer = ds[1]
+	if sel == "" or vend == null:
+		box.add_child(_label("Choose an item to see its price before buying.", "HudDim", true))
+		return _list_and_detail(list, ds[0])
+	var q: Dictionary = vend.call("quote", vid, sel, int(w.get("qty")), _trade_uid(w))
+	if not bool(q.get("ok", false)):
+		box.add_child(_label(str(w.call("reason_text", str(q.get("reason", "")))), "HudError", true))
+		return _list_and_detail(list, ds[0])
+	var rec_s: Dictionary = inv.call("item", sel) if inv else {}
+	box.add_child(_label(str(q.get("name", sel)), "HudName"))
+	var have := int(q.get("copper", 0))
+	var unit := maxi(int(q.get("unit", 0)), 0)
+	var afford := mini(floori(float(have) / float(unit)), 200) if unit > 0 else 200
+	box.add_child(_qty_row(w, afford))
+	var facts: Array = [["Price each", _fmt_copper(w, unit)],
+		["Total", str(q.get("total_text", "")), "HudNumber" if int(q.get("total", 0)) <= have else "HudError"],
+		["You have", "%d" % int(q.get("owned", 0))]]
+	var req := str(q.get("requirement", ""))
+	if req != "":
+		facts.append(["Use", req, "HudBody" if bool(q.get("use_ok", true)) else "HudError"])
+	if rec_s.get("allowed_classes") is Array:
+		facts.append(["Classes", ", ".join(PackedStringArray(rec_s["allowed_classes"] as Array)), "HudBody"])
+	var cmp := _compare(w, rec_s)
+	if cmp != "":
+		facts.append(["Compare", cmp, "HudBody"])
+	box.add_child(_facts(facts))
+	box.add_child(_nav_button("BuyButton", "Buy %d for %s" % [int(q.get("count", 1)), str(q.get("total_text", ""))], func() -> void: w.call("press_buy")))
+	return _list_and_detail(list, ds[0])
+
+
+## The canon comparison before buying gear: the piece worn in that slot now ("" for anything that is not worn).
+static func _compare(w: Control, rec: Dictionary) -> String:
+	var slot := str(rec.get("slot", ""))
+	if slot == "":
+		return ""
+	var roster := _n(w, "/root/CharacterRoster")
+	var inv := _n(w, "/root/Inventory")
+	var gear: Dictionary = roster.call("gear_of", _trade_uid(w)) if roster else {}
+	var worn := str(gear.get(slot, ""))
+	var mine := "power %d, armor %d" % [int(rec.get("base_power", 0)), int(rec.get("armor", 0))]
+	if worn == "":
+		return "This: %s. Worn in %s: nothing." % [mine, _pretty(slot)]
+	var wr: Dictionary = inv.call("item", worn) if inv else {}
+	return "This: %s. Worn: %s (power %d, armor %d)." % [mine, str(wr.get("name", _pretty(worn))), int(wr.get("base_power", 0)), int(wr.get("armor", 0))]
+
+
+static func _vendor_sell(w: Control) -> Control:
+	var vend := _n(w, "/root/Vendors")
+	var inv := _n(w, "/root/Inventory")
+	var eco := _n(w, "/root/Economy")
+	var vid := str(w.get("vendor_id"))
+	var sel := str(w.get("selected"))
+	var uid := _trade_uid(w)
+	var list := VBoxContainer.new()
+	list.name = "Bag"
+	var seen: Dictionary = {}
+	var kept := 0
+	var bag: Array = inv.call("bag", uid) if inv else []
+	for e: Variant in bag:
+		var id := str((e as Dictionary).get("id", ""))
+		if seen.has(id):
+			continue
+		seen[id] = true
+		var each := int(vend.call("copper_sell_price", vid, id)) if vend else 0
+		if each <= 0:
+			kept += 1
+			continue
+		var n := int(eco.call("count_item", id, uid)) if eco else 0
+		var rec: Dictionary = inv.call("item", id)
+		var pick := func() -> void: w.call("select", id)
+		list.add_child(_entry("Row_" + id, "%s  x%d" % [str(rec.get("name", id)), n], "%s each" % _fmt_copper(w, each), _swatch(w, id), id == sel, pick))
+	if list.get_child_count() == 0:
+		list.add_child(_label("Nothing in your bags that this vendor buys.", "HudDim", true))
+	if kept > 0:
+		list.add_child(_label("%d other kinds are not bought here (keepsakes, personal quest objects and untradeable items never are)." % kept, "HudSmall", true))
+	var ds := _section("", false)
+	(ds[0] as Control).name = "Detail"
+	var box: VBoxContainer = ds[1]
+	var each_s := int(vend.call("copper_sell_price", vid, sel)) if vend and sel != "" else 0
+	var owned := int(eco.call("count_item", sel, uid)) if eco and sel != "" else 0
+	if sel == "" or each_s <= 0 or owned <= 0:
+		box.add_child(_label("Choose something from your bags to sell. Sales can be bought back for 60 minutes.", "HudDim", true))
+		return _list_and_detail(list, ds[0])
+	var q := mini(int(w.get("qty")), owned)
+	box.add_child(_label(str((inv.call("item", sel) as Dictionary).get("name", sel)), "HudName"))
+	box.add_child(_qty_row(w, owned))
+	box.add_child(_facts([["Paid each", _fmt_copper(w, each_s)], ["You receive", _fmt_copper(w, each_s * q)], ["You have", "%d" % owned]]))
+	box.add_child(_nav_button("SellButton", "Sell %d for %s" % [q, _fmt_copper(w, each_s * q)], func() -> void: w.call("press_sell")))
+	return _list_and_detail(list, ds[0])
+
+
+static func _vendor_buyback(w: Control) -> Control:
+	var vend := _n(w, "/root/Vendors")
+	var inv := _n(w, "/root/Inventory")
+	var sel := str(w.get("selected"))
+	var list := VBoxContainer.new()
+	list.name = "Buyback"
+	var slots: Array = vend.call("buyback_list") if vend else []
+	slots.reverse()   # newest first
+	var now := int(Time.get_unix_time_from_system() * 1000.0)
+	var chosen: Dictionary = {}
+	for s: Variant in slots:
+		var sd: Dictionary = s
+		var sid := str(sd.get("id", ""))
+		var item := str(sd.get("item", ""))
+		var rec: Dictionary = inv.call("item", item) if inv else {}
+		var mins := maxi(ceili(float(int(sd.get("until_ms", 0)) - now) / 60000.0), 0)
+		var pick := func() -> void: w.call("select", sid)
+		list.add_child(_entry("Row_" + sid, "%s  x%d" % [str(rec.get("name", item)), int(sd.get("count", 1))],
+			"%s · %d min left" % [_fmt_copper(w, int(sd.get("paid", 0))), mins], _swatch(w, item), sid == sel, pick))
+		if sid == sel:
+			chosen = sd
+	if slots.is_empty():
+		list.add_child(_label("Nothing sold in the last 60 minutes.", "HudDim"))
+	var ds := _section("", false)
+	(ds[0] as Control).name = "Detail"
+	var box: VBoxContainer = ds[1]
+	if chosen.is_empty():
+		box.add_child(_label("Your last 10 sales can be bought back for exactly what you were paid, for 60 minutes.", "HudDim", true))
+		return _list_and_detail(list, ds[0])
+	var paid := int(chosen.get("paid", 0))
+	var cname := str((inv.call("item", str(chosen.get("item", ""))) as Dictionary).get("name", "")) if inv else ""
+	box.add_child(_label("%s  x%d" % [cname, int(chosen.get("count", 1))], "HudName"))
+	box.add_child(_facts([["Price", _fmt_copper(w, paid), "HudNumber" if paid <= _have_copper(w) else "HudError"]]))
+	box.add_child(_nav_button("BuybackButton", "Buy back for %s" % _fmt_copper(w, paid), func() -> void: w.call("press_buyback")))
+	return _list_and_detail(list, ds[0])
+
+
+static func _trainer(w: Control) -> Control:
+	var ads := _n(w, "/root/AdventureSkills")
+	var au: Node = ads.call("combat") as Node if ads and ads.has_method("combat") else null
+	if au == null:
+		return _missing("Class training")
+	var teach := str(w.call("trainer_class"))
+	var mine := str(au.call("class_id"))
+	var t_info: Dictionary = au.call("class_info", teach) if teach != "" else {}
+	var m_info: Dictionary = au.call("class_info", mine)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	col.add_child(_label("You: %s, class level %d" % [str(m_info.get("name", "no class")), int(au.call("level"))], "HudName"))
+	if teach == "":
+		col.add_child(_label("This trainer has no class to teach.", "HudDim"))
+		return col
+	if teach != mine:
+		var ss := _section("Switch to %s" % str(t_info.get("name", teach)), false)
+		(ss[0] as Control).name = "Detail"
+		var box: VBoxContainer = ss[1]
+		var fee := int(au.call("class_change_fee"))
+		box.add_child(_label("Your level and XP stay. Every class point is refunded and the %s techniques replace yours; your aura and primed techniques end. The new resource is %s." % [str(t_info.get("name", teach)), str(t_info.get("resource", ""))], "HudBody", true))
+		box.add_child(_facts([["Fee", _fmt_copper(w, fee), "HudNumber" if fee <= _have_copper(w) else "HudError"]]))
+		var confirm := bool(w.get("confirm_switch"))
+		box.add_child(_nav_button("SwitchButton", ("Confirm: pay %s" % _fmt_copper(w, fee)) if confirm else "Switch class", func() -> void: w.call("press_switch")))
+		col.add_child(ss[0])
+		var pv := VBoxContainer.new()
+		for id: Variant in t_info.get("abilities", []):
+			var ab: Dictionary = au.call("ability", str(id))
+			pv.add_child(_label("%s · level %d · %s" % [str(ab.get("name", id)), int(ab.get("level", 1)), str(ab.get("kind", ""))], "HudSmall"))
+		var ps := _section("What a %s learns" % str(t_info.get("name", teach)))
+		(ps[1] as VBoxContainer).add_child(_scroll(pv))
+		col.add_child(ps[0])
+		return col
+	var sel := str(w.get("selected"))
+	col.add_child(_label("Class points: %d free of %d (one at every even level)" % [int(au.call("points_free")), int(au.call("points_total"))], "HudNumber"))
+	var list := VBoxContainer.new()
+	list.name = "Techniques"
+	var lv := int(au.call("level"))
+	for id: Variant in m_info.get("abilities", []):
+		var aid := str(id)
+		var ab: Dictionary = au.call("ability", aid)
+		var need := int(ab.get("level", 1))
+		if str(ab.get("kind", "")) != "tree":
+			list.add_child(_label("%s · granted at level %d%s" % [str(ab.get("name", aid)), need, "" if lv >= need else " (not yet)"], "HudSmall"))
+			continue
+		var pick := func() -> void: w.call("select", aid)
+		list.add_child(_entry("Row_" + aid, str(ab.get("name", aid)), "rank %d/%d · level %d" % [int(au.call("rank", aid)), int(ab.get("ranks", 1)), need],
+			null, aid == sel, pick, lv < need))
+	var ds := _section("", false)
+	(ds[0] as Control).name = "Detail"
+	var dbox: VBoxContainer = ds[1]
+	var abs_row: Dictionary = au.call("ability", sel) if sel != "" else {}
+	if abs_row.is_empty():
+		dbox.add_child(_label("Choose a technique to learn its next rank with a class point.", "HudDim", true))
+	else:
+		var need_s := int(abs_row.get("level", 1))
+		dbox.add_child(_label(str(abs_row.get("name", sel)), "HudName"))
+		dbox.add_child(_label(str(abs_row.get("effect", "")), "HudBody", true))
+		dbox.add_child(_facts([["Rank", "%d of %d" % [int(au.call("rank", sel)), int(abs_row.get("ranks", 1))]],
+			["Needs level", str(need_s), "HudNumber" if lv >= need_s else "HudError"]]))
+		dbox.add_child(_nav_button("LearnButton", "Learn the next rank (1 class point)", func() -> void: w.call("press_learn")))
+	col.add_child(_list_and_detail(list, ds[0]))
+	return col

@@ -1,0 +1,30 @@
+{
+ "run_id": "20261020-013911",
+ "tier": "smoke",
+ "jobs": [
+  "campaign_profile"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "campaign_profile",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 31.0,
+   "tail": [
+    "CPROFILE PASS  Characters offers Begin the adventure for the picked character  ",
+    "CPROFILE PASS  Begin the adventure clones the look into a new profile and launches it at opening_home  { \"profile\": \"kira-vale-20261020-013942\", \"uid\": \"chr-7d4b24a3\", \"spawn\": \"opening_home\" }",
+    "CPROFILE PASS  Start a new character makes the character in a new adventure profile and launches it at opening_home   { \"profile\": \"nova-reed-20261020-013943\", \"uid\": \"chr-f0944273\", \"spawn\": \"opening_home\" }",
+    "CPROFILE FAIL  the main roster, inventory and saves are byte-identical after the start-screen flows; three profiles exist  [\"characters/roster.json\"], 1 characters, 3 profiles; unchanged after [\"continue false\", \"leave false\", \"begin false\"]; roster diff [\"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\", \"/characters/0/playtime_s: 0.08333333333333 -> 0.41666666666667\"]",
+    "CPROFILE PASS  no script errors or warnings from the campaign, saves, inventory, economy, skills, loader, mirror or start screen  ",
+    "CPROFILE RESULT FAIL  (1 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-013911\\campaign_profile.log"
+  }
+ ]
+}

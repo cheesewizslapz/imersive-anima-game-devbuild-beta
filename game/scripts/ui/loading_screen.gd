@@ -418,7 +418,6 @@ func _echo_idle(delta: float) -> void:
 	var wander := Vector2(sin(_t * 0.45) * 200.0 + sin(_t * 0.17) * 70.0, sin(_t * 0.31 + 1.0) * 40.0 - 95.0)
 	# every ~14 s Echo drifts over to look at the picture for a moment
 	var visit := clampf(sin(_t * TAU / 14.0) * 2.0 - (0.4 if not SHOW_ART else 1.2), 0.0, 1.0)
-	var art_spot := (_root.find_child("ArtFrame", true, false) as Control).get_global_rect().get_center() if _root.find_child("ArtFrame", true, false) else home
 	var art_rect := (_root.find_child("ArtFrame", true, false) as Control).get_global_rect() if _root.find_child("ArtFrame", true, false) else Rect2(home, Vector2.ONE)
 	var visit_spot := art_rect.get_center() + Vector2(sin(_t * 0.23) * 160.0, cos(_t * 0.19) * 110.0) if not SHOW_ART else Vector2(art_rect.end.x - 40.0, art_rect.position.y + 30.0)
 	var want := (home + wander).lerp(visit_spot, visit)

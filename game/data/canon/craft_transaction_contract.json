@@ -1,0 +1,23 @@
+[
+  {
+    "id": "CRAFT_TRANSACTION_V1",
+    "request": [
+      "request_id",
+      "character_revision",
+      "recipe_id",
+      "batch_count",
+      "station_instance",
+      "inventory_revision"
+    ],
+    "preflight": "Validate learned recipe, skill, story condition, reachable valid station, permission and exact ingredients. Preview all consumption, produced count and surplus.",
+    "queue_limit": 20,
+    "batch_limit": 99,
+    "commit": "Reserve inputs on acceptance. On each batch completion atomically consume its reservation, create output, award XP and record request/batch receipt. Replay returns same receipt.",
+    "cancel": "Before a batch commits release its inputs. Completed batches remain. Disconnect cancels current uncommitted work and preserves completed receipts.",
+    "overflow": "Pending tray retains exact output instance identities; no drop, loss or repeated XP. Offer claim when space available.",
+    "group": "Crafting is personal. Shared storage requires withdraw permission and reservation against the shared ledger; another maker cannot spend reserved inputs.",
+    "failure": "No destructive random failure. Failed station access returns reservation; supplied-water operations do not invent a water-item cost.",
+    "economy": "Vendor buying uses min(quarter catalog value, vendor_purchase_cap_copper where present). Market prices remain player-chosen with the existing 3% successful-sale fee.",
+    "revision": "2026-10-18-consolidated-v1"
+  }
+]

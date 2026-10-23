@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-060829",
+ "tier": "smoke",
+ "jobs": [
+  "class_combat"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "class_combat",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 31.1,
+   "tail": [
+    "CLASSCOMBAT PASS  F, R, a direct legacy strike and the V/X keys deal no damage in an adventure  target hits 0, landed 0->0, strike 0, fired 0->0",
+    "CLASSCOMBAT FAIL  bar slot 1 (key 1) runs Measured Blow: one campaign hit at attack rating 168 x 1.0  ran false, hits 0, none",
+    "CLASSCOMBAT FAIL  the auto-attack (combat.light) repeats Measured Blow through the authority  hits 1",
+    "CLASSCOMBAT PASS  take_hit passes through the authority: no legacy defence, Iron Guard 45% frontal  100.0 / 55.0",
+    "CLASSCOMBAT PASS  no script warnings or errors from the class combat files  ",
+    "CLASSCOMBAT RESULT FAIL (2 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-060829\\class_combat.log"
+  }
+ ],
+ "known_errors": {}
+}

@@ -1,0 +1,187 @@
+[
+  {
+    "id": "COMP01",
+    "name": "Mossfoot",
+    "role": "gatherer",
+    "region": "R01",
+    "acquisition": "A willing Ruvashi raised around the garden; a separate care chain follows the garden boundary story.",
+    "ability": "Carries five material stacks and retrieves marked nearby herbs.",
+    "active_slot_cost": 1,
+    "unlocked_by": "Optional care/service chain; never mandatory for main story",
+    "ownership": "Roster relationship, with two active maximum",
+    "downed": "Recover after safety; no permanent death",
+    "family": "Ruvashi",
+    "breedable": true,
+    "numbers": {
+      "pack_stacks": 5,
+      "collection_speed_fraction": 0.6
+    },
+    "health_fraction_owner": 0.65,
+    "armor_fraction_owner": 0.75
+  },
+  {
+    "id": "COMP02",
+    "name": "Tessik",
+    "role": "gatherer",
+    "region": "R07",
+    "acquisition": "A legal workshop helper gifted after a completed public task, not stolen from Mother.",
+    "ability": "Marks reachable ore faces and carries three mineral stacks.",
+    "active_slot_cost": 1,
+    "unlocked_by": "Optional care/service chain; never mandatory for main story",
+    "ownership": "Roster relationship, with two active maximum",
+    "downed": "Recover after safety; no permanent death",
+    "family": "Unique or non-breeding helper",
+    "breedable": false,
+    "numbers": {
+      "pack_stacks": 3,
+      "collection_speed_fraction": 0.6,
+      "visible_range_m": 20
+    },
+    "health_fraction_owner": 0.65,
+    "armor_fraction_owner": 0.75
+  },
+  {
+    "id": "COMP03",
+    "name": "Pip of the Landing",
+    "role": "healer",
+    "region": "R04",
+    "acquisition": "A small domestic water creature adopted with keeper consent.",
+    "ability": "Releases a modest healing mist once every twenty seconds.",
+    "active_slot_cost": 1,
+    "unlocked_by": "Optional care/service chain; never mandatory for main story",
+    "ownership": "Roster relationship, with two active maximum",
+    "downed": "Recover after safety; no permanent death",
+    "family": "Ilurin",
+    "breedable": true,
+    "numbers": {
+      "heal_percent_owner_max_health": 6,
+      "cooldown_seconds": 20
+    },
+    "health_fraction_owner": 0.65,
+    "armor_fraction_owner": 0.75
+  },
+  {
+    "id": "COMP04",
+    "name": "Ashshell",
+    "role": "defender",
+    "region": "R09",
+    "acquisition": "A rescued young kilnback accustomed to the refuge, with a nonlethal trust trial.",
+    "ability": "Braces in front of a threatened ally and reduces one hit by 15%.",
+    "active_slot_cost": 1,
+    "unlocked_by": "Optional care/service chain; never mandatory for main story",
+    "ownership": "Roster relationship, with two active maximum",
+    "downed": "Recover after safety; no permanent death",
+    "family": "Unique or non-breeding helper",
+    "breedable": false,
+    "numbers": {
+      "single_hit_reduction_percent": 15,
+      "cooldown_seconds": 20
+    },
+    "health_fraction_owner": 0.65,
+    "armor_fraction_owner": 0.75
+  },
+  {
+    "id": "COMP05",
+    "name": "Glasswing",
+    "role": "fighter",
+    "region": "R08",
+    "acquisition": "An injured legal hunting partner is offered by its former keeper after recovery.",
+    "ability": "Makes a short dive attack, then returns rather than pulling distant enemies.",
+    "active_slot_cost": 1,
+    "unlocked_by": "Optional care/service chain; never mandatory for main story",
+    "ownership": "Roster relationship, with two active maximum",
+    "downed": "Recover after safety; no permanent death",
+    "family": "Unique or non-breeding helper",
+    "breedable": false,
+    "numbers": {
+      "attack_coefficient_owner_rating": 0.35,
+      "cooldown_seconds": 20
+    },
+    "health_fraction_owner": 0.65,
+    "armor_fraction_owner": 0.75
+  },
+  {
+    "id": "COMP06",
+    "name": "Mira Venn",
+    "role": "fighter",
+    "region": "R03",
+    "acquisition": "A talking independent adventurer shares a temporary contract after the basin is secure.",
+    "ability": "Interrupts one ordinary enemy channel on a thirty-second recovery.",
+    "active_slot_cost": 1,
+    "unlocked_by": "Optional care/service chain; never mandatory for main story",
+    "ownership": "Roster relationship, with two active maximum",
+    "downed": "Recover after safety; no permanent death",
+    "family": "Unique or non-breeding helper",
+    "breedable": false,
+    "numbers": {
+      "basic_coefficient": 0.25,
+      "basic_recovery_seconds": 2.5,
+      "interrupt_recovery_seconds": 30
+    },
+    "health_fraction_owner": 0.65,
+    "armor_fraction_owner": 0.75
+  },
+  {
+    "id": "COMP07",
+    "name": "Tovren",
+    "role": "defender",
+    "region": "R10",
+    "acquisition": "A former terrace guard seeks work outside house service after the inspection settlement.",
+    "ability": "Shields a nearby friend, comments on rank without treating every noble as evil.",
+    "active_slot_cost": 1,
+    "unlocked_by": "Optional care/service chain; never mandatory for main story",
+    "ownership": "Roster relationship, with two active maximum",
+    "downed": "Recover after safety; no permanent death",
+    "family": "Unique or non-breeding helper",
+    "breedable": false,
+    "numbers": {
+      "shield_percent_owner_max_health": 6,
+      "cooldown_seconds": 20,
+      "basic_coefficient": 0.25
+    },
+    "health_fraction_owner": 0.65,
+    "armor_fraction_owner": 0.75
+  },
+  {
+    "id": "COMP08",
+    "name": "Selli",
+    "role": "healer",
+    "region": "R05",
+    "acquisition": "A wandering caretaker joins through a mutual field-service agreement, with her own family visits.",
+    "ability": "Places a small recovery patch; refuses to promise cures for permanent changes.",
+    "active_slot_cost": 1,
+    "unlocked_by": "Optional care/service chain; never mandatory for main story",
+    "ownership": "Roster relationship, with two active maximum",
+    "downed": "Recover after safety; no permanent death",
+    "family": "Unique or non-breeding helper",
+    "breedable": false,
+    "numbers": {
+      "heal_percent_owner_max_health": 8,
+      "duration_seconds": 6,
+      "cooldown_seconds": 25
+    },
+    "health_fraction_owner": 0.65,
+    "armor_fraction_owner": 0.75
+  },
+  {
+    "id": "COMP09",
+    "name": "Lilt",
+    "role": "configurable defender/healer/scout",
+    "region": "R06",
+    "acquisition": "Voluntary field-partnership service after bounded network restoration; distinct from rescued S86 unit.",
+    "ability": "One protection or recovery routine at a time on a twenty-second recovery; observed-route scout has no combat damage.",
+    "active_slot_cost": 1,
+    "unlocked_by": "DISC_LILT",
+    "ownership": "Chosen partnership, remains a person in Mother's network",
+    "downed": "Carry safe cradle to Mother's terminal or use supported checkpoint retrieval; never permanent loss.",
+    "family": "Unique or non-breeding helper",
+    "breedable": false,
+    "numbers": {
+      "selected_heal_or_shield_percent": 6,
+      "cooldown_seconds": 20,
+      "scout_damage": 0
+    },
+    "health_fraction_owner": 0.65,
+    "armor_fraction_owner": 0.75
+  }
+]

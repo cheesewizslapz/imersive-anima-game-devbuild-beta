@@ -1,8 +1,8 @@
 {
- "about": "M map for ANIMA HUB (map helper, Oct 11, 2026). Godot world coordinates. type = icon; tier 0 shows always, 1 when zoomed in, 2 up close. Outdoor places take their height from Terrain3D when you arrive. | Oct 14, 2026 (world-build): picture swapped to the 8 km world (hub_map_8k.jpg, 2 m/px); stale old-jungle labels and places kept under retired_*_oct14; boss homes, world tree hill and the starter villages added.",
+ "about": "M map for ANIMA HUB (map helper, Oct 11, 2026). Godot world coordinates. type = icon; tier 0 shows always, 1 when zoomed in, 2 up close. Outdoor places take their height from Terrain3D when you arrive. | Oct 14, 2026 (world-build): picture swapped to the 8 km world (hub_map_8k.jpg, 2 m/px); stale old-jungle labels and places kept under retired_*_oct14; boss homes, world tree hill and the starter villages added. | Oct 20, 2026 (build-1-40 B0): the garage, loft lounge, gazebo holotable and Sparring Grounds left the hub with the garage (Tyler, DECISION-LOG 2026-10-19); the garage, loft and sparring places (the gazebo spot stays as 'Clearing west edge', id kept for test_menus), the two labels and the close-up picture (it still drew the garage and gazebo) are kept under retired_*_build_1_40. The adventure's own map file is hub_places_campaign.json (homestead and the three opening graves). | Oct 20, 2026 (build-1-40 C0b): the gazebo spot (Clearing west edge) is retired too; test_menus uses Shardfang grounds.",
  "region": "hub",
  "title": "IMMERSIVE ANIMA",
- "subtitle": "8 km x 8 km  \u00b7  the whole world (Oct 14, 2026)",
+ "subtitle": "8 km x 8 km  ·  the whole world (Oct 14, 2026)",
  "map_image": "res://data/map/hub_map_8k.jpg",
  "map_px": 4096,
  "map_size_m": 8192,
@@ -13,41 +13,9 @@
  "meters_per_pixel": 2.0,
  "places": [
   {
-   "id": "garage",
-   "name": "Garage",
-   "note": "inside the big door",
-   "type": "home",
-   "tier": 0,
-   "x": 0.0,
-   "y": 0.05,
-   "z": 10.6,
-   "look": [
-    0,
-    1,
-    0
-   ],
-   "interior": true
-  },
-  {
-   "id": "loft",
-   "name": "Loft lounge",
-   "note": "up the spiral stair",
-   "type": "home",
-   "tier": 1,
-   "x": -2.6,
-   "y": 4.05,
-   "z": -7.6,
-   "look": [
-    -9.2,
-    4.5,
-    -11.2
-   ],
-   "interior": true
-  },
-  {
    "id": "clearing",
    "name": "Clearing",
-   "note": "in front of the garage",
+   "note": "open ground where the garage stood",
    "type": "plaza",
    "tier": 0,
    "x": 2.0,
@@ -58,35 +26,6 @@
     8
    ],
    "ground_y": 0.0
-  },
-  {
-   "id": "gazebo",
-   "name": "Gazebo & holotable",
-   "note": "E at the holo projector: travel the planet",
-   "type": "pad",
-   "tier": 1,
-   "x": -8.476,
-   "z": 32.357,
-   "look": [
-    -16.0,
-    2.0,
-    38.0
-   ],
-   "ground_y": 0.0
-  },
-  {
-   "id": "sparring",
-   "name": "Sparring Grounds",
-   "note": "dummies, crystal constructs and wild brawlers to fight",
-   "type": "landmark",
-   "tier": 0,
-   "x": -5.3,
-   "z": 47.6,
-   "look": [
-    -10.0,
-    1.6,
-    67.0
-   ]
   },
   {
    "id": "shardfang_grounds",
@@ -161,16 +100,17 @@
   {
    "id": "demon_home",
    "name": "Demon home (world boss)",
-   "note": "north-east burned foothills, the demon's territory. It spawns 45-85 m from you, out of sight: look around",
+   "note": "flat top of Table mtn 2, the demon's territory. It spawns 45-85 m from you, out of sight: look around",
    "type": "danger",
    "tier": 0,
-   "x": 2580.0,
-   "z": -3060.0,
+   "x": 1050.0,
+   "z": -3450.0,
    "look": [
-    2700.0,
-    470.0,
-    -3092.0
-   ]
+    950.0,
+    585.0,
+    -3450.0
+   ],
+   "c0b_note": "build-1-40 C0b (PROVISIONAL, Oct 20, 2026): moved from the stale pre-Oct-14 spot (2580, -3060), a 63 deg cliff on the NE range, to the flat top of Table mtn 2 inside the w8_boss_demon zone (centre 950, -3450, radius 140; boss_roams home 950, -3450), 100 m east of the boss home and looking at it, like dragon_home. Checked by tests/test_hub_landings.gd and the map job."
   },
   {
    "id": "world_tree_hill",
@@ -254,30 +194,8 @@
    "kind": "feature",
    "tier": 0,
    "size": 1.0
-  },
-  {
-   "text": "Anima Garage",
-   "x": 0.0,
-   "z": -22.0,
-   "kind": "feature",
-   "tier": 1,
-   "size": 0.9
-  },
-  {
-   "text": "Gazebo",
-   "x": -16.0,
-   "z": 48.5,
-   "kind": "feature",
-   "tier": 2,
-   "size": 0.75
   }
  ],
- "near_image": "res://data/map/hub_map_near.jpg",
- "near_origin_godot": [
-  -128.0,
-  -118.0
- ],
- "near_size_m": 256,
  "retired_labels_oct14": [
   {
    "text": "GLOWCANOPY JUNGLE",
@@ -560,5 +478,95 @@
    ],
    "ground_y": -22.85
   }
- ]
+ ],
+ "retired_labels_build_1_40": [
+  {
+   "text": "Anima Garage",
+   "x": 0.0,
+   "z": -22.0,
+   "kind": "feature",
+   "tier": 1,
+   "size": 0.9
+  },
+  {
+   "text": "Gazebo",
+   "x": -16.0,
+   "z": 48.5,
+   "kind": "feature",
+   "tier": 2,
+   "size": 0.75
+  }
+ ],
+ "retired_places_build_1_40": [
+  {
+   "id": "garage",
+   "name": "Garage",
+   "note": "inside the big door",
+   "type": "home",
+   "tier": 0,
+   "x": 0.0,
+   "y": 0.05,
+   "z": 10.6,
+   "look": [
+    0,
+    1,
+    0
+   ],
+   "interior": true
+  },
+  {
+   "id": "loft",
+   "name": "Loft lounge",
+   "note": "up the spiral stair",
+   "type": "home",
+   "tier": 1,
+   "x": -2.6,
+   "y": 4.05,
+   "z": -7.6,
+   "look": [
+    -9.2,
+    4.5,
+    -11.2
+   ],
+   "interior": true
+  },
+  {
+   "id": "sparring",
+   "name": "Sparring Grounds",
+   "note": "dummies, crystal constructs and wild brawlers to fight",
+   "type": "landmark",
+   "tier": 0,
+   "x": -5.3,
+   "z": 47.6,
+   "look": [
+    -10.0,
+    1.6,
+    67.0
+   ]
+  },
+  {
+   "id": "gazebo",
+   "name": "Clearing west edge",
+   "note": "open ground where the gazebo stood",
+   "type": "plaza",
+   "tier": 1,
+   "x": -8.476,
+   "z": 32.357,
+   "look": [
+    -16.0,
+    2.0,
+    38.0
+   ],
+   "ground_y": 0.0,
+   "retired_note": "build-1-40 C0b (Oct 20, 2026): retired; test_menus now uses Shardfang grounds for its saved-location checks."
+  }
+ ],
+ "retired_near_picture_build_1_40": {
+  "near_image": "res://data/map/hub_map_near.jpg",
+  "near_origin_godot": [
+   -128.0,
+   -118.0
+  ],
+  "near_size_m": 256
+ }
 }

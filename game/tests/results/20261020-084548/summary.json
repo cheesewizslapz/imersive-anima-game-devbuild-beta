@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-084548",
+ "tier": "smoke",
+ "jobs": [
+  "npcs"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "npcs",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 52.9,
+   "tail": [
+    "NPCS PASS  it holds once the player is more than 18 m away  18.01 m, moved 0.000 m while holding",
+    "NPCS PASS  it goes on when the player catches up  1.10 m in 0.5 s",
+    "NPCS PASS  the leash brings an actor back inside its radius  0.00 m from the anchor after 8.3 s",
+    "NPCS PASS  the wagon path follows the terrain_fit road: its bay, bay A, then bay B  45 points, 211 m, 0.0 m from bay A",
+    "NPCS PASS  no script errors or warnings from the spawner, story NPC, route follower or stand-in scripts  ",
+    "NPCS RESULT FAIL  (1 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-084548\\npcs.log"
+  }
+ ],
+ "known_errors": {}
+}

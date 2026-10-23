@@ -28,6 +28,8 @@ const VOID_LOOK := true   ## Oct 14 (Tyler: every screen in the void glass look,
 const StartVoid := preload("res://scripts/ui/start_void_look.gd")
 const EchoActor := preload("res://scripts/ui/echo_actor.gd")
 const EchoFollower := preload("res://scripts/companion/echo_follower.gd")
+const ADVENTURE_SPAWN := "opening_home"   ## build-1-40 A2: where a new adventure starts (AnimaTravelPoints hub spawn)
+const ADVENTURE_CARDS := 2
 
 var page: String = "main"            ## main, characters, load, new
 var selected: String = ""            ## the roster uid chosen on the Characters page
@@ -43,6 +45,12 @@ var char_buttons: Dictionary = {}    ## uid -> Button (Characters)
 var new_card_button: Button
 var slot_buttons: Dictionary = {}    ## slot id -> Button (Load)
 var main_buttons: Dictionary = {}    ## "characters" / "load" / "settings" / "quit" (+ "new" on a fresh install)
+## build-1-40 A2: adventure profiles (Campaign): profile name -> its "Continue adventure" card (main page)
+var adventure_buttons: Dictionary = {}
+var begin_button: Button             ## Characters: "Begin the adventure" with the picked character's look
+## "adventure" when the New page was opened from "Start a new character": Create then begins the adventure in a new
+## profile (the main roster is not touched); "" = the Characters page's legacy create
+var new_mode: String = ""
 var play_button: Button
 var name_edit: LineEdit
 var name_error: Label
@@ -100,6 +108,9 @@ func _ready() -> void:
 	body_source.name = "BodySource"
 	add_child(body_source)
 	CharacterRoster.roster_changed.connect(_on_roster_changed)
+	var camp := _campaign()
+	if camp and bool(camp.call("is_active")):
+		camp.call("leave_profile")   # build-1-40 A2: back at the title: the main roster and saves, until an adventure is picked
 	show_page("main")
 
 
@@ -349,6 +360,10 @@ func show_page(p: String) -> void:
 	char_buttons.clear()
 	slot_buttons.clear()
 	main_buttons.clear()
+	adventure_buttons.clear()
+	begin_button = null
+	if p != "new":
+		new_mode = ""
 	match p:
 		"characters":
 			_build_characters()
@@ -374,13 +389,24 @@ func _build_main() -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 26)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	# build-1-40 A2: the newest adventure profiles first (each its own roster and saves)
+	var camp := _campaign()
+	if camp:
+		var shown := 0
+		for info: Dictionary in camp.call("profiles"):
+			if shown >= ADVENTURE_CARDS:
+				break
+			var ab := _adventure_card(info)
+			adventure_buttons[str(info["name"])] = ab
+			col.add_child(ab)
+			shown += 1
 	var target := continue_target()
 	if not target.is_empty():
 		continue_button = _continue_card(target)
 		col.add_child(continue_button)
 	else:
 		var b := _pill("Start a new character", 520.0, true)
-		b.pressed.connect(show_page.bind("new"))
+		b.pressed.connect(_new_adventure_page)
 		main_buttons["new"] = b
 		col.add_child(b)
 	var row := HBoxContainer.new()
@@ -509,6 +535,67 @@ func _continue_card(t: Dictionary) -> Button:
 	return b
 
 
+## build-1-40 A2: one adventure profile's card ("Continue adventure": its character, class level and beat).
+func _adventure_card(info: Dictionary) -> Button:
+	var b := _card_button(Vector2(860, 150))
+	var pname := str(info.get("name", ""))
+	b.name = "Adventure_" + pname
+	var camp := _campaign()
+	var pic_path := ""
+	if camp:
+		pic_path = str(camp.call("profile_dir", pname)).path_join("characters/cards").path_join(str(info.get("character_uid", "")) + ".png")
+	var tex: Texture2D = null
+	if pic_path != "" and FileAccess.file_exists(pic_path):
+		var img := Image.load_from_file(pic_path)
+		if img and not img.is_empty():
+			tex = ImageTexture.create_from_image(img)
+	if tex == null:
+		tex = body_portrait(str(info.get("body", "")))
+	var saved := float(info.get("last_saved_unix", 0.0))
+	var when := "not saved yet: starts at home" if saved <= 0.0 else "saved " + Time.get_datetime_string_from_unix_time(int(saved), true).substr(0, 16)
+	_fill_card(b, tex, Vector2(100, 122), [["CONTINUE ADVENTURE", "CharHeading", 20], [str(info.get("character_name", "Adventurer")), "CharTitle", 34],
+		["Level %d  ·  %s" % [int(info.get("class_level", 1)), str(info.get("active_beat", ""))], "CharValue", 22], [when, "CharDim", 18]])
+	b.pressed.connect(continue_adventure.bind(pname))
+	return b
+
+
+## build-1-40 A2: plays an adventure profile (its newest save, or its start at home).
+func continue_adventure(profile_name: String) -> void:
+	var camp := _campaign()
+	if camp == null:
+		return
+	var info: Dictionary = camp.call("profile_info", profile_name)
+	if info.is_empty():
+		return
+	_start({"profile": profile_name, "uid": str(info.get("character_uid", "")), "spawn": ADVENTURE_SPAWN})
+
+
+## build-1-40 A2: the picked character's look (name, body, aura, portrait) in a new adventure profile at level 1, then
+## into the game at home. The character and the main roster are untouched. Returns "" or why not.
+func begin_adventure() -> String:
+	var camp := _campaign()
+	if camp == null or selected == "" or (CharacterRoster.get_character(selected) as Dictionary).is_empty():
+		return "Pick a character first."
+	var r: Dictionary = camp.call("create_profile_from", selected)
+	if not bool(r.get("ok", false)):
+		var info := find_child("Info", true, false) as Label
+		if info:
+			info.text = str(r.get("error", ""))
+		return str(r.get("error", "could not begin"))
+	_start({"profile": str(r["profile"]), "uid": str(r["uid"]), "spawn": ADVENTURE_SPAWN})
+	return ""
+
+
+## "Start a new character": the New page in adventure mode.
+func _new_adventure_page() -> void:
+	show_page("new")
+	new_mode = "adventure"
+
+
+func _campaign() -> Node:
+	return get_node_or_null(^"/root/Campaign")
+
+
 func continue_game() -> void:
 	var t := continue_target()
 	if t.is_empty():
@@ -616,6 +703,12 @@ func _build_characters() -> void:
 	play_button.disabled = selected == ""
 	play_button.pressed.connect(play_selected)
 	foot.add_child(play_button)
+	if _campaign():   # build-1-40 A2: a new adventure with this character's look (the character itself is untouched)
+		begin_button = _pill("Begin the adventure", 360.0)
+		begin_button.name = "BeginAdventure"
+		begin_button.disabled = selected == ""
+		begin_button.pressed.connect(begin_adventure)
+		foot.add_child(begin_button)
 
 
 func _portrait_card(c: Dictionary, on: bool) -> Button:
@@ -775,6 +868,18 @@ func _on_body_picked(id: String) -> void:
 func create_character() -> String:
 	if page != "new" or name_edit == null:
 		return "not on the New page"
+	var camp := _campaign()
+	if new_mode == "adventure" and camp:
+		# build-1-40 A2: "Start a new character" makes the character in a new adventure profile and begins at home
+		var ar: Dictionary = camp.call("create_profile", {"name": name_edit.text, "body": new_body})
+		var awhy := str(ar.get("error", "")) if not bool(ar.get("ok", false)) else ""
+		if name_error:
+			name_error.text = awhy
+		if awhy == "":
+			new_body = ""
+			new_mode = ""
+			_start({"profile": str(ar["profile"]), "uid": str(ar["uid"]), "spawn": ADVENTURE_SPAWN})
+		return awhy
 	var r: Dictionary = CharacterRoster.create(name_edit.text, new_body)
 	var why := str(r["error"])
 	if name_error:

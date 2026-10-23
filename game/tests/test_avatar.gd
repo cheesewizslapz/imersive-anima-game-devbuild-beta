@@ -1,7 +1,7 @@
 extends SceneTree
 ## Avatar test (avatar helper, Oct 11, 2026): the playable characters, their animation states, the combat test
-## bed's hits, the player's health and knockout, K switching to the giant (capsule, camera, out of the garage,
-## blocked by the door) and back, and god mode leaving the player alone.
+## bed's hits, the player's health and knockout, K switching to the giant (capsule, camera, moved out to
+## the clearing; build-1-40 A1: walks over the old garage pad, which has ground now) and back, and god mode leaving the player alone.
 ##   godot --headless --fixed-fps 60 --path <proj> --script res://tests/test_avatar.gd
 const SCENE := "res://scenes/hub/hub_main.tscn"
 const STUB := """extends Node3D
@@ -116,7 +116,7 @@ func _run() -> void:
 	await _frames(30)
 	var seen: Dictionary = av.get("states_seen")
 	seen.clear()
-	player.set("auto_dir", Vector3(0, 0, 1))   # away from the garage, over the open clearing
+	player.set("auto_dir", Vector3(0, 0, 1))   # north to south over the open clearing
 	await _frames(70)
 	var walk_state := str(av.get("state"))
 	player.set("auto_run", true)
@@ -216,20 +216,25 @@ func _run() -> void:
 	_check(str(ctl.get("current_id")) == "gorran_card", "switching to Gorran")
 	_check(is_equal_approx(cap_g.height, 7.6) and is_equal_approx(cap_g.radius, 1.1), "giant capsule", "r %.2f h %.2f" % [cap_g.radius, cap_g.height])
 	_check(boom.spring_length > len_k * 3.0 and (player.get("head") as Node3D).position.y > eye_k * 3.0, "giant camera boom and eye height", "boom %.1f -> %.1f" % [len_k, boom.spring_length])
-	_check(int(ctl.get("moved_outside")) == mo0 + 1 and player.global_position.z > 18.0, "switching indoors moves him out to the clearing", str(player.global_position))
+	# build-1-40 A1: there is no garage to be too big for, so the giant stays where he switched (old pad, z 6)
+	_check(int(ctl.get("moved_outside")) == mo0 and Vector2(player.global_position.x, player.global_position.z).distance_to(Vector2(0.0, 6.0)) < 1.0,
+		"switching on the old garage pad keeps him there (no garage to move out of)", str(player.global_position))
 	var gav := _avatar()
 	var gsk: Skeleton3D = gav.get("skeleton")
 	var head_y: float = gsk.get_bone_global_pose(gsk.find_bone("Head")).origin.y * gav.get("model").scale.y
 	print("AVATAR info  Gorran stand-in %s, head at %.1f m" % [gav.get("using_standin"), head_y])
 	await _frames(60)
-	# walking into the door is blocked
+	# build-1-40 A1 (2026-10-19): the garage and its door are gone; the giant walks onto the old garage pad and stays
+	# on the ground there (the terrain hole under the old garage is filled when the hub starts)
 	player.global_position = ctl.call("ground_at", Vector3(0, 0, 19.0))
 	player.rotation.y = 0.0
 	await _frames(20)
 	player.set("auto_dir", Vector3(0, 0, -1))
 	await _frames(240)
 	player.set("auto_dir", Vector3.ZERO)
-	_check(player.global_position.z > 12.0, "the giant cannot walk through the garage door", "stopped at z %.2f" % player.global_position.z)
+	await _frames(10)
+	_check(player.global_position.z < 12.0 and absf(player.global_position.y) < 0.6 and player.is_on_floor(),
+		"the giant walks onto the old garage pad and stays on the ground (no door, no hole)", "at %s" % str(player.global_position.snapped(Vector3.ONE * 0.01)))
 	# giant walk animation and footstep quake
 	var gseen: Dictionary = gav.get("states_seen")
 	_check(gseen.has("walk"), "giant walks with the walk clip", str(gseen.keys()))
@@ -262,9 +267,8 @@ func _run() -> void:
 	god.call("set_flying", false)
 	await _frames(60)
 	# --- the card station picker ---
-	var st := hub.find_child("station_card", true, false)
-	var use := st.get_node_or_null("character_picker_use") if st else null
-	_check(use != null and use.is_in_group(&"usable"), "card station is usable")
+	var use := _card_station(hub, ctl)   # A1: the garage's card station is gone (see _card_station)
+	_check(use != null and use.is_in_group(&"usable"), "card station use (mounted by the test) is usable")
 	if use:
 		use.call("use")
 		await process_frame
@@ -287,3 +291,13 @@ func _finish() -> void:
 	print("AVATAR RESULT %s" % ("PASS" if fails == 0 else "FAIL"))
 	root.get_node("SettingsRegistry").call("set_value", "adventure_combat", true)   # v4.0: back to the default for later suites
 	quit(0 if fails == 0 else 1)
+
+
+## build-1-40 A1 (2026-10-19): the garage and its card station are gone. The station's use script (card_station.gd)
+## still opens the body chooser, so the test mounts one on its own in the hub.
+func _card_station(where: Node, controller: Node) -> Node3D:
+	var u: Node3D = load("res://scripts/avatar/card_station.gd").new()
+	u.name = "character_picker_use"
+	u.set("controller", controller)
+	where.add_child(u)
+	return u

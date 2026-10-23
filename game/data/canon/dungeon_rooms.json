@@ -1,0 +1,1666 @@
+[
+  {
+    "id": "D01_ROOM01",
+    "dungeon": "D01",
+    "name": "Sorting Yard",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      42,
+      12,
+      34
+    ],
+    "visual_landmark": "Abandoned rails and a cart with the delivery mark",
+    "interaction": "Recover a cargo tag from the cart after fighting two thieves",
+    "continuity_detail": "A hanging counterweight points toward the cutting-tunnel entrance",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D01_ROOM02",
+    "dungeon": "D01",
+    "name": "Cutting Gallery",
+    "local_center": [
+      60,
+      0,
+      18
+    ],
+    "size_m": [
+      64,
+      12,
+      18
+    ],
+    "visual_landmark": "Alternating exposed stone and occupied work shelves",
+    "interaction": "Open the freight shutter with an ordinary reachable crank",
+    "continuity_detail": "Side alcove contains the miner's personal token; no new lost crew",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D01_ROOM03",
+    "dungeon": "D01",
+    "name": "Dust Court",
+    "local_center": [
+      140,
+      0,
+      -12
+    ],
+    "size_m": [
+      38,
+      18,
+      40
+    ],
+    "visual_landmark": "Falling dust and a gouged stone shoulder",
+    "interaction": "Fight Khorvask with two broad lateral escape lanes",
+    "continuity_detail": "A broken cart demonstrates the charge before the arena locks",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D01_ROOM04",
+    "dungeon": "D01",
+    "name": "Return Winch",
+    "local_center": [
+      220,
+      0,
+      12
+    ],
+    "size_m": [
+      24,
+      12,
+      18
+    ],
+    "visual_landmark": "A lift frame visible from the sorting yard",
+    "interaction": "Lower a stable cargo lift to the cleared entrance",
+    "continuity_detail": "Workers can assess reuse without claiming the whole quarry is safe",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D02_ROOM01",
+    "dungeon": "D02",
+    "name": "Braced Threshold",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      24,
+      12,
+      22
+    ],
+    "visual_landmark": "Tools left ready to leave and outside fastenings",
+    "interaction": "Inspect the fastening and secure the retreat checkpoint",
+    "continuity_detail": "Proof of human agency before any animal attack",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D02_ROOM02",
+    "dungeon": "D02",
+    "name": "Work Spine",
+    "local_center": [
+      60,
+      0,
+      18
+    ],
+    "size_m": [
+      74,
+      12,
+      16
+    ],
+    "visual_landmark": "Old labor marks and recent scavenger feeding",
+    "interaction": "Clear packs in two separated work bays",
+    "continuity_detail": "Stable slab color/shape differs from loose burrow rubble",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D02_ROOM03",
+    "dungeon": "D02",
+    "name": "Refuge Cistern",
+    "local_center": [
+      140,
+      0,
+      -12
+    ],
+    "size_m": [
+      44,
+      18,
+      42
+    ],
+    "visual_landmark": "Nell's ration marks and living voices beyond stone",
+    "interaction": "Defeat Oruveth, reach survivors and count them",
+    "continuity_detail": "No decorative corpse replaces a promised survivor",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D02_ROOM04",
+    "dungeon": "D02",
+    "name": "Escape Ramp",
+    "local_center": [
+      220,
+      0,
+      12
+    ],
+    "size_m": [
+      58,
+      12,
+      20
+    ],
+    "visual_landmark": "Nell's passage marks and supplied braces",
+    "interaction": "Hold work pauses while crew makes the exit usable",
+    "continuity_detail": "Optional old meeting room only unlocks after rescue completion",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D03_ROOM01",
+    "dungeon": "D03",
+    "name": "Store Shell",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      30,
+      12,
+      24
+    ],
+    "visual_landmark": "Lawful crate marks under an ordinary depot floor",
+    "interaction": "Find the loading stair and confront a lookout",
+    "continuity_detail": "Nothing implies an ancient divine conspiracy",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D03_ROOM02",
+    "dungeon": "D03",
+    "name": "Holding Bays",
+    "local_center": [
+      60,
+      0,
+      18
+    ],
+    "size_m": [
+      58,
+      12,
+      28
+    ],
+    "visual_landmark": "Raised dry ledges beside shallow flooded bays",
+    "interaction": "Clear specific smugglers and retrieve the cargo list",
+    "continuity_detail": "An optional animal bay has safe footing and an exit",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D03_ROOM03",
+    "dungeon": "D03",
+    "name": "Loading Chamber",
+    "local_center": [
+      140,
+      0,
+      -12
+    ],
+    "size_m": [
+      42,
+      18,
+      36
+    ],
+    "visual_landmark": "Marked goods tied to a river exit",
+    "interaction": "Confront the lieutenant and recover owned cargo",
+    "continuity_detail": "A surrender ends armed resistance without requiring every guard dead",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D03_ROOM04",
+    "dungeon": "D03",
+    "name": "Lower Dock",
+    "local_center": [
+      220,
+      0,
+      12
+    ],
+    "size_m": [
+      32,
+      12,
+      24
+    ],
+    "visual_landmark": "Daylight and a practical boat tie",
+    "interaction": "Open the return gate from inside",
+    "continuity_detail": "The dockworker identifies goods, not the player's ancestry",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D04_ROOM01",
+    "dungeon": "D04",
+    "name": "Cooling Shelf",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      30,
+      12,
+      24
+    ],
+    "visual_landmark": "Steam beyond a dry mineral ledge",
+    "interaction": "Learn pressure warning with a harmless first vent",
+    "continuity_detail": "Maren can mark a safe route before workers enter",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D04_ROOM02",
+    "dungeon": "D04",
+    "name": "Work Reach",
+    "local_center": [
+      60,
+      0,
+      18
+    ],
+    "size_m": [
+      62,
+      12,
+      20
+    ],
+    "visual_landmark": "Old outlet tools and freshly redirected water",
+    "interaction": "Clear Vent Striders from the approach",
+    "continuity_detail": "Hot water comes from the established rockfall diversion",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D04_ROOM03",
+    "dungeon": "D04",
+    "name": "Outlet Room",
+    "local_center": [
+      140,
+      0,
+      -12
+    ],
+    "size_m": [
+      42,
+      18,
+      34
+    ],
+    "visual_landmark": "Visible blocked channel and return groove",
+    "interaction": "Protect workers, remove obstruction and verify temperature",
+    "continuity_detail": "First completion leaves the outlet repaired",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D04_ROOM04",
+    "dungeon": "D04",
+    "name": "Deep Vent Pocket",
+    "local_center": [
+      220,
+      0,
+      12
+    ],
+    "size_m": [
+      48,
+      12,
+      42
+    ],
+    "visual_landmark": "An optional lower cavity beyond a clear work boundary",
+    "interaction": "Fight Zhesvara and mark the safe boundary",
+    "continuity_detail": "A return ladder opens to the cooling shelf; main repair never requires this",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": true,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D05_ROOM01",
+    "dungeon": "D05",
+    "name": "Old Foundations",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      48,
+      12,
+      26
+    ],
+    "visual_landmark": "Human doors now below water with later access fittings",
+    "interaction": "Use the supported dry approach and fight a passage predator",
+    "continuity_detail": "Older stone does not show events centuries before they happened",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D05_ROOM02",
+    "dungeon": "D05",
+    "name": "Memorial Walk",
+    "local_center": [
+      60,
+      0,
+      18
+    ],
+    "size_m": [
+      50,
+      12,
+      24
+    ],
+    "visual_landmark": "A postwar memorial added to older construction",
+    "interaction": "Inspect the permitted account while Pellow checks arrivals",
+    "continuity_detail": "No drowning timer runs during historical reading",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D05_ROOM03",
+    "dungeon": "D05",
+    "name": "Service Junction",
+    "local_center": [
+      140,
+      0,
+      -12
+    ],
+    "size_m": [
+      56,
+      18,
+      44
+    ],
+    "visual_landmark": "Flow plates, enclosure supply and an altered animal",
+    "interaction": "Overcome Omalvorn and protect the regulation repair",
+    "continuity_detail": "Wide maintenance bays support every class on grounded surfaces",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D05_ROOM04",
+    "dungeon": "D05",
+    "name": "Cargo Side Gallery",
+    "local_center": [
+      220,
+      0,
+      12
+    ],
+    "size_m": [
+      38,
+      12,
+      28
+    ],
+    "visual_landmark": "Working-animal harness marks beside illicit cages",
+    "interaction": "Optional poacher confrontation and safe animal return",
+    "continuity_detail": "Exit connects to the inhabited district after safety",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": true,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D06_ROOM01",
+    "dungeon": "D06",
+    "name": "Caretaker Steps",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      36,
+      12,
+      22
+    ],
+    "visual_landmark": "Old inspection posts swallowed by ordinary growth",
+    "interaction": "Make the approach safe without damaging civic supports",
+    "continuity_detail": "Public city remains distinct from this abandoned worksite",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D06_ROOM02",
+    "dungeon": "D06",
+    "name": "Brood Gallery",
+    "local_center": [
+      60,
+      0,
+      18
+    ],
+    "size_m": [
+      60,
+      12,
+      24
+    ],
+    "visual_landmark": "Young retreating from an arthropod guardian",
+    "interaction": "Fight only the territorial guardian in a wide work bay",
+    "continuity_detail": "The young are an environmental warning, not a bonus kill quota",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D06_ROOM03",
+    "dungeon": "D06",
+    "name": "Instrument Court",
+    "local_center": [
+      140,
+      0,
+      -12
+    ],
+    "size_m": [
+      54,
+      18,
+      44
+    ],
+    "visual_landmark": "A stopped observation frame under roots",
+    "interaction": "Confront the large canopy animal and retrieve the field book",
+    "continuity_detail": "No magical token grants archive access",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D06_ROOM04",
+    "dungeon": "D06",
+    "name": "Public Return",
+    "local_center": [
+      220,
+      0,
+      12
+    ],
+    "size_m": [
+      30,
+      12,
+      20
+    ],
+    "visual_landmark": "A marked sheltered walkway into tended ground",
+    "interaction": "Open a maintenance gate from inside",
+    "continuity_detail": "A caretaker visibly uses the repaired route later",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D07_ROOM01",
+    "dungeon": "D07",
+    "name": "House Beneath Towers",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      40,
+      12,
+      34
+    ],
+    "visual_landmark": "A human address plate inside foreign stone",
+    "interaction": "Follow local permission and the surviving domestic plan",
+    "continuity_detail": "Residents are partners, not occupants to evict",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D07_ROOM02",
+    "dungeon": "D07",
+    "name": "Fused Street",
+    "local_center": [
+      60,
+      0,
+      18
+    ],
+    "size_m": [
+      72,
+      12,
+      26
+    ],
+    "visual_landmark": "Stairs enter walls that belonged to another capital",
+    "interaction": "Clear a specific extortion crew and mark solid return points",
+    "continuity_detail": "An inert arch never becomes a functioning dimensional shortcut",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D07_ROOM03",
+    "dungeon": "D07",
+    "name": "Mineral Court",
+    "local_center": [
+      140,
+      0,
+      -12
+    ],
+    "size_m": [
+      50,
+      18,
+      42
+    ],
+    "visual_landmark": "Exposed seams where a Veyrusk feeds",
+    "interaction": "Fight the scavenger away from crew supports",
+    "continuity_detail": "Friendly Sentinel lamps use a separate ally shape",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D07_ROOM04",
+    "dungeon": "D07",
+    "name": "Regulated Terminal",
+    "local_center": [
+      220,
+      0,
+      12
+    ],
+    "size_m": [
+      32,
+      12,
+      28
+    ],
+    "visual_landmark": "Earlier repair notes and one isolated circuit",
+    "interaction": "Support Tilli's safe communication test",
+    "continuity_detail": "Mother answers from limited power, not an instantly restored battle body",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D08_ROOM01",
+    "dungeon": "D08",
+    "name": "Loading Floor",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      56,
+      12,
+      38
+    ],
+    "visual_landmark": "Workers' seized tools and mixed ancestral fittings",
+    "interaction": "Confront the specific armed foreman",
+    "continuity_detail": "Goblins outside that crew have neutral routes",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D08_ROOM02",
+    "dungeon": "D08",
+    "name": "Engineering Archive",
+    "local_center": [
+      60,
+      0,
+      18
+    ],
+    "size_m": [
+      50,
+      12,
+      28
+    ],
+    "visual_landmark": "Old machine diagrams and independent experiment records",
+    "interaction": "Recover permitted records with context",
+    "continuity_detail": "The ledger is read here; do not relocate the original as generic loot",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D08_ROOM03",
+    "dungeon": "D08",
+    "name": "Lower Work Boundary",
+    "local_center": [
+      140,
+      0,
+      -12
+    ],
+    "size_m": [
+      76,
+      18,
+      26
+    ],
+    "visual_landmark": "A burrow cut across a damaged network run",
+    "interaction": "Protect limited restoration from a deep creature",
+    "continuity_detail": "Snig's optional passage is helpful, not the only access",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D08_ROOM04",
+    "dungeon": "D08",
+    "name": "Resonance Hall",
+    "local_center": [
+      220,
+      0,
+      12
+    ],
+    "size_m": [
+      64,
+      12,
+      52
+    ],
+    "visual_landmark": "Solid pillars and the great terror's horn warning",
+    "interaction": "Hold access and complete a bounded interruption test",
+    "continuity_detail": "Safe exit and readings matter as much as the boss reward",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D09_ROOM01",
+    "dungeon": "D09",
+    "name": "Reconnaissance Shelf",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      46,
+      12,
+      26
+    ],
+    "visual_landmark": "Discarded treasure pieces beside huge prints",
+    "interaction": "Observe the territory and choose whether to proceed",
+    "continuity_detail": "Retreat remains available before committing",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D09_ROOM02",
+    "dungeon": "D09",
+    "name": "Nest Approach",
+    "local_center": [
+      60,
+      0,
+      18
+    ],
+    "size_m": [
+      72,
+      12,
+      30
+    ],
+    "visual_landmark": "Lesser inhabitants use a broad broken walkway",
+    "interaction": "Clear or bypass lesser nests along the wide route",
+    "continuity_detail": "No forced flight, no secret relation to Salarn",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D09_ROOM03",
+    "dungeon": "D09",
+    "name": "Hoard Chamber",
+    "local_center": [
+      140,
+      0,
+      -12
+    ],
+    "size_m": [
+      92,
+      48,
+      70
+    ],
+    "visual_landmark": "A huge independent dragon and layered old treasure",
+    "interaction": "Fight the dragon using three surviving stone shelters",
+    "continuity_detail": "Its first canonical defeat is death; repeats are challenge recollections",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D09_ROOM04",
+    "dungeon": "D09",
+    "name": "Treasure Return",
+    "local_center": [
+      220,
+      0,
+      12
+    ],
+    "size_m": [
+      36,
+      12,
+      28
+    ],
+    "visual_landmark": "A lower return gate and manageable loot cache",
+    "interaction": "Claim earned rewards and open the safe return",
+    "continuity_detail": "Full inventory sends items to the visible reward tray",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D10_ROOM01",
+    "dungeon": "D10",
+    "name": "Service Threshold",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      30,
+      12,
+      22
+    ],
+    "visual_landmark": "Maintained terrace opening into abandoned galleries",
+    "interaction": "Inspect permission and the crew's old work marks",
+    "continuity_detail": "A side route, not the capital's compulsory public entrance",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D10_ROOM02",
+    "dungeon": "D10",
+    "name": "Roost Galleries",
+    "local_center": [
+      60,
+      0,
+      18
+    ],
+    "size_m": [
+      68,
+      12,
+      28
+    ],
+    "visual_landmark": "Feathers and storm-charged perches above solid walkways",
+    "interaction": "Fight reachable predators from grounded space",
+    "continuity_detail": "No newly required flying ability",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D10_ROOM03",
+    "dungeon": "D10",
+    "name": "Observation Niche",
+    "local_center": [
+      140,
+      0,
+      -12
+    ],
+    "size_m": [
+      38,
+      18,
+      30
+    ],
+    "visual_landmark": "An old star plate and a readable facsimile shelf",
+    "interaction": "Recover optional cultural record with permission",
+    "continuity_detail": "It does not replace Hesta's custody evidence",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D10_ROOM04",
+    "dungeon": "D10",
+    "name": "Storm Court",
+    "local_center": [
+      220,
+      0,
+      12
+    ],
+    "size_m": [
+      66,
+      12,
+      50
+    ],
+    "visual_landmark": "Grounded alcoves and a storm-roost dominant animal",
+    "interaction": "Confront the roost animal and assess the maintenance route",
+    "continuity_detail": "Return terrace remains intact and inhabited",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D11_ROOM01",
+    "dungeon": "D11",
+    "name": "Connection Halls",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      54,
+      30,
+      34
+    ],
+    "visual_landmark": "Compatible couplers and workers' marked stop points",
+    "interaction": "Secure a safe connection path",
+    "continuity_detail": "Existing Little Sentinels are identified as allies",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D11_ROOM02",
+    "dungeon": "D11",
+    "name": "Salvage Work Bay",
+    "local_center": [
+      60,
+      0,
+      18
+    ],
+    "size_m": [
+      64,
+      30,
+      42
+    ],
+    "visual_landmark": "A paid intruder crew stripping abandoned equipment",
+    "interaction": "Confront its captain and protect repair crews",
+    "continuity_detail": "No hostile sentient child is offered as scrap",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D11_ROOM03",
+    "dungeon": "D11",
+    "name": "Fault Isolation",
+    "local_center": [
+      140,
+      0,
+      -12
+    ],
+    "size_m": [
+      56,
+      30,
+      46
+    ],
+    "visual_landmark": "An independent work assembly repeating a broken pressure cycle",
+    "interaction": "Disable its exposed power feed after the shown warning",
+    "continuity_detail": "The fault is mechanical, not remote command through an intact prison",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D11_ROOM04",
+    "dungeon": "D11",
+    "name": "Deployment Apron",
+    "local_center": [
+      220,
+      0,
+      12
+    ],
+    "size_m": [
+      90,
+      30,
+      62
+    ],
+    "visual_landmark": "A broad field-test exit and a real threatened crew",
+    "interaction": "Help Mother deploy, shield the crew and recall damaged young",
+    "continuity_detail": "The successful restoration remains true after leaving",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D12_ROOM01",
+    "dungeon": "D12",
+    "name": "Barricade Reach",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      50,
+      12,
+      34
+    ],
+    "visual_landmark": "A specific marauder camp across an old work route",
+    "interaction": "Clear the armed barrier with local permission",
+    "continuity_detail": "Residents control the approach decision",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D12_ROOM02",
+    "dungeon": "D12",
+    "name": "Cooling Shelf",
+    "local_center": [
+      60,
+      0,
+      18
+    ],
+    "size_m": [
+      66,
+      12,
+      26
+    ],
+    "visual_landmark": "Safe basalt beside heat-adapted predator trails",
+    "interaction": "Protect a crew passage through alternating safe bays",
+    "continuity_detail": "The main refuge is already moving; no optional hunt delays evacuation",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D12_ROOM03",
+    "dungeon": "D12",
+    "name": "Kilnback Basin",
+    "local_center": [
+      140,
+      0,
+      -12
+    ],
+    "size_m": [
+      86,
+      18,
+      70
+    ],
+    "visual_landmark": "Huge plated animal and sequential venting plates",
+    "interaction": "Fight the kilnback with broad lateral routes",
+    "continuity_detail": "This animal is not the demon or a soul fragment",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D12_ROOM04",
+    "dungeon": "D12",
+    "name": "Outer Station",
+    "local_center": [
+      220,
+      0,
+      12
+    ],
+    "size_m": [
+      44,
+      12,
+      36
+    ],
+    "visual_landmark": "An old station connection visible beyond the cleared workface",
+    "interaction": "Inspect, test and open the return route",
+    "continuity_detail": "The result supports the Last Working without immediately failing again",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "optional": false,
+    "dressing": "Three work props showing actual use, one recognizable route marker, one personal/context detail; keep combat floor unobstructed.",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+  },
+  {
+    "id": "D13_ROOM01",
+    "dungeon": "D13",
+    "name": "Garden-edge descent",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      32,
+      9,
+      24
+    ],
+    "visual_landmark": "Garden-edge descent: identify displaced roots and a supported public exit.",
+    "interaction": " identify displaced roots and a supported public exit.",
+    "continuity_detail": "Food disturbed by runoff has drawn a territorial brood below the orchard. Restore the bypass and leave its nesting cavity intact.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": false,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 0,
+      "pack_size": 2,
+      "family": "CR001",
+      "boss": false
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D13_ROOM02",
+    "dungeon": "D13",
+    "name": "Runoff gallery",
+    "local_center": [
+      39,
+      -6,
+      17
+    ],
+    "size_m": [
+      48,
+      12,
+      22
+    ],
+    "visual_landmark": "Runoff gallery: fight small native scavengers and read signs before entering their territory.",
+    "interaction": " fight small native scavengers and read signs before entering their territory.",
+    "continuity_detail": "Food disturbed by runoff has drawn a territorial brood below the orchard. Restore the bypass and leave its nesting cavity intact.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": false,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 2,
+      "pack_size": 2,
+      "family": "CR001",
+      "boss": false
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D13_ROOM03",
+    "dungeon": "D13",
+    "name": "Optional keeper alcove",
+    "local_center": [
+      24,
+      -3,
+      39
+    ],
+    "size_m": [
+      18,
+      8,
+      16
+    ],
+    "visual_landmark": "Optional keeper alcove: gather a small permitted material cache and a personal/context discovery.",
+    "interaction": " gather a small permitted material cache and a personal/context discovery.",
+    "continuity_detail": "Food disturbed by runoff has drawn a territorial brood below the orchard. Restore the bypass and leave its nesting cavity intact.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": true,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 0,
+      "pack_size": 2,
+      "family": "CR001",
+      "boss": false
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D13_ROOM04",
+    "dungeon": "D13",
+    "name": "Brood chamber",
+    "local_center": [
+      77,
+      -10,
+      31
+    ],
+    "size_m": [
+      42,
+      18,
+      36
+    ],
+    "visual_landmark": "Brood chamber: a larger territorial Ruvashi variant telegraphs a short rush and recovery; retreat lane stays open.",
+    "interaction": " a larger territorial Ruvashi variant telegraphs a short rush and recovery; retreat lane stays open.",
+    "continuity_detail": "Food disturbed by runoff has drawn a territorial brood below the orchard. Restore the bypass and leave its nesting cavity intact.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": false,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 0,
+      "pack_size": 2,
+      "family": "CR001",
+      "boss": true
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D14_ROOM01",
+    "dungeon": "D14",
+    "name": "Working-quay threshold",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      36,
+      12,
+      26
+    ],
+    "visual_landmark": "Working-quay threshold: separate maintenance access from everyday cargo.",
+    "interaction": " separate maintenance access from everyday cargo.",
+    "continuity_detail": "Maintenance staff isolated a damaged countercurrent chamber. Clear it without interrupting the working quay or stealing civic records.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": false,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 0,
+      "pack_size": 3,
+      "family": "CR007",
+      "boss": false
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D14_ROOM02",
+    "dungeon": "D14",
+    "name": "Counterweight hall",
+    "local_center": [
+      30,
+      -8,
+      38
+    ],
+    "size_m": [
+      54,
+      18,
+      30
+    ],
+    "visual_landmark": "Counterweight hall: observe and cross clearly signaled machinery pressure; supplied controls work solo.",
+    "interaction": " observe and cross clearly signaled machinery pressure; supplied controls work solo.",
+    "continuity_detail": "Maintenance staff isolated a damaged countercurrent chamber. Clear it without interrupting the working quay or stealing civic records.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": false,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 2,
+      "pack_size": 3,
+      "family": "CR007",
+      "boss": false
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D14_ROOM03",
+    "dungeon": "D14",
+    "name": "Storage side-gallery",
+    "local_center": [
+      59,
+      -4,
+      20
+    ],
+    "size_m": [
+      22,
+      10,
+      18
+    ],
+    "visual_landmark": "Storage side-gallery: optional recovery with a short route back.",
+    "interaction": " optional recovery with a short route back.",
+    "continuity_detail": "Maintenance staff isolated a damaged countercurrent chamber. Clear it without interrupting the working quay or stealing civic records.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": true,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 0,
+      "pack_size": 3,
+      "family": "CR007",
+      "boss": false
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D14_ROOM04",
+    "dungeon": "D14",
+    "name": "Vent chamber",
+    "local_center": [
+      73,
+      -12,
+      69
+    ],
+    "size_m": [
+      52,
+      22,
+      42
+    ],
+    "visual_landmark": "Vent chamber: an individual territorial Zhesvara uses a visible vent tell, committed charge and exposed recovery.",
+    "interaction": " an individual territorial Zhesvara uses a visible vent tell, committed charge and exposed recovery.",
+    "continuity_detail": "Maintenance staff isolated a damaged countercurrent chamber. Clear it without interrupting the working quay or stealing civic records.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": false,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 0,
+      "pack_size": 3,
+      "family": "CR007",
+      "boss": true
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D15_ROOM01",
+    "dungeon": "D15",
+    "name": "Ash store approach",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      44,
+      16,
+      32
+    ],
+    "visual_landmark": "Ash store approach: clear specific hazards and preserve a visible safe return.",
+    "interaction": " clear specific hazards and preserve a visible safe return.",
+    "continuity_detail": "Refuge craftspeople need their abandoned foundry made safe. Local marauders and a territorial beast are individual threats; this does not turn all orcs into enemies.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": false,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 0,
+      "pack_size": 3,
+      "family": "CR017",
+      "boss": false
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D15_ROOM02",
+    "dungeon": "D15",
+    "name": "Cooling trench",
+    "local_center": [
+      47,
+      -7,
+      22
+    ],
+    "size_m": [
+      60,
+      18,
+      26
+    ],
+    "visual_landmark": "Cooling trench: time movement against announced releases; appropriate shelter and supplied controls are available.",
+    "interaction": " time movement against announced releases; appropriate shelter and supplied controls are available.",
+    "continuity_detail": "Refuge craftspeople need their abandoned foundry made safe. Local marauders and a territorial beast are individual threats; this does not turn all orcs into enemies.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": false,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 2,
+      "pack_size": 3,
+      "family": "CR017",
+      "boss": false
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D15_ROOM03",
+    "dungeon": "D15",
+    "name": "Abandoned pattern room",
+    "local_center": [
+      28,
+      -3,
+      52
+    ],
+    "size_m": [
+      25,
+      12,
+      20
+    ],
+    "visual_landmark": "Abandoned pattern room: optional forge history and a bounded material cache.",
+    "interaction": " optional forge history and a bounded material cache.",
+    "continuity_detail": "Refuge craftspeople need their abandoned foundry made safe. Local marauders and a territorial beast are individual threats; this does not turn all orcs into enemies.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": true,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 0,
+      "pack_size": 3,
+      "family": "CR017",
+      "boss": false
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D15_ROOM04",
+    "dungeon": "D15",
+    "name": "Crucible yard",
+    "local_center": [
+      88,
+      -15,
+      57
+    ],
+    "size_m": [
+      64,
+      24,
+      54
+    ],
+    "visual_landmark": "Crucible yard: a plated heat-country animal commits to a charge, exposes vulnerable joints and changes its approach as vents open.",
+    "interaction": " a plated heat-country animal commits to a charge, exposes vulnerable joints and changes its approach as vents open.",
+    "continuity_detail": "Refuge craftspeople need their abandoned foundry made safe. Local marauders and a territorial beast are individual threats; this does not turn all orcs into enemies.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": false,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 0,
+      "pack_size": 3,
+      "family": "CR017",
+      "boss": true
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D16_ROOM01",
+    "dungeon": "D16",
+    "name": "Controlled inspection threshold",
+    "local_center": [
+      0,
+      0,
+      0
+    ],
+    "size_m": [
+      30,
+      12,
+      24
+    ],
+    "visual_landmark": "Controlled inspection threshold: establish permission and a safe exit.",
+    "interaction": " establish permission and a safe exit.",
+    "continuity_detail": "Authorized crews inspect one isolated service spur. Its scavengers are native animals, not Little Sentinels. Work opens no access to Mother’s later deployment.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": false,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 0,
+      "pack_size": 3,
+      "family": "CR012",
+      "boss": false
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D16_ROOM02",
+    "dungeon": "D16",
+    "name": "Damaged service lane",
+    "local_center": [
+      34,
+      -5,
+      27
+    ],
+    "size_m": [
+      52,
+      16,
+      28
+    ],
+    "visual_landmark": "Damaged service lane: mineral-armored scavengers occupy abandoned space, not Little Sentinel units.",
+    "interaction": " mineral-armored scavengers occupy abandoned space, not Little Sentinel units.",
+    "continuity_detail": "Authorized crews inspect one isolated service spur. Its scavengers are native animals, not Little Sentinels. Work opens no access to Mother’s later deployment.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": false,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 2,
+      "pack_size": 3,
+      "family": "CR012",
+      "boss": false
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D16_ROOM03",
+    "dungeon": "D16",
+    "name": "Isolated work bay",
+    "local_center": [
+      12,
+      -9,
+      52
+    ],
+    "size_m": [
+      24,
+      12,
+      24
+    ],
+    "visual_landmark": "Isolated work bay: an optional fitting task supplied by the authorized service team.",
+    "interaction": " an optional fitting task supplied by the authorized service team.",
+    "continuity_detail": "Authorized crews inspect one isolated service spur. Its scavengers are native animals, not Little Sentinels. Work opens no access to Mother’s later deployment.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": true,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 0,
+      "pack_size": 3,
+      "family": "CR012",
+      "boss": false
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D16_ROOM04",
+    "dungeon": "D16",
+    "name": "Broken collector chamber",
+    "local_center": [
+      65,
+      -13,
+      58
+    ],
+    "size_m": [
+      48,
+      22,
+      42
+    ],
+    "visual_landmark": "Broken collector chamber: a native channel prowler exposes its seam after a readable slam; restored local pressure opens the exit.",
+    "interaction": " a native channel prowler exposes its seam after a readable slam; restored local pressure opens the exit.",
+    "continuity_detail": "Authorized crews inspect one isolated service spur. Its scavengers are native animals, not Little Sentinels. Work opens no access to Mother’s later deployment.",
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 10,
+    "optional": false,
+    "dressing": "Readable occupied or abandoned work traces and contextual possessions outside fight lanes; use the regional culture.",
+    "light": "Readable floor, warning rim, shelter silhouette and sound cue; no color-only mechanic.",
+    "layer": "Authored interior design offsets, not surveyed terrain.",
+    "encounter": {
+      "ordinary_packs": 0,
+      "pack_size": 3,
+      "family": "CR012",
+      "boss": true
+    },
+    "skill_fallback": "Supplied part and reachable manual control; optional skill awards only its own practice/material bonus.",
+    "revision": "2026-10-18-consolidated-v1"
+  }
+]

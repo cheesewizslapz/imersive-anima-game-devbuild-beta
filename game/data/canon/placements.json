@@ -1,0 +1,866 @@
+[
+  {
+    "id": "R01",
+    "name": "First Hearth Country",
+    "x": -1496,
+    "y": -14.33,
+    "z": 904,
+    "role": "home, Bartle route, gathering and community",
+    "level": [
+      1,
+      17
+    ],
+    "kind": "regional anchor",
+    "region": "R01",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "R02",
+    "name": "Lantern Uplands",
+    "x": 2920,
+    "y": 61.88,
+    "z": 2088,
+    "role": "quarry, watchtower rescue and depot reopening",
+    "level": [
+      14,
+      40
+    ],
+    "kind": "regional anchor",
+    "region": "R02",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "R03",
+    "name": "Confluence",
+    "x": 648,
+    "y": 5.29,
+    "z": -632,
+    "role": "regional city, guild, witnesses and basin expedition",
+    "level": [
+      40,
+      45
+    ],
+    "kind": "regional anchor",
+    "region": "R03",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "R04",
+    "name": "Stillwater regional source reference",
+    "x": -3128,
+    "y": -65.56835783516526,
+    "z": 2136,
+    "role": "Original region survey reference retained as provenance only. Build inhabited Stillwater at P14/P15; this is not the current city pin.",
+    "level": [
+      45,
+      51
+    ],
+    "kind": "regional anchor",
+    "region": "R04",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "R05",
+    "name": "World Tree Canopy",
+    "x": -1859.0,
+    "y": 293.239990234375,
+    "z": -1220.0,
+    "role": "old city, living canopy and archive",
+    "level": [
+      51,
+      60
+    ],
+    "kind": "regional anchor",
+    "region": "R05",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "R06",
+    "name": "Foreign Quarter and Cradle",
+    "x": 3098.0,
+    "y": 82.01346969604492,
+    "z": 2220.0,
+    "role": "human civic struggle, wartime ruins and limited Mother contact",
+    "level": [
+      60,
+      65
+    ],
+    "kind": "regional anchor",
+    "region": "R06",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "R07",
+    "name": "East Range Underways",
+    "x": 2200,
+    "y": 317.93739318847656,
+    "z": -1368,
+    "role": "mountain capital, engineering archive and deep descent",
+    "level": [
+      65,
+      70
+    ],
+    "kind": "regional anchor",
+    "region": "R07",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "R08",
+    "name": "Western Dragonite regional source reference",
+    "x": -3096,
+    "y": -31.96,
+    "z": 696,
+    "role": "Retained original region landmark, not the current inhabited city pin. P17 and P07 govern the ridge settlement.",
+    "level": [
+      70,
+      89
+    ],
+    "kind": "regional anchor",
+    "region": "R08",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "R09",
+    "name": "Fire Country",
+    "x": -608.0,
+    "y": 476.0843505859375,
+    "z": -3448.0,
+    "role": "orc choices, refuge defense and demon rescue",
+    "level": [
+      71,
+      96
+    ],
+    "kind": "regional anchor",
+    "region": "R09",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "R10",
+    "name": "Asgard Heights",
+    "x": -2120.0,
+    "y": 415.4942932128906,
+    "z": -3460.0,
+    "role": "late city arrival, political authority, storm galleries",
+    "level": [
+      74,
+      90
+    ],
+    "kind": "regional anchor",
+    "region": "R10",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "R11",
+    "name": "Broken Seal Basin",
+    "x": 2930.0,
+    "y": 1196.2020969704683,
+    "z": -3180.0,
+    "role": "restraint stations, rehearsals and final battle",
+    "level": [
+      94,
+      100
+    ],
+    "kind": "regional anchor",
+    "region": "R11",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "D01",
+    "name": "Lantern Quarry",
+    "x": 1784,
+    "y": -72.7,
+    "z": 1416,
+    "role": "Dungeon entrance; interior is a separate authored space with a safe exit.",
+    "level": [
+      14,
+      20
+    ],
+    "kind": "dungeon",
+    "region": "R02",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "D02",
+    "name": "Watchtower Lower Halls",
+    "x": 2920,
+    "y": 60.0,
+    "z": 2088,
+    "role": "Dungeon entrance; interior is a separate authored space with a safe exit.",
+    "level": [
+      24,
+      31
+    ],
+    "kind": "dungeon",
+    "region": "R02",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "D03",
+    "name": "Underford Cistern",
+    "x": 1344,
+    "y": -74.1,
+    "z": 1456,
+    "role": "Dungeon entrance; interior is a separate authored space with a safe exit.",
+    "level": [
+      32,
+      40
+    ],
+    "kind": "dungeon",
+    "region": "R02",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "D04",
+    "name": "Steamcut Caverns",
+    "x": 1200,
+    "y": 50.1,
+    "z": -1550,
+    "role": "Dungeon entrance; interior is a separate authored space with a safe exit.",
+    "level": [
+      42,
+      45
+    ],
+    "kind": "dungeon",
+    "region": "R07",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "D05",
+    "name": "Drowned Causeway",
+    "x": -3420,
+    "y": -45,
+    "z": 1430,
+    "role": "Dungeon entrance; interior is a separate authored space with a safe exit.",
+    "level": [
+      47,
+      51
+    ],
+    "kind": "dungeon",
+    "region": "R04",
+    "authority": "Drowned Causeway entrance relocated with the inhabited lake; authored underwater interior depth is unverified",
+    "collision_verified": false
+  },
+  {
+    "id": "D06",
+    "name": "Rootbound Observatory",
+    "x": -2520,
+    "y": 367.9,
+    "z": -1510,
+    "role": "Dungeon entrance; interior is a separate authored space with a safe exit.",
+    "level": [
+      54,
+      59
+    ],
+    "kind": "dungeon",
+    "region": "R05",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "D07",
+    "name": "Foreign Quarter Approach",
+    "x": 250,
+    "y": 4.3,
+    "z": 1654,
+    "role": "Dungeon entrance; interior is a separate authored space with a safe exit.",
+    "level": [
+      61,
+      65
+    ],
+    "kind": "dungeon",
+    "region": "R01",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "D08",
+    "name": "Brass and Basalt",
+    "x": 2200,
+    "y": 382.2,
+    "z": -1368,
+    "role": "Dungeon entrance; interior is a separate authored space with a safe exit.",
+    "level": [
+      65,
+      70
+    ],
+    "kind": "dungeon",
+    "region": "R07",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "D09",
+    "name": "Hoard Below",
+    "x": -3420,
+    "y": 75.1,
+    "z": -620,
+    "role": "Dungeon entrance; interior is a separate authored space with a safe exit.",
+    "level": [
+      70,
+      78
+    ],
+    "kind": "dungeon",
+    "region": "R08",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "D10",
+    "name": "Stormward Galleries",
+    "x": -2270,
+    "y": 361.1,
+    "z": -3280,
+    "role": "Dungeon entrance; interior is a separate authored space with a safe exit.",
+    "level": [
+      75,
+      79
+    ],
+    "kind": "dungeon",
+    "region": "R10",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "D11",
+    "name": "Childrens Forge",
+    "x": 3098,
+    "y": 106.3,
+    "z": 2220,
+    "role": "Dungeon entrance; interior is a separate authored space with a safe exit.",
+    "level": [
+      80,
+      84
+    ],
+    "kind": "dungeon",
+    "region": "R06",
+    "authority": "existing anchor",
+    "collision_verified": false
+  },
+  {
+    "id": "D12",
+    "name": "Ashen Spillway",
+    "x": 2210,
+    "y": 601.0,
+    "z": -2690,
+    "role": "Dungeon entrance; interior is a separate authored space with a safe exit.",
+    "level": [
+      90,
+      96
+    ],
+    "kind": "dungeon",
+    "region": "R11",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "W01",
+    "name": "Tervuun",
+    "x": 376,
+    "y": -34.5,
+    "z": 1322,
+    "role": "Optional hunt territory; signs, bypass and retreat space required.",
+    "level": [
+      18,
+      25
+    ],
+    "kind": "wilderness boss",
+    "region": "R01",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "W02",
+    "name": "Vareshan",
+    "x": 2350,
+    "y": 86.3,
+    "z": 2770,
+    "role": "Optional hunt territory; signs, bypass and retreat space required.",
+    "level": [
+      32,
+      40
+    ],
+    "kind": "wilderness boss",
+    "region": "R02",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "W03",
+    "name": "Osvarek",
+    "x": 1440,
+    "y": 62.1,
+    "z": -1830,
+    "role": "Optional hunt territory; signs, bypass and retreat space required.",
+    "level": [
+      44,
+      50
+    ],
+    "kind": "wilderness boss",
+    "region": "R07",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "W04",
+    "name": "Veshuk",
+    "x": -2740,
+    "y": -25.1,
+    "z": 2440,
+    "role": "Optional hunt territory; signs, bypass and retreat space required.",
+    "level": [
+      48,
+      56
+    ],
+    "kind": "wilderness boss",
+    "region": "R04",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "W05",
+    "name": "Aelkora",
+    "x": -2700,
+    "y": 168.6,
+    "z": -850,
+    "role": "Optional hunt territory; signs, bypass and retreat space required.",
+    "level": [
+      56,
+      64
+    ],
+    "kind": "wilderness boss",
+    "region": "R05",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "W06",
+    "name": "Veyrusk",
+    "x": 510,
+    "y": -9.1,
+    "z": 1810,
+    "role": "Optional hunt territory; signs, bypass and retreat space required.",
+    "level": [
+      62,
+      70
+    ],
+    "kind": "wilderness boss",
+    "region": "R01",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "W07",
+    "name": "Druvoth",
+    "x": 2640,
+    "y": 606.0,
+    "z": -1900,
+    "role": "Optional hunt territory; signs, bypass and retreat space required.",
+    "level": [
+      68,
+      76
+    ],
+    "kind": "wilderness boss",
+    "region": "R07",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "W08",
+    "name": "Vaelkir",
+    "x": -3370,
+    "y": 423.6,
+    "z": -1800,
+    "role": "Optional hunt territory; signs, bypass and retreat space required.",
+    "level": [
+      72,
+      82
+    ],
+    "kind": "wilderness boss",
+    "region": "R05",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "W09",
+    "name": "Esharuun",
+    "x": -1770,
+    "y": 277.6,
+    "z": -2780,
+    "role": "Optional hunt territory; signs, bypass and retreat space required.",
+    "level": [
+      78,
+      90
+    ],
+    "kind": "wilderness boss",
+    "region": "R10",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "W10",
+    "name": "Zharveth",
+    "x": 580,
+    "y": 558.7,
+    "z": -3410,
+    "role": "Optional hunt territory; signs, bypass and retreat space required.",
+    "level": [
+      88,
+      100
+    ],
+    "kind": "wilderness boss",
+    "region": "R09",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "P01",
+    "name": "Old Crown Ford",
+    "x": -1040,
+    "y": -39.2,
+    "z": 1260,
+    "role": "First recurring town; Elda, Jory, Ketta, meals, public workshops and homes.",
+    "level": [
+      5,
+      40
+    ],
+    "kind": "story service",
+    "region": "R01",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "P02",
+    "name": "Hal Landing",
+    "x": 460,
+    "y": -18.9,
+    "z": -300,
+    "role": "Landing evidence with readable ordinary and surge water marks.",
+    "level": [
+      40,
+      45
+    ],
+    "kind": "story service",
+    "region": "R03",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "P03",
+    "name": "Wenna Growing Ground",
+    "x": 830,
+    "y": 8.4,
+    "z": -820,
+    "role": "Curved damage boundary beside healthy plants; no new mutation cure.",
+    "level": [
+      40,
+      45
+    ],
+    "kind": "story service",
+    "region": "R03",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "P04",
+    "name": "Sera Lookout",
+    "x": 1050,
+    "y": 82.3,
+    "z": -1200,
+    "role": "Ridge sightline ties witness timing together.",
+    "level": [
+      40,
+      45
+    ],
+    "kind": "story service",
+    "region": "R03",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "P05",
+    "name": "Stillwater stilt-town visitor landing",
+    "x": -3160,
+    "y": 3,
+    "z": 1440,
+    "role": "Air-breather arrival, visitor capsule and public ferry; no compulsory diving skill.",
+    "level": [
+      45,
+      51
+    ],
+    "kind": "story service",
+    "region": "R04",
+    "authority": "Superseded surface-landing candidate moved to screenshot-selected lake; water-relative design Y",
+    "collision_verified": false
+  },
+  {
+    "id": "P06",
+    "name": "Elven Public Approach",
+    "x": -1187.2,
+    "y": 293.2,
+    "z": -1062.4,
+    "role": "Public access only; current tree geometry must determine final door clearance.",
+    "level": [
+      51,
+      60
+    ],
+    "kind": "story service",
+    "region": "R05",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "P07",
+    "name": "Dragonite lower refuge terraces",
+    "x": -3580,
+    "y": 93.3,
+    "z": -260,
+    "role": "Vesk shelters residents before dragon confrontation.",
+    "level": [
+      70,
+      89
+    ],
+    "kind": "story service",
+    "region": "R08",
+    "authority": "User ridge-and-valley homeland revision; dry-ground and safety fit unverified",
+    "collision_verified": false
+  },
+  {
+    "id": "P08",
+    "name": "Ash Refuge",
+    "x": -200,
+    "y": 473.8,
+    "z": -3220,
+    "role": "Mazka leads residents; on the current Fire Country approach, not the obsolete orc starting marker.",
+    "level": [
+      71,
+      94
+    ],
+    "kind": "story service",
+    "region": "R09",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "P09",
+    "name": "Joint Work Camp",
+    "x": 2112,
+    "y": 470.4,
+    "z": -2518,
+    "role": "Crew staging, rehearsal, supplies and isolated carrier handling.",
+    "level": [
+      94,
+      100
+    ],
+    "kind": "story service",
+    "region": "R11",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "P10",
+    "name": "Western Fragment Arena",
+    "x": -3430,
+    "y": 157.8,
+    "z": -1030,
+    "role": "Dragon restraint grounds; prove safe route and no forced flight.",
+    "level": [
+      84,
+      89
+    ],
+    "kind": "story service",
+    "region": "R05",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "P11",
+    "name": "Fire Fragment Arena",
+    "x": 350,
+    "y": 257.8,
+    "z": -3590,
+    "role": "Demon restraint ground; local authority and safe evacuation corridor.",
+    "level": [
+      89,
+      94
+    ],
+    "kind": "story service",
+    "region": "R09",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "P12",
+    "name": "Seal Carrier Chamber",
+    "x": 2700,
+    "y": 1040.8,
+    "z": -2990,
+    "role": "Nonliving warped carriers isolated from water and ordinary circulation; inside authored worksite.",
+    "level": [
+      94,
+      100
+    ],
+    "kind": "story service",
+    "region": "R11",
+    "authority": "designer candidate",
+    "collision_verified": false
+  },
+  {
+    "id": "P13",
+    "name": "Neravel concealed lake city",
+    "x": -3520,
+    "z": -3320,
+    "y": -35,
+    "role": "Second submerged Fish-folk city in the northern lake selected in the user screenshot, west of Asgard; not on the previous land candidate.",
+    "level": [
+      65,
+      90
+    ],
+    "kind": "story service",
+    "region": "R10",
+    "authority": "User screenshot selects the lake; exact depth and internal transform are designer candidates",
+    "collision_verified": false
+  },
+  {
+    "id": "P14",
+    "name": "Stillwater concealed lake city",
+    "x": -3500,
+    "y": -35,
+    "z": 1280,
+    "region": "R04",
+    "role": "First submerged city in the user-selected lake south of the western hold; existing regional source anchor is retained only as provenance.",
+    "level": [
+      45,
+      51
+    ],
+    "kind": "story service",
+    "authority": "Screenshot-selected waterbody; design position and water-relative Y, not verified water level or depth",
+    "collision_verified": false
+  },
+  {
+    "id": "P15",
+    "name": "Stillwater stilt town",
+    "x": -3160,
+    "y": 3,
+    "z": 1440,
+    "region": "R04",
+    "role": "Visible stilt town and visitor reception above the eastern part of the lake; shore connection requires blockout.",
+    "level": [
+      45,
+      51
+    ],
+    "kind": "story service",
+    "authority": "Screenshot-selected waterbody; design position and water-relative Y, not verified water level or depth",
+    "collision_verified": false
+  },
+  {
+    "id": "P16",
+    "name": "Neravel stilt town",
+    "x": -3040,
+    "y": 3,
+    "z": -3260,
+    "region": "R10",
+    "role": "Visible ridge-side stilt settlement and concealed visitor descent into the northern lake city.",
+    "level": [
+      65,
+      90
+    ],
+    "kind": "story service",
+    "authority": "Screenshot-selected waterbody; design position and water-relative Y, not verified water level or depth",
+    "collision_verified": false
+  },
+  {
+    "id": "P17",
+    "name": "Dragonite upper ridge homes",
+    "x": -3720,
+    "y": 384.8,
+    "z": -1460,
+    "region": "R08",
+    "role": "Main Dragonite settlement on the screenshot-selected range, replacing the compact lake-side hold candidate; descend by sheltered public routes to lower refuge terraces.",
+    "level": [
+      70,
+      89
+    ],
+    "kind": "story service",
+    "authority": "User selected the whole mountain range; exact terraces and safe corridors are blockout candidates",
+    "collision_verified": false
+  },
+  {
+    "id": "D13",
+    "name": "Rootshelter Grotto",
+    "x": -1400,
+    "y": null,
+    "z": 1390,
+    "role": "Optional regional dungeon entrance; separate authored interior",
+    "level": [
+      8,
+      15
+    ],
+    "kind": "dungeon",
+    "region": "R01",
+    "authority": "2026-10-18-consolidated-v1",
+    "collision_verified": false
+  },
+  {
+    "id": "D14",
+    "name": "The Countercurrent Vault",
+    "x": 640,
+    "y": null,
+    "z": -200,
+    "role": "Optional regional dungeon entrance; separate authored interior",
+    "level": [
+      40,
+      45
+    ],
+    "kind": "dungeon",
+    "region": "R03",
+    "authority": "2026-10-18-consolidated-v1",
+    "collision_verified": false
+  },
+  {
+    "id": "D15",
+    "name": "Ashbound Foundry",
+    "x": -188,
+    "y": null,
+    "z": -3098,
+    "role": "Optional regional dungeon entrance; separate authored interior",
+    "level": [
+      71,
+      94
+    ],
+    "kind": "dungeon",
+    "region": "R09",
+    "authority": "2026-10-18-consolidated-v1",
+    "collision_verified": false
+  },
+  {
+    "id": "D16",
+    "name": "The Severed Service Conduit",
+    "x": 2840,
+    "y": null,
+    "z": 2100,
+    "role": "Optional regional dungeon entrance; separate authored interior",
+    "level": [
+      61,
+      65
+    ],
+    "kind": "dungeon",
+    "region": "R06",
+    "authority": "2026-10-18-consolidated-v1",
+    "collision_verified": false
+  }
+]

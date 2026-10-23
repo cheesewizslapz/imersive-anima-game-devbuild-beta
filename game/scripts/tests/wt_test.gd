@@ -137,7 +137,7 @@ func _make_cam() -> void:
 	cam.current = true
 
 func _load_scene(path: String) -> Node:
-	var ps = load(path)
+	var ps: Variant = load(path)
 	if ps == null:
 		push_error("missing " + path)
 		return null
@@ -168,7 +168,7 @@ func _load_islands() -> void:
 	_log("island nodes " + str(island_nodes.size()))
 	var best_n: Node3D = null
 	var best_r := 420.0
-	for k in island_nodes.keys():
+	for k: Variant in island_nodes.keys():
 		var nd: Node3D = island_nodes[k]
 		_log("island " + str(k) + " at " + str(nd.global_position))
 		if k == "ISLAND_03": best_n = nd
@@ -177,7 +177,7 @@ func _load_islands() -> void:
 		views.append(["island_top", c + Vector3(best_r * 0.35, best_r * 0.55, best_r * 0.75), c + Vector3(0, best_r * 0.12, 0)])
 		views.append(["island_under", c + Vector3(best_r * 0.3, -best_r * 0.35, best_r * 0.7), c + Vector3(0, -best_r * 0.2, 0)])
 	if not _flag("_wt_noflora.flag"):
-		var fl = preload("res://scripts/tests/wt_flora.gd").new()
+		var fl: Variant = preload("res://scripts/tests/wt_flora.gd").new()
 		var jf := "island_flora_instances_lod1.json"
 		if f == "world_tree_v4_islands_base.glb": jf = "island_flora_instances.json"
 		_log("flora " + str(fl.build(island_nodes, DIR + jf)))
@@ -215,7 +215,7 @@ func _water() -> StandardMaterial3D:
 
 func _restyle(root: Node) -> void:
 	var cache := {}
-	for mi in _meshes(root):
+	for mi: Variant in _meshes(root):
 		var m: Mesh = mi.mesh
 		if m == null: continue
 		for s in m.get_surface_count():
@@ -224,13 +224,13 @@ func _restyle(root: Node) -> void:
 			if mat != null: nm = String(mat.resource_name)
 			var rep: Material = null
 			match nm:
-				"M_Anima": rep = _cached(cache, nm, func(): return _emissive(Color(0.25, 0.95, 0.85), 3.2))
-				"M_AnimaViolet": rep = _cached(cache, nm, func(): return _emissive(Color(0.62, 0.38, 1.0), 2.8))
-				"M_Bloom": rep = _cached(cache, nm, func(): return _emissive(Color(1.0, 0.4, 0.85), 2.6, 0.2))
-				"M_VineIndigo": rep = _cached(cache, nm, func(): return _emissive(Color(0.25, 0.2, 0.9), 1.4, 0.15))
-				"M_VineViolet": rep = _cached(cache, nm, func(): return _emissive(Color(0.5, 0.3, 0.95), 1.6, 0.15))
-				"M_VineTeal": rep = _cached(cache, nm, func(): return _emissive(Color(0.2, 0.85, 0.8), 1.8, 0.15))
-				"M_Water": rep = _cached(cache, nm, func(): return _water())
+				"M_Anima": rep = _cached(cache, nm, func() -> Material: return _emissive(Color(0.25, 0.95, 0.85), 3.2))
+				"M_AnimaViolet": rep = _cached(cache, nm, func() -> Material: return _emissive(Color(0.62, 0.38, 1.0), 2.8))
+				"M_Bloom": rep = _cached(cache, nm, func() -> Material: return _emissive(Color(1.0, 0.4, 0.85), 2.6, 0.2))
+				"M_VineIndigo": rep = _cached(cache, nm, func() -> Material: return _emissive(Color(0.25, 0.2, 0.9), 1.4, 0.15))
+				"M_VineViolet": rep = _cached(cache, nm, func() -> Material: return _emissive(Color(0.5, 0.3, 0.95), 1.6, 0.15))
+				"M_VineTeal": rep = _cached(cache, nm, func() -> Material: return _emissive(Color(0.2, 0.85, 0.8), 1.8, 0.15))
+				"M_Water": rep = _cached(cache, nm, func() -> Material: return _water())
 				"M_VoidGlass":
 					var gi := int(abs(hash(String(mi.get_path())))) % GLASS.size()
 					if ResourceLoader.exists(GLASS[gi]) and not _flag("_wt_noglass.flag"):
@@ -248,7 +248,7 @@ func _restyle(root: Node) -> void:
 						b.cull_mode = BaseMaterial3D.CULL_DISABLED
 						if b.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
 							b.alpha_scissor_threshold = 0.5
-						rep = _cached(cache, String(mat.resource_path) + nm + str(mat.get_instance_id()), func(): return b)
+						rep = _cached(cache, String(mat.resource_path) + nm + str(mat.get_instance_id()), func() -> Material: return b)
 			if rep != null:
 				mi.set_surface_override_material(s, rep)
 
@@ -273,7 +273,7 @@ func _meshes(n: Node) -> Array:
 
 # ---- camera / input --------------------------------------------------------
 func _goto(i: int) -> void:
-	var v = views[i]
+	var v: Variant = views[i]
 	cam.global_position = v[1]
 	cam.look_at(v[2], Vector3.UP)
 	yaw = cam.rotation.y
@@ -282,7 +282,7 @@ func _goto(i: int) -> void:
 func _process(dt: float) -> void:
 	t_total += dt
 	if drift_on:
-		for d in drift:
+		for d: Variant in drift:
 			var n: Node3D = d["n"]
 			var t: float = t_total * d["sp"] + d["ph"]
 			n.position = d["p"] + Vector3(sin(t) * d["amp"], sin(t * 1.3 + 1.0) * d["amp"] * 0.7, cos(t * 0.8) * d["amp"])

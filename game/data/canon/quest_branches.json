@@ -1,0 +1,76 @@
+[
+  {
+    "id": "BR_KEEP",
+    "quest": "MQ01",
+    "options": [
+      "letter",
+      "small tool",
+      "family token",
+      "decline keepsake"
+    ],
+    "effect": "Personal memory and optional homecoming acknowledgment; no stat or progression advantage, including if declined."
+  },
+  {
+    "id": "BR_FISH",
+    "quest": "S10",
+    "options": [
+      "observe and document",
+      "lawful catch"
+    ],
+    "effect": "Both produce verified catch evidence and the same story reward; only the catch yields a fish material."
+  },
+  {
+    "id": "BR_GARDEN",
+    "quest": "S12",
+    "options": [
+      "new shelter outside beds",
+      "protected gap beneath outer bed"
+    ],
+    "effect": "Garden remains usable and the animal remains changed; select the visible boundary arrangement."
+  },
+  {
+    "id": "BR_MEMORIAL",
+    "quest": "S18",
+    "options": [
+      "private delivery",
+      "permitted public display"
+    ],
+    "effect": "Recipient chooses permitted placement; acknowledge that choice without a hidden combat advantage."
+  },
+  {
+    "id": "BR_WORK",
+    "quest": "S24",
+    "options": [
+      "help station keeper first",
+      "help surface mason first"
+    ],
+    "effect": "Both chosen livelihoods are completed; order changes the first return conversation."
+  },
+  {
+    "id": "BR_BANNER",
+    "quest": "S43",
+    "options": [
+      "remove unauthorized banner",
+      "replace with agreed local sign"
+    ],
+    "effect": "No claim of unanimous political allegiance; the main hearing remains possible."
+  },
+  {
+    "id": "BR_HOARD",
+    "quest": "S57",
+    "options": [
+      "reconnoiter and return later",
+      "attempt the hunt now"
+    ],
+    "effect": "Retreat remains valid; canonical death occurs only on successful first defeat."
+  },
+  {
+    "id": "BR_JORY",
+    "quest": "MQ11",
+    "options": [
+      "protect immediate victims",
+      "secure testimony after the incident"
+    ],
+    "effect": "Both establish lawful evidence and help; neither forces allegiance to Corin's crown project."
+  }
+]

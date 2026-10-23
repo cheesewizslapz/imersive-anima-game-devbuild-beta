@@ -1,0 +1,29 @@
+{
+ "run_id": "20261020-073418",
+ "tier": "smoke",
+ "jobs": [
+  "npcs"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "npcs",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 1,
+   "first_errors": [
+    "SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'Array'."
+   ],
+   "known_errors": [],
+   "timed_out": true,
+   "exit": 1,
+   "seconds": 900.5,
+   "tail": [
+    "NPCS PASS  the Campaign autoload exists  "
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-073418\\npcs.log"
+  }
+ ],
+ "known_errors": {}
+}

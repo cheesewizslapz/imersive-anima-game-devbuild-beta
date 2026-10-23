@@ -1,0 +1,96 @@
+[
+  {
+    "id": "MOUNT01",
+    "name": "Tharuun",
+    "region": "R01",
+    "type": "ground",
+    "license_level": 20,
+    "description": "Broad-footed grazer; sure-footed and calm around wagons.",
+    "price_gold": 60,
+    "account_collection": true,
+    "combat": false
+  },
+  {
+    "id": "MOUNT02",
+    "name": "Orushai",
+    "region": "R04",
+    "type": "aquatic",
+    "license_level": 20,
+    "description": "Amphibious long-bodied mount with a stable surface harness.",
+    "price_gold": 60,
+    "account_collection": true,
+    "combat": false
+  },
+  {
+    "id": "MOUNT03",
+    "name": "Aelruun",
+    "region": "R05",
+    "type": "ground",
+    "license_level": 20,
+    "description": "Light forest mount with branch-clearing antler silhouette, not flight.",
+    "price_gold": 60,
+    "account_collection": true,
+    "combat": false
+  },
+  {
+    "id": "MOUNT04",
+    "name": "Kharuun",
+    "region": "R07",
+    "type": "ground",
+    "license_level": 20,
+    "description": "Heavy climbing grazer bred around broad mountain trails.",
+    "price_gold": 60,
+    "account_collection": true,
+    "combat": false
+  },
+  {
+    "id": "MOUNT05",
+    "name": "Ilyvar",
+    "region": "R08",
+    "type": "ground",
+    "license_level": 20,
+    "description": "Strong terrestrial mount whose short wing display assists balance only.",
+    "price_gold": 60,
+    "account_collection": true,
+    "combat": false
+  },
+  {
+    "id": "MOUNT06",
+    "name": "Zharukai",
+    "region": "R09",
+    "type": "ground",
+    "license_level": 20,
+    "description": "Heat-country runner with protected feet and a shaded saddle.",
+    "price_gold": 60,
+    "account_collection": true,
+    "combat": false
+  },
+  {
+    "id": "MOUNT07",
+    "name": "Eshavorn",
+    "region": "R10",
+    "type": "flying",
+    "license_level": 65,
+    "description": "Large willing aerial mount; flight qualification quest, substantial payment and flight license required.",
+    "price_gold": 60,
+    "account_collection": true,
+    "combat": false,
+    "acquisition_rule": "MOUNT_ACQUIRE_FIRST_FLIGHT",
+    "requires_quest_completion": true,
+    "first_purchase_vendor": "VENDOR_FLIGHT_ELVEN",
+    "qualification_quest": "QFLY03"
+  },
+  {
+    "id": "MOUNT08",
+    "name": "Varushi",
+    "region": "R01",
+    "type": "ground",
+    "license_level": 20,
+    "description": "An ordinary sure-footed riding animal; no faction rank required. Broad saddle fits all seven peoples.",
+    "price_gold": 18,
+    "account_collection": true,
+    "combat": false,
+    "acquisition_rule": "MOUNT_ACQUIRE_FIRST",
+    "requires_quest_completion": true
+  }
+]

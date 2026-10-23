@@ -34,7 +34,7 @@ func _run() -> void:
 	var pool: Array = hub.get_children() + hub.get_node("Terrain").get_children()
 	for n: Node in pool:
 		var key := String(n.name).to_lower()
-		for w in ["layout", "flora", "life", "water8k", "village", "grass", "jungle", "plant", "wild", "sparring", "ruin"]:
+		for w: String in ["layout", "flora", "life", "water8k", "village", "grass", "jungle", "plant", "wild", "sparring", "ruin"]:
 			if key.contains(w):
 				groups[String(n.name)] = n
 				break

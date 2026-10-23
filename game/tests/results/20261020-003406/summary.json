@@ -1,0 +1,30 @@
+{
+ "run_id": "20261020-003406",
+ "tier": "smoke",
+ "jobs": [
+  "charscreen"
+ ],
+ "passed": 1,
+ "total": 1,
+ "results": [
+  {
+   "name": "charscreen",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 39.3,
+   "tail": [
+    "CHARSCREEN PASS  s19_valka: the weapon's handle lies within 6 cm of the hand bone  own 3.6, maul 3.6, axe 3.6 cm",
+    "CHARSCREEN PASS  s21_szyra loads (its own model, 65 bones)  ",
+    "CHARSCREEN PASS  s21_szyra walks, runs and attacks with the game's animations  11.1 m, states [\"idle\", \"walk\", \"jog\", \"sprint\", \"action\"], action Sword_Regular_A",
+    "CHARSCREEN PASS  s21_szyra: the weapon's handle lies within 6 cm of the hand bone  own 3.6, maul 3.6, axe 3.6 cm",
+    "CHARSCREEN failures: 0",
+    "CHARSCREEN RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-003406\\charscreen.log"
+  }
+ ]
+}

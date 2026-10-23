@@ -51,10 +51,27 @@ uniform highp sampler2DArray _color_maps : source_color, filter_linear_mipmap_an
 group_uniforms terrain3d;
 uniform float color_map_strength : hint_range(0.0, 1.0) = 1.0;   // how much Terrain3D's painted colours tint the ground
 uniform sampler2D tree_forest_floor : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+// build-1-40 A3: the woodland homestead's forest floor and its home pad / trail soil (the pilot's ground textures)
+uniform sampler2D homestead_forest : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D homestead_path : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 group_uniforms;
 
 varying vec3 v_vertex;
 varying vec3 v_normal;
+
+// build-1-40 A3: the homestead trail (pilot path_points, site-local metres; the site origin is world (-1496, 904)).
+const vec2 HS_ORIGIN = vec2(-1496.0, 904.0);
+const vec2 HS_PATH[6] = vec2[](vec2(0.0, 8.0), vec2(8.0, 14.0), vec2(21.0, 17.0), vec2(32.0, 26.0), vec2(40.0, 37.0), vec2(55.0, 45.0));
+float hs_path_distance(vec2 p) {
+	float d = 10000.0;
+	for (int i = 0; i < 5; i++) {
+		vec2 a = HS_PATH[i];
+		vec2 v = HS_PATH[i + 1] - a;
+		vec2 q = a + v * clamp(dot(p - a, v) / dot(v, v), 0.0, 1.0);
+		d = min(d, distance(p, q));
+	}
+	return d;
+}
 
 // From Terrain3D: world XZ (in vertices) -> texel inside a region + region layer (-1 = no region).
 ivec3 get_index_coord(const vec2 uv, const int search) {
@@ -170,6 +187,25 @@ void fragment() {
 		vec3 litter = texture(tree_forest_floor, v_vertex.xz / 8.0).rgb;
 		litter *= vec3(0.84, 0.94, 0.76);
 		col = mix(col, litter, edge * slope * (0.62 + patches * 0.28));
+	}
+	// build-1-40 A3: the woodland homestead (replaces the pilot's own ground mesh, which would double the terrain):
+	// its forest floor fades in over about 85 m round the site, with the home pad (6-11 m) and the trail soil on top,
+	// using the pilot ground.gdshader masks and textures (toon-lit here; the pilot's normal maps are not used).
+	vec2 hs = v_vertex.xz - HS_ORIGIN;
+	float hs_r = length(hs - vec2(14.0, 21.0));
+	if (hs_r < 110.0) {
+		float macro = aw_vnoise2(v_vertex.xz * 0.075);
+		float floor_w = 1.0 - smoothstep(70.0 + macro * 10.0, 105.0, hs_r);
+		vec2 turned = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * (v_vertex.xz / 3.5);
+		vec3 forest = mix(texture(homestead_forest, v_vertex.xz / 3.5).rgb, texture(homestead_forest, turned * 0.63 + vec2(17.3, 9.7)).rgb, 0.35 + macro * 0.25);
+		forest *= mix(vec3(0.58, 0.77, 0.63), vec3(0.92, 0.94, 0.78), smoothstep(0.2, 0.85, macro)) * vec3(0.80, 0.94, 0.78);
+		float edge_noise = 0.22 * sin(hs.x * 2.7 + hs.y * 0.8) + 0.15 * sin(hs.y * 4.2);
+		float trail = 1.0 - smoothstep(1.0, 2.8, hs_path_distance(hs) + edge_noise);
+		float home = 1.0 - smoothstep(6.0, 11.0, length(hs));
+		float path = smoothstep(0.12, 0.88, max(trail, home * 0.82));
+		vec3 soil = texture(homestead_path, v_vertex.xz / 3.5 * 1.25).rgb * vec3(0.88, 0.83, 0.72);
+		vec3 ground = mix(forest, soil, path);
+		col = mix(col, ground, max(floor_w * smoothstep(0.45, 0.8, wn.y), path));
 	}
 	ALBEDO = col;
 	ROUGHNESS = 1.0;

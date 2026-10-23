@@ -1,0 +1,817 @@
+{
+ "id": "D02",
+ "name": "Watchtower Lower Halls",
+ "revision": "build-1-40 D4 2026-10-19 (provisional)",
+ "provisional": true,
+ "note": "Canon dungeon D02 converted for scripts/dungeon/dungeon_runner.gd by tools/canon_dungeon_to_runner.py. Coordinates are metres in the dungeon's own local frame (x east, z south, y up); a room's y is its floor (PROVISIONAL reading of canon local_center y). Passages are routed by the tool; canon gives topology only. Encounters: res://data/campaign/dungeon_encounters.json.",
+ "canon": {
+  "levels": [
+   24,
+   31
+  ],
+  "region": "R02",
+  "sequence": "Braced entrance → work passages → refuge cistern → rescue exit",
+  "minor_threats": "Hostile scavengers",
+  "first_teach": "Bubbles and loose rubble reveal its path before a worker enters.",
+  "optional_depth": "Older meeting hall opens only after the workers are safe.",
+  "reset": "Active room only; completed narrative facts remain complete.",
+  "loot": "Guaranteed materials plus one D/C equipment result; independent rare bonus roll.",
+  "replay": "Named dead individuals use explicit challenge memory; ordinary packs are different inhabitants.",
+  "entry": "",
+  "solo": true,
+  "party": true,
+  "checkpoints": [
+   "entrance",
+   "secured mid-route",
+   "pre-boss"
+  ],
+  "boss_health_multiplier": 12,
+  "boss_damage_multiplier": 1.4,
+  "sources_sha256": {
+   "dungeons.json": "3518f9d78a26d122ac90a8da23dc7fe95891329b4f4ed444d0ac81c1503254dd",
+   "dungeon_rooms.json": "7ee7f10ac9d5277dfc81dabce33ad224be51ef2d7defd766e62d399264d5dd78",
+   "dungeon_room_connections.json": "73310fd8896734973d04ab3ab6b4d8defa0b3c512c0a70fd62ee485f17440924",
+   "creatures.json": "1b3c6a23192e74ae6b76ae2c76df18d1ebb70d1300631247d1bd05281f3be0ba",
+   "creature_attacks.json": "3f3e1d6b21174ac6a3159acd57017afb0a06461ad55c606b922383aba837d1f4",
+   "special_encounter_actors.json": "9c8b16afb1184f1c151e98065623e8a479b568be60bfad0070b69d089674675b",
+   "loot_tables.json": "a1f7d867ed1a946b4e73be8f2125d3947f362f7eefc8f7378e98730770393eb0",
+   "terrain_fit.json": "3412452c513c79ca75a4fed7891febc9a782643585ed70c4ce8e20ff748d973b"
+  }
+ },
+ "world_anchor": {
+  "entrance_survey_xyz": [
+   2920.0,
+   61.884,
+   2088.0
+  ],
+  "entrance_status": "surface_fit",
+  "grave_id": "GRAVE_D02",
+  "grave_survey_xyz": [
+   2944.0,
+   61.877,
+   2064.0
+  ],
+  "note": "terrain_fit.json survey; the portal, interior roof and collision are separate blockout gates."
+ },
+ "grid": 4.0,
+ "spawn": {
+  "room": "D02_ROOM01",
+  "at": [
+   -7.0,
+   0.0
+  ],
+  "yaw_deg": -90.0
+ },
+ "start_room": "D02_ROOM01",
+ "boss_room": "D02_ROOM03",
+ "boss_id": "CR004",
+ "entrance": {
+  "room": "D02_ROOM01",
+  "slot": "D02_entrance"
+ },
+ "exit": {
+  "room": "D02_ROOM04",
+  "slot": "D02_exit",
+  "requires": "boss_clear"
+ },
+ "checkpoints": [
+  {
+   "id": "entrance",
+   "room": "D02_ROOM01",
+   "slot": "D02_cp_entrance"
+  },
+  {
+   "id": "secured mid-route",
+   "room": "D02_ROOM02",
+   "slot": "D02_cp_mid"
+  },
+  {
+   "id": "pre-boss",
+   "room": "D02_ROOM02",
+   "slot": "D02_cp_pre_boss"
+  }
+ ],
+ "main_path": [
+  "D02_ROOM01",
+  "D02_ROOM02",
+  "D02_ROOM03"
+ ],
+ "tiers": [
+  "common",
+  "uncommon",
+  "rare",
+  "epic",
+  "legendary"
+ ],
+ "fall": {
+  "cost_fraction": 0.05,
+  "below_floor": 3.5,
+  "hard_floor_y": -30.0,
+  "probe": 1.0
+ },
+ "lights": {
+  "max_live": 12,
+  "refresh_s": 0.25
+ },
+ "lamp": {
+  "color": [
+   1.0,
+   0.72,
+   0.35
+  ],
+  "energy": 1.1,
+  "range": 7.5
+ },
+ "keys": {},
+ "rooms": [
+  {
+   "id": "D02_ROOM01",
+   "name": "Braced Threshold",
+   "kind": "threshold",
+   "c": [
+    0.0,
+    0.0
+   ],
+   "s": [
+    24.0,
+    22.0
+   ],
+   "y": 0.0,
+   "h": 12.0,
+   "mat": "room",
+   "optional": false,
+   "sockets": [
+    {
+     "id": "E",
+     "side": "E",
+     "off": 7.0
+    }
+   ],
+   "slots": [
+    {
+     "id": "D02_entrance",
+     "type": "entrance",
+     "at": [
+      -9.5,
+      0.0
+     ],
+     "world_anchor": "entrance",
+     "text": "Way out to the surface."
+    },
+    {
+     "id": "D02_cp_entrance",
+     "type": "rest",
+     "checkpoint": "entrance",
+     "at": [
+      -7.0,
+      3.0
+     ]
+    },
+    {
+     "id": "D02_ROOM01_objective",
+     "type": "objective",
+     "at": [
+      -3.6,
+      6.6
+     ],
+     "text": "Inspect the fastening and secure the retreat checkpoint",
+     "landmark": "Tools left ready to leave and outside fastenings",
+     "optional": false
+    }
+   ],
+   "canon": {
+    "local_center": [
+     0,
+     0,
+     0
+    ],
+    "size_m": [
+     24,
+     12,
+     22
+    ],
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "continuity_detail": "Proof of human agency before any animal attack",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+   }
+  },
+  {
+   "id": "D02_ROOM02",
+   "name": "Work Spine",
+   "kind": "hall",
+   "c": [
+    60.0,
+    18.0
+   ],
+   "s": [
+    74.0,
+    16.0
+   ],
+   "y": 0.0,
+   "h": 12.0,
+   "mat": "room",
+   "optional": false,
+   "sockets": [
+    {
+     "id": "N",
+     "side": "N",
+     "off": -33.0
+    },
+    {
+     "id": "E",
+     "side": "E",
+     "off": -4.0
+    }
+   ],
+   "slots": [
+    {
+     "id": "D02_cp_mid",
+     "type": "rest",
+     "checkpoint": "secured mid-route",
+     "at": [
+      -30.0,
+      -4.0
+     ]
+    },
+    {
+     "id": "D02_cp_pre_boss",
+     "type": "rest",
+     "checkpoint": "pre-boss",
+     "at": [
+      33.0,
+      -5.5
+     ],
+     "text": "Boss-room entry shows the retreat and checkpoint rule (ch18 acceptance)."
+    },
+    {
+     "id": "D02_ROOM02_objective",
+     "type": "objective",
+     "at": [
+      -11.1,
+      4.8
+     ],
+     "text": "Clear packs in two separated work bays",
+     "landmark": "Old labor marks and recent scavenger feeding",
+     "optional": false
+    },
+    {
+     "id": "D02_ROOM02_c1",
+     "type": "creature",
+     "kind": "PROV_HOSTILE_SCAVENGER",
+     "at": [
+      -8.633,
+      3.0
+     ],
+     "leash": 8,
+     "pack": "D02_ROOM02_p1_1",
+     "level": 27
+    },
+    {
+     "id": "D02_ROOM02_c2",
+     "type": "creature",
+     "kind": "PROV_HOSTILE_SCAVENGER",
+     "at": [
+      -8.633,
+      5.0
+     ],
+     "leash": 8,
+     "pack": "D02_ROOM02_p1_1",
+     "level": 27
+    },
+    {
+     "id": "D02_ROOM02_c3",
+     "type": "creature",
+     "kind": "PROV_HOSTILE_SCAVENGER",
+     "at": [
+      8.633,
+      3.0
+     ],
+     "leash": 8,
+     "pack": "D02_ROOM02_p1_2",
+     "level": 27
+    },
+    {
+     "id": "D02_ROOM02_c4",
+     "type": "creature",
+     "kind": "PROV_HOSTILE_SCAVENGER",
+     "at": [
+      8.633,
+      5.0
+     ],
+     "leash": 8,
+     "pack": "D02_ROOM02_p1_2",
+     "level": 27
+    }
+   ],
+   "canon": {
+    "local_center": [
+     60,
+     0,
+     18
+    ],
+    "size_m": [
+     74,
+     12,
+     16
+    ],
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "continuity_detail": "Stable slab color/shape differs from loose burrow rubble",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+   }
+  },
+  {
+   "id": "D02_ROOM03",
+   "name": "Refuge Cistern",
+   "kind": "boss",
+   "c": [
+    140.0,
+    -12.0
+   ],
+   "s": [
+    44.0,
+    42.0
+   ],
+   "y": 0.0,
+   "h": 18.0,
+   "mat": "room",
+   "optional": false,
+   "sockets": [
+    {
+     "id": "S",
+     "side": "S",
+     "off": -18.0
+    },
+    {
+     "id": "E",
+     "side": "E",
+     "off": 17.0
+    }
+   ],
+   "slots": [
+    {
+     "id": "D02_ROOM03_objective",
+     "type": "objective",
+     "at": [
+      -6.6,
+      12.6
+     ],
+     "text": "Defeat Oruveth, reach survivors and count them",
+     "landmark": "Nell's ration marks and living voices beyond stone",
+     "optional": false
+    },
+    {
+     "id": "D02_boss",
+     "type": "boss",
+     "boss": "CR004",
+     "at": [
+      6.6,
+      0.0
+     ]
+    }
+   ],
+   "canon": {
+    "local_center": [
+     140,
+     0,
+     -12
+    ],
+    "size_m": [
+     44,
+     18,
+     42
+    ],
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "continuity_detail": "No decorative corpse replaces a promised survivor",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+   }
+  },
+  {
+   "id": "D02_ROOM04",
+   "name": "Escape Ramp",
+   "kind": "exit",
+   "c": [
+    220.0,
+    12.0
+   ],
+   "s": [
+    58.0,
+    20.0
+   ],
+   "y": 0.0,
+   "h": 12.0,
+   "mat": "room",
+   "optional": false,
+   "sockets": [
+    {
+     "id": "W",
+     "side": "W",
+     "off": -6.0
+    }
+   ],
+   "slots": [
+    {
+     "id": "D02_exit",
+     "type": "exit",
+     "at": [
+      26.5,
+      0.0
+     ],
+     "requires": "boss_clear",
+     "returns_to": "entrance",
+     "text": "Hold work pauses while crew makes the exit usable"
+    },
+    {
+     "id": "D02_ROOM04_objective",
+     "type": "objective",
+     "at": [
+      -8.7,
+      6.0
+     ],
+     "text": "Hold work pauses while crew makes the exit usable",
+     "landmark": "Nell's passage marks and supplied braces",
+     "optional": false
+    },
+    {
+     "id": "D02_ROOM04_c1",
+     "type": "creature",
+     "kind": "PROV_HOSTILE_SCAVENGER",
+     "at": [
+      -6.767,
+      4.0
+     ],
+     "leash": 8,
+     "pack": "D02_ROOM04_p1_1",
+     "level": 27,
+     "wave": 1
+    },
+    {
+     "id": "D02_ROOM04_c2",
+     "type": "creature",
+     "kind": "PROV_HOSTILE_SCAVENGER",
+     "at": [
+      -6.767,
+      6.0
+     ],
+     "leash": 8,
+     "pack": "D02_ROOM04_p1_1",
+     "level": 27,
+     "wave": 1
+    },
+    {
+     "id": "D02_ROOM04_c3",
+     "type": "creature",
+     "kind": "PROV_HOSTILE_SCAVENGER",
+     "at": [
+      6.767,
+      4.0
+     ],
+     "leash": 8,
+     "pack": "D02_ROOM04_p1_2",
+     "level": 27,
+     "wave": 2
+    },
+    {
+     "id": "D02_ROOM04_c4",
+     "type": "creature",
+     "kind": "PROV_HOSTILE_SCAVENGER",
+     "at": [
+      6.767,
+      6.0
+     ],
+     "leash": 8,
+     "pack": "D02_ROOM04_p1_2",
+     "level": 27,
+     "wave": 2
+    }
+   ],
+   "canon": {
+    "local_center": [
+     220,
+     0,
+     12
+    ],
+    "size_m": [
+     58,
+     12,
+     20
+    ],
+    "entry_width_m": 6,
+    "minimum_combat_clearance_m": 8,
+    "continuity_detail": "Optional old meeting room only unlocks after rescue completion",
+    "light": "Readable route silhouette and safe/unsafe contrast without color-only tells.",
+    "layer": "Local authored space; not a claim of carved live terrain."
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "D02_EDGE01",
+   "a": "D02_ROOM01.E",
+   "b": "D02_ROOM02.N",
+   "kind": "open",
+   "path": [
+    [
+     12.0,
+     7.0
+    ],
+    [
+     27.0,
+     7.0
+    ],
+    [
+     27.0,
+     10.0
+    ]
+   ],
+   "width_m": 6,
+   "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  },
+  {
+   "id": "D02_EDGE02",
+   "a": "D02_ROOM02.E",
+   "b": "D02_ROOM03.S",
+   "kind": "open",
+   "path": [
+    [
+     97.0,
+     14.0
+    ],
+    [
+     122.0,
+     14.0
+    ],
+    [
+     122.0,
+     9.0
+    ]
+   ],
+   "width_m": 6,
+   "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate.",
+   "boss_door": true
+  },
+  {
+   "id": "D02_EDGE03",
+   "a": "D02_ROOM03.E",
+   "b": "D02_ROOM04.W",
+   "kind": "open",
+   "path": [
+    [
+     162.0,
+     5.0
+    ],
+    [
+     176.5,
+     5.0
+    ],
+    [
+     176.5,
+     6.0
+    ],
+    [
+     191.0,
+     6.0
+    ]
+   ],
+   "width_m": 6,
+   "return_route": "Unlock a visible return shortcut after final objective; never trap the player behind a skill gate."
+  }
+ ],
+ "creatures": {
+  "PROV_HOSTILE_SCAVENGER": {
+   "label": "STAND-IN: Hostile scavenger",
+   "canon_id": "PROV_HOSTILE_SCAVENGER",
+   "level": 27,
+   "hp": 724,
+   "reach": 4,
+   "damage": 93,
+   "windup": 0.7,
+   "recover": 0.9,
+   "drop": "normal_enemy",
+   "xp": 0,
+   "moves": [
+    {
+     "id": "PROV_HOSTILE_SCAVENGER_MOVE1",
+     "name": "Testing Strike",
+     "tell_s": 0.7,
+     "active_s": 0.25,
+     "recover_s": 0.9,
+     "reach_m": 4,
+     "coefficient": 0.8,
+     "damage": 93,
+     "warning": "Stand-in: shared canon move template (creature_attacks MOVE1 numbers).",
+     "counter": "Stand-in: step out of the shown reach during the tell.",
+     "provisional": true
+    },
+    {
+     "id": "PROV_HOSTILE_SCAVENGER_MOVE2",
+     "name": "Pressing Attack",
+     "tell_s": 1.2,
+     "active_s": 0.6,
+     "recover_s": 1.6,
+     "reach_m": 14,
+     "coefficient": 1.6,
+     "damage": 186,
+     "warning": "Stand-in: shared canon move template (creature_attacks MOVE2 numbers).",
+     "counter": "Stand-in: step out of the shown reach during the tell.",
+     "provisional": true
+    },
+    {
+     "id": "PROV_HOSTILE_SCAVENGER_MOVE3",
+     "name": "Committed Attack",
+     "tell_s": 1.8,
+     "active_s": 0.9,
+     "recover_s": 2.4,
+     "reach_m": 18,
+     "coefficient": 2.2,
+     "damage": 255,
+     "warning": "Stand-in: shared canon move template (creature_attacks MOVE3 numbers).",
+     "counter": "Stand-in: step out of the shown reach during the tell.",
+     "provisional": true
+    }
+   ],
+   "hp_multiplier": 1.0,
+   "attack_multiplier": 1.0,
+   "leash_note": "Ordinary animals stop pursuit twenty metres beyond the visible territory boundary (creatures.json retreat).",
+   "speed": 4.6,
+   "aggro": 12.0,
+   "hit_radius": 0.8,
+   "height": 1.1,
+   "scale": 0.9,
+   "colour": [
+    0.55,
+    0.5,
+    0.38
+   ],
+   "provisional": true
+  }
+ },
+ "boss": {
+  "CR004": {
+   "label": "Oruveth",
+   "canon_id": "CR004",
+   "level": 30,
+   "hp": 6368,
+   "hp_multiplier": 8,
+   "damage_multiplier": 1.2,
+   "multiplier_source": "creatures.json (PROVISIONAL; dungeons.json says 12 / 1.4)",
+   "reach": 4,
+   "damage": 123,
+   "windup": 0.7,
+   "recover": 0.9,
+   "phases": [
+    {
+     "from": 1.0,
+     "to": 0.65,
+     "moves": [
+      {
+       "id": "CR004_MOVE1",
+       "name": "Testing Strike",
+       "tell_s": 0.7,
+       "active_s": 0.25,
+       "recover_s": 0.9,
+       "reach_m": 4,
+       "coefficient": 0.8,
+       "damage": 123,
+       "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+       "counter": "Use stable slabs; strike during the surfaced feeding pause."
+      },
+      {
+       "id": "CR004_MOVE2",
+       "name": "Burrow Surge",
+       "tell_s": 1.2,
+       "active_s": 0.6,
+       "recover_s": 1.6,
+       "reach_m": 14,
+       "coefficient": 1.6,
+       "damage": 246,
+       "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+       "counter": "Use stable slabs; strike during the surfaced feeding pause."
+      }
+     ],
+     "basis": "canon",
+     "response": "Use stable slabs; strike during the surfaced feeding pause."
+    },
+    {
+     "from": 0.65,
+     "to": 0.3,
+     "moves": [
+      {
+       "id": "CR004_MOVE1",
+       "name": "Testing Strike",
+       "tell_s": 0.7,
+       "active_s": 0.25,
+       "recover_s": 0.9,
+       "reach_m": 4,
+       "coefficient": 0.8,
+       "damage": 123,
+       "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+       "counter": "Use stable slabs; strike during the surfaced feeding pause."
+      },
+      {
+       "id": "CR004_MOVE2",
+       "name": "Burrow Surge",
+       "tell_s": 1.2,
+       "active_s": 0.6,
+       "recover_s": 1.6,
+       "reach_m": 14,
+       "coefficient": 1.6,
+       "damage": 246,
+       "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+       "counter": "Use stable slabs; strike during the surfaced feeding pause."
+      }
+     ],
+     "pressure": {
+      "type": "route_pressure",
+      "text": "A second burrow route opens under loose rubble; stable slabs stay safe.",
+      "provisional": true
+     },
+     "basis": "canon objective; pressure detail provisional",
+     "canon_objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+    },
+    {
+     "from": 0.3,
+     "to": 0.0,
+     "moves": [
+      {
+       "id": "CR004_MOVE1",
+       "name": "Testing Strike",
+       "tell_s": 0.7,
+       "active_s": 0.25,
+       "recover_s": 0.9,
+       "reach_m": 4,
+       "coefficient": 0.8,
+       "damage": 123,
+       "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+       "counter": "Use stable slabs; strike during the surfaced feeding pause."
+      },
+      {
+       "id": "CR004_MOVE3",
+       "name": "Committed Burrow Surge",
+       "tell_s": 1.8,
+       "active_s": 0.9,
+       "recover_s": 2.4,
+       "reach_m": 18,
+       "coefficient": 2.2,
+       "damage": 338,
+       "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+       "counter": "Use stable slabs; strike during the surfaced feeding pause."
+      }
+     ],
+     "gap_s": [
+      0.8,
+      1.4
+     ],
+     "basis": "canon (creature_attacks: committed version below 30%); gap provisional",
+     "canon_objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+    }
+   ],
+   "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap.",
+   "drop": "LOOT_D02",
+   "xp": 0,
+   "phase_thresholds": [
+    0.65,
+    0.3
+   ],
+   "speed": 3.2,
+   "aggro": 40.0,
+   "hit_radius": 2.6,
+   "height": 3.2,
+   "scale": 2.2,
+   "colour": [
+    0.6,
+    0.48,
+    0.35
+   ]
+  }
+ },
+ "loot": {
+  "LOOT_D02": {
+   "id": "LOOT_D02",
+   "encounter": "D02",
+   "materials": "3 matching local common units plus 1 band upgrade-component choice token",
+   "guaranteed_equipment_count": 1,
+   "base_roll": {
+    "D": 60,
+    "C": 40
+   },
+   "bonus_roll": {
+    "none": 80,
+    "B": 15,
+    "A": 4,
+    "S": 0.9,
+    "Legendary": 0.1
+   },
+   "pool": "Matching equip-level band, with at least one usable weapon/armor option for every class.",
+   "trade": "Same-attempt eligible party, two hours online, ends on equip/modify/sale.",
+   "currency_silver": "5 + 2 * encounter level",
+   "pity": "No hidden pity or guaranteed Legendary at launch; rates are explicit."
+  }
+ },
+ "encounters_file": "res://data/campaign/dungeon_encounters.json"
+}

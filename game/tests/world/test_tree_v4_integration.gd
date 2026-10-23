@@ -43,13 +43,13 @@ func run() -> void:
 	var water_data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/world_tree_v4/waterfalls_lod1.json"))
 	var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/world_tree_v4/island_layout_plan.json"))
 	var heads := {}
-	for entry in plan.islands:
+	for entry: Variant in plan.islands:
 		if entry.fall == null: continue
 		var receiver: Dictionary = entry.fall
 		heads[entry.id] = Vector3(receiver.x, receiver.y, receiver.z)
 	check(water_data is Array and water_data.size() == heads.size(), "all planned anima receivers are exported")
 	if water_data is Array:
-		for fall in water_data:
+		for fall: Variant in water_data:
 			var id := str(fall.get("island", ""))
 			if not heads.has(id):
 				check(false, "known waterfall island " + id)
@@ -61,18 +61,18 @@ func run() -> void:
 	var terrain: Object
 	for n in hub.find_children("*", "Terrain3D", true, false): terrain = n.get("data")
 	if terrain:
-		for radius in [0, 250, 500, 720, 900, 1200, 1600]:
-			for direction in [Vector3.FORWARD, Vector3.BACK, Vector3.LEFT, Vector3.RIGHT]:
+		for radius: int in [0, 250, 500, 720, 900, 1200, 1600]:
+			for direction: Vector3 in [Vector3.FORWARD, Vector3.BACK, Vector3.LEFT, Vector3.RIGHT]:
 				var sample: Vector3 = prop.global_position + direction * radius
 				print("TREEWORLD radial radius=", radius, " direction=", direction, " terrain=", terrain.call("get_height", sample))
-		for id in heads:
+		for id: Variant in heads:
 			var source: Vector3 = heads[id]
 			var ground := float(terrain.call("get_height", source))
 			print("TREEWORLD source terrain ", id, " ground=", ground, " water=", source.y)
 			check(is_finite(ground) and absf(ground - source.y) < 1.0, "%s source meets high terrain" % id)
 	var space := root.world_3d.direct_space_state
 	var island_collision: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/world_tree_v4/island_collision_lod1.json"))
-	for id in ["ISLAND_00", "ISLAND_28", "ISLAND_29", "ISLAND_30"]:
+	for id: String in ["ISLAND_00", "ISLAND_28", "ISLAND_29", "ISLAND_30"]:
 		var piece: Dictionary = island_collision[id][0]
 		var xyz: Array = piece.center
 		var radius := float(piece.radius)
@@ -100,7 +100,7 @@ func run() -> void:
 			lander.queue_free()
 	var live_player := hub.get_node("Player") as Node3D
 	live_player.set_physics_process(false)
-	for u in [800, 720, 640, 550, 400, 300, 250, 150, 0]:
+	for u: int in [800, 720, 640, 550, 400, 300, 250, 150, 0]:
 		var p := prop.to_global(Vector3(0, 0, u))
 		live_player.global_position = p + Vector3(0, 4, 0)
 		for i in 20: await physics_frame
@@ -149,8 +149,8 @@ func run() -> void:
 		var first: Node3D = prop.get("island_nodes")["ISLAND_30"]
 		var rock_bounds := AABB()
 		var found_rock := false
-		for mesh_node in prop.call("_meshes", first):
-			for surface in mesh_node.mesh.get_surface_count():
+		for mesh_node: Variant in prop.call("_meshes", first):
+			for surface: int in mesh_node.mesh.get_surface_count():
 				var material: Material = mesh_node.mesh.surface_get_material(surface)
 				if material == null or material.resource_name != "M_Rock": continue
 				var vertices: PackedVector3Array = mesh_node.mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]
@@ -169,7 +169,7 @@ func run() -> void:
 		for i in 30: await process_frame
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(OUT + "tree-island-vine-spirals.png")
-		for view in [["tree-live-entrance", Vector3(0, 35, 850), Vector3(0, 100, 400)], ["tree-live-chamber", Vector3(0, 12, 250), Vector3(0, 120, -150)], ["tree-live-roots", Vector3(700, 80, 800), Vector3(0, 180, 0)], ["tree-live-overview", Vector3(0, 3100, 5800), Vector3(0, 2100, 0)], ["tree-live-canopy", Vector3(2500, 4800, 3800), Vector3(0, 4700, 0)], ["tree-live-islandface", Vector3(-950, 1200, -1400), Vector3(-769, 1402, -515)]]:
+		for view: Array in [["tree-live-entrance", Vector3(0, 35, 850), Vector3(0, 100, 400)], ["tree-live-chamber", Vector3(0, 12, 250), Vector3(0, 120, -150)], ["tree-live-roots", Vector3(700, 80, 800), Vector3(0, 180, 0)], ["tree-live-overview", Vector3(0, 3100, 5800), Vector3(0, 2100, 0)], ["tree-live-canopy", Vector3(2500, 4800, 3800), Vector3(0, 4700, 0)], ["tree-live-islandface", Vector3(-950, 1200, -1400), Vector3(-769, 1402, -515)]]:
 			cam.global_position = prop.to_global(view[1])
 			cam.look_at(prop.to_global(view[2]))
 			player.global_position = cam.global_position - Vector3(0, 3, 0)
@@ -182,7 +182,7 @@ func run() -> void:
 		for i in 30: await process_frame
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(OUT + "tree-ground-profile.png")
-		for id in heads:
+		for id: Variant in heads:
 			var source: Vector3 = heads[id]
 			cam.global_position = source + Vector3(540, 420, 600)
 			cam.look_at(source + Vector3(0, 370, 0))

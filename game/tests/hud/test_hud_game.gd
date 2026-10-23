@@ -110,7 +110,7 @@ func _go() -> void:
 	check(UiActions.bridge == null, "the bridge lets go of the game")
 	check(old_bar != null and old_bar.process_mode == old_mode, "the old ability bar runs again")
 	await _wait(0.3)
-	check(old_bar != null and old_bar.visible == old_bar_visible, "the old ability bar shows again", "%s -> %s" % [str(old_bar_visible), str(old_bar.visible if old_bar else null)])
+	check(old_bar != null and old_bar.visible == old_bar_visible, "the old ability bar shows again", "%s -> %s" % [str(old_bar_visible), (str(old_bar.visible) if old_bar else str(null))])
 	check(catcher.hits.is_empty(), "no HUD errors or warnings in the log", " | ".join(catcher.hits.slice(0, 5)))
 	lines.append("")
 	lines.append("RESULT %s  %d passed, %d failed, %.1f s" % ["PASS" if fails == 0 else "FAIL", passes, fails, float(Time.get_ticks_msec() - t0) / 1000.0])

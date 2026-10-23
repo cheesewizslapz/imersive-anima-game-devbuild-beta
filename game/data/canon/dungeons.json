@@ -1,0 +1,717 @@
+[
+  {
+    "id": "D01",
+    "name": "Lantern Quarry",
+    "levels": [
+      14,
+      20
+    ],
+    "sequence": "Sorting yard → occupied cutting tunnels → deep workface",
+    "minor_threats": "Specific cargo thieves",
+    "boss_creature": "CR003",
+    "first_teach": "Broken cart and hanging dust precede its first charge.",
+    "optional_depth": "A side workface returns personal history after the main assessment.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Active room only; completed narrative facts remain complete.",
+    "loot": "Guaranteed materials plus one D/C equipment result; independent rare bonus roll.",
+    "replay": "Named dead individuals use explicit challenge memory; ordinary packs are different inhabitants.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Read and counter the signature tell using the shown safe response.",
+        "response": "Move sideways and punish the exposed shoulder after collision."
+      },
+      {
+        "hp": "65–30%",
+        "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+      },
+      {
+        "hp": "30–0%",
+        "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+      }
+    ]
+  },
+  {
+    "id": "D02",
+    "name": "Watchtower Lower Halls",
+    "levels": [
+      24,
+      31
+    ],
+    "sequence": "Braced entrance → work passages → refuge cistern → rescue exit",
+    "minor_threats": "Hostile scavengers",
+    "boss_creature": "CR004",
+    "first_teach": "Bubbles and loose rubble reveal its path before a worker enters.",
+    "optional_depth": "Older meeting hall opens only after the workers are safe.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Active room only; completed narrative facts remain complete.",
+    "loot": "Guaranteed materials plus one D/C equipment result; independent rare bonus roll.",
+    "replay": "Named dead individuals use explicit challenge memory; ordinary packs are different inhabitants.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Read and counter the signature tell using the shown safe response.",
+        "response": "Use stable slabs; strike during the surfaced feeding pause."
+      },
+      {
+        "hp": "65–30%",
+        "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+      },
+      {
+        "hp": "30–0%",
+        "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+      }
+    ]
+  },
+  {
+    "id": "D03",
+    "name": "Underford Cistern",
+    "levels": [
+      32,
+      40
+    ],
+    "sequence": "Storage shell → flooded holding bays → loading chamber → lower dock",
+    "minor_threats": "Smuggling watch and lieutenant",
+    "boss_creature": null,
+    "first_teach": "An unrelated cistern pack uses a side bay; smugglers themselves remain the cargo antagonists.",
+    "optional_depth": "A named loading record resolves ownership of recovered cargo.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Active room only; completed narrative facts remain complete.",
+    "loot": "Guaranteed materials plus one D/C equipment result; independent rare bonus roll.",
+    "replay": "Named dead individuals use explicit challenge memory; ordinary packs are different inhabitants.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Read and counter the signature tell using the shown safe response.",
+        "response": "Separate pack pressure using the ravine's broad ledges, not a lethal jump requirement."
+      },
+      {
+        "hp": "65–30%",
+        "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+      },
+      {
+        "hp": "30–0%",
+        "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+      }
+    ],
+    "boss_actor": "ENEMY_SMUGGLER_LIEUTENANT"
+  },
+  {
+    "id": "D04",
+    "name": "Steamcut Caverns",
+    "levels": [
+      42,
+      45
+    ],
+    "sequence": "Cool entrance → work shelves → diverted outlet → optional deep cavity",
+    "minor_threats": "Zhessik",
+    "boss_creature": "CR007",
+    "first_teach": "A pressure hiss and a safe shelf teach the hazard before the larger animal.",
+    "optional_depth": "The lower matriarch is optional; main outlet repair does not fail again.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Active room only; completed narrative facts remain complete.",
+    "loot": "Guaranteed materials plus one D/C equipment result; independent rare bonus roll.",
+    "replay": "Named dead individuals use explicit challenge memory; ordinary packs are different inhabitants.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Read and counter the signature tell using the shown safe response.",
+        "response": "Reach a dry shelf before the pressure release."
+      },
+      {
+        "hp": "65–30%",
+        "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+      },
+      {
+        "hp": "30–0%",
+        "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+      }
+    ]
+  },
+  {
+    "id": "D05",
+    "name": "Drowned Causeway",
+    "levels": [
+      47,
+      51
+    ],
+    "sequence": "Human foundations → later memorial → service galleries → junction",
+    "minor_threats": "Ilkareth",
+    "boss_creature": "CR009",
+    "first_teach": "The supported visitor route shows dry return points before combat.",
+    "optional_depth": "Poacher cargo gallery branches away before urgent repair begins.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Active room only; completed narrative facts remain complete.",
+    "loot": "Guaranteed materials plus one D/C equipment result; independent rare bonus roll.",
+    "replay": "Named dead individuals use explicit challenge memory; ordinary packs are different inhabitants.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Read and counter the signature tell using the shown safe response.",
+        "response": "Use wide maintenance bays; stop the channel hazard before advancing."
+      },
+      {
+        "hp": "65–30%",
+        "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+      },
+      {
+        "hp": "30–0%",
+        "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+      }
+    ]
+  },
+  {
+    "id": "D06",
+    "name": "Rootbound Observatory",
+    "levels": [
+      54,
+      59
+    ],
+    "sequence": "Caretaker approach → old gallery → overgrown instrument court",
+    "minor_threats": "Aelkir",
+    "boss_creature": "CR011",
+    "first_teach": "Branch vibration and retreating young show which growth is inhabited.",
+    "optional_depth": "Field records concern an ordinary abandoned worksite, not archive admission.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Active room only; completed narrative facts remain complete.",
+    "loot": "Guaranteed materials plus one D/C equipment result; independent rare bonus roll.",
+    "replay": "Named dead individuals use explicit challenge memory; ordinary packs are different inhabitants.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Read and counter the signature tell using the shown safe response.",
+        "response": "Move to stable ground between limbs; no fight on a physics-rope bridge."
+      },
+      {
+        "hp": "65–30%",
+        "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+      },
+      {
+        "hp": "30–0%",
+        "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+      }
+    ]
+  },
+  {
+    "id": "D07",
+    "name": "Foreign Quarter Approach",
+    "levels": [
+      61,
+      65
+    ],
+    "sequence": "Domestic foundations → fused streets → service workshop → regulated terminal",
+    "minor_threats": "Salvage extortion crew",
+    "boss_creature": "CR012",
+    "first_teach": "Scratched mineral seams show the scavenger route through alien stone.",
+    "optional_depth": "A functioning Little Sentinel is an ally, never the final loot chest.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Active room only; completed narrative facts remain complete.",
+    "loot": "Guaranteed materials plus one D/C equipment result; independent rare bonus roll.",
+    "replay": "Named dead individuals use explicit challenge memory; ordinary packs are different inhabitants.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Read and counter the signature tell using the shown safe response.",
+        "response": "Circle the rock pillar and attack the unplated flank after its turn."
+      },
+      {
+        "hp": "65–30%",
+        "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+      },
+      {
+        "hp": "30–0%",
+        "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+      }
+    ],
+    "geography_contract": "GEO_FOREIGN_APPROACH"
+  },
+  {
+    "id": "D08",
+    "name": "Brass and Basalt",
+    "levels": [
+      65,
+      70
+    ],
+    "sequence": "Loading floor → old engineering archive → damaged section → crew holdout",
+    "minor_threats": "Passage gang and Druvok",
+    "boss_creature": "CR014",
+    "first_teach": "A supported pillar visibly absorbs the first resonant pulse.",
+    "optional_depth": "Snig enriches a route but is never required to open the archive.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Active room only; completed narrative facts remain complete.",
+    "loot": "Guaranteed materials plus one D/C equipment result; independent rare bonus roll.",
+    "replay": "Named dead individuals use explicit challenge memory; ordinary packs are different inhabitants.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Read and counter the signature tell using the shown safe response.",
+        "response": "Move behind solid supports during the pulse, then approach the side."
+      },
+      {
+        "hp": "65–30%",
+        "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+      },
+      {
+        "hp": "30–0%",
+        "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+      }
+    ]
+  },
+  {
+    "id": "D09",
+    "name": "Hoard Below",
+    "levels": [
+      70,
+      78
+    ],
+    "sequence": "Reconnaissance shelf → treasure approach → nesting chambers → hoard",
+    "minor_threats": "Wild nest defenders",
+    "boss_creature": "CR016",
+    "first_teach": "A long breath scorches a broad empty approach before the player enters.",
+    "optional_depth": "The dragon dies on first canonical defeat; repeats are challenge recollections.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Active room only; completed narrative facts remain complete.",
+    "loot": "Guaranteed materials plus one D/C equipment result; independent rare bonus roll.",
+    "replay": "Named dead individuals use explicit challenge memory; ordinary packs are different inhabitants.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Read and counter the signature tell using the shown safe response.",
+        "response": "Move behind surviving stone, avoid the tail arc and strike after the breath."
+      },
+      {
+        "hp": "65–30%",
+        "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+      },
+      {
+        "hp": "30–0%",
+        "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+      }
+    ]
+  },
+  {
+    "id": "D10",
+    "name": "Stormward Galleries",
+    "levels": [
+      75,
+      79
+    ],
+    "sequence": "Maintained terrace → broken route → reachable roost → observation niche",
+    "minor_threats": "Esharu",
+    "boss_creature": "CR019",
+    "first_teach": "Feathers and crest illuminate a coming sweep; grounded alcoves are visible.",
+    "optional_depth": "Star facsimile is optional context, not Hesta's decisive evidence.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Active room only; completed narrative facts remain complete.",
+    "loot": "Guaranteed materials plus one D/C equipment result; independent rare bonus roll.",
+    "replay": "Named dead individuals use explicit challenge memory; ordinary packs are different inhabitants.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Read and counter the signature tell using the shown safe response.",
+        "response": "Reach the accessible ledge shelter; public access never requires personal flight."
+      },
+      {
+        "hp": "65–30%",
+        "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+      },
+      {
+        "hp": "30–0%",
+        "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+      }
+    ]
+  },
+  {
+    "id": "D11",
+    "name": "Childrens Forge",
+    "levels": [
+      80,
+      84
+    ],
+    "sequence": "Connection halls → salvage work bay → failed assembly → controlled field deployment",
+    "minor_threats": "Salvage captain and independent faulty work assembly",
+    "boss_creature": null,
+    "first_teach": "Scavengers and mechanical hazards are distinct; friendly Littles have clear ally silhouettes.",
+    "optional_depth": "Compatible salvage supports a named optional deployment detail.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Active room only; completed narrative facts remain complete.",
+    "loot": "Guaranteed materials plus one D/C equipment result; independent rare bonus roll.",
+    "replay": "Named dead individuals use explicit challenge memory; ordinary packs are different inhabitants.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Read and counter the signature tell using the shown safe response.",
+        "response": "Circle the rock pillar and attack the unplated flank after its turn."
+      },
+      {
+        "hp": "65–30%",
+        "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+      },
+      {
+        "hp": "30–0%",
+        "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+      }
+    ],
+    "boss_actor": "ENEMY_FAILED_ASSEMBLY"
+  },
+  {
+    "id": "D12",
+    "name": "Ashen Spillway",
+    "levels": [
+      90,
+      96
+    ],
+    "sequence": "Marauder barricade → cooling shelf → plated-beast basin → outer station",
+    "minor_threats": "Heat predators and a specific marauder crew",
+    "boss_creature": "CR017",
+    "first_teach": "Sequential opening plates warn which side will vent.",
+    "optional_depth": "The route supports preparation but never substitutes this beast for the demon.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Active room only; completed narrative facts remain complete.",
+    "loot": "Guaranteed materials plus one D/C equipment result; independent rare bonus roll.",
+    "replay": "Named dead individuals use explicit challenge memory; ordinary packs are different inhabitants.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Read and counter the signature tell using the shown safe response.",
+        "response": "Move away from the open side and attack after plates close."
+      },
+      {
+        "hp": "65–30%",
+        "objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+      },
+      {
+        "hp": "30–0%",
+        "objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+      }
+    ]
+  },
+  {
+    "id": "D13",
+    "name": "Rootshelter Grotto",
+    "levels": [
+      8,
+      15
+    ],
+    "sequence": "Garden-edge descent → Runoff gallery → Optional keeper alcove → Brood chamber",
+    "minor_threats": "Food disturbed by runoff has drawn a territorial brood below the orchard. Restore the bypass and leave its nesting cavity intact.",
+    "boss_creature": "CR001",
+    "boss_name": "Rootwarden Ruvashi",
+    "first_teach": "Root dust rises and the head lowers for 1.8s; dash 12m along a fixed 3m lane, then recover for 2.5s. Sidestep, guard or use the outer refuge. At 65% add one juvenile every 25s, cap two; At 30% two sequential rushes separated by 1.5s. No unavoidable overlap.",
+    "optional_depth": "Optional keeper alcove: gather a small permitted material cache and a personal/context discovery.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 10,
+    "boss_damage_multiplier": 1.3,
+    "reset": "Failed room on wipe; preserve documented records, opened return routes and claimed receipts.",
+    "loot": "Guaranteed useful level-band equipment choice and common materials; optional local pattern. No opening-story gate.",
+    "replay": "Later ordinary inhabitants; named first-clear narrative is not repeated. Unique clear available in explicit recollection.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Root dust rises and the head lowers for 1.8s; dash 12m along a fixed 3m lane, then recover for 2.5s. Sidestep, guard or use the outer refuge. "
+      },
+      {
+        "hp": "65–30%",
+        "objective": " add one juvenile every 25s, cap two; "
+      },
+      {
+        "hp": "30–0%",
+        "objective": " two sequential rushes separated by 1.5s. No unavoidable overlap."
+      }
+    ],
+    "entry": "Available after first-town arrival; never inserted into the homestead/camp/Bartle sequence.",
+    "region": "R01",
+    "main_story_gate": false,
+    "skill_options": [
+      "Foraging: identify material or use supplied guidance.",
+      "Crafting: prepare a fitting or use the caretaker’s supplied part."
+    ],
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D14",
+    "name": "The Countercurrent Vault",
+    "levels": [
+      40,
+      45
+    ],
+    "sequence": "Working-quay threshold → Counterweight hall → Storage side-gallery → Vent chamber",
+    "minor_threats": "Maintenance staff isolated a damaged countercurrent chamber. Clear it without interrupting the working quay or stealing civic records.",
+    "boss_creature": "CR007",
+    "boss_name": "Quay Zhesvara",
+    "first_teach": "Steam vents hiss for 2s with a white rim and sound cue; only one 90-degree sector erupts for 3s. Creature charges after a 1.6s shoulder tell; recover 3s after striking a guarded pillar. At 65% alternate vent and charge; At 30% add a second vent only after the first ends. A manual lever is usable by every class.",
+    "optional_depth": "Storage side-gallery: optional recovery with a short route back.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Failed room on wipe; preserve documented records, opened return routes and claimed receipts.",
+    "loot": "Level-appropriate gear, crafting materials and an optional machinery/furnishing pattern.",
+    "replay": "Later ordinary inhabitants; named first-clear narrative is not repeated. Unique clear available in explicit recollection.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "Steam vents hiss for 2s with a white rim and sound cue; only one 90-degree sector erupts for 3s. Creature charges after a 1.6s shoulder tell; recover 3s after striking a guarded pillar. "
+      },
+      {
+        "hp": "65–30%",
+        "objective": " alternate vent and charge; "
+      },
+      {
+        "hp": "30–0%",
+        "objective": " add a second vent only after the first ends. A manual lever is usable by every class."
+      }
+    ],
+    "entry": "Optional from the existing waterfront; main civic investigation remains usable without clearing it.",
+    "region": "R03",
+    "main_story_gate": false,
+    "skill_options": [
+      "Anima Tending: perform the bounded optional bypass.",
+      "Relic Recovery: document an authorized work record, not sell civic evidence."
+    ],
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "D15",
+    "name": "Ashbound Foundry",
+    "levels": [
+      71,
+      94
+    ],
+    "sequence": "Ash store approach → Cooling trench → Abandoned pattern room → Crucible yard",
+    "minor_threats": "Refuge craftspeople need their abandoned foundry made safe. Local marauders and a territorial beast are individual threats; this does not turn all orcs into enemies.",
+    "boss_creature": "CR017",
+    "boss_name": "Ashplate Crucible Keeper",
+    "first_teach": "A 2.2s glowing joint windup precedes a 120-degree slam; retreat behind the shoulder. Cooling shutters vent for 4s every 20s with 3s warning; two dry corridors remain. At 65% a charge opens a joint for 4s. At 30% cycle both patterns with at least 2s recovery, never seal both corridors. Regular damage always works; breaking a plate speeds the clear.",
+    "optional_depth": "Abandoned pattern room: optional forge history and a bounded material cache.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Failed room on wipe; preserve documented records, opened return routes and claimed receipts.",
+    "loot": "High-band metal/forge materials and equivalent-budget gear or a guaranteed pattern choice.",
+    "replay": "Later ordinary inhabitants; named first-clear narrative is not repeated. Unique clear available in explicit recollection.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "A 2.2s glowing joint windup precedes a 120-degree slam; retreat behind the shoulder. Cooling shutters vent for 4s every 20s with 3s warning; two dry corridors remain. "
+      },
+      {
+        "hp": "65–30%",
+        "objective": " a charge opens a joint for 4s. "
+      },
+      {
+        "hp": "30–0%",
+        "objective": " cycle both patterns with at least 2s recovery, never seal both corridors. Regular damage always works; breaking a plate speeds the clear."
+      }
+    ],
+    "entry": "A separate optional foundry expedition with a refuge connection; no race-wide enemy labeling or interruption of the demon rescue.",
+    "region": "R09",
+    "main_story_gate": false,
+    "skill_options": [
+      "Smithing: optional useful prepared part or obtain the supplied equivalent.",
+      "Firemaking: an optional draft adjustment, never a compulsory profession check."
+    ],
+    "revision": "2026-10-18-consolidated-v1",
+    "variants": [
+      {
+        "id": "D15_SURVEY",
+        "name": "Refuge survey",
+        "levels": [
+          71,
+          78
+        ],
+        "encounter_level": 74,
+        "material_tier": 8,
+        "access": "Public refuge expedition; no MQ18 completion required.",
+        "boss": "A smaller territorial ashplate, with the same readable base tells and no final paired vent cycle.",
+        "rooms": [
+          "D15_ROOM01",
+          "D15_ROOM02",
+          "D15_ROOM03",
+          "D15_ROOM04"
+        ]
+      },
+      {
+        "id": "D15_RECLAIM",
+        "name": "Foundry reclamation",
+        "levels": [
+          89,
+          94
+        ],
+        "encounter_level": 91,
+        "material_tier": 10,
+        "access": "Visible optional harder expedition when prepared; main demon rescue remains separate.",
+        "boss": "Later larger inhabitant with all three authored phases; not the already defeated survey individual.",
+        "rooms": [
+          "D15_ROOM01",
+          "D15_ROOM02",
+          "D15_ROOM03",
+          "D15_ROOM04"
+        ]
+      }
+    ],
+    "variant_rule": "Select mode and preview level/rewards at entry; freeze for the attempt. No automatic player-level scaling or duplicate first-clear story."
+  },
+  {
+    "id": "D16",
+    "name": "The Severed Service Conduit",
+    "levels": [
+      61,
+      65
+    ],
+    "sequence": "Controlled inspection threshold → Damaged service lane → Isolated work bay → Broken collector chamber",
+    "minor_threats": "Authorized crews inspect one isolated service spur. Its scavengers are native animals, not Little Sentinels. Work opens no access to Mother’s later deployment.",
+    "boss_creature": "CR012",
+    "boss_name": "Seamwalker Collector",
+    "first_teach": "A 2s resonant pulse marks a 6m ring, then a 1s seam slam; move beyond the rim. The exposed seam lasts 3s. At 65% two inert collectors alternate warnings, never overlap across the whole floor. At 30% the beast repeats its slam after a visible 1.5s reset. Supplied isolation controls stop one collector; no Anima skill required.",
+    "optional_depth": "Isolated work bay: an optional fitting task supplied by the authorized service team.",
+    "solo": true,
+    "party": true,
+    "checkpoints": [
+      "entrance",
+      "secured mid-route",
+      "pre-boss"
+    ],
+    "boss_health_multiplier": 12,
+    "boss_damage_multiplier": 1.4,
+    "reset": "Failed room on wipe; preserve documented records, opened return routes and claimed receipts.",
+    "loot": "Ordinary prepared components, appropriate gear and a local service pattern; no captive Sentinel farming.",
+    "replay": "Later ordinary inhabitants; named first-clear narrative is not repeated. Unique clear available in explicit recollection.",
+    "boss_phases": [
+      {
+        "hp": "100–65%",
+        "objective": "A 2s resonant pulse marks a 6m ring, then a 1s seam slam; move beyond the rim. The exposed seam lasts 3s. "
+      },
+      {
+        "hp": "65–30%",
+        "objective": " two inert collectors alternate warnings, never overlap across the whole floor. "
+      },
+      {
+        "hp": "30–0%",
+        "objective": " the beast repeats its slam after a visible 1.5s reset. Supplied isolation controls stop one collector; no Anima skill required."
+      }
+    ],
+    "entry": "Optional inspected service spur. Final entrance fit and relation to the Foreign Quarter remote approach remain review gates.",
+    "region": "R06",
+    "main_story_gate": false,
+    "skill_options": [
+      "Anima Tending: bounded optional maintenance with supplied crew fallback.",
+      "Gemcutting/Relic Recovery: authorized components or context reward."
+    ],
+    "revision": "2026-10-18-consolidated-v1",
+    "geography_contract": "GEO_FOREIGN_APPROACH"
+  }
+]

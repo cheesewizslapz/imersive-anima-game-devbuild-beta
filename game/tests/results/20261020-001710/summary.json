@@ -1,0 +1,30 @@
+{
+ "run_id": "20261020-001710",
+ "tier": "smoke",
+ "jobs": [
+  "canon_dungeons"
+ ],
+ "passed": 1,
+ "total": 1,
+ "results": [
+  {
+   "name": "canon_dungeons",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 1.9,
+   "tail": [
+    "CDUNGEON PASS  D03: one boss in the boss room  ENEMY_SMUGGLER_LIEUTENANT",
+    "CDUNGEON PASS  D03: encounters list every room  ",
+    "CDUNGEON PASS  D03: encounter creatures and counts match the slots  []",
+    "CDUNGEON PASS  D03: boss has a 3-phase attack timeline with tells and recoveries  Cistern Lieutenant, hp 12432 (x12.0, dungeons.json (no catalog row for ENEMY_SMUGGLER_LIEUTENANT))",
+    "CDUNGEON INFO layout code used: runner layout section of res://_to_delete/scripts/dungeon/dungeon_runner.gd",
+    "CDUNGEON RESULT PASS (0 failed)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-001710\\canon_dungeons.log"
+  }
+ ]
+}

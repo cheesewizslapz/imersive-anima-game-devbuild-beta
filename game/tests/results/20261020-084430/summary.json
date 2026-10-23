@@ -1,0 +1,34 @@
+{
+ "run_id": "20261020-084430",
+ "tier": "smoke",
+ "jobs": [
+  "hud_targeting"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "hud_targeting",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 1,
+   "first_errors": [
+    "SCRIPT ERROR: Trying to cast a freed object."
+   ],
+   "known_errors": [],
+   "timed_out": true,
+   "exit": 1,
+   "seconds": 600.5,
+   "tail": [
+    "HUDTARGET PASS  focus shows in the focus frame; the focus and player frame clicks select for real  true Hostile15 Player",
+    "HUDTARGET PASS  a gathering cast with no gathering running is cleared from the cast slot  ",
+    "HUDTARGET PASS  a secondary-bar technique with a gathering cast showing is not 'Already casting'; it goes to the authority and ends the gathering  CL01_A21 -> ok, casts 1 -> 2, gathering reset true",
+    "HUDTARGET PASS  a refused class press reports why (no target / locked) and lands nothing  no_target / locked",
+    "HUDTARGET PASS  a unit technique out of range is refused (no hit)  no_target",
+    "HUDTARGET PASS  a demo spell can't be put on a bar in an adventure  refused"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-084430\\hud_targeting.log"
+  }
+ ],
+ "known_errors": {}
+}

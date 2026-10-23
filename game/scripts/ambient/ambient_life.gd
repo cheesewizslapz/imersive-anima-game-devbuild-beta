@@ -18,6 +18,9 @@ extends Node3D
 ## keep a cheap looping clip. A world boss is freed only past boss_free_m (it walks a roam loop). Ambient creatures and
 ## fish really are combat targets now (ambient_pack.gd / fish_school.gd wrap members in ambient_critter.gd).
 ## Added by one line in scripts/hub_main.gd _ready().
+## build-1-40 C0 (2026-10-20, PROVISIONAL): while an adventure (Campaign profile) is active the legacy wildlife monsters
+## neither spawn nor stay (the living ones leave, out of the combat targets), so they pay no legacy drops or XP there;
+## the campaign's own creatures come from the EncounterDirector. Packs, fish, NPCs and flora stay as ambience.
 
 const Hab := preload("res://scripts/ambient/habitat_map.gd")
 const U := preload("res://scripts/ambient/ambient_util.gd")
@@ -151,7 +154,10 @@ func _process(delta: float) -> void:
 		1:
 			_try_school(at)
 		2:
-			_try_monster(at)
+			if _campaign_active():
+				_retire_monsters()
+			else:
+				_try_monster(at)
 		3:
 			_fixed_spots(at)
 	_slow -= delta
@@ -361,6 +367,23 @@ func _fixed_spots(at: Vector3) -> void:
 		models_used[k] = model
 		spawned_total += 1
 		return   # one per frame
+
+
+## build-1-40 C0: true while an adventure profile is playing (Campaign autoload).
+func _campaign_active() -> bool:
+	var c := get_node_or_null(^"/root/Campaign")
+	return c != null and bool(c.call("is_active"))
+
+
+## build-1-40 C0: every living legacy monster leaves now (its slot is free again once the adventure ends).
+func _retire_monsters() -> void:
+	if monsters.is_empty():
+		return
+	for mv: Variant in monsters.values():
+		if is_instance_valid(mv):
+			(mv as Node).call("leave")
+			freed_total += 1
+	monsters.clear()
 
 
 ## Wildlife (Oct 13, 2026): one monster per call at most. Picks a nearby zone with a free slot, a spot inside it

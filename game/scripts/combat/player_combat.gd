@@ -27,6 +27,12 @@ extends Node
 ##   glide: {"seconds", "gravity"} after the move ends, a slow fall until landing
 ##   fire: [{"at", "kind": burst|line|ring|chain|puff, ...}] flames from scripts/combat/flame_fx.gd
 ##   air_ok: false keeps a move on the ground
+## build-1-40 B5 (2026-10-20, PROVISIONAL), adventure path only (Campaign.is_active()): this runner only PRESENTS.
+## Class damage, heals and shields come from the combat authority (scripts/campaign/combat_authority.gd, through
+## AdventureSkills.combat()): F (light/heavy) and R (special) do nothing, _strike deals no damage, light() from the
+## auto-attack runs the class's level-1 technique, start_ability_move(CLxx_Ayy) hands the technique to the authority,
+## take_hit passes through the authority (guards, shields, reactive windows), max health follows the canon class level
+## (100 + 24 per level) and out of combat health returns after 8 s at 10% of maximum per second (ch43). _wake is B7's.
 
 signal health_changed(hp: float, max_hp: float)
 signal hit_landed(target: Node, hit: Dictionary)
@@ -115,6 +121,73 @@ func set_character(rec: Dictionary, av: Node3D) -> void:
 	_cancel_move()
 	health_changed.emit(hp, max_hp)
 	_hud_health()
+	apply_campaign_stats()
+
+
+# --- build-1-40 B5: the adventure path ---------------------------------------------------------------------------------
+
+func _campaign() -> bool:
+	var camp := get_node_or_null(^"/root/Campaign")
+	return camp != null and bool(camp.call("is_active"))
+
+
+func _authority() -> Node:
+	var ads := get_node_or_null(^"/root/AdventureSkills")
+	return ads.call("combat") as Node if ads and ads.has_method("combat") else null
+
+
+## In an adventure: maximum health from the canon class level (the same share of health is kept).
+func apply_campaign_stats() -> void:
+	if not _campaign():
+		return
+	var au := _authority()
+	if au == null:
+		return
+	var frac := hp / maxf(max_hp, 1.0)
+	max_hp = float(au.call("max_health", -1))
+	if not knocked:
+		hp = clampf(max_hp * frac, 1.0, max_hp)
+	health_changed.emit(hp, max_hp)
+	_hud_health()
+
+
+## The authority's heal on the player. Returns the health actually restored.
+func campaign_heal(amount: float) -> float:
+	if knocked or hp <= 0.0 or amount <= 0.0:
+		return 0.0
+	var got := minf(amount, max_hp - hp)
+	hp += got
+	health_changed.emit(hp, max_hp)
+	_hud_health()
+	if got > 0.0:
+		_fx.call("number", get_tree(), player.global_position + Vector3.UP * 2.0, got, "light")
+	return got
+
+
+## A class technique was committed: the regen delay restarts.
+func mark_combat() -> void:
+	_last_combat = _clock
+
+
+## Presenter only (the authority already dealt the damage): the body's light or heavy move, no hits.
+func present(kind: String) -> void:
+	if avatar == null or knocked or is_flying() or move_id != "":
+		return
+	var ms: Dictionary = record.get("moves", {})
+	var id := ""
+	if kind == "heavy":
+		id = str(ms.get("heavy", ""))
+	else:
+		var list: Array = ms.get("light", [])
+		id = str(list[0]) if not list.is_empty() else ""
+	if moves.has(id):
+		_set_guard(false)
+		start_move(id)
+	_last_combat = _clock
+
+
+func show_number(point: Vector3, amount: float, kind: String) -> void:
+	_fx.call("number", get_tree(), point, amount, kind)
 
 
 func is_alive() -> bool:
@@ -155,9 +228,10 @@ func _physics_process(delta: float) -> void:
 			_cancel_move()
 		_f_down = false
 	if can_act and _stagger_left <= 0.0:
-		_read_attack(f, delta)
-		if r == 1:
-			special()
+		if not _campaign():   # build-1-40 B5: no F/R damage inputs in an adventure (class techniques only)
+			_read_attack(f, delta)
+			if r == 1:
+				special()
 		if roll == 1:
 			do_roll()
 		_set_guard(q or guard_held)   # Oct 15: an ability (Stone Guard) can hold the guard up without the key
@@ -219,6 +293,11 @@ func _read_attack(f: int, delta: float) -> void:
 
 ## Next hit of the light combo (queued if a light move is still running).
 func light() -> void:
+	if _campaign():   # build-1-40 B5: the auto-attack repeats the class's level-1 technique (one authority event)
+		var au := _authority()
+		if au:
+			au.call("auto_attack")
+		return
 	var list: Array = (record.get("moves", {}) as Dictionary).get("light", [])
 	if list.is_empty():
 		return
@@ -233,7 +312,7 @@ func light() -> void:
 
 
 func heavy() -> void:
-	if move_id != "" and str(move.get("kind", "")) != "light":
+	if _campaign() or (move_id != "" and str(move.get("kind", "")) != "light"):
 		return
 	_cancel_move()
 	start_move(str((record.get("moves", {}) as Dictionary).get("heavy", "")))
@@ -241,6 +320,8 @@ func heavy() -> void:
 
 
 func special() -> void:
+	if _campaign():
+		return
 	var id := str((record.get("moves", {}) as Dictionary).get("special", ""))
 	if id == "" or move_id != "" or float(_cooldowns.get(id, -1.0)) > _clock:
 		if float(_cooldowns.get(id, -1.0)) > _clock:
@@ -467,6 +548,8 @@ func cancel_for_tree_activity() -> void:
 
 ## Hit every live target within reach (plus its own radius) and inside the cone in front.
 func _strike(m: Dictionary, reach: float, cone: float, damage: float, knockback: float, stagger: float, kind: String) -> int:
+	if _campaign():   # build-1-40 B5: presenter only; the combat authority deals every adventure hit
+		return 0
 	var origin := player.global_position
 	var fwd := -player.global_transform.basis.z
 	fwd.y = 0.0
@@ -522,9 +605,13 @@ func take_hit(hit: Dictionary) -> void:
 	var amount := float(hit.get("amount", 0.0))
 	if guarding:
 		amount *= float((record.get("stats", {}) as Dictionary).get("guard_taken", 0.3))
-	var ads := get_node_or_null(^"/root/AdventureSkills")   # skills (Oct 12): defence lowers damage taken (setting)
-	if ads:
-		amount *= float(ads.call("damage_taken_mult"))
+	var au: Node = _authority() if _campaign() else null
+	if au:   # build-1-40 B5: guards, shields, wards and reactive windows of the class techniques
+		amount = float(au.call("incoming", hit, amount))
+	else:
+		var ads := get_node_or_null(^"/root/AdventureSkills")   # skills (Oct 12): defence lowers damage taken (setting)
+		if ads:
+			amount *= float(ads.call("damage_taken_mult"))
 	hp = maxf(hp - amount, 0.0)
 	_last_combat = _clock
 	took_hit.emit(amount)
@@ -537,6 +624,8 @@ func take_hit(hit: Dictionary) -> void:
 		return
 	var dir: Vector3 = hit.get("dir", Vector3.ZERO)
 	var kb := float(hit.get("knockback", 0.0)) * (0.2 if guarding else 1.0)
+	if au and bool(au.call("knock_immune")):
+		kb = 0.0
 	if kb > 0.1 and dir.length() > 0.01:
 		player.set("forced_velocity", Vector3(dir.x, 0, dir.z).normalized() * kb)
 		player.set("forced_left", 0.15)
@@ -576,6 +665,8 @@ func _knock_out() -> void:
 ## menus_v1 (Oct 11): at the nearest unlocked saved location of this region instead (the Waypoints autoload; the
 ## hub's Clearing is unlocked from the start), held there until its ground exists. The old spots are the fallback.
 func _wake() -> void:
+	if _campaign() and _wake_at_grave():
+		return
 	var scene := get_tree().current_scene
 	var ctl := player.get_node_or_null(^"avatar_controller")
 	var p := _spawn if _spawn_set else player.global_position
@@ -599,12 +690,58 @@ func _wake() -> void:
 	woke_up.emit()
 
 
+## build-1-40 B7 (2026-10-20, PROVISIONAL), adventure path only: canon PVE_DEATH. The grave service
+## (scripts/campaign/grave_service.gd) picks the nearest eligible grave by walking distance (or the instance memorial);
+## the player wakes there outside combat at 25% health with every cooldown deadline kept, the active advantages
+## cleared (guard, combo, move here; buffs, shields, summons and the aura in the authority), gear and the whole bag
+## kept, the failed encounter reset and the recovery stored in Campaign with a critical checkpoint.
+## False (the legacy wake runs) when no grave is known.
+func _wake_at_grave() -> bool:
+	var gs_script := load("res://scripts/campaign/grave_service.gd") as GDScript
+	var gs: Node = gs_script.call("service", self) as Node if gs_script else null
+	if gs == null:
+		return false
+	var plan: Dictionary = gs.call("plan_defeat", player.global_position)
+	if plan.is_empty():
+		return false
+	var scene := get_tree().current_scene
+	_cancel_move()
+	guard_held = false
+	_set_guard(false)
+	_combo = 0
+	_combo_until = 0.0
+	_queued_light = false
+	_glide_left = 0.0
+	_glide_hold = false
+	player.set("gravity_scale", 1.0)
+	TravelArrival.place(player, plan["transform"] as Transform3D, scene if scene else player.get_parent())
+	player.velocity = Vector3.ZERO
+	apply_campaign_stats()
+	hp = maxf(max_hp * float(plan.get("health_fraction", 0.25)), 1.0)
+	knocked = false
+	_invuln_until = _clock + 2.0
+	_last_combat = _clock   # canon: respawn outside combat; the 8 s safe rest counts from here
+	player.set("controls_enabled", true)
+	health_changed.emit(hp, max_hp)
+	_hud_health()
+	var ph: Dictionary = data.get("player_hit", {})
+	avatar.call("play_action", str(ph.get("wake_clip", "LayToIdle")), 1.2)
+	gs.call("commit_defeat", plan, hp, max_hp)
+	woke_up.emit()
+	return true
+
+
 func _regen(delta: float) -> void:
 	if knocked or hp >= max_hp:
 		return
 	var st: Dictionary = record.get("stats", {})
-	if _clock - _last_combat >= float(st.get("regen_delay", 4.0)):
-		hp = minf(hp + float(st.get("regen_per_s", 10.0)) * delta, max_hp)
+	var wait := float(st.get("regen_delay", 4.0))
+	var per_s := float(st.get("regen_per_s", 10.0))
+	if _campaign():   # build-1-40 B5 (PROVISIONAL, ch43 ordinary safe rest): after 8 s, 10% of maximum per second
+		wait = 8.0
+		per_s = max_hp * 0.1
+	if _clock - _last_combat >= wait:
+		hp = minf(hp + per_s * delta, max_hp)
 		health_changed.emit(hp, max_hp)
 		_hud_health()
 
@@ -672,6 +809,9 @@ func _flash(text: String) -> void:
 
 ## An ability from the bar or the skill book: a move id in data/combat/moves.json. A running light combo gives way.
 func start_ability_move(id: String) -> bool:
+	if _campaign() and not moves.has(id):   # build-1-40 B5: a class technique (CLxx_Ayy) runs in the authority
+		var au := _authority()
+		return au != null and not knocked and bool((au.call("use", id, null) as Dictionary).get("ok", false))
 	if not moves.has(id) or avatar == null or knocked or is_flying():
 		return false
 	var m: Dictionary = moves[id]

@@ -1,0 +1,874 @@
+{
+  "clips": {
+    "idle": 4.0,
+    "walk": 1.2,
+    "run": 0.8,
+    "roar": 2.4,
+    "bite": 1.05,
+    "tail_sweep": 1.5,
+    "takeoff": 1.7,
+    "fly": 1.2,
+    "glide": 3.0,
+    "dive": 1.7,
+    "land": 1.7,
+    "sleep": 5.0,
+    "breath": 3.1,
+    "hit": 0.65,
+    "death": 2.1
+  },
+  "loops": [
+    "fly",
+    "glide",
+    "idle",
+    "ready",
+    "run",
+    "sleep",
+    "walk"
+  ],
+  "fps": 30,
+  "in_place_locomotion": true,
+  "root_takeoff_height": 0.32,
+  "deformation_samples": {
+    "idle": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 1.029,
+        "p99_9_edge_ratio": 1.008,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 1.041,
+        "p99_9_edge_ratio": 1.011,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 1.029,
+        "p99_9_edge_ratio": 1.009,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 1.015,
+        "p99_9_edge_ratio": 1.004,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 1.044,
+        "p99_9_edge_ratio": 1.016,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 1.078,
+        "p99_9_edge_ratio": 1.028,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 1.071,
+        "p99_9_edge_ratio": 1.025,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      }
+    ],
+    "walk": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 2.607,
+        "p99_9_edge_ratio": 1.268,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 3.307,
+        "p99_9_edge_ratio": 1.34,
+        "edges_over_3x": 1
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 2.752,
+        "p99_9_edge_ratio": 1.369,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 2.56,
+        "p99_9_edge_ratio": 1.294,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 2.274,
+        "p99_9_edge_ratio": 1.244,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 2.845,
+        "p99_9_edge_ratio": 1.323,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 2.318,
+        "p99_9_edge_ratio": 1.287,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 1.924,
+        "p99_9_edge_ratio": 1.244,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 2.607,
+        "p99_9_edge_ratio": 1.268,
+        "edges_over_3x": 0
+      }
+    ],
+    "run": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 3.523,
+        "p99_9_edge_ratio": 1.458,
+        "edges_over_3x": 3
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 4.592,
+        "p99_9_edge_ratio": 1.531,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 3.498,
+        "p99_9_edge_ratio": 1.553,
+        "edges_over_3x": 5
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 3.003,
+        "p99_9_edge_ratio": 1.413,
+        "edges_over_3x": 1
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 3.238,
+        "p99_9_edge_ratio": 1.418,
+        "edges_over_3x": 2
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 3.867,
+        "p99_9_edge_ratio": 1.523,
+        "edges_over_3x": 6
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 3.023,
+        "p99_9_edge_ratio": 1.451,
+        "edges_over_3x": 1
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 2.53,
+        "p99_9_edge_ratio": 1.387,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 3.523,
+        "p99_9_edge_ratio": 1.458,
+        "edges_over_3x": 3
+      }
+    ],
+    "roar": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 1.203,
+        "p99_9_edge_ratio": 1.086,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 1.531,
+        "p99_9_edge_ratio": 1.225,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 1.605,
+        "p99_9_edge_ratio": 1.256,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 1.599,
+        "p99_9_edge_ratio": 1.258,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 1.48,
+        "p99_9_edge_ratio": 1.21,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 1.304,
+        "p99_9_edge_ratio": 1.124,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 1.139,
+        "p99_9_edge_ratio": 1.044,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      }
+    ],
+    "bite": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 1.395,
+        "p99_9_edge_ratio": 1.17,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 1.658,
+        "p99_9_edge_ratio": 1.283,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 1.563,
+        "p99_9_edge_ratio": 1.243,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 1.275,
+        "p99_9_edge_ratio": 1.05,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 1.076,
+        "p99_9_edge_ratio": 1.021,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 1.054,
+        "p99_9_edge_ratio": 1.024,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 1.071,
+        "p99_9_edge_ratio": 1.025,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      }
+    ],
+    "tail_sweep": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 1.083,
+        "p99_9_edge_ratio": 1.03,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 1.211,
+        "p99_9_edge_ratio": 1.078,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 1.228,
+        "p99_9_edge_ratio": 1.084,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 1.091,
+        "p99_9_edge_ratio": 1.028,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 1.319,
+        "p99_9_edge_ratio": 1.125,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 1.448,
+        "p99_9_edge_ratio": 1.177,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 1.245,
+        "p99_9_edge_ratio": 1.101,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      }
+    ],
+    "takeoff": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 1.642,
+        "p99_9_edge_ratio": 1.182,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 1.457,
+        "p99_9_edge_ratio": 1.14,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 1.257,
+        "p99_9_edge_ratio": 1.04,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 1.498,
+        "p99_9_edge_ratio": 1.085,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 1.816,
+        "p99_9_edge_ratio": 1.155,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 2.079,
+        "p99_9_edge_ratio": 1.19,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 2.301,
+        "p99_9_edge_ratio": 1.229,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 2.476,
+        "p99_9_edge_ratio": 1.437,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 2.851,
+        "p99_9_edge_ratio": 1.576,
+        "edges_over_3x": 0
+      }
+    ],
+    "fly": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 2.528,
+        "p99_9_edge_ratio": 1.313,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 2.527,
+        "p99_9_edge_ratio": 1.308,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 2.526,
+        "p99_9_edge_ratio": 1.286,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 2.526,
+        "p99_9_edge_ratio": 1.449,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 2.528,
+        "p99_9_edge_ratio": 1.517,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 2.529,
+        "p99_9_edge_ratio": 1.37,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 2.529,
+        "p99_9_edge_ratio": 1.286,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 2.529,
+        "p99_9_edge_ratio": 1.291,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 2.528,
+        "p99_9_edge_ratio": 1.313,
+        "edges_over_3x": 0
+      }
+    ],
+    "glide": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 2.528,
+        "p99_9_edge_ratio": 1.3,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 2.527,
+        "p99_9_edge_ratio": 1.291,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 2.526,
+        "p99_9_edge_ratio": 1.288,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 2.527,
+        "p99_9_edge_ratio": 1.288,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 2.528,
+        "p99_9_edge_ratio": 1.288,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 2.529,
+        "p99_9_edge_ratio": 1.302,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 2.529,
+        "p99_9_edge_ratio": 1.308,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 2.529,
+        "p99_9_edge_ratio": 1.309,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 2.528,
+        "p99_9_edge_ratio": 1.3,
+        "edges_over_3x": 0
+      }
+    ],
+    "dive": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 2.528,
+        "p99_9_edge_ratio": 1.308,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 2.527,
+        "p99_9_edge_ratio": 1.306,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 2.526,
+        "p99_9_edge_ratio": 1.301,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 2.527,
+        "p99_9_edge_ratio": 1.304,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 2.528,
+        "p99_9_edge_ratio": 1.306,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 2.529,
+        "p99_9_edge_ratio": 1.302,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 2.529,
+        "p99_9_edge_ratio": 1.301,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 2.529,
+        "p99_9_edge_ratio": 1.303,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 2.528,
+        "p99_9_edge_ratio": 1.308,
+        "edges_over_3x": 0
+      }
+    ],
+    "land": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 2.528,
+        "p99_9_edge_ratio": 1.293,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 2.473,
+        "p99_9_edge_ratio": 1.282,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 2.298,
+        "p99_9_edge_ratio": 1.247,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 2.076,
+        "p99_9_edge_ratio": 1.193,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 1.77,
+        "p99_9_edge_ratio": 1.126,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 1.5,
+        "p99_9_edge_ratio": 1.075,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 1.29,
+        "p99_9_edge_ratio": 1.088,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 1.27,
+        "p99_9_edge_ratio": 1.094,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 1.085,
+        "p99_9_edge_ratio": 1.038,
+        "edges_over_3x": 0
+      }
+    ],
+    "sleep": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 1.231,
+        "p99_9_edge_ratio": 1.045,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 1.273,
+        "p99_9_edge_ratio": 1.05,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 1.301,
+        "p99_9_edge_ratio": 1.053,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 1.297,
+        "p99_9_edge_ratio": 1.051,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 1.263,
+        "p99_9_edge_ratio": 1.047,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 1.221,
+        "p99_9_edge_ratio": 1.044,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 1.197,
+        "p99_9_edge_ratio": 1.043,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 1.2,
+        "p99_9_edge_ratio": 1.043,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 1.231,
+        "p99_9_edge_ratio": 1.045,
+        "edges_over_3x": 0
+      }
+    ],
+    "breath": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 1.214,
+        "p99_9_edge_ratio": 1.091,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 1.525,
+        "p99_9_edge_ratio": 1.223,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 1.605,
+        "p99_9_edge_ratio": 1.256,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 1.601,
+        "p99_9_edge_ratio": 1.258,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 1.481,
+        "p99_9_edge_ratio": 1.211,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 1.3,
+        "p99_9_edge_ratio": 1.123,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 1.144,
+        "p99_9_edge_ratio": 1.046,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      }
+    ],
+    "hit": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 1.043,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 1.227,
+        "p99_9_edge_ratio": 1.051,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 1.277,
+        "p99_9_edge_ratio": 1.058,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 1.314,
+        "p99_9_edge_ratio": 1.067,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 1.298,
+        "p99_9_edge_ratio": 1.069,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 1.197,
+        "p99_9_edge_ratio": 1.055,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 1.117,
+        "p99_9_edge_ratio": 1.037,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      }
+    ],
+    "death": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 1.029,
+        "p99_9_edge_ratio": 1.008,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 1.041,
+        "p99_9_edge_ratio": 1.011,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 1.028,
+        "p99_9_edge_ratio": 1.009,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 1.014,
+        "p99_9_edge_ratio": 1.004,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 1.042,
+        "p99_9_edge_ratio": 1.015,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 1.077,
+        "p99_9_edge_ratio": 1.028,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 1.071,
+        "p99_9_edge_ratio": 1.025,
+        "edges_over_3x": 0
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 1.031,
+        "p99_9_edge_ratio": 1.014,
+        "edges_over_3x": 0
+      }
+    ]
+  },
+  "status": "Motion revision; exported runtime visual validation required"
+}

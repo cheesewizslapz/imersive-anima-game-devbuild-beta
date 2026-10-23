@@ -362,8 +362,7 @@ func _run() -> void:
 	var rec_i: Dictionary = kb.call("record_from_event", InputMap.action_get_events("character_screen")[0])
 	_check(int(rec_i.get("code", 0)) == KEY_C and bool(rec_i.get("s", false)) and (kb.call("find_conflict", "character_screen", 0, rec_i) as Array).is_empty(), "the action character_screen defaults to Shift+C with no conflict", str(rec_i))
 	# --- the card station's chooser has the Character screen button ---
-	var st := hub.find_child("station_card", true, false)
-	var use := st.get_node_or_null("character_picker_use") if st else null
+	var use := _card_station(hub, ctl)   # A1: the garage's card station is gone (see _card_station)
 	if use:
 		use.call("use")
 	await _frames(3)
@@ -373,7 +372,7 @@ func _run() -> void:
 	if btn:
 		btn.emit_signal("pressed")
 	await _frames(4)
-	_check(had_btn and str(stack.call("top_name")) == "character" and root.get_node_or_null("character_picker") == null, "E at the card station: the body chooser's button opens the Character screen", "top %s" % stack.call("top_name"))
+	_check(had_btn and str(stack.call("top_name")) == "character" and root.get_node_or_null("character_picker") == null, "E at a card station use (mounted by the test): the body chooser's button opens the Character screen", "top %s" % stack.call("top_name"))
 	if bool(stack.call("is_open")):
 		stack.call("resume")
 	await _frames(3)
@@ -569,3 +568,13 @@ func _finish() -> void:
 	print("CHARSCREEN failures: %d" % fails)
 	print("CHARSCREEN RESULT %s" % ("PASS" if fails == 0 else "FAIL"))
 	quit(0 if fails == 0 else 1)
+
+
+## build-1-40 A1 (2026-10-19): the garage and its card station are gone. The station's use script (card_station.gd)
+## still opens the body chooser, so the test mounts one on its own in the hub.
+func _card_station(where: Node, controller: Node) -> Node3D:
+	var u: Node3D = load("res://scripts/avatar/card_station.gd").new()
+	u.name = "character_picker_use"
+	u.set("controller", controller)
+	where.add_child(u)
+	return u

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "PVE_DEATH",
+    "authority": "User approved gravesites, retained physical body and equipment, 25% health, cleared active advantages and continuing cooldowns; reasonable difficulty.",
+    "respawn_health_fraction": 0.25,
+    "corpse_retrieval": false,
+    "retain_inventory": true,
+    "retain_equipment": true,
+    "retain_xp": true,
+    "currency_loss": 0,
+    "repair_bill": 0,
+    "active_beneficial_effects": "Remove active buffs, food/drink bonuses, toggled auras, temporary shields, summoned combat effects and unconsumed combo advantages owned by the defeated character.",
+    "passive_effects": "Retain learned tree nodes, equipment stats, socket choices and permanent race traits. Defeat clears active effects, not the character build.",
+    "cooldowns": "Persist original server-ready timestamps. Death, reconnect and resurrection neither reset an existing cooldown to its full duration nor finish it early.",
+    "grave_choice": "Select the nearest eligible safe gravesite by traversable return distance in the same world/instance layer. Exclude sealed routes, hostile platforms, unreachable islands and paths needing a mount the character cannot use. Break ties by stable ID.",
+    "recovery": "Respawn outside combat at 25% maximum health. Draft: after eight safe seconds, ordinary rest heals ten percent maximum health per second. Attacking or taking damage interrupts rest. No food/profession/payment gate.",
+    "resource_recovery": "Use the class's ordinary out-of-combat resource rules. Resource-building classes start at their normal idle value; long-cooldown resources receive no special death refund.",
+    "aura_reactivation": "Do not automatically restore an old toggle or recast a buff on respawn. Player activates available abilities again; a newly valid nearby ally effect may apply normally.",
+    "temporary_detriments": "Clear combat-only harmful effects and threat on physical relocation; permanent quest/world states remain.",
+    "encounter_reset": "When the last active participant leaves or is defeated, reset the active encounter and temporary enemy damage. Preserve completed rescues, delivered quest objects, secured passages and committed rewards.",
+    "difficulty": "Every main boss must remain solo-beatable without a 15–30-minute cooldown. Long cooldowns provide an advantage, not a mandatory retry wait.",
+    "pvp_scope": "PvE recovery only; the approved PvP three-individual-item selection and killcam remain governed separately."
+  }
+]

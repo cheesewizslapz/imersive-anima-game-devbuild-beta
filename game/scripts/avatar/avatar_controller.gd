@@ -175,6 +175,8 @@ func is_turntable_only(id: String) -> bool:
 
 
 func cycle() -> void:
+	if _campaign_active():   # build-1-40 A2: the adventure character keeps its body (no K swap)
+		return
 	var list := cycle_ids()
 	if list.is_empty() or (list.size() == 1 and list[0] == current_id):
 		return
@@ -334,3 +336,9 @@ func _flash(text: String, seconds: float) -> void:
 	var hud := _hud()
 	if hud and hud.has_method("flash"):
 		hud.call("flash", text, seconds)
+
+
+## build-1-40 A2: true while an adventure profile is entered (Campaign autoload).
+func _campaign_active() -> bool:
+	var c := get_node_or_null(^"/root/Campaign")
+	return c != null and bool(c.call("is_active"))

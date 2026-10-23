@@ -20,6 +20,8 @@ const ITEMS := "res://data/inventory/items.json"
 const DROPS := "res://data/inventory/drops.json"
 const RULES := "res://data/inventory/rules.json"
 const ITEMS_ECONOMY := "res://data/economy/items.json"   ## economy helper (Oct 13): junk, materials, keepsakes, pigments
+## build-1-40 A2: the campaign's item catalog (canon ids, written by tools/canon_to_game.py); optional
+const ITEMS_CAMPAIGN := "res://data/campaign/catalog/items_campaign.json"
 const PICKUP := "res://scripts/inventory/pickup.gd"
 const CATEGORIES: Array[String] = ["all", "gear", "weapons", "materials", "keepsakes"]
 
@@ -32,6 +34,10 @@ var drops_made: int = 0
 
 var _loot: Dictionary = {}
 var _dirty_t: float = -1.0
+## build-1-40 A2: saved entries whose id no catalog knows, per uid. Never shown in the Bag, never dropped: they are
+## written back into every save and the inventory file, so a missing catalog cannot delete what a player owns.
+var unresolved: Dictionary = {}
+var _warned_ids: Dictionary = {}
 
 
 func _ready() -> void:
@@ -44,6 +50,10 @@ func _ready() -> void:
 	for it: Dictionary in _json(ITEMS_ECONOMY).get("items", []):   # economy helper (Oct 13): extra item records, same format
 		if not _loot.has(str(it.get("id", ""))):
 			_loot[str(it.get("id", ""))] = it
+	# build-1-40 A2: canon campaign items, registered before the file loads (a missing file is fine: no campaign items)
+	for it: Variant in _json(ITEMS_CAMPAIGN).get("items", []):
+		if it is Dictionary and str((it as Dictionary).get("id", "")) != "" and not _loot.has(str((it as Dictionary)["id"])):
+			_loot[str((it as Dictionary)["id"])] = it
 	load_file()
 	get_tree().node_added.connect(_on_node_added)
 	var gp := get_node_or_null(^"/root/GamePhotos")
@@ -107,8 +117,18 @@ func bag(uid: String = "") -> Array:
 		return []
 	if not bags.has(u):
 		bags[u] = []
-		_starting_kit(u)
+		if not _campaign_character(u):
+			_starting_kit(u)   # build-1-40 A2: never for an adventure character (its kit comes by receipt)
 	return bags[u]
+
+
+## True while an adventure profile is entered, or for a roster entry flagged "campaign".
+func _campaign_character(uid: String) -> bool:
+	var camp := get_node_or_null(^"/root/Campaign")
+	if camp and bool(camp.call("is_active")):
+		return true
+	var r := get_node_or_null(^"/root/CharacterRoster")
+	return r != null and (r.call("get_character", uid) as Dictionary).has("campaign")
 
 
 func _starting_kit(uid: String) -> void:
@@ -296,19 +316,39 @@ func unequip_to_bag(slot_id: String, uid: String = "") -> bool:
 
 ## What a save's `inventory` section holds.
 func save_state() -> Dictionary:
-	return {"version": 1, "bags": bags.duplicate(true)}
+	var out := bags.duplicate(true)
+	for u: String in unresolved:   # build-1-40 A2: kept as they were saved, so nothing is lost
+		var b: Array = out.get(u, [])
+		b.append_array((unresolved[u] as Array).duplicate(true))
+		out[u] = b
+	return {"version": 1, "bags": out}
 
 
 func load_state(d: Dictionary) -> void:
 	if not (d.get("bags") is Dictionary):
 		return
 	bags.clear()
+	unresolved.clear()
 	for u: String in d["bags"]:
 		var b: Array = []
 		for e: Variant in d["bags"][u]:
-			if e is Dictionary and not item(str((e as Dictionary).get("id", ""))).is_empty():
-				b.append({"id": str(e["id"]), "count": maxi(int(e.get("count", 1)), 1),
-					"state": (e.get("state", {}) as Dictionary) if e.get("state") is Dictionary else {}})
+			if not (e is Dictionary):
+				continue
+			var id := str((e as Dictionary).get("id", ""))
+			if id == "":
+				continue   # an entry with no id was never an item (dropped, as before build-1-40)
+			var entry := {"id": id, "count": maxi(int(e.get("count", 1)), 1),
+				"state": (e.get("state", {}) as Dictionary) if e.get("state") is Dictionary else {}}
+			if item(id).is_empty():
+				# build-1-40 A2: an id no catalog knows (a catalog file missing or renamed) is set aside, never deleted
+				if not unresolved.has(u):
+					unresolved[u] = []
+				(unresolved[u] as Array).append(entry)
+				if not _warned_ids.has(id):
+					_warned_ids[id] = true
+					push_warning("Inventory: saved item '%s' is not in any catalog; kept aside (not shown, not lost)" % id)
+				continue
+			b.append(entry)
 		bags[u] = b
 	save_file()
 	inventory_changed.emit(_active_uid())
@@ -388,6 +428,8 @@ func _on_died(target: Node) -> void:
 	var dr := get_node_or_null(^"/root/Drops")
 	if dr and bool(dr.call("owns", target)):
 		return
+	if target.has_meta(&"campaign_owned") or target.is_in_group(&"campaign_actor"):
+		return   # build-1-40 A2: no legacy pickup table for a campaign-owned actor
 	if target is Node3D:
 		roll_drops(target as Node3D)
 

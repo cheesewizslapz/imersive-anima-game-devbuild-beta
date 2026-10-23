@@ -1,0 +1,24 @@
+run 20261020-064430 tier=smoke passed 21/23 (known third-party errors tolerated: 1)
+PASS _import  [known: Terrain3D addon double_slider.gd:25 (Nil to int) in its editor tool settings x1]
+PASS compile
+FAIL scene_load
+PASS polish
+FAIL map
+PASS god_mode
+PASS avatar
+PASS menus
+PASS charscreen
+PASS bag
+PASS adventure_skills
+PASS v40_ui
+PASS canon_data
+PASS stage_scripts
+PASS campaign_profile
+PASS campaign_gates
+PASS homestead
+PASS gathering_rules
+PASS watchdog_start
+PASS quest_runner
+PASS quest_side
+PASS campaign_xref
+PASS dialogue

@@ -63,10 +63,10 @@ func _view(pos: Vector3, at: Vector3) -> void:
 	cam.look_at(at)
 
 
-func _shot(name: String) -> void:
+func _shot(shot_name: String) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
-	get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path("%s/%s.png" % [OUT, name]))
+	get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path("%s/%s.png" % [OUT, shot_name]))
 
 
 func _wait(s: float) -> void:
@@ -115,10 +115,10 @@ func _run() -> void:
 			cb.call("light")
 			await _wait(0.16)
 			if not checked:
-				var tr := get_tree().root.find_child("weapon_trail", true, false)
-				_ok(tr != null, "a trail exists during the swing")
-				if tr:
-					var parts := tr.get_children()
+				var trail := get_tree().root.find_child("weapon_trail", true, false)
+				_ok(trail != null, "a trail exists during the swing")
+				if trail:
+					var parts := trail.get_children()
 					var flame := 0
 					var embers := 0
 					for p: Node in parts:

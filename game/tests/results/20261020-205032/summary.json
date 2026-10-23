@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-205032",
+ "tier": "smoke",
+ "jobs": [
+  "d5run"
+ ],
+ "passed": 1,
+ "total": 1,
+ "results": [
+  {
+   "name": "d5run",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 29.1,
+   "tail": [
+    "D5RUN PASS  Vareshan falls once in the arena and pays kill XP  +1140 XP, 0.0 m from the arena centre, outcome killed",
+    "D5RUN PASS  Vareshan does not respawn at once or pay twice  spawns 1, outcome killed, +0 XP after",
+    "D5RUN PASS  class level 40 or more at the end of D5  level 40, xp 179680",
+    "D5RUN FURTHEST MQ08_03 complete",
+    "D5RUN PASS  no script errors from scripts/campaign, and no warnings from the arena module or this test  ",
+    "D5RUN RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-205032\\d5run.log"
+  }
+ ],
+ "known_errors": {}
+}

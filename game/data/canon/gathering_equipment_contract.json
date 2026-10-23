@@ -1,0 +1,124 @@
+{
+  "revision": "2026-10-18-tool-belt-v1",
+  "player_direction": "Gathering tools have dedicated gear slots and auto-select for the resource, preserving attack/ability bindings.",
+  "families": [
+    "AXE",
+    "COOKING_KIT",
+    "FARMING_TROWEL",
+    "FIELD_KNIFE",
+    "FIRE_KIT",
+    "FISHING_ROD",
+    "FORAGE_SHEARS",
+    "INSCRIPTION_KIT",
+    "LAPIDARY_KIT",
+    "PICK",
+    "SURVEY_BRUSH",
+    "TENDING_GAUGE"
+  ],
+  "rule": "Use the equipped profession slot required by node.tool_rule.required_family. Never consume an ability key or change combat weapon slots. Missing/wrong/ineligible tool blocks work, with an actionable message. Never select an unequipped higher-tier tool from bags.",
+  "intent": "Auto-select the equipped implement, not unattended harvesting. E starts one finite yield; release/repress after completion or interruption. Combat requests cancel and require fresh interaction.",
+  "ui": "Extend the existing Professions equipment view with owned tool slots; keep combat weapon/utility slots and 12+12 HUD intact. Pilot has a small Tools button and two selectors, not a replacement game HUD.",
+  "persistence": "Versioned tool instance ownership and per-family equipped instance IDs persist with resources. Legacy pilot schema 1 migrates losslessly to schema 2 with the same two existing loan tools. Empty slots remain empty; definitions never confer ownership.",
+  "integration_guards": [
+    "Do not change a selected enemy/focus when gathering highlights a resource.",
+    "No numbered combat key binds to tool selection. A combat request cancels work and reaches combat authority once.",
+    "An open tool/equipment/text UI suppresses work. Tool replacement, movement, lost sight/range or combat cancels progress. New interaction required after interruption or one yield.",
+    "Automatic temporary hand representation restores combat weapon appearance without equipping/unequipping the weapon. No actual animation/hand representation delivered in this pilot.",
+    "Rebinding Use must use existing conflict UI; never fire cast and gather simultaneously.",
+    "Apply existing node level/tool/ownership/renewal requirements; advanced tools never bypass skill unlocks."
+  ],
+  "input_contract": "C:\\LocalStudio\\GameEngine\\anima-visual-pilot\\data\\input_contract.json",
+  "family_skill_routes": {
+    "AXE": [
+      {
+        "skill": "SK08",
+        "name": "Woodcutting"
+      }
+    ],
+    "COOKING_KIT": [
+      {
+        "skill": "SK02",
+        "name": "Cooking"
+      },
+      {
+        "skill": "SK11",
+        "name": "Alchemy"
+      }
+    ],
+    "FARMING_TROWEL": [
+      {
+        "skill": "SK12",
+        "name": "Farming"
+      }
+    ],
+    "FIELD_KNIFE": [
+      {
+        "skill": "SK05",
+        "name": "Crafting"
+      },
+      {
+        "skill": "SK13",
+        "name": "Hunting"
+      }
+    ],
+    "FIRE_KIT": [
+      {
+        "skill": "SK04",
+        "name": "Smithing"
+      },
+      {
+        "skill": "SK09",
+        "name": "Firemaking"
+      }
+    ],
+    "FISHING_ROD": [
+      {
+        "skill": "SK01",
+        "name": "Fishing"
+      }
+    ],
+    "FORAGE_SHEARS": [
+      {
+        "skill": "SK10",
+        "name": "Foraging"
+      }
+    ],
+    "INSCRIPTION_KIT": [
+      {
+        "skill": "SK06",
+        "name": "Runecraft"
+      }
+    ],
+    "LAPIDARY_KIT": [
+      {
+        "skill": "SK07",
+        "name": "Gemcutting"
+      }
+    ],
+    "PICK": [
+      {
+        "skill": "SK03",
+        "name": "Mining"
+      }
+    ],
+    "SURVEY_BRUSH": [
+      {
+        "skill": "SK14",
+        "name": "Relic Recovery"
+      }
+    ],
+    "TENDING_GAUGE": [
+      {
+        "skill": "SK15",
+        "name": "Anima Tending"
+      }
+    ]
+  },
+  "equipment_command": {
+    "reuse": "UI_CMD_equip",
+    "slot": "profession_tool:<family>",
+    "instance": "owned item instance ID; never definition alone",
+    "guards": "Class-independent profession slot; validate family, equip/skill requirements, ownership and expected inventory/loadout revisions. Replacing returns displaced tool intact. Failed changes leave old gear intact.",
+    "pilot_boundary": "Local owned-instance slots implement family/eligibility/persistence; online authority and main HUD projection remain integration work."
+  }
+}

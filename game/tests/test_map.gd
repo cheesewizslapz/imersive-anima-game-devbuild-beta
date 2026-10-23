@@ -5,7 +5,8 @@ extends SceneTree
 ##   godot --headless --debug --fixed-fps 60 --path <project> --script res://tests/test_map.gd
 ## Checks: the map is in the hub with its picture and places; M opens it (walking off) and closes it (walking
 ## back on); each place lands the player within 1.5 m of the spot, standing on a floor, at the ground's height;
-## no script errors or warnings from our files.
+## no script errors or warnings from our files. build-1-40 B0 (Oct 20, 2026): the garage, loft and sparring places and the
+## garage close-up picture are retired (the gazebo spot is renamed); the adventure map file (hub_places_campaign.json) is checked against canon.
 
 const SCENE := "res://scenes/hub/hub_main.tscn"
 
@@ -91,7 +92,14 @@ func _run() -> void:
 	var tex: Texture2D = map.get("map_tex")
 	_check(places.size() >= 8, "places loaded", "%d places, %d names" % [places.size(), (map.get("labels") as Array).size()])
 	_check(tex != null and tex.get_width() == int(map.get("map_px")) and tex.get_width() >= 4096, "map picture loaded (off the main thread)", "%s after %d frames" % [str(tex.get_size()) if tex else "none", waited_load])
-	_check(map.get("near_tex") != null, "the close-up picture of the garage loaded")
+	_check(map.get("near_tex") == null, "no close-up picture of the old garage and gazebo (retired in build 1-40)")
+	var retired: Array[String] = []
+	for p: Dictionary in places:
+		if str(p.get("id", "")) in ["garage", "loft", "sparring"] or str(p.get("name", "")).to_lower().contains("holotable"):
+			retired.append(str(p.get("id", "")))
+	# (the gazebo's spot stays as "Clearing west edge", id "gazebo", while test_menus still unlocks waypoint.hub.gazebo)
+	_check(retired.is_empty(), "no garage, loft, sparring or holotable places on the hub map (build 1-40)", str(retired))
+	_campaign_places(map)
 	_check(map.get("hud") != null and map.get("terrain") != null, "found the hud and the terrain")
 	_check(not map.is_processing() and not map.is_physics_processing(), "the closed map does no work per frame")
 	await _key(KEY_M)
@@ -137,6 +145,51 @@ func _run() -> void:
 	for e: String in catcher.ours.slice(0, 12):
 		print("MAP   ", e)
 	_finish()
+
+
+## build-1-40 B0: the adventure's map file (data/map/hub_places_campaign.json) holds the family homestead and the three
+## opening waygraves at their canon terrain_fit.json spots (survey_xyz; the homestead at its finished floor), each on
+## the hub picture, and the terrain under each grave is within 0.6 m of the surveyed ground.
+func _campaign_places(map: Node) -> void:
+	var cd: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/map/hub_places_campaign.json"))
+	var tf: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/canon/terrain_fit.json"))
+	if not (cd is Dictionary and tf is Dictionary):
+		_check(false, "the adventure map file and canon terrain_fit.json load")
+		return
+	var fit: Dictionary = {}
+	for r: Dictionary in (tf as Dictionary)["records"]:
+		fit[str(r["id"])] = r
+	var bad: Array[String] = []
+	var ids: Array[String] = []
+	var half := float((cd as Dictionary).get("map_size_m", 8192.0)) * 0.5
+	for p: Dictionary in (cd as Dictionary)["places"]:
+		var fid := str(p.get("terrain_fit_id", ""))
+		ids.append(fid)
+		if not fit.has(fid):
+			bad.append(fid + " not in terrain_fit")
+			continue
+		var s: Array = (fit[fid] as Dictionary)["survey_xyz"]
+		var off := Vector2(float(p["x"]) - float(s[0]), float(p["z"]) - float(s[2])).length()
+		if off > 0.01 or absf(float(p["x"])) > half or absf(float(p["z"])) > half:
+			bad.append("%s %.2f m off" % [fid, off])
+		if bool(p.get("interior", false)):
+			var floor_y := float((fit[fid] as Dictionary).get("proposed_finished_floor_y", NAN))
+			if absf(float(p.get("y", NAN)) - floor_y) > 0.01:
+				bad.append("%s floor y %s, canon %.3f" % [fid, str(p.get("y")), floor_y])
+		else:
+			var h := float(map.call("_terrain_height", float(p["x"]), float(p["z"])))
+			if is_nan(h) or absf(h - float(s[1])) > 0.6:
+				bad.append("%s terrain %.2f, survey %.2f" % [fid, h, float(s[1])])
+	ids.sort()
+	var want: Array[String] = ["OPEN_GRAVE_CAMP", "OPEN_GRAVE_HOME", "OPEN_GRAVE_ROAD", "SITE_OPEN_HOME"]
+	var missing: Array[String] = []   # build-1-40 task M: superset check, later stages may add places
+	for w: String in want:
+		if not ids.has(w):
+			missing.append(w)
+	if not missing.is_empty():
+		bad.append("missing " + str(missing))
+	_check(bad.is_empty(),
+		"the adventure map file: the homestead and the three opening graves at their canon spots", "%s %s" % [str(ids), str(bad)])
 
 
 ## The map in a scene: the CanvasLayer running world_map_ui.gd among its children.

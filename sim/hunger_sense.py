@@ -46,6 +46,16 @@ class HungerSenseProfile:
     noise_units_sqrt_seconds: float
     source_ref: str
     applicability: str
+    comfortable_gut_kcal: float = float('inf')   # gut content above which stretch discomfort is felt
+    units_per_kcal_over_full: float = 0.         # felt discomfort per kcal above that (0 = no fullness sense, v1)
+    units_per_kcal_recent: float = 0.            # hunger lowered per kcal recently absorbed (post-absorptive satiety)
+    scale_min: float = float('-inf')             # instrument range: a VAS runs 0..100 mm; v1 synthetic profiles are unbounded
+    scale_max: float = float('inf')
+    tiredness_units_per_s: float = 0.            # felt tiredness per unit of Process S (0 = no tiredness sense)
+    craving_units: float = 0.                    # felt social craving per mm of the social state (1 = as is; 0 = no sense)
+    thirst_base_mm: float = 0.                   # felt thirst with no deficit and no recent drink (0 = no thirst sense)
+    thirst_mm_per_percent_body_water: float = 0. # rise per 1 % of body water missing
+    thirst_relief_mm_per_kg: float = 0.          # fall per kg drunk recently (fades with the water body's recent half-time)
 
     def __post_init__(self):
         for name in ('baseline_units', 'units_per_kcal_deficit', 'units_per_kcal_in_gut',
@@ -55,15 +65,59 @@ class HungerSenseProfile:
             raise ValueError('Hunger gains and noise cannot be negative')
         if self.reference_store_kcal <= 0:
             raise ValueError('A positive reference store is required')
+        if float(self.comfortable_gut_kcal) <= 0 or _finite(self.units_per_kcal_over_full) < 0:
+            raise ValueError('Fullness needs a positive comfortable gut load and a nonnegative gain')
+        object.__setattr__(self, 'comfortable_gut_kcal', float(self.comfortable_gut_kcal))
+        if _finite(self.units_per_kcal_recent) < 0:
+            raise ValueError('Recent-energy satiety gain cannot be negative')
+        if _finite(self.craving_units) < 0:
+            raise ValueError('Craving gain cannot be negative')
+        for name in ('thirst_base_mm', 'thirst_mm_per_percent_body_water', 'thirst_relief_mm_per_kg'):
+            if _finite(getattr(self, name)) < 0:
+                raise ValueError('Thirst gains cannot be negative')
+        if _finite(self.tiredness_units_per_s) < 0:
+            raise ValueError('Tiredness gain cannot be negative')
+        if not float(self.scale_min) < float(self.scale_max):
+            raise ValueError('The instrument range must be ordered')
+        object.__setattr__(self, 'scale_min', float(self.scale_min))
+        object.__setattr__(self, 'scale_max', float(self.scale_max))
         _reference(self.source_ref)
         _reference(self.applicability)
 
     def drive(self, snapshot):
         deficit = max(0., self.reference_store_kcal - snapshot.store_kcal)
         value = (self.baseline_units + self.units_per_kcal_deficit * deficit
-                 - self.units_per_kcal_in_gut * snapshot.gut_kcal)
+                 - self.units_per_kcal_in_gut * snapshot.gut_kcal
+                 - self.units_per_kcal_recent * getattr(snapshot, 'recent_kcal', 0.))
         if not math.isfinite(value):
             raise HungerSenseUnavailable('Hunger signal exceeds this numerical model; no clipping is fabricated')
+        # The scale's own range (0 = not hungry at all on a VAS), not a numerical clip:
+        # below the floor there is no 'negative hunger' to feel.
+        return min(max(value, self.profile_min()), self.profile_max())
+
+    def profile_min(self):
+        return self.scale_min
+
+    def profile_max(self):
+        return self.scale_max
+
+    def tiredness(self, snapshot):
+        """Felt tiredness from Process S. Direction: S is the homeostatic sleep-pressure
+        variable of the two-process model (Borbely & Achermann 1999); the linear
+        map to a 0-100 feeling is ASSUMPTION."""
+        value = self.tiredness_units_per_s * getattr(snapshot, 'sleep_pressure', 0.)
+        if not math.isfinite(value):
+            raise HungerSenseUnavailable('Tiredness signal exceeds this numerical model')
+        return min(max(value, self.scale_min), self.scale_max)
+
+    def discomfort(self, snapshot):
+        """Stomach-stretch discomfort above a comfortable load. Direction SOURCED
+        (fullness VAS rises with gastric content: Sturm 2004); form and gain ASSUMPTION.
+        Energy in the gut stands in for volume, which is crude for dense foods."""
+        over = max(0., snapshot.gut_kcal - self.comfortable_gut_kcal)
+        value = self.units_per_kcal_over_full * over
+        if not math.isfinite(value):
+            raise HungerSenseUnavailable('Fullness signal exceeds this numerical model; no clipping is fabricated')
         return value
 
 
@@ -73,6 +127,10 @@ class PendingHungerSense:
     started_at: float
     ready_at: float
     noise_mean: float
+    fullness_noise: float = 0.
+    tiredness_noise: float = 0.
+    craving_noise: float = 0.
+    thirst_noise: float = 0.
 
 
 @dataclass(frozen=True)
@@ -108,13 +166,22 @@ class HungerSense:
             raise ValueError('Supply a positive attention window')
         ready = elapsed_deadline(self.now_seconds, duration)
         preview = copy.deepcopy(self.rng)
-        noise = 0.
+        noise = fullness_noise = tiredness_noise = craving_noise = thirst_noise = 0.
         if self.profile.noise_units_sqrt_seconds:
             scale = self.profile.noise_units_sqrt_seconds / math.sqrt(ready - self.now_seconds)
             noise = scale * preview.gauss(0., 1.)
             if not math.isfinite(scale) or scale == 0 or not math.isfinite(noise):
                 raise HungerSenseUnavailable('Sensory noise is outside representable units')
-        return PendingHungerSense(request_ref, self.now_seconds, ready, noise), preview
+            if self.profile.units_per_kcal_over_full:
+                fullness_noise = scale * preview.gauss(0., 1.)
+            if self.profile.tiredness_units_per_s:
+                tiredness_noise = scale * preview.gauss(0., 1.)
+            if self.profile.craving_units:
+                craving_noise = scale * preview.gauss(0., 1.)
+            if self.profile.thirst_base_mm or self.profile.thirst_mm_per_percent_body_water:
+                thirst_noise = scale * preview.gauss(0., 1.)
+        return PendingHungerSense(request_ref, self.now_seconds, ready, noise, fullness_noise, tiredness_noise,
+                                  craving_noise, thirst_noise), preview
 
     def request_sample(self, **kwargs):
         pending, preview = self.check_sample(**kwargs)
@@ -132,9 +199,30 @@ class HungerSense:
 
     def _event(self, end, snapshot):
         pending = self.pending
-        reading = self.profile.drive(snapshot) + pending.noise_mean
-        return HungerSenseEvent(pending.request_ref, pending.started_at, end, True,
-            _encode({'sensation': 'hunger', 'reading': reading, 'request_ref': pending.request_ref}))
+        # The scale's range applies to what is finally felt, noise included: a VAS
+        # cannot read below 0 or above 100 mm, and there is no negative discomfort
+        # (mind-loop v1, Claude: before this the noise was added after the clip and
+        # a 'relief' of -36 mm discomfort could be felt and learned from).
+        lo, hi = self.profile.scale_min, self.profile.scale_max
+        reading = min(max(self.profile.drive(snapshot) + pending.noise_mean, lo), hi)
+        content = {'sensation': 'hunger', 'reading': reading, 'request_ref': pending.request_ref}
+        if self.profile.units_per_kcal_over_full:
+            content['discomfort'] = min(max(self.profile.discomfort(snapshot) + pending.fullness_noise, max(lo, 0.)), hi)
+        if self.profile.tiredness_units_per_s:
+            content['tiredness'] = min(max(self.profile.tiredness(snapshot) + pending.tiredness_noise, lo), hi)
+        if self.profile.craving_units:
+            craving = self.profile.craving_units * float(getattr(snapshot, 'social_craving', 0.))
+            content['craving'] = min(max(craving + pending.craving_noise, lo), hi)
+        if self.profile.thirst_base_mm or self.profile.thirst_mm_per_percent_body_water:
+            water = getattr(snapshot, 'water', None)
+            if water is not None:
+                # Direction SOURCED (thirst rises with body water deficit and falls within minutes of
+                # drinking: Adams 2020, Rolls 1980); the linear form and gains are ESTIMATE/ASSUMPTION.
+                percent = 100. * float(water.deficit_kg) / float(water.body_water_kg)
+                thirst = (self.profile.thirst_base_mm + self.profile.thirst_mm_per_percent_body_water * percent
+                          - self.profile.thirst_relief_mm_per_kg * float(water.recent_drink_kg))
+                content['thirst'] = min(max(thirst + pending.thirst_noise, lo), hi)
+        return HungerSenseEvent(pending.request_ref, pending.started_at, end, True, _encode(content))
 
     def preview_completion(self, end_seconds, snapshot):
         end = self.check_interval(end_seconds)

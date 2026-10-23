@@ -1,0 +1,200 @@
+{
+ "run_id": "20261020-035225",
+ "tier": "smoke",
+ "jobs": [
+  "menus",
+  "map",
+  "regions",
+  "start_screen",
+  "life3",
+  "playthrough",
+  "v40_ui",
+  "watchdog_start",
+  "gathering_rules"
+ ],
+ "passed": 5,
+ "total": 9,
+ "results": [
+  {
+   "name": "regions",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 131.6,
+   "tail": [
+    "REGIONS   WARNING res://scripts/tests/wt_flora.gd:102 UNTYPED_DECLARATION Variable \"ps\" has no static type.",
+    "REGIONS   WARNING res://scripts/tests/wt_flora.gd:123 UNTYPED_DECLARATION Variable \"data\" has no static type.",
+    "REGIONS   WARNING res://scripts/tests/wt_flora.gd:132 UNTYPED_DECLARATION \"for\" iterator variable \"iname\" has no static type.",
+    "REGIONS   WARNING res://scripts/tests/wt_flora.gd:163 UNTYPED_DECLARATION \"for\" iterator variable \"P\" has no static type.",
+    "REGIONS   WARNING res://scripts/tests/wt_flora.gd:167 UNTYPED_DECLARATION \"for\" iterator variable \"k\" has no static type.",
+    "REGIONS 36/37 checks passed in 128.6 s (real time); RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-035225\\regions.log"
+  },
+  {
+   "name": "map",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 94.4,
+   "tail": [
+    "MAP   WARNING res://scripts/tests/wt_flora.gd:102 UNTYPED_DECLARATION Variable \"ps\" has no static type.",
+    "MAP   WARNING res://scripts/tests/wt_flora.gd:123 UNTYPED_DECLARATION Variable \"data\" has no static type.",
+    "MAP   WARNING res://scripts/tests/wt_flora.gd:132 UNTYPED_DECLARATION \"for\" iterator variable \"iname\" has no static type.",
+    "MAP   WARNING res://scripts/tests/wt_flora.gd:163 UNTYPED_DECLARATION \"for\" iterator variable \"P\" has no static type.",
+    "MAP   WARNING res://scripts/tests/wt_flora.gd:167 UNTYPED_DECLARATION \"for\" iterator variable \"k\" has no static type.",
+    "MAP 75/77 checks passed in 91.3 s (real time); RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-035225\\map.log"
+  },
+  {
+   "name": "life3",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 49.1,
+   "tail": [
+    "LIFE3 PASS  an aggressive monster fights on at low health, no flee (creature-behaviour fix, Oct 14)  hp 26 state 5",
+    "LIFE3 PASS  it dies  died 1",
+    "LIFE3 PASS  it comes back after a while  respawns 1",
+    "LIFE3 PASS  somewhere else in its zone  95 m from where it fell",
+    "LIFE3 PASS  no script errors or warnings from our files  ",
+    "LIFE3 RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-035225\\life3.log"
+  },
+  {
+   "name": "menus",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 45.1,
+   "tail": [
+    "MENUS PASS  resume from Settings  ",
+    "MENUS PASS  save manager present  ",
+    "MENUS PASS  version label in the corner  v4.3 \u00b7 build 2026-10-17",
+    "MENUS PASS  a save made in Sefarrun loads through the portal onto its spot, not the landing pad  region nile, 0.0 m from the plaza, 5.8 s",
+    "MENUS PASS  the save's health and discoveries come with it  hp 50.0",
+    "MENUS 67/67 checks passed; RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-035225\\menus.log"
+  },
+  {
+   "name": "start_screen",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 89.0,
+   "tail": [
+    "START PASS  the trip's bar reached full  21 samples, last 1.00",
+    "START PASS  after the trip the screen is gone and the player is free  after 0.3 s",
+    "START PASS  with the skip switch on, the start screen builds nothing  ",
+    "START PASS  and the game boots straight into the hub  res://scenes/hub/hub_main.tscn",
+    "START PASS  no script errors or warnings from the start screen, loader, loading screen or portal  ",
+    "START RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-035225\\start_screen.log"
+  },
+  {
+   "name": "v40_ui",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 31.8,
+   "tail": [
+    "UI40 PASS  Cancel keeps the game  pause",
+    "UI40 PASS  no two default bindings clash, and god mode's G, J and H are free and reserved  66 bindings; []",
+    "UI40 PASS  only final bodies in the picker, K and the start screen; the debug setting shows the test bodies (Valka is one)  [\"warrior_orange\", \"korvax_card\", \"gorran_card\"]; hidden [\"s09_drak\", \"s19_valka\", \"s11_orra\", \"s11_vex\", \"s12_sable\", \"s21_szyra\"]; with the setting 9",
+    "UI40 PASS  the gear slot cards are staggered (every other card steps in toward the body)  [450.0, 518.0, 450.0, 518.0, 450.0, 518.0]",
+    "UI40 PASS  the skill book opened from the Skills tab draws above the Character screen (stage and boards behind it)  book 85, menus 80",
+    "UI40 RESULT PASS (0 failed)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-035225\\v40_ui.log"
+  },
+  {
+   "name": "playthrough",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 101.8,
+   "tail": [
+    "PLAY PASS  Return to title goes to the start screen through the Loader  res://scenes/ui/start_screen.tscn",
+    "PLAY PASS  the title is back on the main roster, untouched (no characters, no legacy Continue)  active false, 0 characters",
+    "PLAY PASS  the start screen now offers Continue adventure for the profile  [\"play-tester-20261020-043743\"]",
+    "PLAY PASS  Continue adventure resumes that profile as that character  play-tester-20261020-043743 / chr-7836c02a",
+    "PLAY 39 steps, 1 failed",
+    "PLAY RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-035225\\playthrough.log"
+  },
+  {
+   "name": "gathering_rules",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 30.3,
+   "tail": [
+    "GATHER PASS  a depleted node or an ore seam without a pick does not swallow E  depleted false, no pick false",
+    "GATHER PASS  the HUD cast starts once per work cycle and ends with the work  starts 2",
+    "GATHER PASS  a work animation exists for this body (pilot motion chain or the game's own chop clip)  motion chain true; missing bones []; fallback clip ''",
+    "GATHER INFO motion_ok=true rebuilds=2 body=?",
+    "GATHER PASS  no script errors or warnings from the gathering, campaign or inventory scripts  ",
+    "GATHER RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-035225\\gathering_rules.log"
+  },
+  {
+   "name": "watchdog_start",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 54.0,
+   "tail": [
+    "WATCHSTART PASS  a checkpoint save is written in the profile  ",
+    "WATCHSTART PASS  the title shows a Continue adventure card for the profile  [\"watch-dog-20261020-043955\"]",
+    "WATCHSTART PASS  Continue adventure reloads the hub in the same profile at the saved revision  profile watch-dog-20261020-043955 rev 0",
+    "WATCHSTART PASS  ...and puts the player back on the homestead floor  at (-1496.0, -14.02568, 904.0), 0.00 m from the house centre, on_floor true, floor top -14.045, ground @StaticBody3D@6445",
+    "WATCHSTART PASS  no script errors or warnings from the campaign, homestead, start screen, loader or hub scripts  ",
+    "WATCHSTART RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-035225\\watchdog_start.log"
+  }
+ ],
+ "known_errors": {}
+}

@@ -110,7 +110,7 @@ func _run() -> void:
 	add_child(cam)
 	cam.current = true
 	var rec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(REC))
-	var args := OS.get_cmdline_user_args()
+	var _args := OS.get_cmdline_user_args()
 	av = Node3D.new()
 	av.set_script(load("res://scripts/avatar/avatar.gd"))
 	add_child(av)

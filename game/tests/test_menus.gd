@@ -10,6 +10,8 @@ extends SceneTree
 
 const SCENE := "res://scenes/hub/hub_main.tscn"
 const SCRATCH := "user://test_menus/"
+## build-1-40 C0b (Oct 20, 2026): the saved-location checks use Shardfang grounds (0, 150); the gazebo place is retired.
+const NEAR_WP := "waypoint.hub.shardfang_grounds"
 
 var fails: int = 0
 var checks: int = 0
@@ -335,9 +337,9 @@ func _waypoint_tests(sm: Node, wps: Node, player: CharacterBody3D, hub: Node3D) 
 	var touched := [""]
 	var on_touch := func(id: String) -> void: touched[0] = id
 	wps.connect("touched", on_touch)
-	var hit: Array = wps.call("check_touch", "hub", Vector3(-8.5, 0.0, 32.4))
-	_check(hit.has("waypoint.hub.gazebo") and bool(wps.call("is_unlocked", "waypoint.hub.gazebo")) and touched[0] == "waypoint.hub.gazebo",
-		"walking within 8 m unlocks a place (the Gazebo; Oct 15: the old Giant's glade is gone from the map data)", str(hit))
+	var hit: Array = wps.call("check_touch", "hub", Vector3(1.0, 0.0, 146.0))
+	_check(hit.has(NEAR_WP) and bool(wps.call("is_unlocked", NEAR_WP)) and touched[0] == NEAR_WP,
+		"walking within 8 m unlocks a place (Shardfang grounds; build-1-40 C0b: the gazebo place is retired)", str(hit))
 	wps.disconnect("touched", on_touch)
 	var far: Array = wps.call("check_touch", "hub", Vector3(-540.0, -30.0, 560.0))
 	_check(not far.has("waypoint.hub.river") and not bool(wps.call("is_unlocked", "waypoint.hub.river")), "30 m away does not unlock (River bank)")
@@ -353,20 +355,20 @@ func _waypoint_tests(sm: Node, wps: Node, player: CharacterBody3D, hub: Node3D) 
 	wps.call("reset_state")
 	sm.call("load_slot", "slot_4")
 	await _frames(30)
-	_check(bool(wps.call("is_unlocked", "waypoint.hub.gazebo")) and not (wps.call("get_waypoint", str(m["id"])) as Dictionary).is_empty(),
+	_check(bool(wps.call("is_unlocked", NEAR_WP)) and not (wps.call("get_waypoint", str(m["id"])) as Dictionary).is_empty(),
 		"unlocked places and marks come back with the save")
 	wps.call("delete_mark", str(m["id"]))
 	# respawn at the nearest unlocked one after a knockout
-	var spot: Dictionary = wps.call("respawn_spot", Vector3(-7.5, 0.0, 34.0), "hub")
-	_check(str(spot.get("id", "")) == "waypoint.hub.gazebo", "nearest unlocked saved location to a spot", str(spot.get("id", "-")))
-	player.global_position = Vector3(-7.5, 0.2, 34.0)
-	await _frames(20)
+	var spot: Dictionary = wps.call("respawn_spot", Vector3(1.0, 0.0, 147.0), "hub")
+	_check(str(spot.get("id", "")) == NEAR_WP, "nearest unlocked saved location to a spot", str(spot.get("id", "-")))
+	player.global_position = Vector3(1.0, -2.0, 147.0)   # Shardfang grounds lie at about y -3.6; the hold lets the ground load
+	await _frames(60)
 	player.call("take_hit", {"amount": 99999.0, "kind": "heavy", "source": player, "dir": Vector3(0, 0, 1), "knockback": 0.0, "stagger": 1.0})
 	await _frames(330)
 	var p := player.global_position
 	var combat: Node = player.get_node("combat")
-	_check(bool(player.call("is_alive")) and Vector2(p.x + 8.476, p.z - 32.357).length() < 4.0 and bool(player.get("controls_enabled")),
-		"knocked out: wakes at the nearest unlocked saved location (gazebo), not the clearing", "%s hp %.0f" % [p, float(combat.get("hp"))])
+	_check(bool(player.call("is_alive")) and Vector2(p.x - 0.0, p.z - 150.0).length() < 4.0 and bool(player.get("controls_enabled")),
+		"knocked out: wakes at the nearest unlocked saved location (Shardfang grounds), not the clearing", "%s hp %.0f" % [p, float(combat.get("hp"))])
 	# the map: markers and the Waypoints tab
 	var map: Node = null
 	for c: Node in hub.get_children():

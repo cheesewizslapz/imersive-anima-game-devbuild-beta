@@ -21,10 +21,13 @@ func run() -> void:
 		return
 	var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PLAN))
 	var falls := 0
-	for island in plan.islands:
+	for island: Variant in plan.islands:
 		var center := Vector3(island.x, 0, island.z)
 		var ground := float(terrain.call("get_height", center))
-		island.ground_below = ground if is_finite(ground) else null
+		if is_finite(ground):
+			island.ground_below = ground
+		else:
+			island.ground_below = null
 		if island.fall == null: continue
 		var f: Dictionary = island.fall
 		var p := Vector3(f.x, 0, f.z)

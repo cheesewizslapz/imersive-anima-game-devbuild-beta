@@ -1,0 +1,114 @@
+[
+  {
+    "id": "OPEN_PACK",
+    "site": "SITE_OPEN_HOME",
+    "label": "The half-ready travel pack",
+    "interaction": "Pack interaction grants OPEN_LOADOUT for the selected class once.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  },
+  {
+    "id": "OPEN_KEEPSAKE_SHELF",
+    "site": "SITE_OPEN_HOME",
+    "label": "Letter, small tool and family token",
+    "interaction": "Explicit choose or decline records OP_OBJ01; no stat benefit.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  },
+  {
+    "id": "OPEN_HOME_GATE",
+    "site": "SITE_OPEN_HOME",
+    "label": "Garden gate and departure path",
+    "interaction": "Triggers departure after the pack and keepsake decision, with a short farewell option.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  },
+  {
+    "id": "OPEN_CAMP_WATER",
+    "site": "SITE_OPEN_TRAIL",
+    "label": "Reachable usable water",
+    "interaction": "Record inspection; no bottle or profession prerequisite.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  },
+  {
+    "id": "OPEN_CAMP_SHELTER",
+    "site": "SITE_OPEN_TRAIL",
+    "label": "Dry camp and nearby stable rock shelter",
+    "interaction": "Record inspection and make the safe escape destination readable.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  },
+  {
+    "id": "OPEN_CAMP_FIRE",
+    "site": "SITE_OPEN_CAMP",
+    "label": "Prepared camp hearth",
+    "interaction": "Supplied basic means to light it; no Firemaking level gate.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  },
+  {
+    "id": "OPEN_CAMP_SUPPLIES",
+    "site": "SITE_OPEN_CAMP",
+    "label": "Supplied food and retained belongings",
+    "interaction": "Meal alternative stays available; dawn recovery never duplicates owned items.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  },
+  {
+    "id": "OPEN_CARGO_A",
+    "site": "SITE_OPEN_ROAD",
+    "label": "Lamp stock crate",
+    "interaction": "First unique OP_OBJ02 cargo unit; quest escrow, not ordinary bag inventory.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  },
+  {
+    "id": "OPEN_CARGO_B",
+    "site": "SITE_OPEN_ROAD",
+    "label": "Sealed food parcel",
+    "interaction": "Second unique OP_OBJ02 cargo unit; no spoil timer.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  },
+  {
+    "id": "OPEN_CARGO_C",
+    "site": "SITE_OPEN_ROAD",
+    "label": "Workshop fittings bundle",
+    "interaction": "Third unique OP_OBJ02 cargo unit; generic fittings cannot substitute.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  },
+  {
+    "id": "OPEN_WAGON",
+    "site": "SITE_OPEN_ROAD",
+    "label": "Bartle's damaged working wagon",
+    "interaction": "Cargo state and two road leg flags persist; no free player mount ownership.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  },
+  {
+    "id": "OPEN_PUBLIC_BENCH",
+    "site": "SITE_OPEN_TOWN",
+    "label": "Public assembly bench",
+    "interaction": "Optional REC_ASSEMBLY_01 at Crafting one; display the level-nine personal bench recipe honestly.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  },
+  {
+    "id": "OPEN_INN_TABLE",
+    "site": "SITE_OPEN_INN",
+    "label": "Dena's first meal and modest toast",
+    "interaction": "Resolve supper once, with a short acknowledgement option.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  },
+  {
+    "id": "OPEN_INN_BED",
+    "site": "SITE_OPEN_INN",
+    "label": "The promised first safe bed",
+    "interaction": "Complete first rest and save the ordinary morning; no purchase prerequisite.",
+    "range_metres": 3,
+    "save_scope": "Character campaign instance; stable world object identity."
+  }
+]

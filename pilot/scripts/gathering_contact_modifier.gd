@@ -26,6 +26,8 @@ const AXE_PLANE=Vector2(45.0,30.0)
 const LEGACY_PLANE=Vector2(90.0,90.0)
 ## How far the elbow follows the hand's rotation instead of the old fixed hint (1 = fully).
 const ELBOW_FROM_WRIST=.75
+## How far the elbow is pulled toward straight down (0 = checkpoint 32 swivel, 1 = elbow hangs straight down).
+const ELBOW_DROP=.6
 ## Away from contact the hand is posed against the forearm, not the world: neutral wrist plus a cock toward the thumb
 ## that builds through the wind-up and is released by impact. The world (contact) rotation blends in on the
 ## downswing, is fully on from impact to rebound, and blends out by phase .75. The arc's shaft angles then only
@@ -81,6 +83,23 @@ const ARCS_WEIGHT={
 	"AXE":{"ready":Vector3(.12,-.30,.22),"ready_phi":55.0,"windup":Vector3(.17,.10,-.03),"windup_phi":125.0,"cock":22.0,"rebound":Vector3(0,.05,-.06),"rebound_phi":12.0},
 	"PICK":{"ready":Vector3(.12,-.28,.20),"ready_phi":65.0,"windup":Vector3(.15,.16,-.06),"windup_phi":125.0,"cock":18.0,"rebound":Vector3(0,.10,-.04),"rebound_phi":22.0}}
 const IMPACT_PHI=16.26 # atan2(.28,.96): the checkpoint-24..26 contact orientation, kept exactly.
+## Nonstop-1 pick wrist: the pick's impact shaft angle in natural wrist mode. 16.26 (checkpoint 32) left the wrist
+## ~50 deg extended at impact (knuckles pointing down, forearm in from the side). Sweep at VEYRITE_02, 0.72 m stance
+## (evidence/wrist-check-nonstop-phi*.json): 16/20 -> -50, 25 -> -28, 30 -> -17 (ulnar 17), 35 -> -11 (ulnar 1),
+## 40 -> -6 (radial 16). 35 keeps a margin from the cliff at 25. Test-only override: "-- --pick-phi <deg>"
+## ("-- --pick-phi 16.26" = checkpoint 32). "-- --wrist-legacy" always uses IMPACT_PHI.
+## Reach-limited like the axe plane: per action, the first of five steps from this angle back toward IMPACT_PHI
+## that the arm can reach (35 alone left one sweep approach at VEYRITE_02 0.13 m short).
+var pick_impact_phi=35.0
+var last_pick_phi=35.0
+var pick_cache_key=""
+func pick_phi_ideal() -> float:
+	var args=OS.get_cmdline_user_args()
+	if args.has("--pick-phi"):return float(args[args.find("--pick-phi")+1])
+	return pick_impact_phi
+func impact_phi(family: String) -> float:
+	if wrist_style!="natural" or family!="PICK":return IMPACT_PHI
+	return last_pick_phi
 const T_WINDUP=.21
 const T_COCK=.25
 const T_IMPACT=.31
@@ -141,6 +160,12 @@ func _solve_arm(rig: Skeleton3D,target: Vector3,wrist_basis: Basis,hint: Vector3
 		var ideal=shoulder+direction*distance-wrist_basis.orthonormalized()*_hand_along(rig)*b-shoulder
 		ideal=ideal-direction*ideal.dot(direction)
 		if ideal.length()>.02:bend=bend.lerp(ideal.normalized(),ELBOW_FROM_WRIST*world_weight).normalized()
+		# Nonstop-1 (Tyler: "drop the elbow"): pull the elbow toward straight down for the whole swing. Only the elbow's
+		# swivel changes; the hand target and rotation (and tool contact) are untouched. "-- --elbow-high" = before.
+		# Pick only: on the axe it flexed the wrist 4 -> 59 deg (evidence/wrist-check-nonstop1-elbow.json).
+		if work and work.family=="PICK" and not OS.get_cmdline_user_args().has("--elbow-high"):
+			var down=Vector3.DOWN-direction*Vector3.DOWN.dot(direction)
+			if down.length()>.05:bend=bend.lerp(down.normalized(),ELBOW_DROP).normalized()
 	var along=(a*a-b*b+distance*distance)/(2*distance)
 	var elbow=shoulder+direction*along+bend*sqrt(maxf(0,a*a-along*along))
 	_aim(rig,upper,lower,elbow);_aim(rig,lower,hand,shoulder+direction*distance)
@@ -203,6 +228,7 @@ func arc_key(phase: float,family: String,shoulder: Vector3,side: Vector3,forward
 	var ready=at.call(arc.ready);var windup=at.call(AXE_WINDUP_SWING if arm_style=="swing" and family=="AXE" else arc.windup)
 	var rebound=impact_hand+side*arc.rebound.x+Vector3.UP*arc.rebound.y+forward*arc.rebound.z
 	var hand: Vector3;var phi: float
+	var iphi=impact_phi(family)
 	if phase<T_WINDUP:
 		var t=smoothstep(0,T_WINDUP,phase);hand=ready.lerp(windup,t);phi=lerpf(arc.ready_phi,arc.windup_phi,t)
 	elif phase<T_IMPACT:
@@ -214,13 +240,13 @@ func arc_key(phase: float,family: String,shoulder: Vector3,side: Vector3,forward
 				hand=shoulder+a0.normalized().slerp(a1.normalized(),t)*lerpf(a0.length(),a1.length(),t)
 		# Wrist keeps cocking back while the hand starts down, then snaps late into the impact angle.
 		if phase<T_COCK:phi=lerpf(arc.windup_phi,arc.windup_phi+arc.cock,smoothstep(T_WINDUP,T_COCK,phase))
-		else:phi=lerpf(arc.windup_phi+arc.cock,IMPACT_PHI,pow((phase-T_COCK)/(T_IMPACT-T_COCK),2.4))
+		else:phi=lerpf(arc.windup_phi+arc.cock,iphi,pow((phase-T_COCK)/(T_IMPACT-T_COCK),2.4))
 	elif phase<T_HOLD:
-		hand=impact_hand;phi=IMPACT_PHI
+		hand=impact_hand;phi=iphi
 	elif phase<T_REBOUND:
-		var t=1.0-pow(1.0-(phase-T_HOLD)/(T_REBOUND-T_HOLD),2.0);hand=impact_hand.lerp(rebound,t);phi=IMPACT_PHI+arc.rebound_phi*t
+		var t=1.0-pow(1.0-(phase-T_HOLD)/(T_REBOUND-T_HOLD),2.0);hand=impact_hand.lerp(rebound,t);phi=iphi+arc.rebound_phi*t
 	else:
-		var t=smoothstep(T_REBOUND,1.0,phase);hand=rebound.lerp(ready,t);phi=lerpf(IMPACT_PHI+arc.rebound_phi,arc.ready_phi,t)
+		var t=smoothstep(T_REBOUND,1.0,phase);hand=rebound.lerp(ready,t);phi=lerpf(iphi+arc.rebound_phi,arc.ready_phi,t)
 	return [hand,phi]
 
 func _tool_arc(delta: float) -> void:
@@ -283,7 +309,19 @@ func _tool_arc(delta: float) -> void:
 			deg-=5.0
 		if deg>=0.0:last_impact_yaw_deg=maxf(deg,0.0);yaw_cache_key=cache_key
 		var yaw=deg_to_rad(last_impact_yaw_deg);tool_fwd=(forward*cos(yaw)-side*sin(yaw)).normalized()
-	var impact_basis=(_tool_basis(IMPACT_PHI,tool_fwd,side,plane)*work.tool.basis.inverse()).orthonormalized()
+	if wrist_style=="natural" and work.family=="PICK":
+		var cache_key=str(work.action_serial)+":"+str(work.contact_surface.position.snapped(Vector3.ONE*.01))
+		if cache_key!=pick_cache_key:
+			# The arm solver's own limit (a+b-.008), not the axe's 3 cm margin: that margin dropped the wrist-check stance to
+			# 25.6 deg (-26.5 extension) though 30 reached with zero contact error. Nine steps, so it stops near the limit.
+			var reach=rig.get_bone_rest(rig.find_bone("RightLowerArm")).origin.length()+rig.get_bone_rest(rig.find_bone("RightHand")).origin.length()-.008
+			var ideal=pick_phi_ideal();last_pick_phi=IMPACT_PHI
+			for i in 9:
+				var ph=lerpf(ideal,IMPACT_PHI,i/8.0)
+				var b2=(_tool_basis(ph,tool_fwd)*work.tool.basis.inverse()).orthonormalized()
+				if (surface-b2*(work.tool.transform*tip)-shoulder).length()<=reach:last_pick_phi=ph;break
+			pick_cache_key=cache_key
+	var impact_basis=(_tool_basis(impact_phi(work.family),tool_fwd,side,plane)*work.tool.basis.inverse()).orthonormalized()
 	var impact_hand=surface-impact_basis*(work.tool.transform*tip)
 	var weighted=body!=null
 	var torso=body.torso_delta if weighted else Basis.IDENTITY

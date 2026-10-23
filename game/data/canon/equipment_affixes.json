@@ -1,0 +1,44 @@
+[
+  {
+    "id": "AFF_HEALTH",
+    "name": "of Shelter",
+    "stat": "maximum health",
+    "amount": "12 * material band",
+    "scope": "any equipment"
+  },
+  {
+    "id": "AFF_POWER",
+    "name": "of Purpose",
+    "stat": "attack rating",
+    "amount": "2 * material band",
+    "scope": "weapons"
+  },
+  {
+    "id": "AFF_ARMOR",
+    "name": "of the Hearth",
+    "stat": "armor",
+    "amount": "5 * material band",
+    "scope": "armor"
+  },
+  {
+    "id": "AFF_CRIT",
+    "name": "of the Clear Eye",
+    "stat": "critical chance",
+    "amount": "0.2 percentage points * material band",
+    "scope": "weapons"
+  },
+  {
+    "id": "AFF_HASTE",
+    "name": "of Practice",
+    "stat": "cooldown recovery",
+    "amount": "0.3 percentage points * material band; total cap 12%",
+    "scope": "any equipment"
+  },
+  {
+    "id": "AFF_RESIST",
+    "name": "of the Crossing",
+    "stat": "one selected elemental resistance",
+    "amount": "1 percentage point * material band",
+    "scope": "any equipment"
+  }
+]

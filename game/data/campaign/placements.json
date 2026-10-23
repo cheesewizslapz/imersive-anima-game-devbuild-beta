@@ -1,0 +1,4120 @@
+{
+ "schema": "anima.campaign_placements/1",
+ "revision": "2026-10-20-build-1-40-b3-v1+c2-ford+d1-quarry+taskM-sella-eris-nell+d4-confluence-vendors-trainers",
+ "provisional": true,
+ "generated_by": "gen_placements.py (build-1-40 B3)",
+ "note": "PROVISIONAL placements for story NPCs (every giver, talk target and turn-in of stage records whose level band starts at or below 40, plus the origin family) and for the provisional MK_*/OBJ_* ids that canon gives no position. Frame: terrain_fit world X/Z; y is a hint (survey or finished floor). The runtime snaps every position to Terrain3D (or the authored floor for 'authored'), re-checks dryness and moves it out of geometry. A station applies when all its 'after' requirements hold (flags, or class_level>=N); the last such station wins; an NPC with no satisfied station is hidden. C2 (2026-10-20): SET01 rows follow scripts/campaign/settlement_ford.gd (the real inn's floor, canon quest interactables OBJ_KETTLE/LETTER/FITTINGS/AXE/PIE/LAMP/TROPHY, the MQ03 outer-edge marker).",
+ "level_cap": 40,
+ "walk": {
+  "speed_mps": 1.4,
+  "walk_if_player_within_m": 80.0,
+  "show_within_m": 260.0
+ },
+ "leash": {
+  "default_radius_m": 18.0,
+  "return_speed_mps": 3.0
+ },
+ "npcs": [
+  {
+   "id": "ROLE_PARENT_A",
+   "family": true,
+   "name": "Parent preparing breakfast",
+   "binding": "",
+   "records": [
+    "OPEN01",
+    "OPEN02",
+    "OPEN03",
+    "OPEN04",
+    "OPEN05",
+    "OPEN06",
+    "OPEN07",
+    "OPEN08",
+    "OPEN09"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "OPEN_HOME_TABLE",
+     "anchor": "OPEN_HOME_TABLE",
+     "pos": [
+      -1497.3,
+      -14.125,
+      903.0
+     ],
+     "floor": "authored",
+     "face": [
+      -1498.8,
+      903.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_PARENT_B",
+   "family": true,
+   "name": "Parent asking for contact",
+   "binding": "",
+   "records": [
+    "OPEN01"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "OPEN_HOME_TABLE",
+     "anchor": "OPEN_HOME_TABLE",
+     "pos": [
+      -1498.8,
+      -14.125,
+      901.5
+     ],
+     "floor": "authored",
+     "face": [
+      -1498.8,
+      903.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_BROTHER",
+   "family": true,
+   "name": "Brother at the homestead",
+   "binding": "",
+   "records": [
+    "OPEN01"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "OPEN_HOME_TABLE",
+     "anchor": "OPEN_HOME_TABLE",
+     "pos": [
+      -1500.3,
+      -14.125,
+      903.0
+     ],
+     "floor": "authored",
+     "face": [
+      -1498.8,
+      903.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROLE_SISTER",
+   "family": true,
+   "name": "Sister at the homestead",
+   "binding": "",
+   "records": [
+    "OPEN01",
+    "OPEN03"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "OPEN_HOME_TABLE",
+     "anchor": "OPEN_HOME_TABLE",
+     "pos": [
+      -1498.8,
+      -14.125,
+      904.6
+     ],
+     "floor": "authored",
+     "face": [
+      -1498.8,
+      903.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC001",
+   "family": false,
+   "name": "Bartle",
+   "binding": "NPC001",
+   "records": [
+    "MQ03_01_A",
+    "MQ06_02",
+    "OPEN10",
+    "OPEN11",
+    "OPEN12",
+    "OPEN13",
+    "S03_2",
+    "S03_3_A",
+    "S04_1",
+    "S25_1",
+    "S25_2",
+    "S25_3",
+    "S80_1",
+    "S80_2",
+    "S80_3"
+   ],
+   "stations": [
+    {
+     "after": [
+      "MQ01_06_complete"
+     ],
+     "site": "SITE_OPEN_ROAD",
+     "anchor": "OPEN_BARTLE",
+     "pos": [
+      -1244.0,
+      -20.895,
+      1107.0
+     ],
+     "floor": "surface",
+     "face": [
+      -1236.0,
+      1114.0
+     ]
+    },
+    {
+     "after": [
+      "MQ02_05_complete"
+     ],
+     "site": "OPEN_WAGON_BAY_B",
+     "anchor": "OPEN_WAGON_BAY_B",
+     "pos": [
+      -1073.6,
+      -26.333,
+      1185.2
+     ],
+     "floor": "surface",
+     "face": [
+      -1072.0,
+      1184.0
+     ]
+    },
+    {
+     "after": [
+      "MQ02_06_complete"
+     ],
+     "site": "P01",
+     "anchor": "SITE_OPEN_TOWN",
+     "pos": [
+      -1063.1,
+      -25.825,
+      1195.9
+     ],
+     "floor": "surface",
+     "face": [
+      -1064.0,
+      1192.0
+     ]
+    },
+    {
+     "after": [
+      "MQ06_01_complete"
+     ],
+     "site": "SET01_BLOCK02",
+     "anchor": "SET01_BLOCK02",
+     "pos": [
+      -1110.3,
+      -24.635,
+      1217.83
+     ],
+     "floor": "surface",
+     "face": [
+      -1112.0,
+      1216.0
+     ]
+    },
+    {
+     "after": [
+      "MQ07_01_complete"
+     ],
+     "site": "SET02_BLOCK02",
+     "anchor": "SET02_BLOCK02",
+     "pos": [
+      2873.7,
+      62.303,
+      2021.83
+     ],
+     "floor": "surface",
+     "face": [
+      2872.0,
+      2020.0
+     ]
+    },
+    {
+     "after": [
+      "MQ07_05_complete"
+     ],
+     "site": "R03",
+     "anchor": "R03",
+     "pos": [
+      649.7,
+      5.29,
+      -630.17
+     ],
+     "floor": "surface",
+     "face": [
+      648.0,
+      -632.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC002",
+   "family": false,
+   "name": "Jory Fen",
+   "binding": "NPC002",
+   "records": [
+    "MQ03_02",
+    "MQ06_02",
+    "MQ06_04",
+    "S07_1",
+    "S07_2",
+    "S07_3",
+    "S08_1",
+    "S08_2",
+    "S08_3",
+    "S29_1",
+    "S29_2",
+    "S29_3"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "SET01_BLOCK01",
+     "anchor": "SET01_BLOCK01",
+     "pos": [
+      -1250.17,
+      -26.985,
+      1192.49
+     ],
+     "floor": "surface",
+     "face": [
+      -1250.0,
+      1190.0
+     ]
+    },
+    {
+     "after": [
+      "MQ06_01_complete"
+     ],
+     "site": "SET01_BLOCK02",
+     "anchor": "SET01_BLOCK02",
+     "pos": [
+      -1112.17,
+      -24.635,
+      1218.49
+     ],
+     "floor": "surface",
+     "face": [
+      -1112.0,
+      1216.0
+     ]
+    },
+    {
+     "after": [
+      "MQ06_03_complete"
+     ],
+     "site": "D02",
+     "anchor": "D02",
+     "pos": [
+      2919.83,
+      61.884,
+      2090.49
+     ],
+     "floor": "surface",
+     "face": [
+      2920.0,
+      2088.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC003",
+   "family": false,
+   "name": "Ketta",
+   "binding": "NPC003",
+   "records": [
+    "MQ03_02",
+    "MQ04_01",
+    "MQ04_04",
+    "MQ04_05",
+    "MQ04_06",
+    "MQ05_01",
+    "MQ06_02",
+    "MQ06_06",
+    "OPEN16",
+    "S05_1",
+    "S05_2",
+    "S05_3",
+    "S06_3",
+    "S27_1",
+    "S27_2",
+    "S27_3",
+    "S77_1",
+    "S77_2",
+    "S77_3",
+    "S78_1",
+    "S78_2",
+    "S78_3",
+    "S79_1",
+    "S79_2",
+    "S79_3"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "SITE_OPEN_TOWN",
+     "anchor": "OPEN_KETTA",
+     "pos": [
+      -1067.0,
+      -26.923,
+      1194.0
+     ],
+     "floor": "surface",
+     "face": [
+      -1064.0,
+      1192.0
+     ]
+    },
+    {
+     "after": [
+      "MQ03_01_complete"
+     ],
+     "site": "SET01_BLOCK01",
+     "anchor": "SET01_BLOCK01",
+     "pos": [
+      -1251.94,
+      -26.985,
+      1191.57
+     ],
+     "floor": "surface",
+     "face": [
+      -1250.0,
+      1190.0
+     ]
+    },
+    {
+     "after": [
+      "MQ03_06_complete"
+     ],
+     "site": "SET01_BLOCK04",
+     "anchor": "SET01_BLOCK04",
+     "pos": [
+      -865.94,
+      -51.632,
+      1133.57
+     ],
+     "floor": "surface",
+     "face": [
+      -864.0,
+      1132.0
+     ]
+    },
+    {
+     "after": [
+      "MQ04_03_complete"
+     ],
+     "site": "SET02_BLOCK02",
+     "anchor": "SET02_BLOCK02",
+     "pos": [
+      2870.06,
+      62.303,
+      2021.57
+     ],
+     "floor": "surface",
+     "face": [
+      2872.0,
+      2020.0
+     ]
+    },
+    {
+     "after": [
+      "MQ04_04_complete"
+     ],
+     "site": "SET02_BLOCK05",
+     "anchor": "SET02_BLOCK05",
+     "pos": [
+      2958.06,
+      64.386,
+      2129.57
+     ],
+     "floor": "surface",
+     "face": [
+      2960.0,
+      2128.0
+     ]
+    },
+    {
+     "after": [
+      "MQ04_05_complete"
+     ],
+     "site": "SET02_BLOCK03",
+     "anchor": "SET02_BLOCK03",
+     "pos": [
+      3010.06,
+      38.697,
+      1921.57
+     ],
+     "floor": "surface",
+     "face": [
+      3012.0,
+      1920.0
+     ]
+    },
+    {
+     "after": [
+      "MQ04_06_complete"
+     ],
+     "site": "D02",
+     "anchor": "D02",
+     "pos": [
+      2918.06,
+      61.884,
+      2089.57
+     ],
+     "floor": "surface",
+     "face": [
+      2920.0,
+      2088.0
+     ]
+    },
+    {
+     "after": [
+      "MQ06_01_complete"
+     ],
+     "site": "SET01_BLOCK02",
+     "anchor": "SET01_BLOCK02",
+     "pos": [
+      -1113.94,
+      -24.635,
+      1217.57
+     ],
+     "floor": "surface",
+     "face": [
+      -1112.0,
+      1216.0
+     ]
+    },
+    {
+     "after": [
+      "MQ06_05_complete"
+     ],
+     "site": "SET02_BLOCK02",
+     "anchor": "SET02_BLOCK02",
+     "pos": [
+      2870.06,
+      62.303,
+      2021.57
+     ],
+     "floor": "surface",
+     "face": [
+      2872.0,
+      2020.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC004",
+   "family": false,
+   "name": "Elda Marsh",
+   "binding": "NPC004",
+   "records": [
+    "MQ03_01_A",
+    "MQ03_01_C",
+    "MQ03_03",
+    "MQ03_04",
+    "MQ03_06_B",
+    "MQ06_01",
+    "MQ06_02",
+    "MQ07_04",
+    "OPEN16",
+    "S11_1",
+    "S11_2",
+    "S11_3",
+    "S12_1",
+    "S12_2",
+    "S12_3",
+    "S28_1",
+    "S28_2",
+    "S28_3",
+    "S76_1",
+    "S76_2",
+    "S76_3_A",
+    "S76_3_B",
+    "S76_3_C"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "SITE_OPEN_TOWN",
+     "anchor": "OPEN_ELDA",
+     "pos": [
+      -1060.0,
+      -26.978,
+      1195.0
+     ],
+     "floor": "surface",
+     "face": [
+      -1064.0,
+      1192.0
+     ]
+    },
+    {
+     "after": [
+      "MQ03_01_B_done"
+     ],
+     "site": "SET01_BLOCK01",
+     "anchor": "SET01_BLOCK01",
+     "pos": [
+      -1252.48,
+      -26.985,
+      1189.65
+     ],
+     "floor": "surface",
+     "face": [
+      -1250.0,
+      1190.0
+     ]
+    },
+    {
+     "after": [
+      "MQ03_03_complete"
+     ],
+     "site": "SET01_BLOCK05",
+     "anchor": "SET01_BLOCK05",
+     "pos": [
+      -1226.48,
+      -40.647,
+      1287.65
+     ],
+     "floor": "surface",
+     "face": [
+      -1224.0,
+      1288.0
+     ]
+    },
+    {
+     "after": [
+      "MQ03_06_A_done"
+     ],
+     "site": "SET01_BLOCK01",
+     "anchor": "SET01_BLOCK01",
+     "pos": [
+      -1252.48,
+      -26.985,
+      1189.65
+     ],
+     "floor": "surface",
+     "face": [
+      -1250.0,
+      1190.0
+     ]
+    },
+    {
+     "after": [
+      "MQ05_06_complete"
+     ],
+     "site": "SET01_BLOCK02",
+     "anchor": "SET01_BLOCK02",
+     "pos": [
+      -1114.48,
+      -24.635,
+      1215.65
+     ],
+     "floor": "surface",
+     "face": [
+      -1112.0,
+      1216.0
+     ]
+    },
+    {
+     "after": [
+      "MQ07_03_complete"
+     ],
+     "site": "SET01_BLOCK01",
+     "anchor": "SET01_BLOCK01",
+     "pos": [
+      -1252.48,
+      -26.985,
+      1189.65
+     ],
+     "floor": "surface",
+     "face": [
+      -1250.0,
+      1190.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC005",
+   "family": false,
+   "name": "Gale",
+   "binding": "NPC005",
+   "records": [
+    "S01_1",
+    "S01_2",
+    "S01_3",
+    "S02_1",
+    "S02_2",
+    "S02_3"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "SET01_BLOCK09",
+     "anchor": "SET01_BLOCK09",
+     "pos": [
+      -1341.43,
+      -20.378,
+      1067.95
+     ],
+     "floor": "surface",
+     "face": [
+      -1340.0,
+      1070.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC007",
+   "family": false,
+   "name": "Nell",
+   "binding": "NPC007",
+   "records": [
+    "MQ05_04",
+    "MQ05_05",
+    "S23_1",
+    "S23_2",
+    "S23_3",
+    "S30_1",
+    "S30_2",
+    "S30_3"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "D02",
+     "anchor": "D02",
+     "pos": [
+      2922.14,
+      61.884,
+      2086.71
+     ],
+     "floor": "surface",
+     "face": [
+      2920.0,
+      2088.0
+     ]
+    },
+    {
+     "after": [
+      "MQ05_06_complete"
+     ],
+     "site": "SET02_BLOCK05",
+     "anchor": "SET02_BLOCK05",
+     "pos": [
+      2956.0,
+      64.386,
+      2130.4
+     ],
+     "floor": "surface",
+     "face": [
+      2960.0,
+      2128.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC010",
+   "family": false,
+   "name": "Hal",
+   "binding": "NPC010",
+   "records": [
+    "MQ08_02_A"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "P02",
+     "anchor": "P02",
+     "pos": [
+      459.14,
+      -18.9,
+      -297.65
+     ],
+     "floor": "surface",
+     "face": [
+      460.0,
+      -300.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC011",
+   "family": false,
+   "name": "Wenna",
+   "binding": "NPC011",
+   "records": [
+    "MQ08_02_B"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "P03",
+     "anchor": "P03",
+     "pos": [
+      827.7,
+      8.4,
+      -819.02
+     ],
+     "floor": "surface",
+     "face": [
+      830.0,
+      -820.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC012",
+   "family": false,
+   "name": "Old Tobin",
+   "binding": "NPC012",
+   "records": [
+    "MQ08_02_C"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "SET03_BLOCK03",
+     "anchor": "SET03_BLOCK03",
+     "pos": [
+      781.72,
+      11.172,
+      -613.02
+     ],
+     "floor": "surface",
+     "face": [
+      784.0,
+      -612.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC013",
+   "family": false,
+   "name": "Sera",
+   "binding": "NPC013",
+   "records": [
+    "MQ08_03"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "P04",
+     "anchor": "P04",
+     "pos": [
+      1049.19,
+      82.3,
+      -1202.36
+     ],
+     "floor": "surface",
+     "face": [
+      1050.0,
+      -1200.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC014",
+   "family": false,
+   "name": "Maren",
+   "binding": "NPC014",
+   "records": [
+    "MQ08_01",
+    "MQ08_04",
+    "MQ08_06"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "SET03_BLOCK01",
+     "anchor": "SET03_BLOCK01",
+     "pos": [
+      229.17,
+      -3.078,
+      -794.21
+     ],
+     "floor": "surface",
+     "face": [
+      228.0,
+      -792.0
+     ]
+    },
+    {
+     "after": [
+      "MQ08_03_complete"
+     ],
+     "site": "D04",
+     "anchor": "D04",
+     "pos": [
+      1201.17,
+      51.227,
+      -1552.21
+     ],
+     "floor": "surface",
+     "face": [
+      1200.0,
+      -1550.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC015",
+   "family": false,
+   "name": "Pellow",
+   "binding": "NPC015",
+   "records": [
+    "S09_1_A",
+    "S09_1_B",
+    "S09_2",
+    "S09_3",
+    "S10_1",
+    "S10_2",
+    "S10_3_A",
+    "S10_3_B"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "SET01_BLOCK08",
+     "anchor": "SET01_BLOCK08",
+     "pos": [
+      -837.59,
+      -20.274,
+      1519.35
+     ],
+     "floor": "surface",
+     "face": [
+      -840.0,
+      1520.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC030",
+   "family": false,
+   "name": "Orla",
+   "binding": "NPC030",
+   "records": [
+    "S05_3",
+    "S06_1",
+    "S06_2",
+    "S06_3"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "SET01_BLOCK04",
+     "anchor": "SET01_BLOCK04",
+     "pos": [
+      -861.83,
+      -51.632,
+      1130.75
+     ],
+     "floor": "surface",
+     "face": [
+      -864.0,
+      1132.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC031",
+   "family": false,
+   "name": "Pem",
+   "binding": "NPC031",
+   "records": [
+    "S13_1",
+    "S13_2",
+    "S13_3",
+    "S14_1",
+    "S14_2",
+    "S14_3"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "P01",
+     "anchor": "SITE_OPEN_TOWN",
+     "pos": [
+      -1060.17,
+      -25.825,
+      1193.17
+     ],
+     "floor": "surface",
+     "face": [
+      -1064.0,
+      1192.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC101",
+   "family": false,
+   "name": "Sella Reed",
+   "binding": "NPC101",
+   "records": [],
+   "vendor": "VENDOR01",
+   "stations": [
+    {
+     "after": [],
+     "site": "SET01_BLOCK01",
+     "anchor": "SET01_BLOCK01",
+     "pos": [
+      -1246.5,
+      -26.985,
+      1186.0
+     ],
+     "floor": "surface",
+     "face": [
+      -1250.0,
+      1190.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC203",
+   "family": false,
+   "name": "Eris",
+   "binding": "NPC203",
+   "records": [
+    "MQ03_05",
+    "MQ05_06",
+    "S28_2"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "SET01_BLOCK01",
+     "anchor": "SET01_BLOCK01",
+     "pos": [
+      -1251.74,
+      -26.985,
+      1188.2
+     ],
+     "floor": "surface",
+     "face": [
+      -1250.0,
+      1190.0
+     ]
+    },
+    {
+     "after": [
+      "MQ05_05_complete"
+     ],
+     "site": "SET02_BLOCK05",
+     "anchor": "SET02_BLOCK05",
+     "pos": [
+      2957.5,
+      64.386,
+      2127.96
+     ],
+     "floor": "surface",
+     "face": [
+      2960.0,
+      2128.0
+     ]
+    },
+    {
+     "after": [
+      "MQ06_01_complete"
+     ],
+     "site": "SET01_BLOCK01",
+     "anchor": "SET01_BLOCK01",
+     "pos": [
+      -1251.74,
+      -26.985,
+      1188.2
+     ],
+     "floor": "surface",
+     "face": [
+      -1250.0,
+      1190.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC204",
+   "family": false,
+   "name": "Lenn",
+   "binding": "NPC204",
+   "records": [
+    "MQ07_02",
+    "S23_1",
+    "S24_1_A",
+    "S24_3",
+    "S30_1",
+    "S30_2",
+    "S30_3"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "P01",
+     "anchor": "SITE_OPEN_TOWN",
+     "pos": [
+      -1066.68,
+      -25.825,
+      1189.03
+     ],
+     "floor": "surface",
+     "face": [
+      -1064.0,
+      1192.0
+     ]
+    },
+    {
+     "after": [
+      "MQ07_01_complete"
+     ],
+     "site": "SET02_BLOCK02",
+     "anchor": "SET02_BLOCK02",
+     "pos": [
+      2870.33,
+      62.303,
+      2018.14
+     ],
+     "floor": "surface",
+     "face": [
+      2872.0,
+      2020.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC205",
+   "family": false,
+   "name": "Mila",
+   "binding": "NPC205",
+   "records": [
+    "MQ07_02",
+    "S23_1",
+    "S24_1_A",
+    "S24_1_B",
+    "S24_1_C",
+    "S24_2",
+    "S24_3"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "P01",
+     "anchor": "SITE_OPEN_TOWN",
+     "pos": [
+      -1063.65,
+      -25.825,
+      1188.02
+     ],
+     "floor": "surface",
+     "face": [
+      -1064.0,
+      1192.0
+     ]
+    },
+    {
+     "after": [
+      "MQ07_01_complete"
+     ],
+     "site": "SET02_BLOCK02",
+     "anchor": "SET02_BLOCK02",
+     "pos": [
+      2872.22,
+      62.303,
+      2017.51
+     ],
+     "floor": "surface",
+     "face": [
+      2872.0,
+      2020.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC206",
+   "family": false,
+   "name": "Ari Vale",
+   "binding": "NPC206",
+   "records": [
+    "S03_1",
+    "S03_2",
+    "S03_3_A",
+    "S03_3_B",
+    "S04_1",
+    "S04_2",
+    "S04_3"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "P01",
+     "anchor": "SITE_OPEN_TOWN",
+     "pos": [
+      -1060.85,
+      -25.825,
+      1189.54
+     ],
+     "floor": "surface",
+     "face": [
+      -1064.0,
+      1192.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC207",
+   "family": false,
+   "name": "Osk Reedhand",
+   "binding": "NPC207",
+   "records": [
+    "S15_1",
+    "S15_2_A",
+    "S15_2_B",
+    "S15_3",
+    "S16_1",
+    "S16_2",
+    "S16_3_A",
+    "S16_3_B"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "SET01_BLOCK04",
+     "anchor": "SET01_BLOCK04",
+     "pos": [
+      -861.53,
+      -51.632,
+      1132.39
+     ],
+     "floor": "surface",
+     "face": [
+      -864.0,
+      1132.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC208",
+   "family": false,
+   "name": "Sirin Glassmark",
+   "binding": "NPC208",
+   "records": [
+    "S17_1",
+    "S17_2",
+    "S17_3",
+    "S18_1",
+    "S18_2",
+    "S18_3"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "P01",
+     "anchor": "SITE_OPEN_TOWN",
+     "pos": [
+      -1065.75,
+      -25.825,
+      1195.6
+     ],
+     "floor": "surface",
+     "face": [
+      -1064.0,
+      1192.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC209",
+   "family": false,
+   "name": "Maelin",
+   "binding": "NPC209",
+   "records": [
+    "S21_1",
+    "S21_2",
+    "S21_3",
+    "S22_1",
+    "S22_2",
+    "S22_3"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "P01",
+     "anchor": "SITE_OPEN_TOWN",
+     "pos": [
+      -1065.95,
+      -25.825,
+      1187.4
+     ],
+     "floor": "surface",
+     "face": [
+      -1064.0,
+      1192.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC210",
+   "family": false,
+   "name": "Tessa Highroad",
+   "binding": "NPC210",
+   "records": [
+    "S19_1",
+    "S19_2",
+    "S19_3",
+    "S20_1_A",
+    "S20_1_B",
+    "S20_2",
+    "S20_3"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "P01",
+     "anchor": "SITE_OPEN_TOWN",
+     "pos": [
+      -1061.97,
+      -25.825,
+      1187.43
+     ],
+     "floor": "surface",
+     "face": [
+      -1064.0,
+      1192.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC322",
+   "family": false,
+   "name": "Nalo Fen",
+   "binding": "NPC322",
+   "records": [
+    "QRIDE01_S01",
+    "QRIDE01_S02",
+    "QRIDE01_S04"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "SET01_BLOCK07",
+     "anchor": "SET01_BLOCK07",
+     "pos": [
+      -1287.57,
+      -43.135,
+      1405.6
+     ],
+     "floor": "surface",
+     "face": [
+      -1290.0,
+      1405.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC323",
+   "family": false,
+   "name": "Dena Marr",
+   "binding": "NPC323",
+   "records": [
+    "OPEN17",
+    "S26_1",
+    "S26_2",
+    "S26_3"
+   ],
+   "stations": [
+    {
+     "after": [],
+     "site": "OPEN_INN_BED",
+     "anchor": "OPEN_DENA",
+     "pos": [
+      -1024.0,
+      -25.982,
+      1188.0
+     ],
+     "floor": "authored",
+     "face": [
+      -1027.0,
+      1190.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NPC105",
+   "family": false,
+   "name": "Iria Fen",
+   "binding": "NPC105",
+   "records": [],
+   "vendor": "VENDOR05",
+   "stations": [
+    {
+     "after": [
+      "confluence_arrived"
+     ],
+     "site": "SET03_BLOCK05",
+     "anchor": "SET03_BLOCK05",
+     "pos": [
+      448.0,
+      -17.157,
+      -409.0
+     ],
+     "floor": "surface",
+     "face": [
+      448.0,
+      -412.0
+     ]
+    }
+   ],
+   "provisional_note": "build-1-40 D4: Confluence vendor, shown after confluence_arrived (MQ07_06). Spot is block centre +3 m z, ours."
+  },
+  {
+   "id": "NPC106",
+   "family": false,
+   "name": "Rovan Pike",
+   "binding": "NPC106",
+   "records": [],
+   "vendor": "VENDOR06",
+   "stations": [
+    {
+     "after": [
+      "confluence_arrived"
+     ],
+     "site": "SET03_BLOCK06",
+     "anchor": "SET03_BLOCK06",
+     "pos": [
+      958.0,
+      -3.635,
+      -799.0
+     ],
+     "floor": "surface",
+     "face": [
+      958.0,
+      -802.0
+     ]
+    }
+   ],
+   "provisional_note": "build-1-40 D4: Confluence vendor, shown after confluence_arrived (MQ07_06). Spot is block centre +3 m z, ours."
+  },
+  {
+   "id": "NPC107",
+   "family": false,
+   "name": "Nessa Coil",
+   "binding": "NPC107",
+   "records": [],
+   "vendor": "VENDOR07",
+   "stations": [
+    {
+     "after": [
+      "confluence_arrived"
+     ],
+     "site": "SET03_BLOCK07",
+     "anchor": "SET03_BLOCK07",
+     "pos": [
+      1128.0,
+      8.415,
+      -679.0
+     ],
+     "floor": "surface",
+     "face": [
+      1128.0,
+      -682.0
+     ]
+    }
+   ],
+   "provisional_note": "build-1-40 D4: Confluence vendor, shown after confluence_arrived (MQ07_06). Spot is block centre +3 m z, ours."
+  },
+  {
+   "id": "NPC108",
+   "family": false,
+   "name": "Dara Bell",
+   "binding": "NPC108",
+   "records": [],
+   "vendor": "VENDOR08",
+   "stations": [
+    {
+     "after": [
+      "confluence_arrived"
+     ],
+     "site": "SET03_BLOCK08",
+     "anchor": "SET03_BLOCK08",
+     "pos": [
+      298.0,
+      -3.462,
+      -589.0
+     ],
+     "floor": "surface",
+     "face": [
+      298.0,
+      -592.0
+     ]
+    }
+   ],
+   "provisional_note": "build-1-40 D4: Confluence vendor, shown after confluence_arrived (MQ07_06). Spot is block centre +3 m z, ours."
+  },
+  {
+   "id": "NPC151",
+   "family": false,
+   "name": "Hale Bracer",
+   "binding": "NPC151",
+   "records": [],
+   "trainer": "TRAINER01",
+   "stations": [
+    {
+     "after": [
+      "confluence_arrived"
+     ],
+     "site": "SET03_BLOCK12",
+     "anchor": "SET03_BLOCK12",
+     "pos": [
+      811.4,
+      80.06,
+      -989.0
+     ],
+     "floor": "surface",
+     "face": [
+      811.4,
+      -992.0
+     ]
+    }
+   ],
+   "provisional_note": "build-1-40 D4: class trainer gallery row, shown after confluence_arrived. Spacing 2.2 m, ours."
+  },
+  {
+   "id": "NPC152",
+   "family": false,
+   "name": "Suri Vale",
+   "binding": "NPC152",
+   "records": [],
+   "trainer": "TRAINER02",
+   "stations": [
+    {
+     "after": [
+      "confluence_arrived"
+     ],
+     "site": "SET03_BLOCK12",
+     "anchor": "SET03_BLOCK12",
+     "pos": [
+      813.6,
+      80.06,
+      -989.0
+     ],
+     "floor": "surface",
+     "face": [
+      813.6,
+      -992.0
+     ]
+    }
+   ],
+   "provisional_note": "build-1-40 D4: class trainer gallery row, shown after confluence_arrived. Spacing 2.2 m, ours."
+  },
+  {
+   "id": "NPC153",
+   "family": false,
+   "name": "Evin Fold",
+   "binding": "NPC153",
+   "records": [],
+   "trainer": "TRAINER03",
+   "stations": [
+    {
+     "after": [
+      "confluence_arrived"
+     ],
+     "site": "SET03_BLOCK12",
+     "anchor": "SET03_BLOCK12",
+     "pos": [
+      815.8,
+      80.06,
+      -989.0
+     ],
+     "floor": "surface",
+     "face": [
+      815.8,
+      -992.0
+     ]
+    }
+   ],
+   "provisional_note": "build-1-40 D4: class trainer gallery row, shown after confluence_arrived. Spacing 2.2 m, ours."
+  },
+  {
+   "id": "NPC154",
+   "family": false,
+   "name": "Rella Thorn",
+   "binding": "NPC154",
+   "records": [],
+   "trainer": "TRAINER04",
+   "stations": [
+    {
+     "after": [
+      "confluence_arrived"
+     ],
+     "site": "SET03_BLOCK12",
+     "anchor": "SET03_BLOCK12",
+     "pos": [
+      818.0,
+      80.06,
+      -989.0
+     ],
+     "floor": "surface",
+     "face": [
+      818.0,
+      -992.0
+     ]
+    }
+   ],
+   "provisional_note": "build-1-40 D4: class trainer gallery row, shown after confluence_arrived. Spacing 2.2 m, ours."
+  },
+  {
+   "id": "NPC155",
+   "family": false,
+   "name": "Tess Ward",
+   "binding": "NPC155",
+   "records": [],
+   "trainer": "TRAINER05",
+   "stations": [
+    {
+     "after": [
+      "confluence_arrived"
+     ],
+     "site": "SET03_BLOCK12",
+     "anchor": "SET03_BLOCK12",
+     "pos": [
+      820.2,
+      80.06,
+      -989.0
+     ],
+     "floor": "surface",
+     "face": [
+      820.2,
+      -992.0
+     ]
+    }
+   ],
+   "provisional_note": "build-1-40 D4: class trainer gallery row, shown after confluence_arrived. Spacing 2.2 m, ours."
+  },
+  {
+   "id": "NPC156",
+   "family": false,
+   "name": "Amel Root",
+   "binding": "NPC156",
+   "records": [],
+   "trainer": "TRAINER06",
+   "stations": [
+    {
+     "after": [
+      "confluence_arrived"
+     ],
+     "site": "SET03_BLOCK12",
+     "anchor": "SET03_BLOCK12",
+     "pos": [
+      822.4,
+      80.06,
+      -989.0
+     ],
+     "floor": "surface",
+     "face": [
+      822.4,
+      -992.0
+     ]
+    }
+   ],
+   "provisional_note": "build-1-40 D4: class trainer gallery row, shown after confluence_arrived. Spacing 2.2 m, ours."
+  },
+  {
+   "id": "NPC157",
+   "family": false,
+   "name": "Pellit Brass",
+   "binding": "NPC157",
+   "records": [],
+   "trainer": "TRAINER07",
+   "stations": [
+    {
+     "after": [
+      "confluence_arrived"
+     ],
+     "site": "SET03_BLOCK12",
+     "anchor": "SET03_BLOCK12",
+     "pos": [
+      824.6,
+      80.06,
+      -989.0
+     ],
+     "floor": "surface",
+     "face": [
+      824.6,
+      -992.0
+     ]
+    }
+   ],
+   "provisional_note": "build-1-40 D4: class trainer gallery row, shown after confluence_arrived. Spacing 2.2 m, ours."
+  }
+ ],
+ "objects": [
+  {
+   "id": "MK_S02_INSCRIPTION",
+   "kind": "marker",
+   "use": "site",
+   "uses": [],
+   "spawn": "pin",
+   "display_name": "Exposed inscription beside Gale's watchtower",
+   "binding": "",
+   "site": "R02",
+   "anchor": "R02",
+   "level": 0,
+   "pos": [
+    2927.79,
+    61.88,
+    2092.5
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Exposed inscription beside Gale's watchtower",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 9.0 m from R02 at 30 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S05_LOAD_A",
+   "kind": "marker",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S05_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Ketta's part in its intended use",
+   "binding": "",
+   "site": "SET01_BLOCK04",
+   "anchor": "SET01_BLOCK04",
+   "level": 10,
+   "pos": [
+    -860.39,
+    -51.632,
+    1136.79
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Ketta's part in its intended use",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK04 at 53 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S05_LOAD_B",
+   "kind": "marker",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S05_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Orla's part in its intended use",
+   "binding": "",
+   "site": "SET01_BLOCK04",
+   "anchor": "SET01_BLOCK04",
+   "level": 10,
+   "pos": [
+    -865.65,
+    -51.632,
+    1137.77
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Orla's part in its intended use",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK04 at 106 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S09_BANK_1",
+   "kind": "marker",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S09_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Fishing place 1 on the ford bank",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 10,
+   "pos": [
+    -1045.64,
+    -39.2,
+    1257.95
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Fishing place 1 on the ford bank",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from P01 at 200 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S09_BANK_2",
+   "kind": "marker",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S09_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Fishing place 2 on the ford bank",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 10,
+   "pos": [
+    -1043.0,
+    -39.2,
+    1254.8
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Fishing place 2 on the ford bank",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from P01 at 240 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S09_BANK_3",
+   "kind": "marker",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S09_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Fishing place 3 on the ford bank",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 10,
+   "pos": [
+    -1038.96,
+    -39.2,
+    1254.09
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Fishing place 3 on the ford bank",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from P01 at 280 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S10_HABITAT",
+   "kind": "marker",
+   "use": "goto",
+   "uses": [
+    {
+     "record": "S10_1",
+     "type": "goto"
+    },
+    {
+     "record": "S10_2",
+     "type": "choose"
+    }
+   ],
+   "spawn": "pin",
+   "display_name": "The unusual fish's actual habitat, a later",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 17,
+   "pos": [
+    -1105.78,
+    -39.2,
+    1236.06
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The unusual fish's actual habitat, a later",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 70.0 m from P01 at 200 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S13_BELL",
+   "kind": "marker",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S13_1",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Town bell reference point",
+   "binding": "",
+   "site": "P01",
+   "anchor": "SITE_OPEN_TOWN",
+   "level": 17,
+   "pos": [
+    -1058.11,
+    -25.825,
+    1193.14
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Town bell reference point",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SITE_OPEN_TOWN at 11 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S13_BANK",
+   "kind": "marker",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S13_1",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Bank reference point",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 17,
+   "pos": [
+    -1045.64,
+    -39.2,
+    1262.05
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Bank reference point",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from P01 at 160 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S14_ROUTE_END",
+   "kind": "marker",
+   "use": "goto",
+   "uses": [
+    {
+     "record": "S14_1",
+     "type": "goto"
+    }
+   ],
+   "spawn": "pin",
+   "display_name": "End of the corrected survey route",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 17,
+   "pos": [
+    -1010.0,
+    -39.2,
+    1208.04
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: End of the corrected survey route",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 60.0 m from P01 at 300 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S14_MARKER_1",
+   "kind": "marker",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S14_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Route marker spot 1",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 17,
+   "pos": [
+    -1029.0,
+    -39.2,
+    1240.95
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Route marker spot 1",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 22.0 m from P01 at 300 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S14_MARKER_2",
+   "kind": "marker",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S14_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Route marker spot 2",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 17,
+   "pos": [
+    -1023.0,
+    -39.2,
+    1230.56
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Route marker spot 2",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 34.0 m from P01 at 300 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S14_MARKER_3",
+   "kind": "marker",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S14_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Route marker spot 3",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 17,
+   "pos": [
+    -1017.0,
+    -39.2,
+    1220.16
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Route marker spot 3",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 46.0 m from P01 at 300 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S17_MATERIAL_SITE",
+   "kind": "marker",
+   "use": "site",
+   "uses": [],
+   "spawn": "pin",
+   "display_name": "Optional exploration stop with",
+   "binding": "",
+   "site": "R01",
+   "anchor": "R01",
+   "level": 0,
+   "pos": [
+    -1587.93,
+    -14.33,
+    826.87
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Optional exploration stop with",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 120.0 m from R01 at 220 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S19_DISRUPTED_ROUTE",
+   "kind": "marker",
+   "use": "goto",
+   "uses": [
+    {
+     "record": "S19_3",
+     "type": "goto"
+    }
+   ],
+   "spawn": "pin",
+   "display_name": "Point on the route where the delivery was",
+   "binding": "",
+   "site": "P01",
+   "anchor": "SITE_OPEN_TOWN",
+   "level": 17,
+   "pos": [
+    -1106.29,
+    -25.825,
+    1207.39
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Point on the route where the delivery was",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 45.0 m from SITE_OPEN_TOWN at 160 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S21_PATH_BEND",
+   "kind": "marker",
+   "use": "goto",
+   "uses": [
+    {
+     "record": "S21_1",
+     "type": "goto"
+    }
+   ],
+   "spawn": "pin",
+   "display_name": "The bend in the path and the plant beside",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 17,
+   "pos": [
+    -1068.19,
+    -39.2,
+    1270.26
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The bend in the path and the plant beside",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 30.0 m from P01 at 160 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S25_MIST_RISE",
+   "kind": "marker",
+   "use": "goto",
+   "uses": [
+    {
+     "record": "S25_2",
+     "type": "goto"
+    }
+   ],
+   "spawn": "pin",
+   "display_name": "Visible rise above the mist seen from",
+   "binding": "",
+   "site": "SITE_OPEN_ROAD",
+   "anchor": "SITE_OPEN_ROAD",
+   "level": 1,
+   "pos": [
+    -1188.37,
+    -19.591,
+    1086.5
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Visible rise above the mist seen from",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 55.0 m from SITE_OPEN_ROAD at 330 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S26_SIGN_1",
+   "kind": "marker",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S26_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Small physical sign 1",
+   "binding": "",
+   "site": "SET01_BLOCK03",
+   "anchor": "SET01_BLOCK03",
+   "level": 5,
+   "pos": [
+    -1029.6,
+    -25.982,
+    1189.6
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Small physical sign 1",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (C2, 2026-10-20): Old Crown Ford layout (scripts/campaign/settlement_ford.gd); outside the inn door, beside the entry ramp"
+  },
+  {
+   "id": "MK_S26_SIGN_2",
+   "kind": "marker",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S26_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Small physical sign 2",
+   "binding": "",
+   "site": "SET01_BLOCK03",
+   "anchor": "SET01_BLOCK03",
+   "level": 5,
+   "pos": [
+    -1026.4,
+    -25.982,
+    1194.0
+   ],
+   "floor": "authored",
+   "label": "STAND-IN: Small physical sign 2",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (C2, 2026-10-20): Old Crown Ford layout (scripts/campaign/settlement_ford.gd); inside the inn by the stair"
+  },
+  {
+   "id": "MK_S26_SIGN_3",
+   "kind": "marker",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S26_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Small physical sign 3",
+   "binding": "",
+   "site": "SET01_BLOCK03",
+   "anchor": "SET01_BLOCK03",
+   "level": 5,
+   "pos": [
+    -1018.6,
+    -25.982,
+    1191.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Small physical sign 3",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (C2, 2026-10-20): Old Crown Ford layout (scripts/campaign/settlement_ford.gd); outside the inn's back wall"
+  },
+  {
+   "id": "MK_S27_WORKING_MARKS",
+   "kind": "marker",
+   "use": "goto",
+   "uses": [
+    {
+     "record": "S27_1",
+     "type": "goto"
+    }
+   ],
+   "spawn": "pin",
+   "display_name": "Old working marks at the Lantern Quarry",
+   "binding": "",
+   "site": "D01",
+   "anchor": "D01",
+   "level": 14,
+   "pos": [
+    1776.48,
+    -73.138,
+    1395.33
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Old working marks at the Lantern Quarry",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 22.0 m from D01 at 250 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S28_LIGHT",
+   "kind": "marker",
+   "use": "goto",
+   "uses": [
+    {
+     "record": "S28_1",
+     "type": "goto"
+    }
+   ],
+   "spawn": "pin",
+   "display_name": "The maintained light at Nell's family home",
+   "binding": "",
+   "site": "SET01_BLOCK06",
+   "anchor": "SET01_BLOCK06",
+   "level": 10,
+   "pos": [
+    -792.0,
+    -31.633,
+    1396.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The maintained light at Nell's family home",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 4.0 m from SET01_BLOCK06 at 0 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S30_STOP",
+   "kind": "marker",
+   "use": "site",
+   "uses": [
+    {
+     "record": "S30_1",
+     "type": "site"
+    },
+    {
+     "record": "S30_2",
+     "type": "site"
+    }
+   ],
+   "spawn": "pin",
+   "display_name": "Stopping place the worker chooses on the",
+   "binding": "",
+   "site": "MK_S30_STOP",
+   "anchor": "P01",
+   "level": 38,
+   "pos": [
+    -565.25,
+    -39.2,
+    1359.18
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Stopping place the worker chooses on the",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 485.0 m from P01 at 11 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S76_TRACKS",
+   "kind": "marker",
+   "use": "goto",
+   "uses": [
+    {
+     "record": "S76_1",
+     "type": "goto"
+    }
+   ],
+   "spawn": "pin",
+   "display_name": "The herder's tracks leading off the supply",
+   "binding": "",
+   "site": "P01",
+   "anchor": "SITE_OPEN_TOWN",
+   "level": 8,
+   "pos": [
+    -1096.89,
+    -25.825,
+    1180.03
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The herder's tracks leading off the supply",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 35.0 m from SITE_OPEN_TOWN at 200 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S76_DEN",
+   "kind": "marker",
+   "use": "site",
+   "uses": [],
+   "spawn": "pin",
+   "display_name": "The pack den off the supply path",
+   "binding": "",
+   "site": "SITE_OPEN_TOWN",
+   "anchor": "SITE_OPEN_TOWN",
+   "level": 0,
+   "pos": [
+    -1134.48,
+    -25.825,
+    1166.35
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The pack den off the supply path",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 75.0 m from SITE_OPEN_TOWN at 200 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "MK_S79_OBSERVATION",
+   "kind": "marker",
+   "use": "goto",
+   "uses": [
+    {
+     "record": "S79_1",
+     "type": "goto"
+    }
+   ],
+   "spawn": "pin",
+   "display_name": "Safe observation point overlooking the W01",
+   "binding": "",
+   "site": "W01",
+   "anchor": "W01",
+   "level": 17,
+   "pos": [
+    421.0,
+    -34.5,
+    1322.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Safe observation point overlooking the W01",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 45.0 m from W01 at 0 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S01_BORROWER_A",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S01_1",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "First kettle borrower household",
+   "binding": "TOWNSFOLK_M_A",
+   "site": "SET01_BLOCK09",
+   "anchor": "SET01_BLOCK09",
+   "level": 10,
+   "pos": [
+    -1337.18,
+    -20.378,
+    1064.7
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: First kettle borrower household",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK09 at 298 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S01_BORROWER_B",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S01_1",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Second kettle borrower household",
+   "binding": "TOWNSFOLK_F_A",
+   "site": "SET01_BLOCK09",
+   "anchor": "SET01_BLOCK09",
+   "level": 10,
+   "pos": [
+    -1334.07,
+    -20.378,
+    1069.06
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Second kettle borrower household",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK09 at 351 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S01_BORROWER_C",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S01_1",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Last borrower household, which has the",
+   "binding": "TOWNSFOLK_M_B",
+   "site": "SET01_BLOCK09",
+   "anchor": "SET01_BLOCK09",
+   "level": 10,
+   "pos": [
+    -1335.68,
+    -20.378,
+    1074.17
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Last borrower household, which has the",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK09 at 44 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S07_HOUSEHOLD",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S07_2",
+     "type": "interact"
+    },
+    {
+     "record": "S08_1",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The family quietly included in the third",
+   "binding": "TOWNSFOLK_F_B",
+   "site": "SET01_BLOCK09",
+   "anchor": "SET01_BLOCK09",
+   "level": 10,
+   "pos": [
+    -1340.73,
+    -20.378,
+    1075.96
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The family quietly included in the third",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK09 at 97 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S09_LOCAL_FISHER",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S09_1_B",
+     "type": "interact"
+    },
+    {
+     "record": "S10_3_A",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The local fisher who remembers the catch",
+   "binding": "TOWNSFOLK_ELDER_M",
+   "site": "SET01_BLOCK08",
+   "anchor": "SET01_BLOCK08",
+   "level": 10,
+   "pos": [
+    -845.2,
+    -20.274,
+    1523.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The local fisher who remembers the catch",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK08 at 150 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S11_GARDENER",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S11_3",
+     "type": "interact"
+    },
+    {
+     "record": "S12_3",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The gardener who blames a beast for the",
+   "binding": "TOWNSFOLK_ELDER_F",
+   "site": "SET01_BLOCK09",
+   "anchor": "SET01_BLOCK09",
+   "level": 10,
+   "pos": [
+    -1345.52,
+    -20.378,
+    1067.66
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The gardener who blames a beast for the",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK09 at 203 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S14_WORKER",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S14_3",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "A worker who uses the finished route",
+   "binding": "TOWNSFOLK_WORKER_M",
+   "site": "P01",
+   "anchor": "SITE_OPEN_TOWN",
+   "level": 17,
+   "pos": [
+    -1065.69,
+    -25.825,
+    1185.21
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: A worker who uses the finished route",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SITE_OPEN_TOWN at 256 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S15_WITNESS",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S15_2_B",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "A witness to the axe incident",
+   "binding": "TOWNSFOLK_WORKER_F",
+   "site": "SET01_BLOCK04",
+   "anchor": "SET01_BLOCK04",
+   "level": 10,
+   "pos": [
+    -860.22,
+    -51.632,
+    1127.34
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: A witness to the axe incident",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK04 at 309 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S15_ACCUSER",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S15_3",
+     "type": "interact"
+    },
+    {
+     "record": "S16_3_A",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The local who accused Osk",
+   "binding": "TOWNSFOLK_M_A",
+   "site": "P01",
+   "anchor": "SITE_OPEN_TOWN",
+   "level": 10,
+   "pos": [
+    -1058.69,
+    -25.825,
+    1191.48
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The local who accused Osk",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SITE_OPEN_TOWN at 2 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S18_RECIPIENT",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S17_3",
+     "type": "interact"
+    },
+    {
+     "record": "S18_2",
+     "type": "choose"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The family the memorial honours",
+   "binding": "TOWNSFOLK_F_A",
+   "site": "P01",
+   "anchor": "SITE_OPEN_TOWN",
+   "level": 17,
+   "pos": [
+    -1060.56,
+    -25.825,
+    1196.91
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The family the memorial honours",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SITE_OPEN_TOWN at 55 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S19_RECIPIENT",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S19_2",
+     "type": "interact"
+    },
+    {
+     "record": "S20_1_B",
+     "type": "interact"
+    },
+    {
+     "record": "S20_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The recipient who distrusts the house",
+   "binding": "TOWNSFOLK_M_B",
+   "site": "SET01_BLOCK09",
+   "anchor": "SET01_BLOCK09",
+   "level": 17,
+   "pos": [
+    -1342.75,
+    -20.378,
+    1076.16
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The recipient who distrusts the house",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK09 at 108 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S22_DESCENDANT",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S22_1",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The living descendant who still knows the",
+   "binding": "TOWNSFOLK_F_B",
+   "site": "P01",
+   "anchor": "SITE_OPEN_TOWN",
+   "level": 38,
+   "pos": [
+    -1069.67,
+    -25.825,
+    1193.95
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The living descendant who still knows the",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SITE_OPEN_TOWN at 161 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S29_CONTESTANT_A",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S29_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "First boastful contestant",
+   "binding": "TOWNSFOLK_ELDER_M",
+   "site": "SET01_BLOCK01",
+   "anchor": "SET01_BLOCK01",
+   "level": 10,
+   "pos": [
+    -1254.97,
+    -26.985,
+    1186.64
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: First boastful contestant",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK01 at 214 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S29_CONTESTANT_B",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S29_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Second boastful contestant",
+   "binding": "TOWNSFOLK_ELDER_F",
+   "site": "SET01_BLOCK01",
+   "anchor": "SET01_BLOCK01",
+   "level": 10,
+   "pos": [
+    -1250.31,
+    -26.985,
+    1184.01
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Second boastful contestant",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK01 at 267 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S76_HERDER",
+   "kind": "person",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S76_3_B",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The herder whose supply path the pack",
+   "binding": "TOWNSFOLK_WORKER_M",
+   "site": "P01",
+   "anchor": "SITE_OPEN_TOWN",
+   "level": 8,
+   "pos": [
+    -1089.0,
+    -25.825,
+    1192.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The herder whose supply path the pack",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 25.0 m from SITE_OPEN_TOWN at 180 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S02_COVER",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S02_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Supplied weather cover Gale provides",
+   "binding": "",
+   "site": "R02",
+   "anchor": "R02",
+   "level": 17,
+   "pos": [
+    2923.5,
+    61.88,
+    2094.06
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Supplied weather cover Gale provides",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 7.0 m from R02 at 60 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S06_BLANK",
+   "kind": "object",
+   "use": "deliver",
+   "uses": [
+    {
+     "record": "S06_1",
+     "type": "deliver"
+    }
+   ],
+   "spawn": "prop",
+   "display_name": "Supplied fitting blank",
+   "binding": "",
+   "site": "SET01_BLOCK04",
+   "anchor": "SET01_BLOCK04",
+   "level": 10,
+   "pos": [
+    -861.15,
+    -51.632,
+    1138.39
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Supplied fitting blank",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK04 at 66 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S06_SHARED_BENCH",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S06_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Shared bench in the workshops where both",
+   "binding": "",
+   "site": "SET01_BLOCK04",
+   "anchor": "SET01_BLOCK04",
+   "level": 10,
+   "pos": [
+    -867.39,
+    -51.632,
+    1138.12
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Shared bench in the workshops where both",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK04 at 119 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S07_GATHERING_LIST",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S07_1",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The gathering order list at the public",
+   "binding": "",
+   "site": "SET01_BLOCK05",
+   "anchor": "SET01_BLOCK05",
+   "level": 10,
+   "pos": [
+    -1229.94,
+    -40.647,
+    1288.84
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The gathering order list at the public",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK05 at 172 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S08_TABLE_PLACE",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S08_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "A place set at the next shared table on",
+   "binding": "",
+   "site": "SET01_BLOCK01",
+   "anchor": "SET01_BLOCK01",
+   "level": 31,
+   "pos": [
+    -1254.24,
+    -26.985,
+    1184.76
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: A place set at the next shared table on",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK01 at 225 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S11_GARDEN_BEDS",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S11_1",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The gardener's damaged beds with small",
+   "binding": "",
+   "site": "SET01_BLOCK09",
+   "anchor": "SET01_BLOCK09",
+   "level": 10,
+   "pos": [
+    -1339.16,
+    -20.378,
+    1064.06
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The gardener's damaged beds with small",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK09 at 278 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S11_YOUNG_SCAVENGER",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S11_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The young nonhostile scavenger under the",
+   "binding": "CR001",
+   "site": "SET01_BLOCK09",
+   "anchor": "SET01_BLOCK09",
+   "level": 10,
+   "pos": [
+    -1334.75,
+    -20.378,
+    1067.09
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The young nonhostile scavenger under the",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK09 at 331 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S13_INSTRUMENT",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S13_3",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Pem's repaired survey instrument",
+   "binding": "",
+   "site": "P01",
+   "anchor": "SITE_OPEN_TOWN",
+   "level": 17,
+   "pos": [
+    -1057.61,
+    -25.825,
+    1194.85
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Pem's repaired survey instrument",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SITE_OPEN_TOWN at 24 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S16_BEAM",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S16_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The beam job Osk came to finish",
+   "binding": "",
+   "site": "SET01_BLOCK01",
+   "anchor": "SET01_BLOCK01",
+   "level": 10,
+   "pos": [
+    -1248.65,
+    -26.985,
+    1195.85
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The beam job Osk came to finish",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK01 at 77 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S17_MEMORIAL_MATERIAL",
+   "kind": "object",
+   "use": "collect",
+   "uses": [
+    {
+     "record": "S17_2",
+     "type": "collect"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Material that will take a name clearly",
+   "binding": "",
+   "site": "R01",
+   "anchor": "R01",
+   "level": 17,
+   "pos": [
+    -1589.46,
+    -14.33,
+    825.58
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Material that will take a name clearly",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 122.0 m from R01 at 220 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S21_HOUSEHOLD_OBJECT",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S21_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "An ordinary household object tied to the",
+   "binding": "",
+   "site": "SET01_BLOCK02",
+   "anchor": "SET01_BLOCK02",
+   "level": 17,
+   "pos": [
+    -1117.99,
+    -24.635,
+    1215.69
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: An ordinary household object tied to the",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK02 at 183 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S21_TOWN_RECORD",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S21_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "An ordinary town record kept in Elda's",
+   "binding": "",
+   "site": "SET01_BLOCK02",
+   "anchor": "SET01_BLOCK02",
+   "level": 17,
+   "pos": [
+    -1115.36,
+    -24.635,
+    1211.03
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: An ordinary town record kept in Elda's",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK02 at 236 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S23_WORK_OPTIONS",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S23_2",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Recovery work notes for station and",
+   "binding": "",
+   "site": "SET01_BLOCK02",
+   "anchor": "SET01_BLOCK02",
+   "level": 31,
+   "pos": [
+    -1110.05,
+    -24.635,
+    1210.33
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Recovery work notes for station and",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK02 at 289 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S24_STATION_WORKSPACE",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S24_1_B",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Lenn's station workspace at the public",
+   "binding": "",
+   "site": "SET02_BLOCK02",
+   "anchor": "SET02_BLOCK02",
+   "level": 38,
+   "pos": [
+    2877.71,
+    62.303,
+    2018.15
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Lenn's station workspace at the public",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET02_BLOCK02 at 342 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S24_SURFACE_WORKSPACE",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S24_1_C",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Mila's surface mason workspace in town",
+   "binding": "",
+   "site": "P01",
+   "anchor": "SITE_OPEN_TOWN",
+   "level": 38,
+   "pos": [
+    -1058.91,
+    -25.825,
+    1196.43
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Mila's surface mason workspace in town",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SITE_OPEN_TOWN at 35 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S24_SUPPLIES",
+   "kind": "object",
+   "use": "deliver",
+   "uses": [
+    {
+     "record": "S24_2",
+     "type": "deliver"
+    }
+   ],
+   "spawn": "prop",
+   "display_name": "Supported supplies for both workplaces",
+   "binding": "",
+   "site": "P01",
+   "anchor": "SITE_OPEN_TOWN",
+   "level": 38,
+   "pos": [
+    -1063.79,
+    -25.825,
+    1198.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Supported supplies for both workplaces",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SITE_OPEN_TOWN at 88 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S25_OLD_CAMP_CACHE",
+   "kind": "object",
+   "use": "collect",
+   "uses": [
+    {
+     "record": "S25_3",
+     "type": "collect"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Weathered traveler's mark and modest cache",
+   "binding": "",
+   "site": "SITE_OPEN_ROAD",
+   "anchor": "SITE_OPEN_ROAD",
+   "level": 1,
+   "pos": [
+    -1181.62,
+    -19.591,
+    1088.64
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Weathered traveler's mark and modest cache",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 60.0 m from SITE_OPEN_ROAD at 335 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S26_CUPBOARD",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S26_1",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The \"haunted\" cupboard with a bad latch at",
+   "binding": "",
+   "site": "SET01_BLOCK03",
+   "anchor": "SET01_BLOCK03",
+   "level": 5,
+   "pos": [
+    -1021.4,
+    -25.982,
+    1186.8
+   ],
+   "floor": "authored",
+   "label": "STAND-IN: The \"haunted\" cupboard with a bad latch at",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (C2, 2026-10-20): Old Crown Ford layout (scripts/campaign/settlement_ford.gd); inside the inn, back corner by Dena's counter"
+  },
+  {
+   "id": "OBJ_S26_ANIMAL_ENTRANCE",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S26_3",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The clever animal's mundane entrance, to",
+   "binding": "",
+   "site": "SET01_BLOCK03",
+   "anchor": "SET01_BLOCK03",
+   "level": 5,
+   "pos": [
+    -1019.2,
+    -25.982,
+    1194.5
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The clever animal's mundane entrance, to",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (C2, 2026-10-20): Old Crown Ford layout (scripts/campaign/settlement_ford.gd); the gap under the inn's back wall"
+  },
+  {
+   "id": "OBJ_S76_MARKED_SACK",
+   "kind": "object",
+   "use": "collect",
+   "uses": [
+    {
+     "record": "S76_3_A",
+     "type": "collect"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The marked supply sack in the den",
+   "binding": "",
+   "site": "P01",
+   "anchor": "SITE_OPEN_TOWN",
+   "level": 8,
+   "pos": [
+    -1135.39,
+    -25.825,
+    1163.16
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The marked supply sack in the den",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 77.0 m from SITE_OPEN_TOWN at 202 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S77_ABANDONED_CART",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S77_1",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The abandoned delivery cart that makes the",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 10,
+   "pos": [
+    -1053.68,
+    -39.2,
+    1222.41
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The abandoned delivery cart that makes the",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 40.0 m from P01 at 250 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S80_LAWFUL_CARGO",
+   "kind": "object",
+   "use": "deliver",
+   "uses": [
+    {
+     "record": "S80_3",
+     "type": "deliver"
+    }
+   ],
+   "spawn": "prop",
+   "display_name": "Identifiable lawful cargo recovered from",
+   "binding": "",
+   "site": "P01",
+   "anchor": "D03",
+   "level": 32,
+   "pos": [
+    1344.0,
+    -74.294,
+    1464.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Identifiable lawful cargo recovered from",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 8.0 m from D03 at 90 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_S80_OWNERSHIP_EVIDENCE",
+   "kind": "object",
+   "use": "deliver",
+   "uses": [
+    {
+     "record": "S80_3",
+     "type": "deliver"
+    }
+   ],
+   "spawn": "prop",
+   "display_name": "Evidence of ownership",
+   "binding": "",
+   "site": "P01",
+   "anchor": "D03",
+   "level": 32,
+   "pos": [
+    1340.92,
+    -74.294,
+    1464.46
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Evidence of ownership",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 9.0 m from D03 at 110 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_MQ03_SHELTER_JOINT_A",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "MQ03_03",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Jory's version of the shelter joint under",
+   "binding": "",
+   "site": "SET01_BLOCK01",
+   "anchor": "SET01_BLOCK01",
+   "level": 10,
+   "pos": [
+    -1255.3,
+    -26.985,
+    1192.82
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Jory's version of the shelter joint under",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK01 at 152 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_MQ03_SHELTER_JOINT_B",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "MQ03_03",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Ketta's version of the shelter joint under",
+   "binding": "",
+   "site": "SET01_BLOCK01",
+   "anchor": "SET01_BLOCK01",
+   "level": 10,
+   "pos": [
+    -1255.1,
+    -26.985,
+    1188.4
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Ketta's version of the shelter joint under",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK01 at 205 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_MQ03_IVEN_ACCOUNT",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "MQ03_06_A",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Iven's written account beside the family's",
+   "binding": "",
+   "site": "SET01_BLOCK01",
+   "anchor": "SET01_BLOCK01",
+   "level": 10,
+   "pos": [
+    -1251.79,
+    -26.985,
+    1184.97
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Iven's written account beside the family's",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK01 at 258 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_MQ04_WARNING_STONE",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "MQ04_02",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Warning stone compared with the route map",
+   "binding": "",
+   "site": "D01",
+   "anchor": "D01",
+   "level": 17,
+   "pos": [
+    1787.94,
+    -73.138,
+    1411.47
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Warning stone compared with the route map",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from D01 at 311 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_MQ04_ABANDONED_TOOLS",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "MQ04_04",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Abandoned tools and removed recovery",
+   "binding": "",
+   "site": "SET02_BLOCK02",
+   "anchor": "SET02_BLOCK02",
+   "level": 17,
+   "pos": [
+    2877.99,
+    62.303,
+    2020.42
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Abandoned tools and removed recovery",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET02_BLOCK02 at 4 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_MQ06_FIRE_A",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "MQ06_04",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Fire point in the depot records and stores",
+   "binding": "",
+   "site": "D02",
+   "anchor": "D02",
+   "level": 31,
+   "pos": [
+    2922.29,
+    61.884,
+    2092.82
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Fire point in the depot records and stores",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from D02 at 57 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_MQ06_FIRE_B",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "MQ06_04",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Fire point in the depot records and stores",
+   "binding": "",
+   "site": "D02",
+   "anchor": "D02",
+   "level": 31,
+   "pos": [
+    2917.95,
+    61.884,
+    2093.64
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Fire point in the depot records and stores",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from D02 at 110 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_MQ06_FIRE_C",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "MQ06_04",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Fire point in the depot records and stores",
+   "binding": "",
+   "site": "D02",
+   "anchor": "D02",
+   "level": 31,
+   "pos": [
+    2914.26,
+    61.884,
+    2089.75
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Fire point in the depot records and stores",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from D02 at 163 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_D04_ROCKFALL",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "MQ08_06",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Rockfall diversion at the Steamcut outlet",
+   "binding": "",
+   "site": "D04",
+   "anchor": "D04",
+   "level": 40,
+   "pos": [
+    1195.15,
+    51.227,
+    -1553.53
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Rockfall diversion at the Steamcut outlet",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from D04 at 216 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_D04_OUTLET_GAUGE",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "MQ08_06",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Downstream temperature check point",
+   "binding": "",
+   "site": "D04",
+   "anchor": "D04",
+   "level": 40,
+   "pos": [
+    1199.9,
+    51.227,
+    -1556.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Downstream temperature check point",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from D04 at 269 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_QRIDE_PRACTICE_CROSSING",
+   "kind": "marker",
+   "use": "goto",
+   "uses": [
+    {
+     "record": "QRIDE01_S03",
+     "type": "goto"
+    }
+   ],
+   "spawn": "pin",
+   "display_name": "Marked crossing on the stable practice path",
+   "binding": "",
+   "site": "SET01_BLOCK07",
+   "anchor": "SET01_BLOCK07",
+   "level": 20,
+   "pos": [
+    -1285.27,
+    -43.135,
+    1401.31
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Marked crossing on the stable practice path",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK07 at 322 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_QRIDE_STABLE_DELIVERY",
+   "kind": "object",
+   "use": "deliver",
+   "uses": [
+    {
+     "record": "QRIDE01_S04",
+     "type": "deliver"
+    }
+   ],
+   "spawn": "prop",
+   "display_name": "Small stable delivery parcel",
+   "binding": "",
+   "site": "SET01_BLOCK07",
+   "anchor": "SET01_BLOCK07",
+   "level": 20,
+   "pos": [
+    -1284.2,
+    -43.135,
+    1406.55
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Small stable delivery parcel",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (B3): 6.0 m from SET01_BLOCK07 at 15 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
+  },
+  {
+   "id": "OBJ_KETTLE",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S01_2",
+     "type": "interact"
+    },
+    {
+     "record": "S01_3",
+     "type": "deliver"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Borrowed Kettle",
+   "binding": "",
+   "site": "SET01_BLOCK09",
+   "anchor": "SET01_BLOCK09",
+   "level": 10,
+   "pos": [
+    -1344.5,
+    -20.378,
+    1071.5
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Borrowed Kettle",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (C2, 2026-10-20): Old Crown Ford layout (scripts/campaign/settlement_ford.gd); canon quest_interactables OBJ_KETTLE, custodian Gale (small home plots)"
+  },
+  {
+   "id": "OBJ_LETTER",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S03_1",
+     "type": "interact"
+    },
+    {
+     "record": "S03_3_A",
+     "type": "deliver"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Forwarded Family Letter",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 10,
+   "pos": [
+    -1058.5,
+    -25.825,
+    1186.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Forwarded Family Letter",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (C2, 2026-10-20): Old Crown Ford layout (scripts/campaign/settlement_ford.gd); canon OBJ_LETTER, custodian Ari Vale (trading yard)"
+  },
+  {
+   "id": "OBJ_FITTINGS",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S05_1",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Two Replacement Fittings",
+   "binding": "",
+   "site": "SET01_BLOCK04",
+   "anchor": "SET01_BLOCK04",
+   "level": 10,
+   "pos": [
+    -868.0,
+    -51.632,
+    1130.5
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Two Replacement Fittings",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (C2, 2026-10-20): Old Crown Ford layout (scripts/campaign/settlement_ford.gd); canon OBJ_FITTINGS, custodian Ketta (workshop yards)"
+  },
+  {
+   "id": "OBJ_AXE",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S15_1",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Damaged Work Axe",
+   "binding": "",
+   "site": "SET01_BLOCK04",
+   "anchor": "SET01_BLOCK04",
+   "level": 10,
+   "pos": [
+    -857.5,
+    -51.632,
+    1131.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Damaged Work Axe",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (C2, 2026-10-20): Old Crown Ford layout (scripts/campaign/settlement_ford.gd); canon OBJ_AXE, custodian Osk Reedhand (workshop yards)"
+  },
+  {
+   "id": "OBJ_PIE",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S07_1",
+     "type": "interact"
+    },
+    {
+     "record": "S07_3",
+     "type": "collect"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "The Third Pie",
+   "binding": "",
+   "site": "SET01_BLOCK05",
+   "anchor": "SET01_BLOCK05",
+   "level": 10,
+   "pos": [
+    -1222.0,
+    -40.647,
+    1291.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The Third Pie",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (C2, 2026-10-20): Old Crown Ford layout (scripts/campaign/settlement_ford.gd); canon OBJ_PIE, custodian Jory Fen (public kitchen)"
+  },
+  {
+   "id": "OBJ_LAMP",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S28_3",
+     "type": "interact"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Family Lamp",
+   "binding": "",
+   "site": "SET01_BLOCK06",
+   "anchor": "SET01_BLOCK06",
+   "level": 10,
+   "pos": [
+    -794.0,
+    -31.633,
+    1399.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Family Lamp",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (C2, 2026-10-20): Old Crown Ford layout (scripts/campaign/settlement_ford.gd); canon OBJ_LAMP, custodian Eris (Nell family home)"
+  },
+  {
+   "id": "OBJ_TROPHY",
+   "kind": "object",
+   "use": "interact",
+   "uses": [
+    {
+     "record": "S29_1",
+     "type": "interact"
+    },
+    {
+     "record": "S29_3",
+     "type": "deliver"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Mislaid Contest Prize",
+   "binding": "",
+   "site": "SET01_BLOCK01",
+   "anchor": "SET01_BLOCK01",
+   "level": 10,
+   "pos": [
+    -1246.0,
+    -26.985,
+    1188.5
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Mislaid Contest Prize",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (C2, 2026-10-20): Old Crown Ford layout (scripts/campaign/settlement_ford.gd); canon OBJ_TROPHY, custodian Jory Fen (gathering green)"
+  },
+  {
+   "id": "MK_MQ03_OUTER_EDGE",
+   "kind": "marker",
+   "use": "site",
+   "uses": [
+    {
+     "record": "MQ03_01_A",
+     "type": "site"
+    }
+   ],
+   "spawn": "pin",
+   "display_name": "Outer undergrowth where Bartle's animal ran",
+   "binding": "",
+   "site": "SET01_BLOCK01",
+   "anchor": "SET01_BLOCK01",
+   "level": 10,
+   "pos": [
+    -1150.0,
+    -22.5,
+    1165.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Outer undergrowth where Bartle's animal ran",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (C2, 2026-10-20): Old Crown Ford layout (scripts/campaign/settlement_ford.gd); where settlement_ford.gd starts ENC_MQ03_01_OUTER_EDGE (canon site P01 is the ford water)"
+  },
+  {
+   "id": "MK_S77_THEFT_CAMP",
+   "kind": "marker",
+   "use": "site",
+   "uses": [],
+   "spawn": "pin",
+   "display_name": "The theft camp holding Ketta's stamped load",
+   "binding": "",
+   "site": "P01",
+   "anchor": "P01",
+   "level": 10,
+   "pos": [
+    -560.0,
+    -39.2,
+    1290.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The S77 theft camp",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (D1, 2026-10-20): Lantern Quarry / S77 layout (scripts/campaign/region_r02_quarry.gd); the camp on dry ground on the quarry road 480 m east of canon P01 (the ford water); region_r02_quarry starts ENC_S77_THEFT_CAMP here"
+  },
+  {
+   "id": "MK_S27_WORKFACE",
+   "kind": "marker",
+   "use": "site",
+   "uses": [],
+   "spawn": "pin",
+   "display_name": "The dangerous workface at Lantern Quarry",
+   "binding": "",
+   "site": "D01",
+   "anchor": "D01",
+   "level": 14,
+   "pos": [
+    1784.0,
+    -73.138,
+    1433.0
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: The dangerous workface",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (D1, 2026-10-20): Lantern Quarry / S77 layout (scripts/campaign/region_r02_quarry.gd); 17 m south of the D01 door at the foot of the cut face; region_r02_quarry starts ENC_S27_WORKFACE here"
+  },
+  {
+   "id": "OBJ_MINER_TOKEN",
+   "kind": "object",
+   "use": "collect",
+   "uses": [
+    {
+     "record": "S27_3",
+     "type": "collect"
+    }
+   ],
+   "spawn": "use",
+   "display_name": "Miner's Personal Token",
+   "binding": "",
+   "site": "D01",
+   "anchor": "D01",
+   "level": 14,
+   "pos": [
+    1789.2,
+    -73.138,
+    1435.3
+   ],
+   "floor": "surface",
+   "label": "STAND-IN: Miner's Personal Token",
+   "accepted": false,
+   "provisional": true,
+   "rule": "PROVISIONAL (D1, 2026-10-20): Lantern Quarry / S77 layout (scripts/campaign/region_r02_quarry.gd); canon quest_interactables OBJ_MINER_TOKEN, custodian Ketta, beside its context at the workface; its recovery also answers S78_3's marker (OP_OBJ08)"
+  }
+ ],
+ "escorts": {
+  "OPEN_WAGON": {
+   "binding": "PROP_WAGON",
+   "label": "STAND-IN: Bartle's wagon",
+   "speed_mps": 2.2,
+   "wait_m": 18.0,
+   "resume_m": 15.0,
+   "stations": [
+    {
+     "after": [],
+     "site": "OPEN_WAGON",
+     "anchor": "OPEN_WAGON",
+     "pos": [
+      -1245.0,
+      -20.869,
+      1106.0
+     ],
+     "floor": "surface"
+    },
+    {
+     "after": [
+      "MQ02_05_complete"
+     ],
+     "site": "OPEN_WAGON_BAY_B",
+     "anchor": "OPEN_WAGON_BAY_B",
+     "pos": [
+      -1072.0,
+      -26.333,
+      1184.0
+     ],
+     "floor": "surface"
+    }
+   ],
+   "followers": [
+    {
+     "binding": "BARTLE_PACK_ANIMAL",
+     "id": "BARTLE_PACK_ANIMAL",
+     "behind_m": 4.5,
+     "home": [
+      -1248.0,
+      -20.936,
+      1106.0
+     ]
+    },
+    {
+     "npc": "NPC001",
+     "behind_m": 1.5,
+     "side_m": 1.4
+    }
+   ],
+   "via": [
+    "OPEN_WAGON_BAY_A"
+   ],
+   "blocked_s": 8.0,
+   "source": "opening_event_contracts CONTRACT_OPEN14 (follow at 2.2 m/s, wait if the player is more than 18 m ahead or behind, bay A then bay B, regroup after 8 s blocked); stations from opening_local_blocking"
+  }
+ },
+ "escort_destinations": {
+  "MQ07_01": "SET02_BLOCK02",
+  "MQ07_05": "R03"
+ }
+}

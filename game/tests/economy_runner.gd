@@ -98,7 +98,7 @@ func run() -> void:
 	_rule_checks()
 	_pity_checks()
 	_currency_checks()
-	await _persistence_checks()
+	_persistence_checks()
 	await _hook_checks()
 	_vendor_checks()
 	_rm_rf(gd)
@@ -196,7 +196,7 @@ func _curve_checks() -> void:
 	# 10,000 kills of every size tier
 	for s: String in ["small", "medium", "large", "very_large", "boss"]:
 		var tid := "generic_" + s
-		var t: Dictionary = drops.call("table", tid)
+		var _t: Dictionary = drops.call("table", tid)
 		var sz: Dictionary = (drops.get("data") as Dictionary)["sizes"][s]
 		var shift := float(sz.get("tier_shift", 0.0))
 		var g: Dictionary = sz.get("guaranteed", {})
@@ -326,7 +326,7 @@ func _pity_checks() -> void:
 		else:
 			streak += 1
 			max_run = maxi(max_run, streak)
-	_check(max_run <= hard - 1 and prizes >= 2000 / hard and dry < hard, "pity: even with no luck a prize comes before the %dth roll and the counter never passes the cap" % hard, "longest dry streak %d, %d prizes" % [max_run, prizes])
+	_check(max_run <= hard - 1 and prizes >= int(2000.0 / hard) and dry < hard, "pity: even with no luck a prize comes before the %dth roll and the counter never passes the cap" % hard, "longest dry streak %d, %d prizes" % [max_run, prizes])
 	# the hard cap on its own (soft pity switched off for this check): exactly every hard_at rolls
 	var pyd: Dictionary = (drops.get("data") as Dictionary)["pity"]
 	pyd["soft_after"] = 1000000
@@ -344,7 +344,7 @@ func _pity_checks() -> void:
 			streak += 1
 			max_run = maxi(max_run, streak)
 	pyd["soft_after"] = soft
-	_check(max_run == hard - 1 and prizes == 2000 / hard, "pity: the hard cap alone gives a prize on exactly the %dth dry roll, never later" % hard, "longest dry streak %d, %d prizes" % [max_run, prizes])
+	_check(max_run == hard - 1 and prizes == int(2000.0 / hard), "pity: the hard cap alone gives a prize on exactly the %dth dry roll, never later" % hard, "longest dry streak %d, %d prizes" % [max_run, prizes])
 	# normal luck, 100,000 rolls
 	dry = 0
 	streak = 0

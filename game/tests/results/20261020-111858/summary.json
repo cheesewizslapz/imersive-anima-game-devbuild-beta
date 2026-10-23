@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-111858",
+ "tier": "smoke",
+ "jobs": [
+  "defeat"
+ ],
+ "passed": 1,
+ "total": 1,
+ "results": [
+  {
+   "name": "defeat",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 47.1,
+   "tail": [
+    "DEFEAT PASS  a newer good save is the latest slot of the character  slot_1",
+    "DEFEAT PASS  a newer save with a mixed campaign revision is refused and skipped: Continue takes the checkpoint  the inventory section is at another campaign revision; latest checkpoint",
+    "DEFEAT PASS  a save of another adventure run is skipped too  another adventure; latest checkpoint",
+    "DEFEAT PASS  the checkpoint itself loads  ",
+    "DEFEAT PASS  no script warnings or errors from the grave service, player combat, loader or this test  ",
+    "DEFEAT RESULT PASS (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-111858\\defeat.log"
+  }
+ ],
+ "known_errors": {}
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "COMMERCE_BUY",
+    "name": "Purchase",
+    "rule": "Reserve currency and destination, validate the current quote and requirement, then commit one transfer under an idempotency key. A stale quote opens a new preview rather than silently charging more."
+  },
+  {
+    "id": "COMMERCE_SELL",
+    "name": "Sale",
+    "rule": "Sell only the selected quantity. Favorite/equipped/custom items require explicit confirmation; protected quest objects are refused. Bound personal gear may be sold if its catalog permits but never becomes public stock."
+  },
+  {
+    "id": "COMMERCE_BUYBACK",
+    "name": "Buyback",
+    "rule": "Restore the exact sold instance for exactly the amount paid to the player, preserving tier, rarity, affixes, fusion provenance and attachments. Buying it back does not apply a new reputation discount. Never duplicate appearance grants."
+  },
+  {
+    "id": "COMMERCE_FULL",
+    "name": "Full inventory",
+    "rule": "Keep selling available. Before a purchase, show destination slots or the protected pending tray. A pending purchase cannot be equipped or transferred twice."
+  },
+  {
+    "id": "COMMERCE_EXCHANGE",
+    "name": "Earned exchange",
+    "rule": "Boss claims are spent only for their declared same-band component; neither claims nor a free claim-generating recipe is sold. Main-story equipment power does not rely on a rare drop."
+  },
+  {
+    "id": "COMMERCE_CUSTOM",
+    "name": "Customization",
+    "rule": "Gems, runes and decorations remain freely swappable and reusable from the equipment view. A merchant is an optional acquisition source, never a required paid swapping service."
+  },
+  {
+    "id": "COMMERCE_MARKET",
+    "name": "Player market",
+    "rule": "Twenty active sell listings or funded buy orders combined per character. Seventy-two-hour duration, free creation/cancellation, three-percent successful-sale fee paid by seller. Show per-unit and full-stack totals. Expired items/escrow return to collection without loss."
+  },
+  {
+    "id": "COMMERCE_MATCH",
+    "name": "Order matching",
+    "rule": "For fungible commodities choose the best price then earliest timestamp. Never fill above a buyer limit or below a seller limit. Return unused escrow immediately. Customized equipment is a specific instance listing, never silently substituted by a similar rarity."
+  },
+  {
+    "id": "COMMERCE_TRADE",
+    "name": "Direct trade",
+    "rule": "Both sides preview final exact items and amounts; either change invalidates both confirmations. No fee. Never transfer a protected identity or original evidence object."
+  },
+  {
+    "id": "COMMERCE_DISCONNECT",
+    "name": "Interrupted transaction",
+    "rule": "A confirmed idempotent operation commits once or not at all. Reconnect reads its receipt; it never reruns the payment as a new purchase."
+  },
+  {
+    "id": "COMMERCE_FRACTION",
+    "name": "Price rounding",
+    "rule": "Round the buyer total upward to whole copper after discount. Round ordinary vendor proceeds downward. Successful market fee is floor(total copper times 0.03), minimum zero. Never use floating-point currency in implementation."
+  },
+  {
+    "id": "COMMERCE_DEMAND",
+    "name": "Economy boundary",
+    "rule": "Permanent NPC catalogs are an authored service abstraction. The future autonomous NPC simulation must not remove dependable story supplies; physical inventory simulation is not claimed implemented here."
+  }
+]

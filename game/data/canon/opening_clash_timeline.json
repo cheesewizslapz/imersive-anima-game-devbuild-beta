@@ -1,0 +1,72 @@
+[
+  {
+    "id": "CLASH_EVENT_01",
+    "seconds": 0,
+    "event": "warning",
+    "direction": "Low canopy pressure and creature calls; retain player control, no tree panorama.",
+    "status": "authored_not_runtime_tested"
+  },
+  {
+    "id": "CLASH_EVENT_02",
+    "seconds": 4,
+    "event": "warn_A",
+    "direction": "Show two-metre debris A footprint; distinct audio plus non-color visual cue.",
+    "status": "authored_not_runtime_tested"
+  },
+  {
+    "id": "CLASH_EVENT_03",
+    "seconds": 6,
+    "event": "hit_A",
+    "direction": "Single authoritative hit volume; begin debris-passes phase.",
+    "status": "authored_not_runtime_tested"
+  },
+  {
+    "id": "CLASH_EVENT_04",
+    "seconds": 8,
+    "event": "warn_B",
+    "direction": "Show debris B footprint.",
+    "status": "authored_not_runtime_tested"
+  },
+  {
+    "id": "CLASH_EVENT_05",
+    "seconds": 10,
+    "event": "hit_B",
+    "direction": "Single B hit volume.",
+    "status": "authored_not_runtime_tested"
+  },
+  {
+    "id": "CLASH_EVENT_06",
+    "seconds": 12,
+    "event": "warn_C",
+    "direction": "Show debris C footprint.",
+    "status": "authored_not_runtime_tested"
+  },
+  {
+    "id": "CLASH_EVENT_07",
+    "seconds": 14,
+    "event": "hit_C",
+    "direction": "Single C hit volume.",
+    "status": "authored_not_runtime_tested"
+  },
+  {
+    "id": "CLASH_EVENT_08",
+    "seconds": 18,
+    "event": "await_shelter",
+    "direction": "No further damaging debris. Hold at this phase until player reaches shelter.",
+    "status": "authored_not_runtime_tested"
+  },
+  {
+    "id": "CLASH_EVENT_09",
+    "seconds": null,
+    "event": "final_hold",
+    "direction": "Four continuous seconds inside safe volume; final impact remains outside shelter and clear corridor.",
+    "status": "authored_not_runtime_tested"
+  },
+  {
+    "id": "CLASH_EVENT_10",
+    "seconds": null,
+    "event": "dawn",
+    "direction": "Commit shelter success once, fade <=1.5 s, then dawn camp recovery. No unplayed history explanation.",
+    "status": "authored_not_runtime_tested"
+  }
+]

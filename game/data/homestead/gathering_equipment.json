@@ -1,0 +1,2596 @@
+{
+  "schema": 1,
+  "slots": {
+    "AXE": {
+      "label": "Woodcutting tool",
+      "skill": "SK08"
+    },
+    "PICK": {
+      "label": "Mining tool",
+      "skill": "SK03"
+    }
+  },
+  "definitions": {
+    "TOOL_01_PICK": {
+      "id": "TOOL_01_PICK",
+      "name": "Veyrite Pick",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 50,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 1,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 0,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 8
+    },
+    "TOOL_01_AXE": {
+      "id": "TOOL_01_AXE",
+      "name": "Veyrite Axe",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 50,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 1,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 0,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 8
+    },
+    "TOOL_01_FISHING_ROD": {
+      "id": "TOOL_01_FISHING_ROD",
+      "name": "Veyrite Fishing Rod",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 50,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 1,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 0,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 8
+    },
+    "TOOL_01_FIELD_KNIFE": {
+      "id": "TOOL_01_FIELD_KNIFE",
+      "name": "Veyrite Field Knife",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 50,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 1,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 0,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 8
+    },
+    "TOOL_01_FORAGE_SHEARS": {
+      "id": "TOOL_01_FORAGE_SHEARS",
+      "name": "Veyrite Forage Shears",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 50,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 1,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 0,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 8
+    },
+    "TOOL_01_SURVEY_BRUSH": {
+      "id": "TOOL_01_SURVEY_BRUSH",
+      "name": "Veyrite Survey Brush",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 50,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 1,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 0,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 8
+    },
+    "TOOL_01_TENDING_GAUGE": {
+      "id": "TOOL_01_TENDING_GAUGE",
+      "name": "Veyrite Tending Gauge",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 50,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 1,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 0,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 8
+    },
+    "TOOL_01_FARMING_TROWEL": {
+      "id": "TOOL_01_FARMING_TROWEL",
+      "name": "Veyrite Farming Trowel",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 50,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 1,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 0,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 8
+    },
+    "TOOL_01_FIRE_KIT": {
+      "id": "TOOL_01_FIRE_KIT",
+      "name": "Veyrite Fire Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 50,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 1,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 0,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 8
+    },
+    "TOOL_01_COOKING_KIT": {
+      "id": "TOOL_01_COOKING_KIT",
+      "name": "Veyrite Cooking Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 50,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 1,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 0,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 8
+    },
+    "TOOL_01_LAPIDARY_KIT": {
+      "id": "TOOL_01_LAPIDARY_KIT",
+      "name": "Veyrite Lapidary Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 50,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 1,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 0,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 8
+    },
+    "TOOL_01_INSCRIPTION_KIT": {
+      "id": "TOOL_01_INSCRIPTION_KIT",
+      "name": "Veyrite Inscription Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 50,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 1,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 0,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 8
+    },
+    "TOOL_02_PICK": {
+      "id": "TOOL_02_PICK",
+      "name": "Neralith Pick",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 24
+    },
+    "TOOL_02_AXE": {
+      "id": "TOOL_02_AXE",
+      "name": "Neralith Axe",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 24
+    },
+    "TOOL_02_FISHING_ROD": {
+      "id": "TOOL_02_FISHING_ROD",
+      "name": "Neralith Fishing Rod",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 28
+    },
+    "TOOL_02_FIELD_KNIFE": {
+      "id": "TOOL_02_FIELD_KNIFE",
+      "name": "Neralith Field Knife",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 24
+    },
+    "TOOL_02_FORAGE_SHEARS": {
+      "id": "TOOL_02_FORAGE_SHEARS",
+      "name": "Neralith Forage Shears",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 24
+    },
+    "TOOL_02_SURVEY_BRUSH": {
+      "id": "TOOL_02_SURVEY_BRUSH",
+      "name": "Neralith Survey Brush",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 28
+    },
+    "TOOL_02_TENDING_GAUGE": {
+      "id": "TOOL_02_TENDING_GAUGE",
+      "name": "Neralith Tending Gauge",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 28
+    },
+    "TOOL_02_FARMING_TROWEL": {
+      "id": "TOOL_02_FARMING_TROWEL",
+      "name": "Neralith Farming Trowel",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 24
+    },
+    "TOOL_02_FIRE_KIT": {
+      "id": "TOOL_02_FIRE_KIT",
+      "name": "Neralith Fire Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 28
+    },
+    "TOOL_02_COOKING_KIT": {
+      "id": "TOOL_02_COOKING_KIT",
+      "name": "Neralith Cooking Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 28
+    },
+    "TOOL_02_LAPIDARY_KIT": {
+      "id": "TOOL_02_LAPIDARY_KIT",
+      "name": "Neralith Lapidary Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 28
+    },
+    "TOOL_02_INSCRIPTION_KIT": {
+      "id": "TOOL_02_INSCRIPTION_KIT",
+      "name": "Neralith Inscription Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 28
+    },
+    "TOOL_03_PICK": {
+      "id": "TOOL_03_PICK",
+      "name": "Kharzite Pick",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 3,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 4,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 40
+    },
+    "TOOL_03_AXE": {
+      "id": "TOOL_03_AXE",
+      "name": "Kharzite Axe",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 3,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 4,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 40
+    },
+    "TOOL_03_FISHING_ROD": {
+      "id": "TOOL_03_FISHING_ROD",
+      "name": "Kharzite Fishing Rod",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 3,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 4,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 57
+    },
+    "TOOL_03_FIELD_KNIFE": {
+      "id": "TOOL_03_FIELD_KNIFE",
+      "name": "Kharzite Field Knife",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 3,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 4,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 40
+    },
+    "TOOL_03_FORAGE_SHEARS": {
+      "id": "TOOL_03_FORAGE_SHEARS",
+      "name": "Kharzite Forage Shears",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 3,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 4,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 40
+    },
+    "TOOL_03_SURVEY_BRUSH": {
+      "id": "TOOL_03_SURVEY_BRUSH",
+      "name": "Kharzite Survey Brush",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 3,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 4,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 57
+    },
+    "TOOL_03_TENDING_GAUGE": {
+      "id": "TOOL_03_TENDING_GAUGE",
+      "name": "Kharzite Tending Gauge",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 3,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 4,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 57
+    },
+    "TOOL_03_FARMING_TROWEL": {
+      "id": "TOOL_03_FARMING_TROWEL",
+      "name": "Kharzite Farming Trowel",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 3,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 4,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 40
+    },
+    "TOOL_03_FIRE_KIT": {
+      "id": "TOOL_03_FIRE_KIT",
+      "name": "Kharzite Fire Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 3,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 4,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 57
+    },
+    "TOOL_03_COOKING_KIT": {
+      "id": "TOOL_03_COOKING_KIT",
+      "name": "Kharzite Cooking Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 3,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 4,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 57
+    },
+    "TOOL_03_LAPIDARY_KIT": {
+      "id": "TOOL_03_LAPIDARY_KIT",
+      "name": "Kharzite Lapidary Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 3,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 4,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 57
+    },
+    "TOOL_03_INSCRIPTION_KIT": {
+      "id": "TOOL_03_INSCRIPTION_KIT",
+      "name": "Kharzite Inscription Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 3,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 4,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 57
+    },
+    "TOOL_04_PICK": {
+      "id": "TOOL_04_PICK",
+      "name": "Tempered Osvyrite Pick",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 4,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 6,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 56
+    },
+    "TOOL_04_AXE": {
+      "id": "TOOL_04_AXE",
+      "name": "Tempered Osvyrite Axe",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 4,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 6,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 56
+    },
+    "TOOL_04_FISHING_ROD": {
+      "id": "TOOL_04_FISHING_ROD",
+      "name": "Tempered Osvyrite Fishing Rod",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 4,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 6,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 94
+    },
+    "TOOL_04_FIELD_KNIFE": {
+      "id": "TOOL_04_FIELD_KNIFE",
+      "name": "Tempered Osvyrite Field Knife",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 4,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 6,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 56
+    },
+    "TOOL_04_FORAGE_SHEARS": {
+      "id": "TOOL_04_FORAGE_SHEARS",
+      "name": "Tempered Osvyrite Forage Shears",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 4,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 6,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 56
+    },
+    "TOOL_04_SURVEY_BRUSH": {
+      "id": "TOOL_04_SURVEY_BRUSH",
+      "name": "Tempered Osvyrite Survey Brush",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 4,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 6,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 94
+    },
+    "TOOL_04_TENDING_GAUGE": {
+      "id": "TOOL_04_TENDING_GAUGE",
+      "name": "Tempered Osvyrite Tending Gauge",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 4,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 6,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 94
+    },
+    "TOOL_04_FARMING_TROWEL": {
+      "id": "TOOL_04_FARMING_TROWEL",
+      "name": "Tempered Osvyrite Farming Trowel",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 4,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 6,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 56
+    },
+    "TOOL_04_FIRE_KIT": {
+      "id": "TOOL_04_FIRE_KIT",
+      "name": "Tempered Osvyrite Fire Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 4,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 6,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 94
+    },
+    "TOOL_04_COOKING_KIT": {
+      "id": "TOOL_04_COOKING_KIT",
+      "name": "Tempered Osvyrite Cooking Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 4,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 6,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 94
+    },
+    "TOOL_04_LAPIDARY_KIT": {
+      "id": "TOOL_04_LAPIDARY_KIT",
+      "name": "Tempered Osvyrite Lapidary Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 4,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 6,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 94
+    },
+    "TOOL_04_INSCRIPTION_KIT": {
+      "id": "TOOL_04_INSCRIPTION_KIT",
+      "name": "Tempered Osvyrite Inscription Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 4,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 6,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 94
+    },
+    "TOOL_05_PICK": {
+      "id": "TOOL_05_PICK",
+      "name": "Ilyrith Pick",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1250,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 5,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 8,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 72
+    },
+    "TOOL_05_AXE": {
+      "id": "TOOL_05_AXE",
+      "name": "Ilyrith Axe",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1250,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 5,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 8,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 72
+    },
+    "TOOL_05_FISHING_ROD": {
+      "id": "TOOL_05_FISHING_ROD",
+      "name": "Ilyrith Fishing Rod",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1250,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 5,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 8,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 139
+    },
+    "TOOL_05_FIELD_KNIFE": {
+      "id": "TOOL_05_FIELD_KNIFE",
+      "name": "Ilyrith Field Knife",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1250,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 5,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 8,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 72
+    },
+    "TOOL_05_FORAGE_SHEARS": {
+      "id": "TOOL_05_FORAGE_SHEARS",
+      "name": "Ilyrith Forage Shears",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1250,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 5,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 8,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 72
+    },
+    "TOOL_05_SURVEY_BRUSH": {
+      "id": "TOOL_05_SURVEY_BRUSH",
+      "name": "Ilyrith Survey Brush",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1250,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 5,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 8,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 139
+    },
+    "TOOL_05_TENDING_GAUGE": {
+      "id": "TOOL_05_TENDING_GAUGE",
+      "name": "Ilyrith Tending Gauge",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1250,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 5,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 8,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 139
+    },
+    "TOOL_05_FARMING_TROWEL": {
+      "id": "TOOL_05_FARMING_TROWEL",
+      "name": "Ilyrith Farming Trowel",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1250,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 5,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 8,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 72
+    },
+    "TOOL_05_FIRE_KIT": {
+      "id": "TOOL_05_FIRE_KIT",
+      "name": "Ilyrith Fire Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1250,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 5,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 8,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 139
+    },
+    "TOOL_05_COOKING_KIT": {
+      "id": "TOOL_05_COOKING_KIT",
+      "name": "Ilyrith Cooking Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1250,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 5,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 8,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 139
+    },
+    "TOOL_05_LAPIDARY_KIT": {
+      "id": "TOOL_05_LAPIDARY_KIT",
+      "name": "Ilyrith Lapidary Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1250,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 5,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 8,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 139
+    },
+    "TOOL_05_INSCRIPTION_KIT": {
+      "id": "TOOL_05_INSCRIPTION_KIT",
+      "name": "Ilyrith Inscription Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1250,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 5,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 8,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 139
+    },
+    "TOOL_06_PICK": {
+      "id": "TOOL_06_PICK",
+      "name": "Shaerite Pick",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 6,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 10,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 88
+    },
+    "TOOL_06_AXE": {
+      "id": "TOOL_06_AXE",
+      "name": "Shaerite Axe",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 6,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 10,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 88
+    },
+    "TOOL_06_FISHING_ROD": {
+      "id": "TOOL_06_FISHING_ROD",
+      "name": "Shaerite Fishing Rod",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 6,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 10,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 191
+    },
+    "TOOL_06_FIELD_KNIFE": {
+      "id": "TOOL_06_FIELD_KNIFE",
+      "name": "Shaerite Field Knife",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 6,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 10,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 88
+    },
+    "TOOL_06_FORAGE_SHEARS": {
+      "id": "TOOL_06_FORAGE_SHEARS",
+      "name": "Shaerite Forage Shears",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 6,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 10,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 88
+    },
+    "TOOL_06_SURVEY_BRUSH": {
+      "id": "TOOL_06_SURVEY_BRUSH",
+      "name": "Shaerite Survey Brush",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 6,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 10,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 191
+    },
+    "TOOL_06_TENDING_GAUGE": {
+      "id": "TOOL_06_TENDING_GAUGE",
+      "name": "Shaerite Tending Gauge",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 6,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 10,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 191
+    },
+    "TOOL_06_FARMING_TROWEL": {
+      "id": "TOOL_06_FARMING_TROWEL",
+      "name": "Shaerite Farming Trowel",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 6,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 10,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 88
+    },
+    "TOOL_06_FIRE_KIT": {
+      "id": "TOOL_06_FIRE_KIT",
+      "name": "Shaerite Fire Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 6,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 10,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 191
+    },
+    "TOOL_06_COOKING_KIT": {
+      "id": "TOOL_06_COOKING_KIT",
+      "name": "Shaerite Cooking Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 6,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 10,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 191
+    },
+    "TOOL_06_LAPIDARY_KIT": {
+      "id": "TOOL_06_LAPIDARY_KIT",
+      "name": "Shaerite Lapidary Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 6,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 10,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 191
+    },
+    "TOOL_06_INSCRIPTION_KIT": {
+      "id": "TOOL_06_INSCRIPTION_KIT",
+      "name": "Shaerite Inscription Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 1800,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 6,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 10,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 191
+    },
+    "TOOL_07_PICK": {
+      "id": "TOOL_07_PICK",
+      "name": "Drovant Pick",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 2450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 7,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 12,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 104
+    },
+    "TOOL_07_AXE": {
+      "id": "TOOL_07_AXE",
+      "name": "Drovant Axe",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 2450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 7,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 12,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 104
+    },
+    "TOOL_07_FISHING_ROD": {
+      "id": "TOOL_07_FISHING_ROD",
+      "name": "Drovant Fishing Rod",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 2450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 7,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 12,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 252
+    },
+    "TOOL_07_FIELD_KNIFE": {
+      "id": "TOOL_07_FIELD_KNIFE",
+      "name": "Drovant Field Knife",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 2450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 7,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 12,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 104
+    },
+    "TOOL_07_FORAGE_SHEARS": {
+      "id": "TOOL_07_FORAGE_SHEARS",
+      "name": "Drovant Forage Shears",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 2450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 7,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 12,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 104
+    },
+    "TOOL_07_SURVEY_BRUSH": {
+      "id": "TOOL_07_SURVEY_BRUSH",
+      "name": "Drovant Survey Brush",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 2450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 7,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 12,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 252
+    },
+    "TOOL_07_TENDING_GAUGE": {
+      "id": "TOOL_07_TENDING_GAUGE",
+      "name": "Drovant Tending Gauge",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 2450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 7,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 12,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 252
+    },
+    "TOOL_07_FARMING_TROWEL": {
+      "id": "TOOL_07_FARMING_TROWEL",
+      "name": "Drovant Farming Trowel",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 2450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 7,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 12,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 104
+    },
+    "TOOL_07_FIRE_KIT": {
+      "id": "TOOL_07_FIRE_KIT",
+      "name": "Drovant Fire Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 2450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 7,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 12,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 252
+    },
+    "TOOL_07_COOKING_KIT": {
+      "id": "TOOL_07_COOKING_KIT",
+      "name": "Drovant Cooking Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 2450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 7,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 12,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 252
+    },
+    "TOOL_07_LAPIDARY_KIT": {
+      "id": "TOOL_07_LAPIDARY_KIT",
+      "name": "Drovant Lapidary Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 2450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 7,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 12,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 252
+    },
+    "TOOL_07_INSCRIPTION_KIT": {
+      "id": "TOOL_07_INSCRIPTION_KIT",
+      "name": "Drovant Inscription Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 2450,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 7,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 12,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 252
+    },
+    "TOOL_08_PICK": {
+      "id": "TOOL_08_PICK",
+      "name": "Zhaurite Pick",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 3200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 8,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 14,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 120
+    },
+    "TOOL_08_AXE": {
+      "id": "TOOL_08_AXE",
+      "name": "Zhaurite Axe",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 3200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 8,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 14,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 120
+    },
+    "TOOL_08_FISHING_ROD": {
+      "id": "TOOL_08_FISHING_ROD",
+      "name": "Zhaurite Fishing Rod",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 3200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 8,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 14,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 320
+    },
+    "TOOL_08_FIELD_KNIFE": {
+      "id": "TOOL_08_FIELD_KNIFE",
+      "name": "Zhaurite Field Knife",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 3200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 8,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 14,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 120
+    },
+    "TOOL_08_FORAGE_SHEARS": {
+      "id": "TOOL_08_FORAGE_SHEARS",
+      "name": "Zhaurite Forage Shears",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 3200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 8,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 14,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 120
+    },
+    "TOOL_08_SURVEY_BRUSH": {
+      "id": "TOOL_08_SURVEY_BRUSH",
+      "name": "Zhaurite Survey Brush",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 3200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 8,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 14,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 320
+    },
+    "TOOL_08_TENDING_GAUGE": {
+      "id": "TOOL_08_TENDING_GAUGE",
+      "name": "Zhaurite Tending Gauge",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 3200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 8,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 14,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 320
+    },
+    "TOOL_08_FARMING_TROWEL": {
+      "id": "TOOL_08_FARMING_TROWEL",
+      "name": "Zhaurite Farming Trowel",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 3200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 8,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 14,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 120
+    },
+    "TOOL_08_FIRE_KIT": {
+      "id": "TOOL_08_FIRE_KIT",
+      "name": "Zhaurite Fire Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 3200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 8,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 14,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 320
+    },
+    "TOOL_08_COOKING_KIT": {
+      "id": "TOOL_08_COOKING_KIT",
+      "name": "Zhaurite Cooking Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 3200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 8,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 14,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 320
+    },
+    "TOOL_08_LAPIDARY_KIT": {
+      "id": "TOOL_08_LAPIDARY_KIT",
+      "name": "Zhaurite Lapidary Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 3200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 8,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 14,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 320
+    },
+    "TOOL_08_INSCRIPTION_KIT": {
+      "id": "TOOL_08_INSCRIPTION_KIT",
+      "name": "Zhaurite Inscription Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 3200,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 8,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 14,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 320
+    },
+    "TOOL_09_PICK": {
+      "id": "TOOL_09_PICK",
+      "name": "Evarite Pick",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 4050,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 9,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 16,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 136
+    },
+    "TOOL_09_AXE": {
+      "id": "TOOL_09_AXE",
+      "name": "Evarite Axe",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 4050,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 9,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 16,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 136
+    },
+    "TOOL_09_FISHING_ROD": {
+      "id": "TOOL_09_FISHING_ROD",
+      "name": "Evarite Fishing Rod",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 4050,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 9,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 16,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 397
+    },
+    "TOOL_09_FIELD_KNIFE": {
+      "id": "TOOL_09_FIELD_KNIFE",
+      "name": "Evarite Field Knife",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 4050,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 9,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 16,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 136
+    },
+    "TOOL_09_FORAGE_SHEARS": {
+      "id": "TOOL_09_FORAGE_SHEARS",
+      "name": "Evarite Forage Shears",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 4050,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 9,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 16,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 136
+    },
+    "TOOL_09_SURVEY_BRUSH": {
+      "id": "TOOL_09_SURVEY_BRUSH",
+      "name": "Evarite Survey Brush",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 4050,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 9,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 16,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 397
+    },
+    "TOOL_09_TENDING_GAUGE": {
+      "id": "TOOL_09_TENDING_GAUGE",
+      "name": "Evarite Tending Gauge",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 4050,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 9,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 16,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 397
+    },
+    "TOOL_09_FARMING_TROWEL": {
+      "id": "TOOL_09_FARMING_TROWEL",
+      "name": "Evarite Farming Trowel",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 4050,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 9,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 16,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 136
+    },
+    "TOOL_09_FIRE_KIT": {
+      "id": "TOOL_09_FIRE_KIT",
+      "name": "Evarite Fire Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 4050,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 9,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 16,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 397
+    },
+    "TOOL_09_COOKING_KIT": {
+      "id": "TOOL_09_COOKING_KIT",
+      "name": "Evarite Cooking Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 4050,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 9,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 16,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 397
+    },
+    "TOOL_09_LAPIDARY_KIT": {
+      "id": "TOOL_09_LAPIDARY_KIT",
+      "name": "Evarite Lapidary Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 4050,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 9,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 16,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 397
+    },
+    "TOOL_09_INSCRIPTION_KIT": {
+      "id": "TOOL_09_INSCRIPTION_KIT",
+      "name": "Evarite Inscription Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 4050,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 9,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 16,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 397
+    },
+    "TOOL_10_PICK": {
+      "id": "TOOL_10_PICK",
+      "name": "Aunoryth Pick",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 5000,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 10,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 18,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 152
+    },
+    "TOOL_10_AXE": {
+      "id": "TOOL_10_AXE",
+      "name": "Aunoryth Axe",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 5000,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 10,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 18,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 152
+    },
+    "TOOL_10_FISHING_ROD": {
+      "id": "TOOL_10_FISHING_ROD",
+      "name": "Aunoryth Fishing Rod",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 5000,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 10,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 18,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 482
+    },
+    "TOOL_10_FIELD_KNIFE": {
+      "id": "TOOL_10_FIELD_KNIFE",
+      "name": "Aunoryth Field Knife",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 5000,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 10,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 18,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 152
+    },
+    "TOOL_10_FORAGE_SHEARS": {
+      "id": "TOOL_10_FORAGE_SHEARS",
+      "name": "Aunoryth Forage Shears",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 5000,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 10,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 18,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 152
+    },
+    "TOOL_10_SURVEY_BRUSH": {
+      "id": "TOOL_10_SURVEY_BRUSH",
+      "name": "Aunoryth Survey Brush",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 5000,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 10,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 18,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 482
+    },
+    "TOOL_10_TENDING_GAUGE": {
+      "id": "TOOL_10_TENDING_GAUGE",
+      "name": "Aunoryth Tending Gauge",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 5000,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 10,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 18,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 482
+    },
+    "TOOL_10_FARMING_TROWEL": {
+      "id": "TOOL_10_FARMING_TROWEL",
+      "name": "Aunoryth Farming Trowel",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 5000,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 10,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 18,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 152
+    },
+    "TOOL_10_FIRE_KIT": {
+      "id": "TOOL_10_FIRE_KIT",
+      "name": "Aunoryth Fire Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 5000,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 10,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 18,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 482
+    },
+    "TOOL_10_COOKING_KIT": {
+      "id": "TOOL_10_COOKING_KIT",
+      "name": "Aunoryth Cooking Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 5000,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 10,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 18,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 482
+    },
+    "TOOL_10_LAPIDARY_KIT": {
+      "id": "TOOL_10_LAPIDARY_KIT",
+      "name": "Aunoryth Lapidary Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 5000,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 10,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 18,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 482
+    },
+    "TOOL_10_INSCRIPTION_KIT": {
+      "id": "TOOL_10_INSCRIPTION_KIT",
+      "name": "Aunoryth Inscription Kit",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 5000,
+      "source": "Crafting",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 10,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 18,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 482
+    },
+    "TOOL_WL_AXE": {
+      "id": "TOOL_WL_AXE",
+      "name": "Woodland Hatchet",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting (REC_WL_AXE, family bench, Crafting 10; PROVISIONAL)",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 24,
+      "woodland_set": true,
+      "provisional": true,
+      "note": "Tyler's woodland set (build-1-40 C5, 2026-10-20): stats copied from TOOL_02_AXE; data/campaign/catalog/woodland_set.json holds the item record."
+    },
+    "TOOL_WL_PICK": {
+      "id": "TOOL_WL_PICK",
+      "name": "Woodland Pickaxe",
+      "category": "tool",
+      "equip_level": 1,
+      "value_copper": 200,
+      "source": "Crafting (REC_WL_PICK, family bench, Crafting 10; PROVISIONAL)",
+      "use": "Owned tool-belt implement; +2% action speed per band after first, within global cap.",
+      "material_band": 2,
+      "stack": 1,
+      "tradeable": true,
+      "effect": {
+        "stat": "work speed percentage points",
+        "value": 2,
+        "cap_shared": 30
+      },
+      "allowed_classes": [
+        "all"
+      ],
+      "vendor_purchase_cap_copper": 24,
+      "woodland_set": true,
+      "provisional": true,
+      "note": "Tyler's woodland set (build-1-40 C5, 2026-10-20): stats copied from TOOL_02_PICK; data/campaign/catalog/woodland_set.json holds the item record."
+    }
+  },
+  "loaned_instances": {
+    "PILOT_LOAN_AXE_01": "TOOL_01_AXE",
+    "PILOT_LOAN_PICK_01": "TOOL_01_PICK"
+  },
+  "default_equipped": {
+    "AXE": "PILOT_LOAN_AXE_01",
+    "PICK": "PILOT_LOAN_PICK_01"
+  },
+  "source": {
+    "path": "docs/review/full-game-design/data/items.json",
+    "sha256": "d9dea40cb66e5193bcec0d5d806a2beeef35aee6635632dd522c494a7c110c4e"
+  },
+  "scope": "Only two loan tools available in this pilot. Definitions do not grant ownership. Full profession families are design records, not all playable here."
+}

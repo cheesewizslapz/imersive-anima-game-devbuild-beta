@@ -72,9 +72,12 @@ class Motion:
 
     def pose(self, performed_seconds):
         fraction = min(1., max(0., performed_seconds / self.duration_seconds))
+        heading = (self.start_heading_radians + self.angle_radians * fraction) % math.tau
+        if heading >= math.tau:
+            heading = 0.   # (-tiny) % tau rounds to tau in floating point; a heading is in [0, tau)
         return (self.start_x_m + math.cos(self.start_heading_radians) * self.distance_m * fraction,
                 self.start_z_m + math.sin(self.start_heading_radians) * self.distance_m * fraction,
-                (self.start_heading_radians + self.angle_radians * fraction) % math.tau)
+                heading)
 
 
 def checked_straight_ground(world, start, stop, *, profile, load_kg):

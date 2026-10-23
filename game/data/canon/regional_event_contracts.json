@@ -1,0 +1,354 @@
+[
+  {
+    "id": "EVENT_R01",
+    "name": "Orchard runoff",
+    "region": "R01",
+    "level_band": [
+      1,
+      17
+    ],
+    "steps": "Read paw marks by the outer garden, divert a blocked runoff channel with a supplied brace, then escort a keeper to inspect it.",
+    "states": [
+      "available",
+      "active",
+      "objective_complete",
+      "reward_pending",
+      "resolved",
+      "cooling_down"
+    ],
+    "trigger": "Player accepts at local public work contact; finite local event, not an always-running global simulation.",
+    "completion": "All three objective receipts commit; resolve the local consequence and grant reward once per issued work order.",
+    "consequence": "Gardens remain safe; later visits concern a different blockage, never another first departure.",
+    "participation": "Solo or party; each eligible contributor gets one receipt. Helpers can join without forcing story advancement.",
+    "failure": "No countdown or destroyed supplies. Interruption resumes committed steps; defeat uses nearest reachable safe grave. A new order cannot start until the previous one resolves.",
+    "reward": {
+      "currency_copper": 125,
+      "materials": "Three units chosen from the local ordinary source list; no boss-only or story object.",
+      "class_xp": "One ordinary equal-level encounter budget on completion",
+      "skill_xp": "Only the actual self-performed skill actions, once each"
+    },
+    "repeat": "New work order after 20 active-world minutes; no daily quota, login obligation or repeated first-clear history.",
+    "urgency": "Unavailable inside a live urgent main-story segment; return afterward without penalty.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "EVENT_R02",
+    "name": "Freight shelf inspection",
+    "region": "R02",
+    "level_band": [
+      14,
+      40
+    ],
+    "steps": "Read a fresh rockfall, clear two marked small obstructions, then hold the manual shutter while a worker moves a cart.",
+    "states": [
+      "available",
+      "active",
+      "objective_complete",
+      "reward_pending",
+      "resolved",
+      "cooling_down"
+    ],
+    "trigger": "Player accepts at local public work contact; finite local event, not an always-running global simulation.",
+    "completion": "All three objective receipts commit; resolve the local consequence and grant reward once per issued work order.",
+    "consequence": "Road work continues; rescued workers retain their chosen occupation and are never trapped again.",
+    "participation": "Solo or party; each eligible contributor gets one receipt. Helpers can join without forcing story advancement.",
+    "failure": "No countdown or destroyed supplies. Interruption resumes committed steps; defeat uses nearest reachable safe grave. A new order cannot start until the previous one resolves.",
+    "reward": {
+      "currency_copper": 450,
+      "materials": "Three units chosen from the local ordinary source list; no boss-only or story object.",
+      "class_xp": "One ordinary equal-level encounter budget on completion",
+      "skill_xp": "Only the actual self-performed skill actions, once each"
+    },
+    "repeat": "New work order after 20 active-world minutes; no daily quota, login obligation or repeated first-clear history.",
+    "urgency": "Unavailable inside a live urgent main-story segment; return afterward without penalty.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "EVENT_R03",
+    "name": "Quay counterweight",
+    "region": "R03",
+    "level_band": [
+      40,
+      45
+    ],
+    "steps": "Observe the tide gauge, isolate a maintenance bay, and move three marked cargo loads using a supplied winch.",
+    "states": [
+      "available",
+      "active",
+      "objective_complete",
+      "reward_pending",
+      "resolved",
+      "cooling_down"
+    ],
+    "trigger": "Player accepts at local public work contact; finite local event, not an always-running global simulation.",
+    "completion": "All three objective receipts commit; resolve the local consequence and grant reward once per issued work order.",
+    "consequence": "Working quay gains visible inspected seals; investigation witnesses retain their own knowledge.",
+    "participation": "Solo or party; each eligible contributor gets one receipt. Helpers can join without forcing story advancement.",
+    "failure": "No countdown or destroyed supplies. Interruption resumes committed steps; defeat uses nearest reachable safe grave. A new order cannot start until the previous one resolves.",
+    "reward": {
+      "currency_copper": 1100,
+      "materials": "Three units chosen from the local ordinary source list; no boss-only or story object.",
+      "class_xp": "One ordinary equal-level encounter budget on completion",
+      "skill_xp": "Only the actual self-performed skill actions, once each"
+    },
+    "repeat": "New work order after 20 active-world minutes; no daily quota, login obligation or repeated first-clear history.",
+    "urgency": "Unavailable inside a live urgent main-story segment; return afterward without penalty.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "EVENT_R04",
+    "name": "Reed-bed exchange",
+    "region": "R04",
+    "level_band": [
+      45,
+      51
+    ],
+    "steps": "Help a surface keeper sort three permitted mature samples, compare water marks, and deliver a sealed basket to the visitor quay.",
+    "states": [
+      "available",
+      "active",
+      "objective_complete",
+      "reward_pending",
+      "resolved",
+      "cooling_down"
+    ],
+    "trigger": "Player accepts at local public work contact; finite local event, not an always-running global simulation.",
+    "completion": "All three objective receipts commit; resolve the local consequence and grant reward once per issued work order.",
+    "consequence": "Surface folk know their trade; the underwater city stays unknown until the personal invitation.",
+    "participation": "Solo or party; each eligible contributor gets one receipt. Helpers can join without forcing story advancement.",
+    "failure": "No countdown or destroyed supplies. Interruption resumes committed steps; defeat uses nearest reachable safe grave. A new order cannot start until the previous one resolves.",
+    "reward": {
+      "currency_copper": 1225,
+      "materials": "Three units chosen from the local ordinary source list; no boss-only or story object.",
+      "class_xp": "One ordinary equal-level encounter budget on completion",
+      "skill_xp": "Only the actual self-performed skill actions, once each"
+    },
+    "repeat": "New work order after 20 active-world minutes; no daily quota, login obligation or repeated first-clear history.",
+    "urgency": "Unavailable inside a live urgent main-story segment; return afterward without penalty.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "EVENT_R05",
+    "name": "Canopy tending round",
+    "region": "R05",
+    "level_band": [
+      51,
+      60
+    ],
+    "steps": "Inspect three tagged pressure points, replace one bounded fitting or ask the tender, then follow the public lift to confirm garden flow.",
+    "states": [
+      "available",
+      "active",
+      "objective_complete",
+      "reward_pending",
+      "resolved",
+      "cooling_down"
+    ],
+    "trigger": "Player accepts at local public work contact; finite local event, not an always-running global simulation.",
+    "completion": "All three objective receipts commit; resolve the local consequence and grant reward once per issued work order.",
+    "consequence": "Restored garden remains healthy; later care is a different task, not repeated destruction.",
+    "participation": "Solo or party; each eligible contributor gets one receipt. Helpers can join without forcing story advancement.",
+    "failure": "No countdown or destroyed supplies. Interruption resumes committed steps; defeat uses nearest reachable safe grave. A new order cannot start until the previous one resolves.",
+    "reward": {
+      "currency_copper": 1375,
+      "materials": "Three units chosen from the local ordinary source list; no boss-only or story object.",
+      "class_xp": "One ordinary equal-level encounter budget on completion",
+      "skill_xp": "Only the actual self-performed skill actions, once each"
+    },
+    "repeat": "New work order after 20 active-world minutes; no daily quota, login obligation or repeated first-clear history.",
+    "urgency": "Unavailable inside a live urgent main-story segment; return afterward without penalty.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "EVENT_R06",
+    "name": "Inspection shift",
+    "region": "R06",
+    "level_band": [
+      60,
+      65
+    ],
+    "steps": "With MQ11 authorization, enter the public service platform, measure an isolated branch and recover a numbered inert fitting.",
+    "states": [
+      "available",
+      "active",
+      "objective_complete",
+      "reward_pending",
+      "resolved",
+      "cooling_down"
+    ],
+    "trigger": "Player accepts at local public work contact; finite local event, not an always-running global simulation.",
+    "completion": "All three objective receipts commit; resolve the local consequence and grant reward once per issued work order.",
+    "consequence": "Inspection report persists; access does not awaken, enslave or manufacture a Little Sentinel.",
+    "participation": "Solo or party; each eligible contributor gets one receipt. Helpers can join without forcing story advancement.",
+    "failure": "No countdown or destroyed supplies. Interruption resumes committed steps; defeat uses nearest reachable safe grave. A new order cannot start until the previous one resolves.",
+    "reward": {
+      "currency_copper": 1600,
+      "materials": "Three units chosen from the local ordinary source list; no boss-only or story object.",
+      "class_xp": "One ordinary equal-level encounter budget on completion",
+      "skill_xp": "Only the actual self-performed skill actions, once each"
+    },
+    "repeat": "New work order after 20 active-world minutes; no daily quota, login obligation or repeated first-clear history.",
+    "urgency": "Unavailable inside a live urgent main-story segment; return afterward without penalty.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "EVENT_R07",
+    "name": "Cooling channel survey",
+    "region": "R07",
+    "level_band": [
+      65,
+      70
+    ],
+    "steps": "Read the dwarven work marks, carry two supplied valve sleeves to a safe side bay, and observe a controlled pressure release.",
+    "states": [
+      "available",
+      "active",
+      "objective_complete",
+      "reward_pending",
+      "resolved",
+      "cooling_down"
+    ],
+    "trigger": "Player accepts at local public work contact; finite local event, not an always-running global simulation.",
+    "completion": "All three objective receipts commit; resolve the local consequence and grant reward once per issued work order.",
+    "consequence": "Archive remains accessible and the crew’s rescue state persists. A later work order uses new sleeves.",
+    "participation": "Solo or party; each eligible contributor gets one receipt. Helpers can join without forcing story advancement.",
+    "failure": "No countdown or destroyed supplies. Interruption resumes committed steps; defeat uses nearest reachable safe grave. A new order cannot start until the previous one resolves.",
+    "reward": {
+      "currency_copper": 1725,
+      "materials": "Three units chosen from the local ordinary source list; no boss-only or story object.",
+      "class_xp": "One ordinary equal-level encounter budget on completion",
+      "skill_xp": "Only the actual self-performed skill actions, once each"
+    },
+    "repeat": "New work order after 20 active-world minutes; no daily quota, login obligation or repeated first-clear history.",
+    "urgency": "Unavailable inside a live urgent main-story segment; return afterward without penalty.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "EVENT_R08",
+    "name": "Ridge roost inspection",
+    "region": "R08",
+    "level_band": [
+      70,
+      89
+    ],
+    "steps": "Check three sheltered landing shelves, mend a wind screen with supplied lashings, then guide a willing animal between protected platforms.",
+    "states": [
+      "available",
+      "active",
+      "objective_complete",
+      "reward_pending",
+      "resolved",
+      "cooling_down"
+    ],
+    "trigger": "Player accepts at local public work contact; finite local event, not an always-running global simulation.",
+    "completion": "All three objective receipts commit; resolve the local consequence and grant reward once per issued work order.",
+    "consequence": "Upper homes remain inhabited and safe. The dragon valley stays hostile until its own story outcome; no automatic tame dragon.",
+    "participation": "Solo or party; each eligible contributor gets one receipt. Helpers can join without forcing story advancement.",
+    "failure": "No countdown or destroyed supplies. Interruption resumes committed steps; defeat uses nearest reachable safe grave. A new order cannot start until the previous one resolves.",
+    "reward": {
+      "currency_copper": 1850,
+      "materials": "Three units chosen from the local ordinary source list; no boss-only or story object.",
+      "class_xp": "One ordinary equal-level encounter budget on completion",
+      "skill_xp": "Only the actual self-performed skill actions, once each"
+    },
+    "repeat": "New work order after 20 active-world minutes; no daily quota, login obligation or repeated first-clear history.",
+    "urgency": "Unavailable inside a live urgent main-story segment; return afterward without penalty.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "EVENT_R09",
+    "name": "Ash shelter watch",
+    "region": "R09",
+    "level_band": [
+      71,
+      96
+    ],
+    "steps": "Watch a visibly changing vent, signal a safe freight window, move two cooling containers, then help the refuge crew close its shutter.",
+    "states": [
+      "available",
+      "active",
+      "objective_complete",
+      "reward_pending",
+      "resolved",
+      "cooling_down"
+    ],
+    "trigger": "Player accepts at local public work contact; finite local event, not an always-running global simulation.",
+    "completion": "All three objective receipts commit; resolve the local consequence and grant reward once per issued work order.",
+    "consequence": "Refuge routine resumes; demon rescue facts persist. Ordinary work never re-imprisons the demon.",
+    "participation": "Solo or party; each eligible contributor gets one receipt. Helpers can join without forcing story advancement.",
+    "failure": "No countdown or destroyed supplies. Interruption resumes committed steps; defeat uses nearest reachable safe grave. A new order cannot start until the previous one resolves.",
+    "reward": {
+      "currency_copper": 1875,
+      "materials": "Three units chosen from the local ordinary source list; no boss-only or story object.",
+      "class_xp": "One ordinary equal-level encounter budget on completion",
+      "skill_xp": "Only the actual self-performed skill actions, once each"
+    },
+    "repeat": "New work order after 20 active-world minutes; no daily quota, login obligation or repeated first-clear history.",
+    "urgency": "Unavailable inside a live urgent main-story segment; return afterward without penalty.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "EVENT_R10",
+    "name": "Sky-garden alignment",
+    "region": "R10",
+    "level_band": [
+      74,
+      90
+    ],
+    "steps": "Compare three visible alignment markers, adjust a public mirror using its bounded control, then inspect the sheltered garden with an attendant.",
+    "states": [
+      "available",
+      "active",
+      "objective_complete",
+      "reward_pending",
+      "resolved",
+      "cooling_down"
+    ],
+    "trigger": "Player accepts at local public work contact; finite local event, not an always-running global simulation.",
+    "completion": "All three objective receipts commit; resolve the local consequence and grant reward once per issued work order.",
+    "consequence": "The city remains a functioning divine capital; no repeat event manufactures a new celestial crisis.",
+    "participation": "Solo or party; each eligible contributor gets one receipt. Helpers can join without forcing story advancement.",
+    "failure": "No countdown or destroyed supplies. Interruption resumes committed steps; defeat uses nearest reachable safe grave. A new order cannot start until the previous one resolves.",
+    "reward": {
+      "currency_copper": 1950,
+      "materials": "Three units chosen from the local ordinary source list; no boss-only or story object.",
+      "class_xp": "One ordinary equal-level encounter budget on completion",
+      "skill_xp": "Only the actual self-performed skill actions, once each"
+    },
+    "repeat": "New work order after 20 active-world minutes; no daily quota, login obligation or repeated first-clear history.",
+    "urgency": "Unavailable inside a live urgent main-story segment; return afterward without penalty.",
+    "revision": "2026-10-18-consolidated-v1"
+  },
+  {
+    "id": "EVENT_R11",
+    "name": "Basin supply circuit",
+    "region": "R11",
+    "level_band": [
+      94,
+      100
+    ],
+    "steps": "Before the finale inspect a marked safe restraint supply route and deliver two issued fittings; afterward survey runoff and help restore a camp garden.",
+    "states": [
+      "available",
+      "active",
+      "objective_complete",
+      "reward_pending",
+      "resolved",
+      "cooling_down"
+    ],
+    "trigger": "Player accepts at local public work contact; finite local event, not an always-running global simulation.",
+    "completion": "All three objective receipts commit; resolve the local consequence and grant reward once per issued work order.",
+    "consequence": "Victory changes the event to restoration. Ashkarath never returns as a live daily boss; recollection is explicitly separate.",
+    "participation": "Solo or party; each eligible contributor gets one receipt. Helpers can join without forcing story advancement.",
+    "failure": "No countdown or destroyed supplies. Interruption resumes committed steps; defeat uses nearest reachable safe grave. A new order cannot start until the previous one resolves.",
+    "reward": {
+      "currency_copper": 2450,
+      "materials": "Three units chosen from the local ordinary source list; no boss-only or story object.",
+      "class_xp": "One ordinary equal-level encounter budget on completion",
+      "skill_xp": "Only the actual self-performed skill actions, once each"
+    },
+    "repeat": "New work order after 20 active-world minutes; no daily quota, login obligation or repeated first-clear history.",
+    "urgency": "Unavailable inside a live urgent main-story segment; return afterward without penalty.",
+    "revision": "2026-10-18-consolidated-v1"
+  }
+]

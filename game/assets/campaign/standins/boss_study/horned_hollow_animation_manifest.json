@@ -1,0 +1,760 @@
+{
+  "clips": {
+    "idle": 4.0,
+    "ready": 2.4,
+    "walk": 1.2,
+    "run": 0.8,
+    "overhead_strike": 1.4,
+    "horn_beam": 2.7,
+    "sword_wave": 1.5,
+    "pressure_aura": 2.0,
+    "flash_dash": 0.95,
+    "ground_burst": 1.8,
+    "regeneration": 2.8,
+    "hit": 0.65,
+    "death": 2.1
+  },
+  "loops": [
+    "fly",
+    "glide",
+    "idle",
+    "ready",
+    "run",
+    "sleep",
+    "walk"
+  ],
+  "fps": 30,
+  "in_place_locomotion": true,
+  "root_takeoff_height": 0,
+  "deformation_samples": {
+    "idle": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      }
+    ],
+    "ready": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      }
+    ],
+    "walk": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      }
+    ],
+    "run": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      }
+    ],
+    "overhead_strike": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.518,
+        "edges_over_3x": 11
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.518,
+        "edges_over_3x": 11
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      }
+    ],
+    "horn_beam": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      }
+    ],
+    "sword_wave": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.49,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.588,
+        "edges_over_3x": 11
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.588,
+        "edges_over_3x": 11
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.518,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      }
+    ],
+    "pressure_aura": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      }
+    ],
+    "flash_dash": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      }
+    ],
+    "ground_burst": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.548,
+        "edges_over_3x": 11
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.548,
+        "edges_over_3x": 11
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      }
+    ],
+    "regeneration": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.512,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.548,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.548,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      }
+    ],
+    "hit": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      }
+    ],
+    "death": [
+      {
+        "phase": 0,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.125,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.25,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.375,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.5,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.625,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.75,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 0.875,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      },
+      {
+        "phase": 1,
+        "max_edge_ratio": 6.762,
+        "p99_9_edge_ratio": 2.479,
+        "edges_over_3x": 10
+      }
+    ]
+  },
+  "status": "Motion revision; exported runtime visual validation required"
+}

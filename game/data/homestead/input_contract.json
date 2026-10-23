@@ -1,0 +1,106 @@
+{
+  "revision": "2026-10-18-tool-belt-v1",
+  "main_bar": {
+    "capacity": 12,
+    "actions": [
+      "skill_1",
+      "skill_2",
+      "skill_3",
+      "skill_4",
+      "skill_5",
+      "skill_6",
+      "skill_7",
+      "skill_8",
+      "skill_9",
+      "skill_10",
+      "hud_slot_11",
+      "hud_slot_12"
+    ],
+    "defaults": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "0",
+      "-",
+      "="
+    ],
+    "status": "Verified installed HUD. Combat execution remains in main game; the isolated art pilot only reserves these keys."
+  },
+  "secondary_bar": {
+    "capacity": 12,
+    "actions": [
+      "secondary_skill_1",
+      "secondary_skill_2",
+      "secondary_skill_3",
+      "secondary_skill_4",
+      "secondary_skill_5",
+      "secondary_skill_6",
+      "secondary_skill_7",
+      "secondary_skill_8",
+      "secondary_skill_9",
+      "secondary_skill_10",
+      "secondary_skill_11",
+      "secondary_skill_12"
+    ],
+    "defaults": [
+      "Shift+1",
+      "Shift+2",
+      "Shift+3",
+      "Shift+4",
+      "Shift+5",
+      "Shift+6",
+      "Shift+7",
+      "Shift+8",
+      "Shift+9",
+      "Shift+0",
+      "Shift+-",
+      "Shift+="
+    ],
+    "status": "New build-default proposal under current keyboard-conflict instruction, not implemented in the isolated pilot or existing main game. Keep player-saved valid rebinds. Use the existing chord blocker so Shift+1 does not also fire 1. Existing Alt+1/2/3 bar-set selectors stay separate."
+  },
+  "use": {
+    "action": "use",
+    "default": "E",
+    "hold_for_resource": true,
+    "remappable": true
+  },
+  "targeting_preset": {
+    "basic_autoattack": "T or deliberate right click on enemy",
+    "selection": "Left mouse",
+    "cycle_enemy": "Tab / Shift+Tab",
+    "party": "F1 self / F2-F5 party",
+    "target_of_target": "F",
+    "status": "Approved chapter 39; older installed F attack, T map, G debug, V bolt and F1/F5 help/save bindings require conflict resolution at future integration. Do not silently apply this entire preset to the art pilot."
+  },
+  "tool_selection": "Use the equipped profession slot required by node.tool_rule.required_family. Never consume an ability key or change combat weapon slots. Missing/wrong/ineligible tool blocks work, with an actionable message. Never select an unequipped higher-tier tool from bags.",
+  "intent": "Auto-select the equipped implement, not unattended harvesting. E starts one finite yield; release/repress after completion or interruption. Combat requests cancel and require fresh interaction.",
+  "sources": [
+    {
+      "path": "res://scripts/hud/widgets/action_bar.gd",
+      "sha256": "54a42042468c03b48218ac4bb12da484cc44c6d384c6cb49e75397d22925462f"
+    },
+    {
+      "path": "res://scripts/ui/keybinds.gd",
+      "sha256": "c989109b3ad71e8e72c17e80527a21a36a5a10c4157196026eee19c707fd886f"
+    },
+    {
+      "path": "res://project.godot",
+      "sha256": "f46c95796ec79187cec6cd1b65a6dba67f042298049669609269225e935131fb"
+    },
+    {
+      "path": "docs/review/full-game-design/39-WoW-Style-Targeting.md",
+      "sha256": "cece02fc6ccf35cc443b51a029c352d4dbb8736f361eea9a33ed0d836aa83b56"
+    }
+  ],
+  "pilot_debug": {
+    "save": "F6",
+    "load": "F9",
+    "note": "Moved pilot save off F5 to preserve the approved party-selection reservation. Not a global game-input migration."
+  }
+}

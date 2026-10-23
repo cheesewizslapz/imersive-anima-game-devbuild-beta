@@ -1,0 +1,362 @@
+[
+  {
+    "id": "OPEN_PACK",
+    "site": "SITE_OPEN_HOME",
+    "local_xyz": [
+      2,
+      0,
+      1
+    ],
+    "role": "pack",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_KEEPSAKE_SHELF",
+    "site": "SITE_OPEN_HOME",
+    "local_xyz": [
+      -2,
+      0,
+      1
+    ],
+    "role": "shelf",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_HOME_TABLE",
+    "site": "SITE_OPEN_HOME",
+    "local_xyz": [
+      0,
+      0,
+      -2
+    ],
+    "role": "family table",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_HOME_GATE",
+    "site": "SITE_OPEN_HOME",
+    "local_xyz": [
+      0,
+      0,
+      8
+    ],
+    "role": "gate",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_CAMP_WATER",
+    "site": "SITE_OPEN_TRAIL",
+    "local_xyz": [
+      -4,
+      0,
+      0
+    ],
+    "role": "water inspection",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_CAMP_SHELTER",
+    "site": "SITE_OPEN_TRAIL",
+    "local_xyz": [
+      4,
+      0,
+      0
+    ],
+    "role": "shelter route marker",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_CAMP_FIRE",
+    "site": "SITE_OPEN_CAMP",
+    "local_xyz": [
+      0,
+      0,
+      0
+    ],
+    "role": "hearth",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_CAMP_SUPPLIES",
+    "site": "SITE_OPEN_CAMP",
+    "local_xyz": [
+      -2,
+      0,
+      1
+    ],
+    "role": "pack/cache",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_CLASH_SAFE",
+    "site": "SITE_OPEN_CAMP",
+    "local_xyz": [
+      12,
+      0,
+      -6
+    ],
+    "role": "roofed shelter; interior safe box 4 by 3 by 4 m",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_DEBRIS_A",
+    "site": "SITE_OPEN_CAMP",
+    "local_xyz": [
+      -9,
+      0,
+      -3
+    ],
+    "role": "impact one",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_DEBRIS_B",
+    "site": "SITE_OPEN_CAMP",
+    "local_xyz": [
+      4,
+      0,
+      10
+    ],
+    "role": "impact two",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_DEBRIS_C",
+    "site": "SITE_OPEN_CAMP",
+    "local_xyz": [
+      -4,
+      0,
+      13
+    ],
+    "role": "impact three",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_FINAL_IMPACT",
+    "site": "SITE_OPEN_CAMP",
+    "local_xyz": [
+      -12,
+      0,
+      16
+    ],
+    "role": "visual final impact outside route",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_WAGON",
+    "site": "SITE_OPEN_ROAD",
+    "local_xyz": [
+      -9,
+      0,
+      -8
+    ],
+    "role": "wagon bay",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_BARTLE",
+    "site": "SITE_OPEN_ROAD",
+    "local_xyz": [
+      -8,
+      0,
+      -7
+    ],
+    "role": "Bartle",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_PACK_ANIMAL",
+    "site": "SITE_OPEN_ROAD",
+    "local_xyz": [
+      -12,
+      0,
+      -8
+    ],
+    "role": "safe animal",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_SCAVENGER_A",
+    "site": "SITE_OPEN_ROAD",
+    "local_xyz": [
+      8,
+      0,
+      4
+    ],
+    "role": "first enemy",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_SCAVENGER_B",
+    "site": "SITE_OPEN_ROAD",
+    "local_xyz": [
+      11,
+      0,
+      1
+    ],
+    "role": "second wave",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_SCAVENGER_C",
+    "site": "SITE_OPEN_ROAD",
+    "local_xyz": [
+      10,
+      0,
+      8
+    ],
+    "role": "second wave",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_CARGO_A",
+    "site": "SITE_OPEN_ROAD",
+    "local_xyz": [
+      2,
+      0,
+      0
+    ],
+    "role": "lamps",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_CARGO_B",
+    "site": "SITE_OPEN_ROAD",
+    "local_xyz": [
+      5,
+      0,
+      -2
+    ],
+    "role": "food",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_CARGO_C",
+    "site": "SITE_OPEN_ROAD",
+    "local_xyz": [
+      6,
+      0,
+      3
+    ],
+    "role": "fittings",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_WAGON_BAY_A",
+    "site": "SITE_OPEN_ESCORT",
+    "local_xyz": [
+      -12,
+      0,
+      -8
+    ],
+    "role": "safe road bay A",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_WAGON_BAY_B",
+    "site": "SITE_OPEN_ESCORT",
+    "local_xyz": [
+      95,
+      -24.87,
+      64
+    ],
+    "role": "safe bay B at trading-yard entrance",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_KETTA",
+    "site": "SITE_OPEN_TOWN",
+    "local_xyz": [
+      -3,
+      0,
+      2
+    ],
+    "role": "wheel inspection",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_ELDA",
+    "site": "SITE_OPEN_TOWN",
+    "local_xyz": [
+      4,
+      0,
+      3
+    ],
+    "role": "road report",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_PUBLIC_BENCH",
+    "site": "SITE_OPEN_TOWN",
+    "local_xyz": [
+      7,
+      0,
+      -3
+    ],
+    "role": "public bench",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_DENA",
+    "site": "SITE_OPEN_INN",
+    "local_xyz": [
+      0,
+      0,
+      0
+    ],
+    "role": "innkeeper",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_INN_TABLE",
+    "site": "SITE_OPEN_INN",
+    "local_xyz": [
+      3,
+      0,
+      2
+    ],
+    "role": "supper",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  },
+  {
+    "id": "OPEN_INN_BED",
+    "site": "SITE_OPEN_INN",
+    "local_xyz": [
+      -3,
+      3,
+      2
+    ],
+    "role": "upper room; public stairs required",
+    "transform_verified": false,
+    "rule": "Godot X/Z ground plane, Y up, metres; resolve site root then survey floor height. Rotate a site consistently to the fitted path. Do not bury these objects at the coarse root Y."
+  }
+]

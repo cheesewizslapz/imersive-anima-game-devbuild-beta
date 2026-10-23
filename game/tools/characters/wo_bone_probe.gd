@@ -13,7 +13,10 @@ func _ready() -> void:
 	var res := {"skeleton_path": str(m.get_path_to(sk)), "skeleton_xf": _xf(m.global_transform.affine_inverse() * sk.global_transform), "bones": {}, "clips": {}}
 	for b: String in BONES:
 		var i := sk.find_bone(b)
-		res["bones"][b] = _xf(sk.get_bone_global_rest(i)) if i >= 0 else null
+		if i >= 0:
+			res["bones"][b] = _xf(sk.get_bone_global_rest(i))
+		else:
+			res["bones"][b] = null
 	for ap: Node in m.find_children("*", "AnimationPlayer", true, false):
 		var p := ap as AnimationPlayer
 		res["anim_root"] = str(p.root_node)

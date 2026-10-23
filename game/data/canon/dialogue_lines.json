@@ -1,0 +1,1865 @@
+[
+  {
+    "id": "NPC001_first_meeting",
+    "speaker": "NPC001",
+    "state": "first_meeting",
+    "line": "I can sell you a map. The bit where it becomes an adventure is regrettably outside my warranty.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC001_active_work",
+    "speaker": "NPC001",
+    "state": "active_work",
+    "line": "Take the front crate. The animal first, if the ground gives way.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC001_work_complete",
+    "speaker": "NPC001",
+    "state": "work_complete",
+    "line": "You brought back the cargo I can replace and the company I cannot.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC001_postwar",
+    "speaker": "NPC001",
+    "state": "postwar",
+    "line": "I have a very ordinary delivery. After all that, I thought ordinary sounded magnificent.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC002_first_meeting",
+    "speaker": "NPC002",
+    "state": "first_meeting",
+    "line": "If it stands through the rain, you can tell Ketta it was entirely her plan.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC002_active_work",
+    "speaker": "NPC002",
+    "state": "active_work",
+    "line": "Hold that brace. We can argue about the angle after nobody is underneath it.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC002_work_complete",
+    "speaker": "NPC002",
+    "state": "work_complete",
+    "line": "They are out. That matters more than who gets their name on the wall.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC002_postwar",
+    "speaker": "NPC002",
+    "state": "postwar",
+    "line": "I still want them to answer. I just know who I am not willing to hurt to make them listen.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC003_first_meeting",
+    "speaker": "NPC003",
+    "state": "first_meeting",
+    "line": "Show me where it failed. Then tell me what you think happened.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC003_active_work",
+    "speaker": "NPC003",
+    "state": "active_work",
+    "line": "Bring the piece, not somebody's version of the piece.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC003_work_complete",
+    "speaker": "NPC003",
+    "state": "work_complete",
+    "line": "That will hold. Yes, that was a compliment.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC003_postwar",
+    "speaker": "NPC003",
+    "state": "postwar",
+    "line": "I have space on the maker's plate. Put every name on it.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC004_first_meeting",
+    "speaker": "NPC004",
+    "state": "first_meeting",
+    "line": "There is room for one more. There is usually work attached to it.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC004_active_work",
+    "speaker": "NPC004",
+    "state": "active_work",
+    "line": "Find out what happened before I send another family down that road.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC004_work_complete",
+    "speaker": "NPC004",
+    "state": "work_complete",
+    "line": "Iven's contract ends here. The workers will be paid before his claim is heard.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC004_postwar",
+    "speaker": "NPC004",
+    "state": "postwar",
+    "line": "Our town has a voice. That does not mean I intend to stop listening.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC005_first_meeting",
+    "speaker": "NPC005",
+    "state": "first_meeting",
+    "line": "If you came for wisdom, help me find the kettle first.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC005_active_work",
+    "speaker": "NPC005",
+    "state": "active_work",
+    "line": "Those marks will outlast us if we get a cover over them before the rain.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC005_work_complete",
+    "speaker": "NPC005",
+    "state": "work_complete",
+    "line": "Good. Now the next fool can read what the last fool learned.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC005_postwar",
+    "speaker": "NPC005",
+    "state": "postwar",
+    "line": "The road is safer. I may have to invent a better reason not to travel.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC006_first_meeting",
+    "speaker": "NPC006",
+    "state": "first_meeting",
+    "line": "An accident. Dangerous work has accidents.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC006_active_work",
+    "speaker": "NPC006",
+    "state": "active_work",
+    "line": "You will find nothing useful below. The sensible people already left.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC006_work_complete",
+    "speaker": "NPC006",
+    "state": "work_complete",
+    "line": "You do not understand what that site was worth.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC006_postwar",
+    "speaker": "NPC006",
+    "state": "postwar",
+    "line": "Awaiting a local hearing, he can provide a record through a clerk; he is not a secret final-boss servant.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC007_first_meeting",
+    "speaker": "NPC007",
+    "state": "first_meeting",
+    "line": "Count us before you ask for the story.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC007_active_work",
+    "speaker": "NPC007",
+    "state": "active_work",
+    "line": "The stones on the left are load-bearing. Follow my marks, not the draught.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC007_work_complete",
+    "speaker": "NPC007",
+    "state": "work_complete",
+    "line": "I thought about that lamp every night. Do not make a speech. Just let me see it.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC007_postwar",
+    "speaker": "NPC007",
+    "state": "postwar",
+    "line": "Some days I work below. Some days I do not. Both are my decision.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC008_first_meeting",
+    "speaker": "NPC008",
+    "state": "first_meeting",
+    "line": "A seal is easy to stamp. A wagon still needs wheels.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC008_active_work",
+    "speaker": "NPC008",
+    "state": "active_work",
+    "line": "Take the copies below. Return with readings, not a legend improved by telling.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC008_work_complete",
+    "speaker": "NPC008",
+    "state": "work_complete",
+    "line": "The crew is on the road. You may check their names.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC008_postwar",
+    "speaker": "NPC008",
+    "state": "postwar",
+    "line": "This time the ledger ends with arrivals.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC009_first_meeting",
+    "speaker": "NPC009",
+    "state": "first_meeting",
+    "line": "If it is weather, I need a repair estimate. If it is not, I need a better report.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC009_active_work",
+    "speaker": "NPC009",
+    "state": "active_work",
+    "line": "Bring accounts we can compare. No paid favors before testimony.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC009_work_complete",
+    "speaker": "NPC009",
+    "state": "work_complete",
+    "line": "That is an answer I can put a crew behind.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC009_postwar",
+    "speaker": "NPC009",
+    "state": "postwar",
+    "line": "The market is open. I am learning to consider that an achievement, not a natural law.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC010_first_meeting",
+    "speaker": "NPC010",
+    "state": "first_meeting",
+    "line": "Water climbs. I know that. Water does not usually cook the rope while it climbs.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC010_active_work",
+    "speaker": "NPC010",
+    "state": "active_work",
+    "line": "Look here. This is where it normally reaches. This is where it came through.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC010_work_complete",
+    "speaker": "NPC010",
+    "state": "work_complete",
+    "line": "So there is a reason. Good. Now perhaps someone will help me move the boat.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC010_postwar",
+    "speaker": "NPC010",
+    "state": "postwar",
+    "line": "The fish are different. The landing is sound. We work with both facts.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC011_first_meeting",
+    "speaker": "NPC011",
+    "state": "first_meeting",
+    "line": "I know what the leaf should look like. I do not know who did this to it.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC011_active_work",
+    "speaker": "NPC011",
+    "state": "active_work",
+    "line": "Walk the edge. The curve matters more than the worst-looking plant.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC011_work_complete",
+    "speaker": "NPC011",
+    "state": "work_complete",
+    "line": "Keep both samples. Otherwise someone will say the whole field was sick.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC011_postwar",
+    "speaker": "NPC011",
+    "state": "postwar",
+    "line": "No, I cannot turn it back. I can tell you what grows well here now.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC012_first_meeting",
+    "speaker": "NPC012",
+    "state": "first_meeting",
+    "line": "I have three versions, two witnesses and one man who was asleep. Start with the witnesses.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC012_active_work",
+    "speaker": "NPC012",
+    "state": "active_work",
+    "line": "Birds fell near the back wall. The flash beyond the ridge is someone else's account.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC012_work_complete",
+    "speaker": "NPC012",
+    "state": "work_complete",
+    "line": "Write it that way. I will not have a tale become evidence just because I served it loudly.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC012_postwar",
+    "speaker": "NPC012",
+    "state": "postwar",
+    "line": "The ordinary gossip has returned. I had almost forgotten how exhausting it is.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC013_first_meeting",
+    "speaker": "NPC013",
+    "state": "first_meeting",
+    "line": "Past that ridge I saw nothing. Before it, I saw enough.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC013_active_work",
+    "speaker": "NPC013",
+    "state": "active_work",
+    "line": "Same basin. Compare the time on the watch board with Hal's tide mark.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC013_work_complete",
+    "speaker": "NPC013",
+    "state": "work_complete",
+    "line": "Take the map. Leave my uncertainty on it.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC013_postwar",
+    "speaker": "NPC013",
+    "state": "postwar",
+    "line": "The new markers are useful. The blank places still deserve respect.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC014_first_meeting",
+    "speaker": "NPC014",
+    "state": "first_meeting",
+    "line": "You have the downstream accounts? Finally. Come and put them beside mine.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC014_active_work",
+    "speaker": "NPC014",
+    "state": "active_work",
+    "line": "That ledge is unstable. Help me mark a route before the crew brings tools through it.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC014_work_complete",
+    "speaker": "NPC014",
+    "state": "work_complete",
+    "line": "We fixed something. We have not explained everything. I can live with that for one evening.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC014_postwar",
+    "speaker": "NPC014",
+    "state": "postwar",
+    "line": "I added an address. Someone lives there. It was the most useful correction on the whole map.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC015_first_meeting",
+    "speaker": "NPC015",
+    "state": "first_meeting",
+    "line": "The lake is the roof. People always look surprised by that.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC015_active_work",
+    "speaker": "NPC015",
+    "state": "active_work",
+    "line": "We have refuge space. First make the service passage safe, then we can discuss the view.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC015_work_complete",
+    "speaker": "NPC015",
+    "state": "work_complete",
+    "line": "The district has water where it belongs and air where we asked for it. Stay for a meal.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC015_postwar",
+    "speaker": "NPC015",
+    "state": "postwar",
+    "line": "We kept the table. We also kept arguing over whose turn it is to wash it.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC016_first_meeting",
+    "speaker": "NPC016",
+    "state": "first_meeting",
+    "line": "A recording can remember a voice and still forget a person.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC016_active_work",
+    "speaker": "NPC016",
+    "state": "active_work",
+    "line": "Bring both versions. I want the missing words, not a winner.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC016_work_complete",
+    "speaker": "NPC016",
+    "state": "work_complete",
+    "line": "We can hear the seam. Leave it. That is where the second voice joined.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC016_postwar",
+    "speaker": "NPC016",
+    "state": "postwar",
+    "line": "The new verse is about a repair crew. Nobody believes it will become traditional. Give it time.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC017_first_meeting",
+    "speaker": "NPC017",
+    "state": "first_meeting",
+    "line": "Show me where the flow stops. Then show me who lives beyond it.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC017_active_work",
+    "speaker": "NPC017",
+    "state": "active_work",
+    "line": "Open the bypass first. We repair the fault, not the person it changed.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC017_work_complete",
+    "speaker": "NPC017",
+    "state": "work_complete",
+    "line": "I will sponsor access. I will also sign the account of why.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC017_postwar",
+    "speaker": "NPC017",
+    "state": "postwar",
+    "line": "The channels run. Their care is still our work tomorrow.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC018_first_meeting",
+    "speaker": "NPC018",
+    "state": "first_meeting",
+    "line": "It is not an on switch. It is a record of everyone who found out why not.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC018_active_work",
+    "speaker": "NPC018",
+    "state": "active_work",
+    "line": "Keep the regulator steady. If she answers, let her finish.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC018_work_complete",
+    "speaker": "NPC018",
+    "state": "work_complete",
+    "line": "She knows the date now. Give her a moment before asking what we need.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC018_postwar",
+    "speaker": "NPC018",
+    "state": "postwar",
+    "line": "There are maintenance shifts on the board. Victory is not permission to abandon her again.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC019_first_meeting",
+    "speaker": "NPC019",
+    "state": "first_meeting",
+    "line": "Evacuation route seven. Report remaining persons.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC019_active_work",
+    "speaker": "NPC019",
+    "state": "active_work",
+    "line": "I can hold this connection. I cannot hold every connection. Choose the crew that must cross.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC019_work_complete",
+    "speaker": "NPC019",
+    "state": "work_complete",
+    "line": "The last wagon has passed. I am withdrawing my children.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC019_postwar",
+    "speaker": "NPC019",
+    "state": "postwar",
+    "line": "No active retreat. No missing crew on this channel. I would like to hear the market.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC020_first_meeting",
+    "speaker": "NPC020",
+    "state": "first_meeting",
+    "line": "How long must a people ask permission to stand in their own street?",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC020_active_work",
+    "speaker": "NPC020",
+    "state": "active_work",
+    "line": "They listen when the roads stop. Help me decide what must stop next.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC020_work_complete",
+    "speaker": "NPC020",
+    "state": "work_complete",
+    "line": "You gave them a hearing. Do not mistake that for a country.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC020_postwar",
+    "speaker": "NPC020",
+    "state": "postwar",
+    "line": "His movement remains a political actor; the victory does not crown him or erase legitimate grievances.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC021_first_meeting",
+    "speaker": "NPC021",
+    "state": "first_meeting",
+    "line": "Move aside. This business is above your station.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC021_active_work",
+    "speaker": "NPC021",
+    "state": "active_work",
+    "line": "That instrument leaves with us. I will not repeat the order.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC021_work_complete",
+    "speaker": "NPC021",
+    "state": "work_complete",
+    "line": "Your papers do not make you my equal.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC021_postwar",
+    "speaker": "NPC021",
+    "state": "postwar",
+    "line": "Disarmed and held for an accountable hearing; his soldiers may surrender without a compulsory execution.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC022_first_meeting",
+    "speaker": "NPC022",
+    "state": "first_meeting",
+    "line": "A record does not become harmless because it is old. This one is not old enough.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC022_active_work",
+    "speaker": "NPC022",
+    "state": "active_work",
+    "line": "I can release the copies. I need the people named in them to have a place at the hearing.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC022_work_complete",
+    "speaker": "NPC022",
+    "state": "work_complete",
+    "line": "They cannot call it a private archive dispute anymore.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC022_postwar",
+    "speaker": "NPC022",
+    "state": "postwar",
+    "line": "I found a room with a window. The door has my own name on it.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC023_first_meeting",
+    "speaker": "NPC023",
+    "state": "first_meeting",
+    "line": "The instrument is too dangerous to entrust to divided hands.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC023_active_work",
+    "speaker": "NPC023",
+    "state": "active_work",
+    "line": "You ask for public custody. Who answers when it fails?",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC023_work_complete",
+    "speaker": "NPC023",
+    "state": "work_complete",
+    "line": "A joint inspection is not a surrender of my claim.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC023_postwar",
+    "speaker": "NPC023",
+    "state": "postwar",
+    "line": "His unilateral claim fails; continuing legal disagreement is not another hidden war-ending switch.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC024_first_meeting",
+    "speaker": "NPC024",
+    "state": "first_meeting",
+    "line": "We know whose blood we carry. We also know whose roofs he has broken.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC024_active_work",
+    "speaker": "NPC024",
+    "state": "active_work",
+    "line": "This route reaches the shelter without crossing the hunting ledge. Mark it before the weather turns.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC024_work_complete",
+    "speaker": "NPC024",
+    "state": "work_complete",
+    "line": "For a moment it stopped fighting us. That was a person looking through.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC024_postwar",
+    "speaker": "NPC024",
+    "state": "postwar",
+    "line": "We kept the names. Now we can choose what to build beneath them.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC025_first_meeting",
+    "speaker": "NPC025",
+    "state": "first_meeting",
+    "line": "You see a threat. I see the wound that made our people. Both things can be true.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC025_active_work",
+    "speaker": "NPC025",
+    "state": "active_work",
+    "line": "Show me how you preserve him. Do not ask us to trust the word mercy.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC025_work_complete",
+    "speaker": "NPC025",
+    "state": "work_complete",
+    "line": "I saw the test. I will not call those families faithless for wanting it to end.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC025_postwar",
+    "speaker": "NPC025",
+    "state": "postwar",
+    "line": "We do not cease to be ourselves because he is whole.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC026_first_meeting",
+    "speaker": "NPC026",
+    "state": "first_meeting",
+    "line": "Strong enough to fight is not the same as ready to bring everyone home.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC026_active_work",
+    "speaker": "NPC026",
+    "state": "active_work",
+    "line": "Take the outer trail. The children are already moving; keep the stores behind them.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC026_work_complete",
+    "speaker": "NPC026",
+    "state": "work_complete",
+    "line": "We have somewhere to sleep tonight. We can speak of the dead tomorrow.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC026_postwar",
+    "speaker": "NPC026",
+    "state": "postwar",
+    "line": "There is a new roof. Argue quietly until the youngest wake up.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC027_first_meeting",
+    "speaker": "NPC027",
+    "state": "first_meeting",
+    "line": "You ask us to wait under its shadow again. Give me a reason worth the waiting.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC027_active_work",
+    "speaker": "NPC027",
+    "state": "active_work",
+    "line": "Bring a route my fighters can hold and a plan that survives the first blow.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC027_work_complete",
+    "speaker": "NPC027",
+    "state": "work_complete",
+    "line": "Your test worked. Do not waste the time it bought.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC027_postwar",
+    "speaker": "NPC027",
+    "state": "postwar",
+    "line": "His fighters can become a lawful watch; conquest is not declared every orc's destiny.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC028_first_meeting",
+    "speaker": "NPC028",
+    "state": "first_meeting",
+    "line": "I know a passage. That is not the same as owning it.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC028_active_work",
+    "speaker": "NPC028",
+    "state": "active_work",
+    "line": "Keep them looking at the loading floor. I can carry my own tools.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC028_work_complete",
+    "speaker": "NPC028",
+    "state": "work_complete",
+    "line": "A window. I did not mean that as a grand demand.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC028_postwar",
+    "speaker": "NPC028",
+    "state": "postwar",
+    "line": "The light is on my side of the wall now.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC029_first_meeting",
+    "speaker": "NPC029",
+    "state": "first_meeting",
+    "line": "I left a captain. I did not intend to leave everyone else.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC029_active_work",
+    "speaker": "NPC029",
+    "state": "active_work",
+    "line": "Will you check the address? I want to know where the answer should go.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC029_work_complete",
+    "speaker": "NPC029",
+    "state": "work_complete",
+    "line": "They read it. I can decide the next letter for myself.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC029_postwar",
+    "speaker": "NPC029",
+    "state": "postwar",
+    "line": "My sister has invited me to supper. No uniform required.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC030_first_meeting",
+    "speaker": "NPC030",
+    "state": "first_meeting",
+    "line": "That fitting was made for a cart, not a monument.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC030_active_work",
+    "speaker": "NPC030",
+    "state": "active_work",
+    "line": "Test it under a load before you call it bad work.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC030_work_complete",
+    "speaker": "NPC030",
+    "state": "work_complete",
+    "line": "Two names on one plate. We will survive the shock.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC030_postwar",
+    "speaker": "NPC030",
+    "state": "postwar",
+    "line": "The next argument will be about price. It usually is.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC031_first_meeting",
+    "speaker": "NPC031",
+    "state": "first_meeting",
+    "line": "One measurement is odd. Three measurements mean the world is being unreasonable.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC031_active_work",
+    "speaker": "NPC031",
+    "state": "active_work",
+    "line": "Check the bell, the bank and the old post. Tell me which one moved.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC031_work_complete",
+    "speaker": "NPC031",
+    "state": "work_complete",
+    "line": "The world is acquitted. Provisionally.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC031_postwar",
+    "speaker": "NPC031",
+    "state": "postwar",
+    "line": "Someone followed the route without asking me a question. A professional triumph.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC032_first_meeting",
+    "speaker": "NPC032",
+    "state": "first_meeting",
+    "line": "A promise weighs nothing until it is in the store.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC032_active_work",
+    "speaker": "NPC032",
+    "state": "active_work",
+    "line": "Check the marked reserve. If the seal is broken, tell me who signed it out.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC032_work_complete",
+    "speaker": "NPC032",
+    "state": "work_complete",
+    "line": "Those sacks stay here. The chief's mark says so.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC032_postwar",
+    "speaker": "NPC032",
+    "state": "postwar",
+    "line": "I have written tomorrow's breakfast in the same ledger as the battle.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC033_first_meeting",
+    "speaker": "NPC033",
+    "state": "first_meeting",
+    "line": "The city was here before the roots. Some of its residents are still annoyed by the plumbing.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC033_active_work",
+    "speaker": "NPC033",
+    "state": "active_work",
+    "line": "Bring the household accounts. This was a room before it was a display.",
+    "interruptible": false,
+    "repeat_after_seconds": 180,
+    "priority": "story"
+  },
+  {
+    "id": "NPC033_work_complete",
+    "speaker": "NPC033",
+    "state": "work_complete",
+    "line": "We have added the earlier names. People still need somewhere to sit.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC033_postwar",
+    "speaker": "NPC033",
+    "state": "postwar",
+    "line": "The new accounts include disagreement. That is a reason to keep them.",
+    "interruptible": true,
+    "repeat_after_seconds": 180,
+    "priority": "ambient"
+  },
+  {
+    "id": "NPC101_greeting",
+    "speaker": "NPC101",
+    "state": "first_meeting",
+    "line": "Eat first if you need to. I keep a second column for that.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC101_trade",
+    "speaker": "NPC101",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC103_greeting",
+    "speaker": "NPC103",
+    "state": "first_meeting",
+    "line": "Safe water is marked on the back. It is worth more than the packaging.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC103_trade",
+    "speaker": "NPC103",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC105_greeting",
+    "speaker": "NPC105",
+    "state": "first_meeting",
+    "line": "Tell me which home it came from before you tell me what it is worth.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC105_trade",
+    "speaker": "NPC105",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC106_greeting",
+    "speaker": "NPC106",
+    "state": "first_meeting",
+    "line": "Try the balance on the practice target. An expensive mistake is still a mistake.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC106_trade",
+    "speaker": "NPC106",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC107_greeting",
+    "speaker": "NPC107",
+    "state": "first_meeting",
+    "line": "That first cut is mine. The ones for sale are considerably better.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC107_trade",
+    "speaker": "NPC107",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC108_greeting",
+    "speaker": "NPC108",
+    "state": "first_meeting",
+    "line": "One claim, one component, one receipt. I like a count that agrees with itself.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC108_trade",
+    "speaker": "NPC108",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC109_greeting",
+    "speaker": "NPC109",
+    "state": "first_meeting",
+    "line": "Wet gifts on the left. Dry gifts on the right. We learned that arrangement the costly way.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC109_trade",
+    "speaker": "NPC109",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC110_greeting",
+    "speaker": "NPC110",
+    "state": "first_meeting",
+    "line": "The crate matters almost as much as what you put in it down here.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC110_trade",
+    "speaker": "NPC110",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC111_greeting",
+    "speaker": "NPC111",
+    "state": "first_meeting",
+    "line": "Marked timber and fallen growth. Leave the branches holding up a home.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC111_trade",
+    "speaker": "NPC111",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC112_greeting",
+    "speaker": "NPC112",
+    "state": "first_meeting",
+    "line": "Ask me what the mark does. Then ask me what it cannot do.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC112_trade",
+    "speaker": "NPC112",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC113_greeting",
+    "speaker": "NPC113",
+    "state": "first_meeting",
+    "line": "Our prices are public. Our gratitude is not for sale.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC113_trade",
+    "speaker": "NPC113",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC114_greeting",
+    "speaker": "NPC114",
+    "state": "first_meeting",
+    "line": "A failed test with a careful label can save the next crew.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC114_trade",
+    "speaker": "NPC114",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC115_greeting",
+    "speaker": "NPC115",
+    "state": "first_meeting",
+    "line": "Small hands made that first fitting. We kept their names on it.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC115_trade",
+    "speaker": "NPC115",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC116_greeting",
+    "speaker": "NPC116",
+    "state": "first_meeting",
+    "line": "Lift the sample. Feel the joint. You may admire the ornament afterward.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC116_trade",
+    "speaker": "NPC116",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC117_greeting",
+    "speaker": "NPC117",
+    "state": "first_meeting",
+    "line": "Some work is for wearing. Some is for remembering. I ask before I begin.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC117_trade",
+    "speaker": "NPC117",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC118_greeting",
+    "speaker": "NPC118",
+    "state": "first_meeting",
+    "line": "Which way are you coming back? That decides what goes in the pack.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC118_trade",
+    "speaker": "NPC118",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC120_greeting",
+    "speaker": "NPC120",
+    "state": "first_meeting",
+    "line": "This hammer used to follow a warband. I prefer the sound of roofs being finished.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC120_trade",
+    "speaker": "NPC120",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC121_greeting",
+    "speaker": "NPC121",
+    "state": "first_meeting",
+    "line": "The price is the price. You need not tell me which house you favor.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC121_trade",
+    "speaker": "NPC121",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC122_greeting",
+    "speaker": "NPC122",
+    "state": "first_meeting",
+    "line": "Speed is the easy lesson. Show me a landing you can walk away from.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC122_trade",
+    "speaker": "NPC122",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC123_greeting",
+    "speaker": "NPC123",
+    "state": "first_meeting",
+    "line": "I have the departure list. I am waiting for the arrival list.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC123_trade",
+    "speaker": "NPC123",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC124_greeting",
+    "speaker": "NPC124",
+    "state": "first_meeting",
+    "line": "Tell me what your crew eats at home. We can start there.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC124_trade",
+    "speaker": "NPC124",
+    "state": "shop_open",
+    "line": "The price is marked. You can inspect the work before you decide.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC151_preview",
+    "speaker": "NPC151",
+    "state": "class_switch_preview",
+    "line": "You keep your level. Your old class techniques stop here, every tree point returns, and the Warrior tree becomes yours. Look at the fee before we begin.",
+    "interruptible": false,
+    "repeat_after_seconds": 0,
+    "priority": "service"
+  },
+  {
+    "id": "NPC151_practice",
+    "speaker": "NPC151",
+    "state": "practice",
+    "line": "Taught caravan guards to hold a retreat rather than chase a boast. Try it on the target, then we can talk about what felt wrong.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC152_preview",
+    "speaker": "NPC152",
+    "state": "class_switch_preview",
+    "line": "You keep your level. Your old class techniques stop here, every tree point returns, and the Ninja tree becomes yours. Look at the fee before we begin.",
+    "interruptible": false,
+    "repeat_after_seconds": 0,
+    "priority": "service"
+  },
+  {
+    "id": "NPC152_practice",
+    "speaker": "NPC152",
+    "state": "practice",
+    "line": "Former courier whose careful preparations matter more than her dramatic reputation. Try it on the target, then we can talk about what felt wrong.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC153_preview",
+    "speaker": "NPC153",
+    "state": "class_switch_preview",
+    "line": "You keep your level. Your old class techniques stop here, every tree point returns, and the Anima Weaver tree becomes yours. Look at the fee before we begin.",
+    "interruptible": false,
+    "repeat_after_seconds": 0,
+    "priority": "service"
+  },
+  {
+    "id": "NPC153_practice",
+    "speaker": "NPC153",
+    "state": "practice",
+    "line": "A field shaper who keeps failed circuit samples to teach bounded power. Try it on the target, then we can talk about what felt wrong.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC154_preview",
+    "speaker": "NPC154",
+    "state": "class_switch_preview",
+    "line": "You keep your level. Your old class techniques stop here, every tree point returns, and the Ranger tree becomes yours. Look at the fee before we begin.",
+    "interruptible": false,
+    "repeat_after_seconds": 0,
+    "priority": "service"
+  },
+  {
+    "id": "NPC154_practice",
+    "speaker": "NPC154",
+    "state": "practice",
+    "line": "Knows local animal ranges and refuses hunts that put another settlement at risk. Try it on the target, then we can talk about what felt wrong.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC155_preview",
+    "speaker": "NPC155",
+    "state": "class_switch_preview",
+    "line": "You keep your level. Your old class techniques stop here, every tree point returns, and the Warden tree becomes yours. Look at the fee before we begin.",
+    "interruptible": false,
+    "repeat_after_seconds": 0,
+    "priority": "service"
+  },
+  {
+    "id": "NPC155_practice",
+    "speaker": "NPC155",
+    "state": "practice",
+    "line": "Learned protection while managing a public shelter, not from a divine mandate. Try it on the target, then we can talk about what felt wrong.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC156_preview",
+    "speaker": "NPC156",
+    "state": "class_switch_preview",
+    "line": "You keep your level. Your old class techniques stop here, every tree point returns, and the Wildcaller tree becomes yours. Look at the fee before we begin.",
+    "interruptible": false,
+    "repeat_after_seconds": 0,
+    "priority": "service"
+  },
+  {
+    "id": "NPC156_practice",
+    "speaker": "NPC156",
+    "state": "practice",
+    "line": "Works with changed ecosystems without offering impossible cures. Try it on the target, then we can talk about what felt wrong.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC157_preview",
+    "speaker": "NPC157",
+    "state": "class_switch_preview",
+    "line": "You keep your level. Your old class techniques stop here, every tree point returns, and the Artificer tree becomes yours. Look at the fee before we begin.",
+    "interruptible": false,
+    "repeat_after_seconds": 0,
+    "priority": "service"
+  },
+  {
+    "id": "NPC157_practice",
+    "speaker": "NPC157",
+    "state": "practice",
+    "line": "A gnome device builder who judges success by a safe crew coming home. Try it on the target, then we can talk about what felt wrong.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "service"
+  },
+  {
+    "id": "NPC201_greeting",
+    "speaker": "NPC201",
+    "state": "first_meeting",
+    "line": "I remember the battle. That does not mean I understood every part of it.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "NPC202_greeting",
+    "speaker": "NPC202",
+    "state": "first_meeting",
+    "line": "Ask what we saw. Then read what the workers wrote while we were elsewhere.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "NPC203_greeting",
+    "speaker": "NPC203",
+    "state": "first_meeting",
+    "line": "You do not have to tell it all tonight. Your place is still here.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "NPC204_greeting",
+    "speaker": "NPC204",
+    "state": "first_meeting",
+    "line": "I would like to go back. That is not the same as saying it was all right.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "NPC205_greeting",
+    "speaker": "NPC205",
+    "state": "first_meeting",
+    "line": "I know how to build a sound wall. I would prefer the sky above it.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "NPC206_greeting",
+    "speaker": "NPC206",
+    "state": "first_meeting",
+    "line": "I am not asking them to come back. I am asking where an answer should go.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "NPC207_greeting",
+    "speaker": "NPC207",
+    "state": "first_meeting",
+    "line": "It is a broken axe. I was hoping someone would notice that before the rest of me.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "NPC208_greeting",
+    "speaker": "NPC208",
+    "state": "first_meeting",
+    "line": "The little marks take longest. A name should not look hurried.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "NPC209_greeting",
+    "speaker": "NPC209",
+    "state": "first_meeting",
+    "line": "I remembered the tree beside the door. I am ashamed that it was easier than remembering who opened it.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "NPC210_greeting",
+    "speaker": "NPC210",
+    "state": "first_meeting",
+    "line": "I have one parcel, one promise and several opinions about the road.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "NPC211_greeting",
+    "speaker": "NPC211",
+    "state": "first_meeting",
+    "line": "I do not want their song erased. I want you to hear where ours belongs.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "NPC212_greeting",
+    "speaker": "NPC212",
+    "state": "first_meeting",
+    "line": "I will take the left approach. If it changes, tell me before you turn it into a heroic surprise.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "NPC213_greeting",
+    "speaker": "NPC213",
+    "state": "first_meeting",
+    "line": "I know where they expect you to stand. I am more interested in where the danger is.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "NPC214_greeting",
+    "speaker": "NPC214",
+    "state": "first_meeting",
+    "line": "We can stop the next injury. We need not call that a small thing.",
+    "interruptible": true,
+    "repeat_after_seconds": 300,
+    "priority": "personal"
+  },
+  {
+    "id": "LILT_INTRO",
+    "speaker": "NPC321",
+    "state": "first_meeting",
+    "line": "I have been assigned a field partner. I am told that is you. You may point out interesting things; I reserve the right to agree.",
+    "interruptible": true,
+    "repeat_after_seconds": 600,
+    "priority": "companion"
+  },
+  {
+    "id": "LILT_RETURN",
+    "speaker": "NPC321",
+    "state": "revisit_improved_place",
+    "line": "The light is still on. I like a result that remains true when we leave.",
+    "interruptible": true,
+    "repeat_after_seconds": 600,
+    "priority": "companion"
+  },
+  {
+    "id": "LANTERN_MARK",
+    "speaker": "ITEM_FIELD_LANTERN",
+    "state": "inspected_return_mark",
+    "line": "That mark says return. I recommend the author.",
+    "interruptible": true,
+    "repeat_after_seconds": 600,
+    "priority": "living item"
+  },
+  {
+    "id": "DENA_INTRO",
+    "speaker": "NPC323",
+    "state": "first_meeting",
+    "line": "Until last week that cupboard could only open inward. I would like it to return to its old traditions.",
+    "interruptible": true,
+    "repeat_after_seconds": 600,
+    "priority": "personal"
+  },
+  {
+    "id": "NALO_INTRO",
+    "speaker": "NPC322",
+    "state": "first_meeting",
+    "line": "First lesson: let them decide how close you stand. We have time to get it right.",
+    "interruptible": true,
+    "repeat_after_seconds": 600,
+    "priority": "personal"
+  }
+]

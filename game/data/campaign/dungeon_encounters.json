@@ -1,0 +1,1152 @@
+{
+ "id": "dungeon_encounters",
+ "revision": "build-1-40 D4 2026-10-19 (provisional)",
+ "provisional": true,
+ "note": "Per-room encounters for the canon dungeons below level 40, written by tools/canon_dungeon_to_runner.py. Canon-typed values are marked basis \"canon\"; everything else is a provisional default to tune in playtest.",
+ "canon_sources_sha256": {
+  "dungeons.json": "3518f9d78a26d122ac90a8da23dc7fe95891329b4f4ed444d0ac81c1503254dd",
+  "dungeon_rooms.json": "7ee7f10ac9d5277dfc81dabce33ad224be51ef2d7defd766e62d399264d5dd78",
+  "dungeon_room_connections.json": "73310fd8896734973d04ab3ab6b4d8defa0b3c512c0a70fd62ee485f17440924",
+  "creatures.json": "1b3c6a23192e74ae6b76ae2c76df18d1ebb70d1300631247d1bd05281f3be0ba",
+  "creature_attacks.json": "3f3e1d6b21174ac6a3159acd57017afb0a06461ad55c606b922383aba837d1f4",
+  "special_encounter_actors.json": "9c8b16afb1184f1c151e98065623e8a479b568be60bfad0070b69d089674675b",
+  "loot_tables.json": "a1f7d867ed1a946b4e73be8f2125d3947f362f7eefc8f7378e98730770393eb0",
+  "terrain_fit.json": "3412452c513c79ca75a4fed7891febc9a782643585ed70c4ce8e20ff748d973b"
+ },
+ "formulas": {
+  "hp": "100 + 24*(L-1) times the health multiplier",
+  "attack": "(12 + 4*(L-1)) * attack multiplier * move coefficient",
+  "group_scaling": "runtime: health x(1 + 0.65*(players-1)); damage x(1 + 0.08*(players-1)) capped at x2 (ch01 line 89)",
+  "ordinary_level": "PROVISIONAL: midpoint of the dungeon band, rounded down (world_level_policy: explicit level inside the band)",
+  "boss_level": "PROVISIONAL: creature catalog level clamped to [ordinary level, band top]; band top when the boss has no catalog level"
+ },
+ "boss_multiplier_ambiguity": {
+  "status": "OPEN (report to OPEN-QUESTIONS); PROVISIONAL choice applied",
+  "conflict": "dungeons.json boss_health_multiplier 12 / boss_damage_multiplier 1.4 (D01, D02) versus creatures.json health_multiplier 8 / attack_multiplier 1.2 for the same bosses CR003 and CR004: 50% more boss HP.",
+  "applied": "creature catalog values where the boss has a boss-class catalog row (multiplier above 2): D01 CR003, D02 CR004. D13 uses the dungeon values (10 / 1.3): CR001's catalog row (2 / 1.2) is the ordinary family and the D13 boss is a larger variant. D03 uses the dungeon values (12 / 1.4): the lieutenant has no catalog row."
+ },
+ "canon_creature_ids": [
+  "CR001",
+  "CR002",
+  "CR003",
+  "CR004",
+  "CR005",
+  "CR006",
+  "CR007",
+  "CR008",
+  "CR009",
+  "CR010",
+  "CR011",
+  "CR012",
+  "CR013",
+  "CR014",
+  "CR015",
+  "CR016",
+  "CR017",
+  "CR018",
+  "CR019",
+  "CR020",
+  "CR021",
+  "CR022",
+  "CR023",
+  "CR024",
+  "CR025"
+ ],
+ "canon_special_actor_ids": [
+  "ENEMY_FAILED_ASSEMBLY",
+  "ENEMY_SMUGGLER_LIEUTENANT"
+ ],
+ "provisional_actors": {
+  "PROV_CARGO_THIEF": {
+   "name": "Cargo thief",
+   "body": "humanoid",
+   "canon_text": "Specific cargo thieves (D01; ch18 Sorting Yard: two thieves)",
+   "level_rule": "ordinary level of the dungeon",
+   "hp_multiplier": 1.0,
+   "attack_multiplier": 1.0,
+   "moves": "shared canon move template (creature_attacks MOVE1-3)",
+   "humanoid_id": "HUM_CARGO_THIEF",
+   "stats": "res://data/campaign/humanoid_enemies.json enemies.HUM_CARGO_THIEF"
+  },
+  "PROV_HOSTILE_SCAVENGER": {
+   "name": "Hostile scavenger",
+   "body": "animal",
+   "canon_text": "Hostile scavengers (D02 minor threats; species not named)",
+   "level_rule": "ordinary level of the dungeon",
+   "hp_multiplier": 1.0,
+   "attack_multiplier": 1.0,
+   "moves": "shared canon move template (creature_attacks MOVE1-3)",
+   "humanoid_id": "HUM_HOSTILE_SCAVENGER",
+   "stats": "res://data/campaign/humanoid_enemies.json enemies.HUM_HOSTILE_SCAVENGER"
+  },
+  "PROV_SMUGGLING_WATCH": {
+   "name": "Smuggling watch",
+   "body": "humanoid",
+   "canon_text": "Smuggling watch and lieutenant (D03); lookout in Store Shell; Loading Signal calls two ordinary reinforcements",
+   "level_rule": "ordinary level of the dungeon",
+   "hp_multiplier": 1.0,
+   "attack_multiplier": 1.0,
+   "moves": "shared canon move template (creature_attacks MOVE1-3)",
+   "humanoid_id": "HUM_SMUGGLING_WATCH",
+   "stats": "res://data/campaign/humanoid_enemies.json enemies.HUM_SMUGGLING_WATCH"
+  }
+ },
+ "dungeons": {
+  "D13": {
+   "name": "Rootshelter Grotto",
+   "levels": [
+    8,
+    15
+   ],
+   "ordinary_level": 11,
+   "boss_room": "D13_ROOM04",
+   "runner_file": "res://data/dungeons/canon/D13.json",
+   "rooms": {
+    "D13_ROOM01": {
+     "name": "Garden-edge descent",
+     "optional": false,
+     "encounters": [],
+     "boss": null
+    },
+    "D13_ROOM02": {
+     "name": "Runoff gallery",
+     "optional": false,
+     "encounters": [
+      {
+       "creature": "CR001",
+       "name": "Ruvashi",
+       "count": 4,
+       "packs": 2,
+       "pack_size": 2,
+       "level": 11,
+       "hp": 680,
+       "optional": false,
+       "basis": "canon typed encounter",
+       "provisional": false,
+       "timeline": {
+        "moves": [
+         {
+          "id": "CR001_MOVE1",
+          "name": "Testing Strike",
+          "tell_s": 0.7,
+          "active_s": 0.25,
+          "recover_s": 0.9,
+          "reach_m": 4,
+          "coefficient": 0.8,
+          "damage": 50,
+          "warning": "Raised tail and a short bark before defending its nest.",
+          "counter": "Step outside the nest radius; a local hunt uses a different dangerous pack."
+         },
+         {
+          "id": "CR001_MOVE2",
+          "name": "Territorial Sweep",
+          "tell_s": 1.2,
+          "active_s": 0.6,
+          "recover_s": 1.6,
+          "reach_m": 14,
+          "coefficient": 1.6,
+          "damage": 100,
+          "warning": "Raised tail and a short bark before defending its nest.",
+          "counter": "Step outside the nest radius; a local hunt uses a different dangerous pack."
+         },
+         {
+          "id": "CR001_MOVE3",
+          "name": "Committed Territorial Sweep",
+          "tell_s": 1.8,
+          "active_s": 0.9,
+          "recover_s": 2.4,
+          "reach_m": 18,
+          "coefficient": 2.2,
+          "damage": 137,
+          "warning": "Raised tail and a short bark before defending its nest.",
+          "counter": "Step outside the nest radius; a local hunt uses a different dangerous pack."
+         }
+        ],
+        "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap."
+       }
+      }
+     ],
+     "boss": null
+    },
+    "D13_ROOM03": {
+     "name": "Optional keeper alcove",
+     "optional": true,
+     "encounters": [],
+     "boss": null
+    },
+    "D13_ROOM04": {
+     "name": "Brood chamber",
+     "optional": false,
+     "encounters": [],
+     "boss": {
+      "creature": "CR001",
+      "name": "Rootwarden Ruvashi",
+      "count": 1,
+      "level": 11,
+      "hp": 3400,
+      "hp_multiplier": 10,
+      "damage_multiplier": 1.3,
+      "multiplier_source": "dungeons.json (creature row 2 / 1.2 is the ordinary family)",
+      "provisional_multiplier": true,
+      "timeline": {
+       "phases": [
+        {
+         "from": 1.0,
+         "to": 0.65,
+         "moves": [
+          {
+           "id": "CR001_MOVE1",
+           "name": "Testing Strike",
+           "tell_s": 0.7,
+           "active_s": 0.25,
+           "recover_s": 0.9,
+           "reach_m": 4,
+           "coefficient": 0.8,
+           "damage": 54,
+           "warning": "Raised tail and a short bark before defending its nest.",
+           "counter": "Step outside the nest radius; a local hunt uses a different dangerous pack."
+          },
+          {
+           "id": "D13_ROOT_RUSH",
+           "name": "Root Rush",
+           "tell_s": 1.8,
+           "active_s": 0.6,
+           "recover_s": 2.5,
+           "reach_m": 12,
+           "lane_width_m": 3,
+           "coefficient": 1.6,
+           "damage": 108,
+           "warning": "Root dust rises and the head lowers.",
+           "counter": "Sidestep, guard or use the outer refuge.",
+           "provisional_fields": [
+            "active_s",
+            "coefficient"
+           ]
+          }
+         ],
+         "basis": "canon"
+        },
+        {
+         "from": 0.65,
+         "to": 0.3,
+         "moves": [
+          {
+           "id": "CR001_MOVE1",
+           "name": "Testing Strike",
+           "tell_s": 0.7,
+           "active_s": 0.25,
+           "recover_s": 0.9,
+           "reach_m": 4,
+           "coefficient": 0.8,
+           "damage": 54,
+           "warning": "Raised tail and a short bark before defending its nest.",
+           "counter": "Step outside the nest radius; a local hunt uses a different dangerous pack."
+          },
+          {
+           "id": "D13_ROOT_RUSH",
+           "name": "Root Rush",
+           "tell_s": 1.8,
+           "active_s": 0.6,
+           "recover_s": 2.5,
+           "reach_m": 12,
+           "lane_width_m": 3,
+           "coefficient": 1.6,
+           "damage": 108,
+           "warning": "Root dust rises and the head lowers.",
+           "counter": "Sidestep, guard or use the outer refuge.",
+           "provisional_fields": [
+            "active_s",
+            "coefficient"
+           ]
+          }
+         ],
+         "adds": {
+          "creature": "CR001",
+          "every_s": 25,
+          "cap": 2,
+          "name": "juvenile"
+         },
+         "basis": "canon"
+        },
+        {
+         "from": 0.3,
+         "to": 0.0,
+         "moves": [
+          {
+           "id": "CR001_MOVE1",
+           "name": "Testing Strike",
+           "tell_s": 0.7,
+           "active_s": 0.25,
+           "recover_s": 0.9,
+           "reach_m": 4,
+           "coefficient": 0.8,
+           "damage": 54,
+           "warning": "Raised tail and a short bark before defending its nest.",
+           "counter": "Step outside the nest radius; a local hunt uses a different dangerous pack."
+          },
+          {
+           "id": "D13_DOUBLE_RUSH",
+           "name": "Double Root Rush",
+           "tell_s": 1.8,
+           "active_s": 0.6,
+           "recover_s": 2.5,
+           "reach_m": 12,
+           "lane_width_m": 3,
+           "coefficient": 1.6,
+           "damage": 108,
+           "warning": "Root dust rises and the head lowers.",
+           "counter": "Sidestep, guard or use the outer refuge.",
+           "provisional_fields": [
+            "active_s",
+            "coefficient"
+           ],
+           "repeats": 2,
+           "repeat_gap_s": 1.5
+          }
+         ],
+         "adds": {
+          "creature": "CR001",
+          "every_s": 25,
+          "cap": 2,
+          "name": "juvenile"
+         },
+         "basis": "canon",
+         "rule": "No unavoidable overlap."
+        }
+       ],
+       "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap."
+      },
+      "loot_table": "LOOT_D13"
+     }
+    }
+   }
+  },
+  "D01": {
+   "name": "Lantern Quarry",
+   "levels": [
+    14,
+    20
+   ],
+   "ordinary_level": 17,
+   "boss_room": "D01_ROOM03",
+   "runner_file": "res://data/dungeons/canon/D01.json",
+   "rooms": {
+    "D01_ROOM01": {
+     "name": "Sorting Yard",
+     "optional": false,
+     "encounters": [
+      {
+       "creature": "PROV_CARGO_THIEF",
+       "name": "STAND-IN: Cargo thief",
+       "count": 2,
+       "packs": 1,
+       "pack_size": 2,
+       "level": 17,
+       "hp": 484,
+       "optional": false,
+       "basis": "canon prose: fighting two thieves",
+       "provisional": true,
+       "timeline": {
+        "moves": [
+         {
+          "id": "PROV_CARGO_THIEF_MOVE1",
+          "name": "Testing Strike",
+          "tell_s": 0.7,
+          "active_s": 0.25,
+          "recover_s": 0.9,
+          "reach_m": 4,
+          "coefficient": 0.8,
+          "damage": 61,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE1 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         },
+         {
+          "id": "PROV_CARGO_THIEF_MOVE2",
+          "name": "Pressing Attack",
+          "tell_s": 1.2,
+          "active_s": 0.6,
+          "recover_s": 1.6,
+          "reach_m": 14,
+          "coefficient": 1.6,
+          "damage": 122,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE2 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         },
+         {
+          "id": "PROV_CARGO_THIEF_MOVE3",
+          "name": "Committed Attack",
+          "tell_s": 1.8,
+          "active_s": 0.9,
+          "recover_s": 2.4,
+          "reach_m": 18,
+          "coefficient": 2.2,
+          "damage": 167,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE3 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         }
+        ],
+        "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap."
+       }
+      }
+     ],
+     "boss": null
+    },
+    "D01_ROOM02": {
+     "name": "Cutting Gallery",
+     "optional": false,
+     "encounters": [],
+     "boss": null
+    },
+    "D01_ROOM03": {
+     "name": "Dust Court",
+     "optional": false,
+     "encounters": [],
+     "boss": {
+      "creature": "CR003",
+      "name": "Khorvask",
+      "count": 1,
+      "level": 20,
+      "hp": 4448,
+      "hp_multiplier": 8,
+      "damage_multiplier": 1.2,
+      "multiplier_source": "creatures.json (PROVISIONAL; dungeons.json says 12 / 1.4)",
+      "provisional_multiplier": true,
+      "timeline": {
+       "phases": [
+        {
+         "from": 1.0,
+         "to": 0.65,
+         "moves": [
+          {
+           "id": "CR003_MOVE1",
+           "name": "Testing Strike",
+           "tell_s": 0.7,
+           "active_s": 0.25,
+           "recover_s": 0.9,
+           "reach_m": 4,
+           "coefficient": 0.8,
+           "damage": 84,
+           "warning": "Stone dust falls before a straight charge.",
+           "counter": "Move sideways and punish the exposed shoulder after collision."
+          },
+          {
+           "id": "CR003_MOVE2",
+           "name": "Charge",
+           "tell_s": 1.2,
+           "active_s": 0.6,
+           "recover_s": 1.6,
+           "reach_m": 14,
+           "coefficient": 1.6,
+           "damage": 169,
+           "warning": "Stone dust falls before a straight charge.",
+           "counter": "Move sideways and punish the exposed shoulder after collision."
+          }
+         ],
+         "basis": "canon",
+         "response": "Move sideways and punish the exposed shoulder after collision."
+        },
+        {
+         "from": 0.65,
+         "to": 0.3,
+         "moves": [
+          {
+           "id": "CR003_MOVE1",
+           "name": "Testing Strike",
+           "tell_s": 0.7,
+           "active_s": 0.25,
+           "recover_s": 0.9,
+           "reach_m": 4,
+           "coefficient": 0.8,
+           "damage": 84,
+           "warning": "Stone dust falls before a straight charge.",
+           "counter": "Move sideways and punish the exposed shoulder after collision."
+          },
+          {
+           "id": "CR003_MOVE2",
+           "name": "Charge",
+           "tell_s": 1.2,
+           "active_s": 0.6,
+           "recover_s": 1.6,
+           "reach_m": 14,
+           "coefficient": 1.6,
+           "damage": 169,
+           "warning": "Stone dust falls before a straight charge.",
+           "counter": "Move sideways and punish the exposed shoulder after collision."
+          }
+         ],
+         "pressure": {
+          "type": "route_pressure",
+          "text": "Falling dust marks a second charge lane; both lateral escape lanes stay open.",
+          "provisional": true
+         },
+         "basis": "canon objective; pressure detail provisional",
+         "canon_objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+        },
+        {
+         "from": 0.3,
+         "to": 0.0,
+         "moves": [
+          {
+           "id": "CR003_MOVE1",
+           "name": "Testing Strike",
+           "tell_s": 0.7,
+           "active_s": 0.25,
+           "recover_s": 0.9,
+           "reach_m": 4,
+           "coefficient": 0.8,
+           "damage": 84,
+           "warning": "Stone dust falls before a straight charge.",
+           "counter": "Move sideways and punish the exposed shoulder after collision."
+          },
+          {
+           "id": "CR003_MOVE3",
+           "name": "Committed Charge",
+           "tell_s": 1.8,
+           "active_s": 0.9,
+           "recover_s": 2.4,
+           "reach_m": 18,
+           "coefficient": 2.2,
+           "damage": 232,
+           "warning": "Stone dust falls before a straight charge.",
+           "counter": "Move sideways and punish the exposed shoulder after collision."
+          }
+         ],
+         "gap_s": [
+          0.8,
+          1.4
+         ],
+         "basis": "canon (creature_attacks: committed version below 30%); gap provisional",
+         "canon_objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+        }
+       ],
+       "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap."
+      },
+      "loot_table": "LOOT_D01"
+     }
+    },
+    "D01_ROOM04": {
+     "name": "Return Winch",
+     "optional": false,
+     "encounters": [],
+     "boss": null
+    }
+   }
+  },
+  "D02": {
+   "name": "Watchtower Lower Halls",
+   "levels": [
+    24,
+    31
+   ],
+   "ordinary_level": 27,
+   "boss_room": "D02_ROOM03",
+   "runner_file": "res://data/dungeons/canon/D02.json",
+   "rooms": {
+    "D02_ROOM01": {
+     "name": "Braced Threshold",
+     "optional": false,
+     "encounters": [],
+     "boss": null
+    },
+    "D02_ROOM02": {
+     "name": "Work Spine",
+     "optional": false,
+     "encounters": [
+      {
+       "creature": "PROV_HOSTILE_SCAVENGER",
+       "name": "STAND-IN: Hostile scavenger",
+       "count": 4,
+       "packs": 2,
+       "pack_size": 2,
+       "level": 27,
+       "hp": 724,
+       "optional": false,
+       "basis": "canon prose: clear packs in two separated work bays; pack size 2 copied from D13 typed rows",
+       "provisional": true,
+       "timeline": {
+        "moves": [
+         {
+          "id": "PROV_HOSTILE_SCAVENGER_MOVE1",
+          "name": "Testing Strike",
+          "tell_s": 0.7,
+          "active_s": 0.25,
+          "recover_s": 0.9,
+          "reach_m": 4,
+          "coefficient": 0.8,
+          "damage": 93,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE1 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         },
+         {
+          "id": "PROV_HOSTILE_SCAVENGER_MOVE2",
+          "name": "Pressing Attack",
+          "tell_s": 1.2,
+          "active_s": 0.6,
+          "recover_s": 1.6,
+          "reach_m": 14,
+          "coefficient": 1.6,
+          "damage": 186,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE2 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         },
+         {
+          "id": "PROV_HOSTILE_SCAVENGER_MOVE3",
+          "name": "Committed Attack",
+          "tell_s": 1.8,
+          "active_s": 0.9,
+          "recover_s": 2.4,
+          "reach_m": 18,
+          "coefficient": 2.2,
+          "damage": 255,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE3 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         }
+        ],
+        "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap."
+       }
+      }
+     ],
+     "boss": null
+    },
+    "D02_ROOM03": {
+     "name": "Refuge Cistern",
+     "optional": false,
+     "encounters": [],
+     "boss": {
+      "creature": "CR004",
+      "name": "Oruveth",
+      "count": 1,
+      "level": 30,
+      "hp": 6368,
+      "hp_multiplier": 8,
+      "damage_multiplier": 1.2,
+      "multiplier_source": "creatures.json (PROVISIONAL; dungeons.json says 12 / 1.4)",
+      "provisional_multiplier": true,
+      "timeline": {
+       "phases": [
+        {
+         "from": 1.0,
+         "to": 0.65,
+         "moves": [
+          {
+           "id": "CR004_MOVE1",
+           "name": "Testing Strike",
+           "tell_s": 0.7,
+           "active_s": 0.25,
+           "recover_s": 0.9,
+           "reach_m": 4,
+           "coefficient": 0.8,
+           "damage": 123,
+           "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+           "counter": "Use stable slabs; strike during the surfaced feeding pause."
+          },
+          {
+           "id": "CR004_MOVE2",
+           "name": "Burrow Surge",
+           "tell_s": 1.2,
+           "active_s": 0.6,
+           "recover_s": 1.6,
+           "reach_m": 14,
+           "coefficient": 1.6,
+           "damage": 246,
+           "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+           "counter": "Use stable slabs; strike during the surfaced feeding pause."
+          }
+         ],
+         "basis": "canon",
+         "response": "Use stable slabs; strike during the surfaced feeding pause."
+        },
+        {
+         "from": 0.65,
+         "to": 0.3,
+         "moves": [
+          {
+           "id": "CR004_MOVE1",
+           "name": "Testing Strike",
+           "tell_s": 0.7,
+           "active_s": 0.25,
+           "recover_s": 0.9,
+           "reach_m": 4,
+           "coefficient": 0.8,
+           "damage": 123,
+           "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+           "counter": "Use stable slabs; strike during the surfaced feeding pause."
+          },
+          {
+           "id": "CR004_MOVE2",
+           "name": "Burrow Surge",
+           "tell_s": 1.2,
+           "active_s": 0.6,
+           "recover_s": 1.6,
+           "reach_m": 14,
+           "coefficient": 1.6,
+           "damage": 246,
+           "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+           "counter": "Use stable slabs; strike during the surfaced feeding pause."
+          }
+         ],
+         "pressure": {
+          "type": "route_pressure",
+          "text": "A second burrow route opens under loose rubble; stable slabs stay safe.",
+          "provisional": true
+         },
+         "basis": "canon objective; pressure detail provisional",
+         "canon_objective": "Same signature with a second route pressure or additional lesser animal; no new invisible rule."
+        },
+        {
+         "from": 0.3,
+         "to": 0.0,
+         "moves": [
+          {
+           "id": "CR004_MOVE1",
+           "name": "Testing Strike",
+           "tell_s": 0.7,
+           "active_s": 0.25,
+           "recover_s": 0.9,
+           "reach_m": 4,
+           "coefficient": 0.8,
+           "damage": 123,
+           "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+           "counter": "Use stable slabs; strike during the surfaced feeding pause."
+          },
+          {
+           "id": "CR004_MOVE3",
+           "name": "Committed Burrow Surge",
+           "tell_s": 1.8,
+           "active_s": 0.9,
+           "recover_s": 2.4,
+           "reach_m": 18,
+           "coefficient": 2.2,
+           "damage": 338,
+           "warning": "Bubbles and scraping mark its route beneath loose rubble.",
+           "counter": "Use stable slabs; strike during the surfaced feeding pause."
+          }
+         ],
+         "gap_s": [
+          0.8,
+          1.4
+         ],
+         "basis": "canon (creature_attacks: committed version below 30%); gap provisional",
+         "canon_objective": "A faster but still telegraphed final sequence; safe response remains possible solo."
+        }
+       ],
+       "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap."
+      },
+      "loot_table": "LOOT_D02"
+     }
+    },
+    "D02_ROOM04": {
+     "name": "Escape Ramp",
+     "optional": false,
+     "encounters": [
+      {
+       "creature": "PROV_HOSTILE_SCAVENGER",
+       "name": "STAND-IN: Hostile scavenger",
+       "count": 4,
+       "packs": 2,
+       "pack_size": 2,
+       "level": 27,
+       "hp": 724,
+       "optional": false,
+       "basis": "canon prose: hold work pauses while crew makes the exit usable; two waves of two are ours",
+       "provisional": true,
+       "timeline": {
+        "moves": [
+         {
+          "id": "PROV_HOSTILE_SCAVENGER_MOVE1",
+          "name": "Testing Strike",
+          "tell_s": 0.7,
+          "active_s": 0.25,
+          "recover_s": 0.9,
+          "reach_m": 4,
+          "coefficient": 0.8,
+          "damage": 93,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE1 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         },
+         {
+          "id": "PROV_HOSTILE_SCAVENGER_MOVE2",
+          "name": "Pressing Attack",
+          "tell_s": 1.2,
+          "active_s": 0.6,
+          "recover_s": 1.6,
+          "reach_m": 14,
+          "coefficient": 1.6,
+          "damage": 186,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE2 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         },
+         {
+          "id": "PROV_HOSTILE_SCAVENGER_MOVE3",
+          "name": "Committed Attack",
+          "tell_s": 1.8,
+          "active_s": 0.9,
+          "recover_s": 2.4,
+          "reach_m": 18,
+          "coefficient": 2.2,
+          "damage": 255,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE3 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         }
+        ],
+        "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap."
+       },
+       "objective": "hold",
+       "waves": true
+      }
+     ],
+     "boss": null
+    }
+   }
+  },
+  "D03": {
+   "name": "Underford Cistern",
+   "levels": [
+    32,
+    40
+   ],
+   "ordinary_level": 36,
+   "boss_room": "D03_ROOM03",
+   "runner_file": "res://data/dungeons/canon/D03.json",
+   "rooms": {
+    "D03_ROOM01": {
+     "name": "Store Shell",
+     "optional": false,
+     "encounters": [
+      {
+       "creature": "PROV_SMUGGLING_WATCH",
+       "name": "STAND-IN: Smuggling watch",
+       "count": 1,
+       "packs": 1,
+       "pack_size": 1,
+       "level": 36,
+       "hp": 940,
+       "optional": false,
+       "basis": "canon prose: confront a lookout",
+       "provisional": true,
+       "timeline": {
+        "moves": [
+         {
+          "id": "PROV_SMUGGLING_WATCH_MOVE1",
+          "name": "Testing Strike",
+          "tell_s": 0.7,
+          "active_s": 0.25,
+          "recover_s": 0.9,
+          "reach_m": 4,
+          "coefficient": 0.8,
+          "damage": 122,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE1 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         },
+         {
+          "id": "PROV_SMUGGLING_WATCH_MOVE2",
+          "name": "Pressing Attack",
+          "tell_s": 1.2,
+          "active_s": 0.6,
+          "recover_s": 1.6,
+          "reach_m": 14,
+          "coefficient": 1.6,
+          "damage": 243,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE2 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         },
+         {
+          "id": "PROV_SMUGGLING_WATCH_MOVE3",
+          "name": "Committed Attack",
+          "tell_s": 1.8,
+          "active_s": 0.9,
+          "recover_s": 2.4,
+          "reach_m": 18,
+          "coefficient": 2.2,
+          "damage": 334,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE3 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         }
+        ],
+        "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap."
+       },
+       "role": "lookout"
+      }
+     ],
+     "boss": null
+    },
+    "D03_ROOM02": {
+     "name": "Holding Bays",
+     "optional": false,
+     "encounters": [
+      {
+       "creature": "PROV_SMUGGLING_WATCH",
+       "name": "STAND-IN: Smuggling watch",
+       "count": 3,
+       "packs": 1,
+       "pack_size": 3,
+       "level": 36,
+       "hp": 940,
+       "optional": false,
+       "basis": "canon prose: clear specific smugglers; count 3 is ours",
+       "provisional": true,
+       "timeline": {
+        "moves": [
+         {
+          "id": "PROV_SMUGGLING_WATCH_MOVE1",
+          "name": "Testing Strike",
+          "tell_s": 0.7,
+          "active_s": 0.25,
+          "recover_s": 0.9,
+          "reach_m": 4,
+          "coefficient": 0.8,
+          "damage": 122,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE1 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         },
+         {
+          "id": "PROV_SMUGGLING_WATCH_MOVE2",
+          "name": "Pressing Attack",
+          "tell_s": 1.2,
+          "active_s": 0.6,
+          "recover_s": 1.6,
+          "reach_m": 14,
+          "coefficient": 1.6,
+          "damage": 243,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE2 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         },
+         {
+          "id": "PROV_SMUGGLING_WATCH_MOVE3",
+          "name": "Committed Attack",
+          "tell_s": 1.8,
+          "active_s": 0.9,
+          "recover_s": 2.4,
+          "reach_m": 18,
+          "coefficient": 2.2,
+          "damage": 334,
+          "warning": "Stand-in: shared canon move template (creature_attacks MOVE3 numbers).",
+          "counter": "Stand-in: step out of the shown reach during the tell.",
+          "provisional": true
+         }
+        ],
+        "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap."
+       }
+      },
+      {
+       "creature": "CR002",
+       "name": "Varesh",
+       "count": 2,
+       "packs": 1,
+       "pack_size": 2,
+       "level": 36,
+       "hp": 1880,
+       "optional": true,
+       "basis": "canon prose: an unrelated cistern pack uses a side bay; species CR002 Varesh (R02 pack hunter) is ours",
+       "provisional": true,
+       "timeline": {
+        "moves": [
+         {
+          "id": "CR002_MOVE1",
+          "name": "Testing Strike",
+          "tell_s": 0.7,
+          "active_s": 0.25,
+          "recover_s": 0.9,
+          "reach_m": 4,
+          "coefficient": 0.8,
+          "damage": 146,
+          "warning": "Two flankers separate while the leader lowers its head.",
+          "counter": "Face the leader, keep clear of the flank and interrupt the pounce."
+         },
+         {
+          "id": "CR002_MOVE2",
+          "name": "Territorial Sweep",
+          "tell_s": 1.2,
+          "active_s": 0.6,
+          "recover_s": 1.6,
+          "reach_m": 14,
+          "coefficient": 1.6,
+          "damage": 292,
+          "warning": "Two flankers separate while the leader lowers its head.",
+          "counter": "Face the leader, keep clear of the flank and interrupt the pounce."
+         },
+         {
+          "id": "CR002_MOVE3",
+          "name": "Committed Territorial Sweep",
+          "tell_s": 1.8,
+          "active_s": 0.9,
+          "recover_s": 2.4,
+          "reach_m": 18,
+          "coefficient": 2.2,
+          "damage": 401,
+          "warning": "Two flankers separate while the leader lowers its head.",
+          "counter": "Face the leader, keep clear of the flank and interrupt the pounce."
+         }
+        ],
+        "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap."
+       }
+      }
+     ],
+     "boss": null
+    },
+    "D03_ROOM03": {
+     "name": "Loading Chamber",
+     "optional": false,
+     "encounters": [],
+     "boss": {
+      "creature": "ENEMY_SMUGGLER_LIEUTENANT",
+      "name": "Cistern Lieutenant",
+      "count": 1,
+      "level": 40,
+      "hp": 12432,
+      "hp_multiplier": 12,
+      "damage_multiplier": 1.4,
+      "multiplier_source": "dungeons.json (no catalog row for ENEMY_SMUGGLER_LIEUTENANT)",
+      "provisional_multiplier": true,
+      "timeline": {
+       "phases": [
+        {
+         "from": 1.0,
+         "to": 0.65,
+         "moves": [
+          {
+           "id": "ENEMY_SMUGGLER_LIEUTENANT_MOVE1",
+           "name": "Hooked Sweep",
+           "tell_s": 1.0,
+           "active_s": 0.5,
+           "recover_s": 1.4,
+           "reach_m": 4,
+           "coefficient": 1.4,
+           "damage": 329,
+           "counter": "Step outside the shown hook arc.",
+           "provisional_fields": [
+            "active_s",
+            "reach_m"
+           ]
+          }
+         ],
+         "basis": "special_encounter_actors"
+        },
+        {
+         "from": 0.65,
+         "to": 0.3,
+         "moves": [
+          {
+           "id": "ENEMY_SMUGGLER_LIEUTENANT_MOVE1",
+           "name": "Hooked Sweep",
+           "tell_s": 1.0,
+           "active_s": 0.5,
+           "recover_s": 1.4,
+           "reach_m": 4,
+           "coefficient": 1.4,
+           "damage": 329,
+           "counter": "Step outside the shown hook arc.",
+           "provisional_fields": [
+            "active_s",
+            "reach_m"
+           ]
+          },
+          {
+           "id": "ENEMY_SMUGGLER_LIEUTENANT_MOVE2",
+           "name": "Loading Signal",
+           "tell_s": 1.6,
+           "active_s": 0.5,
+           "recover_s": 2,
+           "reach_m": 0,
+           "coefficient": 0,
+           "damage": 0,
+           "counter": "Interrupt the call or deal with two ordinary reinforcements.",
+           "provisional_fields": [
+            "active_s",
+            "reach_m"
+           ],
+           "reinforcements": {
+            "creature": "PROV_SMUGGLING_WATCH",
+            "count": 2
+           }
+          }
+         ],
+         "basis": "special_encounter_actors; phase split provisional"
+        },
+        {
+         "from": 0.3,
+         "to": 0.1,
+         "moves": [
+          {
+           "id": "ENEMY_SMUGGLER_LIEUTENANT_MOVE1",
+           "name": "Hooked Sweep",
+           "tell_s": 1.0,
+           "active_s": 0.5,
+           "recover_s": 1.4,
+           "reach_m": 4,
+           "coefficient": 1.4,
+           "damage": 329,
+           "counter": "Step outside the shown hook arc.",
+           "provisional_fields": [
+            "active_s",
+            "reach_m"
+           ]
+          },
+          {
+           "id": "ENEMY_SMUGGLER_LIEUTENANT_MOVE2",
+           "name": "Loading Signal",
+           "tell_s": 1.6,
+           "active_s": 0.5,
+           "recover_s": 2,
+           "reach_m": 0,
+           "coefficient": 0,
+           "damage": 0,
+           "counter": "Interrupt the call or deal with two ordinary reinforcements.",
+           "provisional_fields": [
+            "active_s",
+            "reach_m"
+           ],
+           "reinforcements": {
+            "creature": "PROV_SMUGGLING_WATCH",
+            "count": 2
+           }
+          },
+          {
+           "id": "ENEMY_SMUGGLER_LIEUTENANT_MOVE3",
+           "name": "Last Crate",
+           "tell_s": 1.8,
+           "active_s": 0.5,
+           "recover_s": 2.4,
+           "reach_m": 8,
+           "coefficient": 2,
+           "damage": 470,
+           "counter": "Leave the marked falling-crate lane.",
+           "provisional_fields": [
+            "active_s",
+            "reach_m"
+           ]
+          }
+         ],
+         "basis": "special_encounter_actors; phase split provisional"
+        }
+       ],
+       "selection": "No repeated heavy move without one other action; no lethal unavoidable overlap."
+      },
+      "loot_table": "LOOT_D03",
+      "end": "surrender at 10% health"
+     }
+    },
+    "D03_ROOM04": {
+     "name": "Lower Dock",
+     "optional": false,
+     "encounters": [],
+     "boss": null
+    }
+   }
+  }
+ }
+}

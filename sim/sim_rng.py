@@ -25,6 +25,18 @@ class Stream:
         self._n = self.g.standard_normal(BLOCK).tolist()
         self._j = 0
 
+    def __deepcopy__(self, memo):
+        # Mind-loop v1 (Claude, Oct 20): a preview copy of a stream is taken before every attended
+        # sense window; copying the pre-drawn blocks element by element cost 12 ms a time (most of
+        # a long run). The blocks hold plain floats, so a slice copy is the same copy, 100x faster.
+        import copy
+        clone = object.__new__(Stream)
+        clone.g = copy.deepcopy(self.g, memo)
+        clone._u, clone._i = self._u[:], self._i
+        clone._n, clone._j = self._n[:], self._j
+        memo[id(self)] = clone
+        return clone
+
     def random(self):
         """A uniform number in [0, 1)."""
         if self._i >= BLOCK:

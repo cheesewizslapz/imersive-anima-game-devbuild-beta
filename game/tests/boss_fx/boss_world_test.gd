@@ -8,7 +8,7 @@ func _ready() -> void:
 	_run()
 
 func _find_boss(life: Node3D, zid: String) -> Node3D:
-	for k in (life.get("monsters") as Dictionary).keys():
+	for k: Variant in (life.get("monsters") as Dictionary).keys():
 		if str(k).begins_with(zid):
 			return (life.get("monsters") as Dictionary)[k]
 	return null
@@ -30,7 +30,7 @@ func _run() -> void:
 	_cam = Camera3D.new()
 	_cam.far = 1500.0
 	hub.add_child(_cam)
-	for zid in ["w8_boss_dragon", "w8_boss_demon"]:
+	for zid: String in ["w8_boss_dragon", "w8_boss_demon"]:
 		var z: Dictionary = hab.call("find_zone", zid)
 		var zc := Hab.v3(z["centre"])
 		print("BWORLD zone ", zid, " centre=", zc, " radius=", z.get("radius"), " kinds=", z.get("kinds"), " slots=", z.get("slots"))

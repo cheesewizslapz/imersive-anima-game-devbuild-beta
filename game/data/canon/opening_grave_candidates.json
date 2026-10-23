@@ -1,0 +1,38 @@
+[
+  {
+    "id": "OPEN_GRAVE_HOME",
+    "site": "SITE_OPEN_HOME",
+    "candidate_local_offset_metres": [
+      12,
+      0,
+      32
+    ],
+    "requires_discovery": false,
+    "purpose": "Safe homestead-path return; an existing waygrave does not imply the living family has died.",
+    "surface_verified": false
+  },
+  {
+    "id": "OPEN_GRAVE_CAMP",
+    "site": "SITE_OPEN_CAMP",
+    "candidate_local_offset_metres": [
+      -36,
+      0,
+      -15
+    ],
+    "requires_discovery": false,
+    "purpose": "Sheltered path outside all clash debris footprints; walking route back to the retained camp state.",
+    "surface_verified": false
+  },
+  {
+    "id": "OPEN_GRAVE_ROAD",
+    "site": "SITE_OPEN_ROAD",
+    "candidate_local_offset_metres": [
+      -48,
+      0,
+      -28
+    ],
+    "requires_discovery": false,
+    "purpose": "Outside scavenger pursuit and lunge reach; clear return path to the safe wagon bay.",
+    "surface_verified": false
+  }
+]

@@ -275,7 +275,7 @@ func _smooth(samples: Array, deltas: Array) -> Array:
 		speeds.append(st / maxf(float(deltas[i]), 0.0001))
 	var sorted := speeds.duplicate()
 	sorted.sort()
-	var med := float(sorted[sorted.size() / 2]) if not sorted.is_empty() else 0.0
+	var med := float(sorted[int(sorted.size() / 2.0)]) if not sorted.is_empty() else 0.0
 	var mx := float(sorted[-1]) if not sorted.is_empty() else 0.0
 	return [moving, mx / maxf(med, 0.0001), total]
 
@@ -353,10 +353,10 @@ func _boss_tests(kinds: Dictionary) -> void:
 		var h: Array = rc.get("home", [0, 0])
 		var b := _monster(k, c, {"id": "test_" + k, "centre": [float(h[0]), 0.0, float(h[1])], "radius": 100.0})
 		var route: Array = b.get("_route")
-		var snapped := true
+		var all_snapped := true
 		for w: Vector3 in route:
-			snapped = snapped and absf(w.y - float(hab.call("ground_y", w.x, w.z))) < 0.01
-		_check(route.size() >= 3 and route.size() == (rc.get("loop", []) as Array).size() and snapped, "%s loads its roam loop (%d waypoints, ground-snapped)" % [k, route.size()])
+			all_snapped = all_snapped and absf(w.y - float(hab.call("ground_y", w.x, w.z))) < 0.01
+		_check(route.size() >= 3 and route.size() == (rc.get("loop", []) as Array).size() and all_snapped, "%s loads its roam loop (%d waypoints, ground-snapped)" % [k, route.size()])
 		b.call("set_lod", false, 0.3, true)
 		_check(not bool(b.call("_lod_calm")), "%s never drops to the slow beat (thinks every frame)" % k)
 		if k == "world_boss_demon":

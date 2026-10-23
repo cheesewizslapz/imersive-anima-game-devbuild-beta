@@ -28,6 +28,7 @@ func _ready() -> void:
 
 func set_active(on: bool) -> void:
 	if on and (not bool(player.get("controls_enabled")) or bool(player.get_meta("tree_climbing", false))): return
+	if on and _campaign_active(): return   # build-1-40 A2: no tree builder during the adventure
 	active = on
 	player.set_meta("tree_building", active)
 	_layer.visible = active
@@ -91,3 +92,9 @@ func _physics_process(_delta: float) -> void:
 	var up: Vector3 = _hit.normal.normalized()
 	_preview.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, up)) * Basis(Vector3.UP, yaw), Vector3(_hit.position) + up * (TreeConstruction.SIZE.y * 0.5 + 0.02))
 	(_preview.material_override as StandardMaterial3D).albedo_color = Color(0.25, 0.9, 0.58, 0.42) if result.ok else Color(0.9, 0.25, 0.2, 0.42)
+
+
+## build-1-40 A2: true while an adventure profile is entered (Campaign autoload).
+func _campaign_active() -> bool:
+	var c := get_node_or_null(^"/root/Campaign")
+	return c != null and bool(c.call("is_active"))

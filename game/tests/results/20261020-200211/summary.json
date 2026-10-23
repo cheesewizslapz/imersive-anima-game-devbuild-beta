@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-200211",
+ "tier": "smoke",
+ "jobs": [
+  "d1run"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "d1run",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 25.8,
+   "tail": [
+    "D1RUN PASS  GRAVE_D01 has a rest point  ",
+    "D1RUN INFO  grave rest focus  true on Use_REST_GRAVE_D01, since combat 10.1 s",
+    "D1RUN FAIL  OPEN_GRAVE_REST at GRAVE_D01: E, 8 s of rest, healed to full  started false, hp 82 / 268",
+    "D1RUN FURTHEST S78_3",
+    "D1RUN PASS  no script errors from scripts/campaign, and no warnings from the quarry module or this test  ",
+    "D1RUN RESULT FAIL  (3 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-200211\\d1run.log"
+  }
+ ],
+ "known_errors": {}
+}

@@ -39,26 +39,26 @@ func run() -> void:
 	var by_id := {}
 	var rock_min := INF
 	var island_triangles := 0
-	for entry in plan.islands:
+	for entry: Variant in plan.islands:
 		by_id[entry.id] = entry
 		var xyz: Array = flora[entry.id].origin
 		var world := islands.to_global(Vector3(xyz[0], xyz[2], -xyz[1]))
 		centers[entry.id] = world
 		check(Vector2(world.x - entry.x, world.z - entry.z).length() < 0.2 and absf(world.y - entry.y) < 0.2, entry.id + " preserves saved X/Z and planned altitude")
 		var island: Node3D = prop.get("island_nodes")[entry.id]
-		for mesh_node in prop.call("_meshes", island):
-			for surface in mesh_node.mesh.get_surface_count():
+		for mesh_node: Variant in prop.call("_meshes", island):
+			for surface: int in mesh_node.mesh.get_surface_count():
 				var arrays: Array = mesh_node.mesh.surface_get_arrays(surface)
 				var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 				var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
-				island_triangles += indices.size() / 3 if not indices.is_empty() else vertices.size() / 3
+				island_triangles += int(indices.size() / 3.0) if not indices.is_empty() else int(vertices.size() / 3.0)
 				var mat: Material = mesh_node.mesh.surface_get_material(surface)
 				if mat != null and mat.resource_name in ["M_Rock", "M_RockDark"]:
 					for vertex in vertices: rock_min = minf(rock_min, mesh_node.to_global(vertex).y)
 	check(rock_min > float(plan.peak_y) + 100, "actual island rock undersides clear exact terrain peak")
 	print("LOOK22 rock minimum ", rock_min, " peak ", plan.peak_y, " base triangles ", island_triangles)
 	var space := root.world_3d.direct_space_state
-	for id in centers:
+	for id: Variant in centers:
 		var center: Vector3 = centers[id]
 		var radius := float(collision_data[id][0].radius)
 		var ray := PhysicsRayQueryParameters3D.create(center + Vector3.UP * radius * 0.9, center - Vector3.UP * radius * 0.9, 1)
@@ -66,17 +66,17 @@ func run() -> void:
 		var island: Node3D = prop.get("island_nodes")[id]
 		check(not hit.is_empty() and island.is_ancestor_of(hit.collider), id + " has collision at new location")
 	var wanted_falls := 0
-	for entry in plan.islands:
+	for entry: Variant in plan.islands:
 		if entry.fall != null: wanted_falls += 1
 	check(falls.size() == wanted_falls and falls.size() > 3, "terrain-selected anima falls replace the old three destinations")
-	for fall in falls:
+	for fall: Variant in falls:
 		var target: Dictionary = by_id[fall.island].fall
 		var p := islands.to_global(Vector3(fall.pool[0], fall.terrain_y - 322.72, -fall.pool[1]))
 		var ground := float(terrain.call("get_height", p))
 		check(Vector2(p.x - target.x, p.z - target.z).length() < 0.2 and absf(p.y - ground) < 1.0, str(fall.island) + " anima terminates on measured terrain")
 	var connected := {"ISLAND_00": true}
 	for repeat in 31:
-		for edge in plan.connections:
+		for edge: Variant in plan.connections:
 			if connected.has(edge.from): connected[edge.to] = true
 			if connected.has(edge.to): connected[edge.from] = true
 	check(connected.size() == 31, "saved vine network connects all 31 islands")
@@ -85,17 +85,17 @@ func run() -> void:
 	var planted_checks := 0
 	var planted_failures := 0
 	var largest_gap := 0.0
-	for id in flora:
+	for id: Variant in flora:
 		var host: Node3D = prop.get("island_nodes")[id]
 		# Connecting vines belong to their originating island and can reach this
 		# island. Test its planting surface without those other bodies masking it.
 		var other_bodies: Array[RID] = []
-		for other_id in flora:
+		for other_id: Variant in flora:
 			if other_id != id:
 				var other: Node3D = prop.get("island_nodes")[other_id]
 				other_bodies.append((other.get_node("IslandLandingCollision") as StaticBody3D).get_rid())
 		var plants: Array = flora[id].plants
-		for j in range(0, plants.size(), maxi(1, plants.size() / 14)):
+		for j in range(0, plants.size(), maxi(1, int(plants.size() / 14.0))):
 			var p: Array = plants[j]
 			var point := host.to_global(Vector3(p[1], p[3], -p[2]))
 			var axis := host.global_basis * Vector3(p[4], p[6], -p[5]).normalized()
@@ -129,7 +129,7 @@ func run() -> void:
 		if not falls.is_empty():
 			var f: Dictionary = by_id[falls[0].island].fall
 			views.append(["pass22-anima-contact", Vector3(f.x + 150, f.y + 95, f.z + 180), Vector3(f.x, f.y + 35, f.z)])
-		for view in views:
+		for view: Variant in views:
 			cam.global_position = view[1]
 			cam.look_at(view[2])
 			player.global_position = cam.global_position - Vector3.UP * 3

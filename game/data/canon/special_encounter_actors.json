@@ -1,0 +1,60 @@
+[
+  {
+    "id": "ENEMY_SMUGGLER_LIEUTENANT",
+    "name": "Cistern Lieutenant",
+    "motive": "Profit from identified stolen cargo; not divine service.",
+    "moves": [
+      {
+        "name": "Hooked Sweep",
+        "tell": 1.0,
+        "recovery": 1.4,
+        "power": 1.4,
+        "counter": "Step outside the shown hook arc."
+      },
+      {
+        "name": "Loading Signal",
+        "tell": 1.6,
+        "recovery": 2,
+        "power": 0,
+        "counter": "Interrupt the call or deal with two ordinary reinforcements."
+      },
+      {
+        "name": "Last Crate",
+        "tell": 1.8,
+        "recovery": 2.4,
+        "power": 2,
+        "counter": "Leave the marked falling-crate lane."
+      }
+    ],
+    "surrender": "At 10% health, disarm and secure custody; loot/reward comes from recovered cargo and earned payment."
+  },
+  {
+    "id": "ENEMY_FAILED_ASSEMBLY",
+    "name": "Independent Work Assembly",
+    "motive": "Repeats a damaged local work cycle; no hostile personality or trapped Sentinel child.",
+    "moves": [
+      {
+        "name": "Pressure Arm",
+        "tell": 1.2,
+        "recovery": 1.6,
+        "power": 1.6,
+        "counter": "Move behind the visible arm arc."
+      },
+      {
+        "name": "Vented Cycle",
+        "tell": 1.8,
+        "recovery": 2.2,
+        "power": 2.2,
+        "counter": "Reach the marked cool bay before the vent opens."
+      },
+      {
+        "name": "Exposed Feed",
+        "tell": 2,
+        "recovery": 3,
+        "power": 0,
+        "counter": "Interact with or attack the ordinary exposed feed during the safe pause."
+      }
+    ],
+    "surrender": "Disabled safely; do not depict a healthy Little Sentinel being dismantled for loot."
+  }
+]

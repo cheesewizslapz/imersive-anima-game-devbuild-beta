@@ -25,7 +25,10 @@ func _run() -> void:
 		var x := AREA.position.x
 		while x <= AREA.end.x:
 			var h: Variant = td.call("get_height", Vector3(x, 0, z)) if td else null
-			row.append(snappedf(float(h), 0.01) if h != null and not is_nan(float(h)) else null)
+			if h != null and not is_nan(float(h)):
+				row.append(snappedf(float(h), 0.01))
+			else:
+				row.append(null)
 			x += STEP
 		rows.append(row)
 		z += STEP

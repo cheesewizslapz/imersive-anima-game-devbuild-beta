@@ -1,0 +1,211 @@
+[
+  {
+    "id": "R01",
+    "name": "First Hearth Country",
+    "level": [
+      1,
+      17
+    ],
+    "anchor": "start_human",
+    "colour": "#6b9c72",
+    "role": "home, Bartle route, gathering and community",
+    "biomes": [
+      5,
+      10,
+      12
+    ],
+    "x": -1496,
+    "z": 904,
+    "y": -14.33
+  },
+  {
+    "id": "R02",
+    "name": "Lantern Uplands",
+    "level": [
+      14,
+      40
+    ],
+    "anchor": "tower_outpost",
+    "colour": "#b19762",
+    "role": "quarry, watchtower rescue and depot reopening",
+    "biomes": [
+      7,
+      8,
+      9
+    ],
+    "x": 2920,
+    "z": 2088,
+    "y": 61.88
+  },
+  {
+    "id": "R03",
+    "name": "Confluence",
+    "level": [
+      40,
+      45
+    ],
+    "anchor": "hub",
+    "colour": "#d6ae64",
+    "role": "regional city, guild, witnesses and basin expedition",
+    "biomes": [
+      0,
+      2,
+      11
+    ],
+    "x": 648,
+    "z": -632,
+    "y": 5.29
+  },
+  {
+    "id": "R04",
+    "name": "Stillwater Reaches",
+    "level": [
+      45,
+      51
+    ],
+    "anchor": "fish_town",
+    "colour": "#438f9d",
+    "role": "wetlands and submerged homeland, regulated water",
+    "biomes": [
+      1,
+      4,
+      18
+    ],
+    "x": -3128,
+    "z": 2136,
+    "y": -65.56835783516526
+  },
+  {
+    "id": "R05",
+    "name": "World Tree Canopy",
+    "level": [
+      51,
+      60
+    ],
+    "anchor": "world_tree",
+    "colour": "#69b787",
+    "role": "old city, living canopy and archive",
+    "biomes": [
+      6,
+      13,
+      14
+    ],
+    "x": -1859.0,
+    "z": -1220.0,
+    "y": 293.239990234375
+  },
+  {
+    "id": "R06",
+    "name": "Foreign Quarter and Cradle",
+    "level": [
+      60,
+      65
+    ],
+    "anchor": "sentinel_lair_entrance",
+    "colour": "#8d78a3",
+    "role": "human civic struggle, wartime ruins and limited Mother contact",
+    "biomes": [
+      10,
+      11,
+      15
+    ],
+    "x": 3098.0,
+    "z": 2220.0,
+    "y": 82.01346969604492
+  },
+  {
+    "id": "R07",
+    "name": "East Range Underways",
+    "level": [
+      65,
+      70
+    ],
+    "anchor": "dwarf_great_gate",
+    "colour": "#ae896c",
+    "role": "mountain capital, engineering archive and deep descent",
+    "biomes": [
+      8,
+      9,
+      15
+    ],
+    "x": 2200,
+    "z": -1368,
+    "y": 317.93739318847656
+  },
+  {
+    "id": "R08",
+    "name": "Western Scars",
+    "level": [
+      70,
+      89
+    ],
+    "anchor": "dragonite_hold",
+    "colour": "#7d9dc1",
+    "role": "Dragonite homeland, glacial routes and dragon rescue",
+    "biomes": [
+      7,
+      16,
+      17
+    ],
+    "x": -3096,
+    "z": 696,
+    "y": -31.96
+  },
+  {
+    "id": "R09",
+    "name": "Fire Country",
+    "level": [
+      71,
+      96
+    ],
+    "anchor": "orc_hold",
+    "colour": "#c3785f",
+    "role": "orc choices, refuge defense and demon rescue",
+    "biomes": [
+      9,
+      15,
+      17
+    ],
+    "x": -608.0,
+    "z": -3448.0,
+    "y": 476.0843505859375
+  },
+  {
+    "id": "R10",
+    "name": "Asgard Heights",
+    "level": [
+      74,
+      90
+    ],
+    "anchor": "asgard_citadel",
+    "colour": "#b6a6dc",
+    "role": "late city arrival, political authority, storm galleries",
+    "biomes": [
+      14,
+      16,
+      17
+    ],
+    "x": -2120.0,
+    "z": -3460.0,
+    "y": 415.4942932128906
+  },
+  {
+    "id": "R11",
+    "name": "Broken Seal Basin",
+    "level": [
+      94,
+      100
+    ],
+    "anchor": "volcano_seal",
+    "colour": "#c87ea9",
+    "role": "restraint stations, rehearsals and final battle",
+    "biomes": [
+      15,
+      17,
+      18
+    ],
+    "x": 2930.0,
+    "z": -3180.0,
+    "y": 1196.2020969704683
+  }
+]

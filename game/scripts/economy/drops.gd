@@ -17,12 +17,20 @@ extends Node
 ## first_clear_id (once-per-boss key, default the table id), currency_mult, no_currency, bump_tier.
 ## Tiers (best curve): scrap, plain, fine, rare, prize, jackpot. Pity: after soft_after dry rolls the chance of a prize
 ## climbs; the roll at hard_at - 1 dry rolls is always a prize (the counter never passes the hard cap).
+## build-1-40 B4 (2026-10-20, PROVISIONAL): the campaign encounter director (scripts/campaign/encounter_director.gd) lives
+## here as the child "EncounterDirector" (encounters()). Campaign-owned actors never pay out through _on_died; their loot
+## is rolled with roll_campaign(table_id, opts) (the typed "grant" block of a campaign table: materials, copper, boss
+## token, equipment with rarity) and granted by the director through Campaign.submit, once per individual receipt.
 
 signal dropped(target: Node, result: Dictionary)
 
 const SafeFile := preload("res://scripts/save/safe_file.gd")
 const DROPS := "res://data/economy/drops.json"
 const DEBOUNCE_MS := 400
+const DIRECTOR_PATH := "res://scripts/campaign/encounter_director.gd"
+## Canon rarity weights (items_campaign "rarities"): the base roll and the bonus roll of campaign equipment.
+const BASE_ROLL := {"D": 60.0, "C": 40.0}
+const BONUS_ROLL := {"none": 80.0, "B": 15.0, "A": 4.0, "S": 0.9, "Legendary": 0.1}
 
 var data: Dictionary = {}
 var rng := RandomNumberGenerator.new()
@@ -41,6 +49,17 @@ func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
 	for n: Node in get_tree().get_nodes_in_group(&"combat_target"):
 		_hook(n)
+	# build-1-40 B4: loaded at run time so a broken director script can never take the legacy Drops down with it
+	var ds: Variant = load(DIRECTOR_PATH) if ResourceLoader.exists(DIRECTOR_PATH) else null
+	if ds is GDScript and (ds as GDScript).can_instantiate():
+		var dir: Node = (ds as GDScript).new()
+		dir.name = "EncounterDirector"
+		add_child(dir)
+
+
+## build-1-40 B4: the campaign encounter director (null when its script is missing).
+func encounters() -> Node:
+	return get_node_or_null(^"EncounterDirector")
 
 
 func reload() -> void:
@@ -97,6 +116,8 @@ func hooked_count() -> int:
 func _on_died(target: Node) -> void:
 	if not enabled or target == null or not is_instance_valid(target):
 		return
+	if target.has_meta(&"campaign_owned") or target.is_in_group(&"campaign_actor"):
+		return   # build-1-40 A2: a campaign-owned actor's loot and XP come from campaign receipts, never from here
 	var id := target.get_instance_id()
 	var now := Time.get_ticks_msec()
 	if _last_death.has(id) and now - int(_last_death[id]) < DEBOUNCE_MS:
@@ -373,6 +394,111 @@ func grant(res: Dictionary, uid: String = "", reason: String = "") -> Dictionary
 		var rc: Dictionary = eco.call("add", int(res["shards"]), reason if reason != "" else "drop:" + str(res.get("table", "")), u)
 		out["shards"] = int(rc.get("delta", 0))
 	return out
+
+
+# --- build-1-40 B4: campaign tables ------------------------------------------------------------------------------------
+
+## True for a table that belongs to the campaign (legacy rolls give nothing from it).
+func is_campaign_table(table_id: String) -> bool:
+	return bool(table(table_id).get("campaign", false))
+
+
+## Rolls the typed "grant" block of a campaign table (LOOT_*, CAMP_SPECIES_*, CAMP_HUM_*). Gives nothing: the encounter
+## director grants the result through Campaign.submit under the individual's receipt. Returns
+##   {"table", "items": [{"id", "count", "state"}], "copper": int}  ({"error"} for an unknown or non-campaign table).
+## Every item id is checked against Inventory.item (unknown ids are left out and listed in "skipped").
+## opts: rng (a RandomNumberGenerator, else Drops.rng), class_id (equipment usable by this class is preferred).
+## Grant block (data/economy/drops.json campaign_tables): materials as [{id, chance, count [a, b]}] or
+## {count, choose_from [ids]}; copper {chance, range [a, b]} or {at_level} (canon LOOT formula already evaluated);
+## component_token {id, count}; equipment {chance (default 1), count, pool [ids], base_roll, bonus_roll}.
+func roll_campaign(table_id: String, opts: Dictionary = {}) -> Dictionary:
+	var res := {"table": table_id, "items": [], "copper": 0, "skipped": []}
+	var t := table(table_id)
+	if t.is_empty() or not bool(t.get("campaign", false)):
+		res["error"] = "no campaign table"
+		return res
+	var r: RandomNumberGenerator = opts["rng"] if opts.get("rng") is RandomNumberGenerator else rng
+	var g: Dictionary = t.get("grant", {}) if t.get("grant") is Dictionary else {}
+	var inv := get_node_or_null(^"/root/Inventory")
+	var out: Array = res["items"]
+	var mats: Variant = g.get("materials")
+	if mats is Array:
+		for m: Variant in mats:
+			if m is Dictionary and r.randf() < float((m as Dictionary).get("chance", 1.0)):
+				var cr: Array = (m as Dictionary).get("count", [1, 1])
+				_add_unit(out, str((m as Dictionary)["id"]), r.randi_range(int(cr[0]), int(cr[maxi(cr.size() - 1, 0)])), {})
+	elif mats is Dictionary:
+		var pick: Array = (mats as Dictionary).get("choose_from", [])
+		for _i: int in int((mats as Dictionary).get("count", 0)):
+			if not pick.is_empty():
+				_add_unit(out, str(pick[r.randi_range(0, pick.size() - 1)]), 1, {})
+	var tok: Dictionary = g.get("component_token", {}) if g.get("component_token") is Dictionary else {}
+	if not tok.is_empty():
+		_add_unit(out, str(tok.get("id", "")), int(tok.get("count", 1)), {})
+	var eq: Dictionary = g.get("equipment", {}) if g.get("equipment") is Dictionary else {}
+	if not eq.is_empty() and r.randf() < float(eq.get("chance", 1.0)):
+		var pool: Array = (eq.get("pool", []) as Array).duplicate()
+		var cid := str(opts.get("class_id", ""))
+		if cid != "" and inv:
+			var usable: Array = []
+			for id: Variant in pool:
+				var allowed: Variant = (inv.call("item", str(id)) as Dictionary).get("allowed_classes")
+				if not (allowed is Array) or (allowed as Array).is_empty() or (allowed as Array).has(cid):
+					usable.append(id)
+			if not usable.is_empty():
+				pool = usable
+		for _i: int in int(eq.get("count", 1)):
+			if pool.is_empty():
+				break
+			var id := str(pool[r.randi_range(0, pool.size() - 1)])
+			var rank := _weighted(r, eq.get("base_roll", BASE_ROLL) as Dictionary)
+			var bonus := _weighted(r, eq.get("bonus_roll", BONUS_ROLL) as Dictionary)
+			if bonus != "none" and bonus != "":
+				rank = bonus
+			var lvl := int((inv.call("item", id) as Dictionary).get("equip_level", 1)) if inv else 1
+			_add_unit(out, id, 1, {"rarity": rank, "equip_level": lvl})
+	var cu: Dictionary = g.get("copper", {}) if g.get("copper") is Dictionary else {}
+	if cu.get("at_level") != null:
+		res["copper"] = maxi(int(cu["at_level"]), 0)
+	elif cu.get("range") is Array and r.randf() < float(cu.get("chance", 1.0)):
+		var cr2: Array = cu["range"]
+		res["copper"] = r.randi_range(int(cr2[0]), int(cr2[maxi(cr2.size() - 1, 0)]))
+	# only ids the Bag knows (an unknown id would refuse the whole Campaign grant)
+	var known: Array = []
+	for it: Variant in out:
+		var d: Dictionary = it
+		if inv == null or not (inv.call("item", str(d["id"])) as Dictionary).is_empty():
+			known.append(d)
+		else:
+			(res["skipped"] as Array).append(str(d["id"]))
+	res["items"] = known
+	return res
+
+
+func _add_unit(out: Array, id: String, count: int, state: Dictionary) -> void:
+	if id == "" or count <= 0:
+		return
+	if state.is_empty():
+		for e: Variant in out:
+			var d: Dictionary = e
+			if str(d["id"]) == id and (d.get("state", {}) as Dictionary).is_empty():
+				d["count"] = int(d["count"]) + count
+				return
+	out.append({"id": id, "count": count, "state": state})
+
+
+func _weighted(r: RandomNumberGenerator, w: Dictionary) -> String:
+	var total := 0.0
+	for k: Variant in w.keys():
+		total += maxf(float(w[k]), 0.0)
+	if total <= 0.0:
+		return ""
+	var x := r.randf() * total
+	for k: Variant in w.keys():
+		x -= maxf(float(w[k]), 0.0)
+		if x <= 0.0:
+			return str(k)
+	return str(w.keys()[w.size() - 1])
 
 
 ## Rolls, gives and toasts in one call: the thing a chest, a node or a boss calls.

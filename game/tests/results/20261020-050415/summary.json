@@ -1,0 +1,267 @@
+{
+ "run_id": "20261020-050415",
+ "tier": "smoke",
+ "jobs": [
+  "map",
+  "regions",
+  "start_screen",
+  "life3",
+  "playthrough",
+  "v40_ui",
+  "watchdog_start",
+  "gathering_rules",
+  "polish",
+  "god_mode",
+  "avatar",
+  "charscreen"
+ ],
+ "passed": 5,
+ "total": 12,
+ "results": [
+  {
+   "name": "polish",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 22.9,
+   "tail": [
+    "POLISH PASS  polish plants built (pebbles, stones, reeds, sandbars, lily pads, rim moss)  387 chunks, 384 with plants; missing []",
+    "POLISH PASS  clearing stone switched on for the terrain  applied 5, live value <null> (headless runs have no live terrain material)",
+    "POLISH PASS  waterfall mist and foam ring  (705.0253, 23.5, -879.3817)",
+    "POLISH PASS  the garage, its bot dock, bots and interior culler are gone  ",
+    "POLISH 4/4 checks passed in 20.7 s; RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-050415\\polish.log"
+  },
+  {
+   "name": "regions",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 106.9,
+   "tail": [
+    "REGIONS   WARNING res://scripts/tests/wt_flora.gd:102 UNTYPED_DECLARATION Variable \"ps\" has no static type.",
+    "REGIONS   WARNING res://scripts/tests/wt_flora.gd:123 UNTYPED_DECLARATION Variable \"data\" has no static type.",
+    "REGIONS   WARNING res://scripts/tests/wt_flora.gd:132 UNTYPED_DECLARATION \"for\" iterator variable \"iname\" has no static type.",
+    "REGIONS   WARNING res://scripts/tests/wt_flora.gd:163 UNTYPED_DECLARATION \"for\" iterator variable \"P\" has no static type.",
+    "REGIONS   WARNING res://scripts/tests/wt_flora.gd:167 UNTYPED_DECLARATION \"for\" iterator variable \"k\" has no static type.",
+    "REGIONS 36/37 checks passed in 104.4 s (real time); RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-050415\\regions.log"
+  },
+  {
+   "name": "map",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": true,
+   "exit": 1,
+   "seconds": 600.5,
+   "tail": [
+    "Enter \"help\" for assistance.",
+    "debug> ",
+    "Debugger Break, Reason: 'Parser Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)'",
+    "*Frame 0 - res://scripts/campaign/combat_authority.gd:821 in function ''",
+    "Enter \"help\" for assistance.",
+    "debug> "
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-050415\\map.log"
+  },
+  {
+   "name": "god_mode",
+   "ok": false,
+   "pass_found": true,
+   "script_errors": 4,
+   "first_errors": [
+    "SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)",
+    "SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)",
+    "ERROR: Failed to load script \"res://scripts/campaign/combat_authority.gd\" with error \"Parse error\".",
+    "SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'."
+   ],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 30.5,
+   "tail": [
+    "GOD PASS  god mode is on the player  ",
+    "GOD PASS  G starts flying  ",
+    "GOD PASS  Space and W fly up and forward  from (0.0, 0.019375, 26.0) to (0.0, 13.90272, 12.11665)",
+    "GOD PASS  G lands and walking comes back  ",
+    "GOD PASS  standing on the ground after landing  at (0.0, -0.000561, 12.11665)",
+    "GOD RESULT PASS"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-050415\\god_mode.log"
+  },
+  {
+   "name": "avatar",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": true,
+   "exit": 1,
+   "seconds": 600.6,
+   "tail": [
+    "Enter \"help\" for assistance.",
+    "debug> ",
+    "Debugger Break, Reason: 'Parser Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)'",
+    "*Frame 0 - res://scripts/campaign/combat_authority.gd:821 in function ''",
+    "Enter \"help\" for assistance.",
+    "debug> "
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-050415\\avatar.log"
+  },
+  {
+   "name": "life3",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": true,
+   "exit": 1,
+   "seconds": 900.8,
+   "tail": [
+    "*Frame 0 - res://scripts/campaign/combat_authority.gd:821 in function ''",
+    "Enter \"help\" for assistance.",
+    "debug> ",
+    "Debugger Break, Reason: 'Parser Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)'",
+    "*Frame 0 - res://scripts/campaign/combat_authority.gd:821 in function ''",
+    "Enter \"help\" for assistance."
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-050415\\life3.log"
+  },
+  {
+   "name": "charscreen",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": true,
+   "exit": 1,
+   "seconds": 600.6,
+   "tail": [
+    "debug> ",
+    "Debugger Break, Reason: 'Parser Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)'",
+    "*Frame 0 - res://scripts/campaign/combat_authority.gd:821 in function ''",
+    "Enter \"help\" for assistance.",
+    "debug> ",
+    "Debugger Break, Reason: 'Parser Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)'"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-050415\\charscreen.log"
+  },
+  {
+   "name": "start_screen",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 90.4,
+   "tail": [
+    "START PASS  the trip's bar reached full  8 samples, last 1.00",
+    "START PASS  after the trip the screen is gone and the player is free  after 0.3 s",
+    "START PASS  with the skip switch on, the start screen builds nothing  ",
+    "START PASS  and the game boots straight into the hub  res://scenes/hub/hub_main.tscn",
+    "START PASS  no script errors or warnings from the start screen, loader, loading screen or portal  ",
+    "START RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-050415\\start_screen.log"
+  },
+  {
+   "name": "v40_ui",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 35.8,
+   "tail": [
+    "UI40 PASS  Cancel keeps the game  pause",
+    "UI40 PASS  no two default bindings clash, and god mode's G, J and H are free and reserved  66 bindings; []",
+    "UI40 PASS  only final bodies in the picker, K and the start screen; the debug setting shows the test bodies (Valka is one)  [\"warrior_orange\", \"korvax_card\", \"gorran_card\"]; hidden [\"s09_drak\", \"s19_valka\", \"s11_orra\", \"s11_vex\", \"s12_sable\", \"s21_szyra\"]; with the setting 9",
+    "UI40 PASS  the gear slot cards are staggered (every other card steps in toward the body)  [450.0, 518.0, 450.0, 518.0, 450.0, 518.0]",
+    "UI40 PASS  the skill book opened from the Skills tab draws above the Character screen (stage and boards behind it)  book 85, menus 80",
+    "UI40 RESULT PASS (0 failed)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-050415\\v40_ui.log"
+  },
+  {
+   "name": "playthrough",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 114.8,
+   "tail": [
+    "PLAY PASS  Return to title goes to the start screen through the Loader  res://scenes/ui/start_screen.tscn",
+    "PLAY PASS  the title is back on the main roster, untouched (no characters, no legacy Continue)  active false, 0 characters",
+    "PLAY PASS  the start screen now offers Continue adventure for the profile  [\"play-tester-20261020-055408\"]",
+    "PLAY PASS  Continue adventure resumes that profile as that character  play-tester-20261020-055408 / chr-dc1aac47",
+    "PLAY 39 steps, 4 failed",
+    "PLAY RESULT FAIL"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-050415\\playthrough.log"
+  },
+  {
+   "name": "gathering_rules",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 33.7,
+   "tail": [
+    "GATHER PASS  a depleted node or an ore seam without a pick does not swallow E  depleted false, no pick false",
+    "GATHER PASS  the HUD cast starts once per work cycle and ends with the work  starts 2",
+    "GATHER PASS  a work animation exists for this body (pilot motion chain or the game's own chop clip)  motion chain true; missing bones []; fallback clip ''",
+    "GATHER INFO motion_ok=true rebuilds=2 body=?",
+    "GATHER PASS  no script errors or warnings from the gathering, campaign or inventory scripts  ",
+    "GATHER RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-050415\\gathering_rules.log"
+  },
+  {
+   "name": "watchdog_start",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 57.7,
+   "tail": [
+    "WATCHSTART PASS  a checkpoint save is written in the profile  ",
+    "WATCHSTART PASS  the title shows a Continue adventure card for the profile  [\"watch-dog-20261020-055636\"]",
+    "WATCHSTART PASS  Continue adventure reloads the hub in the same profile at the saved revision  profile watch-dog-20261020-055636 rev 0",
+    "WATCHSTART PASS  ...and puts the player back on the homestead floor  at (-1496.0, -14.02568, 904.0), 0.00 m from the house centre, on_floor true, floor top -14.045, ground @StaticBody3D@6445",
+    "WATCHSTART PASS  no script errors or warnings from the campaign, homestead, start screen, loader or hub scripts  ",
+    "WATCHSTART RESULT PASS  (0 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-050415\\watchdog_start.log"
+  }
+ ],
+ "known_errors": {}
+}

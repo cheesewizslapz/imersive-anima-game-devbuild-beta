@@ -1,0 +1,32 @@
+{
+ "run_id": "20261020-071208",
+ "tier": "smoke",
+ "jobs": [
+  "encounters"
+ ],
+ "passed": 0,
+ "total": 1,
+ "results": [
+  {
+   "name": "encounters",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 2.0,
+   "tail": [
+    "ENCOUNTER PASS  the retreat still resolves the encounter and completes MQ03_01_A (retreat counts as resolved)  MQ03_01_B",
+    "ENCOUNTER PASS  a resolved encounter spawns nothing again  ",
+    "ENCOUNTER PASS  spawn_room(D13, D13_ROOM02) spawns its four level-11 Ruvashi (680 HP) from dungeon_encounters.json  4",
+    "ENCOUNTER PASS  leaving the adventure removes every campaign individual  ",
+    "ENCOUNTER PASS  no script errors or warnings from the director, the adapter, Drops or this test  ",
+    "ENCOUNTER RESULT FAIL  (2 failures)"
+   ],
+   "log": "C:\\LocalStudio\\GameEngine\\immersive-anima-v4.3\\tests\\results\\20261020-071208\\encounters.log"
+  }
+ ],
+ "known_errors": {}
+}

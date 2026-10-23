@@ -13,13 +13,45 @@ extends Node
 ##    bar's gem buttons or a bound "bar_next" button switch sets; V and X fire the magic bolt and the ranged shot.
 ##    Ranged and magic work at any distance: real projectiles (scripts/skills/projectile.gd) toward the target, or the
 ##    cursor point when nothing is targeted.
+## build-1-40 B6 (2026-10-20, PROVISIONAL; canon ch39 WoW-style targeting). The mouse, Tab, auto-attack and E rules
+## below apply while an adventure profile is active; outside one the Oct 12 model above stays (its tests rely on it):
+##  - mouse: LEFT release (no drag) only SELECTS the unit or thing under the cursor (no new attack); RIGHT release
+##    (no drag) selects it and ACTS: arms the auto-attack on a hostile, uses a friendly service or an object. A drag
+##    never counts (the Player's 4 px test). Empty ground never picks a nearby unit: a unit counts only when the cursor
+##    is on its projected body (a collider hit, or the screen box of a shapeless creature), never by proximity.
+##  - three candidate lists: hostile_candidates (live attackable combat targets), friendly_candidates (allies and
+##    story NPCs) and interactable_candidates (resources, drops, chests, campaign objects); reaction_of() names them.
+##  - in an adventure Tab cycles hostiles only (40 m, 180 degrees in front of the camera, sorted by distance, then the
+##    angle from the screen centre, then the instance id; the order is frozen for 1 s of repeated presses), Shift+Tab
+##    reverses, Ctrl+Tab / Ctrl+Shift+Tab cycle friendlies. Outside an adventure Tab keeps the old mixed list (with the
+##    reverse added). The selection persists through camera turns, range and movement; death or an explicit clear
+##    removes it. focus, last hostile, self and target-of-target are kept here as separate session state.
+##  - in an adventure the auto-attack stays armed while moving or out of range (it waits, shows "Out of range" and
+##    never auto-walks or turns the player); unit abilities go to the selected target only; class techniques are
+##    validated by the combat authority (gcd, resource, range ...) and cancel the homestead gathering first, so the
+##    gathering never keeps the HUD cast slot. E (interaction) never replaces a selected hostile.
 
 signal target_changed(target: Node)
 signal acted(what: String)
+signal focus_changed(focus: Node)   ## build-1-40 B6
 
 const RING_COLOUR := Color(1.0, 0.82, 0.35)
 const TAB_RANGE := 40.0
 const TAB_CONE_DEG := 140.0
+## build-1-40 B6: ch39 cycling defaults (adventure): range, forward search arc, the frozen-order window.
+const CYCLE_RANGE := 40.0
+const CYCLE_CONE_DEG := 180.0
+const CYCLE_FREEZE_S := 1.0
+## Extra pixels around a shapeless unit's projected body that still count as "on" it.
+const PICK_PAD_PX := 6.0
+const HINT_EVERY_S := 1.5
+## The combat authority's reasons, in this file's words (blocked_reason / the bridge's error texts).
+const CLASS_WHY := {"no_target": "no target", "out_of_range": "too far", "channeling": "busy", "no_campaign": "locked",
+	"other_class": "locked", "dead": "dead", "gcd": "gcd", "resource": "resource", "cooldown": "cooldown", "locked": "locked",
+	"unknown": "unknown"}
+const HOSTILE_GROUPS: Array[StringName] = [&"combat_target"]
+const FRIENDLY_GROUPS: Array[StringName] = [&"campaign_ally", &"campaign_story_npc", &"party_member"]
+const INTERACT_GROUPS: Array[StringName] = [&"gather_node", &"bag_pickup", &"boss_chest", &"campaign_interactable", &"targetable"]
 const PICK_RANGE := 120.0
 const PICK_MASK := 1 | (1 << 8)        ## world (1) and the target pick bodies (9)
 const GATHERING := preload("res://scripts/skills/gathering.gd")
@@ -40,6 +72,16 @@ var _hud_bar: Control
 var _guard_until: float = -1.0
 var _combo_left: int = 0
 var auto_set_from: int = -1          ## the bar set to go back to after an auto-switch
+## build-1-40 B6: session-only selection state (never saved; a load starts with auto-attack off).
+var focus: Node3D = null
+var last_hostile: Node3D = null
+var target_gen: int = -1             ## the target's spawn generation when it was selected (generation-safe handle)
+var auto_wait: String = ""           ## why the armed auto-attack lands nothing right now ("" = it can swing)
+var interactions: int = 0            ## tests: interactions started without touching the selection
+var _cycle_order: Array[Node3D] = []
+var _cycle_kind: String = ""
+var _cycle_until: float = -1.0
+var _hint_at: float = -100.0
 
 
 func _ready() -> void:
@@ -100,7 +142,10 @@ func targetable_from(collider: Object, shape: int = -1) -> Node3D:
 	var n := collider as Node
 	while n:
 		if n.is_in_group(&"targetable") or n.is_in_group(&"combat_target"):
-			return n as Node3D
+			return n as Node3D if not _protected(n) else null
+		# build-1-40 B6: a campaign interactable or story NPC (its stand-in body's collider sits under it)
+		if n is Node3D and (n.is_in_group(&"campaign_interactable") or n.is_in_group(&"campaign_story_npc")):
+			return n as Node3D if not _protected(n) else null
 		n = n.get_parent()
 	return null
 
@@ -117,8 +162,101 @@ func ray_pick(screen_pos: Vector2) -> Dictionary:
 	return player.get_world_3d().direct_space_state.intersect_ray(q)
 
 
+## build-1-40 B6: what is under the cursor: a collider's targetable, or a shapeless unit whose projected body holds the
+## cursor and is not behind what the ray hit. Never the nearest unit by proximity (ch39). null = nothing.
+func pick_at(screen_pos: Vector2) -> Node3D:
+	var cam: Camera3D = player.call("active_camera") if player else null
+	if cam == null:
+		return null
+	var hit := ray_pick(screen_pos)
+	var t: Node3D = null
+	var hit_d := INF
+	if not hit.is_empty():
+		t = targetable_from(hit["collider"], int(hit.get("shape", -1)))
+		hit_d = cam.global_position.distance_to(hit["position"] as Vector3)
+	var u := unit_under_cursor(screen_pos)
+	if u != null and u != t:
+		var ud := cam.global_position.distance_to(u.global_position)
+		if ud <= hit_d + _body_radius(u) + 0.5:
+			return u
+	return t
+
+
+## A hostile or friendly unit whose projected body (a box from its feet to its head, its hit radius wide, plus a few
+## pixels) holds the cursor; the one nearest the camera. Creatures have no collider (the combat contract is
+## distance-based), so this is how a click lands on them.
+func unit_under_cursor(screen_pos: Vector2) -> Node3D:
+	var cam: Camera3D = player.call("active_camera") if player else null
+	if cam == null:
+		return null
+	var best: Node3D = null
+	var best_d := INF
+	var units: Array[Node3D] = hostile_candidates()
+	units.append_array(friendly_candidates())
+	for n: Node3D in units:
+		var p := n.global_position
+		var d := cam.global_position.distance_to(p)
+		if d > PICK_RANGE or d >= best_d:
+			continue
+		var top := p + Vector3.UP * _body_height(n)
+		if cam.is_position_behind(p) or cam.is_position_behind(top):
+			continue
+		var a := cam.unproject_position(p)
+		var b := cam.unproject_position(top)
+		var mid := (p + top) * 0.5
+		var w := absf(cam.unproject_position(mid + cam.global_transform.basis.x * _body_radius(n)).x - cam.unproject_position(mid).x)
+		var box := Rect2(Vector2(minf(a.x, b.x) - w - PICK_PAD_PX, minf(a.y, b.y) - PICK_PAD_PX),
+			Vector2(absf(a.x - b.x) + 2.0 * (w + PICK_PAD_PX), absf(a.y - b.y) + 2.0 * PICK_PAD_PX))
+		if box.has_point(screen_pos):
+			best_d = d
+			best = n
+	return best
+
+
+static func _body_radius(n: Node) -> float:
+	var r: Variant = n.get("hit_radius")
+	if r == null:
+		r = n.get("radius")
+	return clampf(float(r) if r != null else 0.5, 0.3, 4.0)
+
+
+static func _body_height(n: Node) -> float:
+	var h: Variant = n.get("height")
+	if h != null and float(h) > 0.1:
+		return minf(float(h), 8.0)
+	return clampf(_body_radius(n) * 2.0, 1.8, 6.0)
+
+
+## Right-click without a drag (ch39): select what is under the cursor and act on it: arm the auto-attack on a hostile,
+## use a friendly service or an object. Empty ground does nothing (the selection stays). Returns true when it acted.
+## Outside an adventure the old model stays (right-click targets, left-click on the target acts; PROVISIONAL, B6).
+func right_click(screen_pos: Vector2) -> bool:
+	if not _campaign():
+		return _right_click_legacy(screen_pos)
+	var t := pick_at(screen_pos)
+	if t == null:
+		return false
+	if t != target:
+		set_target(t)
+	return act()
+
+
+## Left-click without a drag (ch39): select only (no new attack). Returns true when something was selected (the
+## Player then skips its own click-to-use pick). Outside an adventure: the old act-on-the-target click.
+func left_click(screen_pos: Vector2) -> bool:
+	if not _campaign():
+		return _left_click_legacy(screen_pos)
+	var t := pick_at(screen_pos)
+	if t == null:
+		return false
+	set_target(t)
+	return true
+
+
+# --- the old mouse model (outside an adventure, unchanged from Oct 12) --------------------------------------------------
+
 ## Right-click without a drag: target what is under the cursor, or clear on empty ground.
-func right_click(screen_pos: Vector2) -> void:
+func _right_click_legacy(screen_pos: Vector2) -> bool:
 	var hit := ray_pick(screen_pos)
 	var t: Node3D = null
 	if not hit.is_empty():
@@ -126,6 +264,7 @@ func right_click(screen_pos: Vector2) -> void:
 	if t == null:
 		t = _nearest_to_ray(screen_pos)
 	set_target(t)
+	return false
 
 
 ## Things without a collider in the ray (creatures are shapeless: the combat contract is distance-based) are found by
@@ -146,6 +285,118 @@ func _nearest_to_ray(screen_pos: Vector2) -> Node3D:
 	return best
 
 
+## Left-click without a drag: on the current target -> act. Returns true when handled.
+func _left_click_legacy(screen_pos: Vector2) -> bool:
+	if not target_valid():
+		return false
+	var hit := ray_pick(screen_pos)
+	var t: Node3D = targetable_from(hit["collider"], int(hit.get("shape", -1))) if not hit.is_empty() else null
+	if t == null:
+		t = _nearest_to_ray(screen_pos)
+	if t != target:
+		return false
+	act()
+	return true
+
+
+# --- the three candidate lists (build-1-40 B6) ------------------------------------------------------------------------
+
+func _campaign() -> bool:
+	var camp := get_node_or_null(^"/root/Campaign")
+	return camp != null and bool(camp.call("is_active"))
+
+
+func _authority() -> Node:
+	var a := ads()
+	return a.call("combat") as Node if a and a.has_method("combat") else null
+
+
+static func _alive(n: Node) -> bool:
+	if n.has_method("is_alive"):
+		return bool(n.call("is_alive"))
+	var hp: Variant = n.get("hp")
+	return hp == null or float(hp) > 0.0
+
+
+## Never selectable: protected actors (the canon "never targeted" ones carry the group or meta "untargetable").
+static func _protected(n: Node) -> bool:
+	return n.is_in_group(&"untargetable") or bool(n.get_meta(&"untargetable", false))
+
+
+static func generation_of(n: Node) -> int:
+	return int(n.get_meta(&"spawn_generation", 0)) if n != null and is_instance_valid(n) else -1
+
+
+func _live3d(n: Node) -> bool:
+	return n != null and is_instance_valid(n) and n is Node3D and n.is_inside_tree() and (n as Node3D).is_visible_in_tree() \
+		and not _protected(n)
+
+
+## A live attackable unit (the combat contract), never an ally, a resource or a protected actor.
+func is_hostile(n: Node) -> bool:
+	if not _live3d(n) or n == player:
+		return false
+	if not n.is_in_group(&"combat_target") or not n.has_method("take_hit"):
+		return false
+	if n.is_in_group(&"campaign_ally") or n.is_in_group(&"gather_node"):
+		return false
+	return _alive(n)
+
+
+func is_friendly(n: Node) -> bool:
+	if n == player and player != null:
+		return true
+	if not _live3d(n):
+		return false
+	for g: StringName in FRIENDLY_GROUPS:
+		if n.is_in_group(g):
+			return _alive(n)
+	return false
+
+
+func is_interactable(n: Node) -> bool:
+	if not _live3d(n) or n == player or is_hostile(n) or is_friendly(n):
+		return false
+	for g: StringName in INTERACT_GROUPS:
+		if n.is_in_group(g):
+			return not n.has_method("is_alive") or bool(n.call("is_alive"))
+	return false
+
+
+## "hostile", "friendly", "neutral" (an object or resource) or "" (nothing).
+func reaction_of(n: Node) -> String:
+	if n == null or not is_instance_valid(n):
+		return ""
+	if is_hostile(n):
+		return "hostile"
+	if is_friendly(n):
+		return "friendly"
+	return "neutral"
+
+
+func hostile_candidates() -> Array[Node3D]:
+	return _gather(HOSTILE_GROUPS, is_hostile)
+
+
+func friendly_candidates() -> Array[Node3D]:
+	return _gather(FRIENDLY_GROUPS, func(n: Node) -> bool: return n != player and is_friendly(n))
+
+
+func interactable_candidates() -> Array[Node3D]:
+	return _gather(INTERACT_GROUPS, is_interactable)
+
+
+func _gather(groups: Array[StringName], ok: Callable) -> Array[Node3D]:
+	var out: Array[Node3D] = []
+	if not is_inside_tree():
+		return out
+	for g: StringName in groups:
+		for n: Node in get_tree().get_nodes_in_group(g):
+			if n is Node3D and not out.has(n) and bool(ok.call(n)):
+				out.append(n as Node3D)
+	return out
+
+
 func _candidates() -> Array:
 	var out: Array = []
 	for g: StringName in [&"combat_target", &"targetable"]:
@@ -161,7 +412,13 @@ func set_target(t: Node3D) -> void:
 	if t == target:
 		return
 	stop_acting()
+	var old: Node3D = target if is_instance_valid(target) else null
 	target = t
+	_watch_exit(old, false)
+	_watch_exit(t, true)
+	target_gen = generation_of(t)
+	if t != null and is_hostile(t):
+		last_hostile = t
 	target_changed.emit(t)
 
 
@@ -169,8 +426,143 @@ func clear_target() -> void:
 	set_target(null)
 
 
-## Tab: the next target in front, nearest first, cycling.
-func cycle_target() -> Node3D:
+## build-1-40 B6: a selected (or focused) node that leaves the tree (despawn, free) drops out of the selection at once,
+## so nobody (the old ability bar, the combat authority, the HUD bridge) ever reads a freed reference.
+func _watch_exit(n: Node, on: bool) -> void:
+	if n == null or not is_instance_valid(n) or n == player:
+		return
+	var have: Callable = Callable()
+	for c: Dictionary in n.tree_exiting.get_connections():
+		var cc: Callable = c["callable"]
+		if cc.get_object() == self and cc.get_method() == &"_on_selected_exiting":
+			have = cc
+	if on and not have.is_valid():
+		n.tree_exiting.connect(_on_selected_exiting.bind(n))
+	elif not on and have.is_valid() and n != focus and n != target:
+		n.tree_exiting.disconnect(have)
+
+
+func _on_selected_exiting(n: Node) -> void:
+	if n == focus:
+		focus = null
+		focus_changed.emit(null)
+	if n == target:
+		stop_acting()
+		target = null
+		target_gen = -1
+		target_changed.emit(null)
+
+
+## Tab (reverse = Shift+Tab). In an adventure: the ch39 hostile cycle; outside one: the old mixed list.
+func cycle_target(reverse: bool = false) -> Node3D:
+	if _campaign():
+		return _cycle("hostile", reverse)
+	return _cycle_legacy(reverse)
+
+
+## Ctrl+Tab (reverse = Ctrl+Shift+Tab): allies and story NPCs in front (the same order rules).
+func cycle_friendly(reverse: bool = false) -> Node3D:
+	return _cycle("friendly", reverse)
+
+
+## The eligible units of a cycle: within CYCLE_RANGE (3D) and the forward CYCLE_CONE_DEG of the camera's view,
+## sorted by distance (0.1 m), then the angle from the screen centre (0.1 degree), then the instance id.
+func cycle_list(kind: String) -> Array[Node3D]:
+	var cam: Camera3D = player.call("active_camera") if player else null
+	var eye := cam.global_position if cam else player.global_position
+	var fwd := -(cam.global_transform.basis.z if cam else player.global_transform.basis.z)
+	var flat := Vector3(fwd.x, 0.0, fwd.z)
+	flat = flat.normalized() if flat.length() > 0.01 else Vector3.FORWARD
+	var rows: Array = []
+	for n: Node3D in (hostile_candidates() if kind == "hostile" else friendly_candidates()):
+		var d := n.global_position.distance_to(player.global_position)
+		if d > CYCLE_RANGE:
+			continue
+		var to := n.global_position - player.global_position
+		to.y = 0.0
+		if to.length() > 0.01 and rad_to_deg(flat.angle_to(to.normalized())) > CYCLE_CONE_DEG * 0.5:
+			continue
+		var view := (n.global_position + Vector3.UP * 0.9) - eye
+		var ang := rad_to_deg(fwd.angle_to(view.normalized())) if view.length() > 0.01 else 0.0
+		rows.append([roundi(d * 10.0), roundi(ang * 10.0), n.get_instance_id(), n])
+	rows.sort_custom(_row_less)
+	var out: Array[Node3D] = []
+	for r: Array in rows:
+		out.append(r[3] as Node3D)
+	return out
+
+
+static func _row_less(a: Array, b: Array) -> bool:
+	for k: int in 3:
+		if int(a[k]) != int(b[k]):
+			return int(a[k]) < int(b[k])
+	return false
+
+
+func _cycle(kind: String, reverse: bool) -> Node3D:
+	var order: Array[Node3D] = []
+	if kind == _cycle_kind and clock < _cycle_until:
+		for v: Variant in _cycle_order:   # the frozen order, skipping what became invalid (or was freed)
+			if is_instance_valid(v) and (is_hostile(v as Node) if kind == "hostile" else is_friendly(v as Node)):
+				order.append(v as Node3D)
+	if order.is_empty():
+		order = cycle_list(kind)
+	_cycle_kind = kind
+	_cycle_order = order
+	_cycle_until = clock + CYCLE_FREEZE_S
+	if order.is_empty():
+		return null
+	var i := order.find(target)
+	if i < 0:
+		i = order.size() - 1 if reverse else 0
+	else:
+		i = posmod(i + (-1 if reverse else 1), order.size())
+	set_target(order[i])
+	return target
+
+
+## F1 (not bound yet: the ch39 preset is Tyler's call): select yourself.
+func select_self() -> void:
+	set_target(player)
+
+
+## G (not bound yet): the last valid hostile.
+func select_last_hostile() -> Node3D:
+	if last_hostile != null and is_instance_valid(last_hostile) and is_hostile(last_hostile):
+		set_target(last_hostile)
+		return target
+	return null
+
+
+## The selected unit's own target (F, not bound yet): what a creature is attacking, or null.
+func target_of_target() -> Node3D:
+	if not target_valid():
+		return null
+	for prop: String in ["threat_target", "aggro_target", "_target"]:
+		var v: Variant = target.get(prop)
+		if v is Node3D and is_instance_valid(v):
+			return v as Node3D
+	return null
+
+
+## A second unit to watch (ch39 focus): never replaces the selection and never attacks by itself.
+func set_focus(n: Node3D) -> void:
+	var f: Node3D = n if n != null and (is_hostile(n) or is_friendly(n)) else null
+	if f == focus:
+		return
+	var old: Node3D = focus if is_instance_valid(focus) else null
+	focus = f
+	_watch_exit(old, false)
+	_watch_exit(f, true)
+	focus_changed.emit(f)
+
+
+func focus_valid() -> bool:
+	return focus != null and is_instance_valid(focus) and focus.is_inside_tree() and (is_hostile(focus) or is_friendly(focus))
+
+
+## The old Tab (outside an adventure): the next target in front, nearest first, cycling.
+func _cycle_legacy(reverse: bool = false) -> Node3D:
 	var fwd := -player.global_transform.basis.z
 	fwd.y = 0.0
 	var list: Array = []
@@ -186,10 +578,10 @@ func cycle_target() -> Node3D:
 	list.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
 	if list.is_empty():
 		return null
-	var i := 0
+	var i := list.size() - 1 if reverse else 0
 	for k: int in list.size():
 		if list[k][1] == target:
-			i = (k + 1) % list.size()
+			i = posmod(k + (-1 if reverse else 1), list.size())
 	set_target(list[i][1])
 	return target
 
@@ -198,6 +590,8 @@ func target_valid() -> bool:
 	if target == null or not is_instance_valid(target) or not target.is_inside_tree():
 		return false
 	if target.has_method("is_alive") and not bool(target.call("is_alive")):
+		return false
+	if generation_of(target) != target_gen:   # build-1-40 B6: a respawned or reused actor is not the selected one
 		return false
 	return true
 
@@ -231,7 +625,7 @@ func in_reach(t: Node3D = null) -> bool:
 		return false
 	var a := player.global_position
 	var b := tt.global_position
-	var dy_ok := 9.0 if tt.is_in_group(&"gather_node") and bool(tt.get("fishing")) else 4.0   # a bank stands above the water
+	var dy_ok := 9.0 if tt.is_in_group(&"gather_node") and tt.get("fishing") == true else 4.0   # a bank stands above the water (B6: a node without "fishing" is not one)
 	return Vector2(a.x - b.x, a.z - b.z).length() <= reach_for(tt) and absf(a.y - b.y) < dy_ok
 
 
@@ -247,6 +641,12 @@ func target_kind(t: Node3D = null) -> String:
 		return "chest"
 	if tt.is_in_group(&"bag_pickup"):
 		return "pickup"
+	if tt == player:   # build-1-40 B6
+		return "self"
+	if is_friendly(tt):
+		return "friendly"
+	if tt.is_in_group(&"campaign_interactable"):
+		return "object"
 	return "thing"
 
 
@@ -262,6 +662,13 @@ func too_far_hint() -> void:
 func act() -> bool:
 	if not target_valid():
 		return false
+	if _campaign():   # build-1-40 B6 (ch39): hostile -> arm the auto-attack (waits out of range); friendly -> its service
+		if is_hostile(target):
+			return arm_auto_attack()
+		if target == player:
+			return false
+		if is_friendly(target) or target.is_in_group(&"campaign_interactable"):
+			return _interact(target)
 	if not in_reach():
 		too_far_hint()
 		return false
@@ -283,31 +690,84 @@ func act() -> bool:
 
 func stop_acting() -> void:
 	auto_attack = false
+	auto_wait = ""
 	if gathering and bool(gathering.call("is_active")):
 		gathering.call("stop", "stopped")
 
 
-## Left-click without a drag: on the current target -> act. Returns true when handled (the Player then skips its own
-## click-to-use pick).
-func left_click(screen_pos: Vector2) -> bool:
-	if not target_valid():
+## build-1-40 B6: arms the auto-attack on the selected hostile (adventure). It stays armed while the target is out of
+## reach (no hits, no auto-walk, no turning) until stop, clear, death or another selection. Returns true when armed.
+func arm_auto_attack() -> bool:
+	if not target_valid() or not is_hostile(target):
 		return false
-	var hit := ray_pick(screen_pos)
-	var t: Node3D = targetable_from(hit["collider"], int(hit.get("shape", -1))) if not hit.is_empty() else null
-	if t == null:
-		t = _nearest_to_ray(screen_pos)
-	if t != target:
-		return false
-	act()
+	cancel_gathering_for_combat()
+	auto_attack = true
+	acted.emit("attack")
+	_tick_auto_attack()
 	return true
 
 
+## T (not bound yet: the ch39 preset is Tyler's call): toggles the auto-attack on the selected hostile.
+func toggle_auto_attack() -> bool:
+	if auto_attack:
+		auto_attack = false
+		auto_wait = ""
+		return false
+	return arm_auto_attack()
+
+
+## build-1-40 B6: the homestead gathering (and the old gathering loop) gives way to a combat action, so it never keeps
+## the HUD cast slot (ch60: cancel_for_combat_or_ui from the real dispatch points).
+func cancel_gathering_for_combat() -> void:
+	if gathering and bool(gathering.call("is_active")):
+		gathering.call("stop", "combat")
+	if not is_inside_tree():
+		return
+	for n: Node in get_tree().get_nodes_in_group(&"use_priority"):
+		if n.has_method("cancel_for_combat_or_ui") and n.get("active") != null and str(n.get("active")) != "":
+			n.call("cancel_for_combat_or_ui")
+
+
+## build-1-40 B6: uses an interactable (or a friendly's service) WITHOUT touching the selection (ch39: interacting
+## never overwrites a valid combat target). Returns true when something started.
+func _interact(n: Node3D) -> bool:
+	if n == null or not is_instance_valid(n):
+		return false
+	if n.is_in_group(&"campaign_interactable") and n.has_method("act"):
+		if n.has_method("is_available") and not bool(n.call("is_available")):
+			return false
+		var at: Vector3 = n.call("interact_position") if n.has_method("interact_position") else n.global_position
+		var rng: float = float(n.get("range_m")) if n.get("range_m") != null else 3.0
+		if at.distance_to(player.global_position + Vector3(0, 1.0, 0)) > rng:
+			too_far_hint()
+			return false
+		n.call("act", player)
+		interactions += 1
+		acted.emit("use")
+		return true
+	if not in_reach(n):
+		too_far_hint()
+		return false
+	if n.is_in_group(&"gather_node"):
+		var ok := bool(gathering.call("start", n))
+		if ok:
+			interactions += 1
+		return ok
+	if n.has_method("use"):
+		n.call("use")
+		interactions += 1
+		acted.emit("use")
+		return true
+	return false
+
+
 ## E: the current target if it is in reach, otherwise the nearest usable thing in reach (fishing: E answers a bite).
-## Returns true when handled.
+## Returns true when handled. build-1-40 B6: in an adventure a selected hostile is never replaced by what E uses.
 func use_pressed() -> bool:
 	if bool(gathering.call("is_active")) and bool(gathering.call("on_use")):
 		return true
-	if target_valid() and in_reach():
+	var keep := _campaign() and target_valid() and is_hostile(target)
+	if target_valid() and in_reach() and not keep:
 		return act()
 	var best: Node3D = null
 	var best_d := INF
@@ -323,6 +783,8 @@ func use_pressed() -> bool:
 				best_d = d
 				best = n3
 	if best:
+		if keep:
+			return _interact(best)
 		set_target(best)
 		return act()
 	return false
@@ -333,6 +795,7 @@ func _physics_process(delta: float) -> void:
 	if target != null and not target_valid():
 		var was := target
 		target = null
+		target_gen = -1
 		stop_acting()
 		target_changed.emit(null)
 		if was != null and is_instance_valid(was) and was.has_method("is_alive"):
@@ -357,6 +820,10 @@ func _tick_auto_attack() -> void:
 		return
 	if not target_valid() or not target.is_in_group(&"combat_target"):
 		auto_attack = false
+		auto_wait = ""
+		return
+	if _campaign():
+		_tick_campaign_auto_attack()
 		return
 	if _moving():
 		auto_attack = false
@@ -369,6 +836,54 @@ func _tick_auto_attack() -> void:
 	var c := _combat()
 	if c and str(c.get("move_id")) == "" and not bool(c.call("is_flying")):
 		c.call("light")
+
+
+## build-1-40 B6 (ch39): the armed auto-attack in an adventure. The swing is the combat authority's (player_combat.light
+## -> CombatAuthority.auto_attack, the class's level-1 technique at its own cadence); here it only waits: out of reach
+## it stays armed with a throttled "Out of range" hint, never walks, never turns the player.
+func _tick_campaign_auto_attack() -> void:
+	if not is_hostile(target):
+		auto_attack = false
+		auto_wait = ""
+		return
+	var au := _authority()
+	var basic := basic_attack_id()
+	if au == null or basic == "":
+		auto_wait = "unavailable"
+		return
+	var why := str(au.call("can_use", basic, target))
+	auto_wait = why
+	if why == "out_of_range":
+		_throttled_hint("Out of range", "too_far")
+		return
+	if why != "":
+		return   # gcd, cooldown, resource, channeling: wait for the next tick
+	var c := _combat()
+	if c:
+		c.call("light")
+	else:
+		au.call("auto_attack")
+
+
+## The class's basic attack (its level-1 signature technique), "" outside an adventure.
+func basic_attack_id() -> String:
+	var au := _authority()
+	if au == null or not _campaign():
+		return ""
+	for id: Variant in (au.call("class_info", "") as Dictionary).get("abilities", []):
+		var ab: Dictionary = au.call("ability", str(id))
+		if int(ab.get("level", 0)) == 1 and str(ab.get("kind", "")) == "signature":
+			return str(id)
+	return ""
+
+
+func _throttled_hint(text: String, key: String) -> void:
+	if clock - _hint_at < HINT_EVERY_S:
+		return
+	_hint_at = clock
+	var n := get_node_or_null(^"/root/Notify")
+	if n:
+		n.call("post", "hint", text, {"key": key, "priority": 0})
 
 
 func _face(p: Vector3) -> void:
@@ -406,9 +921,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ranged_shot"):
 		run_ability("wind_shot")
 	elif event.is_action_pressed("target_next"):
-		cycle_target()
+		# build-1-40 B6 (ch39): Shift+Tab reverses; Ctrl+Tab / Ctrl+Shift+Tab cycle friendly units
+		var mods := event as InputEventWithModifiers
+		var shift := mods != null and mods.shift_pressed
+		if mods != null and mods.ctrl_pressed:
+			cycle_friendly(shift)
+		else:
+			cycle_target(shift)
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("target_act"):
+	elif event.is_action_pressed("target_act"):   # a gamepad button (the mouse goes through left_click / right_click)
 		if not target_valid():
 			cycle_target()
 		act()
@@ -455,6 +976,8 @@ func blocked_reason(id: String) -> String:
 	var a: Dictionary = ads().call("ability", id)
 	if a.is_empty():
 		return "unknown"
+	if bool(ads().call("is_class_ability", id)):   # build-1-40 B6: a class technique is the combat authority's call
+		return class_blocked_reason(id)
 	if not bool(ads().call("is_unlocked", id)) or not bool(ads().call("is_usable_kind", id)):
 		return "locked"
 	if ready_in(id) > 0.0:
@@ -476,6 +999,26 @@ func blocked_reason(id: String) -> String:
 	return ""
 
 
+## build-1-40 B6: the combat authority's verdict on a class technique, in this file's words ("" = it can run now;
+## a press in the last 0.15 s of the GCD is accepted: the authority queues it).
+func class_blocked_reason(id: String) -> String:
+	var au := _authority()
+	if au == null:
+		return "unknown"
+	if not is_instance_valid(target):   # never let the authority read a freed selection
+		target = null
+		if target_gen != -1:   # it was a real selection (target_gen is -1 only with nothing selected): tell listeners once
+			target_gen = -1
+			stop_acting()
+			target_changed.emit(null)
+	var why := str(au.call("can_use", id, null))
+	if why == "gcd":
+		var q: float = float((au.get_script() as GDScript).get_script_constant_map().get("QUEUE_S", 0.15))
+		if float(au.call("gcd_left")) <= q + 0.0001:
+			return ""
+	return str(CLASS_WHY.get(why, why))
+
+
 func run_ability(id: String) -> bool:
 	if not _controls_ok():
 		return false
@@ -486,6 +1029,8 @@ func run_ability(id: String) -> bool:
 	if why != "":
 		return false
 	var a: Dictionary = ads().call("ability", id)
+	if bool(a.get("campaign", false)):   # build-1-40 B6: a class technique first ends the homestead gathering
+		cancel_gathering_for_combat()
 	var does: Dictionary = a.get("does", {})
 	var ok := false
 	match str(does.get("kind", "")):
@@ -506,7 +1051,7 @@ func _run_move(does: Dictionary) -> bool:
 	var c := _combat()
 	if c == null or c.get("avatar") == null or bool(c.call("is_flying")):
 		return false
-	if target_valid() and target_kind() == "creature" and in_reach():
+	if target_valid() and target_kind() == "creature" and in_reach() and not _campaign():   # B6: no auto-turn (ch39)
 		_face(target.global_position)
 	if does.has("id"):   # Oct 15: a named move from data/combat/moves.json (Warrior Orange's kit)
 		return bool(c.call("start_ability_move", str(does["id"])))
