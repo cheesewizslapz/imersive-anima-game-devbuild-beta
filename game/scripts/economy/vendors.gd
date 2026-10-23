@@ -176,6 +176,23 @@ func _row(vendor_id: String, item_id: String) -> Dictionary:
 	for e: Variant in campaign_vendor(vendor_id).get("stock", []):
 		if str((e as Dictionary).get("item", "")) == item_id:
 			return e
+	return _licence_row(vendor_id, item_id)
+
+
+## A riding licence sold by its trainer's stable (canon licenses.json via the catalog's "licences"; build-1-40 OQ 40,
+## 2026-10-23): not a stock row (the stock mirrors canon), a service row made here.
+func _licence_row(vendor_id: String, item_id: String) -> Dictionary:
+	var actor := str(campaign_vendor(vendor_id).get("actor", ""))
+	if actor == "" or not FileAccess.file_exists(CAMPAIGN_PATH):
+		return {}
+	var doc: Variant = JSON.parse_string(FileAccess.get_file_as_string(CAMPAIGN_PATH))
+	for l: Variant in (doc as Dictionary).get("licences", []) if doc is Dictionary else []:
+		var ld: Dictionary = l
+		if str(ld.get("id", "")) == item_id and str(ld.get("trainer", "")) == actor:
+			return {"id": vendor_id + "_" + item_id, "item": item_id, "name": str(ld.get("name", item_id)),
+				"price_copper": int(ld.get("price_copper", 0)), "stock": "Character licence", "service": "licence",
+				"requires_flags": ["ground_qualified"] if item_id == "LICENSE_GROUND" else [], "owned_flag": item_id + "_owned",
+				"overall_level": int(ld.get("overall_level", 1)), "requirement": str(ld.get("effect", ""))}
 	return {}
 
 

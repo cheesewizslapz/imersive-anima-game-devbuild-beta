@@ -25,7 +25,9 @@ func _arg(key: String, n: int = 1) -> PackedStringArray:
 
 func _v3(key: String) -> Variant:
 	var a := _arg(key, 3)
-	return Vector3(float(a[0]), float(a[1]), float(a[2])) if a.size() == 3 else null
+	if a.size() != 3:
+		return null
+	return Vector3(float(a[0]), float(a[1]), float(a[2]))
 
 
 func _frames(n: int) -> void:
@@ -84,7 +86,7 @@ func _run() -> void:
 		player.global_position = pp
 	var cam_at: Variant = _v3("--cam")
 	var look: Variant = _v3("--look")
-	if _arg("--night").size() >= 0 and OS.get_cmdline_user_args().has("--night"):
+	if OS.get_cmdline_user_args().has("--night"):
 		var dn: Variant = current_scene.get("day_night")
 		if dn is Node:
 			(dn as Node).set("mood", 1.0)
