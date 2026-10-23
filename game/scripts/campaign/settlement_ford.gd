@@ -1178,6 +1178,28 @@ func _retire_greybox(holder: Node) -> int:
 	return n
 
 
+## Hides the opening director's greybox inn (meshes off, colliders off) once the art inn stands. True when done.
+func _retire_greybox_inn() -> bool:
+	if inn.is_empty() or not bool(inn.get("art", false)) or bool(inn.get("greybox_hidden", false)):
+		return true   # nothing to do: no art inn (keep the greybox) or already retired
+	var ford := _ford()
+	var dena := ford.get_node_or_null(^"DenaInn") if ford else null
+	if dena == null or dena.get_child_count() == 0:
+		return false
+	inn["greybox_colliders_disabled"] = _retire_greybox(dena)
+	inn["greybox_hidden"] = true
+	return true
+
+
+func _on_node_added_for_inn(n: Node) -> void:
+	if n.name != &"DenaInn":
+		return
+	# the holder's meshes and colliders are added right after it: retire on the next frame
+	await get_tree().process_frame
+	if _retire_greybox_inn() and get_tree().node_added.is_connected(_on_node_added_for_inn):
+		get_tree().node_added.disconnect(_on_node_added_for_inn)
+
+
 func _inn_real() -> void:
 	var site: Variant = _site("SITE_OPEN_INN")
 	if not (site is Vector3):
@@ -1199,12 +1221,10 @@ func _inn_real() -> void:
 	var n := rec["node"] as Node3D
 	var oy := s.y - fl
 	inn = {"node": n, "origin": Vector3(at.x, oy, at.y), "yaw": INN_YAW, "floor_y": s.y, "upper_y": oy + INN_UPPER, "art": bool(rec["art"])}
-	var ford := _ford()
-	if ford:
-		var dena := ford.get_node_or_null(^"DenaInn")
-		if dena:
-			inn["greybox_colliders_disabled"] = _retire_greybox(dena)
-			inn["greybox_hidden"] = true
+	if not _retire_greybox_inn():
+		# The opening director builds its greybox ford when an adventure starts, which can be after this module
+		# (hub_main mounts us first). Retire it as soon as its DenaInn holder appears.
+		get_tree().node_added.connect(_on_node_added_for_inn)
 	if not bool(rec["art"]):
 		return
 	_open_stair_well(n)
