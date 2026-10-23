@@ -920,10 +920,12 @@ func _campaign_walk() -> void:
 				var giver := str(((qr.get("quests") as Dictionary).get(q, {}) as Dictionary).get("giver", ""))
 				var found := await _answering(giver)
 				var pressed: Array[String] = []
-				for n: Node3D in found:
-					if str(qr.call("quest_status", q)) == "active":
+				for _press: int in 3:   # a pending reward choice from this giver shows first, then the offer
+					for n: Node3D in found:
+						if str(qr.call("quest_status", q)) == "active":
+							break
+						pressed.append("%s:%s" % [str(n.name), str(await _e_at(n, ["accept"]))])
 						break
-					pressed.append("%s:%s" % [str(n.name), str(await _e_at(n, ["accept"]))])
 				if str(qr.call("quest_status", q)) != "active":
 					qr.call("accept", q)
 					_info("part 4: %s accepted through the runner (no offer by E)" % q, "giver %s, pressed %s, status was %s" % [giver, str(pressed), st])
@@ -954,6 +956,13 @@ func _campaign_walk() -> void:
 	if _inside() != null:
 		await _leave_dungeon()
 	print("WATCHREAL MAIN FURTHEST %s (level %d, %d stated filler kills)" % [main_furthest, int(camp.call("level_of_class")), filler_kills])
+	var pend: Dictionary = qr.call("pending_equipment")
+	var claimed := 0
+	for v: Variant in (camp.call("section", "equipment_choices") as Dictionary).values():
+		if str((v as Dictionary).get("claimed", "")) != "":
+			claimed += 1
+	_check(pend.is_empty() and claimed >= 7, "every main-quest reward choice (MQ01-MQ07) was offered in conversation and taken by E",
+		"claimed %d, still pending %s" % [claimed, str(pend.keys())])
 	for w: String in walk_stalls:
 		print("WATCHREAL MAIN STALL %s" % w)
 	_check(main_furthest == "MQ07 complete" and int(camp.call("level_of_class")) >= 40,

@@ -49,6 +49,7 @@ var staging: Node3D
 var ford: Node3D
 var sp: Node
 var runner: Node
+var reward_offers := 0
 var player: CharacterBody3D
 var uid := ""
 var cases: Dictionary = {}
@@ -182,6 +183,9 @@ func _converse(want: Array = []) -> void:
 		else:
 			var opts: Array = st.get("options", [])
 			var pick := 0
+			if not opts.is_empty() and str((opts[0] as Dictionary).get("act", "")) == "claim":
+				reward_offers += 1
+				pick = opts.size() - 1   # "Decide later": this test claims explicitly (full-bag case)
 			for i: int in opts.size():
 				var o: Dictionary = opts[i]
 				if want.has(str(o.get("value", ""))) or want.has(str(o.get("act", ""))):
@@ -510,6 +514,9 @@ func _clash() -> void:
 	await _near(sup, Vector3(1.2, 0, 0))
 	await _act(sup)
 	await _frames(4)
+	# 2026-10-23: MQ01 ends on an object, so its reward choice opens by itself; _act answers "Decide later" (the
+	# full-bag claim is tested at OPEN10)
+	_check(reward_offers >= 1, "MQ01's reward choice opens by itself when the quest ends on an object", "offers %d" % reward_offers)
 	var copper1 := int(root.get_node("Economy").call("copper", uid))
 	_check(_beat() == "OPEN10" and copper1 - copper0 == 12000 and _count("EQ_01_LONGSWORD") == 1 and _flag("pack_recovered") and _flag("dawn_inspected")
 		and (qr.call("pending_equipment") as Dictionary).size() == 1, "OPEN09 the recovered pack ends MQ01: 12,000 copper, one pending C/T1 equipment choice, no second kit",
