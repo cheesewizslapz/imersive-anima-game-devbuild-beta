@@ -1,0 +1,133 @@
+{
+ "run_id": "20261023-161352",
+ "tier": "smoke",
+ "jobs": [
+  "art_registry",
+  "compile",
+  "scene_load",
+  "watchdog_start",
+  "homestead",
+  "encounters"
+ ],
+ "passed": 5,
+ "total": 6,
+ "results": [
+  {
+   "name": "compile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 8.4,
+   "tail": [
+    "COMPILE scripts=404 failed=0 []",
+    "COMPILE RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-161352/compile.log"
+  },
+  {
+   "name": "scene_load",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 35.9,
+   "tail": [
+    "TEST   WARNING res://tests/campaign/test_watchdog_real_play.gd:471 SHADOWED_VARIABLE The local variable \"ed\" is shadowing an already-declared variable at line 69 in the current class.",
+    "TEST other engine messages (not from our files): 3",
+    "TEST   (engine) WARNING servers/rendering/rendering_server.compat.inc:62 instance_reset_physics_interpolation() is deprecated. ",
+    "TEST   (engine) WARNING core/variant/variant_utility.cpp:1033 region_r02_quarry: no dry ground for the S77 theft camp within 48 m of (-560.0, 1290.0) ",
+    "TEST   (engine) WARNING core/variant/variant_utility.cpp:1033 wild_flora: no Terrain3D found; off ",
+    "TEST 16/16 checks passed in 33.8 s; RESULT FAIL"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-161352/scene_load.log"
+  },
+  {
+   "name": "homestead",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 35.1,
+   "tail": [
+    "HOMESTEAD PASS  the adventure starts standing on the homestead floor at opening_home  at (-1496.0, -14.02568, 904.0), on_floor true, floor top -14.045, ground @StaticBody3D@162:<StaticBody3D#520043376411>",
+    "HOMESTEAD PASS  and stays there (no fall through the floor)  -14.026 -> -14.026",
+    "HOMESTEAD PASS  at least 8 Thaelun trees and 3 Veyrite seams  8 trees, 3 ore",
+    "HOMESTEAD PASS  every node has a walkable stance (not on the node itself) within tool reach  []",
+    "HOMESTEAD PASS  no script errors or warnings from the homestead, gathering, hub or player scripts  ",
+    "HOMESTEAD RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-161352/homestead.log"
+  },
+  {
+   "name": "watchdog_start",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 54.4,
+   "tail": [
+    "WATCHSTART PASS  a checkpoint save is written in the profile  ",
+    "WATCHSTART PASS  the title shows a Continue adventure card for the profile  [\"watch-dog-20261023-161513\"]",
+    "WATCHSTART PASS  Continue adventure reloads the hub in the same profile at the saved revision  profile watch-dog-20261023-161513 rev 0",
+    "WATCHSTART PASS  ...and puts the player back on the homestead floor  at (-1496.0, -14.02568, 904.0), 0.00 m from the house centre, on_floor true, floor top -14.045, ground @StaticBody3D@14930",
+    "WATCHSTART PASS  no script errors or warnings from the campaign, homestead, start screen, loader or hub scripts  ",
+    "WATCHSTART RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-161352/watchdog_start.log"
+  },
+  {
+   "name": "encounters",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.1,
+   "tail": [
+    "ENCOUNTER PASS  activate(ENC_D02_WORK_SPINE) spawns the room's own individuals (D02_ROOM02#1-4) with the stage spec's 20% retreat  [\"D02_ROOM02#1\", \"D02_ROOM02#2\", \"D02_ROOM02#3\", \"D02_ROOM02#4\"]",
+    "ENCOUNTER PASS  when the room's last individual resolves, 'survive' carries ENC_D02_WORK_SPINE and the room spawns nothing again  true",
+    "ENCOUNTER PASS  spawn_room(D13, D13_ROOM02) spawns its four level-11 Ruvashi (680 HP) from dungeon_encounters.json  4",
+    "ENCOUNTER PASS  leaving the adventure removes every campaign individual  ",
+    "ENCOUNTER PASS  no script errors or warnings from the director, the adapter, Drops or this test  ",
+    "ENCOUNTER RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-161352/encounters.log"
+  },
+  {
+   "name": "art_registry",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 2.8,
+   "tail": [
+    "ARTREG PASS  every group is art-track accepted=false  1216 groups",
+    "ARTREG PASS  no STAND-IN labels on art-track dressing  ",
+    "ARTREG PASS  draw groups within the provisional 1500 cap (multimesh per mesh per 30 m cell; most are hidden by visibility range)  1216",
+    "ARTREG PASS  placement is deterministic (seed 20261020)  ",
+    "ARTREG INFO  time_ms=871",
+    "ARTREG RESULT PASS (0 failed)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261023-161352/art_registry.log"
+  }
+ ],
+ "known_errors": {}
+}

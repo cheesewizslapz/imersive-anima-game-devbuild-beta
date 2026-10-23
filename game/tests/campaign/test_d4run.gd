@@ -267,7 +267,7 @@ func _run() -> void:
 	var k := await _kills_to(38, "D4RUN_PRE")
 	_info("band 31-38 closed", "%d stated ordinary kills, level %d" % [k, _level()])
 	await _qride()
-	await _stable()
+	_stable()
 	await _mq07()
 	await _late_sides()
 	await _end()

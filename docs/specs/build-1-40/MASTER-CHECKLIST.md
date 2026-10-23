@@ -27,9 +27,9 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since
 | Vendors and the vendor screen | [T] | vendor_ui |
 | Campaign fast travel | [T] | campaign_travel |
 | Art registry | [T] | art_registry |
-| Art manifest wired (real assets, stand-in fallback) | [B] partial | Ford: 13 art buildings and the art inn in place (cford). Tools, materials, homestead set dressing: not wired. |
-| Tyler's woodland set (D13 drop, hatchet+pick at Crafting 10) | [ ] | Phase 1 item; spec tyler-woodland-weapons.md |
-| Real-key watchdog | [T] to D13 | watchdog_real: OPEN01 -> inn morning -> D13 in/out. Extend past MQ03. |
+| Art manifest wired (real assets, stand-in fallback) | [B] partial | Ford: 13 art buildings + art inn (cford). woodland_dressing now mounted in hub_main (item art, woodland set, homestead set dressing; switch anima/art/woodland_dressing). Not yet looked at rendered; GPU unmeasured. |
+| Tyler's woodland set (D13 drop, hatchet+pick at Crafting 10, no abilities) | [T] | art_registry (items, recipes at bench/Crafting 10, drop rule, no abilities, roll_campaign hook); cford (real D13 first clear gives a Warrior the battle-axe) |
+| Real-key watchdog | [T] to level 40 | watchdog_real: OPEN01 -> inn morning -> D13 in/out -> MQ03..MQ07 by E (generic tracker-follower), level 40 at Confluence, 0 filler kills |
 | Performance at the homestead / Ford | [ ] | not measured since the build (no GPU here) |
 
 ## Band 1-5: home (R01)
@@ -57,8 +57,8 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Fixed since
 | D13 Rootshelter Grotto, boss CR001 Ruvashi | [T] | cford, watchdog_real (door in/out) |
 | Sides S01 S03 S05 S06 S07 S09 S11 S15 S16 S28 S29 S77 | [T] scripted | cford |
 | Level 17 by quest sums | [T] | cford |
-| Tyler woodland battle-axe + chain blades (D13 first clear by class, 15% after) | [ ] | |
-| Woodland hatchet + pickaxe (Crafting 10) | [ ] | |
+| Tyler woodland battle-axe + chain blades (D13 first clear by class, 15% after) | [T] | cford, art_registry |
+| Woodland hatchet + pickaxe (Crafting 10) | [T] data/rules | art_registry (recipe book, locked below 10); crafting it in play not walked |
 
 ## Band 14-24: Lantern Uplands (R02), MQ04
 | Item | Status | Evidence |

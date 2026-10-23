@@ -94,6 +94,8 @@ func _ready() -> void:
 	add_child(load("res://world_backdrop/backdrop_hub8k.tscn").instantiate())   # terrain8k (Oct 12): the far horizon refitted around the 8 km ground (was backdrop_hub.tscn, kept), at the origin
 	add_child(load("res://scripts/props/villages_world.gd").new())   # villages (Oct 13): three starter tribal villages from data/world8k/villages.json (scripts/props/)
 	add_child(load("res://scenes/homestead/homestead.tscn").instantiate())   # build-1-40 A3 (Oct 20): the woodland homestead, its forest and starter gathering at (-1496, -14.354, 904) (scripts/homestead/)
+	if bool(ProjectSettings.get_setting("anima/art/woodland_dressing", true)):   # build-1-40 (2026-10-23): art wiring (item art, Tyler's woodland set registered, homestead set dressing); set false to fall back to the stand-ins
+		add_child(load("res://scripts/campaign/woodland_dressing.gd").new())
 	# build-1-40 task M (Oct 20, UNTESTED): stage-C/D hub modules, after the homestead and before the npc spawner
 	(load("res://scripts/campaign/settlement_ford.gd") as GDScript).call("mount", self)   # C2: Old Crown Ford (SET01)
 	(load("res://scripts/campaign/region_r02_quarry.gd") as GDScript).call("mount", self)   # D1: Lantern Quarry (R02), S77 camp

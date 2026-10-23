@@ -283,7 +283,7 @@ func _modules() -> void:
 		elif path.ends_with("dungeon_instance.gd"):
 			mounted = current_scene.find_child("CampaignDungeons", true, false) != null
 		print("WATCHREAL MODULE %s mounted=%s" % [label, mounted])
-	var ed: Node = root.get_node("Drops").call("encounters") if root.has_node("Drops") else null
+	ed = root.get_node("Drops").call("encounters") if root.has_node("Drops") else null
 	print("WATCHREAL MODULE encounter_director (B4, Drops.encounters()) mounted=%s" % (ed != null))
 	print("WATCHREAL MODULE grave_service (B7, /root/GraveService) present_now=%s" % root.has_node("GraveService"))
 	print("WATCHREAL MODULE DialogueRunner autoload (B2) registered=%s" % ProjectSettings.has_setting("autoload/DialogueRunner"))
@@ -421,7 +421,7 @@ func _staged(id: String) -> Node3D:
 
 ## E at a story NPC of the real spawner (waits for it to stand at a station first).
 func _talk(npc_id: String, beat: String, want: Array = []) -> bool:
-	var sp: Node = dir.call("spawner")
+	sp = dir.call("spawner")
 	var n: Node3D = sp.call("npc", npc_id) as Node3D if sp else null
 	await _until(func() -> bool: return n != null and int(n.get("station")) >= 0 and n.is_visible_in_tree(), 300)
 	if n == null or not n.is_visible_in_tree():
@@ -459,7 +459,7 @@ func _moved(beat: String, why: String) -> bool:
 func _mq02_real() -> void:
 	if _beat() != "OPEN10":
 		return
-	var sp: Node = dir.call("spawner")
+	sp = dir.call("spawner")
 	if sp == null:
 		stalls.append("OPEN10 no npc_spawner (CampaignNpcs) in the real hub")
 		return
@@ -468,7 +468,7 @@ func _mq02_real() -> void:
 	if not await _talk("NPC001", "OPEN10") or not _moved("OPEN10", "E at Bartle did not move the beat"):
 		return
 	# OPEN11: the scavengers come (A alone, then B and C); struck through take_hit (stated speed-up), C retreats at 15 %
-	var ed: Node = root.get_node("Drops").call("encounters")
+	ed = root.get_node("Drops").call("encounters")
 	var road := _canon("SITE_OPEN_ROAD")
 	await _put(road + Vector3(-3.0, 0.0, -2.0))
 	if not await _until(func() -> bool: return ed.call("live_node", "OPEN_SCAVENGER_A") != null, 900):
