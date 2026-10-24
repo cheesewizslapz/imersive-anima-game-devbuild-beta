@@ -513,7 +513,7 @@ func poll() -> void:
 func pin_feed() -> Array:
 	var out: Array = []
 	for p: Dictionary in Interaction.objective_pins(get_tree()):
-		out.append({"x": float(p["x"]), "z": float(p["z"]), "kind": str(p["kind"]), "title": str(p["title"])})
+		out.append({"x": float(p["x"]), "y": float(p["y"]), "z": float(p["z"]), "kind": str(p["kind"]), "title": str(p["title"]), "quest": str(p["quest"]), "id": str(p["id"])})
 	return out
 
 

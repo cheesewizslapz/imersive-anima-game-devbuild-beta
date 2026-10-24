@@ -106,6 +106,11 @@ static func objective_pins(tree: SceneTree) -> Array[Dictionary]:
 	for row: Variant in qr.call("tracker"):
 		var t: Dictionary = row
 		var rid := str(t.get("record", ""))
+		if rid == "" and str(t.get("giver", "")) != "":   # a main quest on offer: its giver
+			var gp: Variant = live.get(str(t["giver"]))
+			if gp != null:
+				out.append(_pin(str(t["giver"]), str(t.get("id", "")), "", str(t.get("title", "")), "", "offer", gp as Vector3))
+			continue
 		if not records.has(rid) or not bool(qr.call("requires_ok", rid)):
 			continue
 		var r: Dictionary = records[rid]
@@ -137,6 +142,15 @@ static func objective_pins(tree: SceneTree) -> Array[Dictionary]:
 				continue
 			out.append(_pin(id, str(t.get("id", "")), rid, title, text, str(w[1]), pos as Vector3))
 			n_rec += 1
+		if n_rec == 0:   # a placed marker that serves this step (the encounter's den or camp) beats the bare site
+			for mk: String in _record_markers(rid):
+				var mp: Variant = live.get(mk)
+				if mp == null:
+					mp = qr.call("site_position", mk)
+				if mp != null:
+					out.append(_pin(mk, str(t.get("id", "")), rid, title, text, "objective", mp as Vector3))
+					n_rec += 1
+					break
 		if n_rec == 0:
 			var site := str(ob.get("site_id", ""))
 			var sp: Variant = live.get(site)
@@ -144,7 +158,31 @@ static func objective_pins(tree: SceneTree) -> Array[Dictionary]:
 				sp = qr.call("site_position", site)
 			if sp != null:
 				out.append(_pin(site, str(t.get("id", "")), rid, title, text, "objective", sp as Vector3))
+	# side quests on offer: their givers ("!" on the minimap when near, and over the NPC in the world)
+	var quests: Dictionary = qr.get("quests")
+	for q: String in qr.call("available_quests"):
+		var g := str((quests.get(q, {}) as Dictionary).get("giver", ""))
+		if str((quests.get(q, {}) as Dictionary).get("kind", "")) == "side" and live.has(g):
+			out.append(_pin(g, q, "", str((quests[q] as Dictionary).get("title", q)), "", "offer", live[g] as Vector3))
 	return out
+
+
+static var _markers_by_record: Dictionary = {}
+
+
+## Placement rows (markers and objects) whose "uses" name a record: record id -> [placement ids].
+static func _record_markers(rid: String) -> Array:
+	if _markers_by_record.is_empty():
+		_markers_by_record["_loaded"] = []
+		var doc: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/campaign/placements.json")) if FileAccess.file_exists("res://data/campaign/placements.json") else null
+		if doc is Dictionary:
+			for row: Variant in (doc as Dictionary).get("objects", []):
+				for u: Variant in (row as Dictionary).get("uses", []):
+					var k := str((u as Dictionary).get("record", ""))
+					if not _markers_by_record.has(k):
+						_markers_by_record[k] = []
+					(_markers_by_record[k] as Array).append(str((row as Dictionary).get("id", "")))
+	return _markers_by_record.get(rid, [])
 
 
 static func _pin(id: String, quest: String, rid: String, title: String, text: String, kind: String, p: Vector3) -> Dictionary:

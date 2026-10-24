@@ -34,6 +34,7 @@ signal record_completed(record_id: String, result: Dictionary)
 signal quest_completed(quest_id: String)
 signal tracker_changed(list: Array)
 
+const QuestText := preload("res://scripts/campaign/quest_text.gd")
 const MAIN_PATH := "res://data/campaign/stage_scripts_main.json"
 const SIDE_PATH := "res://data/campaign/stage_scripts_side.json"
 const CANON_MAIN := "res://data/canon/main_quests.json"
@@ -771,7 +772,8 @@ func tracker() -> Array:
 		if rid == "" and str(quests[q]["kind"]) == "main" and quest_status(q) == "offered":
 			# build-1-40 C2: a main quest waiting for acceptance shows who offers it (no record, no pin)
 			out.append({"id": q, "title": str(quests[q]["title"]), "record": "",
-				"objectives": [{"text": "Offered: speak with %s" % _giver_name(q), "cur": 0, "max": 1}]})
+				"objectives": [{"text": "Offered: speak with %s" % _giver_name(q), "action": "Talk to %s to start this quest (press E beside them)" % _giver_name(q),
+					"tip": "", "cur": 0, "max": 1}], "kind": "main", "giver": str(quests[q].get("giver", ""))})
 			continue
 		if rid == "" or not is_tracked(q):
 			continue
@@ -780,8 +782,14 @@ func tracker() -> Array:
 		var text := str(r.get("title", r.get("text", "")))
 		if not requires_ok(rid):
 			text += " (not yet)"
-		out.append({"id": q, "title": str(quests[q]["title"]), "record": rid,
-			"objectives": [{"text": text, "cur": mini(int(entry(q)["count"]), need), "max": need}]})
+		# 2026-10-23 (Tyler: "more description, I have no idea what to do"): the plain instruction and the stage's
+		# longer description go with the short title; the HUD adds where it is (direction and distance)
+		var act := QuestText.action(r, entry(q)["done"], get_tree() if is_inside_tree() else null)
+		var tip := str(r.get("text", ""))
+		if tip.to_lower() == text.to_lower() or tip.to_lower() == act.to_lower():
+			tip = ""
+		out.append({"id": q, "title": str(quests[q]["title"]), "record": rid, "kind": str(quests[q].get("kind", "")),
+			"objectives": [{"text": text, "action": act, "tip": tip, "cur": mini(int(entry(q)["count"]), need), "max": need}]})
 	return out
 
 

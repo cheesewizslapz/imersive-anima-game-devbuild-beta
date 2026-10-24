@@ -35,6 +35,7 @@ Baseline after merging main (run 20261023-144826, all tiers): 43/55. Latest full
 | VFX: MQ06 depot fires (particles, smoke, embers, crackle, steam puff) | [T] wiring + isolated render | d3run; refs/build-1-40/2026-10-23-mq06-fire-vfx-isolated.png (software GL; reads as a fire with a smoke column; not yet seen in the depot at game camera) |
 | VFX: boss landing dust, death dust, phase shake | [T] wiring | campaign_audio |
 | World Tree reveal at MQ07_05 | [T] | d4run |
+| Quest guidance: ! ? ◆ world markers, [E] prompt, key-cap hint, minimap ! pins, tracker instruction + distance/direction + description | [T] wiring / not seen on screen | quest_ui (Tyler request 2026-10-24) |
 | Performance at the homestead / Ford | [ ] | not measured since the build (no GPU here); TESTS-TO-RUN for Tyler |
 
 ## Band 1-5: home (R01)
