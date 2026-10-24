@@ -1,0 +1,91 @@
+{
+ "run_id": "20261024-045817",
+ "tier": "smoke",
+ "jobs": [
+  "compile",
+  "quest_ui",
+  "bag",
+  "charscreen"
+ ],
+ "passed": 3,
+ "total": 4,
+ "results": [
+  {
+   "name": "compile",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 6.7,
+   "tail": [
+    "COMPILE scripts=412 failed=0 []",
+    "COMPILE RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261024-045817/compile.log"
+  },
+  {
+   "name": "charscreen",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 46.3,
+   "tail": [
+    "CHARSCREEN PASS  s19_valka: the weapon's handle lies within 6 cm of the hand bone  own 3.6, maul 3.6, axe 3.6 cm",
+    "CHARSCREEN PASS  s21_szyra loads (its own model, 65 bones)  ",
+    "CHARSCREEN PASS  s21_szyra walks, runs and attacks with the game's animations  11.1 m, states [\"idle\", \"walk\", \"jog\", \"sprint\", \"action\"], action Sword_Regular_A",
+    "CHARSCREEN PASS  s21_szyra: the weapon's handle lies within 6 cm of the hand bone  own 3.6, maul 3.6, axe 3.6 cm",
+    "CHARSCREEN failures: 0",
+    "CHARSCREEN RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261024-045817/charscreen.log"
+  },
+  {
+   "name": "bag",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 24.9,
+   "tail": [
+    "BAG PASS  nothing drops inside the home safe zone, except at the sparring targets  sparring_dummy",
+    "BAG PASS  pickups last 2 minutes  120.0 s",
+    "BAG PASS  walking over a pickup puts it in the bag (auto-loot on)  crystal_shard_violet",
+    "BAG PASS  a pickup disappears when its time is up  ",
+    "BAG failures: 0",
+    "BAG RESULT PASS"
+   ],
+   "log": "/workspace/game/game/tests/results/20261024-045817/bag.log"
+  },
+  {
+   "name": "quest_ui",
+   "ok": false,
+   "pass_found": false,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 1,
+   "seconds": 31.2,
+   "tail": [
+    "QUESTUI PASS  dragging a bag card onto another swaps them  ITEM_HOME_KEEPSAKE now at 12",
+    "QUESTUI FAIL  a bag card's tooltip names and describes the item  Home Keepsake | Keepsakes | Letter, small tool or family token appearance; personal return acknowledgment, no combat advantage. | From: MQ01 choice | Drag onto another card to swap or stack",
+    "QUESTUI PASS  the Bags window builds draggable, described cards  13 cards",
+    "QUESTUI FURTHEST ",
+    "QUESTUI PASS  no script errors from scripts/campaign, and no warnings from the depot module or this test  ",
+    "QUESTUI RESULT FAIL  (1 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261024-045817/quest_ui.log"
+  }
+ ],
+ "known_errors": {}
+}

@@ -227,6 +227,30 @@ func sort_bag(uid: String = "") -> void:
 	_changed(u)
 
 
+## Moves bag card `from` onto position `to` (2026-10-24, Tyler: "can't move items in bag"): the same item with room
+## stacks onto it; otherwise the two cards swap places. True when something changed.
+func move(from: int, to: int, uid: String = "") -> bool:
+	var u := uid if uid != "" else _active_uid()
+	var b := bag(u)
+	if from == to or from < 0 or to < 0 or from >= b.size() or to >= b.size():
+		return false
+	var a: Dictionary = b[from]
+	var c: Dictionary = b[to]
+	var same := str(a.get("id", "")) == str(c.get("id", "")) and (a.get("state", {}) as Dictionary).is_empty() and (c.get("state", {}) as Dictionary).is_empty()
+	var room := stack_size(str(c.get("id", ""))) - int(c.get("count", 1))
+	if same and room > 0:
+		var n := mini(room, int(a.get("count", 1)))
+		c["count"] = int(c.get("count", 1)) + n
+		a["count"] = int(a.get("count", 1)) - n
+		if int(a["count"]) <= 0:
+			b.remove_at(from)
+	else:
+		b[from] = c
+		b[to] = a
+	_changed(u)
+	return true
+
+
 ## The indexes of the cards in a category ("all" = every card).
 func indexes_in(cat: String, uid: String = "") -> Array[int]:
 	var out: Array[int] = []

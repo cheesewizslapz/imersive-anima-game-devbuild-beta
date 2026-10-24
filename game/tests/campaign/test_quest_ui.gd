@@ -13,6 +13,7 @@ const Interaction := preload("res://scripts/campaign/interaction.gd")
 const RouteFollower := preload("res://scripts/campaign/route_follower.gd")
 const OURS: Array[String] = ["quest_markers.gd", "quest_text.gd", "quest_tracker.gd", "test_quest_ui.gd"]
 const CAMPAIGN := "scripts/campaign/"
+const BagSlotS := preload("res://scripts/hud/widgets/bag_slot.gd")
 const OPTIONS := {"OPEN03": "letter", "OPEN06": "supplied", "OPEN13": "food"}
 
 
@@ -310,7 +311,33 @@ func _run() -> void:
 	_check(glyphs.has("?") or glyphs.has("◆"), "a ? or ◆ marks what the active step wants", str(m).left(300))
 	_check((qm.get("markers") as Dictionary).size() > 0, "markers are drawn in the world", str((qm.get("markers") as Dictionary).size()))
 	await _attack_check()
+	_bag_check()
 	await _end()
+
+
+## Tyler 2026-10-24 "can't move items in bag and no descriptions".
+func _bag_check() -> void:
+	var inv := root.get_node("Inventory")
+	inv.call("add", "M_FISHING_01", 2, {}, uid)
+	inv.call("add", "M_MINING_01", 1, {}, uid)
+	var bag: Array = inv.call("bag", uid)
+	var a := bag.size() - 2
+	var b := bag.size() - 1
+	var ida := str((bag[a] as Dictionary)["id"])
+	var ok := bool(inv.call("move", a, b, uid))
+	bag = inv.call("bag", uid)
+	_check(ok and str((bag[b] as Dictionary)["id"]) == ida, "dragging a bag card onto another swaps them", "%s now at %d" % [ida, b])
+	var desc := BagSlotS.describe(inv, bag[b], "")
+	var rec: Dictionary = inv.call("item", ida)
+	_check(desc.begins_with(str(rec.get("name", "?"))) and desc.split("\n").size() >= 4 and (str(rec.get("use", "")) == "" or desc.contains(str(rec.get("use", "")))),
+		"a bag card's tooltip names and describes the item", desc.replace("\n", " | ").left(200))
+	var host := Control.new()
+	root.add_child(host)
+	var page: Control = (load("res://scripts/hud/window_pages.gd") as GDScript).call("_bag", host, "")
+	host.add_child(page)
+	var cards := page.find_children("*", "PanelContainer", true, false).filter(func(n: Node) -> bool: return n.get_script() == BagSlotS)
+	_check(cards.size() >= 2 and (cards[0] as Control).tooltip_text.length() > 20, "the Bags window builds draggable, described cards", "%d cards" % cards.size())
+	host.queue_free()
 
 
 ## Tyler 2026-10-24 "I couldn't attack": the attack key (F) in an adventure selects the nearest enemy in front and hits.

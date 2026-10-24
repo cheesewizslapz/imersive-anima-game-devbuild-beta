@@ -461,7 +461,9 @@ func _hub_checks(cr: Dictionary) -> void:
 	t.global_position = player.global_position + fwd * 2.0
 	await _frames(2)
 	var landed0 := int(cmb.get("hits_landed"))
-	for act: String in ["attack", "special"]:
+	# 2026-10-24 (Tyler: "I couldn't attack"): F now runs the class auto-attack through the combat authority (canon
+	# ch39), checked in quest_ui; only the legacy damage paths (R, a direct strike, V/X) must stay silent here
+	for act: String in ["special"]:
 		Input.action_press(act)
 		await _frames(30)
 		Input.action_release(act)
@@ -481,7 +483,7 @@ func _hub_checks(cr: Dictionary) -> void:
 		await _frames(3)
 	_check((t.get("hits") as Array).is_empty() and int(cmb.get("hits_landed")) == landed0 and struck == 0 and (sk.get("fired") as Array).size() == fired0
 		and not bool(sk.call("run_ability", "tide_bolt")) and not bool(sk.call("run_ability", "wind_shot")),
-		"F, R, a direct legacy strike and the V/X keys deal no damage in an adventure",
+		"R, a direct legacy strike and the V/X keys deal no damage in an adventure (F is the class auto-attack)",
 		"target hits %d, landed %d->%d, strike %d, fired %d->%d" % [(t.get("hits") as Array).size(), landed0, int(cmb.get("hits_landed")), struck, fired0, (sk.get("fired") as Array).size()])
 	au.call("advance", 61000)
 	au.call("clear_transient")

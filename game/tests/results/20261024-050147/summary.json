@@ -1,0 +1,32 @@
+{
+ "run_id": "20261024-050147",
+ "tier": "smoke",
+ "jobs": [
+  "quest_ui"
+ ],
+ "passed": 1,
+ "total": 1,
+ "results": [
+  {
+   "name": "quest_ui",
+   "ok": true,
+   "pass_found": true,
+   "script_errors": 0,
+   "first_errors": [],
+   "known_errors": [],
+   "timed_out": false,
+   "exit": 0,
+   "seconds": 31.2,
+   "tail": [
+    "QUESTUI PASS  dragging a bag card onto another swaps them  ITEM_HOME_KEEPSAKE now at 12",
+    "QUESTUI PASS  a bag card's tooltip names and describes the item  Home Keepsake | Keepsakes | Letter, small tool or family token appearance; personal return acknowledgment, no combat advantage. | From: MQ01 choice | Drag onto another card to swap or stack",
+    "QUESTUI PASS  the Bags window builds draggable, described cards  13 cards",
+    "QUESTUI FURTHEST ",
+    "QUESTUI PASS  no script errors from scripts/campaign, and no warnings from the depot module or this test  ",
+    "QUESTUI RESULT PASS  (0 failures)"
+   ],
+   "log": "/workspace/game/game/tests/results/20261024-050147/quest_ui.log"
+  }
+ ],
+ "known_errors": {}
+}
