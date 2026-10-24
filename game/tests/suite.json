@@ -1003,6 +1003,22 @@
    "tier": "core",
    "timeout": 900,
    "status": "active"
+  },
+  {
+   "name": "quest_ui",
+   "prefix": "QUESTUI",
+   "pass": "QUESTUI RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--fixed-fps",
+    "60",
+    "--script",
+    "res://tests/campaign/test_quest_ui.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active"
   }
  ]
 }
