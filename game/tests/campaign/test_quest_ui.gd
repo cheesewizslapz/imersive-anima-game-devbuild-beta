@@ -309,7 +309,30 @@ func _run() -> void:
 	_check(glyphs.has("!"), "a gold ! floats over someone with a side quest", str(m).left(300))
 	_check(glyphs.has("?") or glyphs.has("◆"), "a ? or ◆ marks what the active step wants", str(m).left(300))
 	_check((qm.get("markers") as Dictionary).size() > 0, "markers are drawn in the world", str((qm.get("markers") as Dictionary).size()))
+	await _attack_check()
 	await _end()
+
+
+## Tyler 2026-10-24 "I couldn't attack": the attack key (F) in an adventure selects the nearest enemy in front and hits.
+func _attack_check() -> void:
+	var ed2 := root.get_node("Drops").call("encounters") as Node
+	var fwd := -player.global_transform.basis.z
+	fwd.y = 0.0
+	var at := player.global_position + fwd.normalized() * 2.5
+	var m := ed2.call("spawn_individual", "QUESTUI_FOE#1", "CR001", at, 9, {}) as Node3D
+	await _frames(20)
+	var hp0 := float(m.get("hp")) if m else -1.0
+	player.set("controls_enabled", true)
+	var cam: Camera3D = root.get_viewport().get_camera_3d()
+	if cam:   # the camera looks the way the player faces, so the foe is in front
+		cam.look_at(Vector3(at.x, at.y + 1.0, at.z))
+	Input.action_press("attack")
+	await _frames(6)
+	Input.action_release("attack")
+	await _frames(60)
+	var hp1 := float(m.get("hp")) if is_instance_valid(m) else 0.0
+	var sel: Variant = (player.get_node(^"skills") as Node).get("target")
+	_check(m != null and hp1 < hp0, "pressing the attack key (F) with nothing selected targets the enemy in front and hits it", "hp %.0f -> %.0f, target %s" % [hp0, hp1, str(sel)])
 
 
 func _open_mq03() -> void:
