@@ -14,6 +14,7 @@ Not sure which file fits your job? See `studio/TASK-MAP.md`.
 ## Animation, combat and weapons
 | Topic | Where | Date | Status |
 |---|---|---|---|
+| **How to build this game solo with AI agents (build order, feel, world layout, consistency, engagement, AI workflow, scope) + 8-step plan** | `docs/research/2026-10-27-solo-mmorpg-build-method.md` (notes in `docs/research/2026-10-27-solo-mmorpg-notes/`) | 2026-10-27 | Researched, sourced, untested; plan steps need Tyler sign-off |
 | Gathering animations (one swing, stance markers, server-owned results, IK ladder, material feedback, scale and lock-ins) | `docs/research/2026-10-19-mmorpg-gathering-animation-methods.md` | 2026-10-19 | Researched, untested. Many numbers are estimates and are labelled |
 | Earlier gathering brief Tyler pasted (one swing, data tables, small IK) | `docs/specs/2026-10-19-gathering-animation-research.md` | 2026-10-19 | Reference, not canon |
 | Natural motion: weight, wind-up, cancel windows, hit feel, foot sliding, spring bones | `docs/research/2026-10-15-natural-motion-research-pack.md` | 2026-10-15 | Researched, partly weak sources (graded inside) |
