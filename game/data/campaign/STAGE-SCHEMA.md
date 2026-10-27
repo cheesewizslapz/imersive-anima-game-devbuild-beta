@@ -49,7 +49,6 @@ Checker: `python -I tools/check_stage_scripts.py --canon <canon data folder> [fi
 | `giver` | String | NPC (or `ROLE_*`) who offers the quest. Same on every record of a quest. |
 | `canon_giver` | String | Present only when `giver` deliberately differs from canon (always provisional, always in OPEN-QUESTIONS). |
 | `turn_in` | String or null | Who receives the result of this record; null when completion is automatic (reach, survive). |
-| `deliver_to` | Array of NPC ids (optional) | deliver records with several recipients: one hand-over to each listed NPC counts once (S24_2). |
 | `requires` | Array[String] | Flags that must be set before the record activates, plus optional `class_level>=N` tokens. |
 | `grants` | Dictionary | See below. Granted once per record by receipt `character:run:<record id>`. |
 | `dialogue_ref` | String or null | Canon dialogue key: `OPEN01`-`OPEN17` (opening_build_dialogue/opening_dialogue_states beat), `OPN##` (opening_scenes), `DIA_MQ##` (main_conversations), `SCENE_LINE###`, `QRIDE01_S0#` (riding stage line), side_conversations ids, dialogue_lines ids. |

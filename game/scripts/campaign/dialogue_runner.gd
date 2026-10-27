@@ -79,32 +79,6 @@ func _ready() -> void:
 	add_to_group(Interaction.GROUP)
 	load_data()
 	_ensure_panel()
-	var qr := _qr()
-	if qr and qr.has_signal("quest_completed") and not qr.is_connected("quest_completed", _on_quest_completed):
-		qr.connect("quest_completed", _on_quest_completed)
-
-
-## A quest that ends without a conversation (an object, a rest, a fight) still offers its reward choice: at once, or as
-## soon as the conversation on screen ends.
-var _reward_queue: Array[String] = []
-
-
-func _on_quest_completed(q: String) -> void:
-	if not _reward_queue.has(q):
-		_reward_queue.append(q)
-	await get_tree().process_frame
-	_offer_queued_reward()
-
-
-func _offer_queued_reward() -> void:
-	if is_open() or not _active():
-		return
-	while not _reward_queue.is_empty():
-		var q: String = _reward_queue.pop_front()
-		var rw := _reward_steps([], q)
-		if not rw.is_empty():
-			_start({"key": "", "record": "", "speakers": ["JOURNAL"], "steps": rw, "i": 0, "finish": "", "target": "JOURNAL"})
-			return
 
 
 func _exit_tree() -> void:
@@ -241,55 +215,6 @@ func _row_line(d: Dictionary, x: int = -1) -> Dictionary:
 	return _line(str(d.get("speaker", "JOURNAL")), str(d.get("line", "")), str(d.get("id", "")), x)
 
 
-## Reward choice steps (build-1-40, 2026-10-23): a pending quest equipment choice (QuestRunner.pending_equipment) shown
-## as a choice of the items this character's class can use, one pick, claimed through QuestRunner.claim_equipment.
-## `quest` = only that quest's choice (right after its completion); else any choice from a quest whose giver or
-## turn-in is one of `ids`. [] when there is nothing to choose.
-func _reward_steps(ids: Array, quest: String) -> Array:
-	var qr := _qr()
-	var inv := get_node_or_null(^"/root/Inventory")
-	if qr == null or inv == null:
-		return []
-	var cls := _class_name()
-	var records: Dictionary = qr.get("records")
-	var pend: Dictionary = qr.call("pending_equipment")
-	for key: String in pend.keys():
-		var ch: Dictionary = pend[key]
-		var rid := str(ch.get("record", ""))
-		var r: Dictionary = records.get(rid, {})
-		var q := str(r.get("quest", ""))
-		if quest != "" and q != quest:
-			continue
-		if quest == "":
-			var giver := str(((qr.get("quests") as Dictionary).get(q, {}) as Dictionary).get("giver", ""))
-			if not (ids.has(giver) or (r.get("turn_in") != null and ids.has(str(r["turn_in"])))):
-				continue
-		var opts: Array = []
-		for id: Variant in ch.get("items", []):
-			var rec: Dictionary = inv.call("item", str(id))
-			if rec.is_empty():
-				continue
-			var allowed: Array = rec.get("allowed_classes", [])
-			if allowed.is_empty() or allowed.has("all") or allowed.has(cls):
-				opts.append(_opt(str(rec.get("name", id)), "claim", "%s|%s" % [key, str(id)]))
-		if opts.is_empty():
-			continue
-		opts.append(_opt("Decide later", "later"))
-		var title := str(((qr.get("quests") as Dictionary).get(q, {}) as Dictionary).get("title", q))
-		return [_choices("JOURNAL", "Choose your reward for %s (%s, level %d)" % [title, str(ch.get("rarity", "")), int(ch.get("equip_level", 1))], opts)]
-	return []
-
-
-func _class_name() -> String:
-	var c := _camp()
-	var cid := str((c.get("state") as Dictionary).get("class_id", "CL01")) if c else "CL01"
-	if FileAccess.file_exists("res://data/canon/classes.json"):
-		for row: Variant in JSON.parse_string(FileAccess.get_file_as_string("res://data/canon/classes.json")):
-			if str((row as Dictionary).get("id", "")) == cid:
-				return str((row as Dictionary).get("name", cid))
-	return cid
-
-
 func _choices(speaker: String, text: String, options: Array) -> Dictionary:
 	return {"t": "choices", "speaker": speaker, "name": speaker_name(speaker), "title": speaker_title(speaker), "text": text, "options": options}
 
@@ -367,14 +292,10 @@ func build_talk(ids: Array[String]) -> Dictionary:
 		var targets: Array = ob.get("targets", [])
 		if typ == "talk" and _shares(targets, ids):
 			return _record_talk(rid, ids)
-		if typ == "deliver" and ((r.get("turn_in") != null and ids.has(str(r["turn_in"]))) or _shares(r.get("deliver_to", []), ids)):
+		if typ == "deliver" and r.get("turn_in") != null and ids.has(str(r["turn_in"])):
 			return _record_deliver(rid, ids)
 		if typ == "choose" and _shares(targets, ids):
 			return _prompt_conv(rid, ids[0], ids)
-	# 1b) an unclaimed reward choice from a quest this speaker gave or receives
-	var rw := _reward_steps(ids, "")
-	if not rw.is_empty():
-		return {"key": "", "record": "", "speakers": ids, "steps": rw, "i": 0, "finish": "", "target": ids[0]}
 	# 2) a side quest this speaker gives
 	if not bool(qr.call("offers_suppressed")):
 		for q: String in qr.call("available_quests"):
@@ -719,14 +640,6 @@ func choose(index: int) -> void:
 			_show()
 		"prompt":
 			_prompt_pick(str(o["value"]))
-		"claim":
-			var parts := str(o["value"]).split("|")
-			var res: Dictionary = qr.call("claim_equipment", parts[0], parts[1]) if parts.size() == 2 else {}
-			steps.resize(i)
-			var inv := get_node_or_null(^"/root/Inventory")
-			var nm := str((inv.call("item", parts[1]) as Dictionary).get("name", parts[1])) if inv and parts.size() == 2 else ""
-			steps.append(_line("JOURNAL", ("Received: %s." % nm) if bool(res.get("ok", false)) else "The reward waits for you (bag full?)."))
-			_show()
 
 
 func _prompt_pick(value: String) -> void:
@@ -816,8 +729,6 @@ func _after_record(rid: String, moved: Array, at: int) -> void:
 		var row: Dictionary = main_convs.get(q, side_convs.get(q, {}))
 		if not row.is_empty() and str(row.get("completion", "")) != "":
 			steps.append(_line(str(row.get("speaker", conv["target"])), str(row["completion"])))
-	if moved.has(rid) and q != "":   # the reward choice right after the completion line (WoW-style turn-in)
-		steps.append_array(_reward_steps([], q))
 	for k: String in PROMPTS.keys():
 		var p: Dictionary = PROMPTS[k]
 		if k == rid and p.has("after_talk") and (conv.get("speakers", []) as Array).has(str(p["after_talk"])):
@@ -847,8 +758,6 @@ func close(interrupted: bool = true) -> void:
 	if interrupted and not completed:
 		_flash("Conversation paused.")
 	conversation_ended.emit(key, completed)
-	if not _reward_queue.is_empty():
-		_offer_queued_reward.call_deferred()
 
 
 # --- E, hints, walking away ----------------------------------------------------------------------------------------
@@ -862,10 +771,6 @@ func claims_use() -> bool:
 	if conv.is_empty():
 		return false
 	var st := current_step()
-	# a reward-choice pop-up never blocks the world: E on something else sets it aside (still claimable at the giver)
-	if str(conv.get("target", "")) == "JOURNAL" and not st.is_empty() and str(st["t"]) == "choices":
-		close(false)
-		return false
 	if not st.is_empty() and str(st["t"]) == "line":
 		advance()
 	return true

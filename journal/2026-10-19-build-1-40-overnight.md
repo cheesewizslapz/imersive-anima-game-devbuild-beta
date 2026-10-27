@@ -93,3 +93,10 @@ All in `assets/art/` with `data/campaign/art_manifest.json`. My read: the flora 
 
 ## Paused 2026-10-21 (Tyler)
 Next: when Tyler frees the PC, run the smoke and core tiers plus watchdog_real (headless, low priority); fix what the untested code broke; extend real play past MQ03; then hand it over to play.
+
+## 2026-10-27 — Console session rolled back (Tyler: "every single thing it did is horrible, I want it all gone")
+- Clean point: Tyler's PC sync of 2026-10-22 23:26 (commit 358e835), which captured the game exactly as this session left it. Repo docs are restored to my handoff commit 19e5e3b.
+- Game master: 33 files the Console session edited are restored to the 358e835 versions (verified: 0 mismatches). Its 37 new files are moved to `_to_delete/console-session-2026-10-23/`: the synthesized audio library, campaign_audio, quest_markers, quest_text, bag_slot, the d3run/d4run/side_walk/quest_ui/audio tests and the synth tool.
+- Before any change, a copy of all 70 files in their Console state went to `C:\LocalStudio\Backups\console-session-2026-10-23-rolled-back\` (with ROLLBACK-LOG.txt). Its Studio-Previews pictures went there too.
+- Repo: branch `agent/rollback-console` from main. game/ = 358e835; files the Console added are removed; its docs, journal, refs and STATUS/OQ/DECISION/LESSONS/LICENCES edits are reverted. Tyler's `.claude` tooling changes are kept (they came from his own PC sync).
+- Untested: Godot was not run (Tyler's PC is busy). The state is my Oct 22 handoff state, which was itself partly untested (see HANDOFF-2026-10-22.md).

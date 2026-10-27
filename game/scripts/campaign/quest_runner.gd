@@ -34,7 +34,6 @@ signal record_completed(record_id: String, result: Dictionary)
 signal quest_completed(quest_id: String)
 signal tracker_changed(list: Array)
 
-const QuestText := preload("res://scripts/campaign/quest_text.gd")
 const MAIN_PATH := "res://data/campaign/stage_scripts_main.json"
 const SIDE_PATH := "res://data/campaign/stage_scripts_side.json"
 const CANON_MAIN := "res://data/canon/main_quests.json"
@@ -288,9 +287,7 @@ func available_quests() -> Array[String]:
 	var out: Array[String] = []
 	for q: String in quest_order:
 		var s := quest_status(q)
-		# an offered side quest stays on offer until accepted: a talk event with its giver (another quest's step) marks
-		# it offered, and leaving it out here meant the giver never offered it again (soft lock, fixed 2026-10-23)
-		if s == "available" or s == "abandoned" or s == "offered":
+		if s == "available" or s == "abandoned" or (s == "offered" and str(quests[q]["kind"]) == "main"):
 			out.append(q)
 	return out
 
@@ -414,12 +411,10 @@ func _match(r: Dictionary, ids: Array[String], data: Dictionary) -> Dictionary:
 	var targets: Array = ob.get("targets", [])
 	var site := str(ob.get("site_id", ""))
 	var hit := ""
-	# prefer a target this record has not counted yet: one event naming several targets (a hand-over of the cargo
-	# and its proof) then advances a distinct-count objective instead of repeating the first target
-	var done: Array = (entry(str(r.get("quest", ""))) as Dictionary).get("done", [])
 	for t: Variant in targets:
-		if ids.has(str(t)) and (hit == "" or (done.has(hit) and not done.has(str(t)))):
+		if ids.has(str(t)):
 			hit = str(t)
+			break
 	var amount := maxi(int(data.get("count", 1)), 1)
 	var no := {"ok": false}
 	match typ:
@@ -459,12 +454,6 @@ func _match(r: Dictionary, ids: Array[String], data: Dictionary) -> Dictionary:
 				return no
 			var to: Variant = r.get("turn_in")
 			var handed: Array[String] = [str(data.get("npc", "")), str(data.get("role", ""))]
-			var many: Array = r.get("deliver_to", [])
-			if not many.is_empty():   # one hand-over to each of several recipients (S24_2: each worker at their workspace)
-				var who := str(data.get("npc", ""))
-				if not many.has(who):
-					return no
-				return {"ok": true, "key": who, "amount": 1, "distinct": true}
 			if to != null and str(to) != "" and not handed.has(str(to)):
 				return no
 			return {"ok": true, "key": hit, "amount": amount, "distinct": targets.size() > 1}
@@ -772,8 +761,7 @@ func tracker() -> Array:
 		if rid == "" and str(quests[q]["kind"]) == "main" and quest_status(q) == "offered":
 			# build-1-40 C2: a main quest waiting for acceptance shows who offers it (no record, no pin)
 			out.append({"id": q, "title": str(quests[q]["title"]), "record": "",
-				"objectives": [{"text": "Offered: speak with %s" % _giver_name(q), "action": "Talk to %s to start this quest (press E beside them)" % _giver_name(q),
-					"tip": "", "cur": 0, "max": 1}], "kind": "main", "giver": str(quests[q].get("giver", ""))})
+				"objectives": [{"text": "Offered: speak with %s" % _giver_name(q), "cur": 0, "max": 1}]})
 			continue
 		if rid == "" or not is_tracked(q):
 			continue
@@ -782,14 +770,8 @@ func tracker() -> Array:
 		var text := str(r.get("title", r.get("text", "")))
 		if not requires_ok(rid):
 			text += " (not yet)"
-		# 2026-10-23 (Tyler: "more description, I have no idea what to do"): the plain instruction and the stage's
-		# longer description go with the short title; the HUD adds where it is (direction and distance)
-		var act := QuestText.action(r, entry(q)["done"], get_tree() if is_inside_tree() else null)
-		var tip := str(r.get("text", ""))
-		if tip.to_lower() == text.to_lower() or tip.to_lower() == act.to_lower():
-			tip = ""
-		out.append({"id": q, "title": str(quests[q]["title"]), "record": rid, "kind": str(quests[q].get("kind", "")),
-			"objectives": [{"text": text, "action": act, "tip": tip, "cur": mini(int(entry(q)["count"]), need), "max": need}]})
+		out.append({"id": q, "title": str(quests[q]["title"]), "record": rid,
+			"objectives": [{"text": text, "cur": mini(int(entry(q)["count"]), need), "max": need}]})
 	return out
 
 
