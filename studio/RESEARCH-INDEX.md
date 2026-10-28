@@ -11,12 +11,33 @@ Version 1 (2026-10-19). Every agent (Claude Code, Codex, Console/API) reads this
 
 Not sure which file fits your job? See `studio/TASK-MAP.md`.
 
+## Reference library (2026-10-28)
+Look references for every asset type, one style (manly heroic, `docs/specs/rebuild/TARGET.md`). Start at `docs/research/references/README.md` (index, how to use, merged questions for Tyler). Image references are links only; nothing here is adopted.
+| Topic | Where | Date | Status |
+|---|---|---|---|
+| Studio review of the look plan (17 reviewers): verified errors, decisions for Tyler, critical path, gaps | docs/specs/rebuild/STUDIO-REVIEW-2026-10-28.md | 2026-10-28 | Reviewed; key claims verified in files; nothing built |
+| House style "Heartwood Heroic": one job per franchise, 5 pillars, proportions, faces, materials, light, VFX, do/don't | docs/specs/rebuild/HOUSE-STYLE.md | 2026-10-28 | Researched; proportions INFERRED, untested; proposal for Tyler |
+| **Library index, how to use, merged open questions for Tyler** | `docs/research/references/README.md` | 2026-10-28 | Researched, untested in our engine |
+| Peoples: Humans and Elves (bodies, faces, clothing, homestead, Old Crown Ford, first-city, aerie) | `docs/research/references/2026-10-28-peoples-humans-elves.md` | 2026-10-28 | Researched, untested in our engine |
+| Peoples: Dwarves and Orcs (proportions, faces, brigandine and lamellar armour, clan motifs, places) | `docs/research/references/2026-10-28-peoples-dwarves-orcs.md` | 2026-10-28 | Researched, untested in our engine |
+| Peoples: Dragonites, Asgardians, Fish-folk, Gnomes, Foreign Quarter residents | `docs/research/references/2026-10-28-peoples-dragonites-others.md` | 2026-10-28 | Researched, untested in our engine |
+| Classes: look of all 7 canon classes (silhouette, stance, gear identity, effects) | `docs/research/references/2026-10-28-classes.md` | 2026-10-28 | Researched, untested in our engine |
+| Weapons: 12 canon forms, 10 metal bands, timber/crystal/hide families, house weapon rules | `docs/research/references/2026-10-28-weapons.md` | 2026-10-28 | Researched, untested in our engine |
+| Armour and clothing: 6 slots + Device Bracer, T1-T10 band looks, rarity ladder, modular body split | `docs/research/references/2026-10-28-armour-clothing.md` | 2026-10-28 | Researched, untested in our engine |
+| Tools, gear and props: 12 tool-belt families, field lantern, packs, stations, homestead props, item icons | `docs/research/references/2026-10-28-tools-gear-props.md` | 2026-10-28 | Researched, untested in our engine |
+| Creatures: CR001-CR025, mounts, companions, dungeon bosses, story beings; house creature method | `docs/research/references/2026-10-28-creatures.md` | 2026-10-28 | Researched, untested in our engine |
+| Architecture and settlements: 15 canon places, real and film references, modular culture kits | `docs/research/references/2026-10-28-architecture-settlements.md` | 2026-10-28 | Researched, untested in our engine |
+| VFX and magic: Anima, chaos, auras, class effect families, elements, hit sparks, Godot 4 VFX methods | `docs/research/references/2026-10-28-vfx-magic.md` | 2026-10-28 | Researched, untested in our engine |
+| Combat animation and feel: phase model, shonen impact frames, hit-stop, telegraphs, per-weapon move sets, locomotion | `docs/research/references/2026-10-28-combat-animation-feel.md` | 2026-10-28 | Researched, untested in our engine |
+| Blind spots before mass production: IP/names, modular fits, scale chart, anime faces, texel density, LOD, colour-blind cues, palette, icons, approval gates | `docs/research/references/2026-10-28-blind-spots.md` | 2026-10-28 | Researched, untested in our engine |
+
 ## Animation, combat and weapons
 | Topic | Where | Date | Status |
 |---|---|---|---|
 | **Base body / grey mannequin sources (MOST IMPORTANT for any character):** how others do it (base meshes, one skeleton), heroic proportions, what we own: Quaternius Superhero_Male (CC0, rigged, Tyler's warrior uses it) + Universal Animation Library 1-2 (86 clips incl. TreeChopping_Loop) | `docs/research/2026-10-28-base-body-mannequin-sources.md` | 2026-10-28 | Researched, untested in our engine |
 | Two-handed axe chop routes for the mannequin: no owned clip is two-handed (scan of 86 clips), CMU 79-1 "chopping wood" (60 fps, ASF/AMC/C3D/video, free terms), retarget + hand-keyed key poses recommended; Godot BoneMap and loop-name facts | `docs/research/2026-10-28-two-handed-chop-routes.md` | 2026-10-28 | Researched, untested in our engine |
 | **Mannequin weights, reshape to 8 heads, helper bones, heroic anatomy:** ROM test and weight-fix procedure, Blender pose-bake reshape that keeps weights, Godot 4.7 bone modifiers vs corrective shapes, 8-head landmark targets | `docs/research/2026-10-29-mannequin-weights-reshape-anatomy.md` | 2026-10-29 | Researched, untested in our engine |
+| **Mannequin bends, limb mass, style (round 2):** per-joint fixes (knee/glute helpers, neck weights + clip spread, shoulder corrective shape keys baked in Blender clips), glTF shape-key export and Godot blend shapes, heroic limb ranges (INFERRED), style for our look | `docs/research/2026-10-28-mannequin-bends-mass-style.md` | 2026-10-28 | Researched, untested in our engine |
 | **How to build this game solo with AI agents (build order, feel, world layout, consistency, engagement, AI workflow, scope) + 8-step plan** | `docs/research/2026-10-27-solo-mmorpg-build-method.md` (notes in `docs/research/2026-10-27-solo-mmorpg-notes/`) | 2026-10-27 | Researched, sourced, untested; plan steps need Tyler sign-off |
 | Gathering animations (one swing, stance markers, server-owned results, IK ladder, material feedback, scale and lock-ins) | `docs/research/2026-10-19-mmorpg-gathering-animation-methods.md` | 2026-10-19 | Researched, untested. Many numbers are estimates and are labelled |
 | **Rigging, weight painting and good chop/mine swings (Blender 5.2 to Godot 4.7):** Rigify + Rigodotify, BoneMap, beginner weight steps (Limit Total 4, Normalize, ROM test), pose-to-pose chop and mine keys, CMU free chop/dig mocap, AI mocap free-tier limits, light IK only, free learning path | `docs/research/2026-10-27-animation-rigging-gathering.md` | 2026-10-27 | Researched, untested. Read before any rig, weight or gather-clip work |
