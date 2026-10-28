@@ -77,3 +77,26 @@ Run step 1 (Tyler plays and sorts keep / fix / cut), then research everything Ty
 
 ## Honest rating
 7/10. Good decisions and real research, but nothing new runs in the game yet. That is expected for a review and research step.
+
+---
+
+# Continued (2026-10-28): add-ons, HUD rounds 1-3, build council, canon audit — Claude Code
+
+## What was made
+- 16 add-ons verified by 16 independent checkers and hash-checked; 9 Blender add-ons installed and load-tested (Wiggle 2's motion test inconclusive).
+- HUD: a 5-pitch design panel with 3 judges, then rounds 1-3 on the Teral theme with the build council each round (5.8, 6.6, 6.6 out of 10; never a blocker; fix-first each time).
+- Build council created (saved workflow plus PLAYBOOK section 18).
+- Canon audit council: 586 agents, 518 findings, 484 kept after skeptics; summary and 131 questions. Spot-checked 2 major claims against canon lines myself; both real.
+- Many decisions logged (see DECISION-LOG 2026-10-27/28).
+
+## Fails
+- Several AskUserQuestion rounds came back empty when Tyler typed instead; I logged provisional defaults rather than guess big ones.
+- Store screenshots never show game HUDs; the UI database site was blocked. Mocking up our own HUD worked better.
+- The session got very long; Tyler noticed slowdowns and some mistakes, so we are switching sessions.
+
+## Lessons
+- Council rounds catch real canon slips (Rage vs Resolve, invented quests) before Tyler sees them. Keep the council.
+- Long sessions degrade; hand off at natural breaks with a tight start page. (promote)
+
+## Honest rating
+7/10. Big, verified design progress and a working review system, but still no new in-engine build.
