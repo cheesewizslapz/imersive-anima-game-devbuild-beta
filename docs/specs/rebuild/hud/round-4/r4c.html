@@ -10,7 +10,7 @@
   const q = new URLSearchParams(location.search);
   const TS = parseFloat(q.get('ts') || '1');
   document.documentElement.style.setProperty('--ts', TS);
-  window.R4 = { bg: q.get('bg') || 'day', ts: TS, lvl: parseInt(q.get('lvl') || '12', 10) };
+  window.R4 = { bg: q.get('bg') || 'day', ts: TS, lvl: parseInt(q.get('lvl') || '12', 10), icon: q.get('icon') === 'painted' };
 </script>
 <style>
 :root{
@@ -196,7 +196,7 @@ const rivets = '<span class="rv tl"></span><span class="rv tr"></span><span clas
 const banner = (o) => `
   <div class="hd">
     <div class="glow"><svg class="wm" viewBox="0 0 100 100" style="color:${o.wmc}"><use href="#canopy"/></svg></div>
-    <svg class="art" viewBox="0 0 100 100"><use href="${o.sword}" transform="rotate(45 50 50)"/></svg>
+    ${o.img && S.icon ? `<img class="art" src="${o.img}" alt="">` : `<svg class="art" viewBox="0 0 100 100"><use href="${o.sword}" transform="rotate(45 50 50)"/></svg>`}
     ${o.equipped ? '<div class="eqtag">EQUIPPED</div>' : ''}
     <div class="nm${o.nmc ? ' lead' : ''}" ${o.nmc ? `style="--nmc:${o.nmc}"` : ''}>${o.name}</div>
     <div class="ty"><span class="pill">Grade ${o.grade}</span><span>Longsword</span></div>
@@ -207,7 +207,7 @@ const sprig = (cls='') => `<div class="sprig ${cls}"><svg viewBox="0 0 26 18"><u
 const hovered = `
 <div class="c ${wide ? 'wide' : ''}" style="--rc:var(--gA);--ptxt:#fff;--rglow:rgba(0,112,221,.8);--rwash:rgba(0,112,221,.62);--rwash2:rgba(0,90,190,.38);width:${cardW}px">
   ${rivets}
-  ${banner({name:'Neralith Longsword', grade:'A', tier:2, sword:'#swordN', wmc:'#8fc0ff', nmc:'#4a9cff'})}
+  ${banner({name:'Neralith Longsword', grade:'A', tier:2, sword:'#swordN', wmc:'#8fc0ff', nmc:'#4a9cff', img:'../../item-art/neralith-longsword/neralith_longsword_icon_512.png'})}
   <div class="bd">
     <div class="colA">
       <div class="pw"><b>16</b><span>Power</span>
@@ -267,7 +267,7 @@ const equippedStrip = `
 const stage = document.getElementById('stage');
 if (!wide) {
   stage.innerHTML = `
-    <div class="style-tag" style="left:556px;top:52px">Combined tooltip · fix 1<small>banner from B, lines from A</small></div>
+    <div class="style-tag" style="left:556px;top:52px">Combined tooltip<small>banner from B, lines from A${S.icon ? " · painted Neralith icon" : ""}</small></div>
     <div class="ctx" style="left:556px;top:112px">Hovered (dropped item)</div>
     <div class="ctx" style="left:964px;top:112px">Shown beside it automatically</div>
     <div style="position:absolute;left:556px;top:140px">${hovered}</div>
@@ -290,7 +290,7 @@ document.getElementById('lab').innerHTML =
 document.getElementById('notes').innerHTML = `
   <b>Review notes · not part of the HUD.</b> Grade colour mapping <span class="pv p">PROVISIONAL</span> D warm off-white, C white, B green, A blue, S purple, Legendary orange (classic, full strength). The grade is also written in the pill, so colour is never the only cue (ch11). Teal stays Anima-only.
   ▲ marks each bonus the equipped item lacks, plus the Power chip and a "Loses" line, so gains and losses are named (ch38). Grade A names use a lighter blue (#4a9cff) so the name leads; the pill keeps classic blue. Requirement not met = red ✕ with "you are N" and a grey gain chip. Canon data: EQ_01/EQ_02 longswords, starter D tier 1, power 15 × 1.08, affixes × band 2, slot at tier 2, 2 h same-run party trade window (ch01), Lantern Quarry D01.
-  <span class="pv s">STAND-IN</span>both sword pictures (native-material sketches, not final art; Neralith's blue-steel look is invented).
+  ${S.icon ? '<span class="pv p">PROVISIONAL</span>Neralith = painted look baseline (Tyler 2026-10-28, item-art fix round 2); <span class="pv s">STAND-IN</span>Veyrite sword sketch.' : '<span class="pv s">STAND-IN</span>both sword pictures (native-material sketches, not final art; Neralith look picked by Tyler 2026-10-28).'}
   <span class="pv p">PROVISIONAL</span>flavour lines · Thaelun fan-leaf canopy and sprig · keys Right-click Equip / Ctrl+click Pin · green bonus lines share grade B's green.`;
 </script>
 </body>
