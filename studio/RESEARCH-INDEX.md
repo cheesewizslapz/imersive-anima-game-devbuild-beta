@@ -35,6 +35,7 @@ Not sure which file fits your job? See `studio/TASK-MAP.md`.
 | Topic | Where | Date | Status |
 |---|---|---|---|
 | **World depth: real terrain and paths, how games add depth, alien ecology and farms, Terrain3D technique (20-rule checklist)** | `docs/research/2026-10-27-world-depth-terrain-alien-ecology.md` | 2026-10-27 | Researched (45 opened sources), untested; alien "world facts" need Tyler |
+| **Add-on and plugin inventory, Blender 5.2 + Godot 4.7 (top 15 free, per-category lists, paid after Friday, skip list)** | `docs/research/2026-10-27-addon-inventory-blender-godot.md` | 2026-10-27 | Researched (pages opened), nothing installed or tested |
 | **Every Blender area for game assets (baking, texel density, vertex colours, Godot name suffixes, Asset Browser, free add-ons, donut tutorial, learning path)** | `docs/research/2026-10-27-blender-every-area-for-games.md` | 2026-10-27 | Researched, untested |
 | **Gathering interaction and object info (OSRS, WoW, FFXIV etc.; options A/B/C; juice research)** | `docs/research/2026-10-27-gathering-interaction-and-object-info.md` | 2026-10-27 | Researched, untested; Tyler picked option A (DECISION-LOG 2026-10-27) |
 | **Pro Blender to Godot workflow: golden asset first, template .blend, no hand fixes on import, foliage normals, trim sheets, lookdev room** | `docs/research/2026-10-27-blender-godot-pro-workflow.md` | 2026-10-27 | Researched, untested; read before any asset or step 3 work |
