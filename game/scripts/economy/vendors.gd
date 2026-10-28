@@ -176,32 +176,7 @@ func _row(vendor_id: String, item_id: String) -> Dictionary:
 	for e: Variant in campaign_vendor(vendor_id).get("stock", []):
 		if str((e as Dictionary).get("item", "")) == item_id:
 			return e
-	return _licence_row(vendor_id, item_id)
-
-
-## A riding licence sold by its trainer's stable (canon licenses.json via the catalog's "licences"; build-1-40 OQ 40,
-## 2026-10-23): not a stock row (the stock mirrors canon), a service row made here.
-func _licence_row(vendor_id: String, item_id: String) -> Dictionary:
-	var actor := str(campaign_vendor(vendor_id).get("actor", ""))
-	if actor == "" or not FileAccess.file_exists(CAMPAIGN_PATH):
-		return {}
-	var doc: Variant = JSON.parse_string(FileAccess.get_file_as_string(CAMPAIGN_PATH))
-	for l: Variant in (doc as Dictionary).get("licences", []) if doc is Dictionary else []:
-		var ld: Dictionary = l
-		if str(ld.get("id", "")) == item_id and str(ld.get("trainer", "")) == actor:
-			return {"id": vendor_id + "_" + item_id, "item": item_id, "name": str(ld.get("name", item_id)),
-				"price_copper": int(ld.get("price_copper", 0)), "stock": "Character licence", "service": "licence",
-				"requires_flags": ["ground_qualified"] if item_id == "LICENSE_GROUND" else [], "owned_flag": item_id + "_owned",
-				"overall_level": int(ld.get("overall_level", 1)), "requirement": str(ld.get("effect", ""))}
 	return {}
-
-
-func _mount_name(id: String) -> String:
-	if FileAccess.file_exists("res://data/canon/mounts.json"):
-		for m: Variant in JSON.parse_string(FileAccess.get_file_as_string("res://data/canon/mounts.json")):
-			if str((m as Dictionary).get("id", "")) == id:
-				return str((m as Dictionary).get("name", id))
-	return id
 
 
 func _camp() -> Node:
@@ -259,7 +234,7 @@ func quote(vendor_id: String, item_id: String, count: int = 1, uid: String = "")
 		var req_rec: Dictionary = inv.call("item", req_item) if inv else {}
 		text += " Exchange: 1 %s." % str(req_rec.get("name", req_item))
 	var total := unit * n
-	return {"ok": true, "vendor": vendor_id, "item": item_id, "name": str(rec.get("name", row.get("name", _mount_name(item_id)))), "count": n, "unit": unit,
+	return {"ok": true, "vendor": vendor_id, "item": item_id, "name": str(rec.get("name", item_id)), "count": n, "unit": unit,
 		"total": total, "total_text": str(eco.call("format_copper", total)) if eco else str(total),
 		"owned": int(eco.call("count_item", item_id, u)) if eco else 0, "copper": int(eco.call("copper", u)) if eco else 0,
 		"equip_level": need, "use_ok": lv >= need, "required_item": req_item, "requirement": text.strip_edges(),
@@ -281,9 +256,6 @@ func buy_copper(vendor_id: String, item_id: String, count: int = 1, request_id: 
 	var u := str(eco.call("resolve_uid", uid))
 	if u == "":
 		return _no("no character")
-	var row := _row(vendor_id, item_id)
-	if str(row.get("service", "")) != "":
-		return _buy_service(row, q, request_id, u)
 	var rid := _req_id("buy", request_id)
 	var key := "VENDOR:%s:buy" % rid
 	if bool(eco.call("has_copper_receipt", key, u)):
@@ -306,44 +278,6 @@ func buy_copper(vendor_id: String, item_id: String, count: int = 1, request_id: 
 		if back > 0:
 			eco.call("add_copper", key + ":refund", back, u)
 	return {"ok": true, "reason": "", "request_id": rid, "item": item_id, "count": got, "spent": int(q["unit"]) * got, "copper": int(eco.call("copper", u))}
-
-
-## Riding services (build-1-40, OQ 40 decided 2026-10-23): the Basic Riding licence and the first mount are not Bag
-## items. They are owned as Campaign flags (row "owned_flag"), so they persist with the adventure and are bought once.
-## Canon MOUNT_ACQUIRE_FIRST: validate quest completion, licence, level, funds and existing ownership, then deduct and
-## grant once. The copper receipt and the flag share the request id, so a repeat pays nothing twice.
-func service_block(row: Dictionary) -> String:
-	var camp := _camp()
-	if camp == null or not bool(camp.call("is_active")):
-		return "no adventure"
-	if bool(camp.call("flag", str(row.get("owned_flag", "")))):
-		return "already owned"
-	if int(camp.call("level_of_class")) < int(row.get("overall_level", 1)):
-		return "needs level %d" % int(row.get("overall_level", 1))
-	for f: Variant in row.get("requires_flags", []):
-		if not bool(camp.call("flag", str(f))):
-			return "needs Basic Riding" if str(f).begins_with("LICENSE") else "needs A Road Shared"
-	return ""
-
-
-func _buy_service(row: Dictionary, q: Dictionary, request_id: String, u: String) -> Dictionary:
-	var eco := get_node_or_null(^"/root/Economy")
-	var camp := _camp()
-	var rid := _req_id("buy", request_id)
-	var key := "VENDOR:%s:buy" % rid
-	if bool(eco.call("has_copper_receipt", key, u)):
-		return {"ok": true, "reason": "", "duplicate": true, "request_id": rid}
-	var why := service_block(row)
-	if why != "":
-		return _no(why)
-	var total := int(q["unit"])
-	if int(eco.call("copper", u)) < total or (eco.call("spend_copper", key, total, u) as Dictionary).is_empty():
-		return _no("cannot afford")
-	var res: Dictionary = camp.call("submit_now", "service:" + rid, {"type": "flag", "flag": str(row["owned_flag"]), "value": true, "save": true})
-	if not bool(res.get("ok", false)):
-		eco.call("add_copper", key + ":refund", total, u)
-		return _no("not recorded")
-	return {"ok": true, "reason": "", "request_id": rid, "item": str(row["item"]), "count": 1, "spent": total, "copper": int(eco.call("copper", u))}
 
 
 ## Sells `count` of the item: the exact cards (with their state) leave the Bag, copper (rounded down) comes in, and the

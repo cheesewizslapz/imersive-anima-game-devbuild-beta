@@ -1850,7 +1850,7 @@
      "type": "choose"
     }
    ],
-   "spawn": "use",
+   "spawn": "pin",
    "display_name": "The unusual fish's actual habitat, a later",
    "binding": "",
    "site": "P01",
@@ -1865,7 +1865,7 @@
    "label": "STAND-IN: The unusual fish's actual habitat, a later",
    "accepted": false,
    "provisional": true,
-   "rule": "PROVISIONAL (B3): 70.0 m from P01 at 200 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry | 2026-10-23: spawn use, so S10_2 (choose at the habitat) has something to press E at"
+   "rule": "PROVISIONAL (B3): 70.0 m from P01 at 200 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
   },
   {
    "id": "MK_S13_BELL",
@@ -2285,18 +2285,18 @@
    "display_name": "Stopping place the worker chooses on the",
    "binding": "",
    "site": "MK_S30_STOP",
-   "anchor": "SET02_BLOCK02",
+   "anchor": "P01",
    "level": 38,
    "pos": [
-    2526.3,
-    40.0,
-    1952.1
+    -565.25,
+    -39.2,
+    1359.18
    ],
    "floor": "surface",
    "label": "STAND-IN: Stopping place the worker chooses on the",
    "accepted": false,
    "provisional": true,
-   "rule": "PROVISIONAL (2026-10-23, Claude): moved from 485 m off P01 (a 3.5 km escort each way at walking pace) to about 350 m down the reopened road from the depot, so the worker's first return is a short walk that starts and ends at SET02_BLOCK02 (S30_3)"
+   "rule": "PROVISIONAL (B3): 485.0 m from P01 at 11 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
   },
   {
    "id": "MK_S76_TRACKS",
@@ -2329,12 +2329,7 @@
    "id": "MK_S76_DEN",
    "kind": "marker",
    "use": "site",
-   "uses": [
-    {
-     "record": "S76_2",
-     "type": "site"
-    }
-   ],
+   "uses": [],
    "spawn": "pin",
    "display_name": "The pack den off the supply path",
    "binding": "",
@@ -2350,7 +2345,7 @@
    "label": "STAND-IN: The pack den off the supply path",
    "accepted": false,
    "provisional": true,
-   "rule": "PROVISIONAL (B3): 75.0 m from SITE_OPEN_TOWN at 200 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry | 2026-10-23: tied to S76_2 so the tracker shows where the pack den is"
+   "rule": "PROVISIONAL (B3): 75.0 m from SITE_OPEN_TOWN at 200 deg, 1.6 m from other placements; runtime snaps to Terrain3D and out of geometry"
   },
   {
    "id": "MK_S79_OBSERVATION",
@@ -4059,300 +4054,6 @@
    "accepted": false,
    "provisional": true,
    "rule": "PROVISIONAL (D1, 2026-10-20): Lantern Quarry / S77 layout (scripts/campaign/region_r02_quarry.gd); canon quest_interactables OBJ_MINER_TOKEN, custodian Ketta, beside its context at the workface; its recovery also answers S78_3's marker (OP_OBJ08)"
-  },
-  {
-   "id": "OP_OBJ14",
-   "kind": "object",
-   "use": "interact",
-   "uses": [
-    {
-     "record": "MQ06_01",
-     "type": "interact"
-    }
-   ],
-   "spawn": "use",
-   "display_name": "Revoked salvage contract",
-   "binding": "",
-   "site": "SET01_BLOCK02",
-   "anchor": "SET01_BLOCK02",
-   "level": 31,
-   "pos": [
-    -1112.6,
-    -24.635,
-    1213.4
-   ],
-   "floor": "surface",
-   "label": "STAND-IN: Revoked salvage contract",
-   "accepted": false,
-   "provisional": true,
-   "rule": "PROVISIONAL (2026-10-23, Claude): canon names the object but no position; placed beside its stage site, runtime snaps to Terrain3D and out of geometry"
-  },
-  {
-   "id": "OBJ_INSCRIPTION",
-   "kind": "object",
-   "use": "interact",
-   "uses": [
-    {
-     "record": "S02_1",
-     "type": "interact"
-    },
-    {
-     "record": "S02_3",
-     "type": "interact"
-    }
-   ],
-   "spawn": "use",
-   "display_name": "Weathered Inscription",
-   "binding": "",
-   "site": "R02",
-   "anchor": "R02",
-   "level": 17,
-   "pos": [
-    2929.6,
-    61.88,
-    2092.5
-   ],
-   "floor": "surface",
-   "label": "STAND-IN: Weathered Inscription",
-   "accepted": false,
-   "provisional": true,
-   "rule": "PROVISIONAL (2026-10-23, Claude): canon names the object but no position; placed beside its stage site, runtime snaps to Terrain3D and out of geometry"
-  },
-  {
-   "id": "OBJ_REPLY",
-   "kind": "object",
-   "use": "collect",
-   "uses": [
-    {
-     "record": "S04_1",
-     "type": "collect"
-    },
-    {
-     "record": "S04_2",
-     "type": "deliver"
-    }
-   ],
-   "spawn": "use",
-   "display_name": "Family Reply",
-   "binding": "",
-   "site": "P01",
-   "anchor": "SITE_OPEN_TOWN",
-   "level": 31,
-   "pos": [
-    -1061.5,
-    -25.825,
-    1199.0
-   ],
-   "floor": "surface",
-   "label": "STAND-IN: Family Reply",
-   "accepted": false,
-   "provisional": true,
-   "rule": "PROVISIONAL (2026-10-23, Claude): canon names the object but no position; placed beside its stage site, runtime snaps to Terrain3D and out of geometry"
-  },
-  {
-   "id": "OBJ_GARDEN_BOUNDARY",
-   "kind": "object",
-   "use": "interact",
-   "uses": [
-    {
-     "record": "S12_1",
-     "type": "interact"
-    },
-    {
-     "record": "S12_2",
-     "type": "choose"
-    }
-   ],
-   "spawn": "use",
-   "display_name": "Garden Boundary",
-   "binding": "",
-   "site": "SET01_BLOCK09",
-   "anchor": "SET01_BLOCK09",
-   "level": 17,
-   "pos": [
-    -1342.0,
-    -20.378,
-    1061.5
-   ],
-   "floor": "surface",
-   "label": "STAND-IN: Garden Boundary",
-   "accepted": false,
-   "provisional": true,
-   "rule": "PROVISIONAL (2026-10-23, Claude): canon names the object but no position; placed beside its stage site, runtime snaps to Terrain3D and out of geometry"
-  },
-  {
-   "id": "OBJ_SURVEY_POST",
-   "kind": "object",
-   "use": "interact",
-   "uses": [
-    {
-     "record": "S13_1",
-     "type": "interact"
-    },
-    {
-     "record": "S13_2",
-     "type": "interact"
-    }
-   ],
-   "spawn": "use",
-   "display_name": "Moved Survey Post",
-   "binding": "",
-   "site": "P01",
-   "anchor": "SITE_OPEN_TOWN",
-   "level": 17,
-   "pos": [
-    -1055.0,
-    -25.825,
-    1190.5
-   ],
-   "floor": "surface",
-   "label": "STAND-IN: Moved Survey Post",
-   "accepted": false,
-   "provisional": true,
-   "rule": "PROVISIONAL (2026-10-23, Claude): canon names the object but no position; placed beside its stage site, runtime snaps to Terrain3D and out of geometry"
-  },
-  {
-   "id": "OBJ_MEMORIAL",
-   "kind": "object",
-   "use": "interact",
-   "uses": [
-    {
-     "record": "S18_1",
-     "type": "interact"
-    },
-    {
-     "record": "S18_2",
-     "type": "choose"
-    },
-    {
-     "record": "S18_3",
-     "type": "deliver"
-    }
-   ],
-   "spawn": "use",
-   "display_name": "Named Memorial Piece",
-   "binding": "",
-   "site": "P01",
-   "anchor": "SITE_OPEN_TOWN",
-   "level": 31,
-   "pos": [
-    -1062.8,
-    -25.825,
-    1194.6
-   ],
-   "floor": "surface",
-   "label": "STAND-IN: Named Memorial Piece",
-   "accepted": false,
-   "provisional": true,
-   "rule": "PROVISIONAL (2026-10-23, Claude): canon names the object but no position; placed beside its stage site, runtime snaps to Terrain3D and out of geometry"
-  },
-  {
-   "id": "OBJ_COURIER_PARCEL",
-   "kind": "object",
-   "use": "interact",
-   "uses": [
-    {
-     "record": "S19_1",
-     "type": "interact"
-    }
-   ],
-   "spawn": "use",
-   "display_name": "Highroad Parcel",
-   "binding": "",
-   "site": "P01",
-   "anchor": "SITE_OPEN_TOWN",
-   "level": 17,
-   "pos": [
-    -1104.0,
-    -25.825,
-    1205.0
-   ],
-   "floor": "surface",
-   "label": "STAND-IN: Highroad Parcel",
-   "accepted": false,
-   "provisional": true,
-   "rule": "PROVISIONAL (2026-10-23, Claude): canon names the object but no position; placed beside its stage site, runtime snaps to Terrain3D and out of geometry"
-  },
-  {
-   "id": "OBJ_OLD_SONG",
-   "kind": "object",
-   "use": "interact",
-   "uses": [
-    {
-     "record": "S22_2",
-     "type": "interact"
-    }
-   ],
-   "spawn": "use",
-   "display_name": "Family Song Record",
-   "binding": "",
-   "site": "P01",
-   "anchor": "SITE_OPEN_TOWN",
-   "level": 38,
-   "pos": [
-    -1071.5,
-    -25.825,
-    1191.5
-   ],
-   "floor": "surface",
-   "label": "STAND-IN: Family Song Record",
-   "accepted": false,
-   "provisional": true,
-   "rule": "PROVISIONAL (2026-10-23, Claude): canon names the object but no position; placed beside its stage site, runtime snaps to Terrain3D and out of geometry"
-  },
-  {
-   "id": "MOUNT08",
-   "kind": "object",
-   "use": "interact",
-   "uses": [
-    {
-     "record": "QRIDE01_S02",
-     "type": "interact"
-    }
-   ],
-   "spawn": "use",
-   "display_name": "Varushi (Nalo's stable)",
-   "binding": "",
-   "site": "SET01_BLOCK07",
-   "anchor": "SET01_BLOCK07",
-   "level": 20,
-   "pos": [
-    -1284.6,
-    -43.135,
-    1409.2
-   ],
-   "floor": "surface",
-   "label": "STAND-IN: Varushi (riding animal)",
-   "accepted": false,
-   "provisional": true,
-   "rule": "PROVISIONAL (2026-10-23, Claude): QRIDE01_S02 targets MOUNT08 but no world object existed; a stand-in beside Nalo at the public stable"
-  },
-  {
-   "id": "MK_S77_CAMP",
-   "kind": "marker",
-   "use": "site",
-   "uses": [
-    {
-     "record": "S77_2",
-     "type": "site"
-    }
-   ],
-   "spawn": "pin",
-   "display_name": "The theft camp on the quarry road",
-   "binding": "",
-   "site": "P01",
-   "anchor": "P01",
-   "level": 10,
-   "pos": [
-    -560.0,
-    -39.2,
-    1290.0
-   ],
-   "floor": "surface",
-   "label": "STAND-IN: The theft camp on the quarry road",
-   "accepted": false,
-   "provisional": true,
-   "rule": "PROVISIONAL (2026-10-23, Claude): tracker pin for S77_2 at region_r02_quarry.gd CAMP_HINT (the module starts the camp on dry ground within 48 m)"
   }
  ],
  "escorts": {

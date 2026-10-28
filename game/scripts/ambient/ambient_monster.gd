@@ -655,9 +655,6 @@ func _strike(pl: Node3D) -> void:
 			"stagger": float(cfg.get("stagger", 0.3))}
 		pl.call("take_hit", hit)
 		hits_landed += 1
-		var ca: Node = get_tree().get_first_node_in_group(&"campaign_audio")   # build-1-40 audio pass 1: the spatial impact
-		if ca != null:
-			ca.call("impact", pl.global_position + Vector3.UP, float(cfg.get("windup_s", 0.8)) >= 1.1)
 
 
 func _roam(delta: float) -> void:

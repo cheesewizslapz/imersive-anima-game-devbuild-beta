@@ -298,63 +298,7 @@ func _apply_hud_settings() -> void:
 
 
 func set_hint(text: String) -> void:
-	hint.text = text   # kept as the full string ("E: Talk to Ketta"); drawn by the key-cap row below
-	_hint_row(text)
-
-
-## 2026-10-23 (Tyler: "show the letter E in a small icon beside the wording of the action"): a key-cap with the key and
-## the action beside it, bottom centre. "E: Talk to Ketta" -> [E] Talk to Ketta; text with no "KEY: " prefix shows plain.
-var _hint_box: HBoxContainer
-var _hint_key: Label
-var _hint_cap: PanelContainer
-var _hint_text: Label
-
-
-func _hint_row(text: String) -> void:
-	if _hint_box == null:
-		_hint_box = HBoxContainer.new()
-		_hint_box.alignment = BoxContainer.ALIGNMENT_CENTER
-		_hint_box.add_theme_constant_override("separation", 10)
-		_hint_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_hint_box.anchor_left = 0.5
-		_hint_box.anchor_right = 0.5
-		_hint_box.anchor_top = 1.0
-		_hint_box.anchor_bottom = 1.0
-		_hint_box.offset_left = -320.0
-		_hint_box.offset_right = 320.0
-		_hint_box.offset_top = -96.0
-		_hint_box.offset_bottom = -60.0
-		add_child(_hint_box)
-		_hint_cap = PanelContainer.new()
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.08, 0.07, 0.1, 0.85)
-		sb.border_color = Color(1.0, 0.85, 0.45)
-		sb.set_border_width_all(2)
-		sb.set_corner_radius_all(6)
-		sb.content_margin_left = 9
-		sb.content_margin_right = 9
-		sb.content_margin_top = 2
-		sb.content_margin_bottom = 2
-		_hint_cap.add_theme_stylebox_override("panel", sb)
-		_hint_cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_hint_key = Label.new()
-		_hint_key.add_theme_font_size_override("font_size", 20)
-		_hint_key.add_theme_color_override("font_color", Color(1.0, 0.9, 0.55))
-		_hint_cap.add_child(_hint_key)
-		_hint_box.add_child(_hint_cap)
-		_hint_text = Label.new()
-		_hint_text.add_theme_font_size_override("font_size", 20)
-		_hint_text.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
-		_hint_text.add_theme_constant_override("shadow_offset_x", 1)
-		_hint_text.add_theme_constant_override("shadow_offset_y", 1)
-		_hint_box.add_child(_hint_text)
-	var i := text.find(": ")
-	var key := text.substr(0, i) if i > 0 and i <= 8 and not text.substr(0, i).contains(" ") else ""
-	_hint_cap.visible = key != ""
-	_hint_key.text = key
-	_hint_text.text = text.substr(i + 2) if key != "" else text
-	_hint_box.visible = text != ""
-	hint.visible = false
+	hint.text = text
 
 
 func flash(text: String, seconds: float = 2.5) -> void:

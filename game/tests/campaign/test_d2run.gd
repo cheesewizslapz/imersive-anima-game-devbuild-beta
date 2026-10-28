@@ -271,28 +271,8 @@ func _run() -> void:
 		return
 	await _mq04()
 	await _mq05()
-	await _levels()
+	_check(_level() >= 31, "class level 31 or more by the canon sums at the end of MQ05", "level %d, xp %d" % [_level(), _xp()])
 	await _end()
-
-
-## 5) The band closes at 31. Canon pays quests and first clears; the rest of the 24-31 band is ordinary R02 hunting
-## (kill XP = one class step / 35, canon_creature_adapter). Like cford, the shortfall is filled with stated ordinary
-## CR002 kills at the band level and the count is reported, so a balance drift shows as a number, not a silent pass.
-func _levels() -> void:
-	var quest_xp := _xp()
-	var quest_lvl := _level()
-	var kills := 0
-	var at := player.global_position + Vector3(6.0, 0.0, 0.0)
-	at.y = RouteFollower.terrain_y(current_scene, at.x, at.z)
-	while _level() < 31 and kills < 150:
-		var m := ed.call("spawn_individual", "D2RUN_R02#%d" % kills, "CR002", at + Vector3(float(kills % 5) * 2.0, 0.0, 3.0), 28, {}) as Node3D
-		kills += 1
-		if m == null:
-			break
-		m.call("take_hit", {"amount": 999999.0, "source": player})
-		await _frames(3)
-	_check(_level() >= 31 and kills <= 120, "class level 31 by the end of MQ05: canon sums plus at most 120 ordinary R02 kills",
-		"quests and clears: level %d (%d XP); %d ordinary level-28 kills added; now level %d, xp %d" % [quest_lvl, quest_xp, kills, _level(), _xp()])
 
 
 # --- 1) the world --------------------------------------------------------------------------------------------------------

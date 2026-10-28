@@ -232,8 +232,6 @@ func _physics_process(delta: float) -> void:
 			_read_attack(f, delta)
 			if r == 1:
 				special()
-		elif f == 1 or (f == 0 and _pressed("attack") and _clock >= _next_auto):
-			campaign_attack()   # 2026-10-24 (Tyler: "I couldn't attack"): the attack key works in an adventure too
 		if roll == 1:
 			do_roll()
 		_set_guard(q or guard_held)   # Oct 15: an ability (Stone Guard) can hold the guard up without the key
@@ -291,45 +289,6 @@ func _read_attack(f: int, delta: float) -> void:
 		_f_down = false
 		if not _f_heavy_fired:
 			light()
-
-
-var _next_auto: float = 0.0
-
-
-## The attack key in an adventure (2026-10-24): with no living hostile selected it selects the nearest one in front
-## (the same rule as Tab), then runs the class's level-1 technique through the combat authority (canon auto-attack,
-## same 1.5 s cadence). Holding the key repeats it. When it cannot, the reason shows as red error text, like WoW.
-func campaign_attack() -> bool:
-	_next_auto = _clock + 0.25
-	var au := _authority()
-	var sk := player.get_node_or_null(^"skills")
-	if au == null:
-		return false
-	if au.call("selected") == null and sk != null and sk.has_method("cycle_target"):
-		sk.call("cycle_target", false)
-	if au.call("selected") == null:
-		_attack_error("No enemy in front of you")
-		return false
-	var ok := bool(au.call("auto_attack"))
-	if not ok:
-		var why := ""
-		for id: Variant in (au.call("class_info") as Dictionary).get("abilities", []):
-			var ab: Dictionary = au.call("ability", str(id))
-			if int(ab.get("level", 0)) == 1 and str(ab.get("kind", "")) == "signature":
-				why = str(au.call("can_use", str(id), null))
-				break
-		var words := {"out_of_range": "Too far away: get closer", "no_target": "No enemy selected (Tab)", "resource": "Not enough energy",
-			"cooldown": "", "gcd": "", "channeling": ""}
-		_attack_error(str(words.get(why, why)))
-	return ok
-
-
-func _attack_error(text: String) -> void:
-	if text == "":
-		return
-	var ui := get_node_or_null(^"/root/UiState")
-	if ui and ui.has_signal("error_text"):
-		ui.emit_signal("error_text", text)
 
 
 ## Next hit of the light combo (queued if a light move is still running).

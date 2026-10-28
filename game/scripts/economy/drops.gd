@@ -24,7 +24,6 @@ extends Node
 
 signal dropped(target: Node, result: Dictionary)
 
-const WoodlandSet := preload("res://scripts/campaign/woodland_set.gd")   ## build-1-40 (2026-10-23): LOOT_D13 woodland rule
 const SafeFile := preload("res://scripts/save/safe_file.gd")
 const DROPS := "res://data/economy/drops.json"
 const DEBOUNCE_MS := 400
@@ -458,15 +457,6 @@ func roll_campaign(table_id: String, opts: Dictionary = {}) -> Dictionary:
 				rank = bonus
 			var lvl := int((inv.call("item", id) as Dictionary).get("equip_level", 1)) if inv else 1
 			_add_unit(out, id, 1, {"rarity": rank, "equip_level": lvl})
-	# Tyler's woodland set (2026-10-20): the D13 boss guarantees one class-matched weapon on the first clear, then 15%
-	# each. The first-clear flag goes back in res.flags so the caller sets it in the same Campaign submit as the items.
-	if g.get("woodland_set") is Dictionary:
-		WoodlandSet.register()   # once per process; the Bag must know the items or they are skipped below
-		var wl: Dictionary = WoodlandSet.roll_d13(str(opts.get("class_id", "")), not WoodlandSet.first_clear_done(), r, g["woodland_set"] as Dictionary)
-		for it: Variant in wl.get("items", []):
-			_add_unit(out, str((it as Dictionary)["id"]), int((it as Dictionary).get("count", 1)), (it as Dictionary).get("state", {}) as Dictionary)
-		if str(wl.get("flag", "")) != "":
-			res["flags"] = [str(wl["flag"])]
 	var cu: Dictionary = g.get("copper", {}) if g.get("copper") is Dictionary else {}
 	if cu.get("at_level") != null:
 		res["copper"] = maxi(int(cu["at_level"]), 0)

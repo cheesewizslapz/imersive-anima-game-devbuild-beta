@@ -106,19 +106,7 @@ func release_loan() -> void:
 
 
 func can_ride() -> bool:
-	_sync_owned()
 	return loaned != "" or (licenses.has(LICENSE) and not owned.is_empty())
-
-
-## Bought at Nalo's stable (Vendors._buy_service): the licence and the first mount are Campaign flags.
-func _sync_owned() -> void:
-	var c := get_node_or_null(^"/root/Campaign") if is_inside_tree() else null
-	if c == null or not bool(c.call("is_active")):
-		return
-	if bool(c.call("flag", LICENSE + "_owned")) and not licenses.has(LICENSE):
-		licenses.append(LICENSE)
-	if bool(c.call("flag", LOAN_MOUNT + "_owned")) and not owned.has(LOAN_MOUNT):
-		owned.append(LOAN_MOUNT)
 
 
 func toggle() -> bool:

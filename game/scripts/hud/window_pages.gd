@@ -13,7 +13,6 @@ extends RefCounted
 ## keyboard and controller focus (named Row_<id>, BuyButton, SellButton, BuybackButton, LearnButton, SwitchButton,
 ## QtyMinus, QtyPlus, QtyMax) so tests and the pad reach the same controls the mouse does.
 
-const BagSlot := preload("res://scripts/hud/widgets/bag_slot.gd")
 const Gear := preload("res://scripts/character/gear.gd")
 const SKILLS_FILE := "res://data/skills/adventure_skills.json"
 const DUNGEON_FILE := "res://data/dungeons/void_glass_dungeon.json"
@@ -608,13 +607,10 @@ static func _bag(w: Control, cat: String) -> Control:
 			continue
 		shown += 1
 		var slot_id := _slot_for(id, w)
-		var sl := _slot(inv.call("picture", e), 56.0, BagSlot.describe(inv, e, slot_id), int(e.get("count", 1)))
-		sl.set_script(BagSlot)   # 2026-10-24: drag to swap/stack, right-click to wear, a full description
-		sl.set("inv", inv)
-		sl.set("index", i)
-		sl.set("item_id", id)
-		sl.set("wear_slot", slot_id)
-		sl.mouse_filter = Control.MOUSE_FILTER_STOP
+		var tip := _pretty(id)
+		if slot_id != "":
+			tip += "\nClick to wear (%s)" % _pretty(slot_id)
+		var sl := _slot(inv.call("picture", e), 56.0, tip, int(e.get("count", 1)))
 		if slot_id != "":
 			var idx := i
 			var wear := func(ev: InputEvent) -> void:

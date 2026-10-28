@@ -63,11 +63,3 @@ Skill-data note: the report says the skill-to-motion map should be generated fro
 39. **Givers outside their home region.** Gale (NPC005, R02) gives S01 in R01; Pellow (NPC015, R04) gives S09/S10 in R01 at levels 10-17. Applied: both stand in Old Crown Ford (SET01) while those quests run. Tyler to confirm they visit the ford.
 40. **QRIDE01 licence purchase.** The loan now ends at ground_qualified and no longer grants LICENSE_GROUND; the Basic Riding licence (120000 copper, canon "draft test price") still has no purchase step built. Needed before owned mounts work.
 41. **S31 (levels 40-45)** sits on the level-40 line and is not built; MQ08 is. Build with MQ08 or leave for 40+?
-
-## Decided 2026-10-23 under Tyler's delegation (studio/DECISION-LOG.md)
-- 2 (first-mount affordability): measured, not a gap. A character who has played the story and sides reaches level 38 with about 41 gold; Basic Riding (12 gold) plus the Varushi (18 gold) cost 30 gold (d4run).
-- 37: species row for D01/D02 bosses (x8 / x1.2); D13 x10 / x1.3, D03 x12 / x1.4. Kept for playtest.
-- 38: Vharok stays level 40 and is driven off at 30% (d3run).
-- 39: Gale and Pellow visit Old Crown Ford while their quests run.
-- 40: Basic Riding and the first Varushi are sold at Nalo's stable, once each, after QRIDE01 (d4run).
-- 41: S31 waits with the rest of MQ08_04+ (40-45, outside the 1-40 scope).

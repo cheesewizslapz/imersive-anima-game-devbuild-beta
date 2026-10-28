@@ -210,13 +210,6 @@ func _draw_pins(c: Vector2, r: float) -> void:
 	var ink := Color(0.05, 0.04, 0.03)
 	for pp: Dictionary in pin_points():
 		var p: Vector2 = pp["p"]
-		if str(pp["kind"]) == "offer":   # 2026-10-23: someone with work for you, shown only when near (no rim arrows)
-			if not bool(pp["edge"]):
-				_arrow.draw_circle(p, 7.5, ink)
-				_arrow.draw_circle(p, 6.0, gold)
-				_arrow.draw_line(p + Vector2(0, -3.8), p + Vector2(0, 1.2), ink, 2.0)
-				_arrow.draw_circle(p + Vector2(0, 3.4), 1.1, ink)
-			continue
 		if bool(pp["edge"]):
 			var out_dir := (p - c).normalized()
 			var side := Vector2(-out_dir.y, out_dir.x)
