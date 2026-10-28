@@ -109,3 +109,26 @@ Source: `docs/research/2026-10-19-MMORPG-Asset-Animation-Playbook.md` (written f
 - **Crafting-to-animation list**: every gather and craft action in the recipe tables maps to a named clip or a documented reuse of one. Gathering and crafting clips are the ones people forget.
 - **Upper/lower body split** in the AnimationTree so attacks and casts play over locomotion; **in-place clips with server-driven movement**; animation events (hit frame, sound, effect) from markers or method tracks, never hard-coded timings.
 - **Open items this does not settle**: frame rate (the playbook says 30 fps; our frame rate is still undecided), root-motion policy, and whether the 8–20k crowd budget or the 30–60k hero budget applies to the player body.
+
+## 17. Asset standard for the rebuild (Tyler made these standard on 2026-10-27)
+Sources: `docs/research/2026-10-27-blender-every-area-for-games.md`, `docs/research/2026-10-27-blender-godot-pro-workflow.md`, `docs/research/2026-10-27-animation-rigging-gathering.md`. Every rule is untested until the first golden asset (the grey test mannequin) passes in Godot. Fix a rule in this section the moment the mannequin shows it is wrong.
+- **One baseline per asset type, approved by Tyler, before any more of that type.** No bulk build-outs.
+- **Template .blend:** metric units, 1 unit = 1 m, a 1.8 m reference person in every file. Origins at the feet for characters and props, at the grip for tools and weapons, at the hinge for doors.
+- **Bake procedural materials to image textures.** Godot does not run Blender node materials. AO goes in the glTF occlusion slot.
+- **Texel density:** one pixels-per-metre target per asset class, checked with Texel Density Checker. The number gets set on the mannequin baseline.
+- **Godot name tags on import:** `-col`, `-convcol`, `-colonly`, `-occ`, `-noimp`, `-vcol`. No collision or materials fixed by hand after import.
+- **One shared asset library** through Blender's Asset Browser, for approved kit pieces, rocks and plants.
+- **Geometry Nodes makes variants**, which are realized and exported one by one. Scattering happens in Godot (MultiMesh or Terrain3D).
+- **Leaves:** alpha scissor (cut-out) with backlight, normals transferred from a sphere or hemisphere, back-face culling on wherever the asset allows.
+- **Hand-made LODs** for hero trees, ruins and buildings. Automatic LODs only for small props.
+- **Characters:** a game rig with deform bones only, at most 4 weights per vertex (Normalize All, Limit Total = 4), a range-of-motion bend test before any animation, a BoneMap on import.
+- **Animation:** real clips (hand-keyed or from mocap reference) blocked in key poses for Tyler's OK, then smoothed. Code only places the player and nudges the hand near contact.
+- **Every asset passes a height and scale check** against the 1.8 m reference and its canon description before placement (see `docs/specs/rebuild/tyler-feedback.md`).
+- **Sources:** the studio catalogue first (it already holds 2,878 Poly Haven CC0 items), adapted to our world (canon ch59 order); every outside asset logged in `studio/ASSET-LICENCES.md`.
+
+## 18. The build council (Tyler, 2026-10-27)
+Every build step (model, scene, UI, sound, animation, area) goes through the build council before Tyler sees it: the saved workflow `.claude/workflows/council-review.js` (args: what, files, images, notes).
+- Five seats review independently: canon keeper, Tyler's eye, art director, player and readability, tech and performance.
+- A step reaches Tyler only if most seats pass it and no seat finds a blocker. Otherwise fix, then run the council again (at most 2 rounds, then show Tyler honestly with the open problems).
+- The council's ranked fixes and questions go into the journal. Its questions for Tyler go to him as tap-to-answer choices.
+- The council never replaces Tyler's approval. It makes sure what he sees is worth his time.

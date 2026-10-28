@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>HUD Widget Strip</title>
+<!-- Fonts: Marcellus, Marcellus SC, Atkinson Hyperlegible (all SIL OFL 1.1) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Marcellus+SC&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="teral.css">
+<!--
+  Round 2 / WIDGET STRIP for mixing.
+  Column A: round-2 skin (teral.css, unchanged).
+  Column B: mockup 1 (Velani) look, copied from mockup-1.html (classes renamed v*, ids v-*).
+  Column C: mockup 3 (Seamsong) look, copied from mockup-3.html (classes renamed s*, ids s-*).
+  Same canon content in every column so only the skin differs:
+    Aren (player-chosen name) Warrior Lv 1, 100/100 HP, Resolve 0/100, Dodge 2/2 (classes.json, class_level_book.json)
+    Shield Turn CL01_A08: Lv 2, cost 10, cooldown 8 s (class_abilities.json); "5" = mid-cooldown example
+    MQ01 A Fire of Your Own, stage MQ01_02 objective + OPEN05 marker checks.
+  Region: First Hearth Country. Clock 08:12 is a placeholder.
+-->
+<style>
+/* ---------------- page furniture (review only, not HUD) ---------------- */
+body.hud.strip{background:#121513;background-image:none}
+.colhead{position:absolute;z-index:60;font:700 var(--t-m)/1.3 var(--sans);color:#F2F2F2;
+  background:rgba(12,12,12,.80);border:1px dashed rgba(255,255,255,.55);border-radius:3px;padding:5px 10px}
+.colhead span{display:block;font-weight:400;font-size:var(--t-min);color:#CFCFCF}
+.rowlab{position:absolute;left:24px;width:176px;z-index:60;font:700 var(--t-m)/1.3 var(--sans);color:#F2F2F2}
+.rowlab span{display:block;font-weight:400;font-size:var(--t-min);color:#BDBDBD;margin-top:2px}
+.vline{position:absolute;top:84px;bottom:232px;width:0;border-left:1px dashed rgba(255,255,255,.18)}
+.hline{position:absolute;left:24px;right:24px;height:0;border-top:1px dashed rgba(255,255,255,.14)}
+.xcap{position:absolute;z-index:60;font:400 var(--t-min)/1.35 var(--sans);color:#D2D2D2}
+.xcap b{color:#fff}
+.xcap.c{text-align:center}
+
+/* =====================================================================
+   MOCKUP 1 - VELANI ROOTWORK (copied look; scoped under .v1)
+   ===================================================================== */
+.v1{position:absolute;z-index:10;
+  --heart:#1F2B23; --heart-a:rgba(31,43,35,.92); --heart-in:#18221B; --vgroove:#0E1510;
+  --bark:#D8CBA3; --bark-hi:#EEE4C6; --bark-dim:rgba(216,203,163,.42);
+  --sap:#6FE0CF; --vtext:#EFE7D2; --vdim:#A9A58E; --vink:#0B0F0C;
+  --fd:'Marcellus SC','Cormorant SC',Georgia,serif;
+  --fb:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+  --edge:0 0 2px #0B0F0C,0 1px 0 #0B0F0C,1px 0 0 #0B0F0C,-1px 0 0 #0B0F0C,0 -1px 0 #0B0F0C;
+  font-family:var(--fb);color:var(--vtext);line-height:normal}
+.v1 svg{overflow:visible}
+.vplate{position:absolute;border-radius:6px;border:1.5px solid var(--bark);
+  background-color:var(--heart-a);
+  background-image:
+    repeating-linear-gradient(180deg,transparent 0 44px,rgba(0,0,0,.16) 44px 45px,rgba(216,203,163,.05) 45px 46px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 3px,rgba(0,0,0,.03) 3px 8px,rgba(255,255,255,.012) 8px 13px),
+    linear-gradient(180deg,rgba(255,244,214,.05),rgba(0,0,0,.12));
+  box-shadow:0 0 0 1px var(--vink),0 4px 14px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,244,214,.10)}
+.vgrip{position:absolute;width:84px;height:54px;pointer-events:none;overflow:visible;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.85)) drop-shadow(0 0 2px rgba(0,0,0,.55));z-index:3}
+.vgrip.tl{left:-6px;top:-6px}
+.vgrip.br{right:-6px;bottom:-6px;transform:rotate(180deg)}
+.vgrip.s{width:62px;height:40px}
+.vtitle{font-family:var(--fd);color:var(--bark);letter-spacing:.06em;text-shadow:0 1px 0 #000,0 -1px 0 rgba(0,0,0,.4)}
+.vrole{font-size:12px;color:var(--vdim)}
+.vchan{position:absolute;height:12px;border-radius:3px;background:var(--vgroove);
+  box-shadow:inset 0 1px 0 rgba(0,0,0,.95),inset 0 2px 3px rgba(0,0,0,.6),0 1px 0 rgba(216,203,163,.30),0 -1px 0 rgba(0,0,0,.6)}
+.vchan .vfill{position:absolute;left:0;top:0;bottom:0;width:var(--v);border-radius:3px 0 0 3px}
+.vchan .vfront{position:absolute;top:0;height:100%;width:16px;left:calc(var(--v) - 1px);overflow:visible}
+.vchan .vticks{position:absolute;inset:0;border-radius:3px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(0,0,0,.6) calc(10% - 1px) 10%)}
+.vchan .vlbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+  color:#fff;text-shadow:var(--edge);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.vfill.hp{background:linear-gradient(180deg,#8fe0a6,#58B878 45%,#2f7a4b)}
+.vfront.hp{color:#58B878}
+.vunit{position:absolute;height:92px}
+.vunit .vplate{top:8px;height:78px}
+.vunit .vsock{position:absolute;top:0;width:92px;height:92px;overflow:visible;z-index:4;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.vname{font-family:var(--fd);font-size:17px;color:var(--bark);letter-spacing:.07em;text-shadow:0 1px 0 #000}
+.vpods{display:flex;gap:6px;align-items:center}
+.vslot{position:relative;width:52px;height:52px;border-radius:6px;background:#121914;border:1.5px solid var(--bark);
+  box-shadow:0 0 0 1px var(--vink),inset 0 0 0 1px rgba(0,0,0,.65),inset 0 3px 8px rgba(0,0,0,.6)}
+.vslot>svg.vicon{position:absolute;left:2px;top:2px;width:45px;height:45px;border-radius:4px}
+.vslot .vkey{position:absolute;left:-1.5px;bottom:-1.5px;height:16px;min-width:17px;padding:0 4px;background:#0A0F0B;
+  border:1px solid rgba(216,203,163,.55);border-radius:0 6px 0 5px;font-size:11px;font-weight:700;line-height:14px;color:var(--bark);text-align:center;z-index:2}
+.vslot .vcost{position:absolute;right:2px;bottom:0;font-size:10px;font-weight:700;color:var(--vtext);text-shadow:var(--edge);font-variant-numeric:tabular-nums;z-index:2}
+.vslot .vveil{position:absolute;inset:0;border-radius:5px;background:conic-gradient(from 0deg,rgba(9,13,10,0) 0 var(--done),rgba(9,13,10,.74) var(--done) 360deg)}
+.vslot .vcdnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff;text-shadow:var(--edge),0 0 6px #000;font-variant-numeric:tabular-nums;z-index:2}
+.vslot.cooling{border-color:rgba(216,203,163,.45)}
+.vslot.ready{border-color:var(--sap);box-shadow:0 0 0 1px var(--vink),0 0 0 3px rgba(111,224,207,.42),inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 10px rgba(111,224,207,.25)}
+.vslot.nores>svg.vicon{filter:grayscale(.85) brightness(.55)}
+.vslot.nores{border:1.5px dashed rgba(216,203,163,.7)}
+.vslot .vglyph{position:absolute;right:1px;top:1px;width:15px;height:15px;z-index:2;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
+.vbar{display:flex;gap:2px;padding:4px 5px}
+.vtrk{position:absolute}
+.vtrk .vscrim{position:absolute;inset:0;border-radius:4px 10px 10px 4px;background:rgba(24,34,27,.78);box-shadow:0 0 0 1px rgba(11,15,12,.9),inset 0 0 0 1px rgba(216,203,163,.14)}
+.vq{position:relative;padding-left:30px;margin-bottom:9px}
+.vq .vnode{position:absolute;left:3px;top:0;width:22px;height:22px}
+.vq h4{font-family:var(--fd);font-weight:400;font-size:16px;color:var(--bark);letter-spacing:.05em;line-height:20px;text-shadow:0 1px 0 #000}
+.vq .vkind{font-size:11px;color:var(--vdim);margin-top:-1px}
+.vq .vstage{font-size:12px;color:#d9cfae;font-style:italic;line-height:16px;margin-top:3px}
+.vobj{display:flex;gap:6px;align-items:flex-start;font-size:13px;line-height:17px;margin-top:4px}
+.vobj svg{flex:0 0 14px;width:14px;height:14px;margin-top:2px}
+.vobj .vn{margin-left:auto;padding-left:6px;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* =====================================================================
+   MOCKUP 3 - SEAMSONG (copied look; scoped under .s3)
+   ===================================================================== */
+.s3{position:absolute;z-index:10;
+  --umber-a:rgba(32,26,21,.93); --s-grain:#6B5A44; --s-grain-hi:rgba(196,166,120,.28);
+  --char:#0C0A08; --pale:#ECE3CF; --sdim:#A89C86; --seam:#4FC4C0; --seam-hi:#9BE9E3; --veyrite:#8C7A5B;
+  --serif:"Marcellus SC","Marcellus",Georgia,serif; --ssans:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --s-wood:
+    linear-gradient(180deg, rgba(255,236,200,.055), rgba(255,236,200,0) 38%, rgba(0,0,0,.14)),
+    repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 33px, rgba(0,0,0,.26) 33px 34px, rgba(255,226,180,.07) 34px 35px, rgba(0,0,0,0) 35px 38px),
+    repeating-linear-gradient(90deg, rgba(255,226,190,.028) 0 1px, rgba(0,0,0,0) 1px 4px, rgba(0,0,0,.06) 4px 5px, rgba(0,0,0,0) 5px 9px, rgba(255,226,190,.018) 9px 10px, rgba(0,0,0,0) 10px 14px),
+    rgba(32,26,21,.93);
+  --s-outline:0 0 1px #0C0A08, 1px 0 0 #0C0A08, -1px 0 0 #0C0A08, 0 1px 0 #0C0A08, 0 -1px 0 #0C0A08;
+  font-family:var(--ssans);color:var(--pale);font-variant-numeric:tabular-nums;line-height:normal}
+.s3 .snum{font-variant-numeric:tabular-nums;text-shadow:var(--s-outline)}
+.s3 .sserif{font-family:var(--serif);letter-spacing:.04em}
+.spanel{position:absolute;background:var(--s-wood);border:1px solid var(--char);border-radius:6px;
+  box-shadow:inset 0 0 0 1px var(--s-grain), inset 0 2px 0 1px var(--s-grain-hi), 0 3px 6px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.18)}
+.sbrk{position:absolute;width:10px;height:10px;border:2px solid var(--veyrite);pointer-events:none}
+.sbrk::after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:#C9B48C;box-shadow:0 0 0 1px var(--char)}
+.sbrk.tr{right:2px;top:2px;border-left:0;border-bottom:0;border-top-right-radius:3px}
+.sbrk.tr::after{right:1px;top:1px}
+.s3 .sv{fill:var(--seam);filter:drop-shadow(0 0 1.6px rgba(79,196,192,.75))}
+.s3 .svhi{fill:var(--seam-hi);filter:drop-shadow(0 0 2.5px rgba(155,233,227,.9))}
+.s3 .svf{stroke:var(--seam);stroke-width:.9;stroke-linecap:round;fill:none}
+.s3 .svfhi{stroke:var(--seam-hi);stroke-width:.9;stroke-linecap:round;fill:none}
+.sgroove{position:absolute;background:#0B0907;border-radius:3px;
+  box-shadow:inset 0 2px 2px rgba(0,0,0,.9), 0 1px 0 rgba(255,230,190,.14), 0 -1px 0 rgba(0,0,0,.6)}
+.sgroove .sfill{position:absolute;left:1px;top:1px;bottom:1px;border-radius:2px 0 0 2px}
+.sgroove .sfront{position:absolute;top:0;bottom:0;width:10px}
+.sgroove .sticks{position:absolute;left:1px;right:1px;top:1px;height:4px;
+  background:repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 calc(10% - 2px), rgba(12,10,8,.75) calc(10% - 2px) 10%)}
+.sgroove .slbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;text-shadow:var(--s-outline);letter-spacing:.02em}
+.sfill.hp{background:linear-gradient(180deg,#A6CF7F 0,#7FAE5A 45%,#5E8C41 100%)}
+.sunit{position:absolute;width:390px;height:118px;filter:drop-shadow(1px 0 0 #0C0A08) drop-shadow(-1px 0 0 #0C0A08) drop-shadow(0 1px 0 #0C0A08) drop-shadow(0 -1px 0 #0C0A08) drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.sshield{position:absolute;top:12px;width:316px;height:84px;background:var(--s-wood)}
+.sshield .sbevel{position:absolute;inset:0;pointer-events:none}
+.sring{position:absolute;width:92px;height:92px;border-radius:50%;
+  background:conic-gradient(from -90deg,#5F9C99 0 22deg,#A9DAD5 22deg 58deg,#6FA7A4 58deg 96deg,#C2E6E1 96deg 128deg,#4E8986 128deg 180deg,#93CBC6 180deg 216deg,#5B9693 216deg 254deg,#B7E0DB 254deg 300deg,#689F9C 300deg 340deg,#A4D4CF 340deg 360deg);
+  box-shadow:0 0 0 1px var(--char), inset 0 0 0 1px rgba(255,255,255,.35), inset 0 0 0 2px rgba(12,10,8,.5)}
+.sring .sface{position:absolute;left:10px;top:10px;width:72px;height:72px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--char), inset 0 0 6px rgba(0,0,0,.6)}
+.sring .srseam{position:absolute;left:42px;width:8px;height:12px}
+.splate{position:absolute;height:18px;min-width:34px;padding:0 10px;border-radius:3px;
+  background:linear-gradient(180deg,#A38C66,#7A6648 55%,#5E4E37);border:1px solid var(--char);
+  box-shadow:inset 0 1px 0 rgba(255,240,200,.45);font-weight:700;font-size:13px;line-height:16px;text-align:center;color:#1A140E;text-shadow:0 1px 0 rgba(255,240,210,.35)}
+.splate::before,.splate::after{content:"";position:absolute;top:6px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E8D6AE,#5A4C38 70%);box-shadow:0 0 0 .5px #1A140E}
+.splate::before{left:3px}.splate::after{right:3px}
+.suname{font-family:var(--serif);font-size:19px;letter-spacing:.05em;text-shadow:0 1px 0 #000, 0 0 6px rgba(0,0,0,.6)}
+.susub{font-size:12px;color:var(--sdim);text-shadow:0 1px 0 #000}
+.sslot{position:absolute;width:52px;height:52px;border-radius:6px;
+  background:linear-gradient(180deg,#2A221B,#17120E);border:1px solid var(--char);
+  box-shadow:inset 0 0 0 1px #4E4133, inset 0 1px 0 1px rgba(196,166,120,.18)}
+.sslot .sic{position:absolute;left:4px;top:4px;width:44px;height:38px;border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.7)}
+.sslot .sic svg{width:44px;height:44px;margin-top:-3px}
+.sic.martial{background:radial-gradient(circle at 35% 30%,#7A4A34,#3B2219 70%,#24150F)}
+.sslot .ssm{position:absolute;left:3px;right:3px;bottom:2px;height:8px}
+.sslot .skb{position:absolute;left:-1px;top:-1px;min-width:17px;height:16px;padding:0 3px;border-radius:5px 0 5px 0;
+  background:#0E0B09;box-shadow:inset 0 0 0 1px #4E4133;font-size:12.5px;font-weight:700;line-height:16px;text-align:center;text-shadow:var(--s-outline);z-index:3}
+.sslot .scost{position:absolute;left:4px;bottom:10px;font-size:11.5px;font-weight:700;text-shadow:var(--s-outline);z-index:3}
+.sslot .sgl{position:absolute;right:2px;top:2px;width:15px;height:15px;z-index:3}
+.sslot .sveil{position:absolute;left:4px;top:4px;width:44px;height:38px;border-radius:3px;background:rgba(18,14,11,.72);z-index:2}
+.sslot .scd{position:absolute;left:4px;top:4px;width:44px;height:38px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;text-shadow:var(--s-outline);z-index:3}
+.sslot.locked .sic{filter:grayscale(1) brightness(.45)}
+.sslot.ready{box-shadow:inset 0 0 0 1px #6FBDB8, inset 0 0 8px rgba(79,196,192,.35), 0 0 0 1px rgba(155,233,227,.25)}
+.stok{position:absolute;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:700;text-align:center;line-height:24px;text-shadow:var(--s-outline);
+  background:radial-gradient(circle at 40% 32%,#3C3026,#1E1814 70%);
+  box-shadow:0 0 0 1px var(--char),0 0 0 3px var(--veyrite),0 0 0 4px var(--char),inset 0 1px 0 rgba(255,236,200,.25),0 3px 5px rgba(0,0,0,.5)}
+.sbanner{position:relative;background:linear-gradient(180deg,#3A2E25,#2B221B);
+  -webkit-mask:radial-gradient(circle 4px at 6px 100%,#0000 97%,#000) 0 0/12px 100% repeat-x;
+          mask:radial-gradient(circle 4px at 6px 100%,#0000 97%,#000) 0 0/12px 100% repeat-x}
+.sbatten{height:7px;border-radius:2px;background:linear-gradient(180deg,#5B4A37,#3A2F23 60%,#211A13);border:1px solid var(--char);box-shadow:inset 0 1px 0 rgba(255,236,200,.25)}
+.sstrip{position:relative;background:rgba(30,25,21,.86);border-radius:0 5px 5px 0;padding:8px 10px 9px 15px;
+  box-shadow:0 0 0 1px var(--char),inset 0 0 0 1px rgba(107,90,68,.55),0 3px 6px rgba(0,0,0,.4)}
+.sstrip::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;border-left:2px dashed #BFA97F;opacity:.8}
+.sqline{display:flex;align-items:flex-start;gap:7px;font-size:14px;line-height:18px;margin-top:4px;text-shadow:0 1px 0 #000}
+.sqline .b{flex:0 0 12px;height:18px;display:flex;align-items:center;justify-content:center}
+.sqline .t{flex:1}
+.sqline .n{font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body class="hud strip">
+
+<!-- ======================= SVG defs ======================= -->
+<svg class="defs" aria-hidden="true">
+ <defs>
+  <!-- ---- round 2 (teral) ---- -->
+  <radialGradient id="gTimber" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#5a4630"/><stop offset="1" stop-color="#1c140d"/></radialGradient>
+  <radialGradient id="gStone" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#555b56"/><stop offset="1" stop-color="#1d201e"/></radialGradient>
+  <radialGradient id="gBust" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#3c443f"/><stop offset="1" stop-color="#1b211e"/></radialGradient>
+  <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C99A62"/><stop offset=".55" stop-color="#8a5f36"/><stop offset="1" stop-color="#4a3220"/></linearGradient>
+  <linearGradient id="gVey" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDBB92"/><stop offset=".5" stop-color="#8C7A5B"/><stop offset="1" stop-color="#4d412f"/></linearGradient>
+  <linearGradient id="gGrey" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E7370"/><stop offset=".45" stop-color="#A9ADAA"/><stop offset="1" stop-color="#5F6461"/></linearGradient>
+  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.3" height="5" fill="#EFE6CF" opacity=".28"/></pattern>
+  <symbol id="ring-friendly" viewBox="0 0 86 86">
+    <circle cx="43" cy="43" r="37" fill="none" stroke="#0B0F0C" stroke-width="12"/>
+    <circle cx="43" cy="43" r="37" fill="none" stroke="url(#gWood)" stroke-width="8"/>
+    <circle cx="43" cy="43" r="37" fill="none" stroke="#2a1a0e" stroke-width="7" stroke-dasharray="1 8.7" opacity=".45"/>
+    <circle cx="43" cy="43" r="32.6" fill="none" stroke="#8C7A5B" stroke-width="1.5"/>
+    <circle cx="43" cy="43" r="41.6" fill="none" stroke="#0B0F0C" stroke-width="6.4" stroke-linecap="round" stroke-dasharray="0 10.89"/>
+    <circle cx="43" cy="43" r="41.6" fill="none" stroke="#D8BD79" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 10.89"/>
+    <ellipse cx="14.5" cy="24" rx="7" ry="6" fill="#B98B57" stroke="#0B0F0C" stroke-width="1.5"/>
+    <path d="M9.5 24C11 20 17 20 18.5 23.5M11 27C13 24.5 16.5 25 17.5 27" fill="none" stroke="#4a3220" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="lvl-seal" viewBox="0 0 30 30">
+    <circle cx="15" cy="15" r="13.4" fill="#0B0F0C"/>
+    <circle cx="15" cy="15" r="12.6" fill="none" stroke="#0B0F0C" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="0 4.95"/>
+    <circle cx="15" cy="15" r="12.6" fill="none" stroke="#D8BD79" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 4.95"/>
+    <circle cx="15" cy="15" r="10.2" fill="url(#gWood)" stroke="#0B0F0C" stroke-width="1"/>
+    <circle cx="15" cy="15" r="8.2" fill="none" stroke="#F1E3BD" stroke-width=".8" opacity=".45"/>
+  </symbol>
+  <!-- neutral grey mannequin bust (stand-in portrait, used in all three columns) -->
+  <symbol id="bust" viewBox="0 0 60 60">
+    <rect width="60" height="60" fill="url(#gBust)"/>
+    <path d="M5 61C7 47 17 42 30 42S53 47 55 61Z" fill="url(#gGrey)" stroke="#0B0F0C" stroke-width="1.3"/>
+    <path d="M25 34H35V44C33 45.5 27 45.5 25 44Z" fill="#8A8E8B" stroke="#0B0F0C" stroke-width="1.2"/>
+    <ellipse cx="30" cy="25" rx="10.5" ry="12.8" fill="#A7ABA8" stroke="#0B0F0C" stroke-width="1.3"/>
+    <path d="M30 13V37" stroke="#7E827F" stroke-width=".8" stroke-dasharray="2 2"/>
+    <path d="M21 25.5H39" stroke="#7E827F" stroke-width=".8" stroke-dasharray="2 2"/>
+    <ellipse cx="30" cy="43" rx="5" ry="1.6" fill="none" stroke="#5F6461" stroke-width="1"/>
+  </symbol>
+  <symbol id="g-knotpin" viewBox="0 0 20 20"><path d="M8 13L5 19.5M12 13L15 19.5" stroke="#0B0F0C" stroke-width="3.6" stroke-linecap="round"/><path d="M8 13L5 19.5M12 13L15 19.5" stroke="#D8BD79" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="8.5" r="7" fill="#0B0F0C"/><circle cx="10" cy="8.5" r="5.8" fill="#D8BD79"/><circle cx="10" cy="8.5" r="2.6" fill="none" stroke="#5a3d1e" stroke-width="1.6"/></symbol>
+  <symbol id="g-lock" viewBox="0 0 16 18"><path d="M4.5 8V5.5C4.5 3.3 6 2 8 2S11.5 3.3 11.5 5.5V8" fill="none" stroke="#0B0F0C" stroke-width="3.4"/><path d="M4.5 8V5.5C4.5 3.3 6 2 8 2S11.5 3.3 11.5 5.5V8" fill="none" stroke="#C4B189" stroke-width="1.6"/><rect x="2" y="7.5" width="12" height="9" rx="1.5" fill="url(#gWood)" stroke="#0B0F0C" stroke-width="1.3"/><circle cx="8" cy="11.5" r="1.4" fill="#0B0F0C"/><path d="M8 12V14.5" stroke="#0B0F0C" stroke-width="1.3"/></symbol>
+  <symbol id="ic-shieldturn" viewBox="0 0 46 46">
+    <rect width="46" height="46" fill="url(#gStone)"/>
+    <circle cx="21" cy="26" r="12.5" fill="url(#gWood)" stroke="#0B0F0C" stroke-width="1.8"/>
+    <circle cx="21" cy="26" r="9" fill="none" stroke="#C4B189" stroke-width="1.4"/>
+    <circle cx="21" cy="26" r="3.2" fill="url(#gVey)" stroke="#0B0F0C" stroke-width="1"/>
+    <path d="M27 7.5A17 17 0 0 1 39.5 23" fill="none" stroke="#0B0F0C" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M27 7.5A17 17 0 0 1 39.5 23" fill="none" stroke="#EFE6CF" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M35.5 21.5L39.8 27.5L43 20.5Z" fill="#EFE6CF" stroke="#0B0F0C" stroke-width="1.2" stroke-linejoin="round"/>
+  </symbol>
+  <!-- shared minimap FACE (same in all three so only the rim differs). viewBox = Teral's r82 circle. -->
+  <symbol id="mmface" viewBox="18 21 164 164">
+    <rect width="200" height="206" fill="#20271E"/>
+    <rect width="200" height="206" fill="url(#hatch)"/>
+    <path d="M60 196C46 168 50 134 64 112 76 94 92 80 112 76 136 74 156 92 158 118 160 148 146 178 132 200Z" fill="#273024"/>
+    <path d="M60 196C46 168 50 134 64 112 76 94 92 80 112 76 136 74 156 92 158 118 160 148 146 178 132 200" fill="none" stroke="#EFE6CF" stroke-width="1" stroke-dasharray="2 3" opacity=".55"/>
+    <path d="M156 70C144 92 152 112 138 130 128 146 140 168 130 200" fill="none" stroke="#6f8f96" stroke-width="5" opacity=".55"/>
+    <path d="M98 206C96 186 104 170 100 150 96 132 104 116 102 100 100 86 108 70 116 46" fill="none" stroke="#EFE6CF" stroke-width="2.2"/>
+    <g fill="none" stroke="#C9BE9F" stroke-width="1"><circle cx="76" cy="128" r="3.2"/><circle cx="82" cy="110" r="3.2"/><circle cx="72" cy="148" r="3.2"/><circle cx="122" cy="136" r="3.2"/><circle cx="86" cy="168" r="3.2"/><circle cx="118" cy="96" r="3.2"/><circle cx="90" cy="82" r="3.2"/><circle cx="140" cy="104" r="3.2"/></g>
+    <path d="M86 186L96 178 106 186V196H86Z" fill="#5e4129" stroke="#0B0F0C" stroke-width="1.2"/>
+    <circle cx="112" cy="190" r="5" fill="#E3A548" opacity=".3"/><rect x="109.5" y="186" width="5" height="8" rx="1.3" fill="#E3A548" stroke="#0B0F0C" stroke-width="1"/>
+    <circle cx="116" cy="52" r="16" fill="#D8BD79" fill-opacity=".10" stroke="#D8BD79" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <use href="#g-knotpin" x="108" y="44" width="16" height="16"/>
+    <path d="M100 96L107.5 114 100 109.5 92.5 114Z" fill="#EFE6CF" stroke="#0B0F0C" stroke-width="1.8" stroke-linejoin="round" transform="rotate(6 100 105)"/>
+  </symbol>
+
+  <!-- ---- mockup 1 (Velani) ---- -->
+  <linearGradient id="v-gBark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2E9CC"/><stop offset=".55" stop-color="#D8CBA3"/><stop offset="1" stop-color="#A7996F"/></linearGradient>
+  <linearGradient id="v-gMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF6E8"/><stop offset=".45" stop-color="#C9C3B2"/><stop offset="1" stop-color="#6E685B"/></linearGradient>
+  <linearGradient id="v-gWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C99A62"/><stop offset="1" stop-color="#5A3B22"/></linearGradient>
+  <radialGradient id="v-gDiscBark" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#4A3B2C"/><stop offset="1" stop-color="#15100B"/></radialGradient>
+  <radialGradient id="v-gStoneDisc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E4DCC6"/><stop offset=".7" stop-color="#B2A88F"/><stop offset="1" stop-color="#7C7461"/></radialGradient>
+  <symbol id="v-grip" viewBox="0 0 84 54">
+   <path d="M2,10 C16,4 42,3 82,5.4 C46,6.6 22,8.6 4,16 Z" fill="url(#v-gBark)"/>
+   <path d="M27,7 C35,9 41,11.5 50,17 C40,13 33,10.8 24,9.6 Z" fill="url(#v-gBark)"/>
+   <path d="M3,8 C7,20 6,34 3.6,53 C7.8,35 10,21 10.5,12 Z" fill="url(#v-gBark)"/>
+   <path d="M6.5,24 C10,29 12.5,33 17.5,39 C11.5,34.5 8.5,31 6,27.5 Z" fill="url(#v-gBark)"/>
+   <ellipse cx="6.6" cy="10.4" rx="7.2" ry="6.4" fill="url(#v-gBark)" transform="rotate(-30 6.6 10.4)"/>
+   <path d="M5,12 C18,7.6 34,6.4 58,5.9" fill="none" stroke="#6FE0CF" stroke-width=".9" stroke-linecap="round" opacity=".9"/>
+   <circle cx="6.6" cy="10.4" r="2.6" fill="#8C7A5B" stroke="#2a2218" stroke-width=".8"/>
+   <circle cx="5.9" cy="9.7" r=".9" fill="#E9DCB8"/>
+  </symbol>
+  <symbol id="v-front" viewBox="0 0 16 12" preserveAspectRatio="none">
+   <path d="M0,2.6 C5,2.2 9,1 15.5,0.3 C10,2.4 6,4.4 0,6 Z" fill="currentColor"/>
+   <path d="M0,4.8 C6,5.4 11,5.8 16,6.1 C11,6.6 6,7 0,7.6 Z" fill="currentColor"/>
+   <path d="M0,6.4 C5,8 9.5,10 14.5,11.7 C9,10.8 5,9.6 0,9.6 Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="v-g-bud" viewBox="0 0 16 16"><path d="M8,15 L8,9" stroke="#D8CBA3" stroke-width="1.6"/><path d="M8,1.5 C11.5,4 12,8 8,10.5 C4,8 4.5,4 8,1.5 Z" fill="#6FE0CF" stroke="#0B0F0C" stroke-width="1"/><path d="M8,3.5 L8,9" stroke="#1d6b60" stroke-width=".9"/></symbol>
+  <symbol id="v-g-dknot" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.5" fill="#18221B" stroke="#D8CBA3" stroke-width="1.6"/><circle cx="11" cy="11" r="5" fill="none" stroke="#D8CBA3" stroke-width="1.4"/><circle cx="11" cy="11" r="1.8" fill="#6FE0CF"/></symbol>
+  <symbol id="v-g-lock" viewBox="0 0 16 16"><path d="M8,1.5 C12,4 13,9 8,14.5 C3,9 4,4 8,1.5 Z" fill="#0B0F0C" stroke="#EFE7D2" stroke-width="1.4"/><path d="M5.5,8 L10.5,8" stroke="#EFE7D2" stroke-width="1.6"/></symbol>
+  <symbol id="v-i-bash" viewBox="0 0 48 48">
+   <rect width="48" height="48" fill="url(#v-gDiscBark)"/>
+   <path d="M38,16 L46,12 M39,23 L47,23 M38,30 L46,34" stroke="#EFE7D2" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+   <path d="M22,5 L36,10 C36,25 31,36 22,43 C13,36 8,25 8,10 Z" fill="url(#v-gWood)" stroke="#D8CBA3" stroke-width="2"/>
+   <path d="M22,9 L32,12.6 C32,24 28.6,32 22,38 C15.4,32 12,24 12,12.6 Z" fill="none" stroke="#2a1a0e" stroke-width="1.3"/>
+   <circle cx="22" cy="21" r="5.5" fill="url(#v-gMetal)" stroke="#120d09" stroke-width="1"/>
+   <circle cx="20.5" cy="19.5" r="1.6" fill="#fff" opacity=".8"/>
+  </symbol>
+  <path id="v-frond" d="M0,0 C6,-5 16,-5 26,0 C16,5 6,5 0,0 Z"/>
+
+  <!-- ---- mockup 3 (Seamsong) ---- -->
+  <linearGradient id="s-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF3F2"/><stop offset=".55" stop-color="#AEBDC0"/><stop offset="1" stop-color="#6E7F84"/></linearGradient>
+  <linearGradient id="s-bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B67A"/><stop offset="1" stop-color="#8E6436"/></linearGradient>
+  <linearGradient id="s-rimwood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A3B2C"/><stop offset=".5" stop-color="#2A2119"/><stop offset="1" stop-color="#3A2E22"/></linearGradient>
+  <symbol id="s-i-shieldturn" viewBox="0 0 64 64">
+    <circle cx="34" cy="36" r="17" fill="#8A5A34" stroke="#0C0A08" stroke-width="2"/>
+    <circle cx="34" cy="36" r="14.5" fill="none" stroke="url(#s-bronze)" stroke-width="4"/>
+    <path d="M24 30 C28 26 40 26 44 30" stroke="#B07A48" stroke-width="2" fill="none" opacity=".6"/>
+    <circle cx="34" cy="36" r="5" fill="url(#s-steel)" stroke="#0C0A08" stroke-width="1.6"/>
+    <path d="M9 34 C9 18 20 9 34 9" fill="none" stroke="#0C0A08" stroke-width="7" stroke-linecap="round"/>
+    <path d="M9 34 C9 18 20 9 34 9" fill="none" stroke="#F6E9C9" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M31 3 L41 9 L31 15 Z" fill="#F6E9C9" stroke="#0C0A08" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="s-g-lock" viewBox="0 0 16 16"><path d="M5 7 V5 C5 2.5 11 2.5 11 5 V7" fill="none" stroke="#0C0A08" stroke-width="4"/><path d="M5 7 V5 C5 2.5 11 2.5 11 5 V7" fill="none" stroke="#C9B48C" stroke-width="1.8"/><rect x="3" y="7" width="10" height="8" rx="1.5" fill="#C9B48C" stroke="#0C0A08" stroke-width="1.4"/><rect x="7.2" y="9.5" width="1.6" height="3" fill="#0C0A08"/></symbol>
+  <symbol id="s-g-dknot" viewBox="0 0 16 16"><circle cx="5.5" cy="8" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10.5" cy="8" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="s-g-bullet" viewBox="0 0 16 16"><path d="M8 4 L12 8 L8 12 L4 8 Z" fill="#ECE3CF" stroke="#0C0A08"/></symbol>
+  <symbol id="s-leaf" viewBox="0 0 30 34">
+    <path d="M15 2 C-1 8 -1 25 15 32 Z" fill="#9FD4D0" stroke="#0C0A08" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M15 2 C31 8 31 25 15 32 Z" fill="#6FA7A4" stroke="#0C0A08" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M12 8 C5 13 4 20 8 26" stroke="#E6F7F5" stroke-width="1.2" fill="none" opacity=".75"/>
+    <path d="M15 3 L15 31" stroke="#0C0A08" stroke-width="1.4"/>
+  </symbol>
+ </defs>
+</svg>
+
+<!-- ======================= PAGE FURNITURE (review only) ======================= -->
+<div class="review" style="left:24px;top:14px;width:1872px;padding:6px 12px 7px">
+  <div style="font-size:var(--t-l);font-weight:700">Widget strip for mixing · HUD round 2</div>
+  <div>Plain dark background, true size at 1920×1080. Same canon content in every column, so only the skin differs. Pick per widget (for example the round 2 slot with a round 1 minimap rim). Mockup only, untested in Godot.
+  &nbsp;<span class="tag">STAND-IN</span>grey bust portrait in all three columns.</div>
+</div>
+
+<div class="colhead" style="left:220px;top:84px;width:560px">ROUND 2 · new skin (your pick: mockup 2 theme)<span>teral.css as it stands now</span></div>
+<div class="colhead" style="left:800px;top:84px;width:540px">ROUND 1 · mockup 1 (Velani)<span>look copied from mockup-1.html, content swapped to canon</span></div>
+<div class="colhead" style="left:1360px;top:84px;width:536px">ROUND 1 · mockup 3 (Seamsong)<span>look copied from mockup-3.html, content swapped to canon</span></div>
+<div class="vline" style="left:790px"></div>
+<div class="vline" style="left:1350px"></div>
+
+<div class="hline" style="top:316px"></div>
+<div class="hline" style="top:500px"></div>
+
+<div class="rowlab" style="top:150px">Player frame<span>Aren · Warrior Lv 1 · 100/100 HP · Resolve 0/100 · Dodge 2/2</span></div>
+<div class="rowlab" style="top:338px">Action slot<span>Shield Turn (key 2) in three states: ready, cooldown (8 s total, 5 s left), locked until Lv 2. Cost 10 Resolve.</span></div>
+<div class="rowlab" style="top:524px">Minimap rim<span>Same map face in all three; only rim, region label and studs differ.</span></div>
+<div class="rowlab" style="top:640px">Quest card<span>MQ01 A Fire of Your Own, stage MQ01_02 just started.</span></div>
+
+<!-- =====================================================================
+     ROW 1 · PLAYER FRAME
+     ===================================================================== -->
+<!-- A · round 2 -->
+<div class="w panel" id="player" style="left:240px;top:160px">
+  <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bR"></i>
+  <svg class="ring" viewBox="0 0 86 86"><use href="#ring-friendly"/></svg>
+  <div class="portrait"><svg width="60" height="60" viewBox="0 0 60 60"><use href="#bust"/></svg></div>
+  <div class="lvl"><svg width="30" height="30" viewBox="0 0 30 30"><use href="#lvl-seal"/></svg><b>1</b></div>
+  <div class="nameplate field"><span class="name">Aren</span><span class="sub">Warrior</span></div>
+  <div class="groove hpbar" style="--v:1"><div class="fill hp"></div><div class="ticks"></div><div class="val num">100 / 100</div></div>
+  <div class="groove resbar notched" style="--v:0"><div class="fill resolve"></div></div>
+  <div class="reslabel num">Resolve 0 / 100</div>
+  <div class="dodge"><div class="pips"><i class="pip"></i><i class="pip"></i></div><span class="lab">Dodge 2/2</span></div>
+</div>
+<div class="standin dark" style="left:256px;top:260px;line-height:14px;padding:0 4px">stand-in</div>
+<div class="xcap" style="left:240px;top:280px;width:530px">Carved-wood ring with knot beads, brass corner brackets, straw rim cord. Resolve groove notched every 10, label under it. Dodge printed.</div>
+
+<!-- B · Velani -->
+<div class="v1 vunit" style="left:812px;top:156px;width:320px">
+  <div class="vplate" style="left:62px;width:258px">
+    <svg class="vgrip tl s" style="left:-8px"><use href="#v-grip"/></svg>
+    <svg class="vgrip br s"><use href="#v-grip"/></svg>
+    <div class="abs" style="left:24px;right:12px;top:5px;display:flex;align-items:baseline;justify-content:space-between">
+      <span class="vname">Aren</span><span class="vrole">Warrior</span>
+    </div>
+    <div class="vchan" style="left:22px;right:12px;top:29px;--v:100%">
+      <div class="vfill hp"></div><div class="vticks"></div>
+      <div class="vlbl">100 / 100</div>
+    </div>
+    <div class="vchan" style="left:22px;right:62px;top:47px;height:9px;--v:0%">
+      <div class="vlbl" style="font-size:9.5px">Resolve 0</div>
+    </div>
+    <div class="abs vpods" style="right:12px;top:42px">
+      <svg width="18" height="20" viewBox="0 0 18 20"><path d="M9,19 L9,15" stroke="#D8CBA3" stroke-width="1.5"/><path d="M9,1.5 C14,4.5 15,10 9,15.5 C3,10 4,4.5 9,1.5 Z" fill="url(#v-gBark)" stroke="#0B0F0C" stroke-width="1"/><path d="M9,3.5 L9,13.5" stroke="#2E9A8C" stroke-width="1.6"/></svg>
+      <svg width="18" height="20" viewBox="0 0 18 20"><path d="M9,19 L9,15" stroke="#D8CBA3" stroke-width="1.5"/><path d="M9,1.5 C14,4.5 15,10 9,15.5 C3,10 4,4.5 9,1.5 Z" fill="url(#v-gBark)" stroke="#0B0F0C" stroke-width="1"/><path d="M9,3.5 L9,13.5" stroke="#2E9A8C" stroke-width="1.6"/></svg>
+    </div>
+    <div class="abs vrole" style="left:24px;top:60px;font-size:11px">Dodge 2 / 2 &nbsp;·&nbsp; Not in combat</div>
+  </div>
+  <svg class="vsock" style="left:0" viewBox="0 0 92 92">
+    <defs><clipPath id="v-pcl"><circle cx="46" cy="46" r="28.5"/></clipPath></defs>
+    <circle cx="46" cy="46" r="38" fill="#0B0F0C"/>
+    <circle cx="46" cy="46" r="36.5" fill="url(#v-gStoneDisc)"/>
+    <circle cx="46" cy="46" r="31" fill="#1b2a20" stroke="#0B0F0C" stroke-width="1.5"/>
+    <g clip-path="url(#v-pcl)"><use href="#bust" x="17.5" y="17.5" width="57" height="57"/></g>
+    <circle cx="46" cy="46" r="31" fill="none" stroke="#D8CBA3" stroke-width="1" opacity=".5"/>
+    <g>
+      <path d="M0,30 C6,14 22,5 46,4.5 C26,9 12,17 4.5,36 Z" fill="url(#v-gBark)" stroke="#0B0F0C" stroke-width=".8"/>
+      <path d="M1,44 C2,60 12,74 28,82 C17,72 9,60 7,46 Z" fill="url(#v-gBark)" stroke="#0B0F0C" stroke-width=".8"/>
+      <path d="M0,37 C3,38 6,40 8.5,43 C5,42 2.5,41.5 0,42 Z" fill="url(#v-gBark)"/>
+    </g>
+    <circle cx="17" cy="74" r="12" fill="#0B0F0C"/>
+    <circle cx="17" cy="74" r="10.6" fill="url(#v-gBark)"/>
+    <circle cx="17" cy="74" r="8" fill="#1F2B23"/>
+    <text x="17" y="78.4" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="12" fill="#EFE7D2">1</text>
+  </svg>
+</div>
+<div class="standin dark" style="left:842px;top:252px;line-height:14px;padding:0 4px">stand-in</div>
+<div class="xcap" style="left:812px;top:280px;width:520px">Root grips wrap the plate, stone disc socket, forked sap front on bars, seed-bud dodge pods. Round 1 sizes kept (Resolve 9.5 px, dodge line 11 px).</div>
+
+<!-- C · Seamsong -->
+<div class="s3 sunit" style="left:1372px;top:140px">
+  <div class="sshield" style="left:58px;clip-path:path('M0,8 Q0,0 8,0 L262,0 C292,0 316,16 316,38 C316,56 300,64 284,70 C268,76 254,84 230,84 L8,84 Q0,84 0,76 Z')">
+    <svg class="sbevel" width="316" height="84"><path d="M0,8 Q0,0 8,0 L262,0 C292,0 316,16 316,38 C316,56 300,64 284,70 C268,76 254,84 230,84 L8,84 Q0,84 0,76 Z" fill="none" stroke="#6B5A44" stroke-width="3"/><path d="M8,1.5 L262,1.5 C286,1.5 304,10 311,22" fill="none" stroke="rgba(214,182,132,.35)" stroke-width="1.2"/></svg>
+    <div class="abs" style="left:46px;top:7px;width:230px;display:flex;align-items:baseline;gap:8px">
+      <span class="suname">Aren</span><span class="susub">Warrior</span>
+    </div>
+    <div class="sgroove" style="left:46px;top:34px;width:220px;height:17px">
+      <div class="sfill hp" style="width:calc(100% - 2px)"></div>
+      <div class="sticks"></div>
+      <div class="slbl snum">100 / 100</div>
+    </div>
+    <div class="sgroove" style="left:46px;top:57px;width:150px;height:10px"></div>
+    <div class="abs" style="left:204px;top:53px;font-size:12px;font-weight:700;text-shadow:var(--s-outline)">0 <span style="font-weight:400;color:var(--sdim)">Resolve</span></div>
+  </div>
+  <svg class="abs" style="left:340px;top:24px;z-index:3" width="34" height="38" viewBox="0 0 30 34"><use href="#s-leaf" width="30" height="34"/></svg>
+  <div class="abs susub" style="left:330px;top:64px;width:54px;text-align:center;font-size:11px;color:#CFC2A2;z-index:3">Dodge 2/2</div>
+  <div class="sring" style="left:0;top:8px">
+    <div class="sface"><svg width="72" height="72" viewBox="0 0 60 60"><use href="#bust"/></svg></div>
+    <svg class="srseam" style="top:-1px" width="8" height="12" id="s-pSeamTop"></svg>
+    <svg class="srseam" style="top:81px" width="8" height="12" id="s-pSeamBot"></svg>
+  </div>
+  <div class="splate" style="left:29px;top:92px">1</div>
+</div>
+<div class="standin dark" style="left:1442px;top:244px;line-height:14px;padding:0 4px">stand-in</div>
+<div class="xcap" style="left:1372px;top:280px;width:520px">Shield-shaped board, teal seam ring around the portrait, brass level plate, split-leaf dodge. Rested tag removed (rested XP hidden, PROVISIONAL).</div>
+
+<!-- =====================================================================
+     ROW 2 · ACTION SLOT STATES
+     ===================================================================== -->
+<!-- A · round 2: three short pieces of the cloth tool-roll, one slot each -->
+<div class="roll" style="left:240px;top:342px;width:92px">
+  <i class="hem t"></i><i class="hem b"></i><i class="cap l"></i><i class="cap r"></i>
+  <div class="slot has ready" style="--i:0"><b class="key">2</b><svg class="ic" viewBox="0 0 46 46"><use href="#ic-shieldturn"/></svg><span class="cost num">10</span></div>
+</div>
+<div class="roll" style="left:356px;top:342px;width:92px">
+  <i class="hem t"></i><i class="hem b"></i><i class="cap l"></i><i class="cap r"></i>
+  <div class="slot has" style="--i:0;--p:62.5"><b class="key">2</b><svg class="ic" viewBox="0 0 46 46"><use href="#ic-shieldturn"/></svg><div class="cd num">5</div><span class="cost num">10</span></div>
+</div>
+<div class="roll" style="left:472px;top:342px;width:92px">
+  <i class="hem t"></i><i class="hem b"></i><i class="cap l"></i><i class="cap r"></i>
+  <div class="slot has locked" style="--i:0"><b class="key">2</b><svg class="ic" viewBox="0 0 46 46"><use href="#ic-shieldturn"/></svg><svg class="lock" viewBox="0 0 16 18"><use href="#g-lock"/></svg><span class="req">Lv 2</span></div>
+</div>
+<div class="xcap c" style="left:236px;top:414px;width:100px"><b>Ready</b></div>
+<div class="xcap c" style="left:352px;top:414px;width:100px"><b>Cooldown</b><br>5 s left</div>
+<div class="xcap c" style="left:468px;top:414px;width:100px"><b>Locked</b><br>until Lv 2</div>
+<div class="xcap" style="left:590px;top:340px;width:186px">Ready is the one place a slot uses teal: edge plus a short flash ring. Cooldown is a dark clock sweep with seconds. Locked is a grey icon, a carved lock and a level plate.</div>
+
+<!-- B · Velani -->
+<div class="v1 vplate vbar" style="left:816px;top:342px;width:65px;height:63px">
+  <div class="vslot ready"><svg class="vicon"><use href="#v-i-bash"/></svg><span class="vkey">2</span><span class="vcost">10</span></div>
+</div>
+<div class="v1 vplate vbar" style="left:932px;top:342px;width:65px;height:63px">
+  <div class="vslot cooling"><svg class="vicon"><use href="#v-i-bash"/></svg><div class="vveil" style="--done:135deg"></div><div class="vcdnum">5</div><span class="vkey">2</span><span class="vcost">10</span></div>
+</div>
+<div class="v1 vplate vbar" style="left:1048px;top:342px;width:65px;height:63px">
+  <div class="vslot nores"><svg class="vicon"><use href="#v-i-bash"/></svg><svg class="vglyph"><use href="#v-g-lock"/></svg><span class="vkey">2</span><span class="vcost">Lv 2</span></div>
+</div>
+<div class="xcap c" style="left:798px;top:414px;width:100px"><b>Ready</b></div>
+<div class="xcap c" style="left:914px;top:414px;width:100px"><b>Cooldown</b><br>5 s left</div>
+<div class="xcap c" style="left:1030px;top:414px;width:100px"><b>Locked</b><br>until Lv 2</div>
+<div class="xcap" style="left:1150px;top:340px;width:186px">Ready is a teal rim with a glow. Cooldown is a radial veil with a number. Round 1 had no locked design, so this uses its no-resource dashed rim and seed lock glyph. Keys 11 px, cost 10 px.</div>
+
+<!-- C · Seamsong (slots drawn by the copied seam script below) -->
+<div class="s3 spanel" id="s-slotA" style="left:1376px;top:342px;width:60px;height:62px"></div>
+<div class="s3 spanel" id="s-slotB" style="left:1492px;top:342px;width:60px;height:62px"></div>
+<div class="s3 spanel" id="s-slotC" style="left:1608px;top:342px;width:60px;height:62px"></div>
+<div class="xcap c" style="left:1356px;top:414px;width:100px"><b>Ready</b></div>
+<div class="xcap c" style="left:1472px;top:414px;width:100px"><b>Cooldown</b><br>5 s left</div>
+<div class="xcap c" style="left:1588px;top:414px;width:100px"><b>Locked</b><br>until Lv 2</div>
+<div class="xcap" style="left:1704px;top:340px;width:186px">Ready lights the seam under the icon in bright teal. Cooldown is a flat veil, a number and a seam opening. Locked is a grey icon, a lock, a notched seam and "Lv 2" in the cost corner.</div>
+
+<!-- =====================================================================
+     ROW 3 · MINIMAP RIM  +  QUEST CARD
+     ===================================================================== -->
+<!-- A · round 2 minimap -->
+<div class="w" id="minimap" style="left:240px;top:520px">
+  <div class="panel region"><span class="dispT">First Hearth Country</span></div>
+  <svg class="map" viewBox="0 0 200 206">
+    <defs><clipPath id="mmClip"><circle cx="100" cy="103" r="82"/></clipPath></defs>
+    <circle cx="100" cy="103" r="99.5" fill="#0B0F0C"/>
+    <circle cx="100" cy="103" r="91" fill="none" stroke="url(#gWood)" stroke-width="16"/>
+    <circle cx="100" cy="103" r="91" fill="none" stroke="#2a1a0e" stroke-width="15" stroke-dasharray="1 7.9" opacity=".45"/>
+    <circle cx="100" cy="103" r="97.6" fill="none" stroke="#D8BD79" stroke-width="2"/>
+    <circle cx="100" cy="103" r="83.6" fill="none" stroke="#0B0F0C" stroke-width="3"/>
+    <path d="M90 4H110L106 21H94Z" fill="#3a2818" stroke="#0B0F0C" stroke-width="1.5"/>
+    <text x="100" y="17" text-anchor="middle" font-family="Marcellus SC, serif" font-size="14" fill="#EFE6CF">N</text>
+    <g clip-path="url(#mmClip)"><use href="#mmface" x="18" y="21" width="164" height="164"/></g>
+  </svg>
+  <div class="stud" style="left:20px;top:72px">T</div>
+  <div class="stud" style="left:156px;top:72px">+</div>
+  <div class="stud" style="left:-6px;top:126px">M</div>
+  <div class="stud" style="left:182px;top:126px">–</div>
+  <div class="plate num" style="position:absolute;left:50%;top:228px;transform:translateX(-50%);z-index:3">08:12</div>
+</div>
+<!-- A · round 2 quest card -->
+<div class="w" id="tracker" style="left:468px;top:520px">
+  <div class="panel head" style="position:relative"><span class="dispT">Quests</span><span class="sub">L · log</span></div>
+  <div class="card tracked">
+    <svg class="kind" viewBox="0 0 20 20"><use href="#g-knotpin"/></svg>
+    <h4>A Fire of Your Own</h4>
+    <div class="sub" style="margin:-1px 0 5px">Main story</div>
+    <div class="stage">Follow a usable path to a first camp and inspect its water and shelter</div>
+    <div class="obj"><span class="box"></span><span>Inspect the water marker</span><span class="n num">0/1</span></div>
+    <div class="obj"><span class="box"></span><span>Inspect the dry shelter marker</span><span class="n num">0/1</span></div>
+  </div>
+</div>
+<div class="xcap" style="left:240px;top:784px;width:530px">Carved wood rim with knot beads, brass studs, region on a board above, clock on a plate. Quest card is a dark stained board; knot pin = main story.</div>
+
+<!-- B · Velani minimap -->
+<div class="v1 vplate" style="left:822px;top:516px;width:208px;height:24px;white-space:nowrap;z-index:12;border-radius:12px 3px 12px 3px;display:flex;align-items:center;justify-content:center">
+  <span class="vtitle" style="font-size:13px">First Hearth Country</span>
+</div>
+<svg class="v1" style="left:812px;top:542px;width:228px;height:228px;overflow:visible;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55))" viewBox="0 0 228 228">
+  <defs>
+    <clipPath id="v-mapc"><circle cx="114" cy="114" r="94"/></clipPath>
+    <radialGradient id="v-fog" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="#0c150f" stop-opacity="0"/><stop offset=".9" stop-color="#0c150f" stop-opacity=".75"/><stop offset="1" stop-color="#08100a" stop-opacity=".95"/></radialGradient>
+  </defs>
+  <g clip-path="url(#v-mapc)">
+    <use href="#mmface" x="20" y="20" width="188" height="188"/>
+    <rect width="228" height="228" fill="url(#v-fog)"/>
+    <g fill="#0f1d13" stroke="#24382a" stroke-width=".8" opacity=".95">
+      <use href="#v-frond" transform="translate(114 18) rotate(80)"/><use href="#v-frond" transform="translate(150 24) rotate(110)"/><use href="#v-frond" transform="translate(186 50) rotate(140)"/>
+      <use href="#v-frond" transform="translate(206 92) rotate(170)"/><use href="#v-frond" transform="translate(208 138) rotate(195)"/><use href="#v-frond" transform="translate(190 178) rotate(225)"/>
+      <use href="#v-frond" transform="translate(156 204) rotate(250)"/><use href="#v-frond" transform="translate(66 204) rotate(295)"/><use href="#v-frond" transform="translate(32 176) rotate(320)"/>
+      <use href="#v-frond" transform="translate(20 132) rotate(350)"/><use href="#v-frond" transform="translate(22 82) rotate(15)"/><use href="#v-frond" transform="translate(46 42) rotate(45)"/>
+      <use href="#v-frond" transform="translate(80 22) rotate(65)"/><use href="#v-frond" transform="translate(126 206) rotate(272)"/>
+    </g>
+  </g>
+  <circle cx="114" cy="114" r="99" fill="none" stroke="#0B0F0C" stroke-width="12"/>
+  <circle cx="114" cy="114" r="99" fill="none" stroke="url(#v-gBark)" stroke-width="8"/>
+  <path d="M30,62 A99,99 0 0 1 80,21" fill="none" stroke="url(#v-gBark)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M206,150 A99,99 0 0 1 176,192" fill="none" stroke="url(#v-gBark)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M60,197 A99,99 0 0 1 24,156" fill="none" stroke="url(#v-gBark)" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="114" cy="114" r="99" fill="none" stroke="#5c5139" stroke-width="1.6" stroke-dasharray="1.2 24.7" transform="rotate(-90 114 114)"/>
+  <circle cx="114" cy="114" r="94.5" fill="none" stroke="#0B0F0C" stroke-width="1.2"/>
+  <path d="M31,53 L22,40 L38,44 Z" fill="#FFF1C9" stroke="#0B0F0C" stroke-width="1"/>
+  <ellipse cx="114" cy="14" rx="17" ry="13" fill="#0B0F0C"/>
+  <ellipse cx="114" cy="14" rx="15.5" ry="11.5" fill="url(#v-gBark)"/>
+  <text x="114" y="20" text-anchor="middle" font-family="Marcellus SC, Georgia, serif" font-size="16" fill="#2a2116">N</text>
+  <g font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="11" text-anchor="middle">
+    <circle cx="29" cy="82" r="10" fill="#0B0F0C"/><circle cx="29" cy="82" r="8.6" fill="#1F2B23" stroke="#D8CBA3" stroke-width="1.6"/><text x="29" y="86" fill="#EFE7D2">T</text>
+    <circle cx="23" cy="122" r="10" fill="#0B0F0C"/><circle cx="23" cy="122" r="8.6" fill="#1F2B23" stroke="#D8CBA3" stroke-width="1.6"/><text x="23" y="126" fill="#EFE7D2">M</text>
+    <circle cx="200" cy="160" r="10" fill="#0B0F0C"/><circle cx="200" cy="160" r="8.6" fill="url(#v-gBark)"/><text x="200" y="164.5" fill="#1F2B23" font-size="14">+</text>
+    <circle cx="180" cy="188" r="10" fill="#0B0F0C"/><circle cx="180" cy="188" r="8.6" fill="url(#v-gBark)"/><text x="180" y="192.5" fill="#1F2B23" font-size="14">−</text>
+  </g>
+  <rect x="89" y="203" width="50" height="19" rx="9.5" fill="#0B0F0C"/><rect x="90.5" y="204.5" width="47" height="16" rx="8" fill="#1F2B23" stroke="#D8CBA3" stroke-width="1.4"/>
+  <text x="114" y="217" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="11.5" fill="#EFE7D2">08:12</text>
+</svg>
+<!-- B · Velani quest card -->
+<div class="v1 vtrk" style="left:1060px;top:520px;width:270px;height:172px">
+  <div class="vscrim"></div>
+  <svg class="abs" style="left:10px;top:-8px;width:16px;height:184px;overflow:visible" viewBox="0 0 16 184" preserveAspectRatio="none">
+    <path d="M6,0 C4,10 9,20 8,40 C7,70 10,100 8,130 C7,150 9,165 7,182" fill="none" stroke="#0B0F0C" stroke-width="5"/>
+    <path d="M6,0 C4,10 9,20 8,40 C7,70 10,100 8,130 C7,150 9,165 7,182" fill="none" stroke="url(#v-gBark)" stroke-width="3"/>
+    <ellipse cx="6" cy="1" rx="5" ry="3.5" fill="url(#v-gBark)" stroke="#0B0F0C"/><circle cx="6" cy="1" r="1.6" fill="#8C7A5B"/>
+  </svg>
+  <div class="abs" style="left:0;right:10px;top:10px">
+    <div class="vq">
+      <svg class="vnode"><use href="#v-g-dknot"/></svg>
+      <h4>A Fire of Your Own</h4>
+      <div class="vkind">Main story</div>
+      <div class="vstage">Follow a usable path to a first camp and inspect its water and shelter</div>
+      <div class="vobj"><svg><use href="#v-g-bud"/></svg><span>Inspect the water marker</span><span class="vn">0/1</span></div>
+      <div class="vobj"><svg><use href="#v-g-bud"/></svg><span>Inspect the dry shelter marker</span><span class="vn">0/1</span></div>
+    </div>
+  </div>
+</div>
+<div class="xcap" style="left:812px;top:784px;width:520px">Pale bark root rim, thickened at three points, canopy fronds creep in from the edge, bark buds for studs. Quest card is a light scrim with a bark vine; teal buds mark open objectives.</div>
+
+<!-- C · Seamsong minimap -->
+<div class="s3" style="left:1376px;top:516px;width:220px;height:220px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))">
+  <svg width="220" height="220" viewBox="0 0 220 220">
+    <defs><clipPath id="s-face"><circle cx="110" cy="110" r="88"/></clipPath></defs>
+    <g clip-path="url(#s-face)"><use href="#mmface" x="22" y="22" width="176" height="176"/></g>
+    <circle cx="110" cy="110" r="97" fill="none" stroke="#0C0A08" stroke-width="20"/>
+    <circle cx="110" cy="110" r="97" fill="none" stroke="url(#s-rimwood)" stroke-width="17"/>
+    <circle cx="110" cy="110" r="103.5" fill="none" stroke="#6B5A44" stroke-width="1.2" opacity=".9"/>
+    <circle cx="110" cy="110" r="89.5" fill="none" stroke="#6B5A44" stroke-width="1.6"/>
+    <circle cx="110" cy="110" r="97" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="15" stroke-dasharray="1 5"/>
+    <g id="s-mmTicks"></g>
+    <g id="s-mmSeamN"></g><g id="s-mmSeamS"></g>
+    <rect x="198" y="105" width="10" height="10" fill="#0C0A08" stroke="#6B5A44"/><rect x="12" y="105" width="10" height="10" fill="#0C0A08" stroke="#6B5A44"/>
+    <rect x="128" y="199" width="9" height="9" fill="#0C0A08" stroke="#6B5A44" transform="rotate(-10 132 203)"/>
+    <path d="M110 -2 L118 10 L110 22 L102 10 Z" fill="#A9DAD5" stroke="#0C0A08" stroke-width="1.6"/>
+    <path d="M110 -2 L118 10 L110 10 Z" fill="#D4F0EC"/><path d="M110 22 L102 10 L110 10 Z" fill="#5F9C99"/>
+    <text x="110" y="34" text-anchor="middle" font-family="Marcellus SC, serif" font-size="10" fill="#ECE3CF" stroke="#0C0A08" stroke-width="2.4" paint-order="stroke">N</text>
+  </svg>
+  <div class="stok" style="left:28px;top:20px">T</div>
+  <div class="stok" style="left:2px;top:62px">M</div>
+  <div class="stok" style="left:168px;top:20px;font-size:16px;line-height:23px">+</div>
+  <div class="stok" style="left:194px;top:62px;font-size:16px;line-height:22px">&minus;</div>
+</div>
+<div class="s3" style="left:1380px;top:736px;width:212px">
+  <div class="sbatten"></div>
+  <div class="sbanner" style="margin:0 8px;padding:3px 0 9px;text-align:center">
+    <div class="sserif" style="font-size:14.5px;line-height:17px;text-shadow:0 1px 0 #000">First Hearth Country</div>
+    <div class="snum" style="font-size:12.5px;color:#CFC2A2">08:12 &middot; morning</div>
+  </div>
+</div>
+<!-- C · Seamsong quest card -->
+<div class="s3" style="left:1616px;top:520px;width:264px">
+  <div style="display:flex;align-items:baseline;gap:8px;margin:0 0 6px 2px">
+    <span class="sserif" style="font-size:18px;text-shadow:0 1px 0 #000,0 0 6px #000">Quests</span>
+    <span style="font-size:12px;color:#CFC2A2;text-shadow:0 1px 0 #000,0 0 5px #000">1 tracked</span>
+  </div>
+  <div class="sstrip">
+    <div style="display:flex;align-items:center;gap:6px">
+      <svg width="16" height="16" style="color:#ECE3CF"><use href="#s-g-dknot"/></svg>
+      <span class="sserif" style="font-size:16px;text-shadow:0 1px 0 #000">A Fire of Your Own</span>
+    </div>
+    <div style="font-size:12px;color:var(--sdim);margin:1px 0 2px 22px">Main story</div>
+    <div style="font-size:13.5px;font-style:italic;color:#E6D9B8;margin:3px 0 1px">Follow a usable path to a first camp and inspect its water and shelter</div>
+    <div class="sqline"><span class="b"><svg width="10" height="10"><use href="#s-g-bullet"/></svg></span><span class="t">Inspect the water marker</span><span class="n">0 / 1</span></div>
+    <div class="sqline"><span class="b"><svg width="10" height="10"><use href="#s-g-bullet"/></svg></span><span class="t">Inspect the dry shelter marker</span><span class="n">0 / 1</span></div>
+  </div>
+</div>
+<div class="xcap" style="left:1376px;top:796px;width:510px">Dark timber rim in two arcs with teal seams at north and south, warning-stone notches, Aerul diamond for north, cloth banner below. Quest card is a cloth strip with a stitched edge.</div>
+
+<!-- ======================= FOOTNOTES (review only) ======================= -->
+<div class="review" style="left:24px;top:852px;width:1872px;padding:7px 12px 8px">
+  <div style="font-weight:700;margin-bottom:3px">How to read this · not part of the HUD</div>
+  <ul>
+    <li><span class="tag">SAME DATA</span>Every column shows the same canon content: Shield Turn (Lv 2, cost 10, cooldown 8 s, class_abilities.json), Warrior Lv 1 at 100 HP with Resolve 0/100, and MQ01_02 with the OPEN05 marker checks. "Aren" is the player-chosen name used in every mockup. The clock 08:12 is a placeholder.</li>
+    <li><span class="tag">CHANGED</span>Round 1 columns were redrawn from their own CSS and SVG, with these swaps only: Resolve for Rage, Lv 1 numbers, the grey bust for the painted faces, the region name "First Hearth Country", the exact quest text, and Seamsong's Rested tag removed.</li>
+    <li><span class="tag">TEXT SIZE</span>Round 1 sizes are kept as they were, and several fall under the 12 px floor (Velani keys 11 px, cost 10 px, Resolve 9.5 px; Seamsong cost 11.5 px, dodge 11 px). Round 2 has nothing under 12 px.</li>
+    <li><span class="tag">TEAL</span>Round 2 uses teal only on the Ready slot. Velani puts it in the root grips, objective buds and ready glow. Seamsong puts it in the portrait ring, the seams, the dodge leaf and the north diamond.</li>
+    <li><span class="tag clash">GAP</span>Velani never designed a locked slot, so its locked example is assembled from its no-resource rim and its seed lock glyph.</li>
+  </ul>
+</div>
+
+<script>
+/* ---- Seamsong seam generator, copied from mockup-3.html (class names prefixed s) ---- */
+function lens(x1,x2,y,h,cls){var m=(x1+x2)/2;return '<path class="'+cls+'" d="M'+x1+','+y+' Q'+m+','+(y-h*2)+' '+x2+','+y+' Q'+m+','+(y+h*2)+' '+x1+','+y+' Z"/>';}
+function fork(x,y,dir,cls){return '<path class="'+cls+'" d="M'+x+','+y+' l'+(4*dir)+',-1.7 M'+x+','+y+' l'+(4*dir)+',1.7"/>';}
+function seam(w,state,p,hi){
+  var y=4,h=1.65,c=hi?'svhi':'sv',cf=hi?'svfhi':'svf';
+  var s='<rect x="0.5" y="0.5" width="'+(w-1)+'" height="7" rx="3.5" fill="#0B0907" stroke="#4A3D2F"/>'+
+        '<line x1="4" y1="7.6" x2="'+(w-4)+'" y2="7.6" stroke="rgba(255,230,190,.16)"/>';
+  var a=4,b=w-4,half=w/2-4;
+  if(state==='closed'){ s+=lens(a+1,b-1,y,h,c)+fork(a+1,y,-1,cf)+fork(b-1,y,1,cf); }
+  else if(state==='open'){ var L=a+half*p, R=b-half*p;
+    if(p>0.04){ s+=lens(a,L,y,h*Math.min(1,0.55+p),c)+fork(L,y,1,cf)+lens(R,b,y,h*Math.min(1,0.55+p),c)+fork(R,y,-1,cf); } }
+  else if(state==='notched'){ var m=w/2; s+=lens(a,m-6,y,h*.9,c)+lens(m+6,b,y,h*.9,c)+
+        '<rect x="'+(m-4.5)+'" y="0" width="9" height="8" fill="#0B0907" stroke="#6B5A44"/><rect x="'+(m-2)+'" y="3" width="4" height="5" fill="#6B5A44"/>'; }
+  return s;
+}
+function vseam(id,state){
+  var el=document.getElementById(id); if(!el) return;
+  var s='<rect x="0.5" y="0.5" width="7" height="11" rx="3" fill="#0B0907" stroke="#4A3D2F"/>';
+  if(state==='closed') s+='<path class="sv" d="M4,1.5 Q6.2,6 4,10.5 Q1.8,6 4,1.5 Z"/>';
+  el.innerHTML=s;
+}
+vseam('s-pSeamTop','closed'); vseam('s-pSeamBot','closed');
+(function(){
+  var g='',cx=110,cy=110;
+  for(var d=0;d<360;d+=15){ if(d%90===0) continue; var r=(d-90)*Math.PI/180;
+    var x1=cx+Math.cos(r)*90.5,y1=cy+Math.sin(r)*90.5,x2=cx+Math.cos(r)*(d%45===0?96:93.5),y2=cy+Math.sin(r)*(d%45===0?96:93.5);
+    g+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#CFC2A2" stroke-opacity=".55" stroke-width="1.2"/>'; }
+  document.getElementById('s-mmTicks').innerHTML=g;
+  function vs(y0){return '<rect x="106" y="'+y0+'" width="8" height="18" rx="3" fill="#0B0907" stroke="#4A3D2F"/><path class="sv" d="M110,'+(y0+1.5)+' Q112.3,'+(y0+9)+' 110,'+(y0+16.5)+' Q107.7,'+(y0+9)+' 110,'+(y0+1.5)+' Z"/>';}
+  document.getElementById('s-mmSeamS').innerHTML=vs(198);
+  document.getElementById('s-mmSeamN').innerHTML=vs(4);
+})();
+function sslot(o){
+  var h='<div class="sslot '+(o.state||'')+'" style="left:'+o.x+'px;top:'+o.y+'px">';
+  h+='<div class="sic martial"><svg viewBox="0 0 64 64"><use href="#s-i-shieldturn"/></svg></div>';
+  if(o.state==='cd') h+='<div class="sveil"></div><div class="scd snum">'+o.cd+'</div>';
+  h+='<div class="sbrk tr" style="width:7px;height:7px;border-width:2px"></div>';
+  h+='<span class="skb">'+o.key+'</span>';
+  if(o.cost!=null) h+='<span class="scost">'+o.cost+'</span>';
+  if(o.glyph) h+='<svg class="sgl"><use href="#'+o.glyph+'"/></svg>';
+  h+='<svg class="ssm" width="46" height="8">'+seam(46,o.seam,o.p||0,o.state==='ready')+'</svg>';
+  return h+'</div>';
+}
+document.getElementById('s-slotA').innerHTML=sslot({x:4,y:5,key:'2',cost:'10',state:'ready',seam:'closed'});
+document.getElementById('s-slotB').innerHTML=sslot({x:4,y:5,key:'2',cost:'10',state:'cd',cd:'5',seam:'open',p:.375});
+document.getElementById('s-slotC').innerHTML=sslot({x:4,y:5,key:'2',cost:'Lv 2',state:'locked',seam:'notched',glyph:'s-g-lock'});
+</script>
+</body>
+</html>

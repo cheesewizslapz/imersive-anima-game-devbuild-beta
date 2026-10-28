@@ -1,0 +1,175 @@
+<!--
+  Round 3 / CALM DEFAULT over forest-visual-target-v02.png.
+  Moment: the player's first minute past the homestead gate, walking. Nothing targeted.
+  Quest state: MQ01 A Fire of Your Own, stage MQ01_02 just started (MQ01_01 done).
+  Numbers from canon data: Warrior Lv 1 = 100 HP, Resolve max 100; XP 120 / 219 (MQ01_01 reward of Lv 1 xp_to_next).
+  Main bar: only what is learned at Lv 1 (Measured Blow) + canon starting supply OPEN_LOADOUT_CL01 (Uvren Stew x2).
+  Shield Turn and Iron Guard live in the spellbook (N), not on the bar.
+  Hint follows the current objective; the chop hint only appears when a Thaelun is targeted.
+  Keepsake charm (ch24: may be displayed, no stat) hangs from the kit strap; the road-patch slot is empty (canon gap, PROVISIONAL).
+-->
+<div class="review" id="bg-label">Background: <b>concept painting, not the game</b> (forest-visual-target-v02.png) · calm default, first minute · <span id="fontstatus">font check did not run</span></div>
+
+<!-- ======================= STAGING (world stand-ins, not HUD) ======================= -->
+<svg id="stage" viewBox="0 0 1920 1080" aria-hidden="true">
+  <defs>
+    <linearGradient id="stTrunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3E4240"/><stop offset=".38" stop-color="#7F8481"/><stop offset=".62" stop-color="#6C706E"/><stop offset="1" stop-color="#383C3A"/></linearGradient>
+    <linearGradient id="stFan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#747875"/><stop offset="1" stop-color="#454947"/></linearGradient>
+  </defs>
+  <!-- Thaelun stand-in: shaded mid-grey (same language as the mannequin), not targeted, so no hint about it -->
+  <g id="thaelun">
+    <ellipse cx="612" cy="704" rx="70" ry="15" fill="#000" opacity=".35"/>
+    <path d="M586 704C590 690 592 676 594 660L630 660C632 676 636 690 642 704Z" fill="url(#stTrunk)" stroke="#0B0F0C" stroke-width="2"/>
+    <path d="M594 662L598 210H624L630 662Z" fill="url(#stTrunk)" stroke="#0B0F0C" stroke-width="2"/>
+    <g stroke="#2E3230" stroke-width="3" fill="none">
+      <path d="M595 610Q612 618 629 610"/><path d="M595 552Q612 560 629 552"/><path d="M596 494Q612 502 628 494"/>
+      <path d="M596 436Q612 444 628 436"/><path d="M597 378Q612 386 627 378"/><path d="M597 320Q612 328 627 320"/><path d="M598 264Q611 271 625 264"/>
+    </g>
+    <g stroke="#0B0F0C" stroke-width="1.6">
+      <path d="M611 214L520 180A96 96 0 0 1 560 120Z" fill="url(#stFan)"/>
+      <path d="M611 214L700 172A96 96 0 0 0 660 116Z" fill="url(#stFan)"/>
+      <path d="M611 210L566 112A100 100 0 0 1 656 110Z" fill="#666A68"/>
+      <path d="M611 222L540 238A78 78 0 0 1 548 186Z" fill="#505452"/>
+      <path d="M611 222L684 236A78 78 0 0 0 676 184Z" fill="#505452"/>
+    </g>
+    <g stroke="#353937" stroke-width="1" fill="none"><path d="M611 210L580 116M611 210L611 110M611 210L642 112M611 214L536 160M611 214L686 156"/></g>
+    <!-- idle gather ring: faint, world-side -->
+    <ellipse cx="614" cy="703" rx="72" ry="15" fill="none" stroke="#0B0F0C" stroke-width="3" opacity=".4"/>
+    <ellipse cx="614" cy="703" rx="72" ry="15" fill="none" stroke="#EFD892" stroke-width="1.2" stroke-dasharray="6 6" opacity=".6"/>
+  </g>
+  <!-- 1.8 m neutral grey mannequin, back view (third-person) -->
+  <g id="mannequin" transform="translate(918 574)">
+    <ellipse cx="50" cy="230" rx="44" ry="10" fill="#000" opacity=".4"/>
+    <g stroke="#0B0F0C" stroke-width="2" stroke-linejoin="round">
+      <path d="M33 128L30 226H45L48 132Z" fill="url(#gGrey)"/>
+      <path d="M67 128L70 226H55L52 132Z" fill="url(#gGrey)"/>
+      <path d="M25 36C30 31 70 31 75 36L72 74C70 92 66 104 66 116H34C34 104 30 92 28 74Z" fill="url(#gGrey)"/>
+      <path d="M33 112H67L69 134H31Z" fill="#8A8E8B"/>
+      <path d="M25 37C18 40 16 52 15 68L13 116 21 118 25 72 30 50Z" fill="url(#gGrey)"/>
+      <path d="M75 37C82 40 84 52 85 68L87 116 79 118 75 72 70 50Z" fill="url(#gGrey)"/>
+      <path d="M43 22H57V35H43Z" fill="#8A8E8B"/>
+      <ellipse cx="50" cy="14" rx="11.5" ry="14" fill="#A7ABA8"/>
+    </g>
+    <path d="M50 36V112" stroke="#6E7370" stroke-width="1" stroke-dasharray="3 3"/>
+  </g>
+</svg>
+<div class="standin" style="left:540px;top:716px">stand-in · Thaelun trunk</div>
+<div class="standin" style="left:906px;top:816px">stand-in · 1.8 m player</div>
+
+<!-- ======================= REVIEW NOTES (not HUD) ======================= -->
+<div class="review" style="left:24px;top:704px;width:318px;padding:6px 9px 7px;line-height:16px">
+  <div style="font-weight:700;margin-bottom:3px">Review notes · not part of the HUD</div>
+  <ul>
+    <li><span class="tag">STAND-IN</span>grey mannequin, grey Thaelun trunk, portrait bust</li>
+    <li><span class="tag prov">PROVISIONAL</span>road patch slot on the kit strap, <b>empty</b> at the start (canon gap)</li>
+    <li><span class="tag prov">PROVISIONAL</span>keepsake charm: display only, no stat (ch24); family-token version drawn</li>
+    <li><span class="tag prov">PROVISIONAL</span>empty Shift bar faded; rested XP hidden</li>
+    <li><span class="tag clash">KEY CLASH</span>H opens Housing today; the hints switch also wants H</li>
+    <li>Lv 1 bar = what is learned + Uvren Stew ×2 (OPEN_LOADOUT_CL01). Shield Turn, Iron Guard: spellbook (N)</li>
+  </ul>
+</div>
+
+<!-- ======================= PLAYER FRAME (top-left) ======================= -->
+<div class="w panel corded" id="player">
+  <i class="br tl"></i><i class="br tr"></i><i class="cordwrap bl"></i>
+  <svg class="ring" viewBox="0 0 86 86"><use href="#ring3-cord"/></svg>
+  <div class="portrait"><svg width="60" height="60" viewBox="0 0 60 60"><use href="#bust"/></svg></div>
+  <div class="lvl"><svg width="30" height="30" viewBox="0 0 30 30"><use href="#lvl3-seal"/></svg><b>1</b></div>
+  <div class="nameplate recess"><span class="name">Aren</span><span class="sub">Warrior</span></div>
+  <div class="groove hpbar" style="--v:1"><div class="fill hp"></div><div class="ticks"></div><div class="val num">100 / 100</div></div>
+  <div class="groove resbar notched" style="--v:0"><div class="fill resolve"></div></div>
+  <div class="reslabel num">Resolve 0 / 100</div>
+  <div class="dodge"><div class="pips"><i class="pip"></i><i class="pip"></i></div><span class="lab">Dodge 2/2</span></div>
+  <i class="mark3" style="left:196px;top:68px;opacity:.85"></i>
+  <!-- kit strap: empty road-patch slot + display-only keepsake -->
+  <div class="strap3"><i class="seam v l"></i><i class="seam v r"></i><i class="rivet" style="left:11px;top:5px"></i>
+    <div class="patch3" title="Road patch slot (empty)"></div><i class="ring-eye"></i>
+    <svg class="charm3" viewBox="0 0 26 44"><use href="#kp3-token"/></svg></div>
+</div>
+<div class="standin dark" style="left:36px;top:102px;line-height:14px;padding:0 4px">stand-in</div>
+
+<!-- ======================= MINIMAP (top-right) ======================= -->
+<div class="w" id="minimap">
+  <div class="panel corded region"><span class="dispT">First Hearth Country</span></div>
+  <svg class="map" viewBox="0 0 200 206">
+    <defs><clipPath id="mmClip3"><circle cx="100" cy="103" r="83"/></clipPath>
+      <radialGradient id="mmFace" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#3A4B33"/><stop offset="1" stop-color="#1A2418"/></radialGradient></defs>
+    <g clip-path="url(#mmClip3)">
+      <rect x="0" y="0" width="200" height="206" fill="url(#mmFace)"/>
+      <!-- explored edge -->
+      <path d="M58 196C46 168 50 134 64 112 76 94 92 80 112 76 136 74 156 92 158 118 160 148 146 178 132 200" fill="none" stroke="#EFE6CF" stroke-width="1" stroke-dasharray="2 3" opacity=".45"/>
+      <path d="M150 30C140 70 160 110 140 190" stroke="#3E6E78" stroke-width="7" fill="none" opacity=".75"/>
+      <path d="M98 206C96 186 104 170 100 150 96 132 104 116 102 100 100 86 108 70 116 46" stroke="#E6DDC2" stroke-width="3.2" fill="none"/>
+      <g fill="none" stroke="#C9C1A8" stroke-width="1.6" opacity=".8"><circle cx="70" cy="86" r="3.4"/><circle cx="62" cy="120" r="3.4"/><circle cx="76" cy="150" r="3.4"/><circle cx="128" cy="110" r="3.4"/><circle cx="122" cy="140" r="3.4"/></g>
+      <!-- homestead (south) + home lantern -->
+      <path d="M84 164L94 156 104 164V174H84Z" fill="#6a4a2c" stroke="#0B0F0C" stroke-width="1.2"/>
+      <circle cx="110" cy="168" r="5" fill="#E3A548" opacity=".3"/><rect x="107.5" y="164" width="5" height="8" rx="1.3" fill="#E3A548" stroke="#0B0F0C" stroke-width="1"/>
+      <!-- camp search area + labelled objective pin -->
+      <circle cx="116" cy="50" r="15" fill="#D8BD79" fill-opacity=".12" stroke="#D8BD79" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <use href="#g-knotpin" x="106" y="38" width="20" height="20"/>
+      <g font-family="Atkinson Hyperlegible, sans-serif" font-weight="700" font-size="11">
+        <rect x="62" y="64" width="34" height="14" rx="2" fill="#0D1410" fill-opacity=".9" stroke="#8C7A4E" stroke-width=".8"/>
+        <text x="79" y="74.5" text-anchor="middle" fill="#F2E6C4">Camp</text>
+      </g>
+      <path d="M100 104L94 118L100 114L106 118Z" fill="#F6EDD3" stroke="#0B0F0C" stroke-width="1.4"/>
+    </g>
+    <use href="#rim3-map" x="0" y="3" width="200" height="200"/>
+  </svg>
+  <div class="stud" style="left:88px;top:30px">N</div>
+  <div class="stud" style="left:18px;top:200px" title="Map (M)">M</div>
+  <div class="stud" style="left:158px;top:200px" title="Zoom">±</div>
+  <div class="plate num" style="position:absolute;left:72px;top:226px">08:12</div>
+</div>
+
+<!-- ======================= QUEST TRACKER: one goal + one objective-tied hint ======================= -->
+<div class="w" id="tracker">
+  <div class="panel head nogroove" style="position:relative"><span class="dispT">Quests</span><span class="sub">L · log</span></div>
+  <div class="card tracked">
+    <svg class="kind" viewBox="0 0 20 20"><use href="#g-knotpin"/></svg>
+    <h4>A Fire of Your Own</h4>
+    <div class="sub" style="margin:-1px 0 5px">Main story</div>
+    <div class="stage">Follow a usable path to a first camp and inspect its water and shelter</div>
+    <div class="obj"><span class="box"></span><span>Inspect the water marker<span class="dist">↑ ahead · “Camp” pin on map</span></span><span class="n num">0/1</span></div>
+    <div class="obj"><span class="box"></span><span>Inspect the dry shelter marker</span><span class="n num">0/1</span></div>
+    <div style="margin-top:6px;font-size:var(--t-min);color:var(--fibre-2)">Lost? Ask for <b style="color:var(--fibre)">Directions</b> in the log</div><!-- ch38: players can still explicitly request directions -->
+    <i class="mark3"></i>
+  </div>
+  <div class="card hint">
+    <svg class="lamp" viewBox="0 0 14 18"><use href="#g-lantern"/></svg>
+    <span class="hl">Hint</span>
+    Follow the path out of the gate; the knot pin on your map marks the camp.
+    <div class="foot"><span class="kbd">H</span>hides hints · safety prompts stay</div>
+  </div>
+</div>
+
+<!-- ======================= CHAT (collapsed to its input line) ======================= -->
+<div class="w panel quiet collapsed nogroove" id="chat">
+  <div class="chatin"><svg width="16" height="13" viewBox="0 0 20 16" style="color:var(--straw-d)"><use href="#g-curl"/></svg>Press Enter to chat<span class="unread">General</span></div>
+</div>
+
+<!-- ======================= ACTION BARS (Layout A: 12 + 12) ======================= -->
+<!-- Shift bar: empty at Lv 1, faded until something is placed (capacity and position kept) -->
+<div class="roll faded" id="bar2"><i class="cap l"></i><i class="cap r"></i><i class="hem t"></i><i class="hem b"></i><div class="slot empty" style="--i:0"></div><div class="slot empty" style="--i:1"></div><div class="slot empty" style="--i:2"></div><div class="slot empty" style="--i:3"></div><div class="slot empty" style="--i:4"></div><div class="slot empty" style="--i:5"></div><div class="slot empty" style="--i:6"></div><div class="slot empty" style="--i:7"></div><div class="slot empty" style="--i:8"></div><div class="slot empty" style="--i:9"></div><div class="slot empty" style="--i:10"></div><div class="slot empty" style="--i:11"></div></div>
+<!-- main bar: Measured Blow (learned at Lv 1) + Uvren Stew x2 (OPEN_LOADOUT_CL01) -->
+<div class="roll" id="bar1"><i class="cap l"></i><i class="cap r"></i><i class="hem t"></i><i class="hem b"></i><div class="slot has" style="--i:0" title="Measured Blow"><b class="key">1</b><i class="icbg ability"></i><svg class="ic" viewBox="0 0 46 46"><use href="#ic3-measured"/></svg></div><div class="slot empty" style="--i:1"><b class="key">2</b></div><div class="slot empty" style="--i:2"><b class="key">3</b></div><div class="slot has" style="--i:3" title="Uvren Stew"><b class="key">4</b><i class="icbg supply"></i><svg class="ic" viewBox="0 0 46 46"><use href="#ic3-stew"/></svg><span class="cnt num">2</span></div><div class="slot empty" style="--i:4"><b class="key">5</b></div><div class="slot empty" style="--i:5"><b class="key">6</b></div><div class="slot empty" style="--i:6"><b class="key">7</b></div><div class="slot empty" style="--i:7"><b class="key">8</b></div><div class="slot empty" style="--i:8"><b class="key">9</b></div><div class="slot empty" style="--i:9"><b class="key">0</b></div><div class="slot empty" style="--i:10"><b class="key">-</b></div><div class="slot empty" style="--i:11"><b class="key">=</b></div></div>
+
+<!-- ======================= BAGS ======================= -->
+<div class="w panel quiet nogroove" id="bags">
+  <svg class="pouch" style="left:12px" viewBox="0 0 32 40">
+    <path d="M8 9C4 14 3 21 4 27 5 32 10 34 16 34S27 32 28 27C29 21 28 14 24 9Z" fill="url(#t3-leather)" stroke="#0B0F0C" stroke-width="1.8"/>
+    <path d="M7 22C11 24 21 24 25 22" stroke="#E8D6A6" stroke-width="1" stroke-dasharray="2 2" fill="none" opacity=".8"/>
+    <path d="M9 9H23" stroke="url(#t3-brassH)" stroke-width="2.6"/><path d="M12 9C10 5 13 3 16 6 19 3 22 5 20 9" stroke="#D8BD79" stroke-width="1.6" fill="none"/>
+    <path d="M8 15C7 20 7 25 9 29" stroke="#F1E3BD" stroke-width="1.3" fill="none" opacity=".55"/>
+  </svg>
+  <!-- 7 stacks = the seven common_items of OPEN_LOADOUT_CL01; 16 capacity carried over from round 2 --><span class="pouch-n num" style="left:6px">7/16</span>
+  <div class="pouch-add" style="left:54px;opacity:.5">+</div>
+  <div class="pouch-add" style="left:86px;opacity:.5">+</div>
+  <div class="pouch-add" style="left:118px;opacity:.5">+</div>
+  <div class="pouch-add" style="left:150px;opacity:.5">+</div>
+</div>
+
+<!-- ======================= MICRO MENU (existing IDs, keys, order) ======================= -->
+<div class="w" id="micro"><div class="tok" style="--i:0" title="Character"><i class="well"></i><svg viewBox="0 0 46 46" style="left:5px;top:3px"><use href="#mm3-character"/></svg><span class="k">C</span></div><div class="tok" style="--i:1" title="Professions"><i class="well"></i><svg viewBox="0 0 46 46" style="left:5px;top:3px"><use href="#mm3-professions"/></svg><span class="k">K</span></div><div class="tok" style="--i:2" title="Talents &amp; Spellbook"><i class="well"></i><svg viewBox="0 0 46 46" style="left:5px;top:3px"><use href="#mm3-spellbook"/></svg><span class="k">N</span></div><div class="tok" style="--i:3" title="Achievements"><i class="well"></i><svg viewBox="0 0 46 46" style="left:5px;top:3px"><use href="#mm3-achievements"/></svg><span class="k">Y</span></div><div class="tok" style="--i:4" title="Map &amp; Quest Log"><i class="well"></i><svg viewBox="0 0 46 46" style="left:5px;top:3px"><use href="#mm3-map"/></svg><span class="k">L</span></div><div class="tok" style="--i:5" title="Housing"><i class="well"></i><svg viewBox="0 0 46 46" style="left:5px;top:3px"><use href="#mm3-housing"/></svg><span class="k">H</span></div><div class="tok" style="--i:6" title="Guild &amp; Communities"><i class="well"></i><svg viewBox="0 0 46 46" style="left:5px;top:3px"><use href="#mm3-guild"/></svg><span class="k">J</span></div><div class="tok" style="--i:7" title="Group Finder"><i class="well"></i><svg viewBox="0 0 46 46" style="left:5px;top:3px"><use href="#mm3-groupfinder"/></svg><span class="k">I</span></div><div class="tok" style="--i:8" title="Collections"><i class="well"></i><svg viewBox="0 0 46 46" style="left:5px;top:3px"><use href="#mm3-collections"/></svg><span class="k">⇧P</span></div><div class="tok" style="--i:9" title="Adventure Guide"><i class="well"></i><svg viewBox="0 0 46 46" style="left:5px;top:3px"><use href="#mm3-guide"/></svg><span class="k">⇧J</span></div><div class="tok" style="--i:10" title="Shop"><i class="well"></i><svg viewBox="0 0 46 46" style="left:5px;top:3px"><use href="#mm3-shop"/></svg></div><div class="tok" style="--i:11" title="Game Menu"><i class="well"></i><svg viewBox="0 0 46 46" style="left:5px;top:3px"><use href="#mm3-menu"/></svg><span class="k">Esc</span></div></div>
+
+<!-- ======================= XP GROOVE (class XP; rested hidden, PROVISIONAL) ======================= -->
+<div class="w" id="xp"><div class="groove" style="--v:.548"><div class="fill xp"></div><div class="seg"></div></div><div class="lab num">Lv 1 · 120 / 219 XP</div></div>

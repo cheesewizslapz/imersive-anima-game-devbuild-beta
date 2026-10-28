@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seamsong HUD Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Marcellus+SC&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<!--
+  Seamsong (the Concord Seam) - HUD Layout A mockup, 1920x1080. Look only: positions copied from existing-hud-capture.png.
+  Opening state (level 2, First Hearth Country): the seam is MUTED to one cool tone. Cyan/ember pairing is not shown before the archive reveal.
+  Ember is kept off idle seams: it marks attention only (talent point dot). Mockup only, untested in engine. Values marked stand-in are placeholders.
+-->
+<style>
+:root{
+  --umber:#1E1915; --umber-a:rgba(32,26,21,.93);
+  --grain:#6B5A44; --grain-hi:rgba(196,166,120,.28);
+  --char:#0C0A08;
+  --pale:#ECE3CF; --dim:#A89C86;
+  --seam:#4FC4C0; --seam-hi:#9BE9E3;
+  --ember:#E08A3C;
+  --bruise:#B03A48;
+  --sap:#7FAE5A; --resolve:#93A6B0;
+  --bronze:#B98A4E; --straw:#D8BD79; --lantern:#F2D27A; --concord:#F2DFA8;
+  --veyrite:#8C7A5B; --veyrite-dk:#5A4C38;
+  --parch-dk:#25211A;
+  --serif:"Marcellus SC","Marcellus",Georgia,serif;
+  --serif-lc:"Marcellus",Georgia,serif;
+  --sans:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --wood:
+    linear-gradient(180deg, rgba(255,236,200,.055), rgba(255,236,200,0) 38%, rgba(0,0,0,.14)),
+    repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 33px, rgba(0,0,0,.26) 33px 34px, rgba(255,226,180,.07) 34px 35px, rgba(0,0,0,0) 35px 38px),
+    repeating-linear-gradient(90deg, rgba(255,226,190,.028) 0 1px, rgba(0,0,0,0) 1px 4px, rgba(0,0,0,.06) 4px 5px, rgba(0,0,0,0) 5px 9px, rgba(255,226,190,.018) 9px 10px, rgba(0,0,0,0) 10px 14px),
+    var(--umber-a);
+  --outline: 0 0 1px #0C0A08, 1px 0 0 #0C0A08, -1px 0 0 #0C0A08, 0 1px 0 #0C0A08, 0 -1px 0 #0C0A08;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0C0A08;overflow:hidden}
+body{font-family:var(--sans);color:var(--pale);font-variant-numeric:tabular-nums}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+  background:#1a2416 url("forest-visual-target-v02.png") center/cover no-repeat}
+.abs{position:absolute}
+svg{display:block;overflow:visible}
+
+/* ---------- shared materials ---------- */
+.panel{background:var(--wood);border:1px solid var(--char);border-radius:6px;
+  box-shadow:inset 0 0 0 1px var(--grain), inset 0 2px 0 1px var(--grain-hi), 0 3px 6px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.18)}
+.brk{position:absolute;width:10px;height:10px;border:2px solid var(--veyrite);pointer-events:none}
+.brk::after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:#C9B48C;box-shadow:0 0 0 1px var(--char)}
+.brk.tl{left:2px;top:2px;border-right:0;border-bottom:0;border-top-left-radius:3px}
+.brk.tl::after{left:1px;top:1px}
+.brk.tr{right:2px;top:2px;border-left:0;border-bottom:0;border-top-right-radius:3px}
+.brk.tr::after{right:1px;top:1px}
+.brk.bl{left:2px;bottom:2px;border-right:0;border-top:0;border-bottom-left-radius:3px}
+.brk.bl::after{left:1px;bottom:1px}
+.brk.br{right:2px;bottom:2px;border-left:0;border-top:0;border-bottom-right-radius:3px}
+.brk.br::after{right:1px;bottom:1px}
+.serif{font-family:var(--serif);letter-spacing:.04em}
+.num{font-variant-numeric:tabular-nums;text-shadow:var(--outline)}
+.v{fill:var(--seam);filter:drop-shadow(0 0 1.6px rgba(79,196,192,.75))}
+.vhi{fill:var(--seam-hi);filter:drop-shadow(0 0 2.5px rgba(155,233,227,.9))}
+.vf{stroke:var(--seam);stroke-width:.9;stroke-linecap:round;fill:none}
+.vfhi{stroke:var(--seam-hi);stroke-width:.9;stroke-linecap:round;fill:none}
+
+/* lantern focus: char / straw halo / char + two bracket ticks (shape cue) */
+.focus{position:relative;box-shadow:0 0 0 1px var(--char),0 0 0 4px var(--lantern),0 0 0 5px var(--char) !important}
+.focus::before,.focus::after{content:"";position:absolute;width:9px;height:9px;border:3px solid var(--lantern);filter:drop-shadow(0 0 0 var(--char)) drop-shadow(1px 1px 0 var(--char))}
+.focus::before{left:-10px;top:-10px;border-right:0;border-bottom:0}
+.focus::after{right:-10px;bottom:-10px;border-left:0;border-top:0}
+
+/* grooves (bars carved into the timber) */
+.groove{position:relative;background:#0B0907;border-radius:3px;
+  box-shadow:inset 0 2px 2px rgba(0,0,0,.9), 0 1px 0 rgba(255,230,190,.14), 0 -1px 0 rgba(0,0,0,.6)}
+.groove .fill{position:absolute;left:1px;top:1px;bottom:1px;border-radius:2px 0 0 2px}
+.groove .front{position:absolute;top:0;bottom:0;width:10px}
+.groove .ticks{position:absolute;left:1px;right:1px;top:1px;height:4px;
+  background:repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 calc(10% - 2px), rgba(12,10,8,.75) calc(10% - 2px) 10%)}
+.groove .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;text-shadow:var(--outline);letter-spacing:.02em}
+.fill.hp{background:linear-gradient(180deg,#A6CF7F 0,#7FAE5A 45%,#5E8C41 100%)}
+.fill.res{background:repeating-linear-gradient(115deg,#A8BAC3 0 3px,#7F949F 3px 5px)}
+
+/* ---------- unit frames ---------- */
+.unit{position:absolute;width:390px;height:118px;filter:drop-shadow(1px 0 0 #0C0A08) drop-shadow(-1px 0 0 #0C0A08) drop-shadow(0 1px 0 #0C0A08) drop-shadow(0 -1px 0 #0C0A08) drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.shield{position:absolute;top:12px;width:316px;height:84px;background:var(--wood)}
+.shield .bevel{position:absolute;inset:0;pointer-events:none}
+.ring{position:absolute;width:92px;height:92px;border-radius:50%;
+  background:conic-gradient(from -90deg,#5F9C99 0 22deg,#A9DAD5 22deg 58deg,#6FA7A4 58deg 96deg,#C2E6E1 96deg 128deg,#4E8986 128deg 180deg,#93CBC6 180deg 216deg,#5B9693 216deg 254deg,#B7E0DB 254deg 300deg,#689F9C 300deg 340deg,#A4D4CF 340deg 360deg);
+  box-shadow:0 0 0 1px var(--char), inset 0 0 0 1px rgba(255,255,255,.35), inset 0 0 0 2px rgba(12,10,8,.5)}
+.ring .face{position:absolute;left:10px;top:10px;width:72px;height:72px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--char), inset 0 0 6px rgba(0,0,0,.6)}
+.ring .rseam{position:absolute;left:42px;width:8px;height:12px}
+.plate{position:absolute;height:18px;min-width:34px;padding:0 10px;border-radius:3px;
+  background:linear-gradient(180deg,#A38C66,#7A6648 55%,#5E4E37);border:1px solid var(--char);
+  box-shadow:inset 0 1px 0 rgba(255,240,200,.45);font-weight:700;font-size:13px;line-height:16px;text-align:center;color:#1A140E;text-shadow:0 1px 0 rgba(255,240,210,.35)}
+.plate::before,.plate::after{content:"";position:absolute;top:6px;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E8D6AE,#5A4C38 70%);box-shadow:0 0 0 .5px #1A140E}
+.plate::before{left:3px}.plate::after{right:3px}
+.stamp{display:inline-block;min-width:22px;height:16px;padding:0 5px;border-radius:3px;background:linear-gradient(180deg,#A38C66,#6E5B40);border:1px solid #0C0A08;font-size:12px;font-weight:700;line-height:14px;text-align:center;color:#1A140E}
+.uname{font-family:var(--serif);font-size:19px;letter-spacing:.05em;text-shadow:0 1px 0 #000, 0 0 6px rgba(0,0,0,.6)}
+.usub{font-size:12px;color:var(--dim);text-shadow:0 1px 0 #000}
+
+/* ---------- slots ---------- */
+.slot{position:absolute;width:52px;height:52px;border-radius:6px;
+  background:linear-gradient(180deg,#2A221B,#17120E);border:1px solid var(--char);
+  box-shadow:inset 0 0 0 1px #4E4133, inset 0 1px 0 1px rgba(196,166,120,.18)}
+.slot .ic{position:absolute;left:4px;top:4px;width:44px;height:38px;border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.7)}
+.slot .ic svg{width:44px;height:44px;margin-top:-3px}
+.ic.martial{background:radial-gradient(circle at 35% 30%,#7A4A34,#3B2219 70%,#24150F)}
+.ic.guard{background:radial-gradient(circle at 35% 30%,#4E5D63,#26302F 70%,#171D1C)}
+.ic.item{background:radial-gradient(circle at 40% 30%,#5C5537,#2E2A1C 70%,#1C1912)}
+.ic.util{background:radial-gradient(circle at 40% 30%,#5B4A2C,#2C2214 70%,#1A140C)}
+.slot .sm{position:absolute;left:3px;right:3px;bottom:2px;height:8px}
+.slot .kb{position:absolute;left:-1px;top:-1px;min-width:17px;height:16px;padding:0 3px;border-radius:5px 0 5px 0;
+  background:#0E0B09;box-shadow:inset 0 0 0 1px #4E4133;font-size:12.5px;font-weight:700;line-height:16px;text-align:center;text-shadow:var(--outline);z-index:3}
+.slot .cost{position:absolute;left:4px;bottom:10px;font-size:11.5px;font-weight:700;text-shadow:var(--outline);z-index:3}
+.slot .chg{position:absolute;right:4px;bottom:10px;font-size:12px;font-weight:700;text-shadow:var(--outline);z-index:3}
+.slot .gl{position:absolute;right:2px;top:2px;width:15px;height:15px;z-index:3}
+.slot .veil{position:absolute;left:4px;top:4px;width:44px;height:38px;border-radius:3px;background:rgba(18,14,11,.72);z-index:2}
+.slot .cd{position:absolute;left:4px;top:4px;width:44px;height:38px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;text-shadow:var(--outline);z-index:3}
+.slot.oor{border:2px dotted #CDBB93;box-shadow:inset 0 0 0 1px #2B231B}
+.slot.oor .ic{filter:saturate(.55) brightness(.8)}
+.slot.nores .ic{filter:saturate(.25) brightness(.55)}
+.slot.locked .ic{filter:grayscale(1) brightness(.45)}
+.slot.ready{box-shadow:inset 0 0 0 1px #6FBDB8, inset 0 0 8px rgba(79,196,192,.35), 0 0 0 1px rgba(155,233,227,.25)}
+.slot.empty .ic{background:repeating-linear-gradient(135deg,rgba(255,230,190,.03) 0 3px,rgba(0,0,0,0) 3px 7px),#14100D}
+.slot.empty .kb{color:var(--dim)}
+.slot.sm34{width:34px;height:34px}
+.slot.sm34 .ic{left:3px;top:3px;width:26px;height:22px}
+.slot.sm34 .sm{height:6px;bottom:1px}
+
+.bar{position:absolute}
+.tag{position:absolute;font-size:11px;font-weight:700;padding:0 4px;height:14px;line-height:14px;border-radius:3px;background:#0E0B09;box-shadow:inset 0 0 0 1px #4E4133;text-shadow:var(--outline);z-index:4;white-space:nowrap}
+
+/* cloth banner with scalloped hem */
+.banner{position:relative;background:linear-gradient(180deg,#3A2E25,#2B221B);
+  -webkit-mask:radial-gradient(circle 4px at 6px 100%,#0000 97%,#000) 0 0/12px 100% repeat-x;
+          mask:radial-gradient(circle 4px at 6px 100%,#0000 97%,#000) 0 0/12px 100% repeat-x}
+.batten{height:7px;border-radius:2px;background:linear-gradient(180deg,#5B4A37,#3A2F23 60%,#211A13);border:1px solid var(--char);box-shadow:inset 0 1px 0 rgba(255,236,200,.25)}
+
+/* round micro tokens */
+.tok{position:absolute;width:38px;height:38px;border-radius:50%;
+  background:radial-gradient(circle at 40% 32%,#3C3026,#1E1814 70%);
+  box-shadow:0 0 0 1px var(--char),0 0 0 3px var(--veyrite),0 0 0 4px var(--char),inset 0 1px 0 rgba(255,236,200,.25),0 3px 5px rgba(0,0,0,.5)}
+.tok svg{position:absolute;left:7px;top:7px;width:24px;height:24px}
+.tok .k{position:absolute;bottom:-6px;right:-7px;font-size:10.5px;font-weight:700;padding:0 3px;height:13px;line-height:13px;border-radius:3px;background:#0E0B09;box-shadow:inset 0 0 0 1px #4E4133;text-shadow:var(--outline)}
+
+/* chat */
+.weave{background:
+  repeating-linear-gradient(0deg,rgba(255,240,210,.03) 0 1px,rgba(0,0,0,0) 1px 3px),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,rgba(0,0,0,0) 1px 3px),
+  rgba(22,18,14,.84)}
+.cl{font-size:14.5px;line-height:19px;margin:0 0 5px;text-shadow:0 1px 0 #000}
+.ct{font-weight:700;margin-right:4px}
+.cg{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+
+/* quest tracker cloth strips */
+.strip{position:relative;background:rgba(30,25,21,.86);border-radius:0 5px 5px 0;padding:8px 10px 9px 15px;
+  box-shadow:0 0 0 1px var(--char),inset 0 0 0 1px rgba(107,90,68,.55),0 3px 6px rgba(0,0,0,.4)}
+.strip::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;border-left:2px dashed #BFA97F;opacity:.8}
+.qline{display:flex;align-items:flex-start;gap:7px;font-size:14px;line-height:18px;margin-top:4px;text-shadow:0 1px 0 #000}
+.qline .b{flex:0 0 12px;height:18px;display:flex;align-items:center;justify-content:center}
+.qline .t{flex:1}
+.qline .n{font-weight:700;white-space:nowrap}
+.wit{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;color:#CFC2A2;padding:0 5px;height:16px;border-radius:8px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px rgba(207,194,162,.35);vertical-align:1px}
+
+/* tooltip & cards */
+.card{background:var(--wood);border:1px solid var(--char);border-radius:6px;
+  box-shadow:inset 0 0 0 1px var(--grain),inset 0 2px 0 1px var(--grain-hi),0 4px 10px rgba(0,0,0,.55)}
+.row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;line-height:21px;text-shadow:0 1px 0 #000}
+.row .l{color:var(--dim);font-size:12.5px}
+.hseam{height:8px;margin:5px 0}
+.btn{position:relative;height:34px;border-radius:5px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;
+  background:linear-gradient(180deg,#3B3027,#241C16);border:1px solid var(--char);box-shadow:inset 0 0 0 1px #6B5A44,inset 0 1px 0 1px rgba(196,166,120,.25);text-shadow:0 1px 0 #000}
+.key{font-size:12px;font-weight:700;padding:0 5px;height:18px;line-height:18px;border-radius:3px;background:#0E0B09;box-shadow:inset 0 0 0 1px #4E4133;color:var(--pale)}
+</style>
+</head>
+<body>
+<!-- ================= SVG library (icons, glyphs, portraits) ================= -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF3F2"/><stop offset=".55" stop-color="#AEBDC0"/><stop offset="1" stop-color="#6E7F84"/></linearGradient>
+  <linearGradient id="bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B67A"/><stop offset="1" stop-color="#8E6436"/></linearGradient>
+  <radialGradient id="lglow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#FFF4C8"/><stop offset=".6" stop-color="#F2D27A"/><stop offset="1" stop-color="#C98A2E"/></radialGradient>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#CFC2A2" stroke-width="1" opacity=".16"/></pattern>
+  <pattern id="waterh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><line x1="0" y1="0" x2="4" y2="0" stroke="#8FB7B2" stroke-width=".8" opacity=".55"/></pattern>
+
+  <!-- ability / item icons (64 grid, bold silhouette, 2 px dark contour) -->
+  <symbol id="i-blow" viewBox="0 0 64 64">
+    <path d="M7 54 C17 28 36 13 58 7 C44 19 29 33 18 57 Z" fill="#F6E9C9" stroke="#0C0A08" stroke-width="2" stroke-linejoin="round" opacity=".92"/>
+    <path d="M51 8 L57 14 L26 45 L20 39 Z" fill="url(#steel)" stroke="#0C0A08" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M51 8 L54 11 L24 41" fill="none" stroke="#fff" stroke-width="1.2" opacity=".7"/>
+    <path d="M14 36 L28 50" stroke="#0C0A08" stroke-width="8" stroke-linecap="round"/>
+    <path d="M14 36 L28 50" stroke="url(#bronze)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M20 45 L11 54" stroke="#0C0A08" stroke-width="7" stroke-linecap="round"/>
+    <path d="M20 45 L11 54" stroke="#6B4528" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="9.5" cy="55.5" r="3.6" fill="url(#bronze)" stroke="#0C0A08" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-shieldturn" viewBox="0 0 64 64">
+    <circle cx="34" cy="36" r="17" fill="#8A5A34" stroke="#0C0A08" stroke-width="2"/>
+    <circle cx="34" cy="36" r="14.5" fill="none" stroke="url(#bronze)" stroke-width="4"/>
+    <path d="M24 30 C28 26 40 26 44 30" stroke="#B07A48" stroke-width="2" fill="none" opacity=".6"/>
+    <circle cx="34" cy="36" r="5" fill="url(#steel)" stroke="#0C0A08" stroke-width="1.6"/>
+    <path d="M9 34 C9 18 20 9 34 9" fill="none" stroke="#0C0A08" stroke-width="7" stroke-linecap="round"/>
+    <path d="M9 34 C9 18 20 9 34 9" fill="none" stroke="#F6E9C9" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M31 3 L41 9 L31 15 Z" fill="#F6E9C9" stroke="#0C0A08" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-bread" viewBox="0 0 64 64">
+    <path d="M10 42 C8 28 22 21 34 21 C48 21 58 28 55 42 C53 49 14 50 10 42 Z" fill="#C98B4A" stroke="#0C0A08" stroke-width="2"/>
+    <path d="M14 36 C16 28 26 25 34 25 C44 25 51 29 51 35" fill="none" stroke="#EDBF7E" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <path d="M22 30 L26 38 M32 28 L35 37 M42 29 L44 37" stroke="#6E431F" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M12 44 C22 48 44 48 53 44" stroke="#7A4A22" stroke-width="2" fill="none"/>
+  </symbol>
+  <symbol id="i-water" viewBox="0 0 64 64">
+    <path d="M24 14 C10 24 12 52 32 54 C52 52 54 24 40 14 Z" fill="#8A6A48" stroke="#0C0A08" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M20 30 C20 22 26 18 30 17" stroke="#B89268" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <rect x="26" y="7" width="12" height="9" rx="2" fill="url(#bronze)" stroke="#0C0A08" stroke-width="2"/>
+    <path d="M14 26 C6 18 10 6 26 9" stroke="#0C0A08" stroke-width="5" fill="none"/>
+    <path d="M14 26 C6 18 10 6 26 9" stroke="#C9A77A" stroke-width="2.4" fill="none"/>
+    <path d="M44 38 C44 34 47 30 48 28 C49 30 52 34 52 38 C52 41 50 43 48 43 C46 43 44 41 44 38 Z" fill="#7FD3CD" stroke="#0C0A08" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="i-guard" viewBox="0 0 64 64">
+    <path d="M14 12 L50 12 L50 32 C50 44 40 52 32 57 C24 52 14 44 14 32 Z" fill="#7D8B90" stroke="#0C0A08" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M18 16 L46 16 L46 31" stroke="#C5D1D3" stroke-width="2" fill="none" opacity=".7"/>
+    <path d="M29 12 L35 12 L35 54 L32 56.5 L29 54 Z" fill="url(#bronze)" stroke="#0C0A08" stroke-width="1.6"/>
+    <path d="M14 27 L50 27" stroke="#0C0A08" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-lantern" viewBox="0 0 64 64">
+    <path d="M26 10 C26 4 38 4 38 10" fill="none" stroke="#0C0A08" stroke-width="5"/>
+    <path d="M26 10 C26 4 38 4 38 10" fill="none" stroke="url(#bronze)" stroke-width="2.4"/>
+    <path d="M20 14 L44 14 L40 20 L24 20 Z" fill="url(#bronze)" stroke="#0C0A08" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="22" y="20" width="20" height="26" rx="3" fill="url(#lglow)" stroke="#0C0A08" stroke-width="2"/>
+    <path d="M32 20 L32 46 M22 33 L42 33" stroke="#6B4A24" stroke-width="2"/>
+    <path d="M18 46 L46 46 L42 54 L22 54 Z" fill="url(#bronze)" stroke="#0C0A08" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-bandage" viewBox="0 0 64 64">
+    <path d="M30 44 L54 52 L50 58 L28 50 Z" fill="#D9CDB2" stroke="#0C0A08" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="26" cy="32" rx="16" ry="16" fill="#EDE3CC" stroke="#0C0A08" stroke-width="2"/>
+    <ellipse cx="26" cy="32" rx="9" ry="9" fill="none" stroke="#B8A886" stroke-width="2"/>
+    <ellipse cx="26" cy="32" rx="3.5" ry="3.5" fill="#8B7A5A" stroke="#0C0A08" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="i-satchel" viewBox="0 0 64 64">
+    <path d="M22 18 C22 8 42 8 42 18" fill="none" stroke="#0C0A08" stroke-width="6"/>
+    <path d="M22 18 C22 8 42 8 42 18" fill="none" stroke="#9A6B42" stroke-width="3"/>
+    <path d="M10 22 L54 22 L50 54 L14 54 Z" fill="#7A5232" stroke="#0C0A08" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M10 22 L54 22 L50 36 C40 40 24 40 14 36 Z" fill="#9A6B42" stroke="#0C0A08" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="28" y="33" width="8" height="8" rx="1.5" fill="url(#bronze)" stroke="#0C0A08" stroke-width="1.6"/>
+  </symbol>
+
+  <!-- small glyphs (16 grid) -->
+  <symbol id="g-range" viewBox="0 0 16 16"><path d="M3 13 A10 10 0 0 1 13 3" fill="none" stroke="#0C0A08" stroke-width="4"/><path d="M3 13 A10 10 0 0 1 13 3" fill="none" stroke="#ECE3CF" stroke-width="2" stroke-dasharray="2 2"/><circle cx="3" cy="13" r="2.4" fill="#ECE3CF" stroke="#0C0A08"/></symbol>
+  <symbol id="g-drop0" viewBox="0 0 16 16"><path d="M8 2 C8 2 3 8 3 10.5 C3 13 5.3 15 8 15 C10.7 15 13 13 13 10.5 C13 8 8 2 8 2 Z" fill="#0C0A08" stroke="#0C0A08" stroke-width="2"/><path d="M8 3.5 C8 3.5 4.2 8.3 4.2 10.5 C4.2 12.4 6 13.8 8 13.8 C10 13.8 11.8 12.4 11.8 10.5 C11.8 8.3 8 3.5 8 3.5 Z" fill="none" stroke="#ECE3CF" stroke-width="1.4"/><path d="M3 13 L13 4" stroke="#ECE3CF" stroke-width="1.4"/></symbol>
+  <symbol id="g-lock" viewBox="0 0 16 16"><path d="M5 7 V5 C5 2.5 11 2.5 11 5 V7" fill="none" stroke="#0C0A08" stroke-width="4"/><path d="M5 7 V5 C5 2.5 11 2.5 11 5 V7" fill="none" stroke="#C9B48C" stroke-width="1.8"/><rect x="3" y="7" width="10" height="8" rx="1.5" fill="#C9B48C" stroke="#0C0A08" stroke-width="1.4"/><rect x="7.2" y="9.5" width="1.6" height="3" fill="#0C0A08"/></symbol>
+  <symbol id="g-eye" viewBox="0 0 16 16"><path d="M1.5 8 C4 3.5 12 3.5 14.5 8 C12 12.5 4 12.5 1.5 8 Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2.3" fill="currentColor"/></symbol>
+  <symbol id="g-knot" viewBox="0 0 16 16"><path d="M1.5 9 C5 9 5 4 8 4 C11 4 11 12 8 12 C5 12 5 7 8 7 C11 7 11 9 14.5 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="g-curl" viewBox="0 0 16 16"><path d="M3 12 C1 8 3 3 8 3 C12 3 14 6 13 9 C12 12 8 12 7 10 C6 8 9 7 10 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="g-lens" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 10 L14.5 14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="g-hint" viewBox="0 0 16 16"><path d="M5 3 L11 3 L10 5 L6 5 Z" fill="currentColor"/><rect x="5" y="5" width="6" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8.5" r="1.6" fill="#F2D27A"/><path d="M4 13 L12 13" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="g-rivet" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="#8C7A5B" stroke="#0C0A08" stroke-width="1.4"/><circle cx="7" cy="7" r="1.6" fill="#E3D2AE"/></symbol>
+  <symbol id="g-tools" viewBox="0 0 16 16"><path d="M3 13 L12 4 M4 4 L13 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 2.5 L13.5 6 M2.5 10 L6 13.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="g-say" viewBox="0 0 16 16"><path d="M2 7 C2 3.5 14 3.5 14 7 C14 10 10 10.8 7 10.6 L4 13.5 L4.6 10 C3 9.5 2 8.5 2 7 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="g-lanternon" viewBox="0 0 16 16"><path d="M5 3 L11 3 L10 5 L6 5 Z" fill="#B98A4E"/><rect x="5" y="5" width="6" height="7" rx="1" fill="#F2D27A" stroke="#0C0A08"/><path d="M4 13 L12 13" stroke="#B98A4E" stroke-width="1.6"/></symbol>
+  <symbol id="g-pin" viewBox="0 0 16 16"><circle cx="8" cy="5" r="3.6" fill="#C9B48C" stroke="#0C0A08" stroke-width="1.2"/><path d="M8 8.6 L8 15" stroke="#0C0A08" stroke-width="2.4"/><path d="M8 8.6 L8 14.5" stroke="#C9B48C" stroke-width="1"/></symbol>
+  <symbol id="g-dknot" viewBox="0 0 16 16"><circle cx="5.5" cy="8" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10.5" cy="8" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="g-tick" viewBox="0 0 16 16"><path d="M1.5 8 Q8 6.2 14.5 8 Q8 9.8 1.5 8 Z" fill="#4FC4C0"/><circle cx="8" cy="8" r="5.6" fill="none" stroke="#6B5A44" stroke-width="1.2"/></symbol>
+  <symbol id="g-bullet" viewBox="0 0 16 16"><path d="M8 4 L12 8 L8 12 L4 8 Z" fill="#ECE3CF" stroke="#0C0A08"/></symbol>
+
+  <!-- micro menu glyphs (24 grid, pale relief) -->
+  <symbol id="m-char" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fill="#D9CBAA" stroke="#0C0A08" stroke-width="1.2"/><path d="M4 21 C4 15 8 13 12 13 C16 13 20 15 20 21 Z" fill="#B9A47E" stroke="#0C0A08" stroke-width="1.2"/></symbol>
+  <symbol id="m-prof" viewBox="0 0 24 24"><path d="M6 21 L16 7" stroke="#0C0A08" stroke-width="4" stroke-linecap="round"/><path d="M6 21 L16 7" stroke="#B98A4E" stroke-width="2" stroke-linecap="round"/><path d="M12 6 C14 2 20 2 21 6 L18 11 C17 8 15 7 12 6 Z" fill="#D9E2E4" stroke="#0C0A08" stroke-width="1.2"/></symbol>
+  <symbol id="m-tal" viewBox="0 0 24 24"><path d="M3 5 C7 4 10 5 12 7 C14 5 17 4 21 5 L21 19 C17 18 14 19 12 20 C10 19 7 18 3 19 Z" fill="#D9CBAA" stroke="#0C0A08" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 7 L12 20" stroke="#0C0A08"/><path d="M6 15 C8 12 9 10 9 8 M6 15 L5 12" stroke="#2E8F8A" stroke-width="1.3" fill="none"/></symbol>
+  <symbol id="m-ach" viewBox="0 0 24 24"><path d="M8 2 L12 9 L16 2" fill="none" stroke="#9A6B42" stroke-width="2.4"/><circle cx="12" cy="15" r="6.5" fill="#D8BD79" stroke="#0C0A08" stroke-width="1.2"/><circle cx="12" cy="15" r="3.4" fill="none" stroke="#7A5A2E" stroke-width="1.2"/></symbol>
+  <symbol id="m-map" viewBox="0 0 24 24"><path d="M3 6 L9 4 L15 6 L21 4 L21 18 L15 20 L9 18 L3 20 Z" fill="#D9CBAA" stroke="#0C0A08" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 4 L9 18 M15 6 L15 20" stroke="#8B7A5A"/><path d="M5 15 C8 12 11 14 13 10 C15 7 17 9 19 7" stroke="#6B4A2C" stroke-width="1.2" fill="none" stroke-dasharray="2 1.4"/></symbol>
+  <symbol id="m-house" viewBox="0 0 24 24"><path d="M2 12 L12 4 L22 12" fill="none" stroke="#0C0A08" stroke-width="4" stroke-linejoin="round"/><path d="M2 12 L12 4 L22 12" fill="none" stroke="#9A6B42" stroke-width="2" stroke-linejoin="round"/><path d="M5 11 L19 11 L19 20 L5 20 Z" fill="#D9CBAA" stroke="#0C0A08" stroke-width="1.2"/><rect x="10" y="14" width="4" height="6" fill="#F2D27A" stroke="#0C0A08"/></symbol>
+  <symbol id="m-guild" viewBox="0 0 24 24"><path d="M6 2 L6 22" stroke="#0C0A08" stroke-width="3"/><path d="M6 2 L6 22" stroke="#B98A4E" stroke-width="1.4"/><path d="M7 4 L19 4 L19 15 L13 12.5 L7 15 Z" fill="#D9CBAA" stroke="#0C0A08" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 8 L16 8" stroke="#2E8F8A" stroke-width="1.4"/></symbol>
+  <symbol id="m-group" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5.5" fill="none" stroke="#0C0A08" stroke-width="3.6"/><circle cx="15" cy="12" r="5.5" fill="none" stroke="#0C0A08" stroke-width="3.6"/><circle cx="9" cy="12" r="5.5" fill="none" stroke="#D9CBAA" stroke-width="1.8"/><circle cx="15" cy="12" r="5.5" fill="none" stroke="#D8BD79" stroke-width="1.8"/></symbol>
+  <symbol id="m-coll" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5" fill="#9A6B42" stroke="#0C0A08" stroke-width="1.2"/><path d="M3 12 L21 12" stroke="#0C0A08" stroke-width="1.2"/><rect x="9.5" y="7" width="5" height="2" rx="1" fill="#D8BD79" stroke="#0C0A08" stroke-width=".8"/><rect x="9.5" y="15" width="5" height="2" rx="1" fill="#D8BD79" stroke="#0C0A08" stroke-width=".8"/></symbol>
+  <symbol id="m-guide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#D9CBAA" stroke="#0C0A08" stroke-width="1.2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#8B7A5A"/><path d="M12 5 L14 12 L12 19 L10 12 Z" fill="#B03A48" stroke="#0C0A08" stroke-width=".8"/><path d="M12 12 L14 12 L12 19 L10 12 Z" fill="#ECE3CF" stroke="#0C0A08" stroke-width=".8"/></symbol>
+  <symbol id="m-shop" viewBox="0 0 24 24"><path d="M8 7 C6 5 7 3 9 3 L15 3 C17 3 18 5 16 7 Z" fill="#9A6B42" stroke="#0C0A08" stroke-width="1.2"/><path d="M8 7 C2 12 4 21 12 21 C20 21 22 12 16 7 Z" fill="#B98A4E" stroke="#0C0A08" stroke-width="1.2"/><circle cx="12" cy="14" r="2.6" fill="#F2DFA8" stroke="#0C0A08"/></symbol>
+  <symbol id="m-menu" viewBox="0 0 24 24"><path d="M8 4 L16 4 L15 7 L9 7 Z" fill="#B98A4E" stroke="#0C0A08" stroke-width="1"/><rect x="8" y="7" width="8" height="10" rx="1.5" fill="url(#lglow)" stroke="#0C0A08" stroke-width="1.2"/><path d="M6 17 L18 17 L16 21 L8 21 Z" fill="#B98A4E" stroke="#0C0A08" stroke-width="1"/></symbol>
+
+  <!-- portraits -->
+  <symbol id="p-player" viewBox="0 0 72 72">
+    <defs><radialGradient id="pbg" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#E9D99A"/><stop offset=".35" stop-color="#7FA05C"/><stop offset="1" stop-color="#22351F"/></radialGradient></defs>
+    <rect width="72" height="72" fill="url(#pbg)"/>
+    <path d="M8 72 C10 57 22 51 36 51 C50 51 62 57 64 72 Z" fill="#3E4B3B" stroke="#160F0B" stroke-width="1.5"/>
+    <path d="M25 52 L36 63 L47 52 L43 50 L36 57 L29 50 Z" fill="#D8BD79" stroke="#160F0B" stroke-width="1"/>
+    <rect x="31" y="42" width="10" height="10" fill="#DDB596"/>
+    <path d="M16 35 C11 14 26 6 37 7 C51 8 60 18 55 37 C53 30 50 25 48 23 L23 23 C21 27 19 31 16 35 Z" fill="#4B2B20" stroke="#160F0B" stroke-width="1.5"/>
+    <path d="M21 29 C21 17 51 17 51 29 C51 41 43 48 36 48 C29 48 21 41 21 29 Z" fill="#F3D7BC" stroke="#160F0B" stroke-width="1.5"/>
+    <path d="M44 22 C50 27 51 36 46 43 C49 36 48 29 44 22 Z" fill="#E2B99A" opacity=".8"/>
+    <path d="M19 28 C20 14 35 9 46 13 C52 16 54 23 52 30 L47 21 L43 28 L39 19 L34 28 L29 20 L24 30 Z" fill="#5A3325" stroke="#160F0B" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M30 14 C35 11 41 11 45 14" stroke="#9A5A3A" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M25.5 29.5 L32 28.6 M40 28.6 L46.5 29.5" stroke="#3A2016" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="29" cy="33.6" rx="3" ry="3.9" fill="#2A1A14"/><ellipse cx="29" cy="34.3" rx="2" ry="2.6" fill="#B07433"/><circle cx="28" cy="32.4" r="1" fill="#fff"/>
+    <ellipse cx="43" cy="33.6" rx="3" ry="3.9" fill="#2A1A14"/><ellipse cx="43" cy="34.3" rx="2" ry="2.6" fill="#B07433"/><circle cx="42" cy="32.4" r="1" fill="#fff"/>
+    <ellipse cx="25.5" cy="39.5" rx="3" ry="1.4" fill="#E79C8A" opacity=".45"/><ellipse cx="46.5" cy="39.5" rx="3" ry="1.4" fill="#E79C8A" opacity=".45"/>
+    <path d="M33.5 42.2 Q36 43.8 38.5 42.2" stroke="#7A3E2E" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="p-ruvashi" viewBox="0 0 72 72">
+    <defs><radialGradient id="rbg" cx=".6" cy=".3" r=".9"><stop offset="0" stop-color="#A9B678"/><stop offset=".45" stop-color="#4D6B3B"/><stop offset="1" stop-color="#1B2A17"/></radialGradient></defs>
+    <rect width="72" height="72" fill="url(#rbg)"/>
+    <path d="M44 46 C54 42 60 30 56 18 C55 13 51 10 48 12 C52 16 52 26 46 34 C44 37 42 39 40 40 Z" fill="#7A5A3E" stroke="#140E0A" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M47 11 C50 6 57 7 58 12 C55 11 52 12 50 15 Z" fill="#C9B07E" stroke="#140E0A" stroke-width="1.2"/>
+    <path d="M16 50 C14 40 24 34 36 35 C48 36 52 44 50 52 C48 58 20 60 16 50 Z" fill="#6B4F38" stroke="#140E0A" stroke-width="1.6"/>
+    <path d="M22 40 C28 35 40 35 46 40 C40 38 30 38 22 40 Z" fill="#7E9A52"/>
+    <path d="M22 58 L22 66 M30 59 L30 67 M42 58 L43 66" stroke="#140E0A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 58 L22 65.5 M30 59 L30 66.5 M42 58 L43 65.5" stroke="#5A412D" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M8 44 C6 36 12 29 20 30 C27 31 29 39 26 45 C23 50 11 51 8 44 Z" fill="#7A5A3E" stroke="#140E0A" stroke-width="1.6"/>
+    <path d="M4 43 C5 40 8 39 10 41 L9 46 C7 46 5 45 4 43 Z" fill="#3A2A1E" stroke="#140E0A" stroke-width="1"/>
+    <path d="M13 31 L10 21 L18 29 Z M21 30 L23 20 L26 31 Z" fill="#8B6A4A" stroke="#140E0A" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="17" cy="38" r="2.2" fill="#F2E6B8" stroke="#140E0A"/><circle cx="17.5" cy="38" r="1" fill="#140E0A"/>
+  </symbol>
+
+  <!-- dodge half-leaves -->
+  <symbol id="leaf" viewBox="0 0 30 34">
+    <path d="M15 2 C-1 8 -1 25 15 32 Z" fill="#9FD4D0" stroke="#0C0A08" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M15 2 C31 8 31 25 15 32 Z" fill="#6FA7A4" stroke="#0C0A08" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M12 8 C5 13 4 20 8 26" stroke="#E6F7F5" stroke-width="1.2" fill="none" opacity=".75"/>
+    <path d="M15 3 L15 31" stroke="#0C0A08" stroke-width="1.4"/>
+  </symbol>
+</defs>
+</svg>
+
+<div id="stage">
+
+  <!-- ================= TOAST (Mother's answering dots) ================= -->
+  <div class="abs" style="left:872px;top:40px;width:360px;text-align:center">
+    <div class="card" style="position:relative;padding:9px 16px 12px">
+      <div class="brk tl"></div><div class="brk tr"></div>
+      <div class="serif" style="font-size:20px">Level 2</div>
+      <div style="font-size:14px;line-height:19px;margin-top:2px;text-shadow:0 1px 0 #000">1 talent point to spend &middot; Talents &amp; Spellbook <span class="key">N</span></div>
+      <svg class="abs" style="left:24px;right:24px;bottom:3px" width="312" height="8" id="toastSeam"></svg>
+    </div>
+    <div style="display:flex;justify-content:center;gap:9px;margin-top:6px">
+      <span style="width:7px;height:7px;border-radius:50%;background:#B9A47E;box-shadow:0 0 0 1px #0C0A08"></span>
+      <span style="width:6px;height:6px;border-radius:50%;background:#B9A47E;opacity:.75;box-shadow:0 0 0 1px #0C0A08;margin-top:3px"></span>
+      <span style="width:5px;height:5px;border-radius:50%;background:#B9A47E;opacity:.5;box-shadow:0 0 0 1px #0C0A08;margin-top:6px"></span>
+    </div>
+  </div>
+
+  <!-- ================= PLAYER FRAME (top-left, Layout A) ================= -->
+  <div class="unit" style="left:22px;top:18px">
+    <div class="shield" id="pShield" style="left:58px;clip-path:path('M0,8 Q0,0 8,0 L262,0 C292,0 316,16 316,38 C316,56 300,64 284,70 C268,76 254,84 230,84 L8,84 Q0,84 0,76 Z')">
+      <svg class="bevel" width="316" height="84"><path d="M0,8 Q0,0 8,0 L262,0 C292,0 316,16 316,38 C316,56 300,64 284,70 C268,76 254,84 230,84 L8,84 Q0,84 0,76 Z" fill="none" stroke="#6B5A44" stroke-width="3"/><path d="M8,1.5 L262,1.5 C286,1.5 304,10 311,22" fill="none" stroke="rgba(214,182,132,.35)" stroke-width="1.2"/></svg>
+      <div class="abs" style="left:46px;top:7px;width:230px;display:flex;align-items:baseline;gap:8px">
+        <span class="uname">Wren</span><span class="usub">Warrior</span>
+        <span class="usub" style="margin-left:auto;display:flex;align-items:center;gap:3px;color:#CFC2A2"><svg width="13" height="13" style="color:#CFC2A2"><use href="#g-hint"/></svg>Rested</span>
+      </div>
+      <div class="groove abs" style="left:46px;top:34px;width:220px;height:17px">
+        <div class="fill hp" style="width:91%"></div>
+        <svg class="front" style="left:calc(91% - 2px)" width="10" height="17"><path d="M0 2 C4 3 6 5 9 4 M0 8.5 C4 8.5 6 8.5 10 8.5 M0 15 C4 14 6 12 9 13" stroke="#7FAE5A" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <div class="ticks"></div>
+        <div class="lbl num">113 / 124</div>
+      </div>
+      <div class="groove abs" style="left:46px;top:57px;width:150px;height:10px">
+        <div class="fill res" style="width:12%"></div>
+        <svg class="front" style="left:calc(12% - 1px)" width="8" height="10"><path d="M0 2 L6 1 M0 5 L8 5 M0 8 L6 9" stroke="#A8BAC3" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="abs" style="left:204px;top:53px;font-size:12px;font-weight:700;text-shadow:var(--outline)">12 <span style="font-weight:400;color:var(--dim)">Resolve</span></div>
+    </div>
+    <!-- dodge charges: one Aerul leaf cut down its midrib, both halves full = clicked together -->
+    <svg class="abs" style="left:340px;top:24px;z-index:3" width="34" height="38" viewBox="0 0 30 34"><use href="#leaf" width="30" height="34"/></svg>
+    <div class="abs usub" style="left:330px;top:64px;width:54px;text-align:center;font-size:11px;color:#CFC2A2;z-index:3">Dodge 2/2</div>
+    <!-- portrait ring with vertical seam (hero shape) -->
+    <div class="ring" style="left:0;top:8px">
+      <div class="face"><svg width="72" height="72"><use href="#p-player"/></svg></div>
+      <svg class="rseam" style="top:-1px" width="8" height="12" id="pSeamTop"></svg>
+      <svg class="rseam" style="top:81px" width="8" height="12" id="pSeamBot"></svg>
+    </div>
+    <div class="plate" style="left:29px;top:92px">2</div>
+  </div>
+
+  <!-- ================= TARGET FRAME: Ruvashi (neutral, notched seam) ================= -->
+  <div class="unit" style="left:420px;top:18px">
+    <div class="shield" style="left:16px;clip-path:path('M316,8 Q316,0 308,0 L188,0 L188,6 L176,6 L176,0 L54,0 C24,0 0,16 0,38 C0,56 16,64 32,70 C48,76 62,84 86,84 L308,84 Q316,84 316,76 Z')">
+      <svg class="bevel" width="316" height="84"><path d="M316,8 Q316,0 308,0 L188,0 L188,6 L176,6 L176,0 L54,0 C24,0 0,16 0,38 C0,56 16,64 32,70 C48,76 62,84 86,84 L308,84 Q316,84 316,76 Z" fill="none" stroke="#6B5A44" stroke-width="3"/></svg>
+      <div class="abs" style="left:40px;top:7px;width:226px;display:flex;align-items:baseline;gap:8px">
+        <span class="uname">Ruvashi</span>
+        <span class="wit" style="margin-left:auto"><svg width="11" height="11" style="color:#CFC2A2"><use href="#g-lens"/></svg>Inspected</span>
+      </div>
+      <div class="groove abs" style="left:40px;top:34px;width:226px;height:17px">
+        <div class="fill hp" style="width:calc(100% - 2px);border-radius:2px"></div>
+        <div class="ticks"></div>
+        <div class="lbl num">88 / 88</div>
+      </div>
+      <div class="abs" style="left:40px;top:56px;font-size:12.5px;text-shadow:0 1px 0 #000;display:flex;gap:6px;align-items:center">
+        <svg width="14" height="10"><rect x="0.5" y="2" width="13" height="6" rx="1" fill="#0B0907" stroke="#6B5A44"/><rect x="5" y="2" width="4" height="4" fill="#6B5A44"/></svg>
+        <b>Neutral</b><span style="color:var(--dim)">&middot; guarding its nest</span>
+      </div>
+      <!-- selected but unable: dashed braid under the bars -->
+      <svg class="abs" style="left:40px;top:74px" width="226" height="6"><path d="M0 3 Q4 0 8 3 T16 3 T24 3 T32 3 T40 3 T48 3 T56 3 T64 3 T72 3 T80 3 T88 3 T96 3 T104 3 T112 3 T120 3 T128 3 T136 3 T144 3 T152 3 T160 3 T168 3 T176 3 T184 3 T192 3 T200 3 T208 3 T216 3 T224 3" fill="none" stroke="#CDBB93" stroke-width="1.3" stroke-dasharray="3 3"/></svg>
+    </div>
+    <div class="ring" style="left:298px;top:8px">
+      <div class="face"><svg width="72" height="72"><use href="#p-ruvashi"/></svg></div>
+      <svg class="rseam" style="top:-1px" width="8" height="12" id="tSeamTop"></svg>
+      <svg class="rseam" style="top:81px" width="8" height="12" id="tSeamBot"></svg>
+    </div>
+    <div class="plate" style="left:327px;top:92px">3</div>
+    <!-- reason tag (text, never colour alone) -->
+    <div class="abs" style="left:56px;top:96px;height:20px;padding:0 9px 0 6px;display:flex;align-items:center;gap:5px;border-radius:0 0 5px 5px;background:#1A1511;box-shadow:0 0 0 1px #0C0A08,inset 0 0 0 1px #6B5A44;font-size:13px;font-weight:700;text-shadow:0 1px 0 #000">
+      <svg width="13" height="13"><use href="#g-range"/></svg>Out of range &middot; 14 m
+    </div>
+  </div>
+  <!-- target cast bar: preparation / commitment / recovery read by line style + words -->
+  <div class="abs" style="left:456px;top:146px;width:290px">
+    <div style="display:flex;align-items:baseline;gap:8px;font-size:13.5px;text-shadow:0 1px 0 #000,0 0 4px #000">
+      <svg width="14" height="12" style="align-self:center"><path d="M1 6 L5 6 M9 6 L13 6" stroke="#ECE3CF" stroke-width="2.2" stroke-linecap="round"/><path d="M5 3 L5 9 M9 3 L9 9" stroke="#ECE3CF" stroke-width="1.2"/></svg>
+      <b>Warning bark</b><span style="color:#CFC2A2">Preparing</span><span class="num" style="margin-left:auto;font-weight:700">0.8 s</span>
+    </div>
+    <div class="groove" style="height:12px;margin-top:3px;box-shadow:inset 0 2px 2px rgba(0,0,0,.9),0 0 0 1px #0C0A08,0 1px 0 rgba(255,230,190,.14)">
+      <!-- preparation zone 0-70%: dotted ink fill -->
+      <div class="abs" style="left:2px;top:3px;height:6px;width:calc(62% - 2px);background:radial-gradient(circle,#ECE3CF 1.3px,transparent 1.6px) 0 0/5px 6px repeat-x"></div>
+      <!-- commitment seat knot at 70% -->
+      <div class="abs" style="left:70%;top:-3px;width:4px;height:18px;margin-left:-2px;background:#6B5A44;box-shadow:0 0 0 1px #0C0A08"></div>
+      <!-- recovery zone outlined as faint hatch -->
+      <div class="abs" style="left:calc(70% + 3px);right:2px;top:3px;height:6px;background:repeating-linear-gradient(135deg,rgba(236,227,207,.18) 0 1.5px,transparent 1.5px 4px)"></div>
+    </div>
+    <div style="position:relative;height:14px;font-size:11px;color:#CFC2A2;margin-top:2px;text-shadow:0 1px 0 #000,0 0 4px #000;white-space:nowrap"><span class="abs" style="left:0">Can interrupt</span><span class="abs" style="left:70%;transform:translateX(-50%)">commits</span><span class="abs" style="right:0">recovery</span></div>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:7px">
+      <svg width="22" height="22"><circle cx="11" cy="11" r="9.5" fill="#2A3A26" stroke="#0C0A08" stroke-width="1.5"/><circle cx="11" cy="11" r="8" fill="none" stroke="#9FD4D0" stroke-width="1.6"/><path d="M11 5 C7 8 7 13 11 17 C15 13 15 8 11 5 Z" fill="#7FAE5A" stroke="#0C0A08"/></svg>
+      <span style="font-size:12px;color:#CFC2A2;text-shadow:0 1px 0 #000">Nest guard</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:#E6D9B8;text-shadow:0 1px 0 #000,0 0 5px #000">
+      <svg width="13" height="13" style="color:#E6D9B8"><use href="#g-hint"/></svg>Step outside its nest radius and it settles.
+    </div>
+  </div>
+
+  <!-- ================= MINIMAP (top-right, round) ================= -->
+  <div class="abs" style="left:1712px;top:10px;height:24px;padding:0 10px;border-radius:4px;line-height:22px;font-size:13px;font-weight:700" id="scaleTag">
+  </div>
+  <div class="abs" style="left:1672px;top:42px;width:220px;height:220px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))">
+    <svg width="220" height="220" viewBox="0 0 220 220">
+      <defs>
+        <clipPath id="face"><circle cx="110" cy="110" r="88"/></clipPath>
+        <radialGradient id="faceg" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#2E2A21"/><stop offset="1" stop-color="#201C16"/></radialGradient>
+        <linearGradient id="rimwood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A3B2C"/><stop offset=".5" stop-color="#2A2119"/><stop offset="1" stop-color="#3A2E22"/></linearGradient>
+      </defs>
+      <!-- face (dark survey face) -->
+      <g clip-path="url(#face)">
+        <rect width="220" height="220" fill="url(#faceg)"/>
+        <rect width="220" height="220" fill="url(#hatch)"/>
+        <!-- discovered ground -->
+        <path d="M40 182 C30 150 46 120 70 104 C88 92 92 70 104 56 C116 44 140 40 150 52 C160 64 150 86 158 104 C166 122 186 138 176 160 C164 186 120 198 90 200 C66 202 48 196 40 182 Z" fill="#2E2A21"/>
+        <path d="M40 182 C30 150 46 120 70 104 C88 92 92 70 104 56 C116 44 140 40 150 52 C160 64 150 86 158 104 C166 122 186 138 176 160 C164 186 120 198 90 200 C66 202 48 196 40 182 Z" fill="none" stroke="#CFC2A2" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 3"/>
+        <!-- canopy ink stamps -->
+        <g stroke="#9DA27A" stroke-opacity=".55" fill="none" stroke-width="1">
+          <circle cx="66" cy="132" r="5"/><circle cx="74" cy="126" r="4"/><circle cx="140" cy="140" r="5"/><circle cx="150" cy="148" r="4"/><circle cx="132" cy="76" r="4"/><circle cx="96" cy="160" r="5"/><circle cx="160" cy="118" r="4"/><circle cx="84" cy="96" r="3.5"/>
+        </g>
+        <!-- stream -->
+        <path d="M150 30 C142 60 168 84 160 112 C152 140 176 160 168 210" fill="none" stroke="#7FA8A4" stroke-opacity=".35" stroke-width="7"/>
+        <path d="M150 30 C142 60 168 84 160 112 C152 140 176 160 168 210" fill="none" stroke="url(#waterh)" stroke-width="7"/>
+        <!-- trail: one confident ink line -->
+        <path d="M58 178 C70 168 76 156 92 146 C104 138 104 124 108 112 C112 100 120 90 126 74 C130 64 134 56 138 50" fill="none" stroke="#E2D6B6" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- homestead blocks + return lantern pip -->
+        <rect x="48" y="176" width="9" height="7" fill="#CFC2A2" stroke="#0C0A08"/><rect x="59" y="182" width="7" height="6" fill="#CFC2A2" stroke="#0C0A08"/>
+        <circle cx="58" cy="168" r="4.2" fill="#F2D27A" stroke="#0C0A08" stroke-width="1.2"/><circle cx="58" cy="168" r="7" fill="none" stroke="#F2D27A" stroke-opacity=".5"/>
+        <!-- inferred camp: dotted ring + knot -->
+        <circle cx="140" cy="46" r="10" fill="none" stroke="#E2D6B6" stroke-width="1.4" stroke-dasharray="2 2.4"/>
+        <g transform="translate(132 38)" style="color:#E2D6B6"><use href="#g-knot" width="16" height="16"/></g>
+        <!-- ruvashi nest (neutral: notched square) -->
+        <g transform="translate(128 112)"><rect x="-5" y="-5" width="10" height="10" fill="#1E1915" stroke="#CFC2A2" stroke-width="1.2"/><rect x="-2" y="-5" width="4" height="3" fill="#CFC2A2"/></g>
+        <!-- player leaf arrow (single muted tone) -->
+        <g transform="translate(110 114) rotate(18)">
+          <path d="M0 -12 C7 -5 7 5 0 10 C-7 5 -7 -5 0 -12 Z" fill="#4FC4C0" stroke="#0C0A08" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M0 -10 L0 8" stroke="#0C0A08" stroke-width="1.2"/>
+        </g>
+      </g>
+      <!-- bezel: two carved timber arcs meeting at north and south seams -->
+      <circle cx="110" cy="110" r="97" fill="none" stroke="#0C0A08" stroke-width="20"/>
+      <circle cx="110" cy="110" r="97" fill="none" stroke="url(#rimwood)" stroke-width="17"/>
+      <circle cx="110" cy="110" r="103.5" fill="none" stroke="#6B5A44" stroke-width="1.2" opacity=".9"/>
+      <circle cx="110" cy="110" r="89.5" fill="none" stroke="#6B5A44" stroke-width="1.6"/>
+      <circle cx="110" cy="110" r="97" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="15" stroke-dasharray="1 5"/>
+      <g id="mmTicks"></g>
+      <!-- seams across the ring band -->
+      <g id="mmSeamN"></g><g id="mmSeamS"></g>
+      <!-- E / S / W warning-stone notches -->
+      <rect x="198" y="105" width="10" height="10" fill="#0C0A08" stroke="#6B5A44"/><rect x="12" y="105" width="10" height="10" fill="#0C0A08" stroke="#6B5A44"/>
+      <rect x="128" y="199" width="9" height="9" fill="#0C0A08" stroke="#6B5A44" transform="rotate(-10 132 203)"/>
+      <!-- north: Aerul diamond -->
+      <path d="M110 -2 L118 10 L110 22 L102 10 Z" fill="#A9DAD5" stroke="#0C0A08" stroke-width="1.6"/>
+      <path d="M110 -2 L118 10 L110 10 Z" fill="#D4F0EC"/><path d="M110 22 L102 10 L110 10 Z" fill="#5F9C99"/>
+      <text x="110" y="34" text-anchor="middle" font-family="Marcellus SC, serif" font-size="10" fill="#ECE3CF" stroke="#0C0A08" stroke-width="2.4" paint-order="stroke">N</text>
+    </svg>
+    <!-- Veyrite studs -->
+    <div class="tok" style="width:24px;height:24px;left:28px;top:20px;font-size:12px;font-weight:700;text-align:center;line-height:24px;text-shadow:var(--outline)">T</div>
+    <div class="tok" style="width:24px;height:24px;left:2px;top:62px;font-size:12px;font-weight:700;text-align:center;line-height:24px;text-shadow:var(--outline)">M</div>
+    <div class="tok" style="width:24px;height:24px;left:168px;top:20px;font-size:16px;font-weight:700;text-align:center;line-height:23px;text-shadow:var(--outline)">+</div>
+    <div class="tok" style="width:24px;height:24px;left:194px;top:62px;font-size:16px;font-weight:700;text-align:center;line-height:22px;text-shadow:var(--outline)">&minus;</div>
+  </div>
+  <!-- zone banner under the bezel -->
+  <div class="abs" style="left:1676px;top:262px;width:212px">
+    <div class="batten"></div>
+    <div class="banner" style="margin:0 8px;padding:3px 0 9px;text-align:center">
+      <div class="serif" style="font-size:14.5px;line-height:17px;text-shadow:0 1px 0 #000">First Hearth Country</div>
+      <div class="num" style="font-size:12.5px;color:#CFC2A2">07:12 &middot; morning</div>
+    </div>
+  </div>
+
+  <!-- ================= QUEST TRACKER ================= -->
+  <div class="abs" style="left:1632px;top:330px;width:264px">
+    <div style="display:flex;align-items:baseline;gap:8px;margin:0 0 6px 2px">
+      <span class="serif" style="font-size:18px;text-shadow:0 1px 0 #000,0 0 6px #000">Quests</span>
+      <span style="font-size:12px;color:#CFC2A2;text-shadow:0 1px 0 #000,0 0 5px #000">1 tracked</span>
+    </div>
+    <div class="strip">
+      <div style="display:flex;align-items:center;gap:6px">
+        <svg width="16" height="16" style="color:#ECE3CF"><use href="#g-dknot"/></svg>
+        <span class="serif" style="font-size:16px;text-shadow:0 1px 0 #000">A Fire of Your Own</span>
+      </div>
+      <div style="font-size:12px;color:var(--dim);margin:1px 0 2px 22px">Main &middot; levels 1&ndash;5</div>
+      <div style="font-size:13.5px;font-style:italic;color:#E6D9B8;margin:3px 0 1px">Follow a usable path to a first camp.</div>
+      <div class="qline" style="color:var(--dim)"><span class="b"><svg width="14" height="14"><use href="#g-tick"/></svg></span><span class="t">Leave by the garden path</span><span class="n">1 / 1</span></div>
+      <div class="qline"><span class="b"><svg width="10" height="10"><use href="#g-bullet"/></svg></span><span class="t">Reach the first camp <span class="wit"><svg width="11" height="11" style="color:#CFC2A2"><use href="#g-knot"/></svg>Inferred</span></span><span class="n">0 / 1</span></div>
+      <div class="qline"><span class="b"><svg width="10" height="10"><use href="#g-bullet"/></svg></span><span class="t">Inspect its water</span><span class="n">0 / 1</span></div>
+      <div class="qline"><span class="b"><svg width="10" height="10"><use href="#g-bullet"/></svg></span><span class="t">Inspect its shelter</span>
+        <span class="n" style="display:flex;align-items:center;gap:6px">0 / 1<span style="display:inline-flex;width:20px;height:18px;border-radius:4px;background:#0E0B09;box-shadow:inset 0 0 0 1px #4E4133;align-items:center;justify-content:center"><svg width="12" height="12" style="color:#CFC2A2"><use href="#g-hint"/></svg></span></span></div>
+    </div>
+    <div class="strip" style="margin-top:8px;padding-top:6px">
+      <div style="font-size:12px;color:var(--dim);margin-bottom:3px">Skills</div>
+      <div id="skillTrackers"></div>
+    </div>
+  </div>
+
+  <!-- ================= GATHERING ACTION CARD: Thaelun ================= -->
+  <svg class="abs" style="left:380px;top:560px" width="300" height="110">
+    <ellipse cx="96" cy="78" rx="78" ry="17" fill="none" stroke="#0C0A08" stroke-width="4" opacity=".6"/>
+    <ellipse cx="96" cy="78" rx="78" ry="17" fill="none" stroke="#E6D9B8" stroke-width="1.8" opacity=".9"/>
+    <path d="M170 74 C190 66 200 52 222 40" fill="none" stroke="#0C0A08" stroke-width="4"/>
+    <path d="M170 74 C190 66 200 52 222 40" fill="none" stroke="#E6D9B8" stroke-width="1.6"/>
+    <circle cx="170" cy="74" r="3" fill="#E6D9B8" stroke="#0C0A08"/>
+  </svg>
+  <div class="abs card" style="left:600px;top:452px;width:318px;padding:0 0 12px">
+    <div class="brk tl"></div><div class="brk tr"></div>
+    <div style="padding:10px 14px 0">
+      <div style="display:flex;align-items:baseline;gap:8px">
+        <span class="serif" style="font-size:21px;text-shadow:0 1px 0 #000">Thaelun</span>
+        <span style="margin-left:auto;font-size:12px;color:#CFC2A2;display:flex;align-items:center;gap:4px"><svg width="12" height="12" style="color:#CFC2A2"><use href="#g-eye"/></svg>Seen</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--dim);margin-top:-1px">Permitted timber stand &middot; Woodcutting</div>
+      <svg class="hseam" width="290" height="8" id="gcSeam" style="display:block"></svg>
+      <div class="row"><span class="l">Needs</span><span style="display:flex;align-items:center;gap:6px"><svg width="14" height="14"><use href="#g-tick"/></svg>Woodcutting 1 <span style="color:var(--dim);font-size:12.5px">(you: 1)</span></span></div>
+      <div class="row"><span class="l">Yield</span><span><b class="num">3</b> Thaelun Bough</span></div>
+      <div class="row"><span class="l">Work</span><span>about <b class="num">10 s</b> · 3 swings</span></div>
+      <div class="row"><span class="l">Reward</span><span><b class="num">15</b> Woodcutting XP</span></div>
+      <div class="row"><span class="l">Tool</span><span>Veyrite loan hatchet <span style="color:var(--dim);font-size:12.5px">equipped</span></span></div>
+      <div style="display:flex;gap:12px;margin-top:11px">
+        <div class="btn focus" style="flex:1.25">Chop <span class="key">E</span></div>
+        <div class="btn" style="flex:1">
+          <svg width="15" height="15" style="color:#ECE3CF"><use href="#g-lens"/></svg>Examine</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PINNED TOOLTIP: canon grade ladder ================= -->
+  <div class="abs card" style="left:1394px;top:672px;width:292px;padding:10px 12px 10px">
+    <div class="brk tl"></div><div class="brk br"></div>
+    <svg class="abs" style="right:8px;top:8px" width="15" height="15"><use href="#g-pin"/></svg>
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <!-- maker's plate: printed grade letter + stamped makers' marks (C = 1 mark) -->
+      <div style="flex:0 0 44px;height:52px;border-radius:4px;background:linear-gradient(180deg,#A38C66,#6E5B40);border:1px solid #0C0A08;box-shadow:inset 0 1px 0 rgba(255,240,200,.45),inset 0 -2px 0 rgba(0,0,0,.25);position:relative;text-align:center">
+        <div style="font-family:var(--serif);font-size:26px;line-height:30px;color:#1A140E;text-shadow:0 1px 0 rgba(255,240,210,.4)">C</div>
+        <svg class="abs" style="left:6px;bottom:6px" width="30" height="10"><path d="M2 5 L6 1 L10 5 L6 9 Z" fill="#1A140E"/><path d="M14 5 L18 1 L22 5 L18 9 Z" fill="none" stroke="#1A140E" stroke-opacity=".35"/><path d="M26 2 L28 2 L28 8 L26 8" fill="none" stroke="#1A140E" stroke-opacity=".35"/></svg>
+      </div>
+      <div style="flex:1;padding-right:14px">
+        <div class="serif" style="font-size:17px;line-height:20px;color:#E9DDBF;text-shadow:0 1px 0 #000">Veyrite Longsword</div>
+        <div style="font-size:13px;font-weight:700;margin-top:2px;text-shadow:0 1px 0 #000">Grade C &middot; T1</div>
+        <div style="font-size:12.5px;color:var(--dim)">One-hand sword &middot; Warrior</div>
+      </div>
+    </div>
+    <svg class="hseam" width="268" height="8" id="ttSeam1" style="display:block;margin-top:8px"></svg>
+    <div class="row"><span class="l">Equip level</span><span class="num">1</span></div>
+    <div class="row"><span class="l">Upgrade tier</span><span>T1 of 10</span></div>
+    <div class="row"><span class="l">Attack rating</span><span class="num">+4</span></div>
+    <svg class="hseam" width="268" height="8" id="ttSeam2" style="display:block"></svg>
+    <div class="row"><span class="l">Compared</span><span><b style="color:#BFE0A0">+</b> Gain 4 attack rating</span></div>
+    <div class="row"><span class="l">Source</span><span>Crafted &middot; Veyrite</span></div>
+    <div style="font-size:11px;color:#8E836F;margin-top:3px">Stand-in numbers. Grades: D C B A S Legendary.</div>
+  </div>
+
+  <!-- ================= CHAT (bottom-left) ================= -->
+  <div class="abs" style="left:24px;top:806px;width:418px;height:232px;border-radius:6px;box-shadow:0 0 0 1px #0C0A08,inset 0 0 0 1px rgba(107,90,68,.7),0 3px 6px rgba(0,0,0,.45)" >
+    <div class="weave" style="position:absolute;inset:0;border-radius:6px"></div>
+    <div class="batten" style="position:absolute;left:-3px;right:-3px;top:0;height:9px"></div>
+    <div id="chatTabs" style="position:absolute;left:10px;top:7px;display:flex;gap:4px"></div>
+    <div style="position:absolute;right:10px;top:12px;display:flex;align-items:center;gap:4px;font-size:11.5px;color:#CFC2A2;text-shadow:0 1px 0 #000"><svg width="13" height="13"><use href="#g-lanternon"/></svg>Online</div>
+    <div style="position:absolute;left:12px;right:12px;top:42px">
+      <div class="cl"><svg class="cg"><use href="#g-rivet"/></svg><span class="ct" style="color:#F2DFA8">[System]</span>Seamsong look on test. F7 switches layouts, F8 moves things.</div>
+      <div class="cl" style="color:#EFC9A0"><svg class="cg" style="color:#EFC9A0"><use href="#g-tools"/></svg><span class="ct">[Combat]</span>Ruvashi raises its tail and gives a short bark.</div>
+      <div class="cl"><svg class="cg"><use href="#g-rivet"/></svg><span class="ct" style="color:#F2DFA8">[System]</span>This Thaelun stand is permitted to harvest.</div>
+      <div class="cl"><svg class="cg" style="color:#ECE3CF"><use href="#g-say"/></svg><span class="ct">[Say] Wren:</span>Easy. I only want the wood.</div>
+    </div>
+    <div style="position:absolute;left:8px;right:8px;bottom:8px;height:26px;border-radius:4px;background:#0E0B09;box-shadow:inset 0 2px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,230,190,.12);font-size:13.5px;color:#8E836F;line-height:26px;padding-left:9px">Press Enter to chat</div>
+  </div>
+
+  <!-- ================= ACTION BARS (bottom-centre) ================= -->
+  <div class="abs" id="stance" style="left:805px;top:860px;width:153px;height:48px"></div>
+  <div class="abs" id="cmd" style="left:965px;top:860px;width:225px;height:48px"></div>
+  <div class="abs panel" id="bar2" style="left:635px;top:918px;width:652px;height:62px"></div>
+  <div class="abs panel" id="bar1" style="left:635px;top:985px;width:652px;height:63px"></div>
+  <!-- Alt+1/2/3 bar-set stamp -->
+  <div class="abs" style="left:612px;top:994px;width:18px;height:46px;border-radius:4px;background:#1A1511;box-shadow:0 0 0 1px #0C0A08,inset 0 0 0 1px #6B5A44;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
+    <span style="width:8px;height:8px;border-radius:50%;background:#ECE3CF;box-shadow:0 0 0 1px #0C0A08"></span>
+    <span style="width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8E836F"></span>
+    <span style="width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #8E836F"></span>
+  </div>
+
+  <!-- ================= BAG BAR + MICRO MENU (bottom-right) ================= -->
+  <div class="abs panel" id="bags" style="left:1705px;top:938px;width:188px;height:48px"></div>
+  <div class="abs" id="micro" style="left:1380px;top:998px;width:513px;height:52px"></div>
+
+  <!-- ================= XP BAR (very bottom) ================= -->
+  <div class="abs" style="left:0;top:1060px;width:1920px;height:20px;background:var(--wood);border-top:1px solid #0C0A08;box-shadow:inset 0 1px 0 rgba(196,166,120,.3)">
+    <div class="groove abs" id="xpg" style="left:10px;right:10px;top:5px;height:11px"></div>
+  </div>
+  <div class="abs num" style="left:0;width:1920px;top:1061px;line-height:17px;text-align:center;font-size:12.5px;font-weight:700;pointer-events:none">
+    <span style="padding:0 8px;border-radius:3px;background:rgba(14,11,9,.85);box-shadow:inset 0 0 0 1px #4E4133">Level 2 &middot; 148 / 266 XP <span style="font-weight:400;color:#CFC2A2">&middot; rested +40</span></span>
+  </div>
+
+</div>
+
+<script>
+/* ---------- seam generator: the one ornament rule ---------- */
+function lens(x1,x2,y,h,cls){var m=(x1+x2)/2;return '<path class="'+cls+'" d="M'+x1+','+y+' Q'+m+','+(y-h*2)+' '+x2+','+y+' Q'+m+','+(y+h*2)+' '+x1+','+y+' Z"/>';}
+function fork(x,y,dir,cls){return '<path class="'+cls+'" d="M'+x+','+y+' l'+(4*dir)+',-1.7 M'+x+','+y+' l'+(4*dir)+',1.7"/>';}
+function seam(w,state,p,hi){
+  var y=4,h=1.65,c=hi?'vhi':'v',cf=hi?'vfhi':'vf';
+  var s='<rect x="0.5" y="0.5" width="'+(w-1)+'" height="7" rx="3.5" fill="#0B0907" stroke="#4A3D2F"/>'+
+        '<line x1="4" y1="7.6" x2="'+(w-4)+'" y2="7.6" stroke="rgba(255,230,190,.16)"/>';
+  var a=4,b=w-4,half=w/2-4;
+  if(state==='closed'){ s+=lens(a+1,b-1,y,h,c)+fork(a+1,y,-1,cf)+fork(b-1,y,1,cf); }
+  else if(state==='open'){ var L=a+half*p, R=b-half*p;
+    if(p>0.04){ s+=lens(a,L,y,h*Math.min(1,0.55+p),c)+fork(L,y,1,cf)+lens(R,b,y,h*Math.min(1,0.55+p),c)+fork(R,y,-1,cf); } }
+  else if(state==='hollow'){ s+='<path d="M'+a+','+y+' Q'+(w/2)+','+(y-h*2)+' '+b+','+y+' Q'+(w/2)+','+(y+h*2)+' '+a+','+y+' Z" fill="none" stroke="#4FC4C0" stroke-opacity=".5" stroke-width=".9" stroke-dasharray="2 1.5"/>'; }
+  else if(state==='notched'){ var m=w/2; s+=lens(a,m-6,y,h*.9,c)+lens(m+6,b,y,h*.9,c)+
+        '<rect x="'+(m-4.5)+'" y="0" width="9" height="8" fill="#0B0907" stroke="#6B5A44"/><rect x="'+(m-2)+'" y="3" width="4" height="5" fill="#6B5A44"/>'; }
+  return s;
+}
+function vseam(id,state){ // vertical seam through a ring band
+  var el=document.getElementById(id); if(!el) return;
+  var s='<rect x="0.5" y="0.5" width="7" height="11" rx="3" fill="#0B0907" stroke="#4A3D2F"/>';
+  if(state==='closed') s+='<path class="v" d="M4,1.5 Q6.2,6 4,10.5 Q1.8,6 4,1.5 Z"/>';
+  if(state==='notched') s+='<rect x="1.5" y="3.5" width="5" height="5" fill="#6B5A44" stroke="#0C0A08" stroke-width=".8"/>';
+  el.innerHTML=s;
+}
+vseam('pSeamTop','closed'); vseam('pSeamBot','closed');
+vseam('tSeamTop','notched'); vseam('tSeamBot','notched');
+['gcSeam','ttSeam1','ttSeam2','toastSeam'].forEach(function(id){var e=document.getElementById(id);e.innerHTML=seam(+e.getAttribute('width'),'closed',1)});
+
+/* minimap ring ticks + seams */
+(function(){
+  var g='',cx=110,cy=110;
+  for(var d=0;d<360;d+=15){ if(d%90===0) continue; var r=(d-90)*Math.PI/180;
+    var x1=cx+Math.cos(r)*90.5,y1=cy+Math.sin(r)*90.5,x2=cx+Math.cos(r)*(d%45===0?96:93.5),y2=cy+Math.sin(r)*(d%45===0?96:93.5);
+    g+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#CFC2A2" stroke-opacity=".55" stroke-width="1.2"/>'; }
+  document.getElementById('mmTicks').innerHTML=g;
+  function vs(y0){return '<rect x="106" y="'+y0+'" width="8" height="18" rx="3" fill="#0B0907" stroke="#4A3D2F"/><path class="v" d="M110,'+(y0+1.5)+' Q112.3,'+(y0+9)+' 110,'+(y0+16.5)+' Q107.7,'+(y0+9)+' 110,'+(y0+1.5)+' Z"/>';}
+  document.getElementById('mmSeamS').innerHTML=vs(198);
+  document.getElementById('mmSeamN').innerHTML=vs(22-18+0);
+})();
+var st=document.getElementById('scaleTag'); st.className+=' panel'; st.textContent='8 km × 8 km';
+
+/* ---------- slots ---------- */
+function slot(o){
+  var sz=o.size||52, x=o.x, y=o.y, cls='slot'+(sz===34?' sm34':'')+' '+(o.state||'');
+  var h='<div class="'+cls+'" style="left:'+x+'px;top:'+y+'px">';
+  h+='<div class="ic '+(o.school||'')+'">'+(o.icon?'<svg viewBox="0 0 64 64"><use href="#'+o.icon+'"/></svg>':'')+'</div>';
+  if(o.state==='cd') h+='<div class="veil"></div><div class="cd num">'+o.cd+'</div>';
+  if(sz===52 && o.brk!==false){h+='<div class="brk tr" style="width:7px;height:7px;border-width:2px"></div>';}
+  if(o.key) h+='<span class="kb">'+o.key+'</span>';
+  if(o.cost!=null) h+='<span class="cost">'+o.cost+'</span>';
+  if(o.chg!=null) h+='<span class="chg">'+o.chg+'</span>';
+  if(o.glyph) h+='<svg class="gl"><use href="#'+o.glyph+'"/></svg>';
+  var w=sz-6, sstate=o.seam||'closed';
+  h+='<svg class="sm" width="'+w+'" height="8">'+seam(w,sstate,o.p||0,o.state==='ready')+'</svg>';
+  if(o.tag) h+='<span class="tag" style="left:50%;transform:translateX(-50%);bottom:-15px">'+o.tag+'</span>';
+  return h+'</div>';
+}
+var keys1=['1','2','3','4','5','6','7','8','9','0','-','='];
+var b1=[
+  {icon:'i-blow',school:'martial',cost:'14 m',state:'oor',seam:'closed',glyph:'g-range'},
+  {icon:'i-shieldturn',school:'martial',cost:'10',state:'nores',seam:'hollow',glyph:'g-drop0'},
+  {icon:'i-bread',school:'item',chg:'3',state:'cd',cd:'4.6',seam:'open',p:.42},
+  {icon:'i-water',school:'item',chg:'2',state:'ready',seam:'closed'},
+  {icon:'i-guard',school:'guard',cost:'Lv 5',state:'locked',seam:'notched',glyph:'g-lock'},
+  {icon:'i-lantern',school:'util',seam:'closed'},
+  {state:'empty',seam:'open',p:0},{state:'empty',seam:'open',p:0},{state:'empty',seam:'open',p:0},
+  {state:'empty',seam:'open',p:0},{state:'empty',seam:'open',p:0},{state:'empty',seam:'open',p:0}
+];
+var h1='';b1.forEach(function(o,i){o.key=keys1[i];o.x=4+i*54;o.y=5;h1+=slot(o)});
+document.getElementById('bar1').innerHTML=h1+'<div class="brk tl"></div><div class="brk bl"></div><div class="brk tr" style="right:2px"></div><div class="brk br"></div>';
+var h2='';for(var i=0;i<12;i++){var o={key:'⇧'+keys1[i],x:4+i*54,y:5,state:'empty',seam:'open',p:0};
+  if(i===0){o={key:'⇧'+'1',x:4,y:5,icon:'i-bandage',school:'item',chg:'4',seam:'closed'};}
+  h2+=slot(o);}
+document.getElementById('bar2').innerHTML=h2;
+/* reason words sit inside the slot (cost corner) and in the pinned tooltip / on focus */
+
+/* stance rail: round plates threaded on one seam (none learned yet = open rings) */
+(function(){
+  var el=document.getElementById('stance');
+  var h='<div class="panel" style="position:absolute;left:0;right:0;top:12px;height:24px;border-radius:12px"></div>';
+  h+='<svg class="abs" style="left:8px;top:20px" width="137" height="8">'+seam(137,'closed',1)+'</svg>';
+  for(var i=0;i<4;i++){ var x=4+i*37;
+    h+='<div class="abs" style="left:'+x+'px;top:7px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2E251D,#15110D);box-shadow:0 0 0 1px #0C0A08,inset 0 0 0 1px #4E4133"></div>';
+    h+='<svg class="abs" style="left:'+(x+3)+'px;top:10px" width="28" height="28"><circle cx="14" cy="14" r="11" fill="none" stroke="#8E836F" stroke-width="1.6" stroke-dasharray="54 15" transform="rotate(-60 14 14)"/></svg>';
+  }
+  el.innerHTML=h;
+})();
+/* command rail: six square plates, each with a helper face chip (no helper yet = empty chip) */
+(function(){
+  var el=document.getElementById('cmd');
+  var h='<div class="panel" style="position:absolute;left:0;right:0;top:8px;height:32px"></div>';
+  for(var i=0;i<6;i++){ var x=4+i*37;
+    h+=slot({x:x,y:7,size:34,state:'empty',seam:'open',p:0,brk:false});
+    h+='<span class="abs" style="left:'+(x+21)+'px;top:4px;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px #0C0A08,inset 0 0 0 1.3px #6B5A44;background:#14100D"></span>';
+  }
+  h+='<span class="abs" style="left:0;right:0;top:-12px;text-align:center;font-size:11px;color:#CFC2A2;text-shadow:0 1px 0 #000,0 0 4px #000">No helper yet</span>';
+  el.innerHTML=h;
+})();
+/* bag bar */
+(function(){
+  var el=document.getElementById('bags'),h='';
+  h+=slot({x:6,y:6,size:34,icon:'i-satchel',school:'util',seam:'closed',brk:false});
+  h+='<span class="abs num" style="left:22px;top:24px;font-size:12px;font-weight:700;z-index:5">12</span>';
+  for(var i=1;i<5;i++) h+=slot({x:6+i*36,y:6,size:34,state:'empty',seam:'open',p:0,brk:false});
+  el.innerHTML=h;
+})();
+/* micro menu tokens (existing window ids, keys and order) */
+(function(){
+  var items=[['m-char','C'],['m-prof','K'],['m-tal','N'],['m-ach','Y'],['m-map','L'],['m-house','H'],['m-guild','J'],['m-group','I'],['m-coll','⇧P'],['m-guide','⇧J'],['m-shop',''],['m-menu','Esc']];
+  var h='<div class="panel" style="position:absolute;left:0;right:0;top:4px;height:46px;border-radius:23px"></div>';
+  items.forEach(function(it,i){ var x=10+i*41.8;
+    h+='<div class="tok" style="left:'+x+'px;top:8px"><svg viewBox="0 0 24 24"><use href="#'+it[0]+'"/></svg>'+(it[1]?'<span class="k">'+it[1]+'</span>':'')+'</div>';
+    if(it[0]==='m-tal'){
+      h+='<span class="abs num" style="left:'+(x+26)+'px;top:2px;min-width:17px;height:17px;border-radius:9px;background:#E08A3C;box-shadow:0 0 0 1px #0C0A08;font-size:11.5px;font-weight:700;line-height:17px;text-align:center;color:#1A120C;text-shadow:none;z-index:4">1</span>';
+      h+='<div class="abs" style="left:'+(x-58)+'px;top:-34px;white-space:nowrap;z-index:6"><div class="banner" style="padding:4px 12px 9px;font-size:13px;font-weight:700;box-shadow:none;text-shadow:0 1px 0 #000">Talents &amp; Spellbook <span class="key">N</span> &middot; 1 point</div></div>';
+    }
+  });
+  document.getElementById('micro').innerHTML=h;
+})();
+/* chat pennant tabs */
+(function(){
+  var t=[['General',1],['Combat',0],['Party',0]],h='';
+  t.forEach(function(x){
+    h+='<div style="height:'+(x[1]?28:24)+'px;padding:4px 12px 0;font-size:13px;font-weight:700;'+
+       'clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);'+
+       'background:'+(x[1]?'linear-gradient(180deg,#46382C,#2E241C)':'linear-gradient(180deg,#2E251D,#1E1814)')+';'+
+       'color:'+(x[1]?'#ECE3CF':'#A89C86')+';text-shadow:0 1px 0 #000;box-shadow:inset 0 0 0 1px #6B5A44">'+x[0]+'</div>';
+  });
+  document.getElementById('chatTabs').innerHTML=h;
+})();
+/* skill XP trackers (3 default, stand-in values) */
+(function(){
+  var s=[['Woodcutting',1,22,'m-prof'],['Firemaking',1,0,'m-menu'],['Cooking',1,8,'m-shop']],h='';
+  s.forEach(function(x){
+    h+='<div style="display:flex;align-items:center;gap:7px;margin-top:5px">'+
+       '<svg width="18" height="18" viewBox="0 0 24 24"><use href="#'+x[3]+'"/></svg>'+
+       '<span style="font-size:13px;width:84px;text-shadow:0 1px 0 #000">'+x[0]+'</span>'+
+       '<div class="groove" style="flex:1;height:8px"><div class="fill" style="width:'+Math.max(x[2],0)+'%;background:#B98A4E"></div></div>'+
+       '<span class="stamp">'+x[1]+'</span></div>';
+  });
+  document.getElementById('skillTrackers').innerHTML=h;
+})();
+/* XP groove: bronze vein with forked root tip, rested hatch ahead, 20 tally notches */
+(function(){
+  var g=document.getElementById('xpg'),pct=148/266*100,rest=40/266*100;
+  g.innerHTML='<div class="fill" style="width:'+pct+'%;background:linear-gradient(180deg,#E0B377,#B98A4E 55%,#7E5A2F)"></div>'+
+   '<div class="abs" style="left:'+pct+'%;width:'+rest+'%;top:1px;bottom:1px;background:repeating-linear-gradient(45deg,rgba(216,189,121,.55) 0 2px,transparent 2px 5px)"></div>'+
+   '<svg class="abs" style="left:calc('+pct+'% - 1px);top:0" width="12" height="11"><path d="M0 2 C5 2 7 0 11 1 M0 5.5 L12 5.5 M0 9 C5 9 7 11 11 10" stroke="#E0B377" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>'+
+   '<div class="abs" style="left:1px;right:1px;top:0;bottom:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 1px),rgba(12,10,8,.85) calc(5% - 1px) 5%)"></div>';
+})();
+
+/* fit the 1920x1080 stage into any window */
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);var st=document.getElementById('stage');st.style.transform='scale('+s+')';
+  st.style.left=((innerWidth-1920*s)/2)+'px';st.style.top=((innerHeight-1080*s)/2)+'px';}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

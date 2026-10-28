@@ -1,5 +1,13 @@
 # Tyler's feedback for the rebuild (living list; newest first)
 
+## 2026-10-27 (restart from the pilot)
+- Tyler leans to restarting from the visual pilot ("I just wanna restart from the pilot I think, I'm not sure what's best"). Recommended: yes; v4.3 stays as a parts bin.
+- Repeated: "there needs to be a guide from the start, hints and stuff like that, like other games." The guide must be there from the first minute of the restarted build, not added late. Canon ch11 limits: one global hints switch; hints on request; no forced glowing-footprint trail; safety and accessibility prompts always on.
+
+## 2026-10-27 (step 1 review, first look)
+- Start screen: "Play" vs "Begin the adventure" is confusing (Play = old free-roam save, Begin = new campaign); "starts at the hub" is a stale label.
+- Starting the adventure: the homestead interior still has the construction-worker stand-ins (hard hats, wrong scale, STAND-IN name tags). Tyler: "this is ridiculous, it's got to go, this just seems like the other game. Can we just start fresh? I hated all of this." The rollback to 2026-10-22 did not remove them; the campaign layer predates the Console run.
+
 ## 2026-10-27
 0. **Follow canon above all** ("the biggest thing is to follow canon"). Every place, NPC, quest, item, creature and name comes from `docs/review/full-game-design/`. When canon has a gap, ask Tyler.
 1. **Players need a guide, like other games have.** Playing the build, Tyler "couldn't figure out anything; it was so messy and unorganized." The rebuild needs real onboarding and guidance:

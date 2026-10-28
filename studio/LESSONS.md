@@ -60,3 +60,7 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - Read the decision log before proposing work, not only the status page. (2026-10-19, open-questions memo)
 - Before working in a shared master folder, list files changed since the last seal; another session may be mid-change under the same checkpoint number. (2026-10-19, pilot hip/torso)
 - Ship engine changes from the cloud as anchor-checked patch scripts with dry runs, not edited copies of PC-owned files that sync would overwrite. (2026-10-19, pilot perf patch 1)
+- 2026-10-27: For style or look choices, show Tyler pictures first, then ask. Word-only options stall. Give every rule or option a one-line concrete example.
+- 2026-10-27: Code can't fix bad weights or a missing animation clip. The pilot spent 32 checkpoints solving gathering arms in code. Make a real clip on a well-weighted rig; use IK only to correct near contact.
+- 2026-10-27: Research means opening and reading the real page. Search summaries alone led to shallow research that Tyler noticed.
+- 2026-10-28: Very long sessions get slow and sloppy. Hand off at a natural break with a tight start page instead of pushing on.

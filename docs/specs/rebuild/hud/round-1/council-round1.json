@@ -1,0 +1,478 @@
+[
+ {
+  "member": "Tech and performance",
+  "verdict": "fix-first",
+  "rating_10": 6,
+  "good": [
+   "Honest scope: all three are labelled as static HTML look mockups, not a Godot build. Nothing in the files or notes claims the skins work in the game, so no 'claimed but not run' fail.",
+   "The 'Hold E' fix really happened. fix_hold.py ran at 23:31:37, the HTML files changed at 23:31:38 and the PNGs were re-rendered afterwards (23:31:53 to 23:32:13). A grep finds no 'hold' gather wording left. The pictures show 'Chop E' (1 and 3) and 'Chop (press once)' (2), which matches the 2026-10-27 option-A decision.",
+   "All three keep Layout A from the existing capture: 12+12 bars, stance/command row, chat bottom-left, minimap and quest tracker top-right, bags and micro menu bottom-right, XP strip. That matches the 'new skin, same layout' decision (OQ46) and should let the existing hud_root/widget code and ch40 bindings stay as they are.",
+   "No heavy effects that would cost GPU in Godot: no SVG turbulence or displacement filters and no backdrop blur. The effects used are drop-shadows, gradients, clip-paths and text-shadows, which StyleBoxFlat shadows, Label outline and shadow, or baked textures can cover. Retiring the animated void_glass_ui and void_gauge shaders would likely cost less per frame than today's HUD (likely, not measured).",
+   "Each mockup has a JavaScript block, and all three parse without errors (I checked with node). That is the only automated check I could run; I could not open the browser console on local files.",
+   "Non-colour status cues are present: grade letters with marks (2 and 3), Hostile and Neutral tags with words, and dodge charges by count. That matches the ch38 accessibility rule.",
+   "Mockup 1 (Velani Rootwork): strongest world identity, with roots, sap-front bar edges and bark discs. In Godot it is also the costliest: 172 vector paths, roots that wrap across panel edges, and forked 'sap front' fill ends that need a custom TextureProgressBar or a shader.",
+   "Mockup 2 (Teral Concord): the most Godot-friendly. Its rectangular plates and corner brackets are already SVG corner pieces (data-URI), which is a natural fit for 9-slice StyleBoxTexture, and it is close to the existing ornate_box.gd plus theme_tokens approach. It has a night-paper variant (N), which suits canon's long dusk and night. Strongest for my seat.",
+   "Mockup 3 (Seamsong): middle cost. Round bronze portrait rings and rivets suit the round_rim StyleBox path that already exists. Its heavy text-shadow stacks (41 of them) need to be turned into one outline plus one shadow per Label."
+  ],
+  "problems": [
+   {
+    "severity": "major",
+    "issue": "The fonts are not bundled, loaded the same way, or logged in the licence file. Mockups 1 and 3 may not show on Tyler's PC what their PNGs show.",
+    "evidence": "All three use 'Marcellus SC'/'Marcellus' and 'Atkinson Hyperlegible'. Only mockup-2 loads them, from fonts.googleapis.com. mockup-1 and mockup-3 have no @font-face, no @import and no link. A registry check found neither font installed on this PC. Yet the PNG headings for 1 and 3 render in a flared Marcellus-like face, so opening the HTML directly would likely fall back to Georgia and Segoe UI and look different from the picture Tyler judges. studio/ASSET-LICENCES.md has no Marcellus or Atkinson entry. The game today only ships assets/ui/fonts/KenneyFutureNarrow.ttf.",
+    "fix": "Put local OFL copies of Marcellus, Marcellus SC and Atkinson Hyperlegible (regular, bold, italic) next to the mockups and load them with @font-face in all three, with no Google fetch. Re-render the PNGs and log both families (OFL 1.1, source, date) in studio/ASSET-LICENCES.md before any font reaches game/assets/ui/fonts."
+   },
+   {
+    "severity": "major",
+    "issue": "Tyler gets no Godot build cost or risk per skin, so he may pick or mix the most expensive look without knowing.",
+    "evidence": "The builder notes give panel scores only (23/22/21). The current HUD draws its frames in code (scripts/hud/void_box.gd and ornate_box.gd are StyleBox _draw from theme_tokens.json), and theme tokens only carry colours. None of the three skins can be done with tokens alone. 1 needs root overlays that cross edges plus custom bar-fill ends. 2 needs 9-slice brackets and a paper texture. 3 needs bronze ring textures and outline-converted text.",
+    "fix": "Add one line per skin for Tyler with a rough Godot route and cost: 2 = 9-slice StyleBoxTexture plus tokens (cheapest); 3 = round_rim StyleBox plus baked ring textures (medium); 1 = corner overlays, a custom progress fill and possibly a shader (highest). Mark them as estimates."
+   },
+   {
+    "severity": "major",
+    "issue": "Canon's scaling and resize rules are not shown for any skin and are untested: text at 100 to 200 percent, F8 drag and resize, and resolution changes.",
+    "evidence": "ch38 line 67 requires 'Text scales from 100 to 200 percent' and line 11 requires widget resize and anchor. The game stretches with canvas_items and expand from a 1920x1080 base (project.godot lines 58-61). The mockups are fixed 1920x1080 with a CSS transform scale(s). There is no text-scale or resize demo. Organic roots in 1 and the 1px sap and hairline rules in 1 and 3 are the parts most likely to break under 9-slice stretching or to blur at non-integer scale.",
+    "fix": "Do not build yet. When Tyler picks, prove one widget (the quest tracker, since it has the long vertical spine) at 1080p and 1440p, at text 100 and 200 percent and at two F8 sizes, in Godot, before reskinning the rest. Until then, call this untested in the step notes."
+   },
+   {
+    "severity": "minor",
+    "issue": "HUD readability was judged against a concept painting, not a live Godot frame.",
+    "evidence": "All three mockups use url(\"forest-visual-target-v02.png\") as the background. The only in-game capture (existing-hud-capture.png) is the old garage interior. Contrast against the real lit forest at dusk and night is untested. That matters most for mockup 2's light parchment panels against bright sun shafts.",
+    "fix": "Say in the notes that readability is only proven on the reference painting. Check the picked skin over a real game capture (day and dusk) before approval."
+   },
+   {
+    "severity": "minor",
+    "issue": "Icons are SVG and need an import rule so they stay sharp at 1440p, 4K and 200% text.",
+    "evidence": "All icons and glyphs are inline SVG on 16, 24, 48 and 64 grids. Godot rasterises SVG once at import scale, and the stretch mode scales the canvas afterwards.",
+    "fix": "When building, import UI SVGs at 2x scale (or as a 2x atlas) with mipmaps off and filtering on. Record the setting as the UI baseline, as section 17 does for 3D."
+   },
+   {
+    "severity": "minor",
+    "issue": "Mockup 2 invents grade names that are not in canon.",
+    "evidence": "The mockup-2 script holds the table ['D','Worn'], ['C','Common'], ['B','Fine'], ['A','Rare'], ['S','Mythic'], ['L','Legendary']. Canon (01-Game-Rules) uses only the letters D/C/B/A/S and Legendary.",
+    "fix": "Show letters only, or put the word names to Tyler as a question. Do not carry them into data files."
+   },
+   {
+    "severity": "minor",
+    "issue": "Saving layouts and settings across a skin swap is untested.",
+    "evidence": "The game holds data/hud/layouts and theme_tokens*.json, and ch38 says settings persist apart from the character. Nothing shows that changing the skin keeps a player's saved F8 layout.",
+    "fix": "In the build step, add a headless test: load a saved custom layout, switch the theme, check positions and sizes are unchanged and that no character save is touched. Use isolated save paths."
+   }
+  ],
+  "questions_for_tyler": [
+   "If you mix skins, which part matters most to you: the living root shapes of Velani Rootwork (the slowest to build in Godot) or the cleaner plates of Teral Concord (the fastest)? Tap one so we know where the build time goes.",
+   "Teral Concord uses light parchment panels. Do you want them in daylight, or always the darker 'night paper' version so the HUD reads well against bright sun shafts?",
+   "Fonts: are you happy with Marcellus for headings and Atkinson Hyperlegible for body text? Both are free OFL fonts. We would bundle them and log the licences.",
+   "Grade labels: letters only (D, C, B, A, S, Legendary), or should each letter also get a word (Mockup 2 suggests Worn, Common, Fine, Rare, Mythic)?",
+   "Before we reskin everything, may we build one widget (the quest tracker) in the game and test it at 1080p and 1440p and at 200% text, for you to check first?"
+  ]
+ },
+ {
+  "member": "Art director",
+  "verdict": "fix-first",
+  "rating_10": 6,
+  "good": [
+   "I opened all three HTML files and all four PNGs, and cropped the unit frames, bars, gather cards and side panels at full size. The backdrop in all three is the approved forest-visual-target-v02.png, so each theme is judged against the canon target, not a random image.",
+   "Layout A holds in all three when set against existing-hud-capture.png. Player frame top left, minimap top right, quest tracker on the right, chat bottom left, the 4 stance and 6 pet slots above the 12+12 bars, bag bar and micro menu bottom right, XP strip along the bottom. Only the skin changed, which matches the 2026-10-27 UI decision (OQ46).",
+   "All three drop the void-glass night-sky purple and the starfield panels Tyler called too sci-fi, generic and cheap. Each set is clearly a step up from the existing HUD capture.",
+   "1 Velani Rootwork, judged alone (art 6.5/10). It sits best in the alien woodland. It has the lightest visual weight, cream bone-and-vine filigree that echoes the hanging growth in v02, and the best icons (warm, painted-looking emblems with clear silhouettes: hatchet, lens, fire, bowl). Its weight is closest to the Aion 2 bar, where the HUD is thin and the world leads.",
+   "2 Teral Concord, judged alone (art 6/10). It has the boldest designed shapes and the most believable materials: brass, rivets, leather and parchment. That is the strongest read of TARGET's 75% 'bold shapes and believable materials', and it is tied to canon, since Teral are the fittings and crafting people (Teral Assembly Kit, ch33). Its hotbar and the gather card's three-number layout (3 yield, ~10 s, 15 XP) are the cleanest shapes in the set.",
+   "3 Seamsong, judged alone (art 4.5/10). The item card (Grade C, T1, compare line, 'Grades: D C B A S Legendary') is a well-proportioned, readable panel worth keeping for any theme.",
+   "Type is a good choice in all three: Marcellus or Marcellus SC for names and headings, Atkinson Hyperlegible for body text. It is readable at small sizes and has a woodland, old-world tone without going storybook.",
+   "The 'Hold E' wording is gone. I checked the files and found no leftover 'hold'. All three cards show option A: Chop and Examine, E pressed once, 3 swings."
+  ],
+  "problems": [
+   {
+    "severity": "major",
+    "issue": "All three are judged only over a painted concept, not over a frame the game actually renders, and only in daylight. Contrast and visual weight are untested where they matter: an in-engine forest frame, the long dusk and night that canon makes a world fact, and the homestead interior.",
+    "evidence": "The backdrop in every mockup is url(\"forest-visual-target-v02.png\"), a dense, bright, high-detail painting. The real build looks like existing-hud-capture.png: flatter, with large plain areas. The 2026-10-27 world facts call for a 'deep shaded floor, long dusk and night'. Mockup 1's translucent green panels and mockup 3's floating text are the most likely to fail on a dark or plain frame.",
+    "fix": "Render each mockup (or at least the finalist) over three more frames: an in-engine forest frame, the same at dusk or night, and an interior. Judge them with the same camera and light, as TARGET's review routine asks."
+   },
+   {
+    "severity": "major",
+    "issue": "The gather selection ring, the centrepiece of the option A gathering card, sits on bushes and flowers in all three mockups, never on a tree. The Thaelun card describes a 'pale segmented trunk' that is nowhere in the frame. The mockups therefore show selecting a shrub as a timber node, which misleads the scale and readability read.",
+    "evidence": "mockup-1.png: an ellipse at about (1450-1600, 600) floats over fern fronds, with a separate 'Thaelun / timber stand' nameplate above it. mockup-2.png: the ring circles a fern patch at about (480-760, 560), with a dashed leader line up to the card. mockup-3.png: the ring circles purple flower spikes at about (400-550, 635). Scale against the 1.8 m reference cannot be checked: no character or tree trunk is in frame.",
+    "fix": "Place a labelled stand-in pale segmented trunk (or move the ring onto an existing trunk in v02) and set the ring on its base. Add a 1.8 m grey mannequin silhouette at the player's usual third-person position so ring size, card placement and HUD weight can be read against the player."
+   },
+   {
+    "severity": "major",
+    "issue": "No player character is in frame, so the tie-breaker 'readable play wins' is untested. The central card overlays sit where the player and a creature's wind-up would be.",
+    "evidence": "The mockup-2 Thaelun card spans about x 690-1005 and y 295-525, right at the screen centre above the path. The mockup-3 card spans about x 600-915 and y 455-690, centre-left. In the current build the player stands at screen centre, about y 500-700 (existing-hud-capture.png).",
+    "fix": "Add the 1.8 m silhouette and a Ruvashi tell position to the mockup. Anchor the gather card beside the target, offset away from the player, and show that the player and the threat are never covered."
+   },
+   {
+    "severity": "major",
+    "issue": "The portraits invent character and creature looks before the step 3 golden references are approved. They are also crude flat clip art, so the 25% anime appeal is missing exactly where a HUD carries it. The three themes do not agree on what a Ruvashi looks like.",
+    "evidence": "The player portraits are a different flat chibi face in each file (Wayfarer, Aren, Wren). The Ruvashi is a squirrel in mockup 1, a squirrel on an orange cog in mockup 2, and a cat-like silhouette in mockup 3. tyler-feedback.md: Tyler approves the NPC and character look in step 3, and a neutral grey mannequin is used when nothing fits.",
+    "fix": "Use a neutral grey mannequin bust and a neutral creature silhouette in every portrait until step 3 approves the looks. Judge the frame and ring art only, and say in the notes that portrait art is out of scope."
+   },
+   {
+    "severity": "major",
+    "issue": "Mockup 1 and mockup 3 keep the cyan-teal glow accents of the void-glass look Tyler rejected as sci-fi. Mockup 3 is the worst: a glowing cyan strip under every slot, bar and divider.",
+    "evidence": "mockup-3-bars crop: a cyan underglow strip under each of slots 1-6 and cyan dividers on the gather and item cards. Mockup 1: a teal XP bar, teal Chop button outline, teal slot-6 highlight and teal minimap water. ch38 'void-glass' was overridden on 2026-10-27 as 'too sci-fi / space'.",
+    "fix": "Swap the cyan accent for a world-sourced accent: Aerul crystal, bioluminescent leaf green, or the violet bloom from v02. Keep cyan only where it has a meaning (water, mana) and the meaning is explained. Ask Tyler directly whether any teal survives."
+   },
+   {
+    "severity": "major",
+    "issue": "Mockup 3 (Seamsong) is unfinished and the most generic of the set. Shown next to the other two, it wastes Tyler's pick time.",
+    "evidence": "mockup-3-bars crop: the four stance slots are empty rings with no icons, and the 'No helper yet' text floats with no plate. In mockup-3-topleft, the 'Warning bark / Can interrupt / Nest guard / Step outside its nest radius' block is bare text over the tree bark with no backing plate. The dark leather, bronze rivets and cyan strips read as a stock MMO kit, not an alien woodland.",
+    "fix": "Either finish it (stance icons, plates behind every text block) or present it to Tyler only as a source of parts: the item card and the round unit frames. Say plainly that it scored lowest."
+   },
+   {
+    "severity": "minor",
+    "issue": "Mockup 2 reads partly steampunk or industrial, and its bright parchment cards are the loudest shapes on screen.",
+    "evidence": "Cog-tooth rings on the player portrait and the orange Ruvashi target ring. Cream parchment quest cards (about 250 x 330 px), a discovery toast and the Aerul pickup card. Each is brighter than anything in the forest and pulls the eye from the world.",
+    "fix": "Swap the cog teeth for carved wood or seed-pod ring motifs, keeping the brass and rivets. Tone the parchment down about 20-30% in value, or use it only for the active quest card."
+   },
+   {
+    "severity": "minor",
+    "issue": "Mockup 1 shows the gather target twice: a floating nameplate and the full card, which adds clutter. Its filigree lines are about 1-2 px and may shimmer or vanish at 1080p in Godot or at the 200% text scale ch38 requires. That is untested.",
+    "evidence": "m1-card crop: 'Thaelun / timber stand' nameplate plus the 'THAELUN' card. The thin cream vine curls sit at the corners of every panel.",
+    "fix": "Drop the nameplate while the card is open. Check the filigree at 100% and 200% UI scale and at 1280x720 before choosing it."
+   },
+   {
+    "severity": "minor",
+    "issue": "The captures contain mockup-only text that is not part of the theme.",
+    "evidence": "mockup-2.png has a top banner: 'MOCKUP \u00b7 Teral Concord \u00b7 keys: O opening fittings \u00b7 N night paper \u00b7 H hints switch \u00b7 ? kit notes'.",
+    "fix": "Hide the debug banner in the capture Tyler sees, or move the notes into the caption."
+   },
+   {
+    "severity": "minor",
+    "issue": "The web fonts (Marcellus, Marcellus SC, Atkinson Hyperlegible) load from Google Fonts and are not yet in studio/ASSET-LICENCES.md. The static SVG gradients, filigree and glows have not been tested as Godot StyleBox, NinePatch or theme resources.",
+    "evidence": "All three files link fonts.googleapis.com. A search of ASSET-LICENCES.md finds no Marcellus or Atkinson entry. These are HTML-only mockups, so the Godot result is untested.",
+    "fix": "Log the fonts (both are OFL) before any Godot use. Once Tyler picks, build one frame plus one bar in Godot and compare it side by side with the mockup."
+   }
+  ],
+  "questions_for_tyler": [
+   "Which base do you want: 1 Velani Rootwork (organic vine and bone, lightest, closest to the forest), 2 Teral Concord (brass, leather and parchment, boldest material), or a mix of 1's shapes and icons with 2's solid hotbar and gather card?",
+   "Should any teal or cyan glow stay (for example only on water or mana), or should every accent come from the world: Aerul crystal, leaf green, violet bloom?",
+   "Do you like the bright parchment quest and loot cards in theme 2, or should they be darker so the forest stays the brightest thing on screen?",
+   "Until you approve characters and creatures in step 3, is a grey mannequin bust in the portrait frames OK, so you judge only the frame art?",
+   "Before you lock the pick, do you want to see the finalist over an in-game frame at dusk and in the homestead interior, not only over the painted forest target?"
+  ]
+ },
+ {
+  "member": "Player and readability seat",
+  "verdict": "fix-first",
+  "rating_10": 6.5,
+  "good": [
+   "All three keep Layout A positions from the existing capture (12+12 bars, stance bar, 6-slot pet bar, micro menu, chat, minimap, tracker). A player coming from the old HUD finds everything in the same place, so OQ46 (same layout, new skin) holds.",
+   "Option A gathering shows up in every mockup. There is a selection ring on the ground, an info card with the native name, needs, yield, time, XP, and Chop [E] / Examine buttons. No 'Hold E' text is left (I grepped all three files for 'hold'). Mockup 2 says it plainest: 'Chop (press once)', '3 swings, one timber each. Moving cancels.' Mockup 3 adds 'Needs Woodcutting 1 (you: 1)' and the tool row, which is the clearest 'can I do this' line of the three.",
+   "Threat is never shown by colour alone. Every target frame prints a word ('Hostile' in 1 and 2, 'Neutral \u00b7 guarding its nest' in 3), and the rings change shape (thorns in 1, gear teeth in 2), which meets ch11/ch38. Mockup 3's 'Step outside its nest radius and it settles.' and Mockup 1's chat '[Hint] Step outside its nest radius to avoid a fight.' tell a new player how to avoid the fight. That matches the canon CR001 counterplay.",
+   "Rarity follows canon grades D/C/B/A/S/Legendary with a printed letter on top of colour: Mockup 1's ladder is shape, then pips, then letter, then colour; Mockup 2 has maker's marks plus a letter; Mockup 3 has a big 'C' plate plus 'Grade C'. All three meet the ch11 'no rarity only by colour' rule.",
+   "Mockup 2 (Teral Concord) is the only one with a working global hints switch. In the code, H toggles body.nohints and hides the .hint elements: the tracker's hint slip and the gather card's hint line. It also prints a plain how-to hint in the quest tracker: 'Click a Thaelun, then Chop (or press E once)...'. That answers Tyler's repeated 'there needs to be a guide from the start' within ch11's one-switch rule.",
+   "Mockup 2 labels the stance and companion bars ('Stance \u00b7 Guard', 'Mossfoot \u00b7 Gather (active)') and the quest header ('Quests  L \u00b7 log'). Its cast bar uses plain words: 'Can be interrupted', 'PREPARING \u00b7 1.4 s'. A new player can read all of that without a tooltip.",
+   "Mockup 3 (Seamsong) has the best 'where to go next' pattern for progress. A centre banner reads 'Level 2 \u00b7 1 talent point to spend \u00b7 Talents & Spellbook N', the N micro-menu button carries a '1' badge, and a pinned label says 'Talents & Spellbook N \u00b7 1 point'. It also uses the correct canon Warrior resource name, 'Resolve', and has a Skills strip (Woodcutting/Firemaking/Cooking levels) in the tracker.",
+   "Mockup 1's quest tracker sorts quests by canon journal type (Main / Personal / Discovery) and puts the witness words ('seen', 'rumour') next to their glyphs, per ch11's witness ledger. It also states honestly that it is a mockup only, contrast was worked out by hand, and font licences are not logged.",
+   "Every tooltip-style card in all three is set on a solid plate with a strong edge, and the bar numbers have ink outlines. Inside the panels, text holds up on the busy forest background."
+  ],
+  "problems": [
+   {
+    "severity": "major",
+    "issue": "Text scaling from 100 to 200 percent (canon ch11 and ch38) is not shown or tested in any mockup. The layouts are built at fixed 1920x1080 pixel positions and scaled as one picture, so none of the dense panels has been checked at larger text.",
+    "evidence": "All three files use absolute positions with font sizes of 9 to 13 px. Mockup 1 has 'font-size:9px' and 'Rage 35' at 9.5px, plus 13 uses of 11px and 5 of 10px. Mockup 3 has many 10.5 to 12.5px labels. Mockup 1's script only scales the whole 1920 stage down ('Math.min(1,fit.clientWidth/1920)'). No mockup has a text-scale toggle or a 200% capture.",
+    "fix": "Before Tyler picks, add a 150% and a 200% text capture of the chosen skin's busiest panels: player frame, cast bar, gather card, quest tracker, and bag/micro-menu labels. Set a minimum HUD text size of about 12 px at 1080p at 100%. Any label under that (Rage/Dodge line, bag counts, cast phase labels, 'Open bud') gets bigger or moves into a tooltip."
+   },
+   {
+    "severity": "major",
+    "issue": "Some important combat text sits straight on the bright forest with no plate. Mockup 1 says text always sits on a plate or a scrim of at least 78%, and its own capture breaks that rule.",
+    "evidence": "Mockup 1: 'Nest warning \u00b7 PREPARING' and 'Open bud: interruptible' sit on a sunlit leaf with no plate (crop of the top right of mockup-1.png). Mockup 3: 'Can interrupt / commits / recovery', 'Nest guard' and 'Step outside its nest radius and it settles.' are bare text over bright green leaves under the target frame. Mockup 2 puts its cast bar on a plate and stays readable.",
+    "fix": "Give the cast bar and its phase labels the same solid plate as the target frame in every skin. This is the threat wind-up the TARGET.md tie-breaker says must always be readable."
+   },
+   {
+    "severity": "major",
+    "issue": "Mockups 1 and 2 use the wrong name for the Warrior's resource. The HUD would teach a new player a term that appears nowhere in canon.",
+    "evidence": "Mockup 1 shows 'Rage 35' and Mockup 2 shows 'Rage 20 / 100'. canon data/classes.csv CL01 Warrior has resource = 'Resolve' (max 100). A grep finds no 'Rage' anywhere in the canon chapters. Mockup 3 correctly shows '12 Resolve'.",
+    "fix": "Use 'Resolve' in every skin. More generally, take every label from canon data rather than writing new ones: 'Cleave primed' in Mockup 1 is not a canon Warrior ability. Mockup 2's 'Earthbreaker primed' is a canon level-20 ability, but it is shown on a level-3 character."
+   },
+   {
+    "severity": "major",
+    "issue": "Only Mockup 2 shows the one global hints switch and a how-to hint. Mockups 1 and 3 have no switch, and their guidance on what to do with the tree is weak. Tyler's top feedback point is 'a guide from the start'.",
+    "evidence": "Mockup 1 has a '[Hint]' chat line about the nest and a tracker hint about the mist line. Nothing tells the player how to gather beyond the card's 'Chop E', and there is no '3 swings' or 'moving cancels'. Mockup 3 has no hint element at all; grep finds no 'hint' class or toggle. Mockup 2's keydown handler toggles 'nohints'. None of the three shows the family-member guide or Field Notes from the gathering decision (DECISION-LOG 2026-10-27), and none shows a help/current-goal panel.",
+    "fix": "Whatever skin wins, carry over Mockup 2's hint slip and H/settings hints switch. Show the hints-off state in the capture as well, so Tyler can see that critical prompts (safety, interaction target) stay on per ch11. The full guide stays its own step 4, but the skin needs a styled hint slip from day one."
+   },
+   {
+    "severity": "major",
+    "issue": "Every capture shows the HUD at its busiest moment, with everything on screen at once. That is the 'messy and unorganized' feeling Tyler reported, and there is no capture of the HUD as a new player sees it in their first minute.",
+    "evidence": "Mockup 1 shows at the same time: a discovery toast, target frame, cast bar, range chip, You pip, three tracked quests, a skill bar, the gather card, a world nameplate, four chat lines, a primed callout, and two mystery buff icons. Mockup 2 adds a companion card, an empty helper slot, a loot toast, a hint slip and a MOCKUP key banner. Mockup 3 adds a level banner and a pinned item tooltip. Compare existing-hud-capture.png, which is sparse.",
+    "fix": "Add a 'first minute at the homestead' capture for the chosen skin: player frame, tracker with one goal plus a hint, the gather card when a node is clicked, and nothing else. Judge clutter against that, and keep toasts and tooltips timed or on request."
+   },
+   {
+    "severity": "minor",
+    "issue": "Several icons have no label, so a new player cannot tell what they are without hovering. Canon says no interaction may require hover alone.",
+    "evidence": "Mockup 1: two buff icons under the player frame showing only '42m' and '18m'. Mockup 2: dodge charges are only two diamond glyphs with no 'Dodge' word, while 1 and 3 print 'Dodge 1 / 2' and 'Dodge 2/2'. Mockup 3: the four stance circles are blank, with no icons or label. All three: the micro-menu shows only a key letter under each icon, and in Mockup 2 the N/Y/L/\u21e7P/\u21e7J icons are nearly identical book and scroll shapes.",
+    "fix": "Print 'Dodge' in every skin, and label the stance bar the way Mockup 2 does. Give the micro-menu distinct silhouettes plus a pinned name tooltip on focus as well as hover. Give buffs a short name or a focus tooltip."
+   },
+   {
+    "severity": "minor",
+    "issue": "The letter 'm' means two different things on the same HUD: metres for range and minutes for buffs and cooldowns.",
+    "evidence": "Mockup 3: action slot 1 shows '14 m' and the target chip shows 'Out of range \u00b7 14 m'. Mockup 1: buffs show '42m' and '18m', and the range chip shows '34 m'.",
+    "fix": "Show range as an out-of-range tint plus a glyph on the slot, not a bare '14 m'. Write durations as '42 min' or as a clock glyph."
+   },
+   {
+    "severity": "minor",
+    "issue": "Mockup 1 uses invented jargon where plain words are needed, and Mockup 2's bag counts are too small to read.",
+    "evidence": "Mockup 1 says 'Open bud: interruptible', where Mockup 2 says 'Can be interrupted' and Mockup 3 says 'Can interrupt'. Mockup 2's bag counts '9/16' and '4/8' are tiny, low-contrast text printed over the bag art (crop of the bottom right of mockup-2.png).",
+    "fix": "Put plain words first and keep the skin's flavour in the shape, not the wording. Move bag counts onto a plate under each bag, at a size you can read."
+   },
+   {
+    "severity": "minor",
+    "issue": "The mockups disagree on whether Ruvashi is Hostile or Neutral, which changes what a new player does when they meet it.",
+    "evidence": "Mockups 1 and 2 show 'Hostile'. Mockup 3 shows 'Neutral \u00b7 guarding its nest'. Canon CR001 says it raises its tail and gives a short bark before defending its nest, and the counterplay is to step outside the nest radius. That reads as neutral or territorial until you cross the line.",
+    "fix": "Pick one reaction state for nest-guarding animals and use the same word and ring in every skin. I recommend Neutral and territorial, with the ring changing to Hostile once the player crosses the radius."
+   },
+   {
+    "severity": "minor",
+    "issue": "Nothing has been tested: not in Godot, no measured contrast, no colour-blind simulation, no controller focus path, and font licences are not logged.",
+    "evidence": "Mockup 1 says contrast is 'worked out by hand' and the fonts (Marcellus SC, Atkinson Hyperlegible) are 'not yet logged'. Mockup 2 says 'Untested in engine'. Mockup 3 makes no claim about testing at all. All three load Google Fonts. Opening the HTML in the preview pane gives only a static snapshot, so the hints toggle could not be run; I read it from the code.",
+    "fix": "When Tyler picks a skin, run a colour-blind (deuteranopia/protanopia) pass on the threat rings and rarity frames, measure contrast with a tool, check the keyboard focus path, and log the font licences in studio/ASSET-LICENCES.md before anything is imported into Godot."
+   }
+  ],
+  "questions_for_tyler": [
+   "For my seat, Teral Concord (2) is the strongest: working hints switch, a how-to hint, labelled stance and companion bars, plain-language cast bar. Seamsong (3) is a close second: level-up 'talent point to spend' prompt, correct 'Resolve', the 'you: 1' needs line. Velani Rootwork (1) is the hardest to read: smallest text, the 'Open bud' wording, unlabelled buffs. Do you want a mix: Teral's guidance pieces plus Seamsong's level-up prompt and darker, quieter panels, inside whichever look you like best?",
+   "Teral Concord's cream 'paper' quest slips and loot toast are the easiest to read, but also the loudest thing on screen. Do you like light paper panels in the forest, or would you rather have dark panels like Seamsong?",
+   "Where should 'how do I do this' hints live: a slip in the quest tracker (Teral), a [Hint] line in chat (Velani), or both? Is H a good key for the one hints switch?",
+   "Should Ruvashi near its nest show as Neutral (warns first, Seamsong) or Hostile (Velani and Teral)?",
+   "Before you choose, do you want to see each skin at 150 to 200 percent text size, and in a quiet 'first minute at the homestead' state with only the essentials showing?"
+  ]
+ },
+ {
+  "member": "Tyler's Eye",
+  "verdict": "fix-first",
+  "rating_10": 5.5,
+  "good": [
+   "All three really do drop the void-glass. Next to existing-hud-capture.png (purple and navy glass panels, starfield texture, glowing spell icons) every mockup reads as worked wood, cord and bark. That answers his 'too sci-fi / space' complaint head on.",
+   "Layout A is kept in all three: the top-left player frame, top target frame, round minimap with T/M/+/- buttons, right quest tracker, bottom-left chat with General/Combat/Party tabs, 12+12 bars, stance and helper bars, bags, micro menu and XP bar all sit where the capture puts them. This matches the 2026-10-27 'new skin, same layout' decision and OQ46.",
+   "The gathering card follows Tyler's option A in all three: name, needs, yield, time, XP, then Chop [E] and Examine. 'Hold E' is gone from the HTML (grep finds none), and the PNGs were retaken after fix_hold.py ran (23:31-23:32), so they show the corrected wording.",
+   "Every mockup uses canon names: Thaelun, Ruvashi with the raised-tail bark and the 'step outside its nest radius' answer, Veyrite hatchet, A Fire of Your Own, and loot grades from D to Legendary. Mockup 2 adds Mossfoot as the gatherer companion and an Aerul pickup. Mockup 3 adds First Hearth Country.",
+   "Mockup 3 (Seamsong) is the most faithful to canon. Its quest text matches MQ01 almost word for word ('Follow a usable path to a first camp', water and shelter checks, Main, levels 1-5). It correctly uses Resolve as the Warrior resource, with '12 Resolve' matching what Measured Blow grants. It shows Ruvashi as Neutral, which fits canon: Ruvashi only defends its nest. Its look comes from the story (the Concord seam stays muted until the archive reveal), which is what 'match the game's canon, not just the forest' asks for.",
+   "Mockup 2 (Teral Concord) is the clearest move away from generic glass. Its quest cards are parchment, the hint card says in plain words how to chop, it has a Mossfoot companion frame and a loot slip, and its quest text is the easiest to read. It does the most for his 'there needs to be a guide' complaint.",
+   "All three are honestly labelled as mockups, untested in Godot, with stand-in numbers and hand-calculated contrast. Nothing claims to work in the engine."
+  ],
+  "problems": [
+   {
+    "severity": "major",
+    "issue": "Two mockups give the Warrior a class resource that is not in canon",
+    "evidence": "Mockup 1 shows 'Rage 35' and mockup 2 shows 'Rage 20 / 100'. Canon ch04 says the Warrior's resource is Resolve ('Strength, deliberate commitment and protection. Resource: Resolve'). The word Rage appears in no canon chapter; it comes from the old HUD. Tyler's rule 0 is 'the biggest thing is to follow canon'.",
+    "fix": "Replace Rage with Resolve in mockups 1 and 2, as mockup 3 already does."
+   },
+   {
+    "severity": "major",
+    "issue": "Made-up or wrong canon content in the HUD text",
+    "evidence": "Mockup 1: 'Cleave primed' (no ability called Cleave exists in canon), a quest called 'A Letter Home' (not in canon) and 'Beyond the Garden Gate' as a region name. Mockup 2: 'Earthbreaker primed' on a level 3 player, although ch04 gives Earthbreaker at level 20; 'Garden Road' as a region (not canon); a family-letter keepsake (canon only says choose or decline a keepsake). Mockup 3: the yield reads 'Thaelun Bough' where canon says 'Thaelun timber'. Mockups 1 and 2 also label Ruvashi Hostile, while canon has it defending its nest only, which is Neutral.",
+    "fix": "Use only canon names: Measured Blow and Shield Turn for an early Warrior, First Hearth Country, MQ01 steps, Thaelun timber, Ruvashi as Neutral. Where a placeholder is needed, label it 'stand-in' on the image."
+   },
+   {
+    "severity": "major",
+    "issue": "The portraits and many icons look like flat clip-art, which is the 'generic / cheap' feeling he rejected",
+    "evidence": "The zoomed crops show the player portraits as simple chibi web-avatar faces in all three, and the Ruvashi portrait in mockup 3 as a crude brown cat drawing. Most ability and item icons are flat single-tone vector pictograms. TARGET.md asks for 'bold shapes, real light, with an anime touch' and Aion 2 finish quality.",
+    "fix": "Mark the portraits and icons as stand-ins on the image, or show one painted or rendered portrait and 3-4 lit icons so Tyler judges the frame rather than the clip-art. He may reject a whole theme because of a placeholder face."
+   },
+   {
+    "severity": "major",
+    "issue": "The scene is staged over the approved concept painting with nothing in it, so readability and believability cannot be judged",
+    "evidence": "The background in all three is forest-visual-target-v02.png. There is no player character, no Ruvashi, and no pale segmented Thaelun trunk. The selection rings sit on ferns or purple flowers: the mockup 1 ring floats mid-air, mockup 2's ring is on undergrowth, mockup 3's is on flowers. The card says 'pale segmented trunk' while pointing at a bush. Tyler's complaint was that objects look wrong and give no information. Over the real pilot (flat, under-lit), contrast and weight will be very different.",
+    "fix": "Add the favourite to a real pilot screenshot with the player visible, or at least paste in a Thaelun trunk and a Ruvashi at the ring and target positions. Tell him plainly that the backdrop is the target painting, not the game."
+   },
+   {
+    "severity": "major",
+    "issue": "Every popup is open at once, which risks the 'messy and unorganized' reaction",
+    "evidence": "Mockup 3 shows at the same time: a level-up banner, a gather card, a Veyrite Longsword tooltip, the target cast bar with floating notes, a talent prompt, a skills panel and the quest tracker. Mockup 2 shows the gather card, a combo callout, a loot slip, companion frames, a hint card, a toast and a dev key strip. Tyler said he 'couldn't figure out anything; it was so messy and unorganized.'",
+    "fix": "Show each theme in a calm default state (walking, nothing selected) as the main picture, and put the all-states view second, clearly labelled 'every state at once'."
+   },
+   {
+    "severity": "major",
+    "issue": "The gathering feedback and reward feel he asked for is not mocked at all",
+    "evidence": "STEP1-REVIEW lists for gathering 'takes too long, has no feedback and no reward feel', and the decision gives 3 swings with a reward each time. Every mockup shows only the card before chopping. None shows a swing counter (1/3, 2/3), a +1 Thaelun timber pop per swing, or an XP tick. Mockup 1's card does not mention the 3 swings at all; it only says 'about 10 s'.",
+    "fix": "Add an in-progress state to each theme: a swing counter, a per-swing yield pop and a small XP fill, plus the finished state."
+   },
+   {
+    "severity": "major",
+    "issue": "The three options are too alike for 'be very creative' and 'pick and mix'",
+    "evidence": "All three load the same fonts (Marcellus or Marcellus SC with Atkinson Hyperlegible) and share dark green or umber panels with cream or straw rims and a teal accent. At full size, mockups 1 and 3 read almost the same. Mockup 2 differs mainly because of its parchment quest cards and brass.",
+    "fix": "Before Tyler picks, either push one option far apart (for example a lighter, carved-pale-wood or living-leaf scheme) or say plainly that the three are variations on one family. Show a side-by-side strip of the same widget (player frame, a slot, the minimap rim) in all three so mixing is easy."
+   },
+   {
+    "severity": "minor",
+    "issue": "Velani Rootwork, the panel's top score at 23, is the most 'forest only' option",
+    "evidence": "Its whole idea is roots, sap and leaf buds. Tyler said the HUD 'must match the game's canon, not just the forest'. Velani is also canon's name for a foraged plant, not a people or a culture. The panel's scores (23/22/21) do not reflect his stated criterion.",
+    "fix": "Do not present mockup 1 to Tyler as the recommended pick. Tell him which option ties to canon lore (3), which to canon crafting and travel (2), and which is forest decoration (1)."
+   },
+   {
+    "severity": "minor",
+    "issue": "Mockup 2's gears and cogs feel steampunk, and mockup 3's cyan seam glow edges back toward sci-fi",
+    "evidence": "Mockup 2 puts an orange toothed cog ring on the Ruvashi portrait, cog rims on the stance buttons and a toothed minimap bezel. Mockup 3 uses a cyan diamond north marker, cyan underglow on the slots and teal seams on dark panels.",
+    "fix": "In mockup 2, swap the cog teeth for a carved or knotted edge. In mockup 3, cap the cyan to the one seam line, as its own notes intend, and remove the slot underglow."
+   },
+   {
+    "severity": "minor",
+    "issue": "Some text floats over bright scenery with no panel behind it, which breaks the 'readable play wins' tie-breaker",
+    "evidence": "In mockup 3, the 'Can interrupt / commits / recovery' labels, 'Nest guard' and 'Step outside its nest radius' sit straight on bark and leaves. In mockup 1, 'Open bud: interruptible' sits on a bright leaf.",
+    "fix": "Put a backing plate or a strong shadow band behind every cast-bar and threat line."
+   },
+   {
+    "severity": "minor",
+    "issue": "The fonts are not logged as licensed outside assets",
+    "evidence": "Mockup 2's header says 'Fonts are candidates only (not licence-logged)'. All three pull Marcellus and Atkinson Hyperlegible from Google Fonts. Hard rule 6 says every outside asset is logged.",
+    "fix": "Log both fonts (OFL) in studio/ASSET-LICENCES.md before any theme is adopted."
+   }
+  ],
+  "questions_for_tyler": [
+   "Do you want the HUD theme to come from the story (Seamsong: the Concord seam that wakes up after the archive reveal), from crafting and travel (Teral Concord: a wayfarer's kit of stained Thaelun, cord and parchment), or from the forest itself (Velani Rootwork: roots and sap)?",
+   "Your decision said the direction is 'a mix, to be picked from example UIs'. Do you want to see 3-4 real game UIs you like first, or are these three mockups the examples?",
+   "Should the next round show the chosen theme over a real screenshot of our pilot with your character on screen, instead of over the concept painting?",
+   "Is the parchment-card quest tracker in mockup 2 the kind of clear, readable guide you meant, or too heavy and bright?",
+   "For the portraits: should the player and target frames show a painted anime-style face, a 3D render of the actual model, or no portrait at all?"
+  ]
+ },
+ {
+  "member": "Canon Keeper",
+  "verdict": "fix-first",
+  "rating_10": 5,
+  "good": [
+   "I opened all three HTML files, all three PNGs and the existing HUD capture. I checked the visible text and the script data against the canon chapters and the canon CSV data. All three keep Layout A where the capture has it: player frame top left, minimap and tracker on the right, chat bottom left, 12+12 bars, 4 stance slots, 6 command slots, bags and micro menu. The micro menu keys and window names match the existing v4.3 windows (ch40).",
+   "Mockup 3 (Seamsong) has by far the most accurate content. The Warrior resource is Resolve (canon classes.csv CL01 and ch04). HP is 113/124 and XP is 148/266, which are the canon level-2 numbers in class_level_book.csv. It shows the 1 talent point granted at level 2 (point_grant 1). Measured Blow shows out of range at 14 m (its reach is 3 m, ch04). Shield Turn costs 10. Iron Guard is locked until Lv 5. The stance bar is empty with 'none learned yet', as ch38 l.9 requires (bar capacity never grants abilities). It shows 'No helper yet'. The region is First Hearth Country, which is canon. The tracker shows MQ01 'Main \u00b7 levels 1\u20135' with the canon MQ01_02 text. The Veyrite Longsword tooltip uses the canon EQ_01_LONGSWORD name and canon fields: equip level, grade, upgrade tier T1 of 10, crafted source.",
+   "All three use the canon grade ladder D/C/B/A/S/Legendary (ch01 l.45). All three show the cast phases preparation / commitment / recovery (ch38 l.13). All three show the witness labels seen / inferred / rumour (ch11 l.57, ch38 'Quest journal and witness ledger'). They print a reaction word as well as a colour, which follows ch11 'Do not encode rarity or threat only by color'.",
+   "The gathering card follows Tyler's 2026-10-27 option A in all three: click to make it the work target, a card with Chop / Examine, Chop or press E once, the canon numbers 10 s / 3 yield / 15 XP (resource_node_contracts CELL_53_WOODCUTTING_1), and the enemy target is kept. No 'Hold E' wording remains.",
+   "The quest objectives 'Inspect the water marker / Inspect the dry shelter marker' in mockups 1 and 2 are canon OPEN05 text (ch44, ch55). The discovery toast about the campsite above the mist is canon S25 content (ch32 l.433).",
+   "Mockup 1's central motif, an Anima vein that branches, comes from canon: ch11 l.37 says 'Anima travels in branching veins'. Mockup 2's timber, cloth and patched-fitting materials follow ch11 l.39 (Old Crown Ford: warm timber, cloth, patched stone; Confluence mixes several peoples). Both skins have real roots in canon.",
+   "Mockups 1 and 2 honestly say they are untested in Godot and that the font licences are not logged. Mockup 1 says plainly that cyan for Anima is 'a palette choice, not a claim from canon'."
+  ],
+  "problems": [
+   {
+    "severity": "major",
+    "issue": "The Warrior's class resource is called 'Rage' in mockups 1 and 2. Canon calls it Resolve.",
+    "evidence": "mockup-1.html player frame: 'Rage 35'. mockup-2.html: 'Rage 20 / 100'. Canon: ch04 '## Warrior \u2026 Resource: Resolve.' and data/classes.csv CL01,Warrior,Resolve. ch40 also says to 'Bind actual class resource'. Only mockup 3 shows '12 Resolve'.",
+    "fix": "Change the label to Resolve (max 100) in mockups 1 and 2."
+   },
+   {
+    "severity": "major",
+    "issue": "Mockups 1 and 2 invent Warrior abilities, Warrior stances and a 'primed' combo state, and they show abilities far above the player's level.",
+    "evidence": "M1: the callout 'Cleave primed \u00b7 6 s', the bar icons i-cleave, i-warcry, i-bash, i-sprint, and four stances with 'Guard stance (active)' at level 2. M2: the callout 'Earthbreaker primed \u00b7 8 s' at level 3; the main bar list in its script is cleave, rush, snare, earth, shelter, wind, rally, throw, bandage; the stances are Steady/Guard/Press/Anchor. Canon ch04: the Warrior has no Cleave, no stances, and Earthbreaker is a Level 20 signature. opening_warrior_action_contracts.csv: at level 1\u20133 there is Measured Blow, plus Shield Turn only after spending a point. ch38 l.9: the stance and command bars are 'interface capacities, not \u2026 automatic grants'.",
+    "fix": "Use mockup 3's bar contents in all three: Measured Blow, Shield Turn (cost 10), Iron Guard locked at Lv 5, food and water items, lantern, empty stance rings. Remove the 'primed' callout, or ask Tyler whether a combo callout exists at all (canon gap)."
+   },
+   {
+    "severity": "major",
+    "issue": "Mockup 2 renames the companion commands and puts Mossfoot in the party far too early, against canon timing.",
+    "evidence": "M2 commands: Follow, Stay, Gather, Guard, Assist, Recall. Canon ch38 l.233: 'Activate, Dismiss, Follow, Hold, Focus, Assist, Interact, Retreat, Role priority.' Mossfoot is the active 'Gatherer' at level 3 on the opening trail. Canon companions.csv COMP01 comes from 'a separate care chain [that] follows the garden boundary story', which is S11/S12, in town, levels 10\u201324 (ch32 l.295-309).",
+    "fix": "Use the canon command names. Show the two companion cards empty during MQ01, as mockup 3 does."
+   },
+   {
+    "severity": "major",
+    "issue": "Quests are invented or renamed while the mockup says they come from canon.",
+    "evidence": "M1 tracker: 'A Letter Home \u00b7 Personal \u00b7 promised at breakfast' and 'Above the Mist \u00b7 Discovery'. Its notes say 'The quest lines come from canon MQ01 (\u2026 the letter home, the campsite above the mist)'. Canon: the letter is only a parent's line and a keepsake option (ch32 l.64, OPEN03). It is not a quest. The side quest is 'S25 The Camp Above the Mist'. M2 adds an optional quest 'Thaelun timber \u00b7 Gather Thaelun 0/3' that does not exist. It also adds 'before evening' to OPEN05. M3 splits MQ01_02 and invents the step 'Reach the first camp'.",
+    "fix": "Use 'The Camp Above the Mist' (S25), remove 'A Letter Home' and the Thaelun timber quest, and copy the objective text exactly from OPEN05 / MQ01_02. Correct mockup 1's note."
+   },
+   {
+    "severity": "major",
+    "issue": "The canon starter axe is renamed and given invented stats.",
+    "evidence": "M1: 'Starter hatchet equipped', and a tooltip for a 'Thaelun Hatchet', Grade C, 'Chop speed +5%', 'packed by your family'. M2: 'Veyrite Hatchet (loan)'. M3: 'Veyrite loan hatchet'. Canon items.csv TOOL_01_AXE is the 'Veyrite Axe', with work-speed value 0 at band 1. It is granted owned in OPEN_LOADOUT_CL01. Tyler decided on 2026-10-27 that 'The gathering axe is two-handed', and 'hatchet' suggests a one-handed tool.",
+    "fix": "Call it 'Veyrite Axe' everywhere. In M1 use a canon item for the grade-C tooltip example, such as the Veyrite Longsword from M3."
+   },
+   {
+    "severity": "major",
+    "issue": "Mockup 1 shows a food buff that breaks a canon rule, and all three show an undecided system: rested XP.",
+    "evidence": "M1 auras: 'Hearth breakfast: buff, 42 min' and 'Well rested: buff, 18 min'. Canon ch01 l.41: one meal and one drink 'lasting thirty minutes of active play'. ch32 l.66: breakfast is not a mechanic. Rested XP appears on all three XP bars ('rested ahead', 'rested +52', 'rested +40') and as M3's 'Rested' tag. Canon only lists it as a coverage topic (mechanics_coverage.csv PR05: 'detailed source options are not all independently adopted'). No rule was adopted.",
+    "fix": "Remove the breakfast buff. Hide rested XP until Tyler decides (see the questions below)."
+   },
+   {
+    "severity": "minor",
+    "issue": "Invented names for the place and the creature's moves.",
+    "evidence": "M2 zone 'Garden Road' does not appear in canon; the canon site is SITE_OPEN_TRAIL in First Hearth Country. M1 'Beyond the Garden Gate' is an invented subzone. The cast names 'Nest warning', 'Nest Bark' and 'Warning bark' are invented. The canon CR001 moves are Testing Strike, Territorial Sweep and Committed Territorial Sweep (creature_attacks.csv). The 'Nest guard' aura is not in status_effects.csv.",
+    "fix": "Use 'First Hearth Country' (M3 already does) and the canon move names. Label the nest aura as a proposal or drop it."
+   },
+   {
+    "severity": "minor",
+    "issue": "Placeholder numbers differ from canon values that already exist. This is avoidable because the canon numbers are in the data files.",
+    "evidence": "M1: 184/220 HP at Lv 2 (canon 124), 104/260 XP (canon 266), Woodcutting 0/80 (canon 104, skill_level_book SK08), Ruvashi 52/52. M2: 182/220 at Lv 3 (canon 148), 140/400 (canon 321), Woodcutting 30/100. M2 and M3: Ruvashi 88/88. Canon OPEN_ENCOUNTER_SCAVENGERS L3 = 89. M3 longsword 'Attack rating +4' vs canon base_power 9. By canon pacing (OPEN_XP_MQ01_01 = 120, gathering gives skill XP only), the player is still Level 1 during MQ01_02.",
+    "fix": "Pull these numbers from class_level_book, skill_level_book and opening_build_encounters. They cost nothing and remove the 'placeholder' excuse."
+   },
+   {
+    "severity": "minor",
+    "issue": "Mockup 2 gives a raw material a grade and an upgrade tier.",
+    "evidence": "The 'Aerul \u00d71 \u2026 gem stock' pickup shows grade B and T1. Canon ch03 l.3: 'Rarity and upgrade tier are item-instance fields' of equipment. ch33: Aerul is the first cut crystal, a Gemcutting material.",
+    "fix": "Show a material pickup as name \u00d7 count only, or use an equipment drop to demonstrate the grade plate."
+   },
+   {
+    "severity": "minor",
+    "issue": "The skin names reuse canon words for other things.",
+    "evidence": "'Velani' is the canon first foraged plant (ch33 l.7 and l.39; Foraging table ch03 l.18). Players will pick up 'Velani', so a UI skin with the same name collides with it. 'Concord' is late-game canon: Concord Archive Seal, Concord Distributor and Concord Mark are T10 items (ch03), Concord Engine is a level-80 ability (ch04), and Ash Refuge Concord is a faction (ch13). Mockup 3's note invents a tie: 'Cyan/ember pairing is not shown before the archive reveal'. 'Seamsong' and 'Concord Seam' are not in canon.",
+    "fix": "Keep skin names internal (not in chat or player-facing text), or rename them. Ask Tyler before tying the skin to the Concord or reveal lore."
+   },
+   {
+    "severity": "minor",
+    "issue": "The Ruvashi portraits are plain Earth animals, and the encounter is out of canon order.",
+    "evidence": "Zoomed crops show a squirrel (M1 and M2) and a cat (M3). Canon creatures.csv CR001 art_rule: 'former draft labels are migration references, not instructions to copy an Earth animal.' The first hostile Ruvashi fight is OPEN11 on the road in MQ02, after the clash. During MQ01_02 the species is the level-10 nest-guarder. M1 and M2 show it as a Hostile level 3 on the MQ01 trail. M3's 'Neutral \u00b7 guarding its nest' fits canon better.",
+    "fix": "Label the portraits as stand-ins or use a neutral silhouette. Use Neutral for a nest-guarding Ruvashi seen during MQ01."
+   },
+   {
+    "severity": "minor",
+    "issue": "Small canon misses in mockup 3, the strongest one.",
+    "evidence": "Its yield is 'Thaelun Bough', but the canon yield is 'Thaelun timber' (ch33 l.13). Shield Turn sits on the bar while the level-2 point is still unspent; canon says 'spend one class point to learn' (opening_warrior_action_contracts CL01_A08). The level-up toast does not name the unlock; ch11 l.50 says a level-up popup 'names the actual useful unlock'. None of the three shows Field Notes, which Tyler added on 2026-10-27.",
+    "fix": "Change the yield to Thaelun timber. Show slot 2 empty or 'Learn Shield Turn' until the point is spent. Make the toast read 'Level 2 \u00b7 Shield Turn available \u00b7 1 point'."
+   },
+   {
+    "severity": "minor",
+    "issue": "Mockup 1 has a stale status line, and its MQ01 hint is misleading.",
+    "evidence": "M1 notes say 'The ch38 and ch40 void-glass note waits on OQ46'. OQ46 and DECISION-LOG 2026-10-27 already record Tyler's decision; only the ch38 note waits for theme approval. The MQ01 hint 'dry ground sits above the mist line' points the player at the S25 optional camp. Canon ch55 l.67 says the trail-side shelter marker is the real camp route.",
+    "fix": "Fix the OQ46 wording. Keep S25 hints off the MQ01 objective."
+   },
+   {
+    "severity": "minor",
+    "issue": "Nothing here is tested in the engine.",
+    "evidence": "All three are static HTML. Nothing has been run in Godot or measured on the RTX 4060. The Google fonts (Marcellus, Marcellus SC, Atkinson Hyperlegible) are not logged in studio/ASSET-LICENCES.md. Mockup 3 does not state the font licence status.",
+    "fix": "Say 'untested' when showing them to Tyler, and log the font licences before anything is imported."
+   }
+  ],
+  "questions_for_tyler": [
+   "Do you want rested XP at all? Canon lists it as a topic but no rule was adopted (PR05). All three mockups show it on the XP bar.",
+   "Should the skin's name ever appear to players, for example in a chat line or the settings menu? If yes: 'Velani' is already the name of a foraged plant, and 'Concord' is late-game lore (Concord Archive Seal, Concord Engine, Ash Refuge Concord). Is it okay to use that word in the opening UI?",
+   "Canon gives the Warrior no stances. Should the 4-slot stance bar stay empty until some class teaches a stance (mockup 3), or do you want Warrior stances designed? That would be new canon.",
+   "Where should Field Notes (your 2026-10-27 decision) live on the HUD: a micro-menu button, a key, or inside the Map & Quest Log? Canon has no slot or key for it.",
+   "What colour is Anima? Mockup 1 uses cyan sap, mockup 3 talks about a cyan/ember pairing, and canon only says Anima flows in branching veins. Pick a colour, or leave it open.",
+   "A wild Ruvashi seen during MQ01 on the trail: should it show as Neutral (nest-guarding, species level 10) or Hostile? Canon's first hostile Ruvashi fight is the level-3 roadside group in MQ02.",
+   "Is a combo or 'primed' callout above the bars wanted? No mockup shows one canon covers: mockup 1's 'Cleave' is not a canon ability, and mockup 2's Earthbreaker is a level-20 ability."
+  ]
+ },
+ {
+  "show_tyler": false,
+  "summary": "Council verdict: FIX FIRST. All 5 seats voted fix-first, so there is no passing majority. Ratings: Canon Keeper 5, Tyler's Eye 5.5, Art 6, Tech 6, Player 6.5, mean about 5.8/10. No seat marked a blocker, but every seat found major problems. The council checked only the review texts; it did not reopen the mockups.\n\nWhat works, agreed by all seats:\n- All three mockups drop the void-glass look and keep Layout A, which matches OQ46 and the 2026-10-27 decision.\n- The gathering card follows option A, and the 'Hold E' wording is really gone (checked by grep and file timestamps).\n- Loot grades use D/C/B/A/S/Legendary, and threat and rarity are shown with words, not colour alone.\n- Nothing is claimed to work in Godot.\n\nWhy it is not ready for Tyler:\n1. Canon errors in mockups 1 and 2. 'Rage' should be Resolve (four seats flagged it). They also invent abilities and stances (Cleave, Earthbreaker at Lv 3, Guard stance), a quest that does not exist (A Letter Home), place names (Garden Road, Beyond the Garden Gate) and companion commands. The starter axe is renamed. Mockup 1 has a food buff that breaks canon.\n2. Every capture shows every popup at once. That repeats the 'messy and unorganized' feeling Tyler already rejected.\n3. The scene cannot be judged. There is no player and no tree, the gather ring sits on bushes and flowers, and the backdrop is the concept painting, not the game.\n4. The portraits are crude clip-art, which risks the 'cheap' reaction.\n5. Mockups 1 and 3 have no font loading at all, so the HTML may not look like its PNG. The fonts are also not licence-logged.\n\nStrongest by seat:\n- Canon Keeper: 3 Seamsong.\n- Tyler's Eye: 3 for canon fit, 2 for guidance.\n- Art director: 1 Velani Rootwork (6.5), then 2 (6), then 3 (4.5).\n- Player and readability: 2 Teral Concord.\n- Tech and performance: 2 (cheapest to build in Godot).\n\nOverall, 2 Teral Concord is the best base. Seamsong is the canon-content reference that all three skins should copy. The panel's ranking (Velani 23 > Teral 22 > Seamsong 21) disagrees with this council. Tyler's Eye says Velani is the most 'forest only' option, against his 'match canon, not just the forest' ask, so it should not be shown as the recommended pick. Two seats also say the three skins look too alike for 'be very creative'.\n\nEverything is untested in Godot.",
+  "ranked_fixes": [
+   "1. [MAJOR, all 5 seats] Canon pass on all three, using mockup 3's content as the base. Rename Rage to Resolve (max 100) in 1 and 2. Bar contents: Measured Blow; Shield Turn (cost 10) shown as 'Learn Shield Turn' until the point is spent; Iron Guard locked until Lv 5; food, water and lantern; empty stance rings labelled 'none learned yet'. Remove the Cleave and Earthbreaker 'primed' callouts and the invented Warrior stances.",
+   "2. [MAJOR, Canon Keeper and Tyler's Eye] Remove invented names and items. Drop the 'A Letter Home' and 'Thaelun timber' quests. Use 'The Camp Above the Mist' (S25). Copy the OPEN05 and MQ01_02 objective text exactly, with no added 'before evening' and no 'Reach the first camp'. Region is First Hearth Country, not Garden Road or Beyond the Garden Gate. Rename every hatchet to the 'Veyrite Axe' (two-handed). The yield is 'Thaelun timber', not 'Bough'. Use the canon CR001 moves (Testing Strike, Territorial Sweep, Committed Territorial Sweep). Label the 'Nest guard' aura as a proposal. Remove the breakfast buff. In M2, give the Aerul pickup no grade or tier (it is a material, not equipment) and replace the grade words Worn/Common/Fine/Rare/Mythic with letters only.",
+   "3. [MAJOR, Canon Keeper] Companions in M2: use the canon command names (Activate, Dismiss, Follow, Hold, Focus, Assist, Interact, Retreat, Role priority), and show the companion cards empty during MQ01, because Mossfoot joins at levels 10-24.",
+   "4. [MAJOR, Tyler's Eye and Player] Clutter. Make the main picture for each theme a calm default: first minute at the homestead, walking, with only the player frame, one tracker goal plus a hint, and the gather card when a node is clicked. Show the all-states view second, labelled 'every state at once'.",
+   "5. [MAJOR, Player, Tyler's Eye and Art] Put a solid backing plate behind every cast-bar phase label and threat line. In M1: 'Nest warning', 'Open bud'. In M3: 'Can interrupt / commits / recovery', 'Nest guard', 'Step outside its nest radius'. Mockup 2's plated cast bar is the model.",
+   "6. [MAJOR, Art, Tyler's Eye and Tech] Staging. Place a labelled stand-in pale segmented Thaelun trunk with the gather ring at its base. Add a 1.8 m grey mannequin at the player's usual position and a Ruvashi stand-in at the target position. Anchor the gather card beside the target, away from the player and the threat. Tell Tyler plainly that the backdrop is the concept painting, not the game.",
+   "7. [MAJOR, Art and Tyler's Eye] Portraits. Use a neutral grey mannequin bust and a neutral creature silhouette until the step 3 golden references are approved. The current squirrel and cat are Earth animals, against the CR001 art rule. Label them as stand-ins on the image.",
+   "8. [MAJOR, Tyler's Eye] Mock the gathering feedback Tyler asked for: an in-progress state with a swing counter (1/3, 2/3, 3/3), a '+1 Thaelun timber' pop each swing and an XP tick, then the finished state. M1's card also needs the '3 swings, moving cancels' line.",
+   "9. [MAJOR, Tech, plus Art and Canon] Fonts. Bundle local OFL copies of Marcellus, Marcellus SC and Atkinson Hyperlegible with @font-face in all three files. M1 and M3 have no font loading at all, so the HTML may not match the PNG. Re-render the PNGs, and log both families in studio/ASSET-LICENCES.md.",
+   "10. [MAJOR, Art and Tyler's Eye] Cyan. Remove M3's cyan underglow under every slot and keep only its one seam line. Cut back M1's teal accents. Keep cyan only where it means something (water or mana), pending Tyler's answer on the Anima colour.",
+   "11. [MAJOR, Tyler's Eye] Variety. The three share fonts, dark panels, cream rims and a teal accent. Push one option clearly apart, or tell Tyler they are variations of one family. Add a side-by-side strip of the same widgets in all three skins (player frame, one slot, minimap rim) so he can mix parts.",
+   "12. [MAJOR, Player and Tech] Add 150% and 200% text captures of the busiest panels: player frame, cast bar, gather card, tracker and bag labels. Set a minimum HUD text size of 12 px at 1080p at 100%.",
+   "13. [MAJOR, Player] Carry M2's hint slip and its one H hints switch into whichever skin wins. Also capture the hints-off state, showing that safety and interaction prompts stay on.",
+   "14. [MAJOR, Tech] Give one estimate line per skin for the Godot route and cost. 2 is cheapest: 9-slice StyleBoxTexture plus theme tokens. 3 is medium: round_rim StyleBox plus baked rings, with text-shadow stacks cut to one outline and one shadow. 1 is highest: root overlays that cross panel edges, a custom bar fill, maybe a shader.",
+   "15. [MINOR, Player and Canon] Show Ruvashi near its nest the same way in every skin. Recommend Neutral with the word 'territorial', switching to Hostile once the player crosses the radius.",
+   "16. [MINOR, Canon] Take the placeholder numbers from the canon data files. Level 1 to 2 values come from class_level_book: 124 HP and 266 XP at Lv 2. Woodcutting 104 comes from skill_level_book SK08. Ruvashi L3 is 89 HP. The longsword's base_power is 9.",
+   "17. [MINOR, Art] M2: replace the cog teeth with carved wood or knot edges and keep the brass and rivets. Tone the parchment down 20-30% or use it only on the active quest card. Hide the MOCKUP key banner in the capture Tyler sees.",
+   "18. [MINOR, Player] Labels. Print 'Dodge' in every skin. Label the stance bar. Give the micro-menu buttons distinct shapes and give buffs names. Write durations as 'min' so they are not confused with metres. Use plain words instead of 'Open bud'. Make M2's bag counts larger and put them on a plate.",
+   "19. [MINOR, Art] M1: drop the floating nameplate while the gather card is open. Check that the 1-2 px filigree survives at 720p, 1080p and 200% scale.",
+   "20. [MINOR, Canon] M1 fixes. Correct the stale OQ46 note. Remove the S25 'above the mist' hint from the MQ01 objective. Correct the note that claims the quests are from canon. M3: make the level-up toast name the unlock ('Level 2 \u00b7 Shield Turn available \u00b7 1 point').",
+   "21. [MINOR, Canon] Keep the skin names internal. 'Velani' is a canon foraged plant, and 'Concord' is late-game lore. Remove M3's invented tie to the archive reveal unless Tyler approves it.",
+   "22. [MINOR, Tech] Later build-step notes: label everything 'untested'. Prove one widget (the quest tracker) in Godot first, at 1080p and 1440p, at 100% and 200% text and at two F8 sizes. Import UI SVGs at 2x. Add a headless test that switching the skin keeps the saved F8 layout. Do a colour-blind pass and measure contrast with a tool."
+  ],
+  "questions_for_tyler": [
+   "Where should the HUD's look come from: the story (3 Seamsong), crafting and travel (2 Teral Concord), or the forest (1 Velani Rootwork)?",
+   "Do you want rested XP in the game at all? Canon has not adopted a rule for it yet.",
+   "Should the Warrior's 4-slot stance bar stay empty until a class teaches a stance?",
+   "Do you want a combo or 'primed' callout above the action bars?",
+   "What colour is Anima? And should any teal or cyan glow stay on the HUD?",
+   "Should a Ruvashi guarding its nest show as Neutral until you step inside its radius?",
+   "Where should Field Notes live: a micro-menu button, its own key, or inside the Map and Quest Log?",
+   "Light parchment quest and loot cards, or dark panels so the forest stays the brightest thing on screen?",
+   "Is a grey mannequin in the portrait frames OK until you approve the character looks in step 3?",
+   "Should the next round show the pick over a real pilot screenshot (day, dusk and interior) instead of the painting?",
+   "Is H a good key for the one hints on/off switch?",
+   "Are you happy with Marcellus for headings and Atkinson Hyperlegible for body text (both free fonts)?"
+  ]
+ }
+]

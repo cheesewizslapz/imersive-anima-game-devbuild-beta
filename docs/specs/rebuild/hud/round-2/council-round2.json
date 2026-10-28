@@ -1,0 +1,560 @@
+{
+ "reviews": [
+  {
+   "member": "Tyler's Eye",
+   "verdict": "fix-first",
+   "rating_10": 7,
+   "good": [
+    "The void-glass look is fully gone. Every page uses dark stained-wood boards with straw cord and brass, and the forest stays the brightest thing on screen. Tyler asked for dark cards, and the quest, hint and loot cards are dark. teral.css lines 7 and 155 swap the cog teeth for carved rings with knot beads. That covers both 'too sci-fi / space' and the round-1 steampunk note.",
+    "Round-1 canon fixes were made in the HUD itself. A grep of the r2 pages finds no Rage, Cleave, Earthbreaker, Mossfoot, Garden Road, hatchet, breakfast buff, 'A Letter Home', Bough or Worn/Mythic grade words. The rested and Rage hits are only in notes that say they were removed. The screen shows canon content: Resolve 0/100, Measured Blow, Shield Turn locked at Lv 2, Iron Guard locked at Lv 5, First Hearth Country, the exact MQ01_02 objective with the two OPEN05 checks, the Veyrite Axe (two-handed) and Thaelun timber. Tyler's rule 0, follow canon, is met in what he will actually see.",
+    "The calm default is now the main picture (r2-calm-painting.png and r2-calm-pilot-day.png). It shows the player frame, one quest, one hint, the bars and the minimap, with no popups. The every-state sheet is a separate page with a big 'EVERY STATE AT ONCE, FOR REVIEW \u00b7 in play only one or two of these show at a time' banner. This answers his 'messy and unorganized' reaction directly.",
+    "Gathering now has the feedback he said was missing in STEP1-REVIEW ('no feedback and no reward feel'). There is a swing counter (2/3, 3 of 3) with a partly filled third segment, plated '+1 Thaelun timber' and '+5 Woodcutting XP' pops, a filling Woodcutting bar, a pressed 'E Chopping\u2026' state, a finished inset with 'Done \u00b7 3/3', 'Chop \u00b7 regrowing' and a 'Thaelun timber \u00d73' toast. The class XP bar stays put (120/219), which is correct.",
+    "A guide from minute one is visible. A HINT slip sits under the tracker with a plain how-to and an 'H hides hints \u00b7 safety prompts stay' footer, and the every-state sheet has a hints on/off legend. This is in line with canon ch11's single hints switch.",
+    "Stand-ins are honest and neutral: a grey 1.8 m mannequin, a grey portrait bust tagged 'stand-in' and a grey Ruvashi silhouette. There are no Earth squirrels or cats, no chibi clip-art faces and no construction-worker-type stand-ins. Each is labelled on the image.",
+    "Real pilot screenshots are used, as he chose: day (cabin), night and interior. The HUD reads well on all three. At night the dark boards and straw rims still separate cleanly, and the interior page openly notes the weak edges (cloth bars against the red floor).",
+    "Ruvashi shows as 'Neutral \u00b7 territorial' with 'Warns: raised tail, short bark', the canon move 'Testing Strike' and the counter 'step outside the nest radius'. A STATE tag explains that the frame flips to Hostile when the player crosses the radius. That is the provisional default, applied consistently.",
+    "The level-up popup names the actual unlock: 'Shield Turn can now be learned \u00b7 1 class point to spend (N) \u00b7 Max health 100 \u2192 124', and the 120 + 100 = 220 vs 219 maths is shown.",
+    "Round-1 asks were answered with real pages: a widget strip for mixing (same canon content in all three skins, true size), and a 100/150/200% text sheet that measures itself. The text sheet reports honestly that Layout A breaks at 200% instead of hiding it.",
+    "Every page says 'mockup only, untested in Godot'. Nothing claims to work in the engine."
+   ],
+   "problems": [
+    {
+     "severity": "major",
+     "issue": "Each page shows a different gather card and a different XP rule. Tyler cannot approve 'the' gathering card when it changes from picture to picture, and a real canon question is hidden behind three made-up answers.",
+     "evidence": "r2-gather-painting.png card: three tiles '3 yield / 10 s 3 swings / 15 XP Woodcutting', a needs checkbox, 'Swing 2 / 3', '+5' XP per swing. r2-gather-pilot-night.png card: a different layout, 'Chopping \u00b7 swing 3 of 3 \u00b7 about 3 s each' with '1 \u00b7 done / 2 \u00b7 done / 3 \u00b7 chopping' labels, an item row 'Thaelun timber \u00d72 of 3 from this tree', and the tool line in the footer. r2-textscale.png card: a third layout, '3 swings / +1 timber each / 15 XP each' and '+1 Thaelun timber \u00b7 +15 Woodcutting XP' per swing, which is 45 XP a tree against 15 on the other pages. The builder's own night note says canon skill_activity_specs reads '15 XP per yield' while resource_node_contracts gives 15 for the node. That is a contradiction inside canon.",
+     "fix": "Pick one card layout and use it on every page, or show A and B side by side as a labelled choice for Tyler. Use one XP number everywhere. Log the 15-per-node vs 15-per-yield conflict in OPEN-QUESTIONS.md with options and costs (rule 3) instead of marking it PROVISIONAL on some pages and contradicting it on another."
+    },
+    {
+     "severity": "major",
+     "issue": "The stand-in Thaelun is a flat, bright, cartoon vector tree (a cream pole with a green paper-fan crown) pasted over a real 3D render. It looks like clip-art, which is the 'objects look wrong / cheap stand-in' reaction he has had before. Its scale also changes between pages.",
+     "evidence": "In r2-calm-pilot-day.png the flat light-green fan crown and cream pole sit unlit against the pilot's shaded 3D trees; the day view author says the same ('bright flat crown\u2026 stands out'). In the painting views the crown tops out at about y 100-190. In the night view the same trunk runs off the top of the frame, with the mannequin and ring base in the same spots. The pilot already has Thaelun assets (anima-visual-pilot/assets/adapted/thaelun_canopy.glb, thaelun_high_crown.glb; v4.3 assets/homestead/adapted/thaelun_young_01-03.glb), so a real in-engine tree could have been used.",
+     "fix": "Either render the gather state in the pilot on a real Thaelun node, or use a neutral grey, shaded cylinder stand-in in the mannequin's style instead of a flat coloured drawing. Keep the tree height the same on every page. If the pilot's Thaelun do not match canon ch33 ('pale segmented trunks, layered fan leaves'), say so plainly. Canon wins, so those pilot trees go on the fix list."
+    },
+    {
+     "severity": "major",
+     "issue": "The stand-in player breaks a Tyler decision and looks unrealistic in the staging.",
+     "evidence": "In r2-gather-pilot-night.png the mannequin holds the axe in one hand, with the arm stuck straight out sideways. Tyler decided on 2026-10-27 that 'the gathering axe is two-handed', and the card itself says 'Veyrite Axe (two-handed)'. On every page the mannequin faces the camera, front-on, which is not how a third-person player is seen. In r2-calm-pilot-day.png its feet stand on a big foreground leaf in front of the cabin door. In r2-calm-pilot-interior.png it appears to stand on the bench and table.",
+     "fix": "Pose the mannequin from behind (third-person view), grip the axe with both hands mid-swing, and put its feet on open ground in each real screenshot. Move it off the bench indoors."
+    },
+    {
+     "severity": "major",
+     "issue": "Teal now means 'ready' as well as Anima. Tyler said teal is Anima, used with meaning. A teal 'ability ready' glow on slots is the generic MMO glow and the nearest thing to the void-glass glow he rejected, and he never chose it.",
+     "evidence": "teral.css line 11: 'Teal/cyan (--anima) ONLY means Anima or \"ready now\"'. Lines 295-297: '.slot.ready' adds a teal inset and a teal outer ring. r2-widget-strip.png Round 2 caption: 'Ready is the one place a slot uses teal'. r2-allstates-painting.png slot strip: 'ready (teal)'.",
+     "fix": "Ask Tyler. Until he answers, mark 'ready = teal' as PROVISIONAL on the image, or show a warm brass or straw ready flash and keep teal for things that are actually Anima."
+    },
+    {
+     "severity": "major",
+     "issue": "The hint does not point at the current goal, and there is still no 'where do I go' cue. Tyler's top complaint was not knowing where to go ('one consistent way to show where to go and what to do').",
+     "evidence": "The tracker objective is 'Follow a usable path to a first camp and inspect its water and shelter', but the HINT slip on the calm pages is about chopping ('Pale segmented trunks are Thaelun. Click one, then Chop\u2026'). The interior page shows the same tree-chopping hint indoors. The objective rows have no distance or direction, and the minimap has no clearly labelled objective marker. The night hint also says 'press E again to start the next', while the card and the other hints say 'press E once\u2026 Moving cancels the rest', which leaves it unclear whether each swing needs a press.",
+     "fix": "Make the calm-state hint match the objective (for example 'Follow the trail east to the camp; the water marker is shown on your map'), add a marker or distance on the tracker row and the minimap, and show the chopping hint only when a Thaelun is in view or selected. Use one wording for the E behaviour everywhere: 'Press E once; it chops all 3 swings. Moving stops it; press E to carry on.'"
+    },
+    {
+     "severity": "major",
+     "issue": "The fonts are still fetched from Google and still not logged. Round-1 fix 9 (bundle local OFL copies, then log them) was not done.",
+     "evidence": "Every r2 page has the fonts.googleapis.com link (lines 8-10), and teral.css line 15 says 'loaded by each page via <link> to Google Fonts'. A grep of studio/ASSET-LICENCES.md for Marcellus or Atkinson finds 0 matches. AGENTS hard rule 6 says to log every outside asset.",
+     "fix": "Bundle local copies of Marcellus, Marcellus SC and Atkinson Hyperlegible with @font-face, re-render, and add both families (OFL 1.1, source, date) to ASSET-LICENCES.md before Tyler sees it."
+    },
+    {
+     "severity": "minor",
+     "issue": "The 'calm' picture still reads as half-empty. A full row of 12 empty top-bar slots, 6 empty main slots, 4 empty bag slots and a large black review-notes box take up a lot of the screen, so the first impression is 'unfinished'.",
+     "evidence": "r2-calm-painting.png and r2-calm-pilot-day.png: the top bar (\u21e71-\u21e7=) is completely empty. The review-notes box (about 300\u00d7240 px) sits under the player frame on every page. Round 1 asked for the MOCKUP banner to be hidden from what Tyler sees, and this box now plays the same role.",
+     "fix": "Ask Tyler whether empty bars and slots should fade or hide until something is placed in them (Layout A positions kept). Put review notes in a caption or a second image so the main capture is the HUD alone."
+    },
+    {
+     "severity": "minor",
+     "issue": "The Ruvashi level and HP disagree between pages and with the canon timing.",
+     "evidence": "r2-allstates-painting.png target: 'Ruvashi \u00b7 3 \u00b7 89/89', which is the OPEN11 roadside-group number from MQ02. The gather-page note says the level is left off because canon has Lv 10 (species) and Lv 3 (roadside), and this nest is not set. In round 1 the Canon Keeper said the MQ01 nest guarder is the Lv 10 species.",
+     "fix": "Use one answer: either leave the level off everywhere, or ask Tyler and show Lv 10 for an MQ01 nest."
+    },
+    {
+     "severity": "minor",
+     "issue": "The real-screenshot set does not match what Tyler asked for, and the story timing is off.",
+     "evidence": "The DECISION-LOG entry says 'real pilot screenshots (day, dusk, interior)'. The round shows day, night and interior, with no dusk, although canon calls the long dusk a world fact. The night page runs MQ01_02 at 21:40, which the builder admits does not fit the quest. The calm HTML header still says 'past the homestead garden gate' (grep hits in all three calm files), while the day image faces the cabin.",
+     "fix": "Add a dusk capture. Label the night page 'readability test only'. Correct the stale header comment."
+    },
+    {
+     "severity": "minor",
+     "issue": "Canon ch38 requires text at 100-200%, and at 200% Layout A breaks. The page reports this but offers no fix.",
+     "evidence": "r2-textscale.png note: at 200% the tracker runs 170 px off the bottom of the screen, the player frame covers the companion cards, and the bags run into the micro menu.",
+     "fix": "Put a decision to Tyler: a scrolling or capped tracker, plus an automatic re-anchor at 175% and above (frame grows downward, companions move, bags wrap)."
+    },
+    {
+     "severity": "minor",
+     "issue": "Small pieces of invented UI text.",
+     "evidence": "r2-textscale.png gives the player's own instant melee attack a cast bar: 'Measured Blow 0.10 s \u00b7 PREPARING \u00b7 hit lands at 0.22 s'. PREPARING is the word for an enemy tell, and the builder says this wording is his own. r2-gather-painting.png inset: 'no one else can take it' can read as if the tree is claimed, when canon means each character has their own depletion.",
+     "fix": "Drop the player cast bar for instant attacks, or mark it PROVISIONAL. Reword the inset to 'Your share regrows in 5 min' (the every-state page already uses that wording)."
+    }
+   ],
+   "questions_for_tyler": [
+    "Teal is your Anima colour. Should it also light up an ability slot when it is ready, or should 'ready' be a warm brass flash and teal stay Anima only?",
+    "Which gathering card do you like: the one with three big numbers (3 yield \u00b7 10 s \u00b7 15 XP), or the step-by-step one ('swing 1 done \u00b7 2 done \u00b7 3 chopping' with the timber count)?",
+    "Canon disagrees with itself: does a Thaelun give 15 Woodcutting XP for the whole tree, or 15 for each timber (45 a tree)?",
+    "Should empty action bars and bag slots fade out until you put something in them, or always show the full 12+12 grid?",
+    "Should the stand-in tree be the pilot's real 3D Thaelun (even if it does not match canon's pale segmented trunk yet), or a plain grey shape like the mannequin?",
+    "Should the hint under the quest always point you to the current goal (where to go next), with how-to tips like chopping shown only when you are looking at a tree?",
+    "H opens Housing today. Which key do you want for the hints on/off switch?",
+    "At 200% text the quest list runs off the screen. Is a scrolling or capped quest list okay, or should the HUD rearrange itself at big text sizes?"
+   ]
+  },
+  {
+   "member": "Player and readability seat",
+   "verdict": "fix-first",
+   "rating_10": 6.5,
+   "good": [
+    "The threat wind-up is now readable. The Ruvashi cast bar sits on a solid plate with hatched PREPARING, '0.7 s' and a plain counter line ('Counter: step outside the nest radius'). The target frame adds 'Warns: raised tail, short bark', which teaches a new player the tell in words (r2-allstates-painting.png, top centre-right).",
+    "Canon labels are fixed across every page: Resolve 0/100, Dodge printed as text plus pips ('Dodge 1/2' shows one filled and one hollow diamond), Measured Blow, and Shield Turn and Iron Guard locked with a lock glyph, greyscale and 'Lv 2' / 'Lv 5' text. Locked state does not rely on colour.",
+    "The Ruvashi is shown the same way everywhere: 'Neutral \u00b7 territorial', with a STATE note that the frame reads Hostile once the player crosses the radius. Reaction is a word plus a colour, not colour alone.",
+    "The hint slip carries over with a 'HINT' header and the footer 'H hides hints \u00b7 safety prompts stay', which follows the ch11 wording.",
+    "The level-up popup tells the player what to do next: 'Shield Turn can now be learned \u00b7 1 class point to spend [N]'. The loot toast uses plain words ('timber \u00b7 material', 'rough gem \u00b7 material').",
+    "Units are no longer ambiguous: 'Regrows in 5 min', 'cooldown 5 s', and the bare '14 m' range is gone.",
+    "teral.css sets a 12 px text floor (--t-min:12px). The round-2 column of the widget strip has nothing under 12 px. By my calculation, main text on the board is about 12:1 contrast and secondary text about 8.3:1.",
+    "The text-scale sheet is honest. It measures widget heights at 100/150/200% and says plainly what breaks: the tracker runs 170 px off screen, the player frame covers the companion cards, and the bags hit the micro menu.",
+    "The calm default is now the main picture, and the all-states sheet is labelled 'EVERY STATE AT ONCE'. Pilot day, night and interior frames are included. The night frame reads well: every plate, card and the tracker stay legible against the dark.",
+    "The night gather card is the most readable progress design in the set. Segments are labelled '1 \u00b7 done / 2 \u00b7 done / 3 \u00b7 chopping' and the yield reads 'Thaelun timber \u00d72 of 3 from this tree \u00b7 into your bag', so progress does not depend on colour.",
+    "Visible focus is shown once: the pressed 'E Chopping\u2026' button has a thick light .focus outline."
+   ],
+   "problems": [
+    {
+     "severity": "major",
+     "issue": "Four different gather-card designs appear across the pages for one theme, and they teach different numbers. A new player (and Tyler) cannot tell which card is the design. One version contradicts the 2026-10-27 decision ('15 XP unchanged').",
+     "evidence": "r2-gather-painting.png uses a stats grid ('3 yield \u00b7 10 s 3 swings \u00b7 15 XP') with '+5' per swing. r2-gather-pilot-night.png uses a step list ('Chopping \u00b7 swing 3 of 3', '1 \u00b7 done 2 \u00b7 done 3 \u00b7 chopping') with '+5'. r2-allstates-painting.png adds 'each swing: +1 Thaelun timber'. r2-textscale.png shows '3 swings \u00b7 +1 timber each \u00b7 15 XP each' and '+1 Thaelun timber \u00b7 +15 Woodcutting XP' per swing, which totals 45 XP per tree. DECISION-LOG 2026-10-27 says 'canon 10 s, 3 yield and 15 XP unchanged'.",
+     "fix": "Pick one gather card, ideally the night step-list version because its progress is labelled in words, and use it on every page. Use one XP split everywhere: +5 per swing (15 per tree) until Tyler answers. Put the skill_activity_specs '15 XP per yield' ambiguity to Tyler as a question; it is a real canon conflict."
+    },
+    {
+     "severity": "major",
+     "issue": "Out-of-range slots are shown by a slight desaturation only. This breaks ch11/ch38 ('statuses have non-color cues'), ch38 line 99 ('out-of-range selection remains visible with its failed-action reason') and the round-1 fix ('out-of-range tint plus a glyph').",
+     "evidence": "teral.css line 294: `.slot.oor .ic{filter:saturate(.45) brightness(.8)}`, with no glyph and no text. In the zoomed slot-state strip of r2-allstates-painting.png, 'usable' and 'out of range' are almost the same image.",
+     "fix": "Add a glyph to the slot (for example a small crossed-range or distance mark in a corner) and a red-free edge change. When the player presses it, show a reason line such as 'Too far away'. Re-render the strip."
+    },
+    {
+     "severity": "major",
+     "issue": "The hint slip teaches chopping trees while the tracked objective is to find a camp and inspect markers. The two give competing instructions, and nothing tells the player where to go. That is the 'couldn't figure out anything' problem in Tyler's top feedback ('one consistent way to show where to go and what to do').",
+     "evidence": "r2-calm-painting.png, r2-calm-pilot-day.png and r2-calm-pilot-interior.png show the tracker objective 'Follow a usable path to a first camp and inspect its water and shelter' beside a hint reading 'Pale segmented trunks are Thaelun. Click one, then Chop or press E once.' The interior page shows the tree hint indoors, where no tree exists. The only where-to-go cue is a small knot pin in a dashed circle at the top of the minimap, with no text or distance. ch38 line 69: players 'can still explicitly request directions'.",
+     "fix": "Tie the hint slip to the current step: '[Hint] Follow the path north out of the gate. The knot pin on your map marks the camp area.' Show the chop hint only when a Thaelun is nearby or selected. Add a small 'Directions' request line or button to the tracker, per ch38, and match the tracker's knot-pin icon to the minimap pin in the hint text so the link is taught."
+    },
+    {
+     "severity": "major",
+     "issue": "The hints-off state is still not shown. The round-1 fix asked for a capture proving that interaction and safety prompts stay when hints are off. It exists only as legend text.",
+     "evidence": "r2-allstates-painting.png has only a 'Hints switch \u00b7 one key' text box ('OFF \u00b7 hint slips hide; safety and interaction prompts always stay'). teral.css line 243 already has `body.nohints .hint{display:none}`, but no page uses it.",
+     "fix": "Render one page (gather painting or night) with body.nohints. Keep the gather card, the Chop/E prompt and a safety line (for example 'Ruvashi nest ahead') visible."
+    },
+    {
+     "severity": "major",
+     "issue": "Layout A fails canon's 100\u2013200% text rule at 200%, and no layout answer is proposed. Canon makes this a requirement (ch11 line 61, ch38 line 67), not an option.",
+     "evidence": "r2-textscale.html notes: 'tracker ... 170 px off screen: it needs a scroll or a height cap; player frame ... would end at 218 px and cover the companion cards; bags ... 216 px wide ... running into the micro menu'. It was measured in a browser only, not in Godot.",
+     "fix": "Set and show the 200% rules: cap the tracker height with a scroll (ch38 allows scrolled trackers), push the companion cards down by the player frame's height, and wrap the bags to two rows or move the bag count onto the bag. Prove one widget in Godot before reskinning everything (the tech seat's round-1 fix)."
+    },
+    {
+     "severity": "major",
+     "issue": "Round-1 accessibility checks were not run: no colour-blind pass and no measured contrast tool pass. My own rough simulation finds pairs that collapse.",
+     "evidence": "No CVD output is in any page. My Machado-matrix estimate: friendly #9ED67F vs neutral #E9CB6A are nearly identical under protanopia; grade B #9ED67F vs Legendary #E9CF86 are nearly identical under protanopia; HP green #6FB35A vs hostile #E0794F are nearly identical under deuteranopia. Text or letters back most of these, but the world nest ring changing from neutral to hostile is shown only as a dashed coloured ring, and the hostile ring is never drawn.",
+     "fix": "Run a real deuteranopia/protanopia/tritanopia filter on r2-allstates-painting.png and record the result. Give the hostile territory ring a shape change (solid or notched instead of dashed), not just a colour, and show it."
+    },
+    {
+     "severity": "minor",
+     "issue": "Micro-menu and minimap buttons still have no visible names. Names exist only as hover titles, and canon says 'no interaction requires hover alone'. Round 1 asked for a focus tooltip.",
+     "evidence": "In r2-calm-painting.html lines 346\u2013357, names such as 'Professions', 'Achievements' and 'Group Finder' are in title= attributes only. On screen the tokens show only letters (C K N Y L H J I \u21e7P \u21e7J Esc), and 'Shop' has no key. The minimap buttons 'T', 'M', '+', '-' have no labels.",
+     "fix": "Show one focused token with a pinned name label ('K \u00b7 Professions') in the all-states sheet, and add an optional 'show menu names' setting. Label or tooltip-on-focus the T/M buttons."
+    },
+    {
+     "severity": "minor",
+     "issue": "The H key clash is still drawn in every frame. The hint slip says 'H hides hints' while the micro menu shows H = Housing on the same screen, so a new player would press H and get the wrong thing.",
+     "evidence": "r2-calm-painting.png: the hint footer '[H] hides hints' and the Housing token labelled 'H' are on screen together. It is flagged in review notes only.",
+     "fix": "Ask Tyler which key (see questions). Until then, draw the hints key as a placeholder ('[?] hides hints') so the mockup does not show a broken binding."
+    },
+    {
+     "severity": "minor",
+     "issue": "The calm 'first minute' view is still busy for a level-1 player: a fully empty 12-slot second bar, six empty slots on the main bar and a large review-notes box on screen.",
+     "evidence": "r2-calm-painting.png and r2-calm-pilot-day.png show the second bar \u21e71\u2013\u21e7= all empty and main-bar slots 7\u2013= empty. The review-notes box covers the top-left quarter. ch38 keeps 12+12 capacity, but players may hide widgets.",
+     "fix": "Offer a new-player preset with the second bar hidden until something is placed on it (capacity kept, per ch38). Move the review notes into a caption strip outside the frame so Tyler judges clutter on the HUD alone."
+    },
+    {
+     "severity": "minor",
+     "issue": "Hint and card wording is inconsistent or jargon-heavy in places.",
+     "evidence": "Night hint: 'press E again to start the next', which reads like one press per swing, against 'press E once' elsewhere. The '3 yield' tile uses jargon where '3 timber' is plainer. The inset says 'no one else can take it', which reads as claiming the node; the night page's 'Your own yield' is clearer. r2-textscale.png has 'hit lands at 0.22 s', a millisecond timing a new player does not need. The textscale card shows 'Swing 1 of 3' with an unpressed 'Chop' button, which is not a real state.",
+     "fix": "Use one wording set: 'Press E once to chop. Moving stops it.', '3 timber', 'Your own share \u00b7 regrows in 5 min'. Drop the 0.22 s line from the player cast bar. Make the button and swing counter agree."
+    },
+    {
+     "severity": "minor",
+     "issue": "The pinned tooltip and the guide NPC are mouse-only or missing. 'right-click to unpin' gives no keyboard or controller route, and the starter-guide family member (decided 2026-10-27) has no HUD form: no speaker-named subtitle or speech style, which ch11 requires ('subtitles with speaker names').",
+     "evidence": "The tooltip footer in r2-allstates-painting.png reads 'Pinned \u00b7 right-click to unpin'. No page shows a dialogue or subtitle widget or an NPC quest-giver marker.",
+     "fix": "Write the unpin prompt for both input types ('right-click or [Esc] to unpin'). Add one styled subtitle line with a speaker name ('Mother: ...') to the theme kit so step 4 (player guide) has a skin to use."
+    },
+    {
+     "severity": "minor",
+     "issue": "Tyler asked for dusk but got night. The Ruvashi level is shown on one page and not another.",
+     "evidence": "DECISION-LOG 2026-10-27 says 'real pilot screenshots (day, dusk, interior)', but the page delivered is pilot-night. r2-allstates-painting.png shows the Ruvashi at Lv 3, 89/89 HP, while r2-gather-painting.png shows no level. A level or difficulty cue is how a new player judges danger.",
+     "fix": "Add a dusk capture (canon makes the long dusk a world fact) or tell Tyler night was used instead. Show the same level, or an unknown-level mark, on every page once Tyler answers the Lv 10 vs Lv 3 question."
+    },
+    {
+     "severity": "minor",
+     "issue": "Nothing has been tested in Godot, focus navigation is not shown beyond one button, and the fonts are still loaded from Google and not logged in studio/ASSET-LICENCES.md.",
+     "evidence": "The builder notes on every page say 'Mockup only, untested in Godot'. teral.css header: 'Fonts (OFL, loaded by each page via <link> to Google Fonts)'.",
+     "fix": "Say 'untested' when showing this to Tyler. Log both OFL fonts before any Godot import, and show the keyboard focus order (tracker \u2192 gather card \u2192 bars) in the Godot proof widget."
+    }
+   ],
+   "questions_for_tyler": [
+    "When you chop a Thaelun, how much Woodcutting XP should each swing give? (A) +5 per swing, 15 for the tree. (B) +15 per swing, 45 for the tree. The pages disagree.",
+    "Which gather card do you prefer? (A) The number grid: '3 timber \u00b7 10 s \u00b7 15 XP'. (B) The step list: '1 done \u00b7 2 done \u00b7 3 chopping \u00b7 timber \u00d72 of 3'.",
+    "Should the hint slip always teach your current quest step (for example 'Follow the path north to the pin on your map'), and only teach chopping when you're standing near a tree?",
+    "The hints on/off key: should H stay on hints and Housing move to another key, or should hints use another key (for example F1) so H stays Housing?",
+    "For a brand-new player, should the empty second action bar stay hidden until you put something on it? (It is still there in settings and layout.)",
+    "At 200% text, is it OK for the quest tracker to cap its height and scroll, and for the companion cards to move down under the bigger player frame?",
+    "How should the homestead family guide's words show? (A) A subtitle line at the bottom with their name. (B) A speech bubble over their head. (C) In the hint slip."
+   ]
+  },
+  {
+   "member": "Art director",
+   "verdict": "fix-first",
+   "rating_10": 6.5,
+   "good": [
+    "I opened all 8 PNGs, the 9 HTML pages, teral.css and council-round1.json, and cropped the player frame, minimap, bars, gather card, target frame, Ruvashi stand-in and tracker at 3x. I also opened the raw pilot frames (pilot-trail.png) and the pilot's own Thaelun evidence shots to check scale and look.",
+    "Most of my round-1 art fixes landed. Quest and loot cards are now dark, so the forest is the brightest thing on screen in the painting and day frames. The MOCKUP key banner is gone. Portraits are a neutral grey bust and a grey creature silhouette, both tagged stand-in. Cyan is gone from every bar, divider and slot except one state, which teral.css line 295 states as a rule. The gather ring now sits at the base of a labelled trunk, and a 1.8 m mannequin is in every scene frame.",
+    "The calm default (r2-calm-painting.png) is a real improvement in visual weight. It shows only the player frame, minimap, one quest with a hint slip, the bars, bags and micro menu, and the chat shrinks to a single input line. Next to round-1 mockup-2.png it reads clean rather than busy, which answers the 'messy and unorganized' risk.",
+    "Placement now follows the readability tie-breaker. In r2-gather-painting.png the gather card sits left of the trunk, about x 430-745. It is joined by a cord, clear of the mannequin (x 930-1000) and clear of the Ruvashi ring (x 1230-1490). The cast bar and its counter line in r2-allstates sit on solid plates.",
+    "Night holds up. In r2-gather-pilot-night.png every plate, card and the quest tracker reads clearly against a near-black frame, and the straw rims and gold work bars give enough edge without any glow. That fits the canon 'long dusk and night' world fact.",
+    "The theme has a consistent family logic: dark stained board, straw rim cord, Veyrite brass corner brackets, a carved-wood minimap rim with tick segments, and cloth tool-roll action bars with stitching. The cog-teeth minimap bezel is now a segmented carved rim, which reads as wood, not machine.",
+    "The widget strip (r2-widget-strip.png) puts the same canon content in all three skins. That is exactly the mixing aid round 1 asked for, and its 'TEAL' footnote honestly lists where each skin uses teal.",
+    "Honesty: every page says it is a mockup, untested in Godot, and the stand-ins, PROVISIONAL items and the H key clash are tagged on the image."
+   ],
+   "problems": [
+    {
+     "severity": "major",
+     "issue": "The Thaelun stand-in is a flat, unlit vector 'cocktail-umbrella palm' that ignores the real Thaelun tree the pilot already has. Over real pilot frames it is the loudest, most clip-art shape on screen and shows Tyler a second, different Thaelun look.",
+     "evidence": "In r2-calm-painting.png, r2-calm-pilot-day.png and r2-gather-pilot-night.png the stand-in is a uniform bamboo-ringed cream trunk with a fan of flat saturated-green paper wedges, with no shading and no response to scene light. In the day frame its bright crown is brighter than anything in the pilot's dim canopy. At night the crown is cut off by the top edge and the trunk runs through the cabin roof. The pilot already has a real Thaelun: docs/review/full-game-design/production/visual-pilot-checkpoint.json lists Thaelun_Native_Bark and Thaelun_Native_Fans meshes and PILOT_THAELUN_01..07 placements. anima-visual-pilot/evidence/starter_thaelun_grove.png shows it, and userdata/grip-review-png-originals/after_pilot_thaelun_04_axe_impact_mid.png already shows a mannequin swinging an axe at a Thaelun trunk with a ring on it. Pale Thaelun trunks are also visible in pilot-trail.png, which the text-scale sheet uses. Round-1 fix 6 allowed 'or move the ring onto an existing trunk'. The pilot gave us one and the mockup pasted clip art instead.",
+     "fix": "For the pilot-background pages, use a pilot capture that has a real Thaelun in frame (for example re-shoot the grip-review camera with the HUD over it), and put the ring and card on that tree. Where a stand-in is still needed, render it as a flat mid-grey silhouette like the mannequin, not a bright green designed crown, so it does not prejudge Thaelun's look before step 3."
+    },
+    {
+     "severity": "major",
+     "issue": "Tyler asked for dusk. The round shows night instead, so the hardest light for this palette is untested.",
+     "evidence": "DECISION-LOG 2026-10-27 HUD round 1: 'The next round shows the theme over both the concept painting and real pilot screenshots (day, dusk, interior).' The delivered pilot frames are day, night (r2-gather-pilot-night.png) and interior. A grep for 'dusk' in every r2-*.html finds nothing. Dusk is a canon world fact ('long dusk and night'). It is also where warm low sun meets this skin's straw rims, gold XP strip, gold work bars and neutral-yellow reaction text, so those are the elements most likely to sink into an orange sky.",
+     "fix": "Add the calm default and the gather in-progress state over a pilot dusk frame with the same camera as the day shot. Check that the straw rim, the gold XP fill and 'Neutral \u00b7 territorial' still separate from the sky by value, not only by hue."
+    },
+    {
+     "severity": "major",
+     "issue": "The stand-ins are pasted at fixed screen positions, not fitted to each camera, so the 1.8 m scale check is not real on the pilot frames, and depth order is wrong in two of them.",
+     "evidence": "The mannequin is one SVG group at translate(918 574) (r2-calm-pilot-day.html line 178), about 225 px tall on every background. In r2-calm-pilot-day.png its feet sit on top of the big foreground leaf, which is nearer the camera and should hide its legs. In r2-calm-pilot-interior.png it stands on the bench. In the night frame the trunk passes through the cabin. The Thaelun is about 600 px tall whether its base is at y 700 (calm) or y 790 (gather), so it does not change size with depth. The Ruvashi is about 0.45 m tall by the mannequin's measure, and canon creatures.csv gives no size, so that is an unlabelled guess. The builder noted the day and interior issues but left them.",
+     "fix": "Fit the mannequin to each frame from a known object (the cabin door is about 2 m), clip it behind foreground foliage, and move it off furniture indoors. Better, use the pilot's own rendered mannequin at the real third-person camera. Label the Ruvashi size as a guess."
+    },
+    {
+     "severity": "major",
+     "issue": "Material identity has thinned out. With the parchment gone, the 'stained Thaelun board' reads as flat dark-green slate, so at a glance the skin is close to a generic dark MMO panel with gold corners, the 'generic / cheap' risk Tyler named.",
+     "evidence": "teral.css --grain is a 1 px repeating gradient at about 2-5% opacity on --stain #1D2A23. In the 3x crop of the tracker (r2-allstates) the only visible texture is faint vertical lines every 61 px, and there is no wood figure, bevel or carving. The kit story ('stained Thaelun boards, straw rim cord, Veyrite brass, cloth tool-roll') survives only in the small brass corner brackets, the 1 px straw rim and the bar stitching. TARGET.md asks for '75% bold, designed shapes ... with believable materials'. Round 1 rated Teral highest on materials because of brass, leather and parchment, and the parchment has now gone.",
+     "fix": "Keep the panels dark but make the board read as wood: a baked, low-contrast grain with 6-10% value variation, a carved bevel or inset groove on the key frames (player, target, minimap, gather card), and slightly heavier brass on the corners. Judge it at thumbnail size next to round-1 mockup-2. Keep it 9-slice friendly so the cost stays low."
+    },
+    {
+     "severity": "minor",
+     "issue": "The portrait rings still read as a gear or sprocket at 1080p, so round-1 fix 17 ('no cog teeth') is only half done.",
+     "evidence": "Player-frame crop: about 20 evenly spaced round knot beads around a brass and wood ring, plus a beaded level badge, with the same ring on the target frame. Evenly spaced beads on a circle read as teeth. teral.css says 'carved-wood rings with knot beads (no cog teeth)', but the silhouette is still mechanical.",
+     "fix": "Space fewer knots irregularly, or switch to a wrapped straw cord or a carved band with grain. Test the silhouette as a solid black shape at 100% size."
+    },
+    {
+     "severity": "minor",
+     "issue": "The builder widened Tyler's teal rule. Teal now also means 'ready now', which will teach players that teal means 'off cooldown' rather than Anima.",
+     "evidence": "teral.css line 11 says teal means 'ONLY means Anima or \"ready now\"', and line 295 adds '.slot.ready' with an --anima edge and flash ring. The slot-states strip in r2-allstates labels it 'ready (teal)'. Tyler's decision (DECISION-LOG 2026-10-27) says 'Anima's colour is teal/cyan ... used with meaning, not everywhere'. Cooldown-ready is the most frequent event on the HUD, so it would become the main teal signal.",
+     "fix": "Ask Tyler. My recommendation is a straw or white edge flash for ready, with teal kept for Anima only (Anima costs, Anima nodes, Anima effects)."
+    },
+    {
+     "severity": "minor",
+     "issue": "Some meaning colours collide.",
+     "evidence": "--g-B and --friendly are the same hex (#9ED67F). The Neutral Ruvashi target frame uses the same green HP bar (--hp #6FB35A) as the player, so the bar colour says nothing about reaction, and only the small gold 'Neutral \u00b7 territorial' word and the ring do. Grade A (#8FC3E8) sits close to Anima teal (#5FD6C8) on dark boards.",
+     "fix": "Give grade B its own hue, separate from the reaction colours. Tint the target HP bar or its rim by reaction (neutral yellow, hostile orange) on top of the word. Check A against Anima in a colour-blind simulation."
+    },
+    {
+     "severity": "minor",
+     "issue": "The same round shows two different gather cards with two different XP rules, so Tyler sees an inconsistent design.",
+     "evidence": "r2-gather-painting, r2-allstates and r2-gather-pilot-night use stats of '3 yield / 10 s / 15 XP' with '+5 Woodcutting XP' per swing (15 total). r2-textscale.html lines 316-317 use '+1 timber each / 15 XP each', and its card line reads '+1 Thaelun timber \u00b7 +15 Woodcutting XP' (45 per tree). Its header comment cites skill_activity_specs '15 XP per yield'.",
+     "fix": "Settle one reading of the canon XP (flag it as a question for Tyler if canon is ambiguous) and one card layout, then re-render the text-scale sheet to match."
+    },
+    {
+     "severity": "minor",
+     "issue": "The largest HUD mass in the 'first minute' calm view is 18 empty slots.",
+     "evidence": "In r2-calm-painting, r2-calm-pilot-day and r2-calm-pilot-interior the bottom-centre block is 24 slots, 18 of them empty, all with dashed stitching, about 700 x 130 px. PLAYBOOK section 11 says 'Fewer HUD elements; show them only when relevant.' The 1-1.5 px dashed stitching is also the detail most likely to shimmer in Godot at non-integer scale (untested).",
+     "fix": "Keep Layout A positions, but ask Tyler whether the upper bar can fade until something is placed in it. Test the stitching at 1080p, 1440p and 200% when the one-widget Godot proof is built."
+    },
+    {
+     "severity": "minor",
+     "issue": "The icons are still flat vector pictograms and are not tagged stand-in, so Tyler may judge the theme on placeholder icons.",
+     "evidence": "Bar crop: sword, locked shields, basket with sprout, flask and lantern are flat two-tone vectors. The review notes tag only the mannequin, trunk and portrait bust as STAND-IN. Round-1 Tyler's Eye asked to mark icons as stand-ins or show 3-4 lit icons.",
+     "fix": "Add icons to the STAND-IN tag, or paint 3-4 lit icons (sword, axe, flask, lantern) to the TARGET finish so the frame art is judged against real icon weight."
+    },
+    {
+     "severity": "minor",
+     "issue": "The fonts are still not bundled or logged, and nothing has been tested in Godot.",
+     "evidence": "All 8 r2-*.html pages link fonts.googleapis.com (2 hits each), and studio/ASSET-LICENCES.md has no Marcellus or Atkinson entry. Round-1 fix 9 asked for local OFL copies and a licence entry. These are static HTML pages; no StyleBox, NinePatch or theme resource has been built.",
+     "fix": "Bundle and log the fonts before any Godot work. Build one frame and one bar in Godot and compare them side by side with this mockup, with the same camera and light."
+    }
+   ],
+   "questions_for_tyler": [
+    "For the gathering pictures, should we use the pilot's real Thaelun tree and the real mannequin-with-axe capture we already have, instead of the flat drawn tree?",
+    "Should 'ability ready' flash teal, or should teal mean only Anima and ready use a plain straw or white flash?",
+    "The dark boards are calm but plain. Do you want more visible wood grain and carving on the main frames (player, target, minimap), or keep them quiet?",
+    "Is it OK for the empty second action bar to stay faded until you put something in it? Positions would not change.",
+    "Do you want to see the HUD over a dusk frame before you approve the theme? You asked for dusk and this round showed night."
+   ]
+  },
+  {
+   "member": "Tech and performance",
+   "verdict": "fix-first",
+   "rating_10": 6,
+   "good": [
+    "Every page and every author note says 'mockup only, untested in Godot'. Nothing is claimed to work that was not run.",
+    "r2-textscale.html really measures its own render. It reads getBoundingClientRect, checks for clipped or spilling text and checks the 200% Layout A fit. It reports the failures honestly instead of hiding them: tracker 1250 px, player frame over the companions, bags into the micro menu.",
+    "One shared token file (teral.css :root) holds every colour, size and texture. It maps straight onto a Godot Theme resource, which is the cheapest build route of the three round-1 skins.",
+    "Round-2 text respects the 12 px floor at 1080p and 100%. The widget strip states which round-1 labels fall under it.",
+    "Teal appears only on the 'ready' slot state, as the 2026-10-27 decision asks. The cooldown veil maths is consistent (5 s of 8 s = 62.5%), so it maps directly onto a clockwise TextureProgressBar.",
+    "The pages added real pilot backgrounds (day, night and interior) with honest corner labels, and the round-1 MOCKUP banner is gone.",
+    "The grade ladder uses letters plus Legendary only. The invented grade names flagged in round 1 are gone."
+   ],
+   "problems": [
+    {
+     "severity": "major",
+     "issue": "Round-1 tech fix 1 was not applied. The fonts are still fetched from Google at render time and are not bundled or logged. The text-scale measurements depend on the network.",
+     "evidence": "All 8 r2-*.html pages link fonts.googleapis.com on lines 8-10, and no @font-face with local files exists. grep -i 'marcellus|atkinson|font' on studio/ASSET-LICENCES.md returns nothing. r2-textscale.html line 387 waits for document.fonts.ready but never calls document.fonts.check(). If the fetch fails, the page silently falls back to Georgia or Segoe UI and reports wrong heights as 'no clipped text'.",
+     "fix": "Put the OFL .ttf files (Marcellus, Marcellus SC, Atkinson Hyperlegible regular, bold and italic) next to the mockups and load them with @font-face. Add a document.fonts.check() guard that prints FONT FALLBACK on the page if a font is missing, then re-render. Log both families (OFL 1.1, source, date) in studio/ASSET-LICENCES.md. Those same files are what Godot will import."
+    },
+    {
+     "severity": "major",
+     "issue": "Round-1 tech fix 2 was not applied. Now that the skin is picked, there is still no Godot build route or cost for Teral, and most of the look is CSS that StyleBoxFlat cannot draw.",
+     "evidence": "teral.css .panel uses a 2 px border, a 1 px outer ink ring, three inset shadows, a drop lift and a --grain repeating gradient. StyleBoxFlat allows one border, one outer shadow and no inset shadows, gradients or textures. teral.css also has 11 repeating-linear-gradients, 7 dashed borders (hint card, empty companion slot, pouch-add), filter:grayscale on locked icons, a conic-gradient cooldown and corner brackets as data-URI SVG. None of the r2 files contain 'StyleBox', '9-slice', 'shader' or 'import'. The installed HUD already has its own box scripts (game/scripts/hud/void_box.gd and ornate_box.gd) that this skin must replace.",
+     "fix": "Write a one-page Godot route before building:\n- Bake the panel, card, roll and slot chrome into one 9-slice atlas (StyleBoxTexture, axis_stretch TILE so the grain does not stretch).\n- Use Label outline_size for the text-shadow outline.\n- Use TextureProgressBar (FILL_CLOCKWISE) for cooldowns.\n- Use a small desaturate canvas_item shader, or pre-baked grey icons, for locked slots.\n- Import SVG at 2x.\n- Bake dashed rims as tiled edge textures.\nThen build one panel and one action roll in Godot and compare them side by side with the PNG before reskinning the rest."
+    },
+    {
+     "severity": "major",
+     "issue": "The text-scale sheet proves that 200% text breaks Layout A in three places, and no rule is proposed. The mockup's 'text only grows' model also differs from what the game already has.",
+     "evidence": "From the r2-textscale.png legend:\n- The tracker would end at 1250 px, 170 px off screen.\n- The player frame would end at 218 px, over the companion cards at 128.\n- The bags would be 216 px wide and end at 1008, into the micro menu at 992.\nIn v4.3, edit_overlay.gd:67 already has a whole-UI 'ui_scale' slider, and game_bridge.gd:842 has a separate 'text_scale' for conversation text only. The mockup does not say which of these canon ch38's 100-200% maps to.",
+     "fix": "Get Tyler's call on text-only versus whole-UI scaling. Then add a reflow rule for Layout A at 150% and 200%: a tracker height cap with a scroll, a companion stack that moves below the player frame, and a bag row that wraps or shrinks icons. Prove it on the quest tracker in Godot (round-1 fix 3), still untested."
+    },
+    {
+     "severity": "major",
+     "issue": "The 12 px text floor only holds at 1080p and above. The game's stretch mode shrinks all HUD text in smaller windows, and no other resolution is shown.",
+     "evidence": "game/project.godot sets viewport 1920x1080, window/stretch/mode=\"canvas_items\" and aspect=\"expand\". With canvas_items stretch, a 1600x900 window draws 12 px text at 10 px, and 1280x720 draws it at 8 px. 1600x900 is the size the pilot captures were taken at. html and body are fixed at 1920x1080 in teral.css, and no page shows 1440p, 720p, ultrawide or F8 drag and resize (round-1 fix 3).",
+     "fix": "Decide the rule with Tyler: either set a minimum effective ui_scale so the smallest HUD text never goes under 12 physical px, or accept smaller text below 1080p. When the first widget is built, capture it at 1280x720, 1920x1080 and 2560x1440, and in a 21:9 window to check the anchors."
+    },
+    {
+     "severity": "major",
+     "issue": "The gather card has three different layouts across the pages, and two different XP-per-swing numbers. There is no single spec or data value a builder could implement.",
+     "evidence": "The cards differ by page:\n- r2-gather-painting: a 3 / 10 s / 15 XP stat grid with 'Swing 2 / 3' and '+5 Woodcutting XP'.\n- r2-gather-pilot-night: a per-swing list ('1 \u00b7 done, 2 \u00b7 done, 3 \u00b7 chopping'), an item row and 'about 3 s each'.\n- r2-allstates: a third variant with 'each swing: +1 Thaelun timber'.\n- r2-textscale: '3 swings / +1 timber each / 15 XP each' and '+1 Thaelun timber \u00b7 +15 Woodcutting XP' per swing.\nThat last reading is 45 XP per tree, while the gather pages give 15 per tree.",
+     "fix": "Pick one gather card layout as the spec and make every page use it. Put the XP question to Tyler: 5 per swing (15 per tree) or 15 per swing (45 per tree). Until he answers, mark the number PROVISIONAL the same way on every page, so the Godot data file gets one value."
+    },
+    {
+     "severity": "major",
+     "issue": "The deliverables exist only in a temp scratchpad. Nothing from HUD rounds 1 or 2 is in the repo, the journal or STATUS.md.",
+     "evidence": "In the worktree, git status is clean. find for teral* and r2-* finds nothing. journal/ ends at 2026-10-27-rebuild-step-0-target.md with no HUD entry, and STATUS.md has no HUD line. The only copies of mockup-1/2/3, teral.css, council-round1.json and the r2 PNGs are under %LOCALAPPDATA%\\Temp\\claude\\...\\scratchpad\\hud. AGENTS.md rules 5 and 8 require a backup and a journal entry.",
+     "fix": "Copy the hud folder into an agent-owned path, for example docs/specs/rebuild/hud/round-2/. Every file is under 50 MB, but leave out the copied pilot and painting PNGs if they are already tracked. Write the journal entry with the round-1 and round-2 council results, and add a dated STATUS line."
+    },
+    {
+     "severity": "minor",
+     "issue": "The reskin changes widget sizes, so saved custom layouts may overlap after the switch. Round-1 fix 7 (layout survives a skin swap, with an isolated-save test) is still open.",
+     "evidence": "hud_service.gd saves positions to user://layouts/layout_a.json and settings to user://hud/settings.json. The Teral roll is 708 px wide (12 x 56 + caps, teral.css .roll), while the installed bar in existing-hud-capture.png is about 656 px. The bags and micro menu also move: Teral has bags at top 928 and the micro menu at 992.",
+     "fix": "When building, add a layout schema version and a migration that clamps saved rects to the new sizes. Add a headless godot-test that loads a saved custom layout, swaps the skin, and checks that no widget overlaps or leaves the screen. Point user_layout_dir and settings_path at a temporary folder, as hud_service.gd already allows."
+    },
+    {
+     "severity": "minor",
+     "issue": "There is no HUD performance budget and nothing is measured, while the world scene is already over its GPU budget.",
+     "evidence": "WORK-STATUS.md line 221 gives the pilot gather scene's GPU frame time at 1600x900 as about 26 ms (axe) and 30 ms (pick), against the 12 ms busy-scene budget. existing-hud-capture.png shows 33.3 ms in its corner. Many distinct textured panels and shadows can break canvas batching.",
+     "fix": "Use one HUD atlas so the canvas batches. Measure HUD on versus HUD off in the first Godot slice: GPU ms, and draw calls via RenderingServer.get_rendering_info(RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME). Record a starting budget in PLAYBOOK section 9 (for example, HUD under 0.3 ms GPU at 1080p) and state it as a local observation."
+    },
+    {
+     "severity": "minor",
+     "issue": "Readability over the 'real pilot' frames is judged on upscaled, softened images, and the dusk frame the decision asked for is missing.",
+     "evidence": "pilot-day, pilot-night, pilot-interior and pilot-trail are 1600x900, and forest-visual-target-v02 is 1672x941. background-size:cover upscales them 1.15-1.2x under a HUD drawn natively at 1920x1080. A softer world flatters HUD contrast. The 2026-10-27 DECISION-LOG entry says day, dusk and interior; night was shown instead of dusk. The interior contrast note gives sampled luminance but no measured text contrast ratio.",
+     "fix": "Capture the pilot at 1920x1080 for the next round and add a dusk frame. Report a measured contrast ratio for fibre-2 text and for the cloth-bar edge against the darkest frame (interior)."
+    },
+    {
+     "severity": "minor",
+     "issue": "The stand-ins are pasted at fixed pixel sizes and positions, so the '1.8 m' label is not a measured scale check (section 17). A real pilot gather capture already exists.",
+     "evidence": "The mannequin is about 230 px tall in the same spot on the painting, day and interior pages. On the interior page it floats over the bench, even though that camera is much closer. On the day page it is drawn over the foreground leaf, which should hide it. The Thaelun trunk is pixel-identical on the painting and day calm pages. The pilot already has real THAELUN nodes and a rigged body swinging an axe: GameEngine/anima-visual-pilot/evidence/body-review/after_pilot_thaelun_01_axe_*.png.",
+     "fix": "Lay the gather HUD over a real pilot gather frame, taken from the follow camera rather than the close body-review camera, at 1920x1080. If a stand-in must be pasted, size it from that frame's camera, or label it 'not to scale'."
+    },
+    {
+     "severity": "minor",
+     "issue": "The world-anchored gather card (the cord to the trunk) has no anchoring rule for Godot.",
+     "evidence": "The card sits left of the trunk in the painting and night pages, top-centre in all-states, and at a fixed spot in the inset. Nothing says how it follows a 3D node: unproject_position each frame, clamping to the safe area, what happens when the node goes off-screen or behind the camera, or how jitter is smoothed.",
+     "fix": "Write the rule in the spec: unproject the node's top, clamp to a margin that keeps the player's centre and the target frame clear, snap to a fixed fallback slot when off-screen, and smooth the movement. Test it with an orbiting camera."
+    },
+    {
+     "severity": "minor",
+     "issue": "The input copy does not match the pilot code, and a key clash in the input map is unresolved.",
+     "evidence": "The pages say 'press E once' (Tyler, 2026-10-27). The pilot's gathering is built and tested as a hold: WORK-STATUS says 'walking away (held, released, return) never progresses'. Every page flags that H opens Housing today and the hints switch also wants H.",
+     "fix": "List the gathering-input change from hold to tap as a code task with its tests, not a skin change. Ask Tyler for the hints-switch key before any InputMap edit."
+    },
+    {
+     "severity": "minor",
+     "issue": "Round-1 tech fix 5 is not recorded: there is still no UI SVG import rule.",
+     "evidence": "The icons, rings, brackets and pouches are all inline SVG or data-URI SVG, and no page or playbook section records an import setting.",
+     "fix": "Record a UI baseline next to PLAYBOOK section 17: SVG imported at 2x scale (or a 2x atlas), mipmaps off, linear filter, checked at 100% and 200% and at 1440p."
+    }
+   ],
+   "questions_for_tyler": [
+    "When you turn text size up (100-200%), should only the words grow, so panels get taller and some must move at 200%? Or should the whole HUD grow the way the current UI-scale slider does?",
+    "In a smaller game window (1600x900 or 1280x720), the HUD text would shrink to 10 px or 8 px with today's settings. Keep a 12 px minimum at every window size, or accept smaller text below 1080p?",
+    "Before reskinning the whole HUD, OK to build just one panel and one action bar in Godot first and compare them with the picture?",
+    "Woodcutting XP for a Thaelun tree: +5 per swing (15 for the tree), or +15 per swing (45 for the tree)?",
+    "H already opens Housing. Which key should turn the hints on and off?"
+   ]
+  },
+  {
+   "member": "Canon Keeper",
+   "verdict": "fix-first",
+   "rating_10": 7,
+   "good": [
+    "Most of the round-1 canon fixes are in. Resolve has replaced Rage everywhere. The invented Cleave, Earthbreaker, stances, 'primed' callout, breakfast buff, rested XP, 'A Letter Home', the Thaelun quest, Garden Road and Mossfoot are all gone. The companion cards are empty during MQ01, materials carry no grade, and the skin name never appears on screen.",
+    "Warrior numbers match canon data (I checked each one). class_level_book CL01: Lv 1 = 100 HP, xp_to_next 219; Lv 2 = 124 HP, gives CL01_N01 and 1 point. class_tree_nodes: CL01_N01 = CL01_A08 Shield Turn. class_abilities: Shield Turn Lv 2, cost 10, cooldown 8 s, 1 point; Iron Guard Lv 5. opening_warrior_action_contracts: Measured Blow hits at 0.22 s of 0.65 s, and Resolve starts at 0 (max 100). Level-up maths: OPEN_XP_MQ01_01 120 + OPEN_XP_MQ01_02 100 = 220, which is at least 219, so Lv 2 is correct.",
+    "The quest text is exact. main_quest_stages MQ01_02: 'Follow a usable path to a first camp and inspect its water and shelter'. The two goals match OPEN05: 'Inspect both the water and dry shelter markers.' MQ01's name is right.",
+    "The Thaelun node numbers match resource_node_contracts R01 (CELL_53_WOODCUTTING_1): yield 3, 10 s, 15 XP, renewal 300 s, personal per-character depletion. Woodcutting Lv 1 needs 104 XP (SK08_BOOK_001). 'Pale segmented trunk' is ch33 l.15 wording. The Veyrite Axe (TOOL_01_AXE) is two-handed (Tyler 2026-10-27) and sits in its own tool slot (gathering_equipment_contract).",
+    "Option A follows Tyler's 2026-10-27 decision: click, card with Chop and Examine, E pressed once, 3 swings. The target frame stays empty while chopping, which matches the contract guard 'Do not change a selected enemy/focus when gathering highlights a resource'.",
+    "The Ruvashi uses the canon CR001 details. Its tell ('raised tail and a short bark') and counter ('step outside the nest radius') match creatures.csv, and its move name and 0.7 s tell match creature_attacks CR001_MOVE1, Testing Strike. It is a neutral silhouette, not an Earth animal, which follows the CR001 art_rule.",
+    "The Veyrite Longsword tooltip matches canon. OPEN_LOADOUT_CL01 gives grade D, tier 1. items.csv gives base_power 9 and Warrior/Ninja/Warden. The affix ladder (D0 C1 B2 A3 S4 Legendary 4) matches rarity_rules.csv.",
+    "The micro-menu keys and order match the installed v4.3 data/hud/windows.json (C K N Y L H J I, Shift+P, Shift+J, Shop, Esc), and the H clash with Housing is flagged honestly. The level-up popup names the actual unlock, as ch11 asks.",
+    "The honesty labels are good. Every stand-in, placeholder and provisional item is tagged on the image, each page says mockup only and untested in Godot, and the builder flagged their own guesses (XP split, Ruvashi level, night timing)."
+   ],
+   "problems": [
+    {
+     "severity": "major",
+     "issue": "The supplies on the main bar are not canon, although every page says they come from OPEN02's 'common supplies'. Canon has no Water item and no carried Lantern item, and the starter food is Uvren Stew \u00d72, not 'Supplied food \u00d73'. (I recommended food, water and lantern myself in round 1, copying mockup 3, without checking the loadout data. That was my mistake.)",
+     "evidence": "The comments in r2-calm-painting.html, r2-calm-pilot-day.html and r2-calm-pilot-interior.html say: 'supplies from OPEN02 \"common supplies\"'. Bar slot titles on every page: 'Supplied food' \u00d73, 'Water' \u00d72, 'Lantern'. Canon opening_build_loadouts.csv OPEN_LOADOUT_CL01 common_items: M_COOKING_01 \u00d72 (Uvren Stew, meal), M_FISHING_01 \u00d71 (Uvren), M_FARMING_01 \u00d72 (Nerali), M_WOODCUTTING_01 \u00d72 (Thaelun), M_SMITHING_01 \u00d71 (Veyrite Stock), TOOL_01_COOKING_KIT, TOOL_01_AXE. items.csv has no water, drink or hand-lantern item; the only lamps are BUILD_xx_LAMP buildings.",
+     "fix": "Slot 4 = Uvren Stew \u00d72. Leave slots 5 and 6 empty, or tag water and lantern on the image as 'PROPOSED, not canon' and ask Tyler whether to add them to the starter pack. Fix the 'from OPEN02' comment on all pages."
+    },
+    {
+     "severity": "major",
+     "issue": "The every-state page's Ruvashi target frame mixes two different canon creatures. It uses the Lv 3 / 89 HP numbers of the MQ02 roadside scavenger group, but shows them on the nest-guarding Ruvashi with the species' Testing Strike and nest-radius counter. It also contradicts the gather page, which says this nest's level is 'not set'.",
+     "evidence": "r2-allstates-painting.html: 'L3 = 89 HP per OPEN11 formula'; the frame shows Lv 3, 89/89, Neutral \u00b7 territorial, Testing Strike 0.7 s, 'Counter: step outside the nest radius'. opening_build_encounters OPEN_ENCOUNTER_SCAVENGERS (OPEN11, SITE_OPEN_ROAD, MQ02) says: 'this explicit early encounter variant does not change the species catalog's level-ten specimen'. Its own tell is 'Lowered forebody and a short cry precede a two-metre lunge', not Testing Strike. creatures.csv CR001 is level 10, health_multiplier 2. r2-gather-painting.html says: 'this nest's level is not set'. By canon, a non-OPEN11 Ruvashi is the Lv 10 catalog specimen.",
+     "fix": "Make every page agree. Either show Lv 10 with HP worked out from the CR001 multipliers (and say the formula), or show the frame with no level or HP and the tag 'level pending Tyler'. Never use the OPEN11 roadside numbers on a nest-guarder. Ask Tyler which Ruvashi stands by the MQ01 trail (see questions)."
+    },
+    {
+     "severity": "major",
+     "issue": "The Woodcutting XP per swing differs between pages. The gather, night and every-state pages give +5 per swing (15 per tree). The text-scale sheet gives '+15 Woodcutting XP' per swing and '15 XP each' (45 per tree). Canon data also disagree, so this is a gap inside canon for Tyler to settle, not a placeholder.",
+     "evidence": "r2-gather-painting / r2-gather-pilot-night / r2-allstates: '+5 Woodcutting XP', card header '15 XP'. r2-textscale.html: '15 XP each', '+1 Thaelun timber \u00b7 +15 Woodcutting XP', citing skill_activity_specs. Canon: resource_node_contracts xp = 15 for a yield_count 3 node. skill_activity_specs ACTIVITY_SK08 field_xp: '15 + 30*(band-1) XP per legitimate yield'. Tyler 2026-10-27 (DECISION-LOG): 'Each gather becomes 3 swings \u2026 (canon 10 s, 3 yield and 15 XP unchanged)', which suggests 15 per tree. The gather-page note also says '+5 XP per swing = canon 15 XP per yield \u00f7 3 swings', which mixes up the two readings.",
+     "fix": "Use one value on every page. Until Tyler answers, use +5 per swing (closest to his 10-27 wording) and change textscale to match. Fix the note to read '15 XP per node \u00f7 3'. Add the contradiction to OPEN-QUESTIONS."
+    },
+    {
+     "severity": "minor",
+     "issue": "The interior picture shows the wrong story state. It shows MQ01_02 ('first minute past the homestead garden gate', XP 120/219, the hint about chopping trunks) inside the house. MQ01_01 is completed only by crossing the gate.",
+     "evidence": "The r2-calm-pilot-interior.html comment: 'Moment: the player's first minute past the homestead garden gate \u2026 stage MQ01_02'. opening_build_beats OPEN04: 'cross the garden gate. Commit the first main stage after the actual crossing'. OPEN01-OPEN03 (breakfast, pack, keepsake) are the indoor beats of MQ01_01.",
+     "fix": "Show the indoor state for MQ01_01: the MQ01_01 objective text from main_quest_stages, XP 0/219, and the current beat (for example OPEN02 'Pack for departure'). Have no Thaelun hint and no axe before the pack is opened. If the screenshot stays at MQ01_02, label it 'contrast test only, story state not valid indoors'."
+    },
+    {
+     "severity": "minor",
+     "issue": "The night gather page is out of canon story order, and Tyler asked for a dusk frame, which was not delivered. MQ01_02 happens on the first day before the evening meal (MQ01_03) and before 'Rest until evening' (MQ01_04), yet the page shows 21:40 at the homestead.",
+     "evidence": "r2-gather-pilot-night.html: clock 21:40, 'homestead just ahead', MQ01_02 active. OPEN06 'Choose the evening meal' and OPEN07 'Rest until evening' come after OPEN05. DECISION-LOG 2026-10-27 HUD round 1: 'real pilot screenshots (day, dusk, interior)'. The long dusk is a Tyler world fact from 2026-10-27. The builder notes admit the timing mismatch.",
+     "fix": "Render a dusk frame, as Tyler asked, with the clock in the late afternoon or early evening of the same day. Keep night only as a labelled 'readability test, story state not valid' extra."
+    },
+    {
+     "severity": "minor",
+     "issue": "The night mannequin swings the stand-in axe one-handed, against Tyler's 2026-10-27 decision that the gathering axe is two-handed. The card text says 'two-handed', but the picture shows otherwise.",
+     "evidence": "r2-gather-pilot-night.png: the mannequin reaches with one arm holding the axe ('left arm reaching toward the trunk'). DECISION-LOG 2026-10-27: 'The gathering axe is two-handed.' The first animation clip is 'the two-handed chop'.",
+     "fix": "Draw both hands on the haft, or drop the axe and keep only the 'stand-in \u00b7 player + axe' label."
+    },
+    {
+     "severity": "minor",
+     "issue": "Teal now has a second meaning that Tyler did not log: 'ready now'. Tyler decided teal is Anima's colour, 'used with meaning'. A Warrior ability coming off cooldown is not Anima.",
+     "evidence": "teral.css l.11: 'Teal/cyan (--anima) ONLY means Anima or \"ready now\"'; .slot.ready uses --anima. r2-widget-strip: 'Ready is the one place a slot uses teal'. DECISION-LOG 2026-10-27 HUD round 1: 'Anima's colour is teal/cyan (its accent glow, used with meaning, not everywhere)'. No HUD page shows any actual Anima element.",
+     "fix": "Ask Tyler whether teal for 'ready' is OK. Until he answers, use a non-teal ready cue (a straw or brass flash) and tag it PROVISIONAL."
+    },
+    {
+     "severity": "minor",
+     "issue": "The bar shows abilities the player has not learned. Shield Turn and Iron Guard sit locked on the Lv 1 bar. The round-1 fix was to show slot 2 empty, or as 'Learn Shield Turn' once the point is available.",
+     "evidence": "The r2-calm pages show slot 2 'Shield Turn \u00b7 Lv 2 \u00b7 1 class point', locked, and slot 3 'Iron Guard \u00b7 Lv 5', locked. ch40 says: 'no learned actions or owned objects are fabricated'. CL01_A08 learn_rule: 'spend one class point to learn'. OPEN02: 'Show actual bag entries and one class-level ability'.",
+     "fix": "Lv 1 bar: Measured Blow only, with slots 2 and 3 empty. Show the locked versions in the spellbook (N), or ask Tyler if he wants 'coming soon' locked slots on the bar."
+    },
+    {
+     "severity": "minor",
+     "issue": "Interrupting partway through a gather means something different on different pages. Canon does not say what happens after per-swing rewards, because 'one finite yield per start' predates the 3-swing split.",
+     "evidence": "r2-gather-painting: 'Moving cancels the rest'. r2-gather-pilot-night hint: 'Moving or a combat key stops it; press E again to start the next.' gathering_equipment_contract: 'New interaction required after interruption or one yield'. Tyler 2026-10-27: 'one finite yield per start \u2026 Each gather becomes 3 swings with a reward each time'.",
+     "fix": "Use one wording on every page and add the question to OPEN-QUESTIONS: does the tree keep the remaining timber, and does E resume or restart?"
+    },
+    {
+     "severity": "minor",
+     "issue": "Two items on the every-state page could not exist at that moment by canon. The 'Rough Aerul \u00d71' pickup comes from a mineral seam, which needs a pick the starter kit does not have. The equipped starter longsword says 'tradeable until equipped'.",
+     "evidence": "items.csv RAW_GEM_01 Rough Aerul, source 'mineral seam'. OPEN_LOADOUT_CL01 has no PICK. EQ_01_LONGSWORD tradeable 'until equipped', and it is in the equipped starter gear.",
+     "fix": "Swap Rough Aerul for a loadout-reachable material (for example a second Thaelun or a Velani forage), or tag it 'example only'. Show the starter sword's binding state ('bound \u00b7 equipped')."
+    },
+    {
+     "severity": "minor",
+     "issue": "'Aren' is an invented player name, presented as canon content. Canon says the player chooses their own name and forces no surname.",
+     "evidence": "No canon file, game file or pilot file contains 'Aren'. The r2-widget-strip footnote says '\"Aren\" is the player-chosen name used in every mockup' and lists it under 'SAME DATA \u2026 canon content'. ch32 and OPEN04: 'no forced gender, race, surname'.",
+     "fix": "Tag it PLACEHOLDER on the image, or show 'Your name'."
+    },
+    {
+     "severity": "minor",
+     "issue": "Two of Tyler's 2026-10-27 onboarding decisions are not shown and are missing from the open questions. Field Notes (the book that fills in on Examine or gather) has no button, toast or slot. The 'family member as starter guide' does not appear: the hint is an unsigned slip under the main quest.",
+     "evidence": "DECISION-LOG 2026-10-27 (gathering): 'Adds Field Notes \u2026 and a family member at the homestead as the starter guide, under ch11's one hints switch.' grep finds no 'Field Notes' in any r2 file. The round-1 question 'Where should Field Notes live' does not appear in Tyler's round-1 answers or the provisional defaults. The hint text is about optional woodcutting, under the MQ01_02 objective. ch32: 'does not send the player straight through a procession of tutorials'.",
+     "fix": "Ask the Field Notes question again. On the gather page, show the provisional result of Examine (for example 'Thaelun added to Field Notes', tagged PROVISIONAL). Ask whether hint slips should carry the family guide's voice."
+    },
+    {
+     "severity": "minor",
+     "issue": "The fonts are still not logged, although the round-1 council asked for this. Each page claims 'all SIL OFL 1.1' and loads them from Google at render time.",
+     "evidence": "studio/ASSET-LICENCES.md has no Marcellus or Atkinson entry (grep finds nothing). AGENTS.md hard rule 6: 'Log every outside asset in studio/ASSET-LICENCES.md'.",
+     "fix": "Log both families (OFL 1.1, source, date) now, before Tyler picks fonts. Nothing has reached Godot yet, so this costs nothing."
+    }
+   ],
+   "questions_for_tyler": [
+    "Woodcutting XP: our canon data disagree. Should one Thaelun tree give 15 XP in total (5 per swing), or 15 per timber (45 per tree)? Your 2026-10-27 note says '15 XP unchanged'.",
+    "If you stop chopping after swing 2, do you keep the 2 timber with 1 left on the tree for later, or does the tree reset? And does pressing E again resume or start over?",
+    "Canon makes the forest Ruvashi a level-10 creature. Should a level-10 nest guarder stand by the MQ01 trail near home, where the area is 'mostly safe', or a weaker local one? What level should its frame show?",
+    "Canon's starter pack has Uvren Stew \u00d72 but no water item and no lantern. Add a water item and a lantern to the starter pack (new canon), or keep only the stew on the bar?",
+    "Teal means Anima. Is it OK for teal to also mean 'ability ready', or should teal be kept only for Anima?",
+    "Should unlearned abilities (Shield Turn, Iron Guard) show locked on your action bar, or should the bar stay empty until you learn them?",
+    "Where should Field Notes live: a micro-menu button, its own key, or a tab in the Map & Quest Log?",
+    "Should hint slips speak as your family member (the starter guide you picked), or be plain unsigned tips?",
+    "You asked for a dusk picture, and round 2 showed night instead. Do you want the dusk version before you judge readability?",
+    "H is Housing in the game today. Which key should the one hints on/off switch use?"
+   ]
+  }
+ ],
+ "verdict": {
+  "show_tyler": false,
+  "summary": "Council verdict on HUD round 2 (Teral Concord, static HTML mockups, untested in Godot): FIX FIRST. All 5 members voted fix-first. Scores: Canon Keeper 7, Tyler's Eye 7, Art director 6.5, Player/readability 6.5, Tech 6, an average of 6.6/10. No member marked anything as a blocker. show_tyler is false because no member passed, so there is no majority.\n\nWhat improved since round 1 (all members agree):\n- The void-glass look is gone. Dark stained-wood boards, straw cord and brass are in, and the forest is the brightest thing on screen.\n- Calm default is now the main picture. The every-state sheet is clearly labelled as a review sheet.\n- The round-1 invented content was removed: Rage, Cleave, Earthbreaker, Mossfoot, Garden Road, breakfast buff, rested XP, Worn/Mythic grades.\n- These all match canon data: Warrior numbers, MQ01_02 text, Thaelun R01 node numbers, the two-handed Veyrite Axe in its own slot, Ruvashi CR001 tell and counter, the longsword tooltip, the micro-menu keys and the level-up maths (120 + 100 = 220 \u2265 219).\n- Gathering now has reward feedback: swing counter, plated pops, a finished-state toast. The target frame stays empty while chopping.\n- Night readability holds.\n- Honesty labels are good everywhere. The text-scale sheet measures itself and admits where Layout A breaks.\n\nWhy it is not ready (raised by 3 to 5 members each):\n1. The gather card has 3 to 4 different layouts across pages, with two XP rules: 15 per tree on most pages, 45 on the text-scale sheet. This is a real contradiction inside canon (resource_node_contracts vs skill_activity_specs) and is not logged.\n2. Teal was quietly widened to also mean \"ready\".\n3. The Thaelun stand-in is flat clip-art pasted over real pilot renders, although the pilot already has real Thaelun and a mannequin-with-axe capture.\n4. Stand-ins are pasted at fixed screen spots. The mannequin stands on a foreground leaf and on the bench, faces the camera, and holds the axe one-handed against Tyler's two-handed decision.\n5. The hint slip teaches chopping while the objective is to find a camp, and there is no where-to-go cue.\n6. Fonts are still loaded from Google and still not logged (round-1 fix 9 not applied).\n7. Tyler asked for dusk and got night.\n8. Ruvashi level and HP disagree between pages, and the every-state page uses the MQ02 roadside numbers on the nest guarder.\n9. The starter supplies are not canon. Canon has Uvren Stew \u00d72 and no water or lantern item.\n10. Layout A breaks at 200% text and no reflow rule is proposed.\n\nAlso open:\n- Out-of-range slots use colour only.\n- The hints-off state is not rendered.\n- No colour-blind pass.\n- No Godot build route.\n- Deliverables exist only in the temp scratchpad, with no journal or STATUS line.\n\nRound-1 fixes still not applied: font bundling and logging (r1 fix 9), the Godot route and cost (tech 2), the one-widget Godot proof (tech 3), layout survives a skin swap (fix 7), the SVG import rule (tech 5), the out-of-range glyph, the hints-off capture, the CVD pass, and cog-free rings (only half done).\n\nFiles reviewed are in <scratchpad>\\hud\\ (teral.css, the r2-*.html pages and PNGs, council-round1.json).\n\nNote: this is the HUD round-2 step only. The whole-build-plan and story council Tyler asked for is a separate run.",
+  "ranked_fixes": [
+   "1 [major, all 5] Use one gather card on every page. Members preferred the night step-list version ('1 \u00b7 done / 2 \u00b7 done / 3 \u00b7 chopping', 'Thaelun timber \u00d72 of 3') because its progress is shown in words. Use one XP value everywhere: +5 per swing (15 per tree), marked PROVISIONAL, until Tyler answers. Re-render r2-textscale to match: it currently shows '+15 Woodcutting XP' per swing. Fix the note so it reads '15 XP per node \u00f7 3'. Log the canon conflict in OPEN-QUESTIONS.md with options and costs: resource_node_contracts R01 xp 15 per node vs skill_activity_specs '15 XP per legitimate yield'.",
+   "2 [major, Canon] Fix the main-bar supplies to match canon OPEN_LOADOUT_CL01. Slot 4 becomes Uvren Stew \u00d72. Leave water and lantern empty, or tag them 'PROPOSED, not canon'. Correct the 'supplies from OPEN02' comment on all three calm pages.",
+   "3 [major, all 5] Drop teal for the ready slot state (teral.css lines 11 and 295-297, the widget strip caption, the every-state slot strip). Use a straw, brass or white edge flash for ready instead, tagged PROVISIONAL. Keep teal for Anima only until Tyler rules.",
+   "4 [major, Eye/Art/Tech] Replace the flat green clip-art Thaelun. On pilot-background pages, use a real pilot capture with a pilot Thaelun in frame and put the ring and card on that tree; the grip-review and body-review axe captures already exist. Where a stand-in is still needed, make it a shaded mid-grey shape like the mannequin. Keep tree height consistent. If the pilot Thaelun does not match ch33 ('pale segmented trunk, layered fan leaves'), put it on the fix list.",
+   "5 [major, Canon/Eye/Art/Tech] Fit the stand-ins to each camera:\n- Scale the mannequin from a known object (the cabin door is about 2 m).\n- Pose it from behind, third-person view.\n- Show both hands on the axe mid-swing (Tyler 2026-10-27: two-handed).\n- Clip it behind the foreground leaf on the day frame and move it off the bench indoors.\n- Stop the night trunk passing through the cabin.\n- Label the Ruvashi size as a guess.\nBetter still, use the pilot's own rendered mannequin at the follow camera.",
+   "6 [major, Eye/Player] Tie the calm hint slip to the current objective, for example 'Follow the path out of the gate; the knot pin on your map marks the camp'. Show the chop hint only when a Thaelun is near or selected, and never indoors. Add a distance or direction on the tracker row, a labelled objective pin on the minimap, and a 'Directions' request (ch38).",
+   "7 [major, all 5] Bundle the fonts locally with @font-face: Marcellus, Marcellus SC, Atkinson Hyperlegible regular, bold and italic. Add a document.fonts.check() guard that prints FONT FALLBACK when a font is missing, re-render the text-scale measurements, and log both families (OFL 1.1, source, date) in studio/ASSET-LICENCES.md. This was round-1 fix 9 and is still not done.",
+   "8 [major, all 5] Add the dusk frame Tyler asked for (DECISION-LOG 2026-10-27: day, dusk, interior). Show calm and gather states, with the same camera as the day shot and pilot captured at 1920x1080. Check that the straw rim, gold XP fill and 'Neutral \u00b7 territorial' still separate from an orange sky by value. Label the night page 'readability test only, story state not valid'.",
+   "9 [major, Canon; also Eye/Player] Make the Ruvashi frame agree on every page. Remove the OPEN11 roadside numbers (Lv 3, 89 HP, MQ02 variant) from the nest guarder. Until Tyler answers, show no level or HP and the tag 'level pending Tyler', or Lv 10 with HP worked out from the CR001 multipliers and the formula shown.",
+   "10 [major, Eye/Player/Tech] Propose and show reflow rules for 150% and 200% text:\n- Cap the tracker height and let it scroll.\n- Push the companion cards down by the player frame's height.\n- Wrap the bags to two rows or shrink them.\nSay whether ch38's 100-200% maps to text-only scaling or to the existing ui_scale slider (edit_overlay.gd:67 vs game_bridge.gd:842 text_scale). Decide the 12 px floor rule for windows below 1080p: canvas_items stretch gives 10 px at 1600x900 and 8 px at 720p.",
+   "11 [major, Player] Out-of-range slots need a cue that is not colour: a corner glyph and an edge change, plus a 'Too far away' reason line when pressed (ch11/ch38 line 99, round-1 fix). Re-render the slot-state strip.",
+   "12 [major, Player] Render one page with body.nohints: hint slips hidden, but the gather card, the Chop/E prompt and a safety line (for example 'Ruvashi nest ahead') still visible. This round-1 fix was shown only as legend text.",
+   "13 [major, Player; minor, Art] Run a real deuteranopia/protanopia/tritanopia pass on r2-allstates and record it. Fix the colour collisions:\n- --g-B and --friendly share #9ED67F.\n- friendly vs neutral, and B vs Legendary, collide under protanopia.\n- HP green vs hostile collide under deuteranopia.\n- Grade A sits close to Anima teal.\nGive the hostile nest ring a shape change (solid or notched) and draw it. Tint the target HP bar or rim by reaction.",
+   "14 [major, Tech] Write a one-page Godot build route for Teral before building:\n- A 9-slice atlas (StyleBoxTexture, axis_stretch TILE) for panel, card, roll and slot chrome.\n- Label outline_size for text outlines.\n- TextureProgressBar FILL_CLOCKWISE for cooldowns.\n- A desaturate shader or pre-baked grey icons for locked slots.\n- SVG imported at 2x; dashed rims as tiled textures.\nThen build one panel and one action roll in Godot and compare them with the PNG, same camera and light, untested until run.",
+   "15 [major, Tech; process] Copy the HUD round-1 and round-2 files out of the temp scratchpad into an agent-owned path, for example docs/specs/rebuild/hud/round-2/, without duplicating PNGs that are already tracked. Write the journal entry with both council results, add a dated STATUS.md line, and log any decisions (AGENTS rules 5 and 8).",
+   "16 [minor, Canon/Eye/Art/Player] Make the level 1 calm view less busy:\n- The Lv 1 bar shows Measured Blow only. Shield Turn and Iron Guard move to the spellbook (N), unless Tyler wants locked previews on the bar (ch40: no fabricated learned actions).\n- Fade the empty second bar until something is placed (Layout A positions and 12+12 capacity kept), pending Tyler.\n- Move the review-notes box out of the frame into a caption, so the main capture is the HUD alone.",
+   "17 [minor, Canon/Eye] Fix the interior story state. Indoors is MQ01_01: show the MQ01_01 objective, XP 0/219 and the OPEN02 'Pack for departure' beat, with no Thaelun hint and no axe. Or label the page 'contrast test only'. Fix the stale 'past the homestead garden gate' header comment on all three calm pages.",
+   "18 [minor, Canon/Eye/Player/Tech] Use one wording for interrupting a gather on every page, for example 'Press E once to chop all 3 swings. Moving stops it.' Add to OPEN-QUESTIONS whether the leftover timber stays on the tree and whether E resumes or restarts. Log the hold-to-tap input change as a code task with tests: the pilot is built and tested as a hold.",
+   "19 [minor, Art] Give the panels a wood identity:\n- Baked low-contrast grain with 6-10% value variation.\n- A carved bevel or inset groove on the player, target, minimap and gather frames.\n- Slightly heavier brass corners.\nKeep it 9-slice friendly and judge it at thumbnail size against round-1 mockup-2.",
+   "20 [minor, Art] Portrait rings still read as gears: about 20 evenly spaced knot beads. Use fewer, irregular knots, or a wrapped straw cord or a carved band. Test the silhouette as solid black at 100%.",
+   "21 [minor, Canon/Player] Add the missing 2026-10-27 onboarding pieces:\n- A provisional Field Notes result on Examine ('Thaelun added to Field Notes', PROVISIONAL).\n- One styled subtitle line with a speaker name for the family starter guide, as ch11 requires.\nRe-ask Tyler the Field Notes location.",
+   "22 [minor, Player] Show the micro-menu names visibly on focus, for example a pinned 'K \u00b7 Professions'; ch11 says no hover-only interactions. Label the minimap T/M buttons. Until Tyler picks a key, draw the hints key as '[?]' so the frame does not show the H/Housing clash as a working binding.",
+   "23 [minor, Canon] Remove things the every-state sheet could not show at that moment. Swap Rough Aerul (mineral seam, and the starter kit has no pick) for a material the loadout can reach. Show the starter sword as 'bound \u00b7 equipped'. Tag 'Aren' as PLACEHOLDER or show 'Your name'.",
+   "24 [minor, Eye/Player] Clean up invented or jargon text:\n- Drop the player Measured Blow cast bar ('PREPARING \u00b7 hit lands at 0.22 s') or mark it PROVISIONAL.\n- 'no one else can take it' becomes 'Your own share \u00b7 regrows in 5 min'.\n- '3 yield' becomes '3 timber'.\n- Fix the textscale card showing 'Swing 1 of 3' with an unpressed Chop button.\n- Add a keyboard route to unpin ('right-click or Esc').",
+   "25 [minor, Art] Add the action-bar icons to the STAND-IN tag, or paint 3-4 lit icons (sword, axe, stew, tool) to the TARGET finish so the frame art is judged against real icon weight.",
+   "26 [minor, Tech] Write these into the spec for the Godot build:\n- A layout schema version and a migration that clamps saved rects. Add a headless test: load a custom layout, swap the skin, check no overlap and nothing off-screen, using the isolated user dirs.\n- A HUD perf budget: one atlas, HUD on vs off GPU ms and draw calls. The pilot gather scene already runs about 26-30 ms against the 12 ms budget.\n- An anchoring rule for the world-anchored gather card: unproject, clamp to a safe margin, fallback slot when off-screen, smoothing.\n- An SVG import rule next to PLAYBOOK section 17."
+  ],
+  "questions_for_tyler": [
+   "Woodcutting XP per Thaelun tree: 15 in total (5 per swing), or 15 per timber (45 per tree)?",
+   "If you stop chopping after swing 2, does the last timber stay on the tree for later, or does the tree reset?",
+   "After stopping, does pressing E again resume the swings or start over?",
+   "Which gather card do you like: (A) the number grid '3 timber \u00b7 10 s \u00b7 15 XP', or (B) the step list '1 done \u00b7 2 done \u00b7 3 chopping'?",
+   "Ruvashi by the MQ01 trail: the level-10 forest one, or a weaker local one?",
+   "Starter pack has Uvren Stew \u00d72 but no water or lantern. Add water and a lantern, or keep only the stew?",
+   "Teal means Anima. Can teal also mean 'ability ready', or keep it Anima-only?",
+   "Unlearned abilities (Shield Turn, Iron Guard): show them locked on your bar, or keep the bar empty until learned?",
+   "Should the empty second action bar stay hidden until you put something on it?",
+   "Should the hint slip always point to your current goal, with chopping tips only when you're near a tree?",
+   "H opens Housing. Which key should turn hints on and off?",
+   "Text size 100-200%: grow only the words, or grow the whole HUD?",
+   "At 200% text, is a capped, scrolling quest list OK?",
+   "In a small window (1280x720), keep a 12 px text minimum, or allow smaller text?",
+   "Stand-in tree in the pictures: the pilot's real 3D Thaelun, or a plain grey shape?",
+   "More visible wood grain and carving on the main frames, or keep them quiet?",
+   "Where should Field Notes live: a micro-menu button, its own key, or a tab in the Map & Quest Log?",
+   "How should the family guide talk: a named subtitle line, a speech bubble, or inside the hint slip?",
+   "Do you want to see a dusk version before you judge the theme?",
+   "OK to build one panel and one action bar in Godot first and compare them with the picture before reskinning everything?"
+  ]
+ }
+}
