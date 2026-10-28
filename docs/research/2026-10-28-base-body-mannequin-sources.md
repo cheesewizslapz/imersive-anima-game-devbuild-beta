@@ -30,6 +30,6 @@ Do not model a body from scratch. Studios and solo devs start from a proven base
 | C | Blender Studio stylised male base mesh, then Rigify | High; needs a 49 MB download (Tyler's OK) | Very clean topology for sculpting; no rig or game clips; not what the warrior uses |
 
 ## Gaps and what is untested
-- Nothing here is tested in Godot 4.7 yet: BoneMap mapping of the Quaternius skeleton to `SkeletonProfileHumanoid`, the UAL clips on our controller, and the `TreeChopping_Loop` grip (one- or two-handed is unchecked; Tyler chose a two-handed axe).
+- Update 2026-10-28 night: the mannequin imports in Godot 4.7.2 with the BoneMap applied (skeleton `GeneralSkeleton`, humanoid bone names) and the clips play (core tests 4/4). `TreeChopping_Loop` is unarmed and one-handed (hands 0.88-1.16 m apart); see `2026-10-28-two-handed-chop-routes.md`. Not tested: the clips on our player controller.
 - The Superhero_Male's head-unit proportions are not measured yet (target from Tyler: 8 heads; Wikipedia's heroic figure is 8.5).
 - Deformation-topology rules above are from search summaries only.

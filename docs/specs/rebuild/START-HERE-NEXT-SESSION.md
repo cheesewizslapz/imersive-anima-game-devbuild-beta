@@ -32,6 +32,7 @@ Tyler had surgery on 2026-10-27 (wisdom teeth). Keep his side to quick taps.
 - **Canon audit:** `canon-audit/` holds 484 verified findings, `00-SUMMARY.md` (131 questions in topics A-L) and `ANSWERS.md`. Topics A and B are answered; topic C is answered through Q37. **Continue with Q38-41, then D onward, 4 taps at a time.** OPEN-QUESTIONS 52-54 (item tier per instance, drop-name epithets, one picture per weapon shape) also need Tyler.
 
 ## First things to do next session
+0. **Start with the "Needs Tyler" list** at the top of `journal/2026-10-28-new-master-and-grey-mannequin.md` (mannequin approval, face, 7.8 vs 8 heads, chop route with the CMU download OK, warrior references, run the sync).
 1. **Done 2026-10-28:** the item-art baseline (Neralith Longsword icon, `item-art/neralith-longsword/`) is approved. Its recipe is in DECISION-LOG. Not yet imported into Godot.
 2. Continue the canon-audit questions at topic C Q38. Write each answer into `canon-audit/ANSWERS.md` and DECISION-LOG.
 3. **Done 2026-10-28:** the new master `C:\LocalStudio\GameEngine\immersive-anima-v5` (lean pilot copy, synced to `game-v5/`), the ported test runner (`python -I tests/run_suite.py --tier core`: import, compile, boot, mannequin), and the grey mannequin built from the researched base body (Quaternius Superhero_Male, CC0, 1.80 m, 65 bones, 86 UAL clips; `source/build_mannequin_base.py`). Check its council verdict and Tyler's approval in DECISION-LOG.

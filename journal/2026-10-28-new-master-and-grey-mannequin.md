@@ -1,5 +1,22 @@
 # New master (v5), test runner and the grey mannequin baseline — Claude, 2026-10-28
 
+## Needs Tyler (morning)
+1. **Approve the grey mannequin** (sheets in `immersive-anima-v5/assets/characters/mannequin/review/`: `sheet_rest.jpg`, `sheet_clips_34.jpg`, `sheet_rom.jpg`, `sheet_hands.jpg`) with the council's final verdict (`review/council-mannequin-2.json`).
+2. **Face:** the base body has a sculpted face (your warrior shares it). Keep it, or hide the eyes and brows on the grey mannequin only?
+3. **Height in heads:** it measures about 7.8 heads, not 8. Keep it (matches your warrior's body) or push it to 8?
+4. **Two-handed chop route** (`docs/research/2026-10-28-two-handed-chop-routes.md`): recommended = download CMU 79-1 "chopping wood" (free; ASF/AMC + video, a few MB; needs your OK), retarget it as the timing base, then hand-key the five key poses. Alternatives: hand-key only from reference, or check Mixamo with your login.
+5. **Orange warrior:** when you're ready, share your better references (Claude's renders are not used).
+6. **Sync:** run `C:\LocalStudio\Tools\Sync-To-GitHub.cmd` to put `game-v5/` on GitHub (the new line is in; backup in `Backups/tools-2026-10-28/`).
+
+## Overnight log (after Tyler went to bed)
+- Council round 1 on the mannequin: fix first, about 6.8/10, no blockers (`review/council-mannequin-1.json`).
+- Studio licence row added for Superhero_Male + UAL 1-2 (CC0).
+- `tests/test_mannequin.gd` strengthened: required clip names, looping clips, the right hand really moves at mid-clip (0.86 m), BoneMap applied. Core tier 4/4 PASS, 0 import warnings (run 20261028-051715).
+- New review renders (`source/review_mannequin.py`, read-only on the .blend): rest with a 1.80 m ruler and head ticks; 12 library frames front and 3/4 with known weak spots marked (hip/glute bulge and pinch; neck sinking into the shoulders); range of motion posed by exact geometry (overhead, two hands on one handle, two-handed wind-up, torso twist 45 deg, head turn 70 deg, wrist twist); hand close-ups (open, fist, grip). Checked by eye: poses come out as intended; the torso twist reads weakly in the front view.
+- BoneMap: read the official Godot retargeting docs; the pilot's `ual_bone_map.tres` fits except `Jaw` (no jaw bone), so v5 uses `mannequin_bone_map.tres` with Jaw cleared, set in `mannequin_grey.glb.import` with the pilot's proven options. Godot now imports the skeleton as `GeneralSkeleton` with humanoid names, and the clips still play.
+- Two-handed chop research: the library chop is unarmed and one-handed (hands 0.88-1.16 m apart); a scan of all 86 clips found no two-handed swing; CMU 79-1 checked on its real pages. Written up in `docs/research/2026-10-28-two-handed-chop-routes.md` (+ index row).
+- Housekeeping: `_fork-backup/.gdignore` and `project.godot.bak` so Godot ignores the backups.
+
 ## Goal
 Start-page step 3: make the fresh pilot copy as the new master, port the save-isolating test harness, and build the grey mannequin baseline (body + rig + bend test + Godot import), with Tyler choosing at each step.
 
