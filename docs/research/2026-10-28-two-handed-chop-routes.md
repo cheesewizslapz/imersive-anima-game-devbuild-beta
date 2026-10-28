@@ -10,7 +10,7 @@ No clip we own is a two-handed swing, so the chop must be made. Best route: **re
 ## What we own (LOCAL, measured)
 - Universal Animation Library `TreeChopping_Loop` (24 frames): the hands stay **0.88-1.16 m apart** the whole clip, so it is an unarmed, one-handed swing, not a two-handed axe chop. (Correction to the 2026-10-27 report, which said the free UAL2 has no chop: the copy on the PC does have this clip.)
 - A scan of all 86 clips (`v5/source/scan_two_hand_clips.py`, results in `assets/characters/mannequin/review/two_hand_scan.json`): the only clips with the hands together are `Idle_FoldArms_Loop` and the pistol aims. **No two-handed swing** to patch.
-- The mannequin can already hold a two-handed grip and an over-the-shoulder two-handed wind-up without collapse (range-of-motion sheet, posed by exact two-bone geometry; Blender renders only).
+- Corrected after council round 2: the hands can reach each other in front and overhead (range-of-motion sheet; wrists placed by geometry, open hands, no handle). A real closed grip on a haft and an axe wind-up are **untested** until the chop key poses are blocked. The overhead-crossed pose shows a **left-shoulder collapse** (flat stump when the arm crosses behind the head): a known weak spot to re-check on the real chop pose.
 
 ## Sources checked tonight (SOURCED)
 - CMU subject 79: trial 1 is "chopping wood"; trial 4 digging; "all at 60 fps"; formats ASF/AMC, C3D, TVD, MPG/AVI video; **BVH not listed for this subject** ([CMU subject 79](http://mocap.cs.cmu.edu/search.php?subjectnumber=79)). Whether trial 1 is two-handed is **not verified** (needs the video).

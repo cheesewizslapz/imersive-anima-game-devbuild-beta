@@ -8,6 +8,13 @@
 5. **Orange warrior:** when you're ready, share your better references (Claude's renders are not used).
 6. **Sync:** run `C:\LocalStudio\Tools\Sync-To-GitHub.cmd` to put `game-v5/` on GitHub (the new line is in; backup in `Backups/tools-2026-10-28/`).
 
+7. **Council round 2 (last):** fix first, 1 of 3 passed, about 7.4/10, no blockers (`review/council-mannequin-2.json`). Its main points, not fixed tonight because Tyler asked to pause:
+   - My range-of-motion labels overclaimed: "two hands on one handle" and the "wind-up" show open, crossed hands with no handle (corrected in the chop-routes doc; the sheet labels still need fixing).
+   - New weak spot: the left shoulder collapses into a flat stump when the arm crosses behind the head, which is the key chop pose. Re-check on the real chop; no blind weight repaint.
+   - The "0 import warnings" claim cites a run that did not reimport; the clean reimport is run 20261028-051622. The test runner does not yet fail on plain ERROR/WARNING lines.
+   - Nothing yet shows the mesh deforming correctly in Godot after the BoneMap rest rewrite; all posed pictures are Blender renders.
+   - The journal Wins section below is partly stale (hand moved 0.881 m, BoneMap and chop are now settled).
+
 ## Overnight log (after Tyler went to bed)
 - Council round 1 on the mannequin: fix first, about 6.8/10, no blockers (`review/council-mannequin-1.json`).
 - Studio licence row added for Superhero_Male + UAL 1-2 (CC0).
