@@ -40,3 +40,40 @@ Lock the look, references, tie-breaker and sound direction with Tyler on one pag
 
 ## Honest rating
 8/10: the target is set by Tyler and fits canon. The first question round was too abstract.
+
+---
+
+# Continued: step 1 review, restart from the pilot, research batch — Claude Code, 2026-10-27 (later)
+
+## Goal
+Run step 1 (Tyler plays and sorts keep / fix / cut), then research everything Tyler said we don't know how to do, reading real pages.
+
+## What was made
+- Tools installed: GitHub CLI (signed in), ripgrep, jq.
+- `docs/specs/rebuild/STEP1-REVIEW.md`, feedback added to `tyler-feedback.md`, OPEN-QUESTIONS 42-45.
+- Research (6 reports, all researched and untested): pro workflow, animation and rigging, every Blender area, world depth (20-rule checklist), alien-world sound (golden set plus danger zones), gathering interaction. Add-on inventory is still running.
+- `studio/PLAYBOOK.md` section 17: the asset standard.
+- Velluun farm-animal blockout (`docs/specs/rebuild/concepts/`), rendered with headless Blender.
+- Memories: baseline-first, research-reads-pages, and a deep question line before every build.
+
+## Wins
+- Tyler saw v4.3's campaign (construction-worker NPCs again) and chose to restart from the pilot, the one build he had approved. The decision came early, before more work went into v4.3.
+- Many decisions made by tap questions: gathering option A, Field Notes, a family guide, farm animals (tame Ruvashi, Tharuun, the new Velluun), world facts, a two-handed axe, hollow-wood chimes, the CMU mocap route, a mannequin first and the chop first.
+- Spot checks passed: CMU allows use in sold products (opened page), Godot name suffixes match the docs, Thaelun and Veyrite are canon names.
+
+## Fails
+- My first searches used only search summaries. Tyler had noticed this happening before, and he was right. Fixed by rule.
+- One Python write turned `\a` in a path into a bell character. Fixed by writing scripts to a file.
+- The first blockout render hid B's strands and cut off C. Caught on my own check before Tyler saw it.
+
+## Lessons
+- Read the real page, always. (promote to LESSONS)
+- The pilot's gathering was 32 checkpoints of code-solved arms. Code can't fix bad weights or a missing clip. (promote)
+- Check canon before answering a design wish. The farm and the instrument were gaps, not contradictions; the Ruvashi and Tharuun already existed.
+
+## Untested / open
+- Everything researched is untested in our engine. The first proof is the grey mannequin rig plus a two-handed chop, then the 30 x 30 m world corner.
+- 48 "secret" findings from Mother Sentinel still need Tyler (later; he is recovering from surgery).
+
+## Honest rating
+7/10. Good decisions and real research, but nothing new runs in the game yet. That is expected for a review and research step.
