@@ -1,7 +1,7 @@
 # Item-art baseline: Neralith Longsword icon — Claude, 2026-10-28
 
 ## Goal
-The first painted item icon, as the look baseline for all item art (one baseline per asset type). Tyler chose every look decision in tap rounds (DECISION-LOG 2026-10-28). "Done" = Tyler approves the look; not reached yet.
+The first painted item icon, as the look baseline for all item art (one baseline per asset type). Tyler chose every look decision in tap rounds (DECISION-LOG 2026-10-28). "Done" = Tyler approves the look. **Reached: Tyler approved it as the item-art baseline on 2026-10-28.**
 
 ## What was made
 `docs/specs/rebuild/item-art/neralith-longsword/`: `build_icon.py` (Blender 5.2 headless: model to the longsword data card, materials, lights, Cycles OptiX render, glint anchors), `finish_icon.py` (per-size finish: painted blade sweep and veins, rim, outline, glints), `neralith_longsword_icon.blend` (true-scale model), icons at 1024/512/256/128/96/64/48, `icon-check.html/.jpg`, `anchors.json`, three council verdicts. The round-4 tooltip shows the icon with `?icon=painted`.
@@ -35,7 +35,8 @@ The first painted item icon, as the look baseline for all item art (one baseline
 Render: Cycles, 160 samples, OptiX GPU, 1024 px, about 20 s per render (estimate from the run log). Councils: three runs of 4 agents, about 360-430k subagent tokens and 3-5.5 min each (measured).
 
 ## Untested / open
+After the third council Tyler chose slate-blue set-in veins, an obvious sweep at bar size and a true-size pommel; those changes were not re-reviewed by the council before he approved.
 Godot import (Filter Linear, Fix Alpha Border, atlas padding); vein style at large sizes; sweep strength at bar size; pommel size on icons. Three questions are with Tyler.
 
 ## Honest rating
-7/10 as an icon mockup: right shape, right materials and readable small, but not yet the approved baseline.
+7.5/10 as an icon: right shape, right materials, readable small, and approved by Tyler as the baseline. Engine import is still untested.

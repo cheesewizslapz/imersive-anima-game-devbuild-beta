@@ -32,7 +32,7 @@ Tyler had surgery on 2026-10-27 (wisdom teeth). Keep his side to quick taps.
 - **Canon audit:** `canon-audit/` holds 484 verified findings, `00-SUMMARY.md` (131 questions in topics A-L) and `ANSWERS.md`. Topics A and B are answered; topic C is answered through Q37. **Continue with Q38-41, then D onward, 4 taps at a time.** OPEN-QUESTIONS 52-54 (item tier per instance, drop-name epithets, one picture per weapon shape) also need Tyler.
 
 ## First things to do next session
-1. Item-art baseline: one painted Neralith Longsword icon (Tyler said yes on 2026-10-28). Deep question round first, then the council, then Tyler.
+1. **Done 2026-10-28:** the item-art baseline (Neralith Longsword icon, `item-art/neralith-longsword/`) is approved. Its recipe is in DECISION-LOG. Not yet imported into Godot.
 2. Continue the canon-audit questions at topic C Q38. Write each answer into `canon-audit/ANSWERS.md` and DECISION-LOG.
 3. Then, with Tyler: make the fresh pilot copy (the new master), port the save-isolating test harness, and start the grey mannequin baseline (deep question round first, then the council).
 4. A HUD pass in the near-black style for the other widgets (player frame, gather card, bars), using round 4's tooltip as the reference.
