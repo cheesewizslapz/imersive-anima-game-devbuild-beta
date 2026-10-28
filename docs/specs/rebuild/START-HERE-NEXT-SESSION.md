@@ -1,4 +1,4 @@
-# Start here: rebuilding Immersive Anima with Tyler (written 2026-10-28)
+# Start here: rebuilding Immersive Anima with Tyler (updated 2026-10-28, late)
 
 The previous start page is kept as `START-HERE-2026-10-27.md`. Read this page first, then only the files it names. Don't redo work that is already done.
 
@@ -7,7 +7,7 @@ The previous start page is kept as `START-HERE-2026-10-27.md`. Read this page fi
 2. **Build with Tyler.** One small step, show it, he approves. Before every build, ask a deep line of tap questions (AskUserQuestion, up to 4 per round, several rounds).
 3. **One baseline per asset type** before making more of it. No bulk build-outs.
 4. **The build council** (`.claude/workflows/council-review.js`, PLAYBOOK section 18) reviews every build step before Tyler sees it: at most 2 fix rounds, then show him honestly with the open problems.
-5. **Research reads the real pages** and quotes them. Free tools first.
+5. **Research reads the real pages** and quotes them. Free tools first. **No guessing (Tyler, 2026-10-28).** Anything you do not already know how to make or decide, you research first: find how other people and studios do it, collect real references (pages you opened and quote, images, existing assets on the PC), and show the references with the plan before building. Never improvise anatomy, art, systems or numbers by trial and error. If a first attempt fails, stop and research; do not keep tuning blind.
 6. Ask before running Godot. Godot runs only through `python -I tests/run_suite.py`, or with Tyler's OK through his launcher.
 7. Records every task: `journal/`, one line in `STATUS.md`, decisions in `studio/DECISION-LOG.md`.
 Tyler had surgery on 2026-10-27 (wisdom teeth). Keep his side to quick taps.
@@ -28,13 +28,16 @@ Tyler had surgery on 2026-10-27 (wisdom teeth). Keep his side to quick taps.
   - the starting area is **150 x 150 m, built in zones**; the whole map gets reshaped over time (keep the Tree and the islands);
   - the old hub becomes normal world; the garage is gone from this game;
   - level and story are separate tracks (boosting allowed; story unlocks the world; story quests scale; catch-up after the first finish).
-- **HUD:** new skin, same Layout A, theme "Teral" (the traveller's kit), Anima = teal used only with meaning, dark panels. Round 3 is in `hud/round-3/`. The council gave it fix-first 6.6/10 after 3 rounds, with no blockers. **Tyler has NOT seen round 3 yet:** show him `r3-calm-pilot-day.jpg`, `r3-gather-pilot-night.jpg` and `r3-detail-sheet.jpg` first, with the honest council list (`council-round3.json`) and its 20 questions.
-- **Canon audit:** `canon-audit/` holds 484 verified findings (63 major), 23 area reports, `00-SUMMARY.md` (top 25, 131 questions in topics A-L, and a fix order) and `ANSWERS.md`. Topic A is answered and topic B is partly answered. **Continue with topic B (Q17-22, Q24-25), then C onward, 4 taps at a time.**
+- **HUD:** new skin, same Layout A, theme "Teral". Tyler saw round 3 on 2026-10-28 (answers in DECISION-LOG: 45 Woodcutting XP per tree, stopping loses progress per ch60, F1 hints, family-token keepsake). He found the look "boring, doesn't pop": panels are now **near-black with a warm edge** and grades use **classic full-strength colours (D warm off-white)**. Round 4 (`hud/round-4/`) redid the **item tooltip** only: Diablo banner on top, WoW lines below, subtle crafted touches, Thaelun fan-leaf motif; small council 2/3 pass. Still a mockup; swords are stand-ins. The rest of the HUD needs a pass in the new near-black style.
+- **Canon audit:** `canon-audit/` holds 484 verified findings, `00-SUMMARY.md` (131 questions in topics A-L) and `ANSWERS.md`. Topics A and B are answered; topic C is answered through Q37. **Continue with Q38-41, then D onward, 4 taps at a time.** OPEN-QUESTIONS 52-54 (item tier per instance, drop-name epithets, one picture per weapon shape) also need Tyler.
 
 ## First things to do next session
-1. Show Tyler HUD round 3 and ask the council's questions (start with: XP per tree, stop-progress vs ch60, the hints key, the keepsake shape).
-2. Continue the canon-audit questions from topic B. Write each answer into `canon-audit/ANSWERS.md` and DECISION-LOG.
-3. Then, with Tyler: make the fresh pilot copy (the new master), port the save-isolating test harness, and start the grey mannequin baseline (deep question round first, then the council).
+0. **Start with the "Needs Tyler" list** at the top of `journal/2026-10-28-new-master-and-grey-mannequin.md` (mannequin approval, face, 7.8 vs 8 heads, chop route with the CMU download OK, warrior references, run the sync).
+1. **Done 2026-10-28:** the item-art baseline (Neralith Longsword icon, `item-art/neralith-longsword/`) is approved. Its recipe is in DECISION-LOG. Not yet imported into Godot.
+2. Continue the canon-audit questions at topic C Q38. Write each answer into `canon-audit/ANSWERS.md` and DECISION-LOG.
+3. **Done 2026-10-28:** the new master `C:\LocalStudio\GameEngine\immersive-anima-v5` (lean pilot copy, synced to `game-v5/`), the ported test runner (`python -I tests/run_suite.py --tier core`: import, compile, boot, mannequin), and the grey mannequin built from the researched base body (Quaternius Superhero_Male, CC0, 1.80 m, 65 bones, 86 UAL clips; `source/build_mannequin_base.py`). Check its council verdict and Tyler's approval in DECISION-LOG.
+   Next: the two-handed chop clip (check whether UAL TreeChopping is two-handed; research first), the BoneMap (reuse `assets/character/ual_bone_map.tres`). The orange warrior needs a lot of work; ask Tyler for his better references before touching it (do not use Claude's renders).
+4. A HUD pass in the near-black style for the other widgets (player frame, gather card, bars), using round 4's tooltip as the reference.
 
 ## Housekeeping
 - Branch `claude/rebuild-docs-setup-03e30f`, PR #26 (open; Tyler merges, then runs `C:\LocalStudio\Tools\Sync-To-GitHub.cmd`). GitHub CLI is installed and signed in.

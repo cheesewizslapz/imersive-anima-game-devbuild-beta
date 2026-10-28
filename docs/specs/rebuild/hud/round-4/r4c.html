@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HUD round 4 combined tooltip, fix 1</title>
+<!-- Render: r4c.html?bg=day | ?bg=night | ?bg=interior&ts=2&lvl=7 (backgrounds: pilot-*.jpg beside this file; real pilot screenshots) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Marcellus&family=Marcellus+SC&display=block" rel="stylesheet">
+<script>
+  const q = new URLSearchParams(location.search);
+  const TS = parseFloat(q.get('ts') || '1');
+  document.documentElement.style.setProperty('--ts', TS);
+  window.R4 = { bg: q.get('bg') || 'day', ts: TS, lvl: parseInt(q.get('lvl') || '12', 10), icon: q.get('icon') === 'painted' };
+</script>
+<style>
+:root{
+  --ts:1;
+  /* grade colours: classic full strength, but D is warm off-white (Tyler 2026-10-28). PROVISIONAL mapping */
+  --gD:#e6d8bc; --gC:#ffffff; --gB:#1eff00; --gA:#0070dd; --gS:#a335ee; --gL:#ff8000;
+  --up:#1eff00; --bad:#ff5a45; --gold:#ffd100;
+  --edge:#8a6738; --edge-hi:#d2a868;
+  --txt:#f2ece2; --soft:#e9e0d0; --mute:#a99e8e; --dim:#958b7c; --parch:#cbb894;
+  --disp:'Marcellus',serif; --dispsc:'Marcellus SC',serif; --sans:'Atkinson Hyperlegible',sans-serif;
+  --f12:calc(var(--ts)*12px); --f13:calc(var(--ts)*13px); --f14:calc(var(--ts)*14px); --f15:calc(var(--ts)*15px);
+  --f16:calc(var(--ts)*16px); --f25:calc(var(--ts)*25px); --f32:calc(var(--ts)*32px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{position:relative;font-family:var(--sans);color:var(--txt);background:center/cover no-repeat}
+.lab{position:absolute;left:0;top:0;right:0;height:30px;padding:6px 14px;font:13px/18px var(--sans);background:rgba(0,0,0,.78);color:#ddd;z-index:9}
+.lab b{color:#fff}
+.style-tag{position:absolute;font:20px/1 var(--dispsc);letter-spacing:.06em;color:#fff;padding:8px 14px 8px 12px;background:rgba(8,6,5,.82);border-left:3px solid var(--edge-hi);text-shadow:0 1px 2px #000}
+.style-tag small{font:14px var(--sans);letter-spacing:0;color:var(--mute);margin-left:8px}
+.ctx{position:absolute;font:13px/1.3 var(--sans);color:#e8e0d2;background:rgba(0,0,0,.62);padding:3px 8px;border-radius:3px}
+
+/* ---------- the tooltip ---------- */
+.c{position:absolute;width:384px;font-size:var(--f15);line-height:1.38;
+  background:linear-gradient(180deg,rgba(20,15,11,.97),rgba(11,8,6,.97));
+  border:1px solid var(--edge);border-radius:4px;
+  box-shadow:inset 0 0 0 1px #000,inset 0 0 0 3px rgba(138,103,56,.22),0 14px 32px rgba(0,0,0,.68)}
+/* domed bronze rivets at the four corners (crafted touch) */
+.rv{position:absolute;width:9px;height:9px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 35% 30%,#f3d49a 0,#b88a4a 40%,#5a3d1c 80%);box-shadow:0 1px 1px #000,0 0 0 1px rgba(0,0,0,.6)}
+.rv.tl{left:5px;top:5px}.rv.tr{right:5px;top:5px}.rv.bl{left:5px;bottom:5px}.rv.br{right:5px;bottom:5px}
+
+.c .hd{position:relative;min-height:150px;padding:16px 150px 14px 18px;border-radius:3px 3px 0 0;
+  background:linear-gradient(180deg,var(--rwash2) 0%,rgba(0,0,0,0) 34%);
+  border-bottom:1px solid var(--rc)}
+/* thin stitched rail under the banner */
+.c .hd::after{content:"";position:absolute;left:8px;right:8px;bottom:-5px;border-bottom:1px dashed rgba(210,168,104,.55)}
+.c .glow{position:absolute;right:0;top:0;bottom:0;width:230px;overflow:hidden;border-radius:0 3px 0 0;
+  background:radial-gradient(70% 70% at 62% 48%,var(--rwash) 0%,transparent 72%)}
+.c .wm{position:absolute;right:6px;top:14px;width:150px;height:150px;opacity:.22}
+.c .art{position:absolute;right:4px;top:6px;width:146px;height:146px;
+  filter:drop-shadow(0 0 12px var(--rglow)) drop-shadow(0 4px 6px rgba(0,0,0,.85))}
+.c .eqtag{position:relative;display:inline-block;font:700 var(--f12)/1 var(--sans);letter-spacing:.12em;color:#f2e6d0;
+  background:linear-gradient(180deg,#6b4527,#4a2e18);padding:5px 9px 4px;border-radius:2px;margin-bottom:8px;
+  box-shadow:0 1px 2px #000;outline:1px dashed rgba(236,206,156,.55);outline-offset:-3px}
+.c .nm{position:relative;font:var(--f25)/1.08 var(--dispsc);color:var(--rc);text-shadow:0 2px 2px #000,0 0 2px #000}
+.c .ty{position:relative;display:flex;align-items:center;gap:8px;margin-top:8px;font:var(--f16) var(--disp);color:var(--soft)}
+.c .pill{font:700 var(--f13)/1 var(--sans);letter-spacing:.04em;color:var(--ptxt);background:var(--rc);padding:4px 7px 3px;border-radius:3px;box-shadow:0 1px 2px #000}
+.c .tier{position:relative;margin-top:5px;font-size:var(--f14);color:var(--gold);text-shadow:0 1px 2px #000}
+
+.c .bd{padding:14px 18px 14px}
+.c .pw{display:flex;align-items:baseline;gap:8px}
+.c .pw b{font:var(--f32)/1 var(--disp);color:#fff;text-shadow:0 2px 3px #000}
+.c .pw span{font-size:var(--f15);color:var(--mute);letter-spacing:.04em}
+.c .pw .delta{margin-left:auto;font:700 var(--f15) var(--sans);color:var(--up);border:1px solid rgba(30,255,0,.45);padding:2px 8px;border-radius:3px;background:rgba(30,255,0,.08);white-space:nowrap}
+.c .pw .delta.off{color:var(--mute);border-color:rgba(169,158,142,.45);background:none;font-weight:400}
+.c .cmp{margin-top:6px;font-size:var(--f14);color:var(--soft)}
+.c .cmp .g{color:var(--up)}
+.c .cmp .k{color:var(--mute)}
+.c .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.c .sub{color:var(--txt);margin-top:4px}
+.c .gap{height:8px}
+.c .bon{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px;color:var(--up)}
+.c .bon .an{margin-left:auto;font:var(--f14) var(--disp);color:var(--dim);white-space:nowrap}
+.c .pill,.c .nw{white-space:nowrap}
+.c .arw{font-size:var(--f12);color:var(--up);vertical-align:1px}
+.c .arw.off{color:var(--mute)}
+.c .nm.lead{color:var(--nmc)}
+.c .note{color:var(--mute);font-style:italic}
+.c .sock{display:flex;align-items:center;gap:8px;color:var(--mute);margin-top:3px}
+.c .sock i{width:calc(var(--ts)*15px);height:calc(var(--ts)*15px);border-radius:50%;flex:none;border:2px solid #8b7a62;background:radial-gradient(circle at 40% 35%,#3a3026,#070504);box-shadow:inset 0 0 3px #000}
+.c .sock.locked i{border-style:dashed;opacity:.6}
+.c .sprig{display:flex;align-items:center;gap:10px;margin:10px 0 8px}
+.c .sprig::before,.c .sprig::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(210,168,104,.5),transparent)}
+.c .sprig svg{width:calc(var(--ts)*26px);height:calc(var(--ts)*18px);color:#c49a5c}
+.c .ft{font-size:var(--f14);color:var(--mute)}
+.c .ft .w1{color:var(--txt)}
+.c .ft .req-bad{color:var(--bad);font-weight:700}
+.c .ft .sm{font-size:var(--f13);color:var(--dim)}
+.c .flav{margin-top:8px;color:var(--parch);font-style:italic}
+.c .new{margin-top:4px;font-size:var(--f14);color:var(--edge-hi)}
+.c .keys{margin-top:8px;padding-top:7px;border-top:1px solid rgba(210,168,104,.15);font-size:var(--f13);color:var(--dim)}
+.c .keys kbd{font:700 var(--f12) var(--sans);color:#f2e6d0;background:#2a2017;border:1px solid #6b5233;border-bottom-width:2px;border-radius:3px;padding:1px 5px;margin-right:4px}
+/* 200% text: two-column reflow */
+.c.wide .bd{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
+.c.wide .bd .sprig.mid{display:none}
+/* compact equipped strip (used under the hovered card at large text) */
+.eqs{position:absolute;display:flex;align-items:center;gap:14px;padding:10px 16px;font-size:var(--f15);white-space:nowrap;
+  background:linear-gradient(180deg,rgba(20,15,11,.97),rgba(11,8,6,.97));border:1px solid var(--edge);border-radius:4px;
+  box-shadow:inset 0 0 0 1px #000,0 10px 24px rgba(0,0,0,.6)}
+.eqs svg{flex:none;width:calc(var(--ts)*34px);height:calc(var(--ts)*34px)}
+.eqs .nm{font:var(--f16) var(--dispsc);color:var(--gD);text-shadow:0 2px 2px #000}
+.eqs .m{color:var(--mute)}
+.eqs .eqtag{font:700 var(--f12)/1 var(--sans);letter-spacing:.12em;color:#f2e6d0;background:linear-gradient(180deg,#6b4527,#4a2e18);padding:5px 9px 4px;border-radius:2px;outline:1px dashed rgba(236,206,156,.55);outline-offset:-3px}
+
+.notes{position:absolute;left:0;right:0;bottom:0;padding:9px 18px;background:rgba(0,0,0,.84);font:13px/1.45 var(--sans);color:#d8d0c2;z-index:9;columns:2;column-gap:40px}
+.notes b{color:#fff}
+.pv{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.06em;padding:3px 5px 2px;border-radius:2px;margin-right:4px;vertical-align:1px}
+.pv.p{background:#e9b949;color:#1a1206}.pv.s{background:#cfd8e3;color:#0d1520}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="vBlade" x1="0" x2="1"><stop offset="0" stop-color="#ece6da"/><stop offset=".48" stop-color="#bdb5a7"/><stop offset=".52" stop-color="#8d857a"/><stop offset="1" stop-color="#57514a"/></linearGradient>
+    <linearGradient id="nBlade" x1="0" x2="1"><stop offset="0" stop-color="#eef5ff"/><stop offset=".48" stop-color="#aac3e3"/><stop offset=".52" stop-color="#7090b8"/><stop offset="1" stop-color="#3a5274"/></linearGradient>
+    <linearGradient id="vMetal" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a8a196"/><stop offset=".5" stop-color="#6c665d"/><stop offset="1" stop-color="#36322d"/></linearGradient>
+    <linearGradient id="bronze" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8c07c"/><stop offset=".5" stop-color="#9a6e36"/><stop offset="1" stop-color="#4a3218"/></linearGradient>
+    <linearGradient id="thaelun" x1="0" x2="1"><stop offset="0" stop-color="#e6dcc2"/><stop offset=".55" stop-color="#bfb193"/><stop offset="1" stop-color="#857858"/></linearGradient>
+    <linearGradient id="darkwood" x1="0" x2="1"><stop offset="0" stop-color="#6a4a30"/><stop offset=".5" stop-color="#43301f"/><stop offset="1" stop-color="#22170d"/></linearGradient>
+
+    <!-- STAND-IN: Veyrite Longsword. Home-forge: banded Veyrite blade, plain bar guard, pale segmented Thaelun-wood grip with a cord wrap -->
+    <g id="swordV">
+      <path d="M50 4 L54.5 14 L54.5 63 L45.5 63 L45.5 14 Z" fill="url(#vBlade)"/>
+      <path d="M50 4 L54.5 14 L54.5 63 L50 63 Z" fill="#000" opacity=".16"/>
+      <g stroke="#3a352f" stroke-width=".7" opacity=".45"><path d="M45.5 24 L54.5 23"/><path d="M45.5 35 L54.5 34"/><path d="M45.5 46 L54.5 45"/><path d="M45.5 56 L54.5 55"/></g>
+      <path d="M50 4 L45.5 14 L45.5 63" fill="none" stroke="#fff" stroke-width=".8" opacity=".7"/>
+      <rect x="36" y="63" width="28" height="4.6" rx="1.6" fill="url(#vMetal)" stroke="#1d1a16" stroke-width=".6"/>
+      <rect x="46.6" y="67.6" width="6.8" height="18.4" rx="1.6" fill="url(#thaelun)" stroke="#3b3324" stroke-width=".6"/>
+      <g stroke="#6d6045" stroke-width=".8"><path d="M46.8 72.3 H53.2"/><path d="M46.8 77 H53.2"/><path d="M46.8 81.7 H53.2"/></g>
+      <g stroke="#8a3f22" stroke-width="1.1" opacity=".9"><path d="M46.8 73.5 L53.2 76"/><path d="M46.8 76 L53.2 73.5"/></g>
+      <circle cx="50" cy="90" r="4.2" fill="url(#vMetal)" stroke="#1d1a16" stroke-width=".7"/>
+      <circle cx="48.8" cy="88.8" r="1.1" fill="#fff" opacity=".45"/>
+    </g>
+    <!-- STAND-IN: Neralith Longsword. Stone-veined blade, fan-leaf guard, dark wood grip with a cord wrap, seed-pod pommel -->
+    <g id="swordN">
+      <path d="M50 2 L55.5 13 L55 63 L45 63 L44.5 13 Z" fill="url(#nBlade)"/>
+      <path d="M50 2 L55.5 13 L55 63 L50 63 Z" fill="#000" opacity=".16"/>
+      <g fill="none" stroke="#1f3350" stroke-width=".7" opacity=".55"><path d="M47.3 18 Q49.4 25 47.6 31 T48.3 45 T47.4 58"/><path d="M52.6 16 Q51 26 53 34 T51.8 50"/><path d="M48.3 45 L50.6 49"/></g>
+      <path d="M50 2 L44.5 13 L45 63" fill="none" stroke="#fff" stroke-width=".8" opacity=".75"/>
+      <g fill="url(#bronze)" stroke="#2a1a0c" stroke-width=".55">
+        <path d="M50 63 C44 61.5 38.5 58 33 55 C36 60.5 42.5 64.6 50 66 Z"/>
+        <path d="M50 64.5 C44 64.6 39 64 34.5 62.6 C39 66.8 44.6 67.8 50 67.4 Z"/>
+        <path d="M50 63 C56 61.5 61.5 58 67 55 C64 60.5 57.5 64.6 50 66 Z"/>
+        <path d="M50 64.5 C56 64.6 61 64 65.5 62.6 C61 66.8 55.4 67.8 50 67.4 Z"/>
+      </g>
+      <rect x="46.6" y="67.4" width="6.8" height="18.6" rx="1.6" fill="url(#darkwood)" stroke="#120b05" stroke-width=".6"/>
+      <g stroke="#c9a46a" stroke-width="1" opacity=".85"><path d="M46.8 70.5 L53.2 73"/><path d="M46.8 74.5 L53.2 77"/><path d="M46.8 78.5 L53.2 81"/><path d="M46.8 82.5 L53.2 85"/></g>
+      <ellipse cx="50" cy="90.6" rx="3.8" ry="5" fill="url(#bronze)" stroke="#2a1a0c" stroke-width=".7"/>
+      <path d="M48.2 87 Q50 90.6 48.2 94.2 M51.8 87 Q50 90.6 51.8 94.2" fill="none" stroke="#4a3218" stroke-width=".6"/>
+    </g>
+    <!-- Thaelun fan-leaf canopy (PROVISIONAL native motif): two layers of long fan leaves from one crown, short trunk, no crossbars -->
+    <path id="leafL" d="M0 0 C5 -16 5 -36 0 -48 C-5 -36 -5 -16 0 0Z"/>
+    <path id="leafS" d="M0 0 C4 -12 4 -27 0 -36 C-4 -27 -4 -12 0 0Z"/>
+    <g id="canopy" fill="currentColor">
+      <g transform="translate(50 60)" opacity=".55">
+        <use href="#leafL" transform="rotate(-78)"/><use href="#leafL" transform="rotate(-52)"/><use href="#leafL" transform="rotate(-26)"/>
+        <use href="#leafL"/><use href="#leafL" transform="rotate(26)"/><use href="#leafL" transform="rotate(52)"/><use href="#leafL" transform="rotate(78)"/>
+      </g>
+      <g transform="translate(50 62)">
+        <use href="#leafS" transform="rotate(-64)"/><use href="#leafS" transform="rotate(-38)"/><use href="#leafS" transform="rotate(-13)"/>
+        <use href="#leafS" transform="rotate(13)"/><use href="#leafS" transform="rotate(38)"/><use href="#leafS" transform="rotate(64)"/>
+      </g>
+      <path d="M47.5 62 Q50 80 46.5 98 L53.5 98 Q50 80 52.5 62 Z"/>
+    </g>
+    <g id="sprig" fill="currentColor">
+      <g transform="translate(13 16)">
+        <path d="M0 0 C2.2 -5 2.2 -10 0 -14 C-2.2 -10 -2.2 -5 0 0Z"/>
+        <path d="M0 0 C2.2 -5 2.2 -10 0 -14 C-2.2 -10 -2.2 -5 0 0Z" transform="rotate(-34)"/>
+        <path d="M0 0 C2.2 -5 2.2 -10 0 -14 C-2.2 -10 -2.2 -5 0 0Z" transform="rotate(34)"/>
+        <path d="M0 0 C1.8 -4 1.8 -8 0 -11 C-1.8 -8 -1.8 -4 0 0Z" transform="rotate(-66)"/>
+        <path d="M0 0 C1.8 -4 1.8 -8 0 -11 C-1.8 -8 -1.8 -4 0 0Z" transform="rotate(66)"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<div class="lab" id="lab"></div>
+<div id="stage"></div>
+<div class="notes" id="notes"></div>
+
+<script>
+const S = window.R4;
+document.body.style.backgroundImage = `url("pilot-${S.bg}.jpg")`;
+const wide = S.ts >= 1.3;   // two-column reflow from 130% text; the card grows with the text size
+const cardW = wide ? Math.min(Math.round(560 * S.ts), 1120) : Math.round(384 * S.ts);
+const meets = S.lvl >= 10;
+
+// ▲ on each bonus the equipped item lacks (Tyler 2026-10-28: arrows on each line, no Gains summary); grey when the level is not met
+const up = `<span class="arw${meets ? '' : ' off'}">▲</span> `;
+const rivets = '<span class="rv tl"></span><span class="rv tr"></span><span class="rv bl"></span><span class="rv br"></span>';
+const banner = (o) => `
+  <div class="hd">
+    <div class="glow"><svg class="wm" viewBox="0 0 100 100" style="color:${o.wmc}"><use href="#canopy"/></svg></div>
+    ${o.img && S.icon ? `<img class="art" src="${o.img}" alt="">` : `<svg class="art" viewBox="0 0 100 100"><use href="${o.sword}" transform="rotate(45 50 50)"/></svg>`}
+    ${o.equipped ? '<div class="eqtag">EQUIPPED</div>' : ''}
+    <div class="nm${o.nmc ? ' lead' : ''}" ${o.nmc ? `style="--nmc:${o.nmc}"` : ''}>${o.name}</div>
+    <div class="ty"><span class="pill">Grade ${o.grade}</span><span>Longsword</span></div>
+    <div class="tier">Upgrade tier ${o.tier}</div>
+  </div>`;
+const sprig = (cls='') => `<div class="sprig ${cls}"><svg viewBox="0 0 26 18"><use href="#sprig"/></svg></div>`;
+
+const hovered = `
+<div class="c ${wide ? 'wide' : ''}" style="--rc:var(--gA);--ptxt:#fff;--rglow:rgba(0,112,221,.8);--rwash:rgba(0,112,221,.62);--rwash2:rgba(0,90,190,.38);width:${cardW}px">
+  ${rivets}
+  ${banner({name:'Neralith Longsword', grade:'A', tier:2, sword:'#swordN', wmc:'#8fc0ff', nmc:'#4a9cff', img:'../../item-art/neralith-longsword/neralith_longsword_icon_512.png'})}
+  <div class="bd">
+    <div class="colA">
+      <div class="pw"><b>16</b><span>Power</span>
+        ${meets ? '<span class="delta">▲ 7</span>' : '<span class="delta off">▲ 7 at Lv 10</span>'}</div>
+      <div class="cmp k">${meets ? '' : 'At Lv 10 · '}Loses ▼ nothing</div>
+      <div class="row sub"><span>One-hand</span><span>3 m reach</span></div>
+      <div class="gap"></div>
+      <div class="bon"><span>${up}+4 Attack rating</span><span class="an">of Purpose</span></div>
+      <div class="bon"><span>${up}+0.4% Critical chance</span><span class="an">of the Clear Eye</span></div>
+      <div class="bon"><span>${up}+24 Maximum health</span><span class="an">of Shelter</span></div>
+      <div class="sock"><i></i>Empty enhancement slot</div>
+    </div>
+    <div class="colB">
+      ${sprig('mid')}
+      <div class="ft">
+        <div class="row">${meets ? '<span class="w1">Requires Level 10</span>' : '<span class="req-bad">✕ Requires Level 10 · you are ' + S.lvl + '</span>'}<span>Warrior, Ninja, Warden</span></div>
+        <div class="row"><span>Neralith metalwork</span><span>Lantern Quarry · bonus roll</span></div>
+        <div style="margin-top:4px" class="w1">Tradeable to this run's party · <span class="nw">1 h 52 m online</span></div>
+        <div class="sm">Ends if equipped, changed or sold</div>
+      </div>
+      <div class="flav">"Upland Neralith, quarried under lantern light."</div>
+      <div class="new">✦ New appearance</div>
+      <div class="keys">${meets ? '<kbd>Right-click</kbd> Equip · ' : '🔒 Equip locked until Lv 10 · '}<kbd>Ctrl-click</kbd> Pin</div>
+    </div>
+  </div>
+</div>`;
+
+const equippedFull = `
+<div class="c" style="--rc:var(--gD);--ptxt:#1a1206;--rglow:rgba(230,216,188,.35);--rwash:rgba(230,216,188,.22);--rwash2:rgba(200,186,160,.16)">
+  ${rivets}
+  ${banner({name:'Veyrite Longsword', grade:'D', tier:1, sword:'#swordV', wmc:'#e6d8bc', equipped:true})}
+  <div class="bd">
+    <div class="pw"><b>9</b><span>Power</span></div>
+    <div class="row sub"><span>One-hand</span><span>3 m reach</span></div>
+    <div class="gap"></div>
+    <div class="note">Grade D: no affixes.</div>
+    <div class="sock locked"><i></i>First enhancement slot at upgrade tier 2</div>
+    ${sprig()}
+    <div class="ft">
+      <div class="row"><span class="w1">Requires Level 1</span><span>Warrior, Ninja, Warden</span></div>
+      <div class="row"><span>Veyrite metalwork</span><span>Starting gear</span></div>
+      <div style="margin-top:4px" class="w1">Bound · equipped</div>
+    </div>
+    <div class="flav">"Home-forge Veyrite. Plain work, true edge."</div>
+    <div class="new" style="color:var(--mute)">Appearance collected</div>
+  </div>
+</div>`;
+
+const equippedStrip = `
+<div class="eqs">
+  <svg viewBox="0 0 100 100"><use href="#swordV" transform="rotate(45 50 50)"/></svg>
+  <span class="eqtag">EQUIPPED</span>
+  <span class="nm">Veyrite Longsword</span>
+  <span class="m">Grade D · tier 1 · 9 Power · no affixes</span>
+</div>`;
+
+const stage = document.getElementById('stage');
+if (!wide) {
+  stage.innerHTML = `
+    <div class="style-tag" style="left:556px;top:52px">Combined tooltip<small>banner from B, lines from A${S.icon ? " · painted Neralith icon" : ""}</small></div>
+    <div class="ctx" style="left:556px;top:112px">Hovered (dropped item)</div>
+    <div class="ctx" style="left:964px;top:112px">Shown beside it automatically</div>
+    <div style="position:absolute;left:556px;top:140px">${hovered}</div>
+    <div style="position:absolute;left:${556 + cardW + 24}px;top:140px">${equippedFull.replace('<div class="c"', '<div class="c" data-w="' + cardW + '"').replace('--rc:var(--gD);', '--rc:var(--gD);width:' + cardW + 'px;')}</div>`;
+} else {
+  stage.innerHTML = `
+    <div class="style-tag" style="left:400px;top:46px">Combined tooltip · ${Math.round(S.ts*100)}% text<small>two-column reflow, equipped item underneath</small></div>
+    <div style="position:absolute;left:400px;top:98px">${hovered}</div>
+    <div id="eqwrap" style="position:absolute;left:400px">${equippedStrip}</div>`;
+}
+// place the equipped strip right under the hovered card
+requestAnimationFrame(() => {
+  const w = document.getElementById('eqwrap');
+  if (w) { const c = stage.querySelector('.c'); const r = c.getBoundingClientRect(); w.style.top = (r.bottom + 10) + 'px'; }
+});
+
+document.getElementById('lab').innerHTML =
+  `<b>HTML mockup · not built in Godot · untested</b> · HUD round 4, combined item tooltip, council fix round 1 · text scale ${Math.round(S.ts*100)}% · player level ${S.lvl}` +
+  ` · background: real pilot screenshot (${S.bg})`;
+document.getElementById('notes').innerHTML = `
+  <b>Review notes · not part of the HUD.</b> Grade colour mapping <span class="pv p">PROVISIONAL</span> D warm off-white, C white, B green, A blue, S purple, Legendary orange (classic, full strength). The grade is also written in the pill, so colour is never the only cue (ch11). Teal stays Anima-only.
+  ▲ marks each bonus the equipped item lacks, plus the Power chip and a "Loses" line, so gains and losses are named (ch38). Grade A names use a lighter blue (#4a9cff) so the name leads; the pill keeps classic blue. Requirement not met = red ✕ with "you are N" and a grey gain chip. Canon data: EQ_01/EQ_02 longswords, starter D tier 1, power 15 × 1.08, affixes × band 2, slot at tier 2, 2 h same-run party trade window (ch01), Lantern Quarry D01.
+  ${S.icon ? '<span class="pv p">PROVISIONAL</span>Neralith = painted look baseline (Tyler 2026-10-28, item-art fix round 2); <span class="pv s">STAND-IN</span>Veyrite sword sketch.' : '<span class="pv s">STAND-IN</span>both sword pictures (native-material sketches, not final art; Neralith look picked by Tyler 2026-10-28).'}
+  <span class="pv p">PROVISIONAL</span>flavour lines · Thaelun fan-leaf canopy and sprig · keys Right-click Equip / Ctrl+click Pin · green bonus lines share grade B's green.`;
+</script>
+</body>
+</html>

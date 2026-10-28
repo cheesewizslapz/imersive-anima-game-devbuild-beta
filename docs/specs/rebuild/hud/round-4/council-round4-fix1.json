@@ -1,0 +1,307 @@
+{
+ "summary": "Small build council (3 seats + chair) re-reviews the combined item tooltip after fix round 1",
+ "agentCount": 4,
+ "logs": [
+  "Small council fix round 1: 2/3 pass; Canon Keeper=pass 8.5, Tyler's Eye and Art Director=pass 7.5, Player readability and Godot route=fix-first 7.5"
+ ],
+ "result": {
+  "passes": 2,
+  "total": 3,
+  "verdict": {
+   "show_tyler": true,
+   "summary": "The council's verdict on HUD round 4 (the combined item tooltip after fix round 1) is: show Tyler. Two of three members passed it (Canon Keeper 8.5, Tyler's Eye 7.5). The Player Readability seat said \"fix first\" (7.5) because of one major problem. Nobody found a blocker, so the rule is met. Average score is about 7.8/10.\n\nThis is an HTML mockup only. Nothing is built in Godot and nothing is tested in the engine.\n\nWhat works (all three agree):\n- It is still the Diablo + WoW mix Tyler asked for: Diablo banner and name on top, WoW stat lines below.\n- Every canon number checks out against the data files. The trade rule, the material word and both appearance states now follow canon.\n- Contrast is fixed:\n  - the item name measures about 3.6 to 3.9:1 and passes for large text;\n  - the grade pill is 4.8:1;\n  - the dim affix names went from 4.2 to 6.4:1.\n- Meaning no longer depends on colour alone: arrows, the X mark and written words all carry it.\n- The hand-made touches stay subtle, as Tyler chose: rivets, stitching, a leather EQUIPPED tag, and the fan-leaf canopy plus sprig dividers. It reads as our world now, not sci-fi.\n- Grade D in warm off-white works.\n- It stands out on both the day and the night backgrounds.\n- At 200% text nothing clips, and the equipped item becomes a strip underneath.\n- Every item on the round-1 fix list was either handled or honestly put off. Fix 15 (no-hover / controller state) is only partly done: mouse hints are shown, but there are no controller glyphs and no pinned frame yet.\n\nThe one major problem: text sizes between 100% and 200% break. I checked the source: the wide layout only turns on at 175% and above (r4c.html line 185). Below that the card stays 384px wide.\n- At 150% the card runs off the bottom of the screen, and the pill, the affix names and the timer wrap badly.\n- At 174% the trade line is cut off.\n- The builder only rendered the 100% and 200% ends. Canon says every size from 100 to 200% must work.\n- This is a CSS fix and is not yet done. Tyler should see it listed as an open problem.\n\nBuilder's notes that are wrong:\n- The fonts are already logged in studio/ASSET-LICENCES.md line 29. They are not still waiting.\n- A faint blue wash is still behind the top of the name (line 47). The notes say the wash is behind the art only. It does no visible harm.\n- Tyler's round-4 picks are not yet in DECISION-LOG.md.\n\nFiles: C:\\LocalStudio\\imersive-anima-game-devbuild-beta\\.claude\\worktrees\\canon-audit-hud-round-3-4be7c2\\docs\\specs\\rebuild\\hud\\round-4\\r4c.html, plus the r4c-day.jpg, r4c-night.jpg and r4c-200.jpg renders in the same folder. The member's in-between test renders are in %LOCALAPPDATA%\\Temp\\claude\\C--LocalStudio-imersive-anima-game-devbuild-beta--claude-worktrees-canon-audit-hud-round-3-4be7c2\\4dbe8817-d6d2-435f-85b3-866bf09fc70a\\scratchpad\\ (ts1.5.png, ts1.74.png).",
+   "ranked_fixes": [
+    "1. MAJOR, quick mockup fix: text sizes between 100% and 200% break. At 150% the card runs off the screen; at 174% the trade line is cut off. Fix: make the card width grow with text size (min(384px*ts, 1120px)); switch to two columns at about ts 1.3 instead of 1.75; add nowrap to the grade pill, the affix names and the trade timer; cap the card at about 90vh and drop the equipped card into the strip when side by side does not fit. Then render 125, 150 and 175%.",
+    "2. Minor, quick mockup fix (2 members): the locked state is only half done. Below Lv 10 the Gains line stays bright green and 'Right-click Equip' is still offered. Fix: grey out the Gains line or start it with 'At Lv 10:', and change the hint to a grey 'Equip locked until Lv 10'.",
+    "3. Minor, quick mockup fix (3 members, related): the compare line shows names but no amounts, and it repeats the green bonus lines (the card grew from about 440 to 575px). Fix: show the amounts ('+4 Attack rating') or move a small arrow onto each bonus line, keep 'Loses nothing', and make it shorter overall. Tyler picks which.",
+    "4. Minor, quick mockup fix: the same card says 'Crit chance' and 'Critical chance', and 'Max health' and 'Maximum health'. Use one form (the data uses the full names) or log the short forms as PROVISIONAL.",
+    "5. Minor, quick records fix: add one dated DECISION-LOG line for Tyler's round-4 picks (combined style with the Diablo banner, subtle touches, D off-white, fan-leaf, equipped item underneath at big text). Also correct the builder's notes: the fonts are already logged, and a faint blue wash is still behind the top of the name.",
+    "6. Minor, quick mockup fix: polish. The canopy trunk pokes through the banner's bottom rule (clip it). Change '[Ctrl] +click Pin' to 'Ctrl-click Pin'. At 200% the art sits far off at the right edge (cap the banner width). Add the missing sprig divider in the right column.",
+    "7. Minor, quick mockup fix: give render.ps1 a -Query option so the bg, ts and lvl renders can be reproduced.",
+    "8. Minor, Tyler's choice, quick mockup fix: the blue name is dimmer than the 'Grade A' pill. Lightening the name a touch (about #4a9cff) would make it lead again. Do not change it without asking, because Tyler picked the classic colours.",
+    "9. Minor, later: add a no-hover state (controller glyphs plus a pinned frame, ?pad=1). Canon says nothing may need hover alone. Needs Tyler's controller choice.",
+    "10. Minor, later / engine: replace the clip-art swords with one painted Neralith Longsword as the item-art look baseline for Tyler to approve before any more are made.",
+    "11. Minor, later / engine: the arrow, X and star symbols may be missing from the Atkinson font in Godot. Use small icon images or an OFL symbol fallback font (log its licence), and check in an engine screenshot.",
+    "12. Minor, later / engine: the Godot build. Use our own pinnable popup scene, not the built-in tooltip. Watch for RichTextLabel sizing a frame late, font blur at 200%, and the tooltip covering the slot. Re-measure contrast on real screenshots and add a headless screenshot test at 100/150/200% text. About 1 day for a rough version.",
+    "13. Minor, later: render over a dusk background once the pilot has a dusk capture."
+   ],
+   "questions_for_tyler": [
+    "The 'Gains' line repeats the green bonus lines. Shrink it to small arrows on each line, or keep it with amounts (+4 Attack rating)?",
+    "Below the needed level, should the 'Gains' line turn grey like the chip?",
+    "Lighten the blue item name a touch so it outshines the 'Grade A' badge, or keep the exact classic blue?",
+    "Players see 'Grade A' (canon says 'rarity rank'). Keep the word 'Grade'?",
+    "Make one proper painted Neralith Longsword next, as the look for all item pictures?"
+   ]
+  },
+  "reviews": [
+   {
+    "member": "Canon Keeper",
+    "verdict": "pass",
+    "rating_10": 8.5,
+    "good": [
+     "I re-checked every number against the canon data and all of them still match. items.csv EQ_02_LONGSWORD base_power 15 x rarity_rules A 1.08 = 16.2, shown as 16. The equipped starter is EQ_01 at 9 with D x1.0, so the chip is +7. OPEN_LOADOUT_CL01 confirms the starter is grade D, tier 1. The affixes come from equipment_affixes x material band 2: of Purpose +4 attack rating, of the Clear Eye +0.4% crit, of Shelter +24 max health. That is 3 affixes for A, which matches rarity_rules. weapon_profiles FORM_LONGSWORD has hands=1 and range_m=3, which gives 'One-hand' and '3 m reach'. Warrior/Ninja/Warden, equip level 10 and T2 (character level 10 in ch01 l.47) are correct. The T2 enhancement slot and the locked 'first slot at upgrade tier 2' on the T1 starter are correct. Lantern Quarry is D01, and its bonus roll can give A at 4%.",
+     "Every field in the ch11 l.53 list is on both cards: equip level, rarity rank (pill), upgrade tier, base attributes, affixes, enhancement slots, appearance ('New appearance' / 'Appearance collected', fixing round-1 #13) and source. The ch01 l.45 material family is now a player word ('Neralith metalwork' / 'Veyrite metalwork'), with no internal band number (round-1 #9 fixed). Neralith is a mined ore and metal stock in items.csv, so 'metalwork' fits.",
+     "The ch38 l.19 comparison rule is now met. 'Gains ▲ Power, Attack rating, Crit chance, Max health / Loses ▼ nothing' names both gains and losses with arrows and words, so it does not rely on a green arrow alone. 'Loses nothing' is true: the D starter has no affixes or effects. Power shows both the absolute value (16) and the change (+7), as ch11 l.53 requires (round-1 #3 fixed).",
+     "The trade line now follows canon. 'Tradeable to this run's party · 1 h 52 m online / Ends if equipped, changed or sold' matches ch01 l.57 (two hours of online time, ending when equipped, modified or sold). It also matches loot_tables LOOT_D01 trade, 'Same-attempt eligible party, two hours online, ends on equip/modify/sale'. The equipped starter correctly says it is not tradeable (round-1 #8 fixed).",
+     "The unmet-requirement state exists and is not shown by colour alone. It has a red ✕ and the text 'Requires Level 10 · you are 7', and the gain chip turns grey with '▲ 7 at Lv 10' (round-1 #7 fixed). A Lv 7 player holding a D01 band-2 drop is a believable carry or party-trade case.",
+     "Invented content is tagged PROVISIONAL or STAND-IN in the notes strip: the grade colour mapping, the flavour lines, the fan-leaf canopy and sprig, the key hints, the green bonus lines that share grade B's green, and both sword pictures. The fan-leaf motif follows ch33 l.17 (Thaelun has layered fan leaves) and the grip follows the 'pale segmented' trunk. The D warm off-white is Tyler's answer and is recorded in OPEN-QUESTIONS 51 (round-1 #14 handled). The canon gaps go to OPEN-QUESTIONS 52 (tier: base item or instance) and 53 (encounter epithets). Contrary to the builder's notes, the fonts are already logged in ASSET-LICENCES.md line 29 (round-1 #17 done)."
+    ],
+    "problems": [
+     {
+      "severity": "minor",
+      "issue": "The comparison line names what changes but gives no amounts for the affix stats, so the 'changed values' part of ch11 l.53 only holds for Power. Round-1 fix #3 asked for amounts, for example '+4 Attack rating'.",
+      "evidence": "r4c.html line 209: 'Gains ▲ Power, Attack rating, Crit chance, Max health'. Only Power has a change value (the ▲ 7 chip). For the affixes the change has to be worked out from the absolute lines below.",
+      "fix": "Put the amounts in the line: 'Gains ▲ +7 Power, +4 Attack rating, +0.4% Crit chance, +24 Max health · Loses ▼ nothing'. At 200% text it already wraps cleanly, so the extra length is fine."
+     },
+     {
+      "severity": "minor",
+      "issue": "The unmet-requirement state is only half applied. The chip turns grey, but the Gains line stays bright green with no condition, and the key row still offers 'Right-click Equip' for an item the player cannot equip. ch38 l.67 requires a defined locked state.",
+      "evidence": "In r4c-200.jpg (Lv 7) the chip reads '▲ 7 at Lv 10' in grey. The 'Gains ▲ Power, Attack rating...' line just below is still full green (line 209 has no meets check), and the key hint on line 227 is unconditional.",
+      "fix": "When the requirement is not met, use the muted colour for the Gains line or start it with 'At Lv 10:'. Change the key hint to a grey 'Equip locked until Lv 10 · Ctrl+click Pin', or grey out only the Equip part."
+     },
+     {
+      "severity": "minor",
+      "issue": "The stat names do not match each other or the data. The same card says 'Crit chance' and 'Critical chance', and 'Max health' and 'Maximum health'.",
+      "evidence": "Line 209 says 'Crit chance, Max health'. Lines 213-214 say '+0.4% Critical chance', '+24 Maximum health'. equipment_affixes.csv uses 'critical chance' and 'maximum health'.",
+      "fix": "Use one form everywhere. Either use the full data names in both places, or log the short forms as the PROVISIONAL tooltip vocabulary."
+     },
+     {
+      "severity": "minor",
+      "issue": "Tyler's round-4 answers are not in DECISION-LOG.md (AGENTS rule 8). His answers include: combine the WoW and Diablo styles with the Diablo banner and name on top; use subtle hand-made touches; make D warm off-white; bring back the fan-leaf dividers; put the equipped item underneath at large text. Only the D colour is recorded, as OPEN-QUESTIONS 51.",
+      "evidence": "A grep of studio/DECISION-LOG.md for 'Diablo', 'round 4', 'off-white' and 'fan-leaf' only finds the round-3 line 50. The CSS comment on line 18 cites 'Tyler 2026-10-28', but there is no log line for it.",
+      "fix": "Before Tyler sees the round, add one dated DECISION-LOG line for the round-4 picks, marked as Tyler's."
+     }
+    ],
+    "questions_for_tyler": [
+     "The tooltip says 'Grade A', but canon's word is 'rarity rank'. Keep 'Grade' as the word players see?",
+     "In the compare line, show the amounts (+4 Attack rating) or only the names of what changes?"
+    ]
+   },
+   {
+    "member": "Tyler's Eye and Art Director",
+    "verdict": "pass",
+    "rating_10": 7.5,
+    "good": [
+     "It is still exactly the combined version Tyler asked for. The Diablo banner (item art on the right, grade-colour wash, name in Marcellus SC) sits on top, and the WoW lines are below. Nothing in fix round 1 diluted that split.",
+     "Round-1 major 1 (contrast) is fixed for the art. The blue wash now sits only behind the art, in the right ~230px (.glow). The name sits on near-black (sampled about rgb 18,27,36), and the dark 2px shadow replaced the blue glow. #0070dd on that background measures about 3.6:1, which passes the large-text minimum. 'Grade A' is now a filled white-on-blue pill with 'Longsword' in warm off-white, so the grade reads at a glance and colour is not the only cue.",
+     "Round-1 major 4 ('our world' crafted detail) is handled at the subtle level Tyler chose. Domed bronze rivets replace the sci-fi L-brackets at all four corners. There is a dashed stitched rail under the banner and a stitched leather EQUIPPED tag. None of it is heavy, and the near-black with a warm edge stays intact. The tooltip no longer reads as sci-fi.",
+     "Round-1 major 5 (fan-leaf) is fixed. The canopy now sits behind the art at 22% opacity, with nothing patterned under the text column. It reads as a layered fan-leaf crown on a short trunk, not a candelabra. Small sprig dividers are back between sections. Together they are the one motif that says Thaelun woodland and not generic dark fantasy.",
+     "Round-1 major 6 got its quick partial and is honestly deferred. The two swords now differ. Veyrite has a banded blade, a bar guard and a pale grip with a red cord cross. Neralith has a veined blade, a curved bronze guard, a dark corded grip and a round seed-pod pommel. Both are labelled STAND-IN in the notes strip.",
+     "Accent colours are calmer. The flavour line is muted parchment italic, not gold. 'New appearance' is bronze, not magenta. Gold is used only on the tier line. The grade colour is again the one loud hue per card, so the old 'rainbow' drift is gone.",
+     "Grade D in warm off-white (#e6d8bc) does what Tyler asked. The Veyrite card reads as an ordinary home-forge sword, not WoW junk grey, and the cream pill with dark text is clear.",
+     "It pops on day and at night. In the day shot the near-black panel separates cleanly from the busy foliage. At night the warm bronze edge and rivets outline the panel against the dark blue scene, and the blue banner glow is the brightest thing on screen. That is the 'pop' round 3 lacked.",
+     "The 200% interior render no longer clips. The banner grows, the two-column body reflows, and the equipped item becomes a one-line strip underneath, as Tyler asked. The unmet-requirement state reads at once: a red ✕ 'Requires Level 10 · you are 7' and a grey '▲ 7 at Lv 10' chip."
+    ],
+    "problems": [
+     {
+      "severity": "minor",
+      "issue": "The hovered card is more cluttered than in round 1. The new 'Gains ▲ Power, Attack rating, Crit chance, Max health' line, in green, repeats what the three green affix lines say just below it. The trade sub-line and the key-hint row add more. The card grew from about 440px to about 575px tall (r4-combined.jpg vs r4c-day.jpg), and Tyler's round-3 complaint was partly about too much on it.",
+      "evidence": "In r4c-day.jpg the body of the hovered card runs: Power + chip, the Gains line, the Loses line, hand/reach, 3 affixes, slot, sprig, 2 meta rows, the trade line + sub-line, flavour, New appearance and key hints. That is about 15 lines under a 3-line banner. The Gains line lists the same four stats the green lines already show.",
+      "fix": "Keep what canon asks for (name gains and losses) but compress it. Either put a small ▲ marker at the start of each affix line and keep only 'Loses ▼ nothing', or shorten the line to '▲ 4 gains · ▼ nothing lost'. Consider showing the key-hint row only on the pinned or focused state."
+     },
+     {
+      "severity": "minor",
+      "issue": "The item name is now readable but no longer the thing that pops. #0070dd Marcellus on near-black measures about 3.6:1, so it is the dimmest text in the banner. The white-on-blue 'Grade A' pill now outshines the name. In Diablo, the name is the brightest element of the banner.",
+      "evidence": "banA crop (3x zoom of r4c-day.jpg 556-940 x 140-300): the name reads as mid blue, while the pill and the white 'Longsword' are brighter. The night crop is the same.",
+      "fix": "Do not change it silently, because Tyler picked classic full-strength colours. Offer one option: keep the pill and the wash at #0070dd but give the name a lighter tint of the same blue (about #3d8ff0 to #4a9cff), or a faint light inner highlight, so the name leads again."
+     },
+     {
+      "severity": "minor",
+      "issue": "The sword art is still clean vector clip-art. The Neralith guard reads as curved claws, not a fan leaf. The art is the hero of the banner, so it is still the weakest link to 'our world'.",
+      "evidence": "banA crop: a two-tone flat blade with thin vein strokes, and a bronze recurved guard that does not read as a leaf. Both swords are drawn with the same flat-shading approach.",
+      "fix": "Already deferred, and honestly labelled. One painted, rim-lit Neralith Longsword icon should go to Tyler as the item-art look baseline before any more are made (memory rule: baseline first)."
+     },
+     {
+      "severity": "minor",
+      "issue": "Small polish glitches in the banner and the hints.",
+      "evidence": "The canopy trunk runs down through the blue rule and the stitched rail at the bottom of the banner (r4c-day.jpg about x 858, y 285-300; Veyrite about x 1265). The key hints read 'Right-click Equip · [Ctrl] +click Pin', and the stray '+click' outside the keycap reads awkwardly. In the 200% render the wide banner is mostly empty, with the art a long way off at the right edge, and the right column has no sprig divider.",
+      "fix": "Clip the canopy at the banner bottom (overflow on .glow or the .wm height). Write the hint as '[Ctrl]+[Click] Pin' or 'Ctrl-click Pin'. At 200%, cap the banner width or bring the art closer to the name. Optional."
+     },
+     {
+      "severity": "minor",
+      "issue": "There is still no dusk check. The world is 'long dusk'. Day, night and interior are covered now, so this is a small gap, honestly noted as deferred (no pilot dusk capture exists).",
+      "evidence": "The round-4 folder holds pilot-day, pilot-night and pilot-interior only.",
+      "fix": "Render over a dusk frame once the pilot has one. It stays untested in Godot until it is built."
+     }
+    ],
+    "questions_for_tyler": [
+     "The new 'Gains ▲ ...' line repeats the green bonus lines below it. Keep it, or shrink it to small ▲ marks on each bonus line?",
+     "The blue item name is now a bit dimmer than the 'Grade A' badge. Lighten the name's blue a touch so it leads, or keep the exact classic blue?",
+     "Make one proper painted Neralith Longsword picture next, as the look for all item pictures?"
+    ]
+   },
+   {
+    "member": "Player readability and Godot route",
+    "verdict": "fix-first",
+    "rating_10": 7.5,
+    "good": [
+     "The round-1 majors on my seat are fixed. I measured them from the rendered pixels, not the notes. Banner name (A blue) is about 3.9:1 on both day and night, so it passes 3:1 for 25px large text. Before it was 2.6-3.5:1. 'Grade A' pill is white on #0070dd, which computes to 4.8:1 at 13px bold. Green lines are 12.8:1, dim affix names 6.4:1 (was 4.19:1), the red requirement line computes to 6.2:1 and gold tier 13.3:1. Every HUD text size is 12px or larger (12px only on the EQUIPPED tag and key caps).",
+     "Equip-or-not takes under 2 seconds at 100%. The '▲ 7' chip sits on the Power row, and 'Loses ▼ nothing' sits right under it. In the unmet state, the red '✕ Requires Level 10 · you are 7' sits at the top of column 2 with the grey '▲ 7 at Lv 10' chip. Both answer the question instantly.",
+     "Meaning never relies on colour alone, as ch11 l.61 and ch38 l.67 require. The grade is written in the pill, gains and losses use ▲/▼ plus words, the requirement uses ✕ plus 'you are 7', and the equipped card has a text tag. The '+' prefix marks bonuses and New appearance uses ✦ plus words.",
+     "The 200% render works. The banner grows (min-height), the body reflows into two columns, nothing clips, and the equipped item sits underneath as a one-line strip, as Tyler asked.",
+     "Clutter is under control. Metadata is muted in a footer under a sprig divider. Gold is used only on the tier line, the grade colour is the one loud colour, and the flavour line is muted parchment.",
+     "Fix list from round 1: items 1-14 and 18 were handled. Item 15 is partial (mouse key hints only). Item 16 (dusk) is honestly deferred, since no pilot dusk capture exists. Item 17 is actually done: the fonts are logged at studio/ASSET-LICENCES.md line 29, although the builder's notes list it as still deferred.",
+     "The label strip on every render says 'HTML mockup · not built in Godot · untested'. No engine claim is made."
+    ],
+    "problems": [
+     {
+      "severity": "major",
+      "issue": "Text scale between 100% and 200% breaks. The wide layout only turns on at ts >= 1.75, and the card stays 384px wide at every scale below that. Canon (ch11 l.61, ch38 l.67) requires text to work at every scale from 100 to 200%, not just the two ends. The builder only rendered 100% and 200%.",
+      "evidence": "I ran r4c.html in headless Edge at ?ts=1.25, 1.5 and 1.74 (%LOCALAPPDATA%\\Temp\\claude\\C--LocalStudio-imersive-anima-game-devbuild-beta--claude-worktrees-canon-audit-hud-round-3-4be7c2\\4dbe8817-d6d2-435f-85b3-866bf09fc70a\\scratchpad\\ts1.5.png and ts1.74.png). At 150% the hovered card runs off the bottom of the 1080 screen, so the flavour text, New appearance and the key hints cannot be seen. The 'Grade / A' pill wraps onto two lines, 'of the Clear Eye' separates from its stat line, and '1 h 52 / m online' splits across lines. At 174% the card is cut off after 'Neralith metalwork', so the trade line is lost, and the line 'you are / 7' also wraps. At 125% it mostly holds, but 'upgrade tier / 2' leaves the 2 alone on its own line.",
+      "fix": "Small CSS change. Make the card width grow with the text, for example width:min(calc(384px*var(--ts)),1120px), and switch to two columns at about ts >= 1.3. Add white-space:nowrap to .pill, to .an and to the trade-timer span. Cap the card at about 90vh and move the equipped card into the strip underneath whenever the two cards side by side do not fit. Render 125/150/175 before showing Tyler, or show him these failures as an open problem."
+     },
+     {
+      "severity": "minor",
+      "issue": "When the level requirement is not met, the Gains line stays bright green while the chip goes grey. The two signals disagree.",
+      "evidence": "r4c-200.jpg: the chip says '▲ 7 at Lv 10' in grey, but the line underneath still says 'Gains ▲ Power, Attack rating, Crit chance, Max health' in #1eff00.",
+      "fix": "When meets is false, set .cmp .g to the mute colour or add 'at Lv 10'."
+     },
+     {
+      "severity": "minor",
+      "issue": "The compare line lists the names of the stats that change but not the amounts. ch11 l.53 says a comparison shows both the absolute and the changed values. That works here only because the equipped item has no affixes. Once both items have affixes, names alone will not say how big the change is.",
+      "evidence": "r4c.html: the .cmp line reads 'Gains ▲ Power, Attack rating, Crit chance, Max health' with no numbers. Only Power has a delta chip.",
+      "fix": "Show the changed amount inline, for example '▲ +2 Attack rating', or put a small delta at the end of each affix line. Keep it to one compact line."
+     },
+     {
+      "severity": "minor",
+      "issue": "The no-hover state is still unproven. Round-1 fix 15 asked for a pinned or controller-focus state. Only the mouse hints 'Right-click Equip · Ctrl+click Pin' are shown, with no controller glyphs and no pinned or focused frame.",
+      "evidence": "r4c-day.jpg key row. canon ch38 l.67: 'no interaction requires hover alone'. ch11 l.61: tooltips can be pinned.",
+      "fix": "Add a ?pad=1 state with controller glyphs and a pinned frame (a brighter edge and a small pin icon). It can stay PROVISIONAL."
+     },
+     {
+      "severity": "minor",
+      "issue": "The builder's notes do not match the file. They say the grade wash was moved 'behind the art only', but .hd still has a 38% blue gradient at the top of the banner, under the first line of the name. They also say font licence logging is still deferred, but it is already logged.",
+      "evidence": "r4c.html .c .hd background: linear-gradient(180deg,var(--rwash2) 0%, ... 34%) with --rwash2:rgba(0,90,190,.38). The sampled background behind name line 1 is (6,25,29) on day. studio/ASSET-LICENCES.md line 29 logs Marcellus, Marcellus SC and Atkinson.",
+      "fix": "Correct the notes. The name still measures about 3.9:1, so the leftover wash does no harm, but the notes must be accurate."
+     },
+     {
+      "severity": "minor",
+      "issue": "The renders cannot be reproduced with the checked-in script. render.ps1 builds a bare file:/// URL with no query string, but r4c needs ?bg, ts and lvl.",
+      "evidence": "render.ps1: $url = 'file:///' + ... \"$Name.html\" with no query string. r4c.html reads bg, ts and lvl from location.search.",
+      "fix": "Add a -Query parameter to render.ps1, or write the exact command in the journal."
+     },
+     {
+      "severity": "minor",
+      "issue": "Godot route risk: the symbol glyphs ▲ ▼ ✕ ✦ probably are not in Atkinson Hyperlegible. In the browser they fall back to system symbol fonts. In Godot they would depend on allow_system_fallback, which is not guaranteed, or they would render as empty boxes. These are the non-colour cues that the accessibility rule depends on.",
+      "evidence": "The mockup gets the symbols through Google Fonts Atkinson plus browser fallback. I have not checked the font's glyph coverage. Treat this as unverified.",
+      "fix": "In Godot, use small icon textures inside RichTextLabel with [img], or add an OFL symbol fallback font (logged in ASSET-LICENCES). Check the result in an engine screenshot."
+     },
+     {
+      "severity": "minor",
+      "issue": "Cheapest Godot 4.7 route (advice; nothing built or run). Build one ItemTooltip scene in our own CanvasLayer popup, not _make_custom_tooltip: the built-in tooltip cannot be pinned, focused with a controller or laid out as two cards. Structure: PanelContainer with StyleBoxFlat (near-black, 1px #8a6738 border, radius 4, shadow) holding a VBox. The banner is a Control with a minimum size, an art TextureRect, the canopy TextureRect and a GradientTexture2D radial glow. Labels use a shadow from LabelSettings, and the body is RichTextLabel with fit_content. Rivets and stitching come from one NinePatchRect frame texture, plus a dashed rail via draw_dashed_line. Grade colours live as Theme type variations. Text scale drives theme font sizes, not content_scale_factor. Code switches the body VBox to two columns, and the equipped card to the strip, once the card width no longer fits. About 1 day for a rough version.",
+      "evidence": "Risks: RichTextLabel fit_content sizes one frame late, so the tooltip flickers or is placed wrong unless it is positioned after await process_frame. Fonts can blur at 200% unless MSDF or oversampling is on. Contrast and colour-vision results must be re-measured on real Godot screenshots, since the HTML numbers do not carry over. The tooltip must stay inside the viewport and must not cover the hovered slot at 200%: the 200% card is 1120px wide plus the strip, about 58% of the width and 72% of the height, and the mockup shows no inventory or cursor anchor.",
+      "fix": "When it is built, add a headless screenshot test at 100/150/200% text over day, night and interior, and record the measured contrast in the journal."
+     }
+    ],
+    "questions_for_tyler": [
+     "Grade A blue: keep classic #0070dd (the name measures about 3.9:1, which passes but is the weakest text on the card, in a thin serif) or lighten it a little (about #4a9df0, roughly 6:1)?",
+     "When you are below the item's required level, should the 'Gains' line turn grey like the chip, or stay green?",
+     "At big text the equipped item becomes a one-line strip. Is that OK even when the equipped item has affixes? The strip would then need a second line or would hide them.",
+     "Which controller do you play with, so the key hints can show the right button glyphs for Equip and Pin?"
+    ]
+   }
+  ]
+ },
+ "workflowProgress": [
+  {
+   "type": "workflow_phase",
+   "index": 1,
+   "title": "Council"
+  },
+  {
+   "type": "workflow_phase",
+   "index": 2,
+   "title": "Verdict"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 1,
+   "label": "council:canon",
+   "phaseIndex": 1,
+   "phaseTitle": "Council",
+   "agentId": "ab04dafd208914992",
+   "model": "claude-opus-5-5",
+   "state": "done",
+   "startedAt": 1793176904589,
+   "queuedAt": 1793176904568,
+   "attempt": 1,
+   "lastToolName": "StructuredOutput",
+   "lastToolSummary": "Canon Keeper",
+   "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). This is the SECOND and last council round before Tyler sees it: the rule is at most 2 fix rounds, then show Tyler honestly with the open problems. Review independently; open the files and images; do not trust the builder's notes. Be strict but proportionate: this is one UI widget mockup. Judge mainly whether the first round's m…",
+   "promptFramed": true,
+   "lastProgressAt": 1793177080548,
+   "tokens": 124611,
+   "toolCalls": 19,
+   "durationMs": 175958,
+   "resultPreview": "{\"member\":\"Canon Keeper\",\"verdict\":\"pass\",\"rating_10\":8.5,\"good\":[\"I re-checked every number against the canon data and all of them still match. items.csv EQ_02_LONGSWORD base_power 15 x rarity_rules A 1.08 = 16.2, shown as 16. The equipped starter is EQ_01 at 9 with D x1.0, so the chip is +7. OPEN_LOADOUT_CL01 confirms the starter is grade D, tier 1. The affixes come from equipment_affixes x mate…"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 2,
+   "label": "council:tyler-art",
+   "phaseIndex": 1,
+   "phaseTitle": "Council",
+   "agentId": "a50ca12708f2766e1",
+   "model": "claude-opus-5-5",
+   "state": "done",
+   "startedAt": 1793176904589,
+   "queuedAt": 1793176904568,
+   "attempt": 1,
+   "lastToolName": "StructuredOutput",
+   "lastToolSummary": "Tyler's Eye and Art Director",
+   "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). This is the SECOND and last council round before Tyler sees it: the rule is at most 2 fix rounds, then show Tyler honestly with the open problems. Review independently; open the files and images; do not trust the builder's notes. Be strict but proportionate: this is one UI widget mockup. Judge mainly whether the first round's m…",
+   "promptFramed": true,
+   "lastProgressAt": 1793177012375,
+   "tokens": 106087,
+   "toolCalls": 12,
+   "durationMs": 103827,
+   "resultPreview": "{\"member\":\"Tyler's Eye and Art Director\",\"verdict\":\"pass\",\"rating_10\":7.5,\"good\":[\"It is still exactly the combined version Tyler asked for. The Diablo banner (item art on the right, grade-colour wash, name in Marcellus SC) sits on top, and the WoW lines are below. Nothing in fix round 1 diluted that split.\",\"Round-1 major 1 (contrast) is fixed for the art. The blue wash now sits only behind the a…"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 3,
+   "label": "council:player-tech",
+   "phaseIndex": 1,
+   "phaseTitle": "Council",
+   "agentId": "a2633ee2f210d9afa",
+   "model": "claude-opus-5-5",
+   "state": "done",
+   "startedAt": 1793176904589,
+   "queuedAt": 1793176904568,
+   "attempt": 1,
+   "lastToolName": "StructuredOutput",
+   "lastToolSummary": "Player readability and Godot route",
+   "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). This is the SECOND and last council round before Tyler sees it: the rule is at most 2 fix rounds, then show Tyler honestly with the open problems. Review independently; open the files and images; do not trust the builder's notes. Be strict but proportionate: this is one UI widget mockup. Judge mainly whether the first round's m…",
+   "promptFramed": true,
+   "lastProgressAt": 1793177158818,
+   "tokens": 124152,
+   "toolCalls": 16,
+   "durationMs": 250269,
+   "resultPreview": "{\"member\":\"Player readability and Godot route\",\"verdict\":\"fix-first\",\"rating_10\":7.5,\"good\":[\"The round-1 majors on my seat are fixed. I measured them from the rendered pixels, not the notes. Banner name (A blue) is about 3.9:1 on both day and night, so it passes 3:1 for 25px large text. Before it was 2.6-3.5:1. 'Grade A' pill is white on #0070dd, which computes to 4.8:1 at 13px bold. Green lines …"
+  },
+  {
+   "type": "workflow_agent",
+   "index": 4,
+   "label": "council:chair",
+   "phaseIndex": 2,
+   "phaseTitle": "Verdict",
+   "agentId": "a01e733227f45487c",
+   "model": "claude-opus-5-5",
+   "state": "done",
+   "startedAt": 1793177162559,
+   "queuedAt": 1793177162543,
+   "attempt": 1,
+   "lastToolName": "StructuredOutput",
+   "lastToolSummary": "The council's verdict on HUD round 4 (the combined item too…",
+   "promptPreview": "You chair a small Immersive Anima build council. This was the last fix round, so Tyler sees the result either way; your job is an honest summary. Merge these 3 independent reviews into one verdict. show_tyler is true only if a majority passed AND no member found a blocker. Rank fixes by severity, merge duplicates, mark each as quick mockup fix or later/engine. Keep questions for Tyler short, one d…",
+   "promptFramed": true,
+   "lastProgressAt": 1793177198216,
+   "tokens": 76954,
+   "toolCalls": 2,
+   "durationMs": 35657,
+   "resultPreview": "{\"show_tyler\":true,\"summary\":\"The council's verdict on HUD round 4 (the combined item tooltip after fix round 1) is: show Tyler. Two of three members passed it (Canon Keeper 8.5, Tyler's Eye 7.5). The Player Readability seat said \\\"fix first\\\" (7.5) because of one major problem. Nobody found a blocker, so the rule is met. Average score is about 7.8/10.\\n\\nThis is an HTML mockup only. Nothing is bu…"
+  }
+ ],
+ "totalTokens": 431804,
+ "totalToolCalls": 49
+}

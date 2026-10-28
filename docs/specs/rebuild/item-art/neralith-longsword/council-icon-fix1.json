@@ -1,0 +1,322 @@
+{
+  "summary": "Small build council (3 seats + chair) re-reviews the Neralith Longsword icon after fix round 1",
+  "agentCount": 4,
+  "logs": [
+    "Sword icon council fix 1: 1/3 pass; Canon Keeper=fix-first 7.5, Tyler's eye and art director=fix-first 6.5, Player readability and pipeline=pass 7.8"
+  ],
+  "result": {
+    "passes": 1,
+    "total": 3,
+    "verdict": {
+      "show_tyler": false,
+      "summary": "Verdict: FIX-FIRST. 1 of 3 members passed (Player readability and pipeline, 7.8). Canon Keeper (7.5) and the Art Director (6.5) said fix-first. Average 7.3, up from round 1's 5.5. No member marked anything a blocker, but a majority did not pass, so show_tyler is false. This was the last round, so Tyler sees it anyway. Show it to him as \"good progress, not yet the approved baseline\".\n\nWhat is now solid (checked by members, not just claimed):\n- The model is true to canon. Measured in headless Blender: 0.939 m long, guard 0.213 m, scale and rotation reset. Parts and materials are named by role, with no Earth \"Bronze\" label.\n- No glow and no teal. The blade is darker polished blue-grey (#3f516c), not pale marble, with a bright polished edge streak.\n- Each size gets its own finish pass, and it works. At 64 and 48 px the 1 px outline, cool rim and tip glint survive over day and night shots and over D, A and Legendary glows.\n- The 64 px margin is fixed (4 px). Glints are placed from 3D anchors. Alpha edges are clean, with no halo. A re-run of the finish pass matched the shipped PNGs byte for byte.\n- Tyler's 2026-10-28 answers are logged (DECISION-LOG 59, and OPEN-QUESTIONS 55 for the 1.4x widening).\n\nWhat is not right yet:\n1. All three members: Tyler asked for \"a few bold dark stone veins\". They read as soft, smudgy bands at 512 px and vanish at 64 and 48 px. At bar size nothing marks the blade as Neralith except its blue tint. The builder admits this.\n2. All three members: the shared Teral hilt barely reads. The seed-pod pommel looks like a glossy ball, the calyx can't be seen, and the guard leaves look like spiky thorns. Every future Teral item copies this hilt, so the weakness spreads.\n3. The Art Director: it is glossy but not yet \"punchy and painterly\". The blade is one even blue from guard to tip, with no value sweep and no hand-painted accents.\n4. All three members: the sheets Tyler will look at are stale or wrong. I checked icon-check.jpg myself and confirm all of the following. The caption still says 0.948 m, is cut off at \"so it rea\" and shows garbled symbols (Â·, Ã—). The PROVISIONAL note still uses the pre-council wording. The r4c tooltip note still calls Neralith's look \"invented\" (r4c.html line 293). Round-1 fix 8 was not done and was not marked deferred.\n5. Paperwork is missing: no journal entry, no STATUS line, and item-art/ is not committed (AGENTS rule 8). The AgX Punchy look is still silently skipped, because it is not available in this Blender.\n\nNot in Godot. Untested in the engine.",
+      "ranked_fixes": [
+        "1. QUICK (all 3): Fix the sheets Tyler will see. On icon-check: change the caption to 'measured 0.939 m', make it wrap, add 'icon widened 1.4x, Tyler 2026-10-28, OPEN-QUESTIONS 55, model stays true', and fix the encoding (save as UTF-8 without the BOM, or use &middot; and &times;). Update the PROVISIONAL note to Tyler's 10-28 wording (darker polished blue-grey, a few bold dark veins, no glow). Add a 'Known gaps' line (veins soft, hilt motif weak at bar size). List the 96 px export and anchors.json. Answer the silhouette question honestly. In r4c.html, when ?icon=painted is on, change the note to 'Neralith = painted baseline (look: Tyler 2026-10-28); Veyrite = stand-in'. Inset the banner icon off the rivet and scale it up about 15%. Re-shoot all three JPGs.",
+        "2. QUICK (Canon, Player): Do the paperwork. Write the journal entry: research rows used, the forum method not page-verified, 0.939 m and 0.213 m, the 1.4x rule, the vein and hilt gaps, Punchy missing, untested in Godot. Add a dated STATUS line and commit item-art/ on the branch.",
+        "3. LATER, needs Tyler's answer (all 3, major): Make the stone veins crisp. Narrow the Voronoi mask (From Max about 0.05-0.07, hard edge), stretch it along the blade, keep the veins near-black and rough and off the bevels, and allow one or two forks. If Tyler wants the veins at bar size, hand-paint one or two dark vein strokes in the 64/48 finish pass. Judge it on the 64/48 strip.",
+        "4. LATER, needs Tyler's answer (all 3): Make the Teral hilt read. Deepen the pod ribs into 4-6 bold segments with dark patina in the grooves. Shape the pod as a slightly pointed teardrop and add a visible ring of 5 sepals that flares past its outline. Widen the leaves to real leaf shapes with a dark midrib, keeping the pointed tips. If it still won't hold at 48 px, record that the motif shows at 96 px and up.",
+        "5. LATER (Art Director): Make a painterly house finish recipe. In the finish pass, sweep the blade from dark near the guard to bright near the tip, add a shadow bevel on the lower-right edge, a hotspot on the upper bevel near the tip and an occlusion wedge at the guard, and warm up the mid-tones of the hilt metal. Keep it as the standard recipe for all items.",
+        "6. QUICK (Canon, Player): Make the pipeline honest. Assign AgX Punchy inside try/except and raise an error if it does not apply, or record 'look: none, punch from finish pass' in anchors.json. Add device and samples to anchors.json. Add a docstring line saying the .blend is the true-scale model and the icon needs build_icon.py. Set RGB to 0 wherever alpha is cleared to 0.",
+        "7. QUICK, optional (all 3): Pad the 48 px export to 3 px or more on every side (1 px shift, or a 1.2x ortho frame for 48 only). Log 2 px or more of atlas padding for the Godot import step.",
+        "8. LATER (Art Director): Fix the step or notch about 15% down from the tip, and carry the bevel streak all the way to the point.",
+        "9. LATER (Art Director): Warm the cord to tan with a tighter cross-wrap, and add light patina and wear scuffs.",
+        "10. LATER (Player, Art Director): Run one Godot import test. Import 48/64/96/128 with Filter Linear, Fix Alpha Border on, Premult Alpha off and no mipmaps. Place them in the real Layout A bar, bag and tooltip, day and night. Check the cooldown sweep and numbers over the bright blade streak and the keybind badge."
+      ],
+      "questions_for_tyler": [
+        "The stone veins are still soft and vanish at action-bar size. Must they show at 64 px, even if the sword looks busier, or is it fine if they show only at tooltip size?",
+        "The seed-pod pommel reads as a round ball. Do you want a pointed teardrop pod with a visible ring of little leaves on every Teral item?",
+        "The guard leaves look like sharp thorns. Keep them spiky, or make them broader leaves with a visible vein?",
+        "For 'painterly', should the blade get a hand-painted light-to-dark sweep (bright near the tip, shadowed near the guard)? Also, what screen resolution and UI scale do you normally play at?"
+      ]
+    },
+    "reviews": [
+      {
+        "member": "Canon Keeper",
+        "verdict": "fix-first",
+        "rating_10": 7.5,
+        "good": [
+          "The canon data now holds up, and I checked it myself in headless Blender 5.2 on the saved neralith_longsword_icon.blend. The root rotation is (0,0,0) and the scale is 1.0. The length runs Y -0.139 to 0.800, which is 0.939 m (within the card's 0.86-1.05 band and inside the script's 3% assert). The guard span is Z +/-0.1064, about 0.213 m, so it now sits inside the card's 0.18-0.22 m. Round-1 fix 7 is done in the model.",
+          "build_icon.py now measures the length from the bounding box (MODEL_LEN, lines 269-274) instead of the old hard-coded 0.948, and writes it to anchors.json (model_length_m 0.939, icon_widen 1.4, blender 5.2.2 LTS). That is an honest, script-generated record.",
+          "Parts and materials are named by role: Blade, Guard_LeafBoss, Guard_Leaf_L0-R2, Guard_LeafVein_*, Grip_Wood, Grip_Cord, Pommel_NeckRing/SeedPod/Stem/Calyx. The materials are Neralith, NeralithEdge, Hilt_WarmMetal(Dark), Grip_DarkWood and Grip_FibreCord. No 'Bronze' material is left, so the Earth label cannot leak into item text (ch33).",
+          "Tyler's 2026-10-28 answers are logged correctly. DECISION-LOG line 59 records darker blue-grey Neralith, no vein glow, glossy/punchy/painterly, the 1.4x cap and the shared Teral hilt. OPEN-QUESTIONS 55 records the widening as Tyler's decision, set per asset type and never above 1.4x, with the model kept true. This settles round-1's main canon issue.",
+          "No glow on Neralith. No principled BSDF in the .blend has an emission strength above 0, which matches Tyler's 'no glow in veins' pick.",
+          "Teal stays Anima-only. The blade base is #3f516c, the rim light is (0.45,0.66,1.0) and the painted rim is (165,205,255). All are blue, not teal. The slot glows are the logged classic D off-white, A blue and Legendary orange. No grade colour is baked in, and the background is transparent. Measured alpha margins: 40 px at 512, 6 at 96, 4 at 64, 2 at 48.",
+          "The other logged picks are visible: diagonal with the tip up-right, warm key top-left, cool rim, darker wood grip with tan cord, fan-leaf guard and seed-pod pommel in warm metal. The blade is clearly darker blue-grey metal now, not pale marble.",
+          "The check sheet says plainly 'not in Godot, untested in engine', and the review notes keep the honest caveat that the forum render-then-finish method was not page-verified."
+        ],
+        "problems": [
+          {
+            "severity": "major",
+            "issue": "The records Tyler will look at still carry two false statements: the old length and a stale claim that Neralith's look is invented. Round-1 fixes 7 and 8 were handled in the files but not on the sheets.",
+            "evidence": "icon-check.jpg master caption (icon-check.html line 47) still reads 'Model built to the longsword data card (0.948 m)', the hard-coded number round 1 flagged. The measured value, and the value in anchors.json, is 0.939. That caption is also still cut off at 'so it rea' and does not cite the widening decision. r4c-day-painted.jpg, re-rendered at 04:18, still shows 'STAND-IN both sword pictures (native-material sketches, not final art; Neralith's blue-steel look is invented)' (r4c.html line 293). The Neralith picture is now the painted baseline, and its look is Tyler's logged pick (DECISION-LOG 58/59). The git diff of r4c.html touches only the icon swap, not this note.",
+            "fix": "Change the caption to 'measured 0.939 m' and stop the overflow by wrapping it or shortening it. Add 'Icon widened 1.4x (Tyler 2026-10-28, OPEN-QUESTIONS 55; model stays true)'. In r4c.html, when S.icon is on, change the note to 'Neralith = painted item-art baseline (look: Tyler 2026-10-28); Veyrite = stand-in sketch.' Re-shoot both JPGs. Text only, about 5 minutes."
+          },
+          {
+            "severity": "major",
+            "issue": "Tyler's logged pick of 'a few bold dark stone veins' is not met yet, and the sheet does not say so. The veins read as soft dark bands or reflections. Because this icon sets Neralith's look for every future item, a reader could take the smudge look as the approved standard.",
+            "evidence": "In neralith_longsword_icon_512.png the blade face shows blurred dark-blue bands with no crisp vein edges. At 64 and 48 px they read as reflection banding, not stone. The builder admits this as a 'known weak point', but the PROVISIONAL note on icon-check.jpg still says only 'Tyler picked blue-grey with stone veins'. That is the pre-council wording, and it does not mention darker metal, no glow, or that the veins fall short.",
+            "fix": "Either tighten the vein mask (narrower From Max, about 0.05-0.07, with a harder edge, and keep veins near-black and rough) and re-render, or, since Tyler sees it after this round anyway, add one line to the sheet: 'Known gap: veins read as soft bands, not crisp veins; next pass sharpens them.' Update the PROVISIONAL note to Tyler's 10-28 wording (darker polished blue-grey, few bold dark veins, no glow)."
+          },
+          {
+            "severity": "minor",
+            "issue": "Tyler picked 'punchy', but the AgX Punchy look is silently never applied. Round-1 fix 9 asked for the script to fail loudly; it still falls through without saying so.",
+            "evidence": "The saved .blend has view_transform AgX and look None. I checked in factory Blender 5.2 headless: bpy.types.ColorManagedViewSettings.bl_rna.properties['look'].enum_items returns only ['NONE'], so the script's `next(l for l in looks if 'Punchy' in l)` always gives None and skips the look. The render's punch comes only from the PIL contrast 1.12 and colour 1.08 in finish_icon.py. Nothing claims Punchy, but no record says it was absent.",
+            "fix": "Assign scene.view_settings.look = 'AgX - Punchy' inside try/except, and raise if it is not set after assignment. Or, if the look was meant to come from the finish pass, write 'look: none, punch from finish pass' into anchors.json. Add device and samples there too, so the manifest asked for in round 1 is complete."
+          },
+          {
+            "severity": "minor",
+            "issue": "The task paperwork for this build is still missing (AGENTS rule 8), and the item-art folder is uncommitted.",
+            "evidence": "journal/ holds only 2026-10-28-hud-round-4-tooltip-and-canon-audit-b-c.md, with no item-art, longsword, 1.4x or 0.939 mentions. The last relevant STATUS.md line (81) still says 'Next: one painted Neralith Longsword icon ... needs a question round first'. git status shows docs/specs/rebuild/item-art/ untracked.",
+            "fix": "Before or alongside showing Tyler, write the journal entry: research rows used, the unverified forum-method caveat, the measured 0.939 m and 0.213 m guard, the 1.4x widening decision, the vein weak point, the missing Punchy look, and untested in Godot. Add one dated STATUS line and commit item-art/ on the branch."
+          },
+          {
+            "severity": "minor",
+            "issue": "The decided shared Teral hilt look (seed-pod pommel, fan-leaf guard) barely reads, so the baseline does not clearly carry the rule it is meant to set.",
+            "evidence": "At 512 px the pommel reads as a smooth ball with a dark band; the 8 ribs and the 5-point calyx are not visible. The fan leaves read more as spiky thorn bundles than as ch33's 'layered fan leaves', and the leaf boss is hidden. At 64 and 48 px the hilt reads only as a cross guard and a round knob.",
+            "fix": "Deepen the pod ribs (cos amplitude about 0.18-0.22, plus a dark material in the grooves). Make the calyx larger and lighter so it shows against the cord. Widen the leaves slightly and soften the tips, so they read as layered leaves rather than spikes. Otherwise, note on the sheet that the hilt motif reads only at 128 px and up."
+          },
+          {
+            "severity": "minor",
+            "issue": "The 48 px margin is 2 px on one side, under the about 3 px that round-1 fix 3 targeted. ch11 only asks for 'a transparent margin', so this is not a canon break.",
+            "evidence": "The measured alpha bbox at 48 is (2,3,45,46), a 2 px margin. At 64 it is (4,4,60,60), a 4 px margin.",
+            "fix": "Optional: render 48 from a 1.2x ortho frame, or shift by 1 px, so all sides are 3 px or more. Log atlas padding (2 px or more) for the Godot import step."
+          }
+        ],
+        "questions_for_tyler": [
+          "The Neralith veins still read as soft dark bands, not crisp stone veins. Is that acceptable for the baseline, or should the veins be sharpened before this becomes the look for all Neralith items?",
+          "The hilt fittings are internally 'warm metal' with no canon name. Should players ever see a native material name for them (for example Veyrite fittings), or should they stay unnamed?",
+          "Should the seed-pod pommel and leaf guard be pushed harder so they read at 64 px, or is it fine that the Teral hilt motif only shows at tooltip size?"
+        ]
+      },
+      {
+        "member": "Tyler's eye and art director",
+        "verdict": "fix-first",
+        "rating_10": 6.5,
+        "good": [
+          "This is a clear step up from round 1 (5.5). The blade now reads as polished blue-grey metal, not ice or marble. In the 1024 crops the flat is a darker steel blue (the render samples about rgb 59-66, 66-81, 76-100), and the bevels carry a bright, near-white specular streak along the lit cutting edge, so the polished edge is now the brightest part. Smooth shading and the strip light work.",
+          "The per-size finish now survives at real sizes. I zoomed the shipped 64 and 48 PNGs 6x with nearest-neighbour over dark, green, blue (grade A) and orange (Legendary) backgrounds. In every case a 1 px dark outline and a cool rim are visible, the tip glint survives as a white star, and the sword stays separate from all four backgrounds. Round 1 fix 2 is handled.",
+          "The margin is fixed at 64: the alpha bbox runs 4 to 60, so 4 px each side. Round 1 fix 3 is handled (48 is 2-3 px, see problems).",
+          "The warm hilt against the cool blade still works well and gives a strong two-colour read at 48 px. The glossy warm-metal guard with pointed leaves has real punch at 512/1024.",
+          "The glints are now placed from 3D anchors (anchors.json: tip, guard), not by the brightest-pixel guess, so the leaf-tip glint from round 1 is gone. The pipeline is still fully scripted and repeatable, and it now has a 96 px export.",
+          "Tyler's 2026-10-28 answers are logged: DECISION-LOG line 59, and OPEN-QUESTIONS 55 for the 1.4x cap. No grade colour is baked in and there is no teal."
+        ],
+        "problems": [
+          {
+            "severity": "major",
+            "issue": "Tyler asked for 'a few bold dark stone veins'. They are not there. The veins read as soft, blurry dark bands across the blade, like reflections of the environment or smudges, not crisp stone veins. At 64 and 48 px they vanish completely, so the blade reads as plain blue steel and nothing makes it Neralith. This is the feature that defines the material, and the builder admits it is weak.",
+            "evidence": "Blade crop of icon_1024 (my 400 px crop at x 420-820, y 180-580): three or four wide, soft-edged grey-black bands cross the flat at right angles, with no sharp edges and no branching. The 6x nearest-neighbour zoom of icon_64 and icon_48 shows no vein pixels at all on the blade. build_icon.py lines 48-64: the Voronoi distance-to-edge mask is evidently too wide or too soft for line-like veins.",
+            "fix": "Make the veins crisp, thin-to-medium lines that run mostly along the blade, with one or two branching forks. Use a hard map-range on the Voronoi distance (narrow band, steep ramp), or a painted vein mask texture, near-black and rough. Keep them off the bevels so the polished edge stays clean. Then hand-boost one or two veins in the finish pass at 64/48 so at least one dark line survives at bar size. Judge it on the 64/48 strip."
+          },
+          {
+            "severity": "major",
+            "issue": "The 'ribbed seed pod with a 5-point calyx' still reads as a glossy orange ball or acorn. Tyler has now made the pod pommel the shared Teral hilt look, so a weak pod would be copied into every Teral item.",
+            "evidence": "Pommel crop (icon_1024, x 60-300, y 760-1000, at 2x): the lobes show only as faint soft highlights, the calyx is not visible at all, and a tiny nub sits at the end. At 512 and at 64/48 it is a plain orange dot. The silhouette test cannot show a pod.",
+            "fix": "Deepen the rib grooves (and darken them with patina) so they read as 4-6 bold segments. Make the calyx a visible ring of 5 pointed sepals where the pod meets the grip, flaring past the pod's outline. Give the pod a slightly elongated, pointed teardrop shape so its outline differs from a ball even at 64 px."
+          },
+          {
+            "severity": "major",
+            "issue": "It is glossy, but not yet 'punchy and painterly' (Tyler's definition of Aion-like). It still reads as a clean CG render. The blade is one mid-value blue band with no shadow side, no value ramp along its length and no hand-painted accent. It is well below the Aion 2 bar for surface richness and hot accents.",
+            "evidence": "The Aion 2 reference (C:\\LocalStudio\\Docs\\review\\full-game-design\\references\\aion2-quality-user-reference-01.jpg; NOTE it is not in the worktree path the brief gives) shows dense surface breakup, deep darks and hot accents. In icon_512 the blade flat stays one even blue from guard to tip. Only the edge streak gives contrast. The finish pass adds only a uniform +12% contrast and +8% saturation (finish_icon.py lines 22-24).",
+            "fix": "In the finish pass, paint a value ramp along the blade (darker near the guard, brighter towards the tip) and a darker shadow bevel on the lower-right edge. Add a brighter hotspot on the upper bevel near the tip and a dark occlusion wedge where the blade meets the guard. Push saturation in the warm metal's mid-tones. Do this once and keep it as the house finish recipe."
+          },
+          {
+            "severity": "minor",
+            "issue": "The guard leaves now read as spiky thorns or flame bursts rather than a fan of leaves. Their vein grooves cannot be seen.",
+            "evidence": "Hilt crop: narrow, sharp, chisel-like spikes in two clusters. At 64/48 they read as a brown X-shaped crossguard, which is fine for readability but no longer says 'leaf'.",
+            "fix": "Widen each leaf a little at its middle (lens to leaf) and darken the midrib groove so it shows at 128+. Keep the pointed tips."
+          },
+          {
+            "severity": "minor",
+            "issue": "There is a geometry or shading step near the tip: the edge streak stops short, and the flat shows a hard notch about 15% of the way down from the tip.",
+            "evidence": "Tip crop of icon_1024 (x 700-1000, y 60-360): a visible stepped shoulder on the flat at about (815,165), with the white bevel streak ending abruptly below it.",
+            "fix": "Check how the hexagonal blade section tapers into the tip in build_icon.py, and carry the bevel and streak through to the point."
+          },
+          {
+            "severity": "minor",
+            "issue": "Round 1 fix 8 was not done, and the sheets Tyler will see have glitches. The tooltip review note still says 'STAND-IN both sword pictures ... Neralith's blue-steel look is invented'. The sword tip still touches the banner's top-right rivet. On the icon-check sheet, the master caption is still cut off ('so it rea'), and the header shows mojibake ('Â·', '1.4Ã—').",
+            "evidence": "r4c-day-painted.jpg and r4c-night-painted.jpg, bottom notes. r4c.html line 293 is unchanged; the file was last modified at 03:17, before this fix round. icon-check.jpg: the header line and the caption under the master icon. icon-check.html declares utf-8 but starts with a BOM.",
+            "fix": "Make the r4c note conditional on ?icon=painted. Inset the banner icon and scale it up about 15%. Wrap the caption, and re-render the sheet so the middle dots and the multiplication sign show correctly."
+          },
+          {
+            "severity": "minor",
+            "issue": "The 48 px margin is 2 px on the left and right, not the targeted 3. Cord and wear notes from round 1 are mostly unchanged.",
+            "evidence": "icon_48 alpha bbox is (2,3,45,46). In the hilt crop the cord is still a pale cream loose spiral, not tan diamonds, and no edge scuffs or patina can be seen at any size.",
+            "fix": "Pad 48 by 1 px more, or trim the widen at 48 only. Make the cord a warmer tan with a tighter cross-wrap. Add a darker patina in the pommel ribs and guard grooves (this also helps the pod read)."
+          },
+          {
+            "severity": "minor",
+            "issue": "Untested and unrecorded.",
+            "evidence": "Not imported into Godot. The action bar and tooltip are HTML mock-ups. I did not open the .blend or re-run the build, so I did not re-measure the 0.939 m length. journal/ has no item-art entry and STATUS has no item-art line. item-art/ is still untracked in git.",
+            "fix": "Write the journal entry and STATUS line and commit on the branch. Do one Godot import test in the real Layout A bar and tooltip, day and night, including the cooldown sweep over the blade."
+          }
+        ],
+        "questions_for_tyler": [
+          "The blade now reads as dark polished blue steel, but the stone veins are soft and vanish at bar size. Should we push crisp, bold veins that you can still see at 64 px, even if it makes the sword look busier?",
+          "The seed-pod pommel still reads as a round ball. Is a pointed teardrop pod with a visible ring of sepals the Teral pommel you want on every Teral item?",
+          "The guard leaves now look like sharp thorns. Do you want spiky thorns, or broader leaf shapes with a visible vein?",
+          "For 'painterly': is a hand-painted light-to-dark sweep along the blade (bright near the tip, shadowed near the guard) the kind of punch you mean?"
+        ]
+      },
+      {
+        "member": "Player readability and pipeline",
+        "verdict": "pass",
+        "rating_10": 7.8,
+        "good": [
+          "My main round-1 problem is fixed. The finish pass now runs separately at each size (finish_icon.py finish(size): px = max(1, round(3*k))). In my own 6x nearest-neighbour zooms of the shipped 64 and 48 PNGs, the 1 px dark outline, the 1 px cool rim on the upper-left and the tip glint are all visible. The blade stays separate from the blue grade-A fill, the orange Legendary fill, a light panel (220,214,200), a mid green, and real crops from the day and night pilot shots.",
+          "It reads at once as a straight one-handed sword at 64 and 48, day and night, in every grade colour. The blade is still about 4-5 px across, so it never becomes a hairline. Warm hilt against cool blade still carries the item. The keybind corner (top-left) and the stack corner (bottom-right) are still empty.",
+          "The margin is fixed at 64 and above. The alpha bounding box is 4 px on every side at 64, 6-7 px at 96, 9-10 px at 128 and about 20 px at 256. This comes from ortho_scale = 1.15 x bbox in build_icon.py.",
+          "Alpha edges are clean for an atlas. There are no pixels with alpha 1-3 at any size (they are cleared to 0). The downscale is premultiplied (RGBa, then LANCZOS). Semi-transparent edge pixels average about RGB 16-19, the dark outline colour, with 0 bright edge pixels at 64, 48 and 96. I simulated straight-alpha bilinear sampling at 1.5x and 2x over light, blue and dark backgrounds and saw no white or grey halo.",
+          "Glints are now placed from 3D anchors (anchors.json: tip, guard and pommel projected through the camera), not from a brightest-pixel guess. They land on the tip and the guard boss, not on a leaf tip. This pattern works for future shields, bows and potions.",
+          "The finish pass is reproducible. I copied render_1024 and anchors.json to a scratch folder and re-ran finish_icon.py: all 7 outputs (1024/512/256/128/96/64/48) match the shipped PNGs byte for byte (max diff 0).",
+          "The model length is measured from the bounding box and asserted (MODEL_LEN, about 0.939 m in anchors.json). The .blend is saved with both scale and rotation reset. Parts and materials are named by role (Hilt_WarmMetal, Grip_FibreCord, Pommel_SeedPod...). There is now a 96 px export, so a 48 slot at 2x UI has a native source (128 covers 64 at 2x).",
+          "Tyler's 1.4x widen is now logged as OPEN-QUESTIONS 55 (decided, cap 1.4x, per asset type). ICON_WIDEN is recorded in anchors.json, so the rule is no longer silent."
+        ],
+        "problems": [
+          {
+            "severity": "major",
+            "issue": "The Neralith stone veins do not read at bar size. At 64 and 48 the blade reads as glossy blue metal with a bright edge streak. The 'darker stone veins readable at 64 px' in the 2026-10-28 brief are not visible, so at bar size Neralith is told apart from other metals by blue tint only. The builder admits this; it is the main gap Tyler will notice.",
+            "evidence": "1024 crop of neralith_longsword_icon_1024.png: the veins are soft dark bands across the blade face, not crisp branching lines. Nearest-neighbour zooms of the 64 and 48 PNGs show only faint darker mottles between highlight streaks. build_icon.py uses Voronoi DISTANCE_TO_EDGE scale 4.6 with mask From Max 0.16 and a weak noise warp (0.02,0.06,0.02). Its cells are too big and too soft for the blade's ~0.05 m face.",
+            "fix": "Not a blocker for showing Tyler. Ask whether readable veins at 64 px are required. If yes: narrow the vein mask (From Max about 0.05-0.07), stretch the Voronoi along Y with a mapping node (for example scale 1.5 along Y and 6 across), and add 1-2 painted dark vein strokes in the finish pass at 64/48. Judge on the 64/48 strip."
+          },
+          {
+            "severity": "minor",
+            "issue": "The icon-check sheet Tyler will see was not updated for fix round 1. It is stale and in one spot wrong.",
+            "evidence": "icon-check.html caption still says 'Model built to the longsword data card (0.948 m)', while the measured value in anchors.json is 0.939. The caption still overflows its column and is cut off at 'so it rea' in icon-check.jpg. The files list omits the 96 px export and anchors.json. The silhouette panel only asks 'Reads as a sword with a fan guard and pod pommel?' without answering it. The labels show mojibake ('Â·', 'Ã—') from an encoding error.",
+            "fix": "Change the caption to 0.939 m, give .col a width so the text wraps, cite OPEN-QUESTIONS 55 for the 1.4x widen, list 96 and anchors.json, and save the HTML as UTF-8 (or use &middot; and &times;). Re-shoot the JPG."
+          },
+          {
+            "severity": "minor",
+            "issue": "In silhouette the Teral hilt does not read at bar size. The fan guard reads as a plain crossguard and the seed-pod pommel as a nub. The shared Teral hilt identity only shows through colour at 64/48.",
+            "evidence": "My alpha-only render of the 64 and 48 PNGs: a sword with a short cross-bar and a rounded end. There is no leaf fan and no pod outline.",
+            "fix": "Accept it for this baseline (the Teral look carries at 96+ and in the tooltip), or flare the outer leaf pair a little more in the icon pose. Record the answer so future Teral items do not chase a silhouette that 48 px cannot hold."
+          },
+          {
+            "severity": "minor",
+            "issue": "The 48 px margin is 2 px on the left and bottom, against the 3 px round 1 asked for.",
+            "evidence": "Alpha bounding box at 48: L2 T3 R3 B2 (a>0). At 64 it is 4 px all round, which is fine.",
+            "fix": "Fine with 2 px of atlas padding plus Godot's Fix Alpha Border. If the slot frame insets more than 2 px, add one more px for 48 only (pad then resize, or ortho 1.2x for the 48 render)."
+          },
+          {
+            "severity": "minor",
+            "issue": "Some round-1 fixes were not done and not marked as deferred: the tooltip note, the render manifest, and the paperwork.",
+            "evidence": "r4c.html (last changed 03:17, before the round-1 council) still prints 'STAND-IN both sword pictures (... Neralith's blue-steel look is invented)' in r4c-day-painted.jpg and r4c-night-painted.jpg. The Neralith tip still sits near the banner rivet, unscaled. anchors.json records the Blender version and ICON_WIDEN, but not the device, view and look, or samples. The AgX Punchy look is still skipped silently if missing. The length assert is +/-3%, not the requested +/-2%. The docstring does not say that re-rendering the .blend gives an unposed true-scale model, not the icon. There is no journal entry or STATUS line for item art, and item-art/ is still untracked.",
+            "fix": "Make the r4c note conditional on ?icon=painted. Add device, look and samples to anchors.json and raise an error if Punchy is missing. Add one docstring line: 'the shipped icon needs build_icon.py; the .blend is the true-scale model'. Write the journal entry and STATUS line, and commit on the branch."
+          },
+          {
+            "severity": "minor",
+            "issue": "It is untested in the engine. Nothing has been imported into Godot.",
+            "evidence": "The action bar, bag and tooltip are HTML mockups over pilot screenshots. The cooldown sweep and centred cooldown numbers over the bright blade streak, and Godot's real filtering and mipmaps, are unverified. The hidden RGB under cleared alpha is bright near the glints at 1024/512/128 (max 255,246,226 at a=0). That is harmless only if Fix Alpha Border is on.",
+            "fix": "Before engine use: import the 48/64/96/128 PNGs into game/ with Filter Linear, Fix Alpha Border ON, Premult Alpha off and mipmaps off for fixed-size slots. Put them in the real Layout A action bar, bag and tooltip through the ch40 bindings, at 100% and the target UI scale, day and night. Check the cooldown sweep and numbers over the blade (they may need a dark scrim) and the keybind badge. Log it in the journal. Also set RGB to 0 wherever alpha is cleared to 0, so the result does not depend on that import flag."
+          }
+        ],
+        "questions_for_tyler": [
+          "At bar size the stone veins mostly disappear and the blade reads as glossy blue metal. Is that OK for 64/48 px, or must the veins show in the action bar too?",
+          "What is your normal resolution and UI scale? That decides whether the game uses the 48/64 icons or the 96/128 ones.",
+          "At 48 px the fan guard reads as a plain crossguard in silhouette. Is colour enough to say 'Teral' at that size, or should the outer leaves flare wider in icons?"
+        ]
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Council"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verdict"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "council:canon",
+      "phaseIndex": 1,
+      "phaseTitle": "Council",
+      "agentId": "a2c9d3ecff93755a4",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793182761960,
+      "queuedAt": 1793182761933,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Canon Keeper",
+      "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). This is the second and last round before Tyler sees it. Review independently; open the images and files; do not trust the builder's notes. Be strict but proportionate. Judge mainly whether the first round's major problems are fixed and whether anything new broke. Say plainly what is untested. Do not edit any file.\nReferences: c…",
+      "promptFramed": true,
+      "lastProgressAt": 1793182973239,
+      "tokens": 113768,
+      "toolCalls": 19,
+      "durationMs": 211278,
+      "resultPreview": "{\"member\":\"Canon Keeper\",\"verdict\":\"fix-first\",\"rating_10\":7.5,\"good\":[\"The canon data now holds up, and I checked it myself in headless Blender 5.2 on the saved neralith_longsword_icon.blend. The root rotation is (0,0,0) and the scale is 1.0. The length runs Y -0.139 to 0.800, which is 0.939 m (within the card's 0.86-1.05 band and inside the script's 3% assert). The guard span is Z +/-0.1064, abo…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "council:tyler-art",
+      "phaseIndex": 1,
+      "phaseTitle": "Council",
+      "agentId": "a765b2aeb9af70cd7",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793182761960,
+      "queuedAt": 1793182761933,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Tyler's eye and art director",
+      "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). This is the second and last round before Tyler sees it. Review independently; open the images and files; do not trust the builder's notes. Be strict but proportionate. Judge mainly whether the first round's major problems are fixed and whether anything new broke. Say plainly what is untested. Do not edit any file.\nReferences: c…",
+      "promptFramed": true,
+      "lastProgressAt": 1793182905957,
+      "tokens": 108410,
+      "toolCalls": 18,
+      "durationMs": 138996,
+      "resultPreview": "{\"member\":\"Tyler's eye and art director\",\"verdict\":\"fix-first\",\"rating_10\":6.5,\"good\":[\"This is a clear step up from round 1 (5.5). The blade now reads as polished blue-grey metal, not ice or marble. In the 1024 crops the flat is a darker steel blue (the render samples about rgb 59-66, 66-81, 76-100), and the bevels carry a bright, near-white specular streak along the lit cutting edge, so the poli…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "council:player-tech",
+      "phaseIndex": 1,
+      "phaseTitle": "Council",
+      "agentId": "a1cd455dc9083431b",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793182761960,
+      "queuedAt": 1793182761934,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Player readability and pipeline",
+      "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). This is the second and last round before Tyler sees it. Review independently; open the images and files; do not trust the builder's notes. Be strict but proportionate. Judge mainly whether the first round's major problems are fixed and whether anything new broke. Say plainly what is untested. Do not edit any file.\nReferences: c…",
+      "promptFramed": true,
+      "lastProgressAt": 1793182931378,
+      "tokens": 125328,
+      "toolCalls": 18,
+      "durationMs": 164386,
+      "resultPreview": "{\"member\":\"Player readability and pipeline\",\"verdict\":\"pass\",\"rating_10\":7.8,\"good\":[\"My main round-1 problem is fixed. The finish pass now runs separately at each size (finish_icon.py finish(size): px = max(1, round(3*k))). In my own 6x nearest-neighbour zooms of the shipped 64 and 48 PNGs, the 1 px dark outline, the 1 px cool rim on the upper-left and the tip glint are all visible. The blade sta…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "council:chair",
+      "phaseIndex": 2,
+      "phaseTitle": "Verdict",
+      "agentId": "aedfdf5c0931a54f3",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793182976193,
+      "queuedAt": 1793182976179,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Verdict: FIX-FIRST. 1 of 3 members passed (Player readabili…",
+      "promptPreview": "You chair a small Immersive Anima build council. This was the last fix round, so Tyler sees it either way; write an honest summary. Merge these 3 reviews. show_tyler is true only if a majority passed AND no member found a blocker. Rank fixes, merge duplicates, mark quick or later. At most 4 short questions for Tyler, plain words.\n\nBUILD STEP UNDER REVIEW: the first item-art baseline, the Neralith …",
+      "promptFramed": true,
+      "lastProgressAt": 1793183032219,
+      "tokens": 83710,
+      "toolCalls": 3,
+      "durationMs": 56026,
+      "resultPreview": "{\"show_tyler\":false,\"summary\":\"Verdict: FIX-FIRST. 1 of 3 members passed (Player readability and pipeline, 7.8). Canon Keeper (7.5) and the Art Director (6.5) said fix-first. Average 7.3, up from round 1's 5.5. No member marked anything a blocker, but a majority did not pass, so show_tyler is false. This was the last round, so Tyler sees it anyway. Show it to him as \\\"good progress, not yet the ap…"
+    }
+  ],
+  "totalTokens": 431216,
+  "totalToolCalls": 58
+}
