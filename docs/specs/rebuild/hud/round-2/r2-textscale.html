@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>HUD Text Scale</title>
+<!-- Fonts: Marcellus, Marcellus SC, Atkinson Hyperlegible (all SIL OFL 1.1) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Marcellus+SC&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="teral.css">
+<!--
+  Round 2 / TEXT SCALE sheet (ch38: "Text scales from 100 to 200 percent").
+  The five busiest widgets at 100 / 150 / 200 % text. Only TEXT is scaled: the type tokens
+  (--t-min .. --t-xl and the few fixed sizes) are multiplied by --ts per column. Each widget
+  keeps its Layout A width (player 300, cast 330, gather 318, tracker 256, bags 188) and is
+  re-flowed so it grows taller to fit. Icons, rings, pips, bars without text keep their size.
+  Same content as the calm page (MQ01 A Fire of Your Own, stage MQ01_02; Warrior Lv 1).
+  Cast bar: Measured Blow, hit at 0.22 s of 0.65 s total motion (opening_warrior_action_contracts).
+  Gather: 3 swings, +1 Thaelun timber each, 15 Woodcutting XP per yield (skill_activity_specs
+  field_xp band 1: 15 + 30*(band-1)).
+  Mockup only. Untested in Godot.
+-->
+<style>
+/* ---------- sheet scaffolding (review layout, not HUD) ---------- */
+.col{position:absolute;top:76px;width:610px;height:1000px;
+  --t-min:calc(12px * var(--ts)); --t-s:calc(13px * var(--ts)); --t-m:calc(14px * var(--ts));
+  --t-l:calc(16px * var(--ts)); --t-xl:calc(18px * var(--ts));
+  font-size:var(--t-m)}
+#c100{left:30px;--ts:1}
+#c150{left:655px;--ts:1.5}
+#c200{left:1280px;--ts:2}
+.sc-left{position:absolute;left:0;top:0;width:256px;display:flex;flex-direction:column;gap:0}
+.sc-right{position:absolute;left:272px;top:0;width:330px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.collab{top:50px;font-size:12px !important;padding:2px 9px}
+.collab b{font-size:13px}
+.col .standin{font-size:12px;line-height:14px;padding:0 4px}
+#title{left:24px;top:22px;width:1872px;font-size:12px}
+#legend{left:30px;width:610px;font-size:12px;padding:7px 10px 8px}
+#legend li{font-size:12px}
+#legend .tag{font-size:12px}
+#legend .m{font-variant-numeric:tabular-nums}
+
+/* the theme's widgets are absolutely placed for Layout A; here they flow */
+.col .panel{position:relative}
+.col .groove{position:relative}
+
+/* ---------- player frame (flow version, 300 wide) ---------- */
+.pf{width:300px;display:flex;gap:8px;padding:6px 10px 8px 6px}
+.pf .ringwrap{position:relative;width:86px;height:86px;flex:none}
+.pf .ring{left:0;top:0}
+.pf .portrait{left:13px;top:13px;width:60px;height:60px}
+.pf .lvl{left:56px;top:54px;width:calc(30px + 12px * (var(--ts) - 1));height:calc(30px + 12px * (var(--ts) - 1))}
+.pf .lvl svg{width:100%;height:100%}
+.pf .pr{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.pf .nameplate{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:8px;padding:1px 6px}
+.pf .hpbar{height:calc(var(--t-s) + 8px);width:100%}
+.pf .row{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:flex-start}
+.pf .resblk{flex:1 1 110px;min-width:0}
+.pf .resbar{height:11px;width:100%;margin-top:1px}
+.pf .reslabel{font-size:var(--t-min);color:var(--fibre-2);line-height:1.2;margin-top:3px}
+.pf .dodge{flex:0 0 auto;padding-top:0}
+.pf .dodge .lab{line-height:1.2}
+
+/* ---------- cast bar (flow version, 330 wide) ---------- */
+.cst{width:330px;padding-left:28px}
+.cst .castbar{position:relative;left:auto;top:auto;width:302px;height:calc(var(--t-s) + 9px)}
+.cst .castbar .lbl{line-height:calc(var(--t-s) + 9px);font-size:var(--t-s)}
+.cst .castbar .lbl.l{left:8px}.cst .castbar .lbl.r{right:8px}
+.cst .commit{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);box-shadow:1px 0 0 rgba(216,201,160,.7)}
+.cst .plates{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:5px}
+.cst .plate{font-size:var(--t-min);line-height:1.3}
+
+/* ---------- gather card (flow version, 318 wide) ---------- */
+.gc{width:318px}
+.gc .gtop{position:relative;background:var(--cloth);background-image:var(--weave);border-radius:2px 2px 0 0;padding:7px 14px 8px}
+.gc .gtitle{font-size:calc(22px * var(--ts));line-height:1.1}
+.gc .ghem{height:7px;background:radial-gradient(circle at 7px -1px,var(--cloth) 0 6px,var(--straw) 6px 7.5px,transparent 8px) 0 0/14px 7px repeat-x}
+.gc .gbody{padding:9px 12px 12px}
+.gc .gstats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:9px}
+.gc .stat{text-align:center}
+.gc .stat .v{font-size:calc(17px * var(--ts));line-height:1.15}
+.gc .stat .l{line-height:1.2}
+.gc .swl{font-size:var(--t-min);color:var(--fibre-2);margin-bottom:4px}
+.gc .swings{margin-bottom:8px}
+.gc .gyield{font-size:var(--t-s);font-weight:700;color:var(--fibre);margin-bottom:10px;line-height:1.3}
+.gc .gbtns{display:flex;flex-wrap:wrap;gap:10px}
+.gc .btn{height:auto;min-height:34px;padding:calc(3px * var(--ts)) 12px calc(3px * var(--ts)) 6px;font-size:calc(15px * var(--ts));line-height:1.2}
+.gc .btn.focus{flex:1.2 1 auto}.gc .btn.sec{flex:1 1 auto;padding-left:12px}
+.gc .gnote{margin-top:9px}
+
+/* ---------- tracker (flow version, 256 wide) ---------- */
+.trk{width:256px}
+.trk .head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:8px;min-height:30px;padding:3px 10px;margin-bottom:10px}
+.trk .head .dispT{font-size:var(--t-l)}
+.col .kbd{min-width:calc(22px * var(--ts));height:calc(20px * var(--ts))}
+.col .box{flex:0 0 calc(14px * var(--ts));height:calc(14px * var(--ts));margin-top:calc(2px * var(--ts))}
+.col .box.done::after{left:calc(3px * var(--ts));width:calc(5px * var(--ts));height:calc(9px * var(--ts))}
+
+/* ---------- bags (flow version, 188 wide) ---------- */
+.bg{width:auto;min-width:188px;display:flex;align-items:flex-end;gap:4px;padding:4px 8px 6px 10px}
+.bg .pitem{display:flex;flex-direction:column;align-items:center;flex:none;margin-right:4px}
+.bg .pouch{position:relative;top:auto;left:auto}
+.bg .pouch-n{position:relative;top:auto;width:auto;min-width:44px;padding:0 4px;margin-top:-6px;line-height:1.25}
+.bg .pouch-add{position:relative;top:auto;left:auto;flex:none;font-size:var(--t-min);height:34px;width:28px}
+</style>
+</head>
+<body class="hud bg-trail">
+
+<!-- ======================= shared SVG defs (copied from the calm page) ======================= -->
+<svg class="defs" aria-hidden="true">
+ <defs>
+  <radialGradient id="gTimber" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#5a4630"/><stop offset="1" stop-color="#1c140d"/></radialGradient>
+  <radialGradient id="gCloth" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#5a463d"/><stop offset="1" stop-color="#211814"/></radialGradient>
+  <radialGradient id="gStone" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#555b56"/><stop offset="1" stop-color="#1d201e"/></radialGradient>
+  <radialGradient id="gMoss" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#34452f"/><stop offset="1" stop-color="#121a12"/></radialGradient>
+  <radialGradient id="gBust" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#3c443f"/><stop offset="1" stop-color="#1b211e"/></radialGradient>
+  <linearGradient id="gBlade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3EEDD"/><stop offset=".55" stop-color="#B3AC9A"/><stop offset="1" stop-color="#5f5a50"/></linearGradient>
+  <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C99A62"/><stop offset=".55" stop-color="#8a5f36"/><stop offset="1" stop-color="#4a3220"/></linearGradient>
+  <linearGradient id="gWoodTok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f6a44"/><stop offset=".6" stop-color="#5e4129"/><stop offset="1" stop-color="#3a2818"/></linearGradient>
+  <linearGradient id="gVey" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDBB92"/><stop offset=".5" stop-color="#8C7A5B"/><stop offset="1" stop-color="#4d412f"/></linearGradient>
+  <linearGradient id="gPaleTrunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9E8A62"/><stop offset=".35" stop-color="#EDE3C6"/><stop offset=".6" stop-color="#D9CBA4"/><stop offset="1" stop-color="#8A7652"/></linearGradient>
+  <linearGradient id="gFan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB66C"/><stop offset="1" stop-color="#46703A"/></linearGradient>
+  <linearGradient id="gGrey" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E7370"/><stop offset=".45" stop-color="#A9ADAA"/><stop offset="1" stop-color="#5F6461"/></linearGradient>
+  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.3" height="5" fill="#EFE6CF" opacity=".28"/></pattern>
+
+  <!-- carved-wood portrait ring, friendly: wood band + knotted cord beads + one carved knot (no teeth) -->
+  <symbol id="ring-friendly" viewBox="0 0 86 86">
+    <circle cx="43" cy="43" r="37" fill="none" stroke="#0B0F0C" stroke-width="12"/>
+    <circle cx="43" cy="43" r="37" fill="none" stroke="url(#gWood)" stroke-width="8"/>
+    <circle cx="43" cy="43" r="37" fill="none" stroke="#2a1a0e" stroke-width="7" stroke-dasharray="1 8.7" opacity=".45"/>
+    <circle cx="43" cy="43" r="32.6" fill="none" stroke="#8C7A5B" stroke-width="1.5"/>
+    <circle cx="43" cy="43" r="41.6" fill="none" stroke="#0B0F0C" stroke-width="6.4" stroke-linecap="round" stroke-dasharray="0 10.89"/>
+    <circle cx="43" cy="43" r="41.6" fill="none" stroke="#D8BD79" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 10.89"/>
+    <ellipse cx="14.5" cy="24" rx="7" ry="6" fill="#B98B57" stroke="#0B0F0C" stroke-width="1.5"/>
+    <path d="M9.5 24C11 20 17 20 18.5 23.5M11 27C13 24.5 16.5 25 17.5 27" fill="none" stroke="#4a3220" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+  <!-- level seal: carved round with knot-bead edge -->
+  <symbol id="lvl-seal" viewBox="0 0 30 30">
+    <circle cx="15" cy="15" r="13.4" fill="#0B0F0C"/>
+    <circle cx="15" cy="15" r="12.6" fill="none" stroke="#0B0F0C" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="0 4.95"/>
+    <circle cx="15" cy="15" r="12.6" fill="none" stroke="#D8BD79" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 4.95"/>
+    <circle cx="15" cy="15" r="10.2" fill="url(#gWood)" stroke="#0B0F0C" stroke-width="1"/>
+    <circle cx="15" cy="15" r="8.2" fill="none" stroke="#F1E3BD" stroke-width=".8" opacity=".45"/>
+  </symbol>
+  <!-- neutral grey mannequin bust (stand-in portrait) -->
+  <symbol id="bust" viewBox="0 0 60 60">
+    <rect width="60" height="60" fill="url(#gBust)"/>
+    <path d="M5 61C7 47 17 42 30 42S53 47 55 61Z" fill="url(#gGrey)" stroke="#0B0F0C" stroke-width="1.3"/>
+    <path d="M25 34H35V44C33 45.5 27 45.5 25 44Z" fill="#8A8E8B" stroke="#0B0F0C" stroke-width="1.2"/>
+    <ellipse cx="30" cy="25" rx="10.5" ry="12.8" fill="#A7ABA8" stroke="#0B0F0C" stroke-width="1.3"/>
+    <path d="M30 13V37" stroke="#7E827F" stroke-width=".8" stroke-dasharray="2 2"/>
+    <path d="M21 25.5H39" stroke="#7E827F" stroke-width=".8" stroke-dasharray="2 2"/>
+    <ellipse cx="30" cy="43" rx="5" ry="1.6" fill="none" stroke="#5F6461" stroke-width="1"/>
+  </symbol>
+
+  <!-- glyphs -->
+  <symbol id="g-lantern" viewBox="0 0 14 18"><path d="M7 1V3M4 3H10L11 6V14L9 16H5L3 14V6Z" fill="#1D2A23" stroke="#D8BD79" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="7" cy="10" rx="2" ry="3" fill="#E3A548"/></symbol>
+  <!-- main-story pin: a tied cord knot (bead + loop + two tails), not a seal with teeth -->
+  <symbol id="g-knotpin" viewBox="0 0 20 20"><path d="M8 13L5 19.5M12 13L15 19.5" stroke="#0B0F0C" stroke-width="3.6" stroke-linecap="round"/><path d="M8 13L5 19.5M12 13L15 19.5" stroke="#D8BD79" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="8.5" r="7" fill="#0B0F0C"/><circle cx="10" cy="8.5" r="5.8" fill="#D8BD79"/><circle cx="10" cy="8.5" r="2.6" fill="none" stroke="#5a3d1e" stroke-width="1.6"/></symbol>
+  <symbol id="g-curl" viewBox="0 0 20 16"><path d="M3 7C3 3 7 1.5 10.5 1.5S18 3.5 18 7.5 14 13 10 13H7L3 15.5 4.5 11.5C3.5 10.3 3 8.8 3 7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="g-lock" viewBox="0 0 16 18"><path d="M4.5 8V5.5C4.5 3.3 6 2 8 2S11.5 3.3 11.5 5.5V8" fill="none" stroke="#0B0F0C" stroke-width="3.4"/><path d="M4.5 8V5.5C4.5 3.3 6 2 8 2S11.5 3.3 11.5 5.5V8" fill="none" stroke="#C4B189" stroke-width="1.6"/><rect x="2" y="7.5" width="12" height="9" rx="1.5" fill="url(#gWood)" stroke="#0B0F0C" stroke-width="1.3"/><circle cx="8" cy="11.5" r="1.4" fill="#0B0F0C"/><path d="M8 12V14.5" stroke="#0B0F0C" stroke-width="1.3"/></symbol>
+
+  <!-- slot icons (46x46) -->
+  <symbol id="ic-measured" viewBox="0 0 46 46">
+    <rect width="46" height="46" fill="url(#gTimber)"/>
+    <path d="M7 37A30 30 0 0 1 37 7" fill="none" stroke="#D8BD79" stroke-width="1.6" stroke-dasharray="2.5 3.5" opacity=".75"/>
+    <path d="M10.5 26.5L14 29M17.5 17.5L21 20.5M27 10L29.5 13.5" stroke="#D8BD79" stroke-width="1.6" opacity=".9"/>
+    <path d="M33 8H38.5V13.5L18.5 33.5L13 28Z" fill="url(#gBlade)" stroke="#0B0F0C" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M35.5 9.5L16 29" stroke="#fff" stroke-width=".9" opacity=".7"/>
+    <path d="M10.5 25.5L21 36" stroke="#0B0F0C" stroke-width="5.4" stroke-linecap="round"/><path d="M10.5 25.5L21 36" stroke="url(#gVey)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M14.5 32L9 37.5" stroke="#0B0F0C" stroke-width="5.4" stroke-linecap="round"/><path d="M14.5 32L9 37.5" stroke="url(#gWood)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="7.8" cy="38.7" r="2.6" fill="url(#gVey)" stroke="#0B0F0C" stroke-width="1.2"/>
+  </symbol>
+  <symbol id="ic-shieldturn" viewBox="0 0 46 46">
+    <rect width="46" height="46" fill="url(#gStone)"/>
+    <circle cx="21" cy="26" r="12.5" fill="url(#gWood)" stroke="#0B0F0C" stroke-width="1.8"/>
+    <circle cx="21" cy="26" r="9" fill="none" stroke="#C4B189" stroke-width="1.4"/>
+    <circle cx="21" cy="26" r="3.2" fill="url(#gVey)" stroke="#0B0F0C" stroke-width="1"/>
+    <path d="M27 7.5A17 17 0 0 1 39.5 23" fill="none" stroke="#0B0F0C" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M27 7.5A17 17 0 0 1 39.5 23" fill="none" stroke="#EFE6CF" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M35.5 21.5L39.8 27.5L43 20.5Z" fill="#EFE6CF" stroke="#0B0F0C" stroke-width="1.2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-ironguard" viewBox="0 0 46 46">
+    <rect width="46" height="46" fill="url(#gStone)"/>
+    <path d="M23 6L36 11C36 24 31 33 23 40 15 33 10 24 10 11Z" fill="url(#gVey)" stroke="#0B0F0C" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M11.5 17.5H34.5M12.5 25H33.5" stroke="#0B0F0C" stroke-width="3.6"/><path d="M11.5 17.5H34.5M12.5 25H33.5" stroke="#C9C1A8" stroke-width="1.8"/>
+    <circle cx="15" cy="17.5" r="1.2" fill="#0B0F0C"/><circle cx="31" cy="17.5" r="1.2" fill="#0B0F0C"/><circle cx="16" cy="25" r="1.2" fill="#0B0F0C"/><circle cx="30" cy="25" r="1.2" fill="#0B0F0C"/>
+  </symbol>
+  <symbol id="ic-food" viewBox="0 0 46 46">
+    <rect width="46" height="46" fill="url(#gMoss)"/>
+    <path d="M27 13C30 7 36 6 38 8 36 11 32 13 27 13Z" fill="#7DB35F" stroke="#0B0F0C" stroke-width="1.2"/>
+    <path d="M8 21C14 15 32 15 38 21L36 34C30 39 16 39 10 34Z" fill="url(#gCloth)" stroke="#0B0F0C" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M9 22C16 25 30 25 37 22" fill="none" stroke="#8a6c58" stroke-width="1.2"/>
+    <path d="M23 17V37M10 27C17 29 29 29 36 27" stroke="#0B0F0C" stroke-width="3.4"/><path d="M23 17V37M10 27C17 29 29 29 36 27" stroke="#D8BD79" stroke-width="1.7"/>
+    <circle cx="23" cy="27.6" r="2.6" fill="#D8BD79" stroke="#0B0F0C" stroke-width="1.1"/>
+  </symbol>
+  <symbol id="ic-water" viewBox="0 0 46 46">
+    <rect width="46" height="46" fill="url(#gStone)"/>
+    <path d="M10 15C14 9 20 9 22 9" fill="none" stroke="#D8BD79" stroke-width="1.8"/>
+    <path d="M19 9H27V14C34 16 37 22 36 29 35 36 29 40 23 40S11 36 10 29C9 22 12 16 19 14Z" fill="#8a6440" stroke="#0B0F0C" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M14 22C13 27 14 32 17 35" fill="none" stroke="#E2C28F" stroke-width="1.5" opacity=".75"/>
+    <rect x="19.5" y="5" width="7" height="5.5" rx="1.2" fill="url(#gWood)" stroke="#0B0F0C" stroke-width="1.2"/>
+    <path d="M10 26C16 28 30 28 36 26" stroke="#0B0F0C" stroke-width="3"/><path d="M10 26C16 28 30 28 36 26" stroke="#5a4c38" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="ic-lantern" viewBox="0 0 46 46">
+    <rect width="46" height="46" fill="url(#gTimber)"/>
+    <ellipse cx="23" cy="27" rx="13" ry="12" fill="#E3A548" opacity=".18"/>
+    <path d="M23 4V9M17 6.5C17 3 29 3 29 6.5" fill="none" stroke="#C4B189" stroke-width="1.6"/>
+    <path d="M14 11H32L33 15H13Z" fill="url(#gVey)" stroke="#0B0F0C" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M15 15H31V33H15Z" fill="#3a2a18" stroke="#0B0F0C" stroke-width="1.4"/>
+    <ellipse cx="23" cy="25" rx="4.6" ry="6.4" fill="#F2C46E"/><ellipse cx="23" cy="26" rx="2.2" ry="3.6" fill="#FFF0C4"/>
+    <path d="M19 15V33M27 15V33" stroke="#8C7A5B" stroke-width="1.4"/>
+    <path d="M12 33H34L32 38H14Z" fill="url(#gVey)" stroke="#0B0F0C" stroke-width="1.4" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- micro-menu carved silhouettes (38x34), each a distinct shape -->
+  <symbol id="m-round"   viewBox="0 0 38 34"><circle cx="19" cy="17" r="15.5"/></symbol>
+  <symbol id="m-cut"     viewBox="0 0 38 34"><path d="M8 2H30L35 7V27L30 32H8L3 27V7Z"/></symbol>
+  <symbol id="m-book"    viewBox="0 0 38 34"><path d="M3 4H16C17.5 4 18.5 5 19 6 19.5 5 20.5 4 22 4H35V30H22C20.5 30 19.5 31 19 32 18.5 31 17.5 30 16 30H3Z"/></symbol>
+  <symbol id="m-crest"   viewBox="0 0 38 34"><path d="M19 1.5L34 6C34 19 28 27 19 32.5 10 27 4 19 4 6Z"/></symbol>
+  <symbol id="m-fold"    viewBox="0 0 38 34"><path d="M2 7L13 2.5 25 7 36 2.5V27L25 31.5 13 27 2 31.5Z"/></symbol>
+  <symbol id="m-house"   viewBox="0 0 38 34"><path d="M19 1.5L36 14V32.5H2V14Z"/></symbol>
+  <symbol id="m-hex"     viewBox="0 0 38 34"><path d="M10 2H28L36.5 17 28 32H10L1.5 17Z"/></symbol>
+  <symbol id="m-diamond" viewBox="0 0 38 34"><path d="M19 0.5L36.5 17 19 33.5 1.5 17Z"/></symbol>
+  <symbol id="m-chest"   viewBox="0 0 38 34"><path d="M3 14C3 6 9 3 19 3S35 6 35 14V32H3Z"/></symbol>
+  <symbol id="m-arch"    viewBox="0 0 38 34"><path d="M7 33V14C7 6 12 1.5 19 1.5S31 6 31 14V33Z"/></symbol>
+  <symbol id="m-pouch"   viewBox="0 0 38 34"><path d="M12 5C5 10 3 19 5 25 7 31 13 33 19 33S31 31 33 25C35 19 33 10 26 5Z"/></symbol>
+  <symbol id="m-oct"     viewBox="0 0 38 34"><path d="M12 1.5H26L36.5 11.5V22.5L26 32.5H12L1.5 22.5V11.5Z"/></symbol>
+ </defs>
+</svg>
+
+<!-- ======================= REVIEW FURNITURE (not HUD) ======================= -->
+<div class="review" id="bg-label">Background: <b>real pilot screenshot</b> (trail)</div>
+<div class="review" id="title"><b>Text scale check</b> · chapter 38 asks for text from 100 to 200 percent. Only the text grows: every widget keeps its Layout A width and grows taller to fit. Icons, portrait rings, dodge pips and bars without words keep their size.</div>
+
+<div class="review collab" style="left:30px"><b>100% text</b> · smallest text 12 px</div>
+<div class="review collab" style="left:655px"><b>150% text</b> · smallest text 18 px</div>
+<div class="review collab" style="left:1280px"><b>200% text</b> · smallest text 24 px</div>
+
+<div class="col" id="c100"></div>
+<div class="col" id="c150"></div>
+<div class="col" id="c200"></div>
+
+<div class="review" id="legend">
+  <div style="font-weight:700;margin-bottom:3px">Review notes · not part of the HUD</div>
+  <ul>
+    <li><span class="tag">STAND-IN</span>grey mannequin portrait bust</li>
+    <li><span class="tag">PLACEHOLDER</span>bag count 4/16 (canon does not set the starting bag size)</li>
+    <li><span class="tag clash">KEY CLASH</span>H opens Housing in the game today; the hints switch also wants H</li>
+    <li><span class="tag prov">PROVISIONAL</span>rested XP hidden, no "primed" callout, stance bar hidden until learned, Ruvashi "Neutral · territorial": none of these widgets is on this sheet</li>
+    <li style="margin-top:5px"><b>Measured in this render</b> (height in px at 100 / 150 / 200%):</li>
+    <li id="meas" class="m">measuring…</li>
+    <li id="clip" class="m"></li>
+    <li id="fit" class="m"></li>
+  </ul>
+</div>
+
+<!-- ======================= one copy of the five widgets; JS stamps it into each column ======================= -->
+<template id="tpl">
+ <div class="sc-left">
+  <!-- QUEST TRACKER -->
+  <div class="trk" data-w="Tracker">
+   <div class="panel head"><span class="dispT">Quests</span><span class="sub">L · log</span></div>
+   <div class="card tracked">
+     <svg class="kind" viewBox="0 0 20 20"><use href="#g-knotpin"/></svg>
+     <h4>A Fire of Your Own</h4>
+     <div class="sub" style="margin:-1px 0 5px">Main story</div>
+     <div class="stage">Follow a usable path to a first camp and inspect its water and shelter</div>
+     <div class="obj"><span class="box"></span><span>Inspect the water marker</span><span class="n num">0/1</span></div>
+     <div class="obj"><span class="box"></span><span>Inspect the dry shelter marker</span><span class="n num">0/1</span></div>
+   </div>
+   <div class="card hint">
+     <svg class="lamp" viewBox="0 0 14 18"><use href="#g-lantern"/></svg>
+     <span class="hl">Hint</span>
+     Pale segmented trunks are Thaelun. Click one, then Chop or press <span class="kbd">E</span> once. Moving cancels.
+     <div class="foot"><span class="kbd">H</span>hides hints · safety prompts stay</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="sc-right">
+  <!-- PLAYER FRAME -->
+  <div class="panel pf" data-w="Player frame">
+    <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bR"></i>
+    <div class="ringwrap">
+      <svg class="ring" viewBox="0 0 86 86"><use href="#ring-friendly"/></svg>
+      <div class="portrait"><svg width="60" height="60" viewBox="0 0 60 60"><use href="#bust"/></svg></div>
+      <div class="lvl"><svg viewBox="0 0 30 30"><use href="#lvl-seal"/></svg><b>1</b></div>
+      <div class="standin dark" style="left:-2px;top:80px">stand-in</div>
+    </div>
+    <div class="pr">
+      <div class="nameplate field"><span class="name">Aren</span><span class="sub">Warrior</span></div>
+      <div class="groove hpbar" style="--v:1"><div class="fill hp"></div><div class="ticks"></div><div class="val num">100 / 100</div></div>
+      <div class="row">
+        <div class="resblk"><div class="groove resbar notched" style="--v:0"><div class="fill resolve"></div></div><div class="reslabel num">Resolve 0 / 100</div></div>
+        <div class="dodge"><div class="pips"><i class="pip"></i><i class="pip"></i></div><span class="lab">Dodge 2/2</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAST BAR: Measured Blow, 0.12 s into a 0.65 s motion, hit (commit) at 0.22 s -->
+  <div class="cst" data-w="Cast bar">
+    <div class="groove castbar"><div class="ph preparing" style="width:18%"></div><i class="commit" style="left:34%"></i><span class="lbl out l">Measured Blow</span><span class="lbl out r num">0.10 s</span></div>
+    <div class="plates"><span class="plate">PREPARING</span><span class="plate num">hit lands at 0.22 s</span></div>
+  </div>
+
+  <!-- GATHER CARD: option A, after swing 1 of 3 -->
+  <div class="panel gc" data-w="Gather card">
+    <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bR"></i>
+    <div class="gtop"><div class="dispT gtitle">Thaelun</div><div class="sub" style="color:var(--fibre)">Timber tree · Woodcutting</div></div>
+    <div class="ghem"></div>
+    <div class="gbody">
+      <div class="gstats">
+        <div class="stat"><span class="v num">3</span><span class="l">swings</span></div>
+        <div class="stat"><span class="v num">+1</span><span class="l">timber each</span></div>
+        <div class="stat"><span class="v num">15</span><span class="l">XP each</span></div>
+      </div>
+      <div class="swl">Swing 1 of 3</div>
+      <div class="swings"><i class="swing done"></i><i class="swing"></i><i class="swing"></i></div>
+      <div class="gyield">+1 Thaelun timber · +15 Woodcutting XP</div>
+      <div class="gbtns"><div class="btn focus"><span class="kbd">E</span>Chop</div><div class="btn sec">Examine</div></div>
+      <div class="sub gnote">Moving cancels</div>
+    </div>
+  </div>
+
+  <!-- BAGS -->
+  <div class="panel quiet bg" data-w="Bags">
+    <div class="pitem">
+      <svg class="pouch" viewBox="0 0 32 40">
+        <path d="M8 9C4 14 3 21 4 27 5 32 10 34 16 34S27 32 28 27C29 21 28 14 24 9Z" fill="url(#gWood)" stroke="#0B0F0C" stroke-width="1.8"/>
+        <path d="M9 9H23" stroke="#D8BD79" stroke-width="2.6"/><path d="M12 9C10 5 13 3 16 6 19 3 22 5 20 9" stroke="#D8BD79" stroke-width="1.6" fill="none"/>
+        <path d="M8 15C7 20 7 25 9 29" stroke="#F1E3BD" stroke-width="1.3" fill="none" opacity=".6"/>
+      </svg>
+      <span class="pouch-n num">4/16</span>
+    </div>
+    <div class="pouch-add">+</div><div class="pouch-add">+</div><div class="pouch-add">+</div><div class="pouch-add">+</div>
+  </div>
+ </div>
+</template>
+
+<script>
+(function(){
+  var tpl=document.getElementById('tpl');
+  ['c100','c150','c200'].forEach(function(id){ document.getElementById(id).appendChild(tpl.content.cloneNode(true)); });
+
+  function measure(){
+    var names=['Player frame','Cast bar','Gather card','Tracker','Bags'];
+    var base={'Player frame':96,'Cast bar':46,'Gather card':260,'Tracker':null,'Bags':54};
+    var cols=['c100','c150','c200'], parts=[], clipped=[], below=[];
+    names.forEach(function(n){
+      var hs=cols.map(function(c){ var el=document.querySelector('#'+c+' [data-w="'+n+'"]'); return Math.round(el.getBoundingClientRect().height); });
+      parts.push(n+' '+hs.join(' / '));
+    });
+    // text that is cut off or spills out of its widget
+    cols.forEach(function(c){
+      var col=document.getElementById(c), cr=col.getBoundingClientRect();
+      col.querySelectorAll('[data-w]').forEach(function(w){
+        var wr=w.getBoundingClientRect();
+        if(wr.bottom>1080) below.push(w.dataset.w+' @'+c.slice(1)+'%');
+        w.querySelectorAll('*').forEach(function(e){
+          if(e.closest('svg')||e.classList.contains('standin')||e.classList.contains('br')||e.classList.contains('kind')||e.classList.contains('lamp')) return;
+          var cs=getComputedStyle(e);
+          if(cs.overflow!=='visible' && (e.scrollWidth>e.clientWidth+1 || e.scrollHeight>e.clientHeight+1)) clipped.push(w.dataset.w+' @'+c.slice(1)+'% ('+e.className+')');
+          var r=e.getBoundingClientRect();
+          if(e.childNodes.length && r.width && (r.right>wr.right+1 || r.left<wr.left-1) && !e.classList.contains('focus')) clipped.push(w.dataset.w+' @'+c.slice(1)+'% spills ('+e.className+')');
+        });
+      });
+    });
+    document.getElementById('meas').textContent=parts.join(' · ')+'. Layout A at 100%: player 96, cast 46, gather 260, bags 54.';
+    var msg=(clipped.length?'Clipped or spilling text: '+clipped.slice(0,6).join(', '):'No clipped or spilling text found by the check.')+(below.length?' Off the bottom of the screen: '+below.join(', '):'');
+    document.getElementById('clip').textContent=msg;
+    // what the 200% sizes would do at their Layout A positions (1920x1080)
+    var q=function(n){ return document.querySelector('#c200 [data-w="'+n+'"]').getBoundingClientRect(); };
+    var tr=q('Tracker'), pf=q('Player frame'), bg=q('Bags');
+    var notes=[];
+    var tb=282+Math.round(tr.height); if(tb>1080) notes.push('tracker (top 282) would end at '+tb+' px, '+(tb-1080)+' px off screen: it needs a scroll or a height cap');
+    var pb=22+Math.round(pf.height); if(pb>128) notes.push('player frame (top 22) would end at '+pb+' px and cover the companion cards (top 128): they must move down');
+    var bb=928+Math.round(bg.height), bw=Math.round(bg.width); if(bb>992||bw>188) notes.push('bags (top 928) would be '+bw+' px wide and end at '+bb+' px, running into the micro menu (top 992)');
+    document.getElementById('fit').textContent='At 200% in Layout A: '+(notes.length?notes.join('; ')+'.':'everything still fits.');
+    // park the notes under the tallest part of the 100% column
+    var c100=document.getElementById('c100').getBoundingClientRect();
+    var b=0; document.querySelectorAll('#c100 [data-w]').forEach(function(w){ b=Math.max(b,w.getBoundingClientRect().bottom); });
+    document.getElementById('legend').style.top=(Math.round(b)+22)+'px';
+  }
+  var go=function(){ requestAnimationFrame(function(){ requestAnimationFrame(measure); }); };
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(go); } else { window.addEventListener('load',go); }
+})();
+</script>
+</body>
+</html>
