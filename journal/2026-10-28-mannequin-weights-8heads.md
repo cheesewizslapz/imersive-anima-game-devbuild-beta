@@ -19,7 +19,8 @@ Tyler: "make sure your animation weights are proper and you've done the research
 - Shoulder helper bones v1 and v2 and the armpit gradient gave no gain (Blender area 0.859 -> 0.857; Godot renders look the same); removed.
 - My records overstated the helpers (council): corrected in DECISION-LOG. The first Godot helper driver turned the helper about the wrong axis on top of baked tracks; caught by the council, not by my test (which only checked angle size).
 - The area-ratio measure and its 0.80/1.25 thresholds are my own (INFERRED), not sourced.
-- Still open: hip in a deep squat (accepted), anatomy sculpt (waits for the real warrior), the ROM poses as rendered in Godot do not all look like their Blender versions (e.g. behind-head reads as overhead from that camera): framing or export timing, not checked.
+- Final council (fix first) found my Godot captures invalid (constant-key step did nothing in Blender 5.2) and the sheets stale. Fixed: keys set via the channelbag (18200/18200), captures now verified against Blender (0 poses off by more than 5 deg); helpers still show no gain (and v2 measured 0.831 vs 0.859 in Blender), so removal stands. Sheets re-rendered on the final 65-bone body.
+- Still open: the KNEE in full flex (0.66, present since the original weights; not the hip as I first wrote); shoulder behind head 0.859 (no fix found); known visual weak spots: neck sinks into the shoulders (kneel, harvest), glute bulge/pinch (crouch, roll, sword heavy B), forearm twist kink; anatomy sculpt waits for the real warrior (shoulders 2.72 heads wide, legs and hands slimmer than the target build).
 
 ## Lessons
 - A test that checks only "how much" can pass a wrong "which way"; test the direction too. (promote)
