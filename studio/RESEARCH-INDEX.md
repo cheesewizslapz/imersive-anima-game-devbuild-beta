@@ -15,6 +15,7 @@ Not sure which file fits your job? See `studio/TASK-MAP.md`.
 Look references for every asset type, one style (manly heroic, `docs/specs/rebuild/TARGET.md`). Start at `docs/research/references/README.md` (index, how to use, merged questions for Tyler). Image references are links only; nothing here is adopted.
 | Topic | Where | Date | Status |
 |---|---|---|---|
+| House style "Heartwood Heroic": one job per franchise, 5 pillars, proportions, faces, materials, light, VFX, do/don't | docs/specs/rebuild/HOUSE-STYLE.md | 2026-10-28 | Researched; proportions INFERRED, untested; proposal for Tyler |
 | **Library index, how to use, merged open questions for Tyler** | `docs/research/references/README.md` | 2026-10-28 | Researched, untested in our engine |
 | Peoples: Humans and Elves (bodies, faces, clothing, homestead, Old Crown Ford, first-city, aerie) | `docs/research/references/2026-10-28-peoples-humans-elves.md` | 2026-10-28 | Researched, untested in our engine |
 | Peoples: Dwarves and Orcs (proportions, faces, brigandine and lamellar armour, clan motifs, places) | `docs/research/references/2026-10-28-peoples-dwarves-orcs.md` | 2026-10-28 | Researched, untested in our engine |

@@ -5,7 +5,7 @@ Started 2026-10-27 with Tyler. Every later step and agent prompt points here. It
 ## Look keyword
 **Bold shapes, real light, with an anime touch, in an alien ancient woodland.**
 - 75% **B**: bold, designed shapes and colours with believable materials and light (example game: Avowed).
-- 25% **A**: anime character appeal: faces, hair and clean silhouettes. **Updated 2026-10-28 (Tyler): manly, heroic anime and fantasy, not cute/feminine anime.** Examples: Dragon Ball Z, Solo Leveling, Naruto/Boruto, Jujutsu Kaisen, Reincarnated as a Slime, World of Warcraft, Diablo, Avatar, Lord of the Rings/The Hobbit. (Blue Protocol: Star Resonance is no longer an example.)
+- 25% **A**: anime character appeal: faces, hair and clean silhouettes. **Updated 2026-10-28 (Tyler): manly, heroic anime and fantasy, not cute/feminine anime.** Examples: Dragon Ball Z, Solo Leveling, Naruto/Boruto, Jujutsu Kaisen, Reincarnated as a Slime, World of Warcraft, Diablo, Avatar, Lord of the Rings/The Hobbit. (Blue Protocol: Star Resonance is no longer an example.) The merged house style built from these references is `docs/specs/rebuild/HOUSE-STYLE.md` ("Heartwood Heroic", proposal until Tyler locks it).
 - **C** shapes the world: huge alien growth, filtered canopy light, a hidden wider world (example game: Avatar: Frontiers of Pandora; same feel as the canon Avatar jungle reference).
 - The example games show feel only. We copy no assets, designs or names.
 - Canon check: matches ch11 ("clean expressive characters and natural materials" in one lush world), ch31 (Avatar jungle leads foliage, light and materials) and ch59 (cinematic 3D; the painted storybook finish is rejected).
