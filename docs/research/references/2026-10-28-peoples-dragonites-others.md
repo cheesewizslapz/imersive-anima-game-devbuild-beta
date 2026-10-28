@@ -15,7 +15,7 @@ Canon has seven playable peoples (ch01 line 9; `data/peoples.csv`): Human, Elf, 
 | Canon group | Playable? | What canon says (exact source) |
 |---|---|---|
 | **Dragonite** | Yes (PEOPLE05) | "Western elves transformed by the release around Salarn's dragon manifestation." Aptitude: Heatwise (5% fire resistance). Trait: Gem Tradition. "wings are visual/short balance assists, not free flight." (`data/peoples.csv`, ch06). Not the dragon's offspring. Anima reshaped existing elves (ch50). Homeland: western ridge, Valyrian/Dragonstone architecture approved (ch50, ch51). |
-| **Asgardian** | Yes (PEOPLE07) | "Distinct people who chose to travel with Salarn and settled here before the splitting." Old Discipline (Runecraft). Storm Acclimation (5% storm resistance), and "no intact third divine soul or automatic godhood." (`data/peoples.csv`). Asgard is a "City of Gods": pale stone, luminous inlay, controlled gold and crystal (ch46). Tyler added Marvel-movie Asgard grandeur and "glamorous divine lifestyles" (`data/race_city_visual_review_queue.csv` VISUAL_REVIEW_07). Organized in noble houses, e.g. House Storn (NPC021–023). Their ancestral home is left open on purpose (ch16 line 57). |
+| **Asgardian** | Yes (PEOPLE07) | "Distinct people who chose to travel with Salarn and settled here before the splitting." Old Discipline (Runecraft). Storm Acclimation (5% storm resistance), and "no intact third divine soul or automatic godhood." (`data/peoples.csv`). Asgard is a "City of Gods": pale stone, luminous inlay, controlled gold and crystal (ch46). Tyler added Marvel-movie Asgard grandeur and "glamorous divine lifestyles" (`data/race_city_visual_review_queue.csv` VISUAL_REVIEW_07). Organized in noble houses, e.g. House Storn, headed by High Lord Varrek (NPC023, R10; NPC121 Elin Storn is a distant relative). Holt Tyrr (NPC021) is a house captain. Their ancestral home is left open on purpose (ch16 line 57). |
 | **Fish-folk** | Yes (PEOPLE04) | "Human wetland lineages changed through sustained tree-era Anima carried by water." Waterborn: breathe underwater, swim 10% faster (`data/peoples.csv`). Stilt towns above hidden lake cities, Stillwater and Neravel (ch46, ch47). |
 | **Gnome** | No | "Gnomes are living inhabitants and ancestral relatives of dwarves, not an eighth creation-screen option." (ch01 line 9). "gnomes retain fabrication knowledge" (ch16 line 45). NPCs: Tilli, Pem, Nessa Coil, Pellit Brass, historical Vessa (`data/npcs.csv`, ch06). |
 | **Foreign Quarter residents** | Not a people | The Foreign Quarter is a **human** city district that Ashkarath remade after his dead capital: "familiar house foundations run beneath foreign towers" (source 2026-10-16 Story-Levels-Forty-to-Eighty line 160). It is "Not a new ancient alien empire predating the city." (Story-Continuity-Audit line 87). Art rule: "The Foreign Quarter fuses impossible tall foreign forms through domestic human foundations." (ch11 line 39). Dungeon D07 (ch09). |
@@ -32,8 +32,9 @@ Shared rules every design must meet:
 ## 2. Dragonite
 
 ### What it should read as
-At a glance: **an elf the dragon's fire changed.** Elf bones and grace under it, with draconic armour grown on top: horns, scale plates, small wings. They look proud and dangerous, but they are a people with homes, not monsters. Heroic and manly (Solo Leveling knight energy, Slime's dragon-folk evolution), never a cute "dragon girl" look.
-- Canon anchors: elven origin, fire, gem cutting, memorial carving, mountain homeland, wings that only help balance.
+At a glance: **an elf changed in the dragon's cold, chaotic light.** Elf bones and grace under it, with draconic features grown on top: horns, scale plates, small wings. They look proud and dangerous, but they are a people with homes, not monsters. Heroic and manly (Solo Leveling knight energy, Slime's dragon-folk evolution), never a cute "dragon girl" look.
+- Canon anchors: elven origin, gem cutting (Gem Tradition), memorial spaces and carving workshops (ch50 line 14), mountain homeland of dark native stone (ch51), wings that only help balance. Heatwise (5% fire resistance) is a trait, not their look.
+- Canon light: "In the western mountains, one half took the form of the dragon amid cold and chaotic light. In the Fire Region, the other became the demon amid heat and broken ground." (`sources/2026-10-16-World-History-to-Game-Opening.md` line 431). Heat and broken ground belong to the demon, not to the Dragonites.
 - The dragon is chaos-bound and is **not** their friend (ch50). The design must not make them look like the dragon's servants or offspring.
 
 ### References (opened and quoted)
@@ -65,8 +66,9 @@ Not opened (blocked or paywalled; listed so nobody assumes we saw them): Tensura
 - **Head:** elf ear length cut down and swept back, so it reads as horn-like. Two horn rows sweep back from the brow; the horns are the main preset variable. A scale ridge runs over the brow, cheekbones and jaw edge. Faces stay human-readable for anime appeal.
 - **Wings:** small and folded high on the back. When folded they read like a cloak collar or pauldron. Canon says balance assists only, so no wing reaches flight scale. Wing size must not break the shared mantle/back slot. See the questions.
 - **Scales:** on the forearms, shins, spine, shoulders and temples. The chest and face stay mostly skin. That keeps clothes readable and stops them looking like a lizard.
-- **Materials:** obsidian-dark stone tones and ember-warm underlight (Heatwise). Cut gems set in horn caps, collar clasps and weapon pommels (Gem Tradition, Sutton Hoo garnets).
-- **Palette:** scale palette in charcoal, deep red, bronze, smoke-teal and pale bone, with gem colour as the accent. Glow is kept for gems and eyes only.
+- **Look direction (PROPOSAL pending Tyler; recommended): cold light.** Dark native stone tones (ch51) under cold, hard light. Cut gems set in horn caps, collar clasps and weapon pommels catch that light (Gem Tradition, Sutton Hoo garnets). Memorial carving runs along armour and clothing edges (ch50 memorial spaces). Clothing is elven-cut, adapted around the wings over generations (INFERRED from ch50 line 14, "traces of elven workmanship adapted across generations").
+- **Ember and heat:** kept only as the Heatwise trait (for example heat-darkened scale edges or a fire-proofed lining), never as the people's main light or underglow.
+- **Palette:** charcoal, cold slate, pale bone and frost-white, with deep red and bronze as accents and gem colour catching the light. Bodies do not glow; gems catch light, they do not shine by themselves. No teal (teal means Anima, Tyler).
 
 ### Avoid
 - A full dragon head or snout (that is Dracthyr/dragonborn, and it kills anime face appeal).
@@ -91,8 +93,8 @@ Not opened (blocked or paywalled; listed so nobody assumes we saw them): Tensura
    **Lesson (INFERRED):** big, bold, graphic shapes on armour (discs, crests, layered plates) make the bold-shape 75% half of our target. But canon asks for "controlled shine", so no primary-colour blast.
 3. **Sutton Hoo helmet (also used for Dragonites).** https://en.wikipedia.org/wiki/Sutton_Hoo_helmet
    Quote: "Fluted strips of moulding divided the exterior into panels, each of which was stamped with one of five designs." And: "the Sutton Hoo helmet was made of iron and covered with decorated sheets of tinned bronze."
-   Look at: framed panels as the place for house symbols and **runes** (Old Discipline / Runecraft). The real metal build (iron base, bright metal sheet) gives "controlled gold" a believable base instead of plain gold plastic.
-   **Split with Dragonites:** Dragonites take the dragon-face idea. Asgardians take the panel and rune framing. The two must not share a crest.
+   Look at: framed panels as the place for house seals and active Runecraft marks (Old Discipline). The real metal build (iron base, bright metal sheet) gives "controlled gold" a believable base instead of plain gold plastic.
+   **Split with Dragonites:** Dragonites take the dragon-face idea. Asgardians take the framed panels, used for house seals and custody marks. Runecraft marks are shared by every people (see open question 7). The two must not share a crest.
 4. **Thor (2011) on Wikipedia, production notes.** https://en.wikipedia.org/wiki/Thor_(film)
    Quote (Branagh): "The combination of the primitive and the sophisticated, the ancient and the modern."
    **Lesson:** that is the Asgardian design line. Ancient warrior shapes made with impossibly refined craft, fitting a people from another world with "strange star records" (ch11).
@@ -100,9 +102,10 @@ Not opened (blocked or paywalled; listed so nobody assumes we saw them): Tensura
 Not opened (blocked): Marvel.com's Kirby design article (403), the QAGOMA museum Thor Ragnarok story (403) and the ComicBookMovie Alexandra Byrne interview (blocked). Search summaries (not quotes) say Byrne's Thor armour used shared interlocking plates and chest discs across Thor and Odin, so one family read as one culture. **Treat that as a lead to confirm, not a fact.**
 
 ### Shape, material and colour notes (INFERRED)
-- **Body:** the tallest base of the seven peoples, but canon's ±10% height band applies **inside** the race. Pick one Asgardian animation standard height. The male base is broad, Thor-like and heroic; the female base is tall, strong and regal.
-- **Signature details:** storm-touched markings (faint branching lines like Anima veins, never neon). Eyes with a pale star-fleck. Hair worn long or braided, with metal rings.
-- **Armour language:** layered plate, round chest and shoulder discs, high collars, long capes. Runes are etched in framed panels and glow only during Runecraft or class effects.
+- **Body:** the tallest of the seven peoples. Canon rig height is **2.1 m** (`data/asset_requirements.csv` `scale_m`), about +17% over the human 1.8 m. Canon's ±10% band applies **inside** the Asgardian standard. The male base is broad, Thor-like and heroic; the female base is tall, strong and regal.
+- **Signature details (canon-grounded, recommended):** heirlooms from the journey with Salarn ("Families preserved objects and practices from the journey with Salarn", World-History source line 511), custody seals and keys (ch16 line 45: "Asgardian custodians keep migration and custody records"; Varrek's goal is to "Retain exclusive custody", NPC023). Worn as clasps, seal rings, key chains and small travel relics. Hair long or braided, with metal rings (INFERRED).
+- **Invented details (PROPOSAL pending Tyler, not canon):** storm marks on the skin and star-fleck eyes. If kept, storm marks must **not** copy Anima veins: a different shape (short, angular, forked), matte, never glowing and never teal.
+- **Armour language:** layered plate, round chest and shoulder discs, high collars, long capes. Framed panels carry house seals and custody marks. Runecraft marks (shared by all peoples) glow only while a mark is active.
 - **Materials:** pale worked stone tones in cloth, white-gold and brushed brass (not mirror gold), crystal inlay. Use rough linen and leather for the civilian layer.
 - **Palette:** ivory, storm-grey, deep navy and white-gold, with one house colour per noble house (House Storn is the first). Bloom is kept low, per ch46: "Rich shine without eye-searing bloom."
 
@@ -110,7 +113,7 @@ Not opened (blocked): Marvel.com's Kirby design article (403), the QAGOMA museum
 - Copying Marvel's Thor or Loki helmets, winged helms, horned helms or cape and disc layout one-to-one.
 - Making them glow like gods, or using halos (canon denies automatic godhood).
 - Pure mirror-gold surfaces. They clip to white under real light and break readability.
-- Real Norse religious symbols used as house marks. Invent our own runes (see the questions).
+- Real Norse religious symbols used as house marks. Use our own house seals and the shared Runecraft marks (see the questions).
 - A "pretty idol" face. Use heroic, weathered or noble faces, with the same anime face language as the other peoples.
 
 ---
@@ -138,9 +141,9 @@ Search-only leads (not opened, domain blocked): the SlashFilm piece says costume
 ### Shape, material and colour notes (INFERRED)
 - **Body:** human base with a deeper ribcage and wider lats. The neck stays human-length for clothes. Fin ridges on the forearms, calves and along the spine are presets. Webbed fingers are a subtle preset, small enough to keep the glove slot working.
 - **Head:** human-readable anime face. Gill slits at the neck or jaw hinge. A low fin crest or ridged ear fins replace big ears. Large dark-adapted eyes are allowed but stay heroic-sized, not chibi.
-- **Skin:** smooth with a soft sheen. Skin or scale markings fade from back to belly (countershading), like real fish. Faint pattern glow belongs to lake-city light, not to every character.
+- **Skin:** smooth with a soft sheen. Skin or scale markings fade from back to belly (countershading), like real fish. Markings do not glow; glow on a body would read as Anima.
 - **Clothing:** layers that keep goods dry, wet-proof oiled cloth, shell and lacquer plates, cargo straps (canon: "Labels which gifts must stay dry"). Armour looks like lacquered shell and fish-leather scale.
-- **Palette:** deep teal, slate-blue, river-green and pearl, with warm copper for jewellery. It must not match the violet forest Anima glow, so they read apart.
+- **Palette:** deep lake blue, slate-blue, river-green and pearl, with warm copper for jewellery. Anima is teal (Tyler), so Fish-folk colours stay matte and avoid teal glow. One meaning per glow: teal glow always means Anima.
 
 ### Avoid
 - Mermaid tails, or anything that replaces legs. They walk the homestead and use all seven classes.
@@ -184,12 +187,13 @@ Search-only leads (not opened, domain blocked): the SlashFilm piece says costume
 - Base: Old Crown Ford human clothes (warm timber and cloth palette, ch11), patched with dark foreign-stone shards and odd geometric trim.
 - Salvage extortion crew (D07): human, mismatched foreign-stone armour plates, scratched mineral seam marks as their sign. They must not look like Ashkarath's soldiers.
 - Avoid inventing an alien race living there. Canon forbids "a new ancient alien empire predating the city".
+- **Ashkarath's symbols are foreign, not runes.** Canon: "Familiar carvings lengthened into symbols nobody recognized." (World-History source line 205). Recommended (INFERRED): a separate foreign symbol set for his stone, long and stretched, that never shares shapes with the ten Runecraft marks.
 
 ---
 
 ## 7. How this fits the house style
 
-- **One family of bodies.** All of these peoples share our heroic 8-head skeleton and one shading language (ch11 line 41). Racial difference comes from **add-ons on the shared base**: horns, scale plates, fins, gills, wing nubs, height band. That keeps animation, clothes and the twelve presets workable.
+- **One family of bodies.** All of these peoples share one bone-naming standard (the same 65 core bones) and one shading language (ch11 line 41), but each has its own compatible skeleton and rest proportions (ch13 line 9; rig heights in data/asset_requirements.csv). Racial difference comes from **add-ons on the shared base**: horns, scale plates, fins, gills, wing nubs, height band. That keeps animation, clothes and the twelve presets workable.
 - **75% bold shapes:** each people owns one big silhouette signature you can read at max camera distance:
   - Dragonite: swept-back horns and high folded wings.
   - Asgardian: tall height, high collar and cape, disc pauldrons.
@@ -197,8 +201,8 @@ Search-only leads (not opened, domain blocked): the SlashFilm piece says costume
   - Gnome: short build with oversized tool rig.
   - Foreign Quarter humans: human outline broken by angular foreign-stone shards.
 - **25% manly heroic anime:** the faces are clean anime faces on strong, adult bodies. Heroic armour energy comes from Solo Leveling knights and Thor-style nobility. Nothing is chibi or cute.
-- **Real light:** gold is brushed, not mirrored. Scales and shell have roughness variation. Glow is only for gems, runes, eyes and Anima effects, so warnings stay readable.
-- **Alien woodland world:** each palette is set against the green-and-violet forest. Fish-folk teal and Asgardian ivory must not vanish into the canopy. Test them against the v02 forest frame.
+- **Real light:** gold is brushed, not mirrored. Scales and shell have roughness variation. Glow is only for active Runecraft marks and Anima effects (teal); gems catch light but do not glow. Warnings stay readable.
+- **Alien woodland world:** each palette is set against the green-and-violet forest. Fish-folk lake blue and Asgardian ivory must not vanish into the canopy. Test them against the v02 forest frame.
 
 ---
 
@@ -206,13 +210,14 @@ Search-only leads (not opened, domain blocked): the SlashFilm piece says costume
 
 1. **Dragonite tails?** Canon gives wings (balance only) and fire and gem aptitudes. It says nothing about tails. Option A: no tail, cheapest for clothes and animation, and the elf origin stays clear. Option B: a short tail, more draconic, but it costs leg and coat clothing work and a balance animation. **Recommend A.**
 2. **Dragonite wing size and back-slot rule.** The wings must not clip the mantle slot (ch13 line 29). Option A: folded wings that **are** the mantle silhouette, with mantles fitted around them. Option B: wings hidden when a mantle is worn. **Recommend A.** It costs one extra mantle fit per item.
-3. **What does an Asgardian body look like?** Canon gives only behaviour and city look, and keeps their ancestral home open (ch16 line 57). Pick one: (a) tall humans with star-fleck eyes and storm markings, cheapest, using the human base scaled up; (b) clearly non-human features such as pointed or crested ears or unusual skin tones; (c) human but with bigger proportions only. **Recommend (a).**
-4. **Asgardian height vs the ±10% rule.** How much taller than humans is their animation standard? Doors, mounts and clothes depend on it. **Recommend +8–10% over the human standard**, measured on the shared skeleton. This is a provisional default.
+3. **What does an Asgardian body look like?** Canon gives the 2.1 m rig, behaviour, the custodian and migrant story, and the city look, and keeps their ancestral home open (ch16 line 57). Pick one: (a) tall humans at 2.1 m whose people-sign is worn: journey heirlooms, custody seals and keys (canon-grounded); (b) (a) plus invented body marks (star-fleck eyes, storm marks that never copy Anima veins), PROPOSAL pending Tyler; (c) clearly non-human features such as crested ears or unusual skin tones. **Recommend (a).**
+4. ~~Asgardian height~~ **Answered by canon:** the Asgardian rig is 2.1 m (`data/asset_requirements.csv`), about +17% over the human 1.8 m. The ±10% band applies inside the Asgardian standard (about 1.89-2.31 m). Still open: the female offset, and door and mount sizes for the tallest case.
 5. **Fish-folk "skin/scales".** Is it smooth skin with countershading, partial scales, or full scales? **Recommend smooth skin with patches of fine scale** on the shoulders and forearms, for readability and anime faces.
 6. **Who owns which faction mount?** Ilyvar ("short cosmetic wing display") looks Dragonite. Eshavorn (flying) looks Asgardian ("Flight terraces"). Orushai (aquatic) looks Fish-folk. Canon does not say so; this guess is INFERRED. Please confirm before mount art.
-7. **Asgardian runes.** Should we invent a rune alphabet (cost: a small glyph set) or use abstract marks? **Recommend inventing about 24 simple glyphs.** Never use real Norse runes as decoration.
-8. **Ashkarath's foreign architecture language.** It is not a people, but Foreign Quarter residents borrow its shapes. It needs its own reference pass (towers of his dead capital). Not covered here.
-9. **Gnome look sign-off.** They are NPC-only, but they appear early (Pem in R01). Should they get a baseline look now or later?
+7. **Runes.** Canon makes Runecraft a general skill (ch02 line 12: "Trace a bounded circuit and seat prepared ink; marks direct existing Anima") and names ten marks (ch03 line 14: Anchor, Shelter, Momentum, Echo, Tide, Root, Conduit, Cinder, Storm, Concord). **Recommend:** draw those ten as shared circuit marks in the branching-vein language (ch11: Anima travels "in branching veins rather than straight neon wires"), used by every people; Asgardians are skilled at them (Old Discipline), they do not own them. Ashkarath gets a separate foreign symbol set (World-History line 205). Never use real Norse runes. PROPOSAL pending Tyler.
+8. **House Storn colours and sign** (moved here from the dwarves-orcs file; House Storn is Asgardian). Tyler to pick, or approve proposals.
+9. **Ashkarath's foreign architecture language.** It is not a people, but Foreign Quarter residents borrow its shapes. It needs its own reference pass (towers of his dead capital). Not covered here.
+10. **Gnome look sign-off.** They are NPC-only, but they appear early (Pem in R01). Should they get a baseline look now or later?
 
 ---
 

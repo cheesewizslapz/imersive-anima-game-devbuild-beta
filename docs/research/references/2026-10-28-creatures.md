@@ -22,6 +22,10 @@ Canon creature rules that sit above every reference below:
 - Ch11: finish quality bar is Tyler's Aion 2 screenshots for "creatures, equipment, mounts" and the whole world. (CANON, ch11 L9; images in `references/aion2-quality-user-reference-01.jpg` and `-02.jpg`)
 - Ch07: the hostile humans are "encounter actors with motives, not biological monster families". (CANON, `07-Creatures-and-Companions.md` L3)
 - Ch07: "Salarn's dragon/demon and Ashkarath are unique story encounters". (CANON, ch07 L3)
+- Size: every creature row in `data/asset_requirements.csv` has a `scale_m`, the "Approximate longest body dimension or wingspan, not automatically standing height". Examples: Ilurin 0.6, Ruvashi 0.8, Varesh 1.1, Zhessik 1.5, Khorvask 4, Vharok 7, Tervuun 7, Druvoth 10, Omalvorn 12, Orvath 18 m. (CANON)
+- Clip set: every creature row lists the same 12 clips: "idle, locomotion, turn, feed, warning, light, signature, committed attack, recovery, hit, retreat, down/death". (CANON, `data/asset_requirements.csv` `animation_set`)
+- Size tiers (INFERRED from the canon sizes): **ordinary** about 0.6 to 1.5 m (Ilurin, Ruvashi, Varesh, Zhessik); **threatening** about 4 to 8 m (Khorvask, Oruveth, Zhesvara, Veyrusk, Druvok, Vareshan, Esharu, Osvarek, Vharok, Tervuun, Veshuk); **colossal** 10 m and up (Druvoth, Omalvorn, Vaelkir, Zharvak, Aelkora, Zharveth, Orvath, Esharuun), plus the story beings. Ilkareth (2 m) and Aelkir (3 m) sit between ordinary and threatening.
+- Ch41 L21: "concentrating attacks on a part can expose a weakness, break armor, interrupt a capability or create a temporary opening." So **threatening and colossal** creatures need breakable parts in the model and rig (a separate mesh or state per part). (CANON + INFERRED)
 
 Tyler decisions (newest, from `studio/DECISION-LOG.md`, 2026-10-27) that also apply:
 - World facts every plant and creature answers to: deep shaded floor, long dusk and night, wet air, big pollinators.
@@ -42,7 +46,7 @@ Canon names covered (all from `data/creatures.csv` unless marked):
 | G. Mineral armour | Veyrusk CR012 | R06 |
 | H. Sky | Vaelkir CR015, Esharu CR019, Esharuun CR020; mounts Ilyvar MOUNT05, Eshavorn MOUNT07; companion Glasswing | R08, R10 |
 | I. Wild dragon | Orvath CR016 ("Independent dragon unrelated to Salarn") | R08 |
-| J. Story beings | Salarn's dragon fragment, Salarn's demon fragment, Salarn reunited, Ashkarath, hostile constructs, D11 Failed Assembly, Little Sentinels (allies) | R08, R09, R11 |
+| J. Story beings | Salarn's dragon fragment, Salarn's demon fragment, Salarn reunited, Ashkarath, hostile constructs, D11 Failed Assembly, Little Sentinels (allies) | **Opening (OPEN08 clash, MQ01_05)**, then R08, R09, R11 |
 | K. Dungeon bosses | D01 Khorvask, D02 Oruveth, D04/D14 Zhesvara ("Quay Zhesvara"), D05 Omalvorn, D06 Aelkora, D07/D16 Veyrusk ("Seamwalker Collector"), D08 Druvoth, D09 Orvath, D10 Esharu, D12/D15 Zharvak ("Ashplate Crucible Keeper"), D13 "Rootwarden Ruvashi"; human or machine bosses D03 Smuggler Lieutenant, D11 Failed Assembly (`data/dungeons.csv`) | all |
 
 Note on the topic brief: "Tharuun" is a mount (MOUNT01, "Broad-footed grazer; sure-footed and calm around wagons"), not a wild family. "Velluun" is in no canon data file yet; it is Tyler's 2026-10-27 decision and open question 44.
@@ -104,6 +108,7 @@ Canon facts:
 - Ruvashi: "Root-fruit scavenger", eats "Roots, insects and dropped fruit". Tell: "Raised tail and a short bark before defending its nest." Old label Brushrunner. Level band 1, level 10. Tame version is Mossfoot. Boss variant "Rootwarden Ruvashi" (D13).
 - Tervuun: "Massive woodland territorial animal", eats "Tubers and bark". Tell: "Broken saplings and fresh gouges warn before the arena." Counter: "sidestep the committed charge". Old label Bracken-Tusk. Level 30.
 - Vharok (R02): "Great smoke-driven woodland animal", eats "Browse and tough bark". Tell: "Raised spines and a visible snort precede a sweep." Old label Briarback.
+  - **Canon contradiction (for Tyler):** the story source calls it "a large plated forest predator" (`sources/2026-10-16-Opening-Story-Levels-One-to-Forty.md` L91), but `data/creatures.csv` CR005 gives it a browser's diet ("Browse and tough bark"). A predator and a browser need different heads, teeth and behaviour. Not resolved here.
 - Tharuun mount: "Broad-footed grazer". Varushi mount: "ordinary sure-footed riding animal".
 
 References:
@@ -114,12 +119,18 @@ References:
 - Canon finish bar: `docs/review/full-game-design/references/aion2-quality-user-reference-01.jpg` and `-02.jpg` (creature and mount finish). Local files, already approved.
 
 Shape, material, colour (INFERRED):
-- Ruvashi: medium, quick, tail as the signal flag (the tell is the tail). Root-digging snout or forepaws. Moss and bark tones so it hides on the shaded floor; tail underside bright so the "raised tail" tell reads at distance.
+- Ruvashi: **small** (0.8 m longest dimension, `data/asset_requirements.csv`), quick, tail as the signal flag (the tell is the tail). Root-digging snout or forepaws. Moss and bark tones so it hides on the shaded floor; tail underside bright so the "raised tail" tell reads at distance.
 - Wild Ruvashi cousin and wild Velluun cousin: same body plan, bigger and shaggier (Tyler). Change mass and coat length, keep the head shape so the player links them.
 - Tervuun: the heavy bull of the forest. Low front, tall shoulder hump, tusks or bark-stripping plates. Gouges and broken saplings in the world before the arena (canon tell is environmental; level design must place it).
 - Vharok: spines that lift (tell), a smoke trait from its name. Spines are the silhouette; keep them few and big.
 - Velluun: low, wide, six stubby legs, green moss fleece, pink translucent fan ears (Tyler). The ears are a good "real light" moment: light shines through them at dusk.
 - Tharuun and Varushi: broad feet, calm head carriage, strong neck for harness. Calm reads through low head and slow tail.
+
+Animals the levels 1-40 story needs that have no look yet (CANON need, INFERRED notes):
+- **Roadside Ruvashi variant.** Bartle's fight uses "three roadside Ruvashi at authored level three", an "explicit encounter variant" (`44-Opening-Adventure-Build-Handoff.md` L97). Same body as Ruvashi; a scrappier, hungrier read, not a new species.
+- **Bartle's pack animal.** "Find Bartle holding a frightened pack animal beside a stranded wagon" (ch08 L22; ch32 L76). Canon does not name the species. Tharuun ("calm around wagons", MOUNT01) is a possible fit. Needs Tyler.
+- **Opening hunt prey.** The source says "hunt the deer with the opening's established bow" (`sources/2026-10-16-Opening-Story-Levels-One-to-Forty.md` L39). "Deer" is an Earth name, which ch33 forbids. It needs a native name and body. Needs Tyler.
+- **Altered young scavenger** (S11 levels 10-17, S12 levels 17-24; `data/side_quests.csv`). S12 says "The creatures altered body stays altered" (ch32 L307). So the shared "altered" visual sign (section 5, item 3) is needed before level 40, not only for Omalvorn and Aelkora.
 
 Avoid:
 - Earth faces (deer, boar, wolf, sheep) with a colour swap. Canon forbids it.
@@ -343,11 +354,14 @@ Per-creature build check (proposal, INFERRED): before modelling, each creature b
 
 1. **Two dragons in one region.** Orvath (wild) and Salarn's dragon fragment both sit in R08. Players will confuse them unless they differ in limb plan, head and colour.
 2. **Glow means danger everywhere.** Many canon tells are glows (Zhessik, Osvarek, Veyrusk, Zharveth, Orvath, Esharuun). Pandora-style glowing flora and Velluun-type light at dusk could make "glow" stop meaning "attack". A rule is needed.
-3. **"Altered" animals.** Omalvorn and Aelkora are "altered". Canon says the curse does not reverse "permanent biological transformations". A shared visual sign for "altered by Anima or chaos" would help players and story.
+3. **"Altered" animals.** Omalvorn and Aelkora are "altered", and so is the young scavenger in S11/S12 (levels 10-24), so this sign is needed early. Canon says the curse does not reverse "permanent biological transformations". A shared visual sign for "altered by Anima or chaos" would help players and story.
 4. **Companions must match their wild family.** Mossfoot is a Ruvashi; Ashshell is a young Zharvak ("kilnback"). The companion model and the wild model share a skeleton and head.
 5. **Mount vs enemy.** Eshavorn (player mount) versus Esharuun (hostile); Tharuun and Varushi versus Tervuun. Mounts need a calm, saddled read so they never look like threats.
 6. **Hunting materials from missing animals.** Kelvran, Kharusk, Lysarel and Zharal hides have no creature record (canon audit finding 1). That decides how many bodies we model.
 7. **Rig sharing saves months.** Group families by skeleton (six-leg grazer, four-leg heavy, pack runner, big flyer, many-leg arthropod, swimmer). One rig per group, many bodies. This is a cost choice for Tyler.
+   - **Minimum rig set for levels 1-40 (PROPOSAL, pending Tyler):** (1) light quadruped (Ruvashi, Varesh, pack animal, hunt prey); (2) heavy low quadruped (Vharok, Tervuun, Khorvask); (3) six-legged grazer (the Velluun line and its wild cousin); (4) bone-chain serpent (long bodies such as Oruveth); (5) humanoid (hostile humans, constructs). Each rig carries the 12 canon creature clips.
+   - **Skeleton and clip donors:** the CC0 Quaternius animal packs already on the PC (Ultimate Animated Animals, Farm Animals; both `License.txt` say CC0 1.0). Use them as skeleton and clip donors only, never as finished bodies (canon art rule: no Earth animal copies). Log each pack in `studio/ASSET-LICENCES.md` first; only part of Ultimate Animated Animals is logged now, and Farm Animals is not.
+   - **"Chaos creatures"** is not a canon creature family for levels 1-40. Chaos in canon goes into Salarn and into stone carriers (ch16), not into a monster family. Do not plan one.
 8. **Sound is half of each tell.** TARGET pillar 2. Each family needs a wind-up sound in its brief.
 9. **Children and young.** Several tells involve young (Aelkir, Zharvak young as Zharveth prey). They need small models too.
 

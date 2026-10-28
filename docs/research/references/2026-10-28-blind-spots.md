@@ -20,14 +20,14 @@ Tyler asked for a huge reference pass on items, armour, weapons and peoples. Oth
 - **Shading direction:** the 2026-10-16 method chose "controlled cel shading"; the newer ch11 (October 17-18) says "Older cel-shading research is not a requirement for flat or uniformly graphic surfaces" and the Avatar jungle leads light and materials. Newest wins: real light first, anime touch on characters. (`sources/2026-10-16-Anima-Visual-Production-Method.md` line 5; `11-Interface-Art-Audio-and-Cinematics.md` lines 3, 11)
 - **Budgets:** canon has no numbers yet. "Set measured texture, geometry, LOD and shadow budgets after testing the representative scene on the actual hardware." and "Use one shared material/lighting language and consistent texel density at the target camera distance." (`59-Claude-Continuation-and-Visual-Pilot.md` line 84)
 - **Review gates:** technical review checks "naming, dependencies, metre scale, transforms, materials, texture size/color space, rig/clip names, collision/hit regions, LOD"; visual review "compares the actual approved reference and checks motion and gameplay camera distance". (`48-Build-Orchestration-and-Asset-Management.md` line 58)
-- **Scale anchors already in canon:** Mother Sentinel blockout "eighteen metres tall"; Little Sentinels "about 0.8 to 1.8 metres". (`19-Mother-Sentinel-and-Living-Items.md` line 9) Canon gives **no heights for the seven peoples**.
+- **Scale anchors already in canon:** Mother Sentinel blockout "eighteen metres tall"; Little Sentinels "about 0.8 to 1.8 metres". (`19-Mother-Sentinel-and-Living-Items.md` line 9) **People rig heights are in canon** (`data/asset_requirements.csv`, column `scale_m`): Human 1.8 m, Fish-folk 1.8, Elf 1.9, Dragonite 2.0, Orc 2.05, Asgardian 2.1, Dwarf 1.4; non-playable Gnome 1.1 and Goblin 1.2. ch13 line 7: body height stays "within ten percent of the race's animation standard", so ±10% applies inside each people's own standard, not relative to humans.
 - **Naming rules:** "Use authored native names ... Do not pass Earth species or Earth mineral names off as native lore." (`data/native_naming_rules.csv`, NAME_RULE01)
 
 ## Priority list (do these in this order)
 
 Cost is solo-developer time, rough and INFERRED.
 
-1. **Legal and naming check of canon names** (Dragonite, Asgardian). Cost: 1 hour to list, Tyler decision, maybe a lawyer before any public release. Risk if skipped: rename everything after launch.
+1. **Inspired-not-copied rules** (section 1). The people names are **DECIDED 2026-10-28 (Tyler): keep Dragonite and Asgardian.** Not re-opened. What remains is the shape-language rule for every reference. Cost: 1 hour to write the "take / never take" lines.
 2. **Character skeleton and modular-part standard** (one rig profile, part slots, hide flags, dye mask). Cost: 1-2 days to spec and greybox. Risk if skipped: every armour piece rebuilt later. Biggest cost driver in the game.
 3. **Scale chart** (heights of seven peoples, doors, mounts, creatures). Cost: half a day plus one greybox lineup. Risk: armour, doors and mounts built at wrong sizes.
 4. **Character shading standard** (face shadow, hair, outlines, character light in a dark forest). Cost: 2-4 days of Godot tests. Risk: anime faces look broken under real light.
@@ -60,10 +60,10 @@ Cost is solo-developer time, rough and INFERRED.
   - Lesson: avoid Tolkien-specific words (for example "hobbit") in any player-facing text. Lord of the Rings can inform mood and scale, not names.
 - Wikipedia, Dragonite: https://en.wikipedia.org/wiki/Dragonite
   - Dragonite "is a Pokémon species in Nintendo and Game Freak's Pokémon media franchise."
-  - **This is a canon people name.** Flag for Tyler (open question 1).
+  - Canon people name. **DECIDED 2026-10-28 (Tyler): keep it.**
 - Wikipedia, Asgardians (disambiguation): https://en.wikipedia.org/wiki/Asgardians
   - Lists Asgard as "the fictional realm in Marvel Comics."
-  - Asgard itself comes from Norse myth (INFERRED: public-domain myth; not checked on a page in this pass). Risk is lower than Dragonite but worth a check, because "Asgardian" is strongly tied to Marvel films.
+  - Canon people name. **DECIDED 2026-10-28 (Tyler): keep it.** The look must still not copy Marvel designs (see the Asgardian section of the dragonites file).
 
 **Rules to adopt (proposal):**
 - References inform shape language only. For every reference link in every reference file, write one line: "what we take" (for example "broad shoulder mass", "glow placed at the weapon edge") and "what we never take" (the costume, emblem, colour scheme combination, name).
@@ -71,7 +71,7 @@ Cost is solo-developer time, rough and INFERRED.
 - **Three-change test (INFERRED, house rule):** a design inspired by a known character must differ in at least three of silhouette, colour scheme, signature prop and costume pattern. If someone could name the source character from our silhouette alone, it fails.
 - Internal file names that use other works ("Dragonite-Valyrian Architecture References", ch51; "Asgard revision", ch46) are fine for internal research. They must never reach player-facing text.
 - AI concept images: canon already treats them as targets only. Keep a note of where each one came from, and never ship one as a texture (INFERRED; needs Tyler).
-- This is not legal advice. Before any public demo, store page or crowdfunding, ask a lawyer to check the people, faction, mount and class names (one paid check, Tyler decides).
+- This is not legal advice. Before any public demo, store page or crowdfunding, ask a lawyer to check the faction, mount and class names (one paid check, Tyler decides). The people names are decided and are not part of that check.
 
 **Avoid:** recognisable hair silhouettes of famous characters (spiky gold Super Saiyan shape, a specific ninja headband plate, a specific JJK uniform), WoW faction crests, Diablo class armour sets, Na'vi blue skin with stripes and a long braid.
 
@@ -123,22 +123,25 @@ Cost is solo-developer time, rough and INFERRED.
   - Look at: how Tolkien uses clear height bands per people so a group shot reads at once. We take the method (bands), not the heights.
 - Canon anchors: Mother Sentinel 18 m; Little Sentinels 0.8-1.8 m (`19-Mother-Sentinel-and-Living-Items.md` line 9).
 
-**Proposal (all INFERRED, needs Tyler and one greybox lineup in Godot):**
-- Human male 1.80 m, female 1.68 m (baseline, close to real adults).
-- Elf 1.85-1.95 m, lean.
-- Dwarf 1.30-1.45 m, very broad, heavy hands.
-- Fish-folk 1.75-1.85 m (human lineage per canon).
-- Dragonite 1.85-2.00 m plus wings (elf lineage per canon).
-- Orc 2.00-2.20 m, heavy (human lineage changed by demon release).
-- Asgardian 2.10-2.30 m, imposing.
-- Heroic proportion: about 8 heads tall for heroes (opinion from comic-art convention; not checked on a page this pass), Dwarf about 6 heads.
+**Canon rig heights** (`data/asset_requirements.csv` `scale_m`; ±10% inside each people's own standard, ch13 line 7):
+- Human 1.8 m (baseline; the grey mannequin is 1.80 m, 8 heads, head 0.225 m).
+- Fish-folk 1.8 m (same as human; human lineage per canon).
+- Elf 1.9 m (about +6% over human), lean.
+- Dragonite 2.0 m (about +11%) plus wings (elf lineage per canon).
+- Orc 2.05 m (about +14%), heavy (human lineage changed by the demon release).
+- Asgardian 2.1 m (about +17%), imposing.
+- Dwarf 1.4 m, very broad, heavy hands. Gnome 1.1 m and Goblin 1.2 m (non-playable).
+
+**Proposal (INFERRED, needs Tyler and one greybox lineup in Godot):**
+- Female standard per people: canon gives one rig height per people. A female offset (for example about -6%, like human 1.80 m to 1.68 m) is a proposal, kept inside the ±10% band.
+- Heroic proportion: about 8 heads tall for heroes (opinion from comic-art convention; not checked on a page this pass). Dwarf about 4.5-5 heads (Richard Taylor's 5:1, quoted in the dwarves-orcs file).
 - Doors in shared towns must clear the tallest people with a helmet (INFERRED: 2.6 m clear opening); dwarven halls can keep a dwarf-scale private door plus a guest door.
 - Mounts: saddle height and rider pose must work for Dwarf and Asgardian on the same mount, or mounts scale per rider.
-- Camera: the gameplay camera must frame a 2.3 m Asgardian and a 1.3 m Dwarf without clipping.
+- Camera: the gameplay camera must frame the tallest Asgardian (2.1 m +10% = 2.31 m) and the shortest Dwarf (1.4 m -10% = 1.26 m) without clipping.
 
 **Deliverable:** one lineup scene in Godot: seven peoples (both sexes) as grey shapes, a door, stairs, a mount, a wolf-size creature, a boss-size creature, and the Mother Sentinel for scale. Screenshot it for Tyler.
 
-**Avoid:** heights that copy a known game's race chart; a scale where Dwarves cannot be read as adults.
+**Avoid:** changing the canon rig heights without a Tyler decision; a scale where Dwarves cannot be read as adults.
 
 ## 4. Anime faces and hair in 3D with real light
 
@@ -251,7 +254,7 @@ Cost is solo-developer time, rough and INFERRED.
 
 **Proposal:**
 - Layer 1, world: greens, earth, violet life (from forest v02).
-- Layer 2, peoples: one primary, one secondary, one metal per people, drawn from their homelands (for example Dwarf: stone, forge orange, iron; Fish-folk: lake teal, wet wood; Dragonite: gem tones, heat; Orc: dark iron, ash; Asgardian: storm blue, pale gold). INFERRED, Tyler picks.
+- Layer 2, peoples: one primary, one secondary, one metal per people, drawn from their homelands (for example Dwarf: stone, forge orange, iron; Fish-folk: deep lake blue, wet wood (matte; teal glow is kept for Anima, a Tyler decision); Dragonite: cold light and the gems that catch it, dark native stone (PROPOSAL pending Tyler; canon says the dragon half formed "amid cold and chaotic light", heat belongs to the demon; see the dragonites file); Orc: dark iron, ash; Asgardian: storm blue, pale gold). INFERRED, Tyler picks.
 - Layer 3, factions: emblem shape plus two colours, used on tabards, banners and mount tack.
 - Layer 4, class and element VFX: element colours (fire, storm, water, Anima, life) used only by abilities.
 - Layer 5, reserved UI colours: one danger colour (enemy telegraphs, low health) and one friendly colour that no armour dye or faction may copy at full saturation.
@@ -306,13 +309,13 @@ Cost is solo-developer time, rough and INFERRED.
 - 75% bold shapes and real light: real lighting stays on the world and armour; anime handling is limited to faces, hair and outlines on characters. This follows ch11 (newest), not the older all-cel direction.
 - 25% manly heroic anime appeal: sharp eyes, strong jaws, big hair clumps, heroic proportions for both sexes.
 - Readable play wins: silhouettes per people survive armour; rarity and factions read without colour; danger colour is reserved; crowds drop detail before they drop frame rate.
-- Inspired, never copied: every reference has "take / never take" notes, and names pass a legal check.
+- Inspired, never copied: every reference has "take / never take" notes. New faction, mount and class names get a check before public release; the people names are decided.
 
 ## Open questions for Tyler
 
-1. **"Dragonite" is a Pokémon species name** (Nintendo and Game Freak). Keep it, change it before any public release, or ask a lawyer? Options: keep (free now, risk later), rename now (one search-and-replace pass plus lore text; cheapest time), lawyer check (paid). Recommendation: rename before public release; Tyler decides. Same smaller question for "Asgardian" (Marvel association).
+1. ~~People names~~ **DECIDED 2026-10-28 (Tyler): keep Dragonite and Asgardian.** Not to be raised again.
 2. **Armour fit:** option A (one fit with shape keys), B (4-5 body families, recommended to test), or C (14 bespoke fits as CH05 reads)? CH05 is labelled "Earlier draft" in its own file, so this may need a fresh decision.
-3. **Heights of the seven peoples:** approve the starting proposal in section 3 for a greybox lineup, or give your own?
+3. **Heights:** the canon rig heights are set (section 3). Approve the female offset proposal and the greybox lineup?
 4. **Face shading:** real light only, or a face shadow map, after seeing both on a turntable?
 5. **Outlines:** characters and creatures only, or none at all?
 6. **Texel density:** test 512 px/m world and 1024 px/m characters?

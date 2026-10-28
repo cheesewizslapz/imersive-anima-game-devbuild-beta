@@ -63,6 +63,12 @@ Each reference below must serve one of these. I invented nothing.
 - Player wind-up: one clear "loaded" pose (weapon back, chest turned, weight on the back foot). Hold it for only 1 to 3 frames.
 - Hit: the weapon reaches its full extension on the canon hit frame. The body follows 1 to 2 frames later (overlap).
 - Recovery: hold the strongest finished pose briefly, then return to ready. This is where heavy weapons show their mass.
+- **One build-up rule (matches `docs/specs/rebuild/HOUSE-STYLE.md` section 7 rule 3).** Basic attacks are instant: the short loaded pose above, with no visible energy build-up, and the glow lands on the hit frame. Visible build-up (energy gathering at the hands, weapon or eyes) is only for abilities with a hold, a cast or a prime, and for capstones. Examples: Convergence's two-second gather (`04-Classes-and-Abilities.md`), and abilities with a `priming_window_seconds` above 0 in `data/class_abilities.csv` (Aftershock, level 40, is the only Warrior one). INFERRED rule, pending Tyler.
+
+**Frame rate and canon timing (INFERRED, pending Tyler).**
+- Author combat clips at 30 fps.
+- Put the contact key on the nearest frame to the canon hit second. Example: Measured Blow hits at 0.22 s, which is frame 6.6 at 30 fps, so key frame 7 (0.233 s).
+- Then time-scale each clip in the engine so contact lands exactly on the canon second (here 0.22 / 0.233 = about 0.94x playback). The data owns the time; the clip bends to fit it.
 
 **What to avoid.** A long player wind-up "for weight". Cooper's page says too slow a reaction "makes the PC seem sluggish and unresponsive." Hiding the hit frame in a blur.
 
@@ -105,7 +111,7 @@ Each reference below must serve one of these. I invented nothing.
 | Smear | A weapon trail ribbon from the `trail_start`/`trail_end` markers (already in the 2026-10-19 pack). Optionally stretch the weapon mesh for 1 frame on capstones. | Trail must not hide the enemy's tell. Trail fades within the recovery. |
 | Held key pose (limited animation) | Pose-to-pose keys with a short hold on the loaded pose and the hit pose. Smooth curves elsewhere. | Only on attacks. Locomotion stays smooth. Stepped timing on a tell would hide how fast it is coming. |
 | Slow-motion moment | Hit-stop (section 4). A longer "finisher stop" on a boss kill. | Never slows other players in a group. |
-| Angular Anima effects (Kanada lineage) | Weaver, Dragonite and Anima Surge effects use straight lines and stark angles; Wildcaller uses organic, irregular growth shapes. | Canon: effects never cover floor tells; colour is never the only warning. |
+| Angular Anima effects (Kanada lineage) | Weaver, Dragonite and Anima Surge effects use **angular branching**: sharp turns, but lines that taper and split like frozen-lightning roots. Never straight, even-width lines (canon ch11 line 37: "branching veins rather than straight neon wires"). Wildcaller uses organic, irregular growth shapes. | Canon: effects never cover floor tells; colour is never the only warning. |
 | Real martial-arts reference (Faure, Nakamura's early realism) | Film or find real reference for each archetype before keying (AGENTS rule 9). | No trial-and-error keying. |
 
 **What to avoid.**
@@ -142,6 +148,8 @@ Each reference below must serve one of these. I invented nothing.
 4. Starting test values only: light 3-4 frames at 60 fps (about 50-70 ms), heavy 6-8 frames (about 100-130 ms), capstone cap about 10 frames. **No source gave these numbers.** They need Tyler's approval and a playtest.
 5. The freeze must not move the canon hit time or the GCD. It is presentation only. One damage event per hit (canon opening contracts).
 6. Canon: hit-stop intensity is a player setting.
+7. After the freeze, play the rest of the recovery slightly faster so the clip catches up and ends on its canon time. The move's total length never grows.
+8. Start the freeze from the authority damage event (the one campaign-authority event in the opening contracts), not from the animation's own hit frame. If the server says no hit, there is no freeze.
 
 **What to avoid.** Big camera shake on every hit (God of War reduced it). Hit-stop on misses. Hit-stop that makes an MMO enemy's next tell arrive "late" and unfair.
 
@@ -226,6 +234,8 @@ Arithmetic only. It assumes the multiplier scales **only the recovery** part of 
 
 If this holds, every form hits on the same frame and heavy forms differ only in recovery. That supports section 2: the button always feels instant, and heaviness shows in the follow-through. All totals fit inside the canon 1.5 s GCD of the opening contracts, but Greatblade does not fit inside a 0.8 s action recovery with much margin (see Q1).
 
+**Current recommendation (pending Tyler, see Q1 and Q2):** the multiplier scales the **auto-attack cadence**, not only the clip. Auto-attack repeats Measured Blow "through the same 1.5 s cadence" (opening contracts), so 1.5 s x multiplier gives Greatblade about 1.88 s and Twin Blades 1.35 s. With the canon `power_multiplier` (Greatblade 1.35), heavy weapons hit slower and harder. The table above is kept as the clip-only option.
+
 ---
 
 ## 8. Locomotion for manly heroes: weight and stance
@@ -254,6 +264,13 @@ If this holds, every form hits on the same frame and heavy forms differ only in 
 
 **What to avoid.** Cute or feminine idles (hands to face, knock knees, bouncy skips, head tilts). Arms-back anime run as the default run. Foot sliding (the 2026-10-15 pack covers fixes). Mirrored "twin" poses. A walk that looks heavy but plays sluggish.
 
+**Locomotion gap in our clip source (checked on the PC, 2026-10-28).** The Quaternius Universal Animation Library 1 and 2 GLBs (86 clips, logged in `studio/ASSET-LICENCES.md`) have forward walk, jog, sprint and crouch only. They have **no strafe, no backpedal and no turn-in-place**. Canon needs all three: "movement continues during most actions" (`01-Game-Rules.md` line 37), right-mouse steering (`39-WoW-Style-Targeting.md` line 21), and a "turn" clip in the minimum list (`11-Interface-Art-Audio-and-Cinematics.md` line 47).
+- Add (INFERRED, pending Tyler): 4-way in-place locomotion (forward, back, left, right) in a 2D blend space, plus turn-in-place left and right.
+- Add a bone-filtered upper-body attack layer (spine up), so attacks play over moving legs. This is the Godot AnimationTree OneShot pattern already sourced in `docs/research/2026-10-19-mmorpg-gathering-animation-methods.md`.
+- Weapon forms with **zero** UAL source clips: Greatblade, Glaive, Warhammer, Bow, Crossbow, Channel Staff, Twin Blades. UAL has one-hand sword, shield, punch, pistol and a simple spell only. These seven forms need new clips (keyed from real reference, AGENTS rule 9).
+
+**Per-people locomotion (INFERRED, pending Tyler).** One shared locomotion set for all seven peoples. Scale playback by leg length so feet do not slide: about 1.25x for Dwarves (1.4 m) and about 0.9x for Orcs (2.05 m), against the 1.8 m Human. Rig heights are from `data/asset_requirements.csv` `scale_m`; canon ch13 line 7 lets height range "within ten percent of the race's animation standard", so the range sits inside each people's own standard, not relative to humans. Add one stance pose per people (an additive or override pose for the spine and arms) and foot IK to plant the feet. Untested.
+
 ---
 
 ## 9. Hit reactions, camera and sound
@@ -263,6 +280,15 @@ If this holds, every form hits on the same frame and heavy forms differ only in 
 - **Camera (SOURCED, Wohlwend):** "a further pulled back camera to enable greater field of view" and reduced shake. Fits canon: no camera lock, silhouette clear at max distance.
 - **Sound (SOURCED):** "Hit impact sounds are huge." (Wohlwend). Vince Napoli on the God of War axe recall: "we attached the emitter to the Axe itself so that you can actually hear it come closer" and "there are actually 3 separate rumbles used on the recall." https://www.gamedeveloper.com/design/recalling-the-leviathan-axe . For us: tell sounds attach to the creature's attacking body part (INFERRED), matching TARGET sound pillar 2.
 - **Weight of a thrown or recalled object (SOURCED, Napoli):** "Hitting an enemy with a solid / large object is just more satisfying than using a projectile/particle effect." Useful for Warrior and Warden throws and for Artificer devices.
+
+### 9.1 Gathering loop (chop, mine)
+
+Gathering uses the same feel rules as combat. Shape (INFERRED, pending Tyler):
+- **Enter** clip: raise the tool, set the feet.
+- **Strike loop:** one strike per cycle and **one yield event per strike**, fired from the contact frame.
+- **Exit** clip: lower the tool, return to ready.
+- **Interrupt:** canon says moving, changing node or tool, losing range, entering combat or starting an ability "cancels progress" (`60-Gathering-Tool-Belt-and-Input-Ownership.md` line 31). Blend out to locomotion in about 0.1 to 0.15 s (INFERRED starting value, not in canon), through the one cleanup function in the 2026-10-19 gathering pack.
+- **Reuse the pilot's code-driven axe and pick arcs** (`pilot/scripts/gathering_contact_modifier.gd`, arc_mode "tool_arcs") instead of new keyed clips. The UAL TreeChopping_Loop is a fallback only.
 
 ---
 
@@ -279,13 +305,13 @@ If this holds, every form hits on the same frame and heavy forms differ only in 
 
 | # | Question | Options and cost | Recommendation |
 |---|---|---|---|
-| Q1 | **Inside-canon conflict.** `01-Game-Rules.md` says "Global action recovery is 0.8 seconds". `opening_warrior_action_contracts.csv` says "Offensive GCD is 1.5 s". `OPEN-QUESTIONS.md` item 11 (C5) says canon defines neither, which is not right. | A: 0.8 s everywhere (faster, more action-game; Greatblade recovery near the limit). B: 1.5 s (WoW-like, more time for tells; the newer first-playable calibration). C: 1.5 s GCD plus a separate 0.8 s animation lock. | C. It keeps the opening data and gives a clean lock value for clips. Tyler decides; then fix item 11. |
-| Q2 | Does `basic_recovery_multiplier` scale only the recovery, or the whole motion? | Recovery only: same hit frame for all forms (section 7). Whole motion: heavy forms also hit later. | Recovery only. Instant button feel, weight in follow-through. |
+| Q1 | **Inside-canon conflict** (canon-audit question Q96). `01-Game-Rules.md` line 37 says "Global action recovery is 0.8 seconds". `opening_warrior_action_contracts.csv` says "Offensive GCD is 1.5 s". `OPEN-QUESTIONS.md` item 11 (C5) says canon defines neither, which is not right. | A: 0.8 s everywhere (faster, more action-game; Greatblade recovery near the limit). B: 1.5 s (WoW-like, more time for tells; the newer first-playable calibration). C: 1.5 s GCD plus a separate 0.8 s global animation lock. | **Current recommendation (pending Tyler):** 1.5 s offensive GCD. The action lock is set by each move's own motion length, not one global value: Sweeping Reach is a 0.9 s motion, so a 0.8 s global lock would break canon. The weapon `basic_recovery_multiplier` scales the auto-attack cadence, so heavy weapons hit slower and harder (section 7). Tyler decides; then fix item 11. |
+| Q2 | What does `basic_recovery_multiplier` scale? | Recovery only: same hit frame for all forms (section 7 table). Whole motion: heavy forms also hit later. Auto-attack cadence: 1.5 s x multiplier between basic hits. | Cadence (pending Tyler, ties to Q1). Inside each clip the hit stays early, so the button still feels instant and the weight shows in the follow-through. |
 | Q3 | Hit-stop starting values (section 4) need a yes. | Use them as test values, or set others. | Use as test values, tune in the first Ruvashi fight. |
-| Q4 | Default for impact flashes: on, reduced or off? Canon makes them adjustable but sets no default. | On (more anime), reduced (safer for light-sensitive players). | Reduced by default; full on capstones only. |
+| Q4 | Default for impact flashes: on, reduced or off? Canon makes them adjustable (`01-Game-Rules.md` line 37) and already requires a "reduced flash mode" (ch11 line 61), but sets no default. | On (more anime), reduced (safer for light-sensitive players). | Reduced by default; full on capstones only. |
 | Q5 | Which "Avatar" did you mean in the style list? TARGET.md uses Avatar: Frontiers of Pandora for the world. In an anime list it could mean Avatar: The Last Airbender (martial-arts bending, body drives the element). | Pandora: world feel only. Airbender: a strong reference for Weaver and Wildcaller casting stances. | Ask; Airbender-style stances would suit casters well. |
 | Q6 | Are enemy launches or air juggles allowed for any class? Canon only lists staggers and pushes. | No (simpler, MMO-safe). Yes for ordinary enemies only (more shonen, more clips). | No for now. Big hit poses instead. |
-| Q7 | Do the seven peoples get their own locomotion sets, or share one with tweaks? Canon says anatomy shares "a scale and shading language". | One shared set plus speed and stride tweaks (cheap). Per-people sets (about 7x locomotion clips). | Shared set first; Dwarf and Orc tweaks later. |
+| Q7 | Do the seven peoples get their own locomotion sets, or share one with tweaks? Canon says anatomy shares "a scale and shading language". | One shared set plus speed and stride tweaks (cheap). Per-people sets (about 7x locomotion clips). | Shared set, playback scaled by leg length, one stance pose per people and foot IK (section 8). |
 | Q8 | Cancel priority (already Q7 in the 2026-10-19 pack): may dodge cancel recovery? Canon says signature moves keep "authored commitments". | Dodge cancels basic recovery only; signatures stay committed. | That option. |
 
 ---

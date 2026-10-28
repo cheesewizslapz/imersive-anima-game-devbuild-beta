@@ -18,7 +18,7 @@ Canon is `docs/review/full-game-design/`. These are the canon facts the referenc
 - **Region:** R07 East Range Underways, levels 65-70, anchor `dwarf_great_gate`, colour `#ae896c`, "mountain capital, engineering archive and deep descent" (`data/regions.csv`). Kingdom name is still open (ch53).
 - **Architecture (approved 2026-10-17):** Rings of Power Khazad-dum for the inhabited interior, The Hobbit Erebor for the gate and giant guardian statues (ch53; `data/race_city_visual_review_queue.csv` VISUAL_REVIEW_04). Dwarven work = "precise geometric carving and large engineered interior networks" (ch53). Ch11: "Dwarven spaces show loads, joints, vents and work routes, with small ancestral fittings beside later heavy tools."
 - **Settlement SET07** East Range civic interior: gate reception, Brannoch commitments hall, mixed ancestral workshop, public forge market, engineering record room, crew dispatch floor, safe lower lift, small refuge windows (`data/settlements.csv`).
-- **Named dwarves:** Ketta (artisan, R01, "Touches a joint before she trusts a description of it"), Brannoch (clan leader, R07, "Counts a commitment in workers, carts and dates"), Dessa Flint (materials merchant), Torren Basalt (equipment merchant, "Uses a worn sample coat to demonstrate coverage before ornament"), elder Dorran (history), House Storn (history). Origin household: Bera, Dovran, Kerrik and Vela Stonewake (`data/npcs.csv`).
+- **Named dwarves:** Ketta (artisan, R01, "Touches a joint before she trusts a description of it"), Brannoch (clan leader, R07, "Counts a commitment in workers, carts and dates"), Dessa Flint (materials merchant), Torren Basalt (equipment merchant, "Uses a worn sample coat to demonstrate coverage before ornament"), elder Dorran (history). (House Storn is **Asgardian**, not dwarven: `data/npcs.csv` NPC023 High Lord Varrek, Head of House Storn, R10. It lives in the dragonites-others file.) Origin household: Bera, Dovran, Kerrik and Vela Stonewake (`data/npcs.csv`).
 - **History role:** dwarves forged Mother Sentinel's body and armour, and "designed locks within a dormant volcano in the Fire Region" (World History source). Dwarves "preserve engineering experiments" (ch16).
 - **Guardrail (ch53):** reference images "do not add Tolkien gods, mithril, dynasties or a Balrog to our story."
 
@@ -58,7 +58,7 @@ Reference: Kate Hawley (Rings of Power costume designer), via CBR — https://ww
 
 What we take (INFERRED, test on the mannequin):
 - **Height 1.4 m (canon).** About 4.5-5 heads tall, following Taylor's 5:1. That gives a head of roughly 0.26-0.28 m, larger than a human head (~0.23 m). Test both ends; pick in-engine at the play camera.
-- **Shoulders:** close to human width (~0.45-0.50 m). Width is the dwarf's power read.
+- **Shoulders (INFERRED):** the human mannequin shoulder is 2.72 H x 0.225 m = about 0.61 m. A dwarf at about 0.55-0.60 m is 90-98% of human width on a body 78% as tall, so very broad for its height (about 0.39-0.43 of height vs 0.34 for the human). Width is the dwarf's power read.
 - **Low waistline, short legs:** belt sits low; legs are about 2 heads. Big boots, big hands (hand length close to a human's).
 - **Each named dwarf gets one signature silhouette piece** (Taylor's method): Brannoch a ledger-and-seal mantle, Ketta a tool harness, Torren a sample coat, etc. These are suggestions to review, not canon.
 - **Width over ornament:** Hawley's "inside formed the external" means build the body block first, then the armour on top of it. This matches our mannequin-first plan.
@@ -85,7 +85,7 @@ Shape notes:
 - **Helmets:** heavy, flat-topped or squared, with a deep face guard and a beard opening. No horns by default (horns belong to other cultures' read; see Q5).
 - **Weapons:** hammers, mattocks, heavy axes, crossbow-like engineered launchers if a class uses them. Heads are big and blocky; hafts are short and thick. Each has a mechanical detail (counterweight, locking ring).
 - **Materials:** native stone colours (canon R07 `#ae896c` warm stone/bronze), dark iron, worn brass, leather, small crystal or Anima highlights (ch53: "controlled metal/crystal highlights"). Leather reads as leather, metal as metal (Diablo IV's art team: "Leather can look like leather, metals like metals", https://news.blizzard.com/en-us/article/23665024/diablo-iv-quarterly-updatejune-2021).
-- **Colour:** warm stone, iron grey, brass, one clan accent colour per house (Brannoch's clan, House Storn) — accent colours to be set by Tyler.
+- **Colour:** warm stone, iron grey, brass, one clan accent colour per clan (Brannoch's clan first) — accent colours to be set by Tyler.
 
 Avoid: mithril-silver glow, Durin-style crown and sun-and-stars symbols, Erebor ravens, WoW dwarf gryphon riders, Norse rune lettering copied from real scripts. Avoid fine filigree that turns to noise at play distance.
 
@@ -125,7 +125,7 @@ Reference: Duncan Jones (director), PCGamesN — https://www.pcgamesn.com/world-
 
 What we take (INFERRED, test on the mannequin):
 - **Height 2.05 m (canon).** About 7.5-8 heads, head ~0.26-0.27 m (heavier skull than a human, not a giant head).
-- **Shoulders:** ~0.60-0.65 m, clearly wider than a human; a strong chest-to-waist taper for the manly heroic read (Dragon Ball Z / Solo Leveling body taper, INFERRED).
+- **Shoulders (INFERRED):** ~0.70-0.75 m, clearly wider than the human mannequin's ~0.61 m (2.72 H x 0.225 m), about 115-123%; plain height scaling alone would give ~0.69 m. A strong chest-to-waist taper for the manly heroic read (Dragon Ball Z / Solo Leveling body taper, INFERRED).
 - **Hands and forearms:** oversized, ~1.2x human. Feet broad.
 - **Posture:** upright and proud for refuge and diaspora orcs; Gorrum's fighters lean forward with a combat stance. Never the hunched Moria-orc read for ordinary NPCs.
 
@@ -157,7 +157,7 @@ Reference: Diablo IV art team — https://news.blizzard.com/en-us/article/236650
 - Use: grounded materials (blackened iron, hide, bone, heat-scarred leather) with strong, simple silhouettes. Diablo darkness for Gorrum's warband only.
 
 Shape notes:
-- **Warband (Gorrum):** dark forged iron lamellar, big but practical shoulder plates (Didier), heavy layered hide, tall banners, war paint or brands by unit. Helmets with tall crests for officers. Ominous, but clean shapes, not spike clutter.
+- **Warband (Gorrum):** dark forged iron lamellar, big but practical shoulder plates (Didier), heavy layered hide, tall banners, war paint. Recommended (INFERRED, PROPOSAL pending Tyler): **earned marks** (a scar-line, a clasp or a painted sign given for a deed) instead of brands by unit. Canon says orcs inherit "pressure, not inevitable cruelty" and run a refuge, so marks should tell a person's own story and can be kept, changed or put aside when an orc leaves the warband. Helmets with tall crests for officers. Ominous, but clean shapes, not spike clutter.
 - **Refuge (Mazka, Rusk, Nara):** brigandine-style work coats, aprons, water skins, ropes, roof tools, ledgers (Rusk). Weapons carried but stowed. Warmer cloth colours.
 - **Diaspora / woodland (Osk, Nemi family):** human-style woodland work clothes cut for orc bodies; one family heirloom piece from the old warband, chosen or rejected.
 - **Weapons:** heavy cleaver-swords, big axes, spears and glaives, recurve bows for hunting. Big, simple heads, thick grips sized for big hands.
@@ -182,7 +182,7 @@ Avoid: Uruk-hai white-hand symbol, Mordor's eye, Horde red-and-black banner and 
 ---
 
 ## 5. Things Tyler may not have thought about yet
-1. **One homestead, three heights.** All origins start at the woodland family homestead (`data/origins.csv`). An orc family (2.05 m) and a dwarf family (1.4 m) live there. Doors, beds, tables, chairs and camera framing in the homestead must work for 1.4 m to 2.05 m, or the house needs per-origin variants. Cheapest: one house with tall doors and per-origin furniture props.
+1. **One homestead, three heights.** All origins start at the woodland family homestead (`data/origins.csv`). An orc family (2.05 m) and a dwarf family (1.4 m) live there. An Asgardian family (2.1 m) too. With ch13's ±10% inside each people, doors, beds, tables, chairs and camera framing in the homestead must work from about 1.26 m (shortest dwarf) to 2.31 m (tallest Asgardian), or the house needs per-origin variants. Cheapest: one house with tall doors and per-origin furniture props (see the architecture file, section 2.1).
 2. **Equipment fit across five body sizes.** Canon allows wearing another people's cut with a "soft fit warning". Every armour piece then needs dwarf, human-ish and orc fits at least. This multiplies the armour budget by about 3. Decide early which pieces get bespoke fits.
 3. **Camera and capsule.** A 1.4 m dwarf and a 2.05 m orc in third person need different camera heights, or the dwarf sees only boots and the orc blocks the screen. Same for melee reach: weapon length must scale with arm length so hit boxes stay fair.
 4. **Tusks cost animation time.** ILM needed a special deformer. Big tusks mean extra mouth work for every talking orc NPC.
@@ -198,7 +198,7 @@ Avoid: Uruk-hai white-hand symbol, Mordor's eye, Horde red-and-black banner and 
 - **Q3 Female dwarf beards.** Options: (a) beards optional in character creation; (b) all dwarves bearded; (c) no beards on women, braids and side-locks instead. Needs Tyler; it changes Ketta, Dessa, Bera and Vela.
 - **Q4 Orc Anima marks.** Should the demon-release transformation show on the body (ember lines in combat), or stay invisible? Must stay clearly different from the demon mask motif.
 - **Q5 Horns and helmet crests.** Should dwarves have any horned helmets? Recommend no; keep horns for nobody or for one specific culture.
-- **Q6 Clan colours.** Brannoch's clan, House Storn and Gorrum's warband need accent colours and a sign each. Tyler to pick, or approve proposals.
+- **Q6 Clan colours.** Brannoch's clan and Gorrum's warband need accent colours and a sign each. (House Storn is Asgardian; its colour question moved to the dragonites-others file.) Tyler to pick, or approve proposals.
 - **Q7 Kingdom name.** Ch53 says the dwarven kingdom name is still open. Inscriptions and banners need it.
 - **Q8 Orc gate reference.** "LOTR reference" — which gate or fortress exactly (Black Gate, Minas Morgul, Isengard)? Tyler picks one image so we can quote it.
 

@@ -42,7 +42,7 @@ Canon look notes: ch33 says "Veyrite belongs to the setting's native geology" an
 
 **Homestead and town scene props** — ch32 and ch44: family homestead, garden gate (`OPEN_HOME_GATE`), "a fallen washing line", "an abandoned delivery cart", stamped load, recovered delivery crate. ch11: "Old Crown Ford uses warm timber, cloth and practical patched stone."
 
-**Item icons** — ch38: "Keep Layout A, void-glass materials, theme, icons, window structure". ch11: gear shares "a scale and shading language" with characters; tooltips show rarity, tier, source.
+**Item icons** — ch38: "Keep Layout A, void-glass materials, theme, icons, window structure". **Superseded:** Tyler dropped the void-glass look (DECISION-LOG 2026-10-27, line 39: new skin, same layout). ch11: gear shares "a scale and shading language" with characters; tooltips show rarity, tier, source.
 
 **Gap: the "Teral traveller's kit".** Canon has no item by this name. "Teral" is the band-1 tier name for building pieces and the assembly kit. The only traveller's pack in canon is the farewell pack in ch32. See open question 1.
 
@@ -73,7 +73,7 @@ OPINION, built from the quotes in sections 3 to 9:
 - https://en.wikipedia.org/wiki/Axe — the parts diagram and the photo row of axe types; compare felling axe and bearded axe head outlines.
 - https://en.wikipedia.org/wiki/M%C3%A4stermyr_chest — photos of the Viking-age tool set: proof that a working kit has a family look.
 - https://80.lv/articles/artist-explores-hand-painted-texturing-with-a-stylized-weapon-prop-made-in-3dcoat — how much the head can be enlarged against the haft.
-**Shape, material, colour:** head about 1.3 to 1.5 times real size (OPINION); a short beard so it reads as "woodsman" not "war axe"; Thaelun haft with visible segment rings; leather wrap at the grip; Veyrite head with a dark forge scale and a bright ground edge.
+**Shape, material, colour:** head about 1.3 to 1.5 times real size (OPINION; PROPOSAL, conflicts with DECISION-LOG 59/62 and OPEN-QUESTIONS 29; Tyler decides. DECISION-LOG says the model stays true to its data card and only icons widen, up to 1.4x); a short beard so it reads as "woodsman" not "war axe"; Thaelun haft with visible segment rings; leather wrap at the grip; Veyrite head with a dark forge scale and a bright ground edge.
 **Avoid:** double-bit war axes (that is a weapon, not a tool); copying WoW or Diablo axe heads; thin camping hatchets.
 
 ### PICK (Mining)
@@ -217,7 +217,7 @@ Link: https://80.lv/articles/lighting-in-3d-art-why-it-matters-how-to-improve-it
 **Profession gear as visible items.** Warcraft Wiki: "Draconium Blacksmith's Hammer is a profession tool created with Dragon Isles Blacksmithing", slot "Blacksmithing Tool", with accessories such as "Smithing Apron". This confirms that a tool-slot system with its own icons is an established MMO pattern. We take only the pattern, never the art.
 Link: https://warcraft.wiki.gg/wiki/Draconium_Blacksmith%27s_Hammer
 
-**Icon recipe (OPINION, for Tyler to approve):** render the actual 3D tool from a fixed three-quarter angle, one warm key light plus a cool rim, a bright thin outline, on the existing void-glass slot (ch38). Family silhouette fills about 80% of the square. Tier shows through head material and a small corner pip, rarity through the existing frame colour. 120 tool icons then come from one camera rig, not 120 paintings.
+**Icon recipe: superseded.** The old opinion here (bright thin outline on the void-glass slot) is replaced. The void-glass slot was dropped (DECISION-LOG line 39). The approved item-art recipe (DECISION-LOG line 62, the Neralith Longsword baseline) is: a Blender model true to its data card, rendered in Cycles on a transparent background, warm key light top-left and a cool rim; the icon may widen up to 1.4x; a per-size finish pass with a painted light-to-dark sweep, set-in material detail, cool rim, **dark outline** and glints; no grade colour baked in (the UI adds it). Tools use that recipe. Still useful from the old note: the family silhouette fills about 80% of the square, and 120 tool icons come from one camera rig, not 120 paintings (INFERRED).
 
 ---
 
@@ -234,7 +234,7 @@ Link: https://warcraft.wiki.gg/wiki/Draconium_Blacksmith%27s_Hammer
 1. **Volume.** Canon has 120 tool items and 240 building items. Ten unique models per family is not affordable. One mesh per family plus 10 material or trim swaps is (about 12 tool meshes, not 120).
 2. **Where tools live on the body.** ch60 only says a temporary hand version appears and the combat weapon's look returns. Twelve tools all hung on the belt would bury the silhouette. Suggest: only the knife shows on the belt; others appear in hand when used.
 3. **Grip sockets.** Each tool needs a hand socket and hold class. Use `docs/research/2026-10-19-weapon-skill-tool-handling-data.md` before modelling.
-4. **Scale against the body.** The heroic body is large; real-size tools will look like toys. Set head size against the mannequin, not real measurements.
+4. **Scale against the body.** The heroic body is large; real-size tools will look like toys. Set head size against the mannequin, not real measurements. PROPOSAL, conflicts with DECISION-LOG 59/62 and OPEN-QUESTIONS 29; Tyler decides.
 5. **Station footprints.** Canon requires a clear working footprint. Block out each station in grey at true scale first (the Avatar workflow quote above), then check camera and collision.
 6. **Existing assets.** ch59 notes a Studio Library with 16,732 catalogued rows. Check it for licensed tool and furniture meshes before building; log any use in `studio/ASSET-LICENCES.md`.
 7. **Sound.** TARGET says tools carry the space. Each family needs a hit sound matched to its material tier; see `docs/research/2026-10-27-alien-world-sound-design.md`.
@@ -243,14 +243,22 @@ Link: https://warcraft.wiki.gg/wiki/Draconium_Blacksmith%27s_Hammer
 ## 11. Open questions for Tyler
 
 1. **"Teral traveller's kit"** is not in canon. Do you mean the farewell pack from the homestead (ch32), the Teral Assembly Kit, or a new starter bundle? A new item needs a canon decision.
-2. **Tier looks.** Canon gives names (Veyrite to Aunoryth) but no colours or looks beyond Veyrite and Thaelun. Do you want one colour and finish per tier proposed for your approval?
+2. **Tier looks.** Canon gives names (Veyrite to Aunoryth) but no colours or looks beyond Veyrite and Thaelun. Neralith is now decided by Tyler (blue-grey with dark veins, no glow; DECISION-LOG lines 58-62). A bands 1-5 palette proposal is in `2026-10-28-weapons.md` section 1.3. Do you want tools to share it?
 3. **Tools on the body.** Show only the knife on the belt and others in hand when used, or show more?
 4. **Tending gauge and survey brush.** No real-world model for the gauge. Should it share the field lantern's "old instrument" look? Should the survey brush be a brush-and-trowel roll?
-5. **Icons.** Rendered 3D icons with rim light and bright outline on the void-glass slot, or painted icons?
+5. **Icons.** Already decided by Tyler (DECISION-LOG lines 39 and 62): rendered 3D icons with the approved Neralith Longsword finish recipe and a dark outline; no void-glass slot. No question left.
 6. **Flow workstation.** What should it look like? Canon names it with the "conductor" capability only.
 7. **Field lantern face.** No eyes (an instrument with a cracked pane and dial), or a slight face?
 
-## 12. Sources (all opened 2026-10-28)
+## 12. Provisional budgets (INFERRED, untested)
+
+Starting numbers only. They must pass a performance-check in our engine before they are real.
+- Tool LOD0: 0.8k-1.5k triangles.
+- Textures: one shared 2048 Teral trim sheet for wraps, rivets, lashing and wood trim.
+- Metal is a band shader preset (one per band), never a dye channel.
+- Dye masks go on cloth, leather and cord only.
+
+## 13. Sources (all opened 2026-10-28)
 
 Quoted:
 - Wikipedia, Axe — https://en.wikipedia.org/wiki/Axe

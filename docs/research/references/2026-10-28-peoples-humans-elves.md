@@ -128,7 +128,8 @@ Material and colour notes (INFERRED):
 - Family keepsakes (canon: letter, small tool, family token) are a natural place for the family crest or mark.
 
 What to avoid for humans:
-- Shiny plate knights and royal heraldry in early towns (canon: no restored kingdom; nobody has "automatic royal authority").
+- Shiny plate knights in early towns, and royal heraldry as official town decoration (canon: no restored kingdom; nobody has "automatic royal authority"). Old-kingdom heraldry belongs in ruins and with the crown movement only (next line).
+- Heraldry proposal (INFERRED, PROPOSAL pending Tyler): canon has a lost kingdom (Queen Aveline dies in the capital's fall, `sources/2026-10-16-History-Draft-Timeline-and-Review-Notes.md` line 43) and Corin Ashby's crown movement (`data/npcs.csv` NPC020). So old-kingdom heraldry belongs in ruins and old stonework, worn and broken. Corin's crown movement revives it on banners, armbands and new paint, so its spread is visible. Free towns use their own town marks instead. Recommend this.
 - Clean, ironed clothes. Every human garment should show work.
 - Cute anime faces, huge eyes, soft round chins on adult men.
 
@@ -166,7 +167,7 @@ What to avoid for humans:
 - Avoid (important): night elves are the closest existing match to "elves living in a World Tree". Our elves must not get violet skin, antlers, moon goddess imagery, crescent glaives or extreme ear length by default. Canon gives our elves their own story (an older city the tree grew through, archives, Anima channels). (INFERRED)
 
 Shape notes (INFERRED):
-- Height: taller than humans. Suggest elves about 1.07 to 1.1x human height on the shared skeleton (bone scale, not a new rig). Canon gives no number; see open questions.
+- Height: canon rig height is **1.9 m** against the human 1.8 m (`data/asset_requirements.csv` `scale_m`), so about 1.06x. ch13 line 7 allows ±10% inside the elf standard. ch13 line 9 gives each people its own compatible skeleton.
 - Head: longer face, high cheekbones, narrow strong jaw, straight nose, slightly wider-set eyes (Na'vi "widen the eyes" idea, mild). Ears pointed and swept back, length a Tyler choice.
 - Men: broad shoulders but narrower ribcage and waist than humans; long ropey muscle, not bulk. Beards rare or none (INFERRED; Tolkien elves are mostly beardless in the films; canon silent).
 - Age: eternal elves (Oren, Saelin, Maelin) look ageless but **heavy with time**: deeper eye sockets, still posture, grey or silver hair streaks, worn ornaments. Avoid wrinkles as the only age cue.
@@ -205,7 +206,7 @@ Culture split inside the elves (INFERRED, all from canon layers):
 
 Material and colour notes (INFERRED):
 - Fabrics: fine wool, silk-like weaves, felted leaf fibre. Metals: bronze, pale gold, some silver. Living wood and carved stone fittings.
-- Palette: deep canopy green, stone grey, cream, bronze, with soft cyan or violet Anima glow only on caretaker gear and city lights (TARGET.md "soft Anima light"; keep glow small so it does not bury combat cues, ch11).
+- Palette: deep canopy green, stone grey, cream, bronze, with soft **teal** Anima glow only on caretaker gear and city lights (TARGET.md "soft Anima light"; teal = Anima is Tyler's decision in `studio/DECISION-LOG.md`; keep glow small so it does not bury combat cues, ch11). One meaning per glow: no violet or cyan glow on elves, because it would read as something other than Anima.
 - Anima light on clothes: thin lines or small inlays, never full glowing suits.
 
 What to avoid for elves:
@@ -233,7 +234,7 @@ What to avoid for elves:
 - **25% manly heroic anime:** the anime part lives in hair shape, strong brows and jaw, clean face planes and heroic poses (Toriyama "jazz it up" through hair; Solo Leveling growth through action). Not in eye size or cuteness.
 - **Alien ancient woodland:** elves use the Na'vi method (human face core, alien proportion and pattern) so they belong to an alien world while staying relatable.
 - **Readable play wins:** both peoples must be told apart by outline at max camera distance (ch11). Anima glow stays small.
-- **One scale and shading language (ch11):** humans and elves share one skeleton, one toon/PBR shading setup and one detail density; difference comes from bone scale, head mesh and costume shape.
+- **One scale and shading language (ch11):** humans and elves share one bone-naming standard (each people has its own compatible skeleton, ch13 line 9), one PBR shading setup and one detail density; difference comes from bone scale, head mesh and costume shape.
 
 ---
 
@@ -242,12 +243,12 @@ What to avoid for elves:
 1. **Root bodies.** The human base feeds orcs and Fish-folk; the elf base feeds Dragonites (canon lineage). Lock the human and elf bases first and design them to stretch into those peoples later. This saves rework.
 2. **Women of each people.** The manly direction is set for men. Women need a matching "heroic, strong, not cute" rule (Orla the smith, Elda the leader, Talae the flightkeeper, Queen Saelin). Needs a Tyler call.
 3. **Ears vs helmets and hoods.** Long elf ears clip through helmets and hoods. Decide ear length before any helmet is modelled, and whether helmets have an ear-slot variant or hide ears.
-4. **Height on one skeleton.** Taller elves change animation reach, door heights, mount saddles and camera framing. Agree a number early.
+4. **Height.** Canon sets elves at 1.9 m and humans at 1.8 m. Taller elves still change animation reach, door heights, mount saddles and camera framing; test it in the greybox lineup.
 5. **NPC crowds.** Old Crown Ford and the root markets need many NPCs. A small kit (2 bodies x 3 builds x face/hair swaps x costume layers) is cheaper than unique NPCs. Plan it now.
 6. **Age reads.** Eternal elves vs young elves, and old humans like Old Tobin and Gale. Pick age cues per people.
 7. **Skin tones.** Canon is silent. Decide the human range and the elf range (natural only, or a faint alien tint for elves).
-8. **Human heraldry.** The name "Old Crown Ford" and Corin's crown movement suggest a lost-kingdom symbol. A faded crown mark on old stonework could tell that story without new canon text. Needs Tyler.
-9. **Character creator vs family.** Canon says the family must "fit the chosen origin". If the player is an elf, the Varn family and homestead become Thaelor's elven family in the same woodland homestead. Does the homestead's look change (elven fittings) or only the people?
+8. **Human heraldry.** The name "Old Crown Ford", Queen Aveline's fallen capital and Corin's crown movement suggest a lost-kingdom symbol. Recommended (PROPOSAL pending Tyler): old-kingdom heraldry in ruins, revived by the crown movement; free towns get town marks. See section 3.2.
+9. **Character creator vs family.** Canon says the family must "fit the chosen origin", and `data/origins.csv` starts all seven origins at the same woodland homestead. If the player is an elf, Thaelor's elven family lives there. Recommended (PROPOSAL pending Tyler): one shared house, with per-origin family props. See the architecture file, section 2.1.
 10. **Class gear per people.** Warrior gear on an elf should still look elven. Decide whether armour sets have a per-people trim pass or one look for all.
 
 ---
@@ -255,12 +256,12 @@ What to avoid for elves:
 ## 8. Open questions for Tyler
 
 1. Elf ear length: short (Jackson film style), medium, or long (WoW style)? Affects helmets.
-2. Elf height vs human: about 1.07x, 1.1x, or the same?
+2. ~~Elf height vs human~~ Answered by canon: elf rig 1.9 m, human 1.8 m (`data/asset_requirements.csv`). Still open: the female offset.
 3. Do elf men have beards ever (old elves only, never, sometimes)?
 4. Do elves get any non-human skin tint or skin pattern (Na'vi-style faint pattern), or natural tones only?
 5. Women of both peoples: confirm "heroic, strong, practical, not cute" as the rule?
-6. Human motif family for Old Crown Ford and the homestead: a local creature, a tree or leaf mark, or a faded old-crown mark?
-7. Should the homestead change its fittings when the player picks an elf origin, or stay one shared human-built home with an elven family?
+6. Human motif family for Old Crown Ford and the homestead: a local creature, or a tree or leaf mark? (The old-crown mark is recommended for ruins and the crown movement only, section 3.2.)
+7. Homestead per origin: recommended one shared woodland house built from the same Teral snap kit players use for their own homes, with per-origin family props (PROPOSAL pending Tyler; architecture file Q1b).
 8. Heavy-build sliders for humans (Kul Tiran-style option) in the character creator: yes or no?
 9. Elf court colours (stone grey and bronze) vs aerie colours (pennant brights): agree the split?
 10. Canon gap: no canon text on clothing, hair or ears for any people. These answers should go into a new dated decision record when Tyler picks.

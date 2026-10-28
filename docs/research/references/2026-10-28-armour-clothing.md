@@ -18,7 +18,7 @@ All from `docs/review/full-game-design/`.
 
 **No light / medium / heavy weight classes in canon.** Every Headguard, Coat and Legguards recipe uses the same mix: 3 plate, 2 cloth, 1 leather, made at the forge (`REC_EQ_xx_COAT` etc. in `data/recipes.csv`). Gloves, Boots and Mantle use 2 cloth, 2 leather, 1 fitting at the bench. Shields add plate and board. So canon has one armour line per slot per band. The "supported fit" per class is the only hook for a light/medium/heavy look. See open question Q1.
 
-**Ten material bands = ten upgrade tiers (ch01 lines 45-47, items.csv, `data/native_resource_names.csv`).** Tiers T1 to T10 need levels 1, 10, 20, 30, 40, 50, 60, 70, 85 and 100. Metal stock per band, with the old placeholder name canon replaced (shown in brackets only as a colour hint):
+**Ten material bands and ten upgrade tiers, which are separate (ch01 lines 45-47, items.csv, `data/native_resource_names.csv`).** Tiers T1 to T10 need levels 1, 10, 20, 30, 40, 50, 60, 70, 85 and 100. The bands use the same level steps, which makes them easy to confuse. Canon: "Upgrade tier is separately T1 to T10" and "An item also has an equip level and a material family" (ch01 line 45). Below, "T1 Veyrite" means band 1. Metal stock per band, with the old placeholder name canon replaced (shown in brackets only as a colour hint):
 - T1 Veyrite (River Copper / Copperwork)
 - T2 Neralith (Hill Tin / Bronzework)
 - T3 Kharzite (Red Iron / Ironwork)
@@ -185,10 +185,11 @@ These give us real construction to stylise. Bold shapes come from making the rea
 
 ## 5. Tier and rarity: how T1 to T10 and D to Legendary should read
 
-### 5.1 Material band (the main tier read)
-Proposal, INFERRED. Colours are hints from the replaced placeholder names. Canon says the metals are not Earth metals (Q4).
+### 5.1 Material band (the main look read)
+The material band chosen at craft time sets the look: material and trim change on a shared base mesh (canon: "material/appearance variants may share base mesh", data/asset_requirements.csv line 865). A new mesh comes only where canon names a new authored form; proposal: about one new mesh every 3 bands (PROVISIONAL, pending Tyler). Upgrade tier never changes the mesh (see 5.2).
+Proposal, INFERRED. Colours are hints from the replaced placeholder names. Canon says the metals are not Earth metals (Q4). Neralith is the exception: its look is a Tyler decision.
 - **T1 Veyrite, level 1.** Warm copper fittings, quilted Teral cloth, Ruvashi brush hide. Village and homestead work clothes made into armour. Few plates.
-- **T2 Neralith, level 10.** Bronze tone. First riveted panels (brigandine). Reed hide.
+- **T2 Neralith, level 10.** Darker polished blue-grey metal with a few bold dark stone veins, no glow (Tyler decision, DECISION-LOG 2026-10-28, lines 58-62). First riveted panels (brigandine). Reed hide.
 - **T3 Kharzite, level 20.** Dark red-brown iron. First full breastplates and knee cops. Ironback hide.
 - **T4 Tempered Osvyrite, level 30.** Blued steel. Articulated plates at the joints. Mist pelt trims.
 - **T5 Ilyrith, level 40.** Silver. Scale coats (Mire Scale). This is the end of the 1-40 build scope, so it is the top look the first players will see.
@@ -198,13 +199,17 @@ Proposal, INFERRED. Colours are hints from the replaced placeholder names. Canon
 - **T9 Evarite, level 85.** Pale nickel with storm-blue accents. Cloud feather trims.
 - **T10 Aunoryth, level 100.** Pale gold-white dawn alloy. Dawn carapace plates. The most heroic shapes.
 
-The read rule: each band adds roughly one more layer of metal and one more step of polish. T1 is mostly cloth. T10 is mostly sculpted plate. The silhouette grows: bigger shoulders, taller collar, longer coat.
+Bands 1-5 palette to be re-balanced around the approved Neralith so no two bands read alike and no band uses Anima teal (Osvyrite blue-black and Ilyrith blue-green collide). Anima teal is a Tyler decision (DECISION-LOG 2026-10-27, HUD round 1), not a canon chapter. PROPOSAL (pending Tyler): Veyrite warm orange-tan, Neralith blue-grey with veins (approved), Kharzite charcoal with red undertone, Osvyrite dark gunmetal with straw-gold temper edges, Ilyrith pale silver with warm-grey ripples.
+
+The read rule: each band adds roughly one more layer of metal and one more step of polish. T1 is mostly cloth. T10 is mostly sculpted plate. The silhouette grows (bigger shoulders, taller collar, longer coat) only at a band that gets a new mesh; the bands between change material and trim on the shared base mesh.
 
 ### 5.2 Upgrade within an item (canon: identity is kept)
-Canon keeps an item's identity and dye on upgrade. So a Veyrite Coat taken to T5 should still be a Veyrite Coat. Proposal: the canon enhancement slots are the visible upgrade marks. One socket appears at T2, two at T5 and three at T8, as set mounts on the chest, belt or pauldron. Canon already says attached parts must match their silhouettes.
+Canon: "An upgrade preserves identity, dye, sockets and affix choices" (ch01 line 47). So a Veyrite Coat taken to T5 is still a Veyrite Coat, and upgrade tier never changes the mesh. Proposal: the canon enhancement slots are the visible upgrade marks. One socket appears at T2, two at T5 and three at T8, as set mounts on the chest, belt or pauldron. Canon already says "Component names and silhouettes must match what is attached" (ch01 lines 49-51). PROPOSAL (pending Tyler): every armour mesh ships with named empties `enh_1`, `enh_2` and `enh_3` at those mounts.
 
 ### 5.3 Rarity (D to Legendary)
-Canon: rarity is affix budget, not power tier, and must not be shown "only by color". Proposal, cheapest and readable:
+**Superseded.** The ladder below bakes rarity trim, emissive and unique parts into the meshes. That contradicts DECISION-LOG 2026-10-28 lines 58 and 62: grade is per instance and no grade colour is baked in (the UI adds it). PROPOSAL (pending Tyler): rarity shows in the UI only (frame, grade pill, name colour), with an optional S/Legendary shader overlay later. Kept for history:
+
+Canon: rarity is affix budget, not power tier, and must not be shown "only by color". Old proposal:
 - **D and C:** the base mesh.
 - **B and A:** an added trim line, such as an edge band or stitched border, in a rarity accent, plus the UI frame and label.
 - **S:** that trim plus one emissive accent line.
@@ -235,7 +240,7 @@ Proposed region map. INFERRED, untested in our engine:
 Build rules (from the playbook plus the sources):
 - One Skeleton3D, every piece is a MeshInstance3D with the same skeleton path.
 - Hide covered body regions instead of letting the body push through the armour.
-- Every piece is modelled on the shared mannequin (`docs/research/2026-10-28-base-body-mannequin-sources.md`).
+- Every piece is modelled on the shared mannequin (`docs/research/2026-10-28-base-body-mannequin-sources.md`). That is the Human male body; other body families follow the Q7 fit plan (canon ch13 line 9 rules out one universal skeleton).
 - Seams sit at the same edge loops on every piece: neck, shoulder, elbow, wrist, waist, knee, ankle.
 - Draw calls: body, head, hair, 6 armour pieces and 2 weapons add up to about 11 draw calls per player, before materials. INFERRED: fine for the player, too many for crowds. Merge NPC outfits into one mesh at load. Unreal merges for this reason, as the quote above shows. In Godot this is untested; it needs a performance-check.
 - Long coats and coat tails cross the legs region and will clip in run cycles. Research gap: test either bones in the coat tails or splitting the coat into panels before any long coat is approved.
@@ -299,12 +304,17 @@ Each needs a yes or a pick. They also go to `OPEN-QUESTIONS.md` when this is mer
   - A: the Mantle carries the pauldrons and cape, with recipes left as they are. This is the recommendation, and the fittings become the metal.
   - B: pauldrons belong to the Coat and the Mantle is only a cape.
 - **Q3. Helmets and anime faces.** Should players get a "hide headguard" toggle, and should headguards default to open-face?
-- **Q4. Metal colours.** Is it OK to use the old placeholder names (copper, bronze, red iron, blue iron, silver, quartz, brass, embersteel, storm nickel, dawn) as colour hints for the ten bands? Canon says they are not Earth metals.
+- **Q4. Metal colours.** Is it OK to use the old placeholder names (copper, bronze, red iron, blue iron, silver, quartz, brass, embersteel, storm nickel, dawn) as colour hints for the ten bands? Canon says they are not Earth metals. Neralith is already decided (blue-grey with dark veins, not bronze); see the bands 1-5 proposal in 5.1.
 - **Q5. Tabards.** Canon mentions "an earned tabard" but there is no tabard slot in the ch13 slot list. Is it a Coat component, a new cosmetic slot, or an emblem on the Mantle?
 - **Q6. Dragonite wings vs Coat and Mantle.** Every coat, cape and mantle needs wing cut-outs or a Dragonite-only cut. Which one?
-- **Q7. Per-people fitting cost.** 6 slots x 10 bands = 60 items, plus the Sentinel set = 66. Times 3 fits = 198. Times 7 peoples x 2 bodies, that could be up to 2,772 fitted meshes. Proposal: one shared humanoid skeleton with fit shape keys, plus hand-made exceptions only for Dwarf, Orc and Dragonite. Is a reduced set OK, or does each people get full custom cuts?
+- **Q7. Per-people fitting cost.** 6 slots x 10 bands = 60 items, plus the Sentinel set = 66. Times 3 fits = 198. Times 7 peoples x 2 bodies, that could be up to 2,772 fitted meshes. Canon ch13 line 9: "Each people uses a race-specific compatible equipment skeleton and fit variants; do not force one universal skeleton onto every anatomy." It also allows "a soft fit warning and adapted visual". PROPOSAL (pending Tyler; INFERRED, untested):
+  - Same 65 core bone names on every people, with a rest pose per body family.
+  - 4 body families: human-base (Human, Elf, Asgardian, Fish-folk), Dwarf, Orc, Dragonite.
+  - Full fits are authored on the Human male and female bodies, then wrapped by script to the other families. That wrap is canon's "adapted visual".
+  - Hand-cut work only for Dwarf and for the Dragonite wing cut-outs.
+  - Rig heights (`data/asset_requirements.csv` scale_m): Human 1.8 m, Fish-folk 1.8, Elf 1.9, Dragonite 2.0, Orc 2.05, Asgardian 2.1, Dwarf 1.4. The ±10% of ch13 line 7 applies within each people's own standard.
 - **Q8. Fish-folk underwater.** Do capes and long coats hide or change shape while swimming?
-- **Q9. Rarity visuals.** Is the trim / accent / unique-part ladder in 5.3 OK, or should rarity be UI-only?
+- **Q9. Rarity visuals.** The trim / accent / unique-part ladder in 5.3 is superseded (DECISION-LOG 58/62). Is UI-only rarity OK, with an optional S/Legendary shader overlay later?
 - **Q10. The upgrade look.** Is it OK that sockets (T2, T5, T8) are the only visible upgrade change, as canon "preserves identity"?
 - **Q11. Which anime coats exactly?** Tyler, please name or send two or three frames you love (Solo Leveling coat, JJK uniform, DBZ gi, Naruto flak vest). I could not open official design sources for them.
 
@@ -318,7 +328,18 @@ Each needs a yes or a pick. They also go to `OPEN-QUESTIONS.md` when this is mer
 
 ---
 
-## 12. Sources
+## 12. Provisional budgets (INFERRED, untested)
+
+Starting numbers only. They must pass a performance-check in our engine before they are real.
+- Armour LOD0: 1.5k-3.5k triangles per slot.
+- Textures: one shared 2048 Teral trim sheet for rivets, stitching, buckles and edges.
+- Metal is a band shader preset (one per band), never a dye channel.
+- Dye masks go on cloth, leather and cord only.
+- Enhancement empties `enh_1` to `enh_3` on every piece (5.2).
+
+---
+
+## 13. Sources
 
 Opened and quoted:
 1. Wikipedia, Plate armour: https://en.wikipedia.org/wiki/Plate_armour

@@ -19,7 +19,7 @@ The canon names this pass must serve. Files are under `docs/review/full-game-des
 
 | Canon place | People | Canon files |
 |---|---|---|
-| Family homestead (SITE_OPEN_HOME, R01) | Human | ch32, ch44, ch59, `data/opening_build_sites.csv` |
+| Family homestead (SITE_OPEN_HOME, R01) | All seven origins (family fits the origin) | ch32, ch44, ch59, `data/opening_build_sites.csv`, `data/origins.csv` |
 | Old Crown Ford (P01) | Human (mixed visitors) | ch28, ch46, ch11 |
 | Lantern Depot (R02, Lantern Uplands) | Human / mixed | ch28, ch46, ch08 (MQ02, MQ06) |
 | Confluence (R03) | All peoples | ch28, ch46, ch11 |
@@ -48,7 +48,9 @@ Canon rules that apply to every settlement (ch46, ch28):
 
 ### 2.1 Family homestead (start of the game)
 
-**Should read as:** a lived-in woodland family home. Warm, safe, a little worn. The player wants to leave it, but loves it. Canon: "The house has household repairs, used furniture, drying plants and familiar possessions. It should feel occupied, without implying a mandatory farming or maintenance simulation." (ch32)
+**Should read as:** a lived-in woodland family farm. Warm, safe, a little worn. The player wants to leave it, but loves it. Canon: "The house has household repairs, used furniture, drying plants and familiar possessions. It should feel occupied, without implying a mandatory farming or maintenance simulation." (ch32) ch32 rules out a farming **simulation**, not a farm. Tyler's provisional pick: fields and animals are living set dressing (`OPEN-QUESTIONS.md` item 42; Velluun, Ruvashi and Tharuun in `studio/DECISION-LOG.md`).
+
+**One house for every origin (recommended; PROPOSAL pending Tyler):** `data/origins.csv` starts all seven origins at the same woodland homestead, and ch32 says "Family presentation must fit the chosen origin." So build one shared woodland house from the same Teral building pieces (`data/items.csv` `BUILD_01_*`) that players snap together for their own homes anywhere on the map (`studio/DECISION-LOG.md`, 2026-10-28, topic B). The origin shows through family props: an heirloom shelf, the keepsake (letter, small tool, family token), clothes on the pegs, a few people-specific fittings. Doors and furniture must fit 1.26 m to 2.31 m bodies (canon rig heights ±10%).
 
 **References:**
 - Cruck frame (real vernacular timber). Wikipedia, [Cruck](https://en.wikipedia.org/wiki/Cruck). Quote: a cruck is "a curved timber, one of a pair, which supports the roof of a building." The members are "long, generally naturally curved, timber members that lean inwards and form the ridge of the roof." Look at: the photos of A-shaped cruck ends on old English cottages and barns.
@@ -62,7 +64,7 @@ Canon rules that apply to every settlement (ch46, ch28):
 - Colour: warm wood, moss on the roof, cloth at windows. Woodland light falls through canopy (forest v02 target).
 - Gate and family bench are required props (`opening_build_sites.csv`).
 
-**Avoid:** round hobbit doors, turf-buried homes (too close to a famous design). A cute storybook cottage with candy colours. A full farm with fields and animals (canon says no farming simulation; see open question Q1).
+**Avoid:** round hobbit doors, turf-buried homes (too close to a famous design). A cute storybook cottage with candy colours. A mandatory farming or maintenance system (ch32); fields and animals stay living scenery unless a quest uses them (see Q1).
 
 ### 2.2 Old Crown Ford (first town)
 
@@ -179,7 +181,7 @@ Canon rules that apply to every settlement (ch46, ch28):
 
 ### 2.10 Dragonite ridge homes and valley refuges (approved direction)
 
-**Should read as:** canon ch51: "monumental dark native stone, sculptural towers and large openings joined to the rock". ch11: "Western settlements use weathered pale stone and protected open views." Note the colour tension: see Q4.
+**Should read as:** canon ch51: "monumental dark native stone, sculptural towers and large openings joined to the rock". **Settled:** dark native stone for Dragonite homes. ch51 is the newest Tyler-approved reference; the ch11 line 39 "weathered pale stone" wording is cleanup (see Q4).
 
 **References (adds to ch51):**
 - Cliff Palace, Mesa Verde (real homes in a cliff alcove). Wikipedia, [Cliff Palace](https://en.wikipedia.org/wiki/Cliff_Palace). Quote: the granaries are "in the upper level of the alcove", and one tower "almost reaches the ceiling of the cave." Built mainly from "sandstone, mortar, and wooden beams." Look at: the alcove photos. Use for upper ridge households tucked under rock overhangs.
@@ -249,7 +251,7 @@ Canon rules that apply to every settlement (ch46, ch28):
 **Proposed kit plan (INFERRED, untested, needs Tyler's yes):**
 1. One grid for every culture. Big snap size (Bethesda). Exact metres to be set from the player capsule and the gate/door metrics in ch52, not guessed here.
 2. Seven culture kits, matching the seven peoples: human timber-and-stone, elven stone-and-living-wood, dwarven geometric stone, Fish-folk stilt and enclosure, Dragonite carved ridge stone, orc basalt and cloth, Asgardian pale terrace stone. Plus a shared "ruin" damage pass and Mother's void-glass (her own assets).
-3. Build the human kit first. It covers the homestead, Old Crown Ford, Lantern Depot, much of Confluence, the work camp and human ruins. That matches the levels 1-40 build order (AGENTS rule 7).
+3. Build the human kit first, on the Teral building pieces players also use. It covers the homestead (all origins), Old Crown Ford, Lantern Depot, much of Confluence, the work camp and human ruins. That matches the levels 1-40 build order (AGENTS rule 7).
 4. Basic pieces first, no variants (Level Design Book). Then texture and trim variants, which are cheap.
 5. Each kit has 3 to 5 "hero" landmark pieces built by hand (inn, gate, lift terminal). Kits fill the streets; heroes make places memorable.
 6. Interiors may be separate scenes joined at the door, as the Edoras film set did (2.2).
@@ -268,13 +270,15 @@ Canon rules that apply to every settlement (ch46, ch28):
 
 ## 5. Open questions for Tyler
 
-Q1. **Homestead "farm".** Your request says "homestead farm". Canon ch32 says the house is occupied "without implying a mandatory farming or maintenance simulation". Options: (a) woodland home with a small kitchen garden only (cheapest, matches canon); (b) add visible fields and animals as set dressing only, no farming system (more art cost). Recommend (a). Add to `OPEN-QUESTIONS.md` if you want (b).
+Q1. **Homestead farm. DECIDED (provisional, Tyler).** The homestead is a farm: fields and animals are living set dressing, not interactable unless a quest uses them (`OPEN-QUESTIONS.md` item 42). ch32 only rules out a mandatory farming simulation. Player farming waits for player plots and building (canon BU02). Nothing to answer here.
+
+Q1b. **One homestead for all seven origins.** Recommend one shared woodland house built from the same Teral building pieces players use for their own homes, with per-origin family props (heirloom shelf, keepsake). See 2.1. PROPOSAL pending Tyler.
 
 Q2. **Chunky scale.** Do you want structural members drawn about 1.3 to 1.5 times real size for a heroic, bold look? It must be checked against door and camera space first.
 
 Q3. **Kit order.** Build the human kit first (it covers levels 1-40)? Recommend yes.
 
-Q4. **Dragonite stone colour.** ch51 says "monumental dark native stone". ch11 says western settlements use "weathered pale stone". This is a contradiction inside canon. Options: (a) dark stone for Dragonite homes, pale for other western sites; (b) pale weathered stone everywhere in the west; (c) dark structure with pale weathered faces. Recommend (a), as ch51 is newer and Dragonite-specific. Needs your call and an `OPEN-QUESTIONS.md` row.
+Q4. **Dragonite stone colour. SETTLED by ch51.** Dark native stone for Dragonite homes. ch51 is the newest Tyler-approved reference, so it wins; the ch11 line 39 "weathered pale stone" wording is cleanup, not an open contradiction.
 
 Q5. **Ashkarath's foreign stone.** Canon gives only "impossible tall foreign forms" and "shattered towers". What should his dead world's architecture feel like? I have no references yet. Needs a separate research pass.
 
