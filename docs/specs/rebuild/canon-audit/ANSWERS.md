@@ -26,4 +26,31 @@ Question numbers refer to `00-SUMMARY.md` section 4. Each answer is dated and is
   - **Story catch-up:** once any of the player's characters has finished a chapter, alts and boosted characters may skip it with a recap. A first playthrough is never skippable.
   - **Boost runs give the low player normal XP.** A dungeon's XP naturally stops once the player outlevels its band, so boosting goes band by band.
   - Still open: open-world scaling vs full power for the helper, the helper's rewards in a boost run, dungeon lockouts, and gear that binds.
-- Q17-22, Q24-25 **not answered yet** (online model, private homesteads, per-player world state, PvP, social buttons, controller).
+- Q17 Online route: **staged to the MMO**. Code is server-ready from day one (game state kept apart from presentation, receipt IDs kept); solo play first, then friend co-op, then canon's 100-player worlds.
+- Q18 Party 5, raid 20, 100 per world, 0.65 health scaling: **keep provisional**, tune once co-op is playable.
+- Q19 Tyler: players **build their own homes anywhere on the map**, not only at the starting homestead. This is canon already (ch13 housing claims: 24 x 24 m personal plot, 48 x 48 m hall, wilderness, island and Tree-branch claims). The family homestead is the story home. Default (PROVISIONAL, Claude): each player's family homestead is their own; visiting friends see the host's.
+- Q20 Story changes to the world (for example the reopened road): **per player**.
+- Q21 PvP at launch: **agreed duels only**; conflict zones and caravan raids come later.
+- Q22 PvP loot: **bag items only**; worn gear and quest or story items are always safe.
+- Q24 Guild, Friends and Group-finder buttons: **hidden** until co-op exists.
+- Q25 Controller: **after the first area plays well on keyboard and mouse**; the UI keeps focus states from day one.
+- Topic B is complete. Still open from Q23: open-world scaling for the helper, the helper's rewards in a boost run, dungeon lockouts, gear that binds.
+
+## HUD round 3 (2026-10-28)
+- Woodcutting XP: **15 per timber** (45 per tree). Stopping a chop **loses progress** (ch60). Hints key **F1**. Keepsake: **family token**.
+- Look: "boring, doesn't pop". Near-black panels with a warm edge, classic full-strength grade colours, no grade ladder on tooltips. Next: WoW-style vs Diablo-style tooltip.
+
+## C. World and geography (2026-10-28, partly answered)
+- Q26 The World Tree is **always faintly visible far away**; the level-40 reveal is the first close view.
+- Q27 The floating islands are **visible from level 1** as a mystery.
+- Q28 The first camp moves **1-1.5 km from the farm**, a real day's walk from home. The 150 x 150 m starting area stays as decided.
+- Q29 The road from the start to Lantern Depot **avoids Confluence completely** until level 40.
+- Q30 **Both**: 2-4 small hamlets or work camps on the 1-40 route, and a safe camp with a waypoint near the watchtower from about level 18.
+- Q31 Mother's lair **stays under Lantern Depot** as a deliberate hint, with sealed doors seen early.
+- Q32 The Foreign Quarter is **near the D07 entrance** (canon: D07 is its southern approach, GEO_FOREIGN_APPROACH).
+- Q33 Asgardians and orcs today: a **tense guarded border**.
+- Q34 Stillwater: **both** cut the city into the lakebed and rock **and** deepen the lake (Tyler's own answer, beyond the two offered options).
+- Q35 Big cities: **a small, detailed core with simpler outer districts**.
+- Q36 Neravel opens only after Asgard (74+) and **keeps its name**.
+- Q37 The prison volcano is on **the east edge of the Fire Country**.
+- Q38-41 not answered yet.
