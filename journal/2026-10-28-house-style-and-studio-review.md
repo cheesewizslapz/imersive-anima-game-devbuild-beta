@@ -42,7 +42,7 @@ Agent: Claude Code (Opus 5.5). Branch: claude/mannequin-weights-review.
 ## Honest notes
 - **My mistake:** I briefed some reviewers that "the homestead is the only home the player builds". The record says it is the story home and players can also build anywhere (DECISION-LOG line 51). The consistency reviewer caught it. No file kept that wording, and a correction is logged.
 - **Count:** I told Tyler 16 reviewers. There were 17 (3 cross-checks + 14 leads).
-- **Status:** the house style is still a proposal. The review's defaults are PROVISIONAL until Tyler confirms them.
+- **Status:** Tyler confirmed the review decisions. The house style stays a proposal until he approves the in-engine style frame. Lighting and the face-shading order are still Claude's provisional defaults.
 - **Untested:** nothing was built or run. Every number is INFERRED or provisional.
 - **Performance:** the base is about 2x over its GPU budget (26.5 ms against 12 ms), and that comes first.
 - **Agent count:** well past the 25 Tyler first set, after he asked for "more agents and more experts". 17 reviewers, 8 workflow agents for fixes and sections, 3 final checkers, 1 fixer.
