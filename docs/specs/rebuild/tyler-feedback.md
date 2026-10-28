@@ -1,6 +1,7 @@
 # Tyler's feedback for the rebuild (living list; newest first)
 
 ## 2026-10-27
+0. **Follow canon above all** ("the biggest thing is to follow canon"). Every place, NPC, quest, item, creature and name comes from `docs/review/full-game-design/`. When canon has a gap, ask Tyler.
 1. **Players need a guide, like other games have.** Playing the build, Tyler "couldn't figure out anything; it was so messy and unorganized." The rebuild needs real onboarding and guidance:
    - a clear first-hour flow;
    - one consistent way to show where to go and what to do;
