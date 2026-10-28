@@ -16,3 +16,6 @@ userdata/
 .claude/
 game/_backups/
 game/_to_delete/
+
+# test runner output (tests/run_suite.py), never commit
+game/tests/results/
