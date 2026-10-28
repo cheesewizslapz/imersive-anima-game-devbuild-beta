@@ -7,7 +7,7 @@ The previous start page is kept as `START-HERE-2026-10-27.md`. Read this page fi
 2. **Build with Tyler.** One small step, show it, he approves. Before every build, ask a deep line of tap questions (AskUserQuestion, up to 4 per round, several rounds).
 3. **One baseline per asset type** before making more of it. No bulk build-outs.
 4. **The build council** (`.claude/workflows/council-review.js`, PLAYBOOK section 18) reviews every build step before Tyler sees it: at most 2 fix rounds, then show him honestly with the open problems.
-5. **Research reads the real pages** and quotes them. Free tools first.
+5. **Research reads the real pages** and quotes them. Free tools first. **No guessing (Tyler, 2026-10-28).** Anything you do not already know how to make or decide, you research first: find how other people and studios do it, collect real references (pages you opened and quote, images, existing assets on the PC), and show the references with the plan before building. Never improvise anatomy, art, systems or numbers by trial and error. If a first attempt fails, stop and research; do not keep tuning blind.
 6. Ask before running Godot. Godot runs only through `python -I tests/run_suite.py`, or with Tyler's OK through his launcher.
 7. Records every task: `journal/`, one line in `STATUS.md`, decisions in `studio/DECISION-LOG.md`.
 Tyler had surgery on 2026-10-27 (wisdom teeth). Keep his side to quick taps.
@@ -34,7 +34,8 @@ Tyler had surgery on 2026-10-27 (wisdom teeth). Keep his side to quick taps.
 ## First things to do next session
 1. **Done 2026-10-28:** the item-art baseline (Neralith Longsword icon, `item-art/neralith-longsword/`) is approved. Its recipe is in DECISION-LOG. Not yet imported into Godot.
 2. Continue the canon-audit questions at topic C Q38. Write each answer into `canon-audit/ANSWERS.md` and DECISION-LOG.
-3. Then, with Tyler: make the fresh pilot copy (the new master), port the save-isolating test harness, and start the grey mannequin baseline (deep question round first, then the council).
+3. **Done 2026-10-28:** the new master `C:\LocalStudio\GameEngine\immersive-anima-v5` (lean pilot copy, synced to `game-v5/`), the ported test runner (`python -I tests/run_suite.py --tier core`: import, compile, boot, mannequin), and the grey mannequin built from the researched base body (Quaternius Superhero_Male, CC0, 1.80 m, 65 bones, 86 UAL clips; `source/build_mannequin_base.py`). Check its council verdict and Tyler's approval in DECISION-LOG.
+   Next: the two-handed chop clip (check whether UAL TreeChopping is two-handed; research first), the BoneMap (reuse `assets/character/ual_bone_map.tres`). The orange warrior needs a lot of work; ask Tyler for his better references before touching it (do not use Claude's renders).
 4. A HUD pass in the near-black style for the other widgets (player frame, gather card, bars), using round 4's tooltip as the reference.
 
 ## Housekeeping
