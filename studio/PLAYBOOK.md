@@ -125,3 +125,10 @@ Sources: `docs/research/2026-10-27-blender-every-area-for-games.md`, `docs/resea
 - **Animation:** real clips (hand-keyed or from mocap reference) blocked in key poses for Tyler's OK, then smoothed. Code only places the player and nudges the hand near contact.
 - **Every asset passes a height and scale check** against the 1.8 m reference and its canon description before placement (see `docs/specs/rebuild/tyler-feedback.md`).
 - **Sources:** the studio catalogue first (it already holds 2,878 Poly Haven CC0 items), adapted to our world (canon ch59 order); every outside asset logged in `studio/ASSET-LICENCES.md`.
+
+## 18. The build council (Tyler, 2026-10-27)
+Every build step (model, scene, UI, sound, animation, area) goes through the build council before Tyler sees it: the saved workflow `.claude/workflows/council-review.js` (args: what, files, images, notes).
+- Five seats review independently: canon keeper, Tyler's eye, art director, player and readability, tech and performance.
+- A step reaches Tyler only if most seats pass it and no seat finds a blocker. Otherwise fix, then run the council again (at most 2 rounds, then show Tyler honestly with the open problems).
+- The council's ranked fixes and questions go into the journal. Its questions for Tyler go to him as tap-to-answer choices.
+- The council never replaces Tyler's approval. It makes sure what he sees is worth his time.
