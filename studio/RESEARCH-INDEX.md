@@ -33,6 +33,7 @@ Not sure which file fits your job? See `studio/TASK-MAP.md`.
 ## Assets, Blender and Godot pipeline
 | Topic | Where | Date | Status |
 |---|---|---|---|
+| **Pro Blender to Godot workflow: golden asset first, template .blend, no hand fixes on import, foliage normals, trim sheets, lookdev room** | `docs/research/2026-10-27-blender-godot-pro-workflow.md` | 2026-10-27 | Researched, untested; read before any asset or step 3 work |
 | MMORPG Asset & Animation Playbook (golden asset, naming, origins, BoneMap, batch export) | `docs/research/2026-10-19-MMORPG-Asset-Animation-Playbook.md` (summary in `studio/PLAYBOOK.md` section 16) | 2026-10-19 | Supplied by Tyler, untested here, written for Godot 4.6 |
 | Blender and Godot deep tricks, round 2 | `docs/research/2026-10-11-blender-godot-deep-tricks-round2.md` | 2026-10-11 | Partly overtaken, search inside, do not read whole |
 | Blender and Godot procedural tools | `docs/research/2026-10-11-blender-godot-procedural-tools.md` | 2026-10-11 | Partly overtaken |
