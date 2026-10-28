@@ -16,6 +16,7 @@ Not sure which file fits your job? See `studio/TASK-MAP.md`.
 |---|---|---|---|
 | **How to build this game solo with AI agents (build order, feel, world layout, consistency, engagement, AI workflow, scope) + 8-step plan** | `docs/research/2026-10-27-solo-mmorpg-build-method.md` (notes in `docs/research/2026-10-27-solo-mmorpg-notes/`) | 2026-10-27 | Researched, sourced, untested; plan steps need Tyler sign-off |
 | Gathering animations (one swing, stance markers, server-owned results, IK ladder, material feedback, scale and lock-ins) | `docs/research/2026-10-19-mmorpg-gathering-animation-methods.md` | 2026-10-19 | Researched, untested. Many numbers are estimates and are labelled |
+| **Rigging, weight painting and good chop/mine swings (Blender 5.2 to Godot 4.7):** Rigify + Rigodotify, BoneMap, beginner weight steps (Limit Total 4, Normalize, ROM test), pose-to-pose chop and mine keys, CMU free chop/dig mocap, AI mocap free-tier limits, light IK only, free learning path | `docs/research/2026-10-27-animation-rigging-gathering.md` | 2026-10-27 | Researched, untested. Read before any rig, weight or gather-clip work |
 | Earlier gathering brief Tyler pasted (one swing, data tables, small IK) | `docs/specs/2026-10-19-gathering-animation-research.md` | 2026-10-19 | Reference, not canon |
 | Natural motion: weight, wind-up, cancel windows, hit feel, foot sliding, spring bones | `docs/research/2026-10-15-natural-motion-research-pack.md` | 2026-10-15 | Researched, partly weak sources (graded inside) |
 | Weapons and grips: problem statement, "done" definition | `docs/research/2026-10-15-weapons-and-grips-queued.md` | 2026-10-15 | Queued plan |
@@ -33,6 +34,9 @@ Not sure which file fits your job? See `studio/TASK-MAP.md`.
 ## Assets, Blender and Godot pipeline
 | Topic | Where | Date | Status |
 |---|---|---|---|
+| **World depth: real terrain and paths, how games add depth, alien ecology and farms, Terrain3D technique (20-rule checklist)** | `docs/research/2026-10-27-world-depth-terrain-alien-ecology.md` | 2026-10-27 | Researched (45 opened sources), untested; alien "world facts" need Tyler |
+| **Every Blender area for game assets (baking, texel density, vertex colours, Godot name suffixes, Asset Browser, free add-ons, donut tutorial, learning path)** | `docs/research/2026-10-27-blender-every-area-for-games.md` | 2026-10-27 | Researched, untested |
+| **Gathering interaction and object info (OSRS, WoW, FFXIV etc.; options A/B/C; juice research)** | `docs/research/2026-10-27-gathering-interaction-and-object-info.md` | 2026-10-27 | Researched, untested; Tyler picked option A (DECISION-LOG 2026-10-27) |
 | **Pro Blender to Godot workflow: golden asset first, template .blend, no hand fixes on import, foliage normals, trim sheets, lookdev room** | `docs/research/2026-10-27-blender-godot-pro-workflow.md` | 2026-10-27 | Researched, untested; read before any asset or step 3 work |
 | MMORPG Asset & Animation Playbook (golden asset, naming, origins, BoneMap, batch export) | `docs/research/2026-10-19-MMORPG-Asset-Animation-Playbook.md` (summary in `studio/PLAYBOOK.md` section 16) | 2026-10-19 | Supplied by Tyler, untested here, written for Godot 4.6 |
 | Blender and Godot deep tricks, round 2 | `docs/research/2026-10-11-blender-godot-deep-tricks-round2.md` | 2026-10-11 | Partly overtaken, search inside, do not read whole |
@@ -45,6 +49,7 @@ Not sure which file fits your job? See `studio/TASK-MAP.md`.
 | Topic | Where | Date | Status |
 |---|---|---|---|
 | Alien-jungle soundscape (legal sourcing, layers, Godot setup) | `docs/research/2026-10-19-alien-jungle-soundscape.md` | 2026-10-19 | Researched, untested |
+| Alien-world sound design (pro techniques, free tools, Godot setup, golden homestead/forest sound set plan) | `docs/research/2026-10-27-alien-world-sound-design.md` | 2026-10-27 | Researched, untested |
 | Pilot jungle ambience spec | `docs/specs/2026-10-19-pilot-jungle-ambience.md` | 2026-10-19 | Spec |
 | Kenney CC0 impact sounds on disk (mining, wood) | `C:\LocalStudio\Assets\THIRDPARTY\kenney\impact-sounds\Audio\` (log use in `studio/ASSET-LICENCES.md`) | 2026-10-19 | Licence CC0 per vendor, check the pack file |
 
