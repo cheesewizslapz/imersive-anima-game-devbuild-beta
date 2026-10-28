@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvfx22gh8dk46"
-path="res://.godot/imported/coast_mangle_tree_leaf_mangle_cluster.png-b7286f0ad088db22806d1a0f6c5c15eb.ctex"
+path.s3tc="res://.godot/imported/coast_mangle_tree_leaf_mangle_cluster.png-b7286f0ad088db22806d1a0f6c5c15eb.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "63ad0d119731240db2c0c98dbb7e9166"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/biomes/coast/coast_mangle_tree_leaf_mangle_cluster.png"
-dest_files=["res://.godot/imported/coast_mangle_tree_leaf_mangle_cluster.png-b7286f0ad088db22806d1a0f6c5c15eb.ctex"]
+dest_files=["res://.godot/imported/coast_mangle_tree_leaf_mangle_cluster.png-b7286f0ad088db22806d1a0f6c5c15eb.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

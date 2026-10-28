@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chsryx7w68gb6"
-path="res://.godot/imported/savanna_kopje_rocks_leaf_amberstalk.png-831b0db7e55b27c10cb83fe95633b306.ctex"
+path.s3tc="res://.godot/imported/savanna_kopje_rocks_leaf_amberstalk.png-831b0db7e55b27c10cb83fe95633b306.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3cbc98957e4f070f6889d614dab870d9"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/biomes/savanna/savanna_kopje_rocks_leaf_amberstalk.png"
-dest_files=["res://.godot/imported/savanna_kopje_rocks_leaf_amberstalk.png-831b0db7e55b27c10cb83fe95633b306.ctex"]
+dest_files=["res://.godot/imported/savanna_kopje_rocks_leaf_amberstalk.png-831b0db7e55b27c10cb83fe95633b306.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

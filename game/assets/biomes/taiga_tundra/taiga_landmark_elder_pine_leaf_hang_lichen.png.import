@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b210eqi3jskpy"
-path="res://.godot/imported/taiga_landmark_elder_pine_leaf_hang_lichen.png-76728de462aabc52e60c3da5667b9353.ctex"
+path.s3tc="res://.godot/imported/taiga_landmark_elder_pine_leaf_hang_lichen.png-76728de462aabc52e60c3da5667b9353.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7ad5b4858ca0762fbf11d009d3849fd0"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/biomes/taiga_tundra/taiga_landmark_elder_pine_leaf_hang_lichen.png"
-dest_files=["res://.godot/imported/taiga_landmark_elder_pine_leaf_hang_lichen.png-76728de462aabc52e60c3da5667b9353.ctex"]
+dest_files=["res://.godot/imported/taiga_landmark_elder_pine_leaf_hang_lichen.png-76728de462aabc52e60c3da5667b9353.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

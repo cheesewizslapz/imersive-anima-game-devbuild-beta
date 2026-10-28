@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://70jaa1ja2ar5"
-path="res://.godot/imported/hub_mound_leaf_strand.png-ed5d17b9d1627a1fb64af9422a29508f.ctex"
+path.s3tc="res://.godot/imported/hub_mound_leaf_strand.png-ed5d17b9d1627a1fb64af9422a29508f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "269f273fc6510633bffcc1f710085a8e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/hub/hub_mound_leaf_strand.png"
-dest_files=["res://.godot/imported/hub_mound_leaf_strand.png-ed5d17b9d1627a1fb64af9422a29508f.ctex"]
+dest_files=["res://.godot/imported/hub_mound_leaf_strand.png-ed5d17b9d1627a1fb64af9422a29508f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
