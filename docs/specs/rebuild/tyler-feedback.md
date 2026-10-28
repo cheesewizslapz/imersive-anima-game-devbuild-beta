@@ -1,0 +1,15 @@
+# Tyler's feedback for the rebuild (living list; newest first)
+
+## 2026-10-27
+1. **Players need a guide, like other games have.** Playing the build, Tyler "couldn't figure out anything; it was so messy and unorganized." The rebuild needs real onboarding and guidance:
+   - a clear first-hour flow;
+   - one consistent way to show where to go and what to do;
+   - a readable quest tracker;
+   - a help/guide panel (controls, systems, current goal);
+   - tips taught when they're needed.
+   Design it as its own step: research how WoW, FFXIV, Genshin and OSRS do it, ask Tyler, mock it up, and get his OK before building. It must use the existing WoW-style HUD and the step 3 UI theme.
+2. **The NPC stand-ins were unacceptable:** about 15 ft tall, dressed as dark-skinned construction workers (a CC0 pack's "Worker" model, scaled and tinted wrong, never checked). Rules from now on:
+   - Every character model, stand-in or not, is checked against the player's height and canon character notes before it is placed. Use a height check, with a test that fails on wrong scale.
+   - No stand-in whose look clashes with the character's canon description; when nothing fits, use a neutral grey mannequin instead.
+   - Tyler approves the NPC look direction in step 3 (golden references) before any NPCs are placed.
+3. Everything the Console session made was disliked: look, UI and markers, sounds, and play. Its process was disliked too: it never asked, it chose quantity over quality, it was hard to follow, and it broke good things. It was rolled back on 2026-10-27.
