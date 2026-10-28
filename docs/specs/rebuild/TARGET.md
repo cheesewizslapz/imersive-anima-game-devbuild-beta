@@ -17,6 +17,9 @@ Files are in `docs/review/full-game-design/references/` (PC master: `C:\LocalStu
 3. `aion2-quality-user-reference-01.jpg` and `-02.jpg`: the finish quality bar for creatures, rock, mounts and the whole world.
 4. `forest-painterly-user-reference.jpg`: West Studio painterly; used **only** for shapes, scale and depth layers, never the painted finish.
 
+## Finished-game detail bar (Tyler, 2026-10-27)
+The forest v02 concept image (`forest-visual-target-v02.png`) is the level of detail the **finished in-game woodland** must reach: dense layered canopy, huge mixed green and violet foliage, moss-covered giant roots and rocks, light shafts, a worn winding path, ferns and flowers at every height. Tyler: "this is one example of how detailed I want the world to look when we're done; this would be like the woodland area." Other regions get their own equivalent bar later.
+
 ## Tie-breaker
 **Readable play wins.** When beauty and readability clash, the player must always see where to go, what is attacking them, and the HUD. Example: a beautiful fog bank that hides the trail and a wolf's wind-up gets thinned. (Canon ch11: the player silhouette stays clear; VFX never bury characters or warnings.)
 
