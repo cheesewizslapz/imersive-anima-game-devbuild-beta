@@ -73,25 +73,40 @@ def sweep_and_veins(im, size):
     u = ((xx - G[0]) * d[0] + (yy - G[1]) * d[1]) / (L * L)
     v = np.abs((xx - G[0]) * -d[1] + (yy - G[1]) * d[0]) / L
     on_blade = (u > 0.04) & (u < 1.02) & (v < HW * 1.15)
-    f = np.where(on_blade, 0.70 + 0.50 * np.clip(u, 0, 1), 1.0)        # shadowed at the guard, bright at the tip
+    # Tyler 2026-10-28: the sweep must be obvious even at bar size (bright tip, dark guard end)
+    lo, hi = (0.50, 1.32) if size <= 96 else (0.60, 1.25)
+    f = np.where(on_blade, lo + (hi - lo) * np.clip(u, 0, 1), 1.0)
     arr[..., :3] = np.clip(arr[..., :3] * f[..., None], 0, 255)
     out = Image.fromarray(arr.astype(np.uint8), "RGBA")
 
-    strokes = Image.new("RGBA", out.size, (0, 0, 0, 0))
-    sd = ImageDraw.Draw(strokes)
+    # Veins: dark slate-blue set into the metal, with a faint lit edge on the upper-left (Tyler 2026-10-28).
+    # At 48 px only the main stroke is drawn (no fork, no third vein) so it doesn't break into dashes.
+    veins = VEINS[:1] if size <= 48 else VEINS
+    dark = Image.new("RGBA", out.size, (0, 0, 0, 0))
+    lit = Image.new("RGBA", out.size, (0, 0, 0, 0))
+    dd, ld = ImageDraw.Draw(dark), ImageDraw.Draw(lit)
     wmax = max(1.0, 0.0085 * size) if size >= 128 else 1.4      # bold enough to survive at 64/48
-    for vein in VEINS:
+    va = 200 if size >= 128 else 235
+    for vein in veins:
         pts = catmull([blade_point(u_, v_, size) for u_, v_ in vein], 10)
         n = len(pts)
         for i in range(n - 1):                                          # tapered: thick in the middle, thin at the ends
             t = i / (n - 2)
             w = max(1, round(wmax * (0.35 + 0.65 * math.sin(math.pi * t))))
-            sd.line((pts[i], pts[i + 1]), fill=(6, 8, 12, 240), width=w)
+            dd.line((pts[i], pts[i + 1]), fill=(24, 32, 46, va), width=w)
+            if size >= 128:
+                o = max(1, w * 0.7)
+                ld.line(((pts[i][0] - o, pts[i][1] - o), (pts[i + 1][0] - o, pts[i + 1][1] - o)),
+                        fill=(185, 205, 230, 80), width=max(1, w // 2))
     if size >= 256:
-        strokes = strokes.filter(ImageFilter.GaussianBlur(0.35 * size / 512))
+        dark = dark.filter(ImageFilter.GaussianBlur(0.35 * size / 512))
+        lit = lit.filter(ImageFilter.GaussianBlur(0.35 * size / 512))
     blade_mask = Image.fromarray((on_blade * 255).astype(np.uint8), "L")
-    strokes.putalpha(ImageChops.multiply(strokes.getchannel("A"), ImageChops.multiply(blade_mask, out.getchannel("A"))))
-    return Image.alpha_composite(out, strokes)
+    keep = ImageChops.multiply(blade_mask, out.getchannel("A"))
+    for layer in (lit, dark):
+        layer.putalpha(ImageChops.multiply(layer.getchannel("A"), keep))
+        out = Image.alpha_composite(out, layer)
+    return out
 
 
 def finish(size):
