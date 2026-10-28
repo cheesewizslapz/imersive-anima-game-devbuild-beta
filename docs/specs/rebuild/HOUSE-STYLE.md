@@ -1,6 +1,6 @@
 # House Style Guide: "Heartwood Heroic"
 
-Status: **proposal for Tyler, not canon.** Written 2026-10-28 from four research reports and a canon-constraint read. Corrected the same day after a 17-seat studio review (`docs/specs/rebuild/STUDIO-REVIEW-2026-10-28.md`): heights now come from canon data, wrong citations are fixed, and sections 10-14 were added. It obeys canon chapters 10, 11, 13, 31, 54 and 59, TARGET.md and the DECISION-LOG. Canon wins wherever this guide is unclear. It stays a proposal until golden piece 2 (the in-engine style frame) is approved [PROVISIONAL, pending Tyler; see `docs/specs/rebuild/STUDIO-REVIEW-2026-10-28.md` "Decisions for Tyler" item 5].
+Status: **proposal for Tyler, not canon; it locks when Tyler approves the in-engine style frame (golden piece 2), per Tyler 2026-10-28.** Tyler confirmed the review decisions on 2026-10-28 (STUDIO-REVIEW "Decisions for Tyler"). Written 2026-10-28 from four research reports and a canon-constraint read. Corrected the same day after a 17-seat studio review (`docs/specs/rebuild/STUDIO-REVIEW-2026-10-28.md`): heights now come from canon data, wrong citations are fixed, and sections 10-14 were added. It obeys canon chapters 10, 11, 13, 31, 54 and 59, TARGET.md and the DECISION-LOG. Canon wins wherever this guide is unclear. It stays a proposal until golden piece 2 (the in-engine style frame) is approved [TYLER DECISION 2026-10-28, STUDIO-REVIEW item 5].
 
 Labels:
 - **[SOURCED]** means a page someone opened says it.
@@ -104,7 +104,7 @@ We copy feel only. We take no designs, emblems, hairstyles, creatures or names [
 - Avoid: photoreal horror bleakness. Avoid dyeing metal any colour; dyes go on cloth and leather.
 
 ### Avatar: world light, colour budget, alien faces
-Avatar means Cameron's Pandora films. The Last Airbender is used for elemental motifs only [PROVISIONAL, pending Tyler; see `docs/specs/rebuild/STUDIO-REVIEW-2026-10-28.md` "Decisions for Tyler" item 18].
+Avatar means Cameron's Pandora films. The Last Airbender is used for elemental motifs only [TYLER DECISION 2026-10-28, STUDIO-REVIEW item 18].
 - Take: **an alien but relatable face.** Dylan Cole: "use the performer's mouth and chin almost as-is" (https://www.slashfilm.com/2086810/avatar-navi-early-designs-same-problem-james-cameron).
 - Take: **alien feel from proportion and colour, not insect or fish faces.** Cameron: "play more with proportion, scale, color, and pigmentation" (same page).
 - Take: **character reality, not photoreality.** "I do think we've achieved character reality" (https://www.slashfilm.com/1140217/photo-realism-wasnt-james-camerons-goal-for-the-characters-of-avatar).
@@ -184,7 +184,7 @@ This keeps "ordinary people beside impossible power" readable [CANON: ch10 line 
 
 Each people has a **compatible** skeleton: the same 65 core bone names and hierarchy, with its own rest proportions and extra leaf bones where needed (wings, crest, coat tails) [CANON: ch13 line 9; the naming standard is INFERRED]. **Heights are canon rig heights** [CANON: data/asset_requirements.csv scale_m]. Canon's ten-percent band applies within each people, not against humans. Everything else below is a proposal [INFERRED]; canon has not yet approved any people's appearance; that review is queued [CANON: ch50 line 19].
 
-Four body families: a human base (Human, Elf, Asgardian, Fish-folk), Dwarf, Orc and Dragonite, all with the same 65 bone names. One shared animation library, retargeted through Godot's BoneMap [PROVISIONAL, pending Tyler; see `docs/specs/rebuild/STUDIO-REVIEW-2026-10-28.md` "Decisions for Tyler" item 8]. Untested.
+Four body families: a human base (Human, Elf, Asgardian, Fish-folk), Dwarf, Orc and Dragonite, all with the same 65 bone names. One shared animation library, retargeted through Godot's BoneMap [TYLER DECISION 2026-10-28, STUDIO-REVIEW item 8]. Untested.
 
 | People | Frame | ID feature | Note |
 |---|---|---|---|
@@ -280,7 +280,7 @@ Build it as a shader, emissive and pose toggle, not new meshes [INFERRED]. Brows
 - The woodland is **zoned**: leaf masses and flowers carry the saturated green and violet of the approved forest v02, while ground, trunks and rock stay mid-value and lower saturation ("darkness does not mean bleakness", Diablo IV). See section 10.
 - Saturated colour is saved for peoples' gear, class VFX and sacred or Mother sites (Avatar).
 - Canon gives all equipment dye channels [CANON: ch01 line 51]. Proposal: dye masks on cloth, leather and cord; metal colour comes from the band material, never a dye channel. Pending Tyler.
-- Band metals, levels 1-40 [PROVISIONAL, pending Tyler; see `docs/specs/rebuild/STUDIO-REVIEW-2026-10-28.md` "Decisions for Tyler" item 10]: Veyrite orange-tan; Neralith darker blue-grey with bold dark stone veins [TYLER DECISION: DECISION-LOG line 59]; Kharzite charcoal-red; Osvyrite gunmetal with gold edges; Ilyrith pale silver. No band uses Anima teal.
+- Band metals, levels 1-40 [TYLER DECISION 2026-10-28, STUDIO-REVIEW item 10]: Veyrite orange-tan; Neralith darker blue-grey with bold dark stone veins [TYLER DECISION: DECISION-LOG line 59]; Kharzite charcoal-red; Osvyrite gunmetal with gold edges; Ilyrith pale silver. No band uses Anima teal.
 - Each culture keeps its own palette: human warm timber and cloth [CANON: ch11 line 39], Asgardian pale stone and controlled gold [CANON: ch46 line 71], elf living wood [INFERRED].
 - Item icons keep the approved recipe: Cycles render, warm key light top-left, cool rim [TYLER DECISION: DECISION-LOG lines 58-62].
 
@@ -354,7 +354,7 @@ Change, after Tyler approves the targets [all INFERRED until measured]:
 
 Stance: an idle with weight planted wide, chest up and slightly forward. A strong pose sells "not a toy" [CANON: Visual Production Method line 117].
 
-Bulk source: the bulk targets were meant to come from "Avowed / Star Resonance screenshots" [TYLER DECISION: DECISION-LOG line 77], and Star Resonance is now dropped. Only the Star Resonance half needs replacing. Two options: Claude's measured numbers shown as a side-by-side first, or 4-6 of Tyler's own screenshots [PROVISIONAL, pending Tyler; see `docs/specs/rebuild/STUDIO-REVIEW-2026-10-28.md` "Decisions for Tyler" item 3].
+Bulk source: the bulk targets were meant to come from "Avowed / Star Resonance screenshots" [TYLER DECISION: DECISION-LOG line 77], and Star Resonance is now dropped. Only the Star Resonance half needs replacing. Two options: Claude's measured numbers shown as a side-by-side first, or 4-6 of Tyler's own screenshots [TYLER DECISION 2026-10-28, STUDIO-REVIEW item 3].
 
 Order (the agreed round-2 order, plus the review's edge-loop step):
 1. Measure.
@@ -419,7 +419,7 @@ Four times of day [TYLER DECISION: DECISION-LOG line 47]; dusk and night are lon
 - **Morning:** low warm-gold sun, mist in hollows, long shafts. Greens lead.
 - **Noon:** high near-white sun; bright pools only in gaps, a shaded floor (research, rule 11). Most saturated.
 - **Dusk:** amber to rose key, cool shadows. Violet flowers lead.
-- **Night:** deep blue-grey moonlight, low saturation and value; paths and threats stay readable. Teal stays Anima's alone [PROVISIONAL, pending Tyler: STUDIO-REVIEW decision 11; DECISION-LOG line 44 says teal is used with meaning, not everywhere].
+- **Night:** deep blue-grey moonlight, low saturation and value; paths and threats stay readable. Teal stays Anima's alone [TYLER DECISION 2026-10-28, STUDIO-REVIEW item 11].
 One lighting language for characters and world [CANON: ch59 line 84]. Readable play wins [TYLER DECISION: TARGET.md line 24].
 
 **Wind by plant size** [INFERRED]
@@ -430,7 +430,7 @@ Giants sway slowly at the crown. Mid trees sway at the branches. Understory leav
 - Doors, stairs and rooms come from rig heights: 1.1 m (Gnome) to 2.1 m (Asgardian) [CANON: data/asset_requirements.csv, scale_m], each ±10% within its own people's standard [CANON: ch13 line 7].
 - Tallest case 2.31 m, so doors clear 2.5 m. Three stair risers per 0.5 m. Rooms leave camera clearance [CANON: ch59 line 70].
 - Proof: a Godot greybox lineup of all nine peoples (standard and ±10%) at a door, a stair and a room.
-- One Teral snap kit builds the family homestead and every player home; players can build anywhere [TYLER DECISION: DECISION-LOG line 51]. One shared house; props change per origin [PROVISIONAL, pending Tyler; see `docs/specs/rebuild/STUDIO-REVIEW-2026-10-28.md` "Decisions for Tyler" item 14].
+- One Teral snap kit builds the family homestead and every player home; players can build anywhere [TYLER DECISION: DECISION-LOG line 51]. One shared house; props change per origin [TYLER DECISION 2026-10-28, STUDIO-REVIEW item 14].
 
 **Kit order for the first area** [INFERRED]
 The 150 x 150 m start is built in zones [TYLER DECISION: DECISION-LOG line 47]. One kit, then one Tyler check:
@@ -554,7 +554,7 @@ Omalvorn, Aelkora and the young garden scavenger are altered, and "The creatures
 - Anima teal is a Tyler decision [TYLER DECISION: DECISION-LOG line 44], not a canon chapter.
 
 **Six legs (pending Tyler)**
-The Velluun is six-legged [TYLER DECISION: DECISION-LOG line 34]; giving its wild cousin (line 37) six legs and keeping six legs to that line is [INFERRED], pending Tyler. Other native fauna stay four-legged, or follow their own body plan, until Tyler rules.
+The Velluun is six-legged [TYLER DECISION: DECISION-LOG line 34]; its wild cousins (line 37) also have six legs, and only that line does [TYLER DECISION 2026-10-28, STUDIO-REVIEW item 13]. Other native fauna stay four-legged, or follow their own body plan, until Tyler rules.
 
 **Minimum set for levels 1-40**
 - **Canon families at level 40 or below:** Ruvashi, Varesh, Khorvask, Oruveth, Tervuun, Vharok, Vareshan and Zhessik [CANON: data/creatures.csv lines 2-7, 22-23].
@@ -592,7 +592,7 @@ The HUD keeps its layout and gets a new skin. That means Layout A, the 12+12 bar
 ### Colour tokens: five layers
 1. **World.** Zoned woodland (saturated leaves, mid-value ground) and near-black panels (`--txt #f2ece2`, `--edge #8a6738`).
 2. **Anima teal.** Teal/cyan is Anima's accent, used with meaning, not everywhere [TYLER DECISION: DECISION-LOG line 44]; keeping it off non-Anima UI is [INFERRED].
-3. **Class accents.** One per class. They must avoid teal and violet [INFERRED]. Tyler's orange is his own Warrior's look, not the Warrior class accent [PROVISIONAL, pending Tyler; see `docs/specs/rebuild/STUDIO-REVIEW-2026-10-28.md` "Decisions for Tyler" item 11].
+3. **Class accents.** One per class. They must avoid teal and violet [INFERRED]. Tyler's orange is his own Warrior's look, not the Warrior class accent [TYLER DECISION 2026-10-28, STUDIO-REVIEW item 11].
 4. **Threat red-orange.** Reserved for danger and errors only (`--bad #ff5a45`) [INFERRED].
 5. **UI rarity.** D #e6d8bc, C #ffffff, B #1eff00, A #0070dd, S #a335ee, Legendary #ff8000 (mapping provisional, OPEN-QUESTIONS 51).
 
@@ -608,7 +608,7 @@ Known collisions still to fix [INFERRED, untested]:
 A colour-blind simulator pass on every screen comes before any token is locked.
 
 ### Grade is never read by colour alone
-Canon says "Do not encode rarity or threat only by color" [CANON: ch11 line 61]. Rarity shows in the UI only: the model and icon are identical for every grade; only the UI frame, corner letter and colour change [PROVISIONAL, pending Tyler; see `docs/specs/rebuild/STUDIO-REVIEW-2026-10-28.md` "Decisions for Tyler" item 9]. Each grade gets a corner letter and its own frame shape. Proposal, pending Tyler: plain D and C, notched B, double A, ornate S, crowned Legendary. Target rings and nameplates use cues that are not colour as well [CANON: ch39 line 134].
+Canon says "Do not encode rarity or threat only by color" [CANON: ch11 line 61]. Rarity shows in the UI only: the model and icon are identical for every grade; only the UI frame, corner letter and colour change [TYLER DECISION 2026-10-28, STUDIO-REVIEW item 9]. Each grade gets a corner letter and its own frame shape. Proposal, pending Tyler: plain D and C, notched B, double A, ornate S, crowned Legendary. Target rings and nameplates use cues that are not colour as well [CANON: ch39 line 134].
 
 ### Icon families
 Each family needs one approved baseline before it is built out, on the sword's recipe:

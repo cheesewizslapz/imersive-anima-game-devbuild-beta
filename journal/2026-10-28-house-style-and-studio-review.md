@@ -33,6 +33,12 @@ Agent: Claude Code (Opus 5.5). Branch: claude/mannequin-weights-review.
   - Two leftover "one shared skeleton" lines were fixed by hand.
 - OPEN-QUESTIONS: item 11 corrected; items 57-62 added. STATUS, DECISION-LOG (provisional defaults and the homestead correction), RESEARCH-INDEX and START-HERE updated.
 
+## Tyler's answers (2026-10-28)
+- Tyler took the recommended option on all 18 review decisions (logged in DECISION-LOG, and marked DECIDED in STUDIO-REVIEW and in the house-style labels).
+- The CMU download came with a condition: "as long as its safe". Plan: its own empty folder, text-format files only, licence logged first.
+- CC0 head: research 2-3 options and show Tyler before downloading.
+- Next: the v5 performance pass.
+
 ## Honest notes
 - **My mistake:** I briefed some reviewers that "the homestead is the only home the player builds". The record says it is the story home and players can also build anywhere (DECISION-LOG line 51). The consistency reviewer caught it. No file kept that wording, and a correction is logged.
 - **Count:** I told Tyler 16 reviewers. There were 17 (3 cross-checks + 14 leads).

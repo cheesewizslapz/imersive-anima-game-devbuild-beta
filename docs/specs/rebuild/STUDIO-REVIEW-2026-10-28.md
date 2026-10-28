@@ -72,45 +72,45 @@ Claude's briefs to some reviewers said "the homestead is the only home the playe
 
 ## Decisions for Tyler
 
-These are applied as provisional defaults under AGENTS rule 7 until Tyler says otherwise. The most urgent are first.
+Tyler answered all of these on 2026-10-28, each with the recommended option (item 17: the CMU download "as long as its safe"; item 16 lighting and face order stay Claude's defaults inside his outline choice).
 
-1. **Performance first:** fix the GPU budget in v5 before any look baseline. Every baseline then reports its ms and VRAM cost. Target: 60 fps at 1080p on an RTX 4060.
-2. **Timebox the mannequin bends:** two measured passes per joint, then judge "good under armour".
-3. **Mannequin bulk reference:** try Claude's numbers as a side-by-side first, or use 4-6 of Tyler's screenshots.
-4. **Global cooldown:** a 1.5 s offensive GCD. The lock is each move's own length, and heavier weapons auto-attack slower.
-5. **The house style stays a proposal** until one in-engine style frame is approved: the mannequin hero in a forest vignette, at day and at dusk, at play distance.
-6. **Face:** Solo Leveling is the primary owner, with JJK and adult Naruto/Sasuke as secondary. Solo Leveling: Arise is the 3D proof.
-7. **Female base:** an athletic warrior about 7.75-8 H and 1.68 m. The first slice needs her (Vessa, Iri).
-8. **Body families:** 4 families (a human base for Human, Elf, Asgardian and Fish-folk; Dwarf; Orc; Dragonite), all with the same 65 bone names. One shared animation library, retargeted through the BoneMap.
-9. **Rarity is shown in the UI only.** The model and icon are the same for every grade. Each grade gets its own frame shape and a corner letter.
-10. **Band palette for levels 1-40,** rebuilt around the approved Neralith:
+1. **DECIDED (Tyler):** **Performance first:** fix the GPU budget in v5 before any look baseline. Every baseline then reports its ms and VRAM cost. Target: 60 fps at 1080p on an RTX 4060.
+2. **DECIDED (Tyler):** **Timebox the mannequin bends:** two measured passes per joint, then judge "good under armour".
+3. **DECIDED (Tyler):** **Mannequin bulk reference:** try Claude's numbers as a side-by-side first.
+4. **DECIDED (Tyler):** **Global cooldown:** a 1.5 s offensive GCD. The lock is each move's own length, and heavier weapons auto-attack slower.
+5. **DECIDED (Tyler):** **The house style stays a proposal** until one in-engine style frame is approved: the mannequin hero in a forest vignette, at day and at dusk, at play distance.
+6. **DECIDED (Tyler):** **Face:** Solo Leveling is the primary owner, with JJK and adult Naruto/Sasuke as secondary. Solo Leveling: Arise is the 3D proof.
+7. **DECIDED (Tyler):** **Female base:** an athletic warrior about 7.75-8 H and 1.68 m. The first slice needs her (Vessa, Iri).
+8. **DECIDED (Tyler):** **Body families:** 4 families (a human base for Human, Elf, Asgardian and Fish-folk; Dwarf; Orc; Dragonite), all with the same 65 bone names. One shared animation library, retargeted through the BoneMap.
+9. **DECIDED (Tyler):** **Rarity is shown in the UI only.** The model and icon are the same for every grade. Each grade gets its own frame shape and a corner letter.
+10. **DECIDED (Tyler):** **Band palette for levels 1-40,** rebuilt around the approved Neralith:
     - Veyrite: orange-tan
     - Neralith: blue-grey
     - Kharzite: charcoal-red
     - Osvyrite: gunmetal with gold edges
     - Ilyrith: pale silver
-11. **Colour reservations:**
+11. **DECIDED (Tyler):** **Colour reservations:**
     - Teal is Anima only.
     - Red-orange is for enemy warnings only.
     - Tyler's orange stays his own Warrior's look and is not the class colour.
     - Combat effects may glow in their own colour; surfaces and items do not.
-12. **Dragonites** use cold light and gems.
-13. **Six legs** only on the Velluun line.
-14. **One Teral snap kit** for the family homestead and for player builds. One shared house, with props that change per origin.
-15. **Lighting:**
+12. **DECIDED (Tyler):** **Dragonites** use cold light and gems.
+13. **DECIDED (Tyler):** **Six legs** only on the Velluun line.
+14. **DECIDED (Tyler):** **One Teral snap kit** for the family homestead and for player builds. One shared house, with props that change per origin.
+15. **DECIDED (Tyler):** **Lighting:**
     - No real-time GI. SDFGI only if it measures 1.5 ms or less; VoxelGI indoors only.
     - AgX tonemapping.
     - Night moonlight blue-grey, so teal stays Anima's.
-16. **Faces under real light,** tried in this order:
+16. **DECIDED (Tyler):** **Faces under real light,** tried in this order:
     - real light plus a rim light;
     - normals copied from a stand-in head;
     - a face shadow map, only if the first two fail.
 
     Outlines on the player and the current target only, fading out past about 25 m.
-17. **Downloads** (Tyler's yes needed for each):
+17. **DECIDED (Tyler):** **Downloads** (Tyler's yes needed for each):
     - CMU mocap for the chop (79-1, already approved) plus a small strafe and backpedal set;
     - a CC0 head for the face tests.
-18. **Which Avatar:** Cameron's Pandora for the world, plus The Last Airbender only for elemental motifs.
+18. **DECIDED (Tyler):** **Which Avatar:** Cameron's Pandora for the world, plus The Last Airbender only for elemental motifs.
 
 ## Critical path (production lead)
 
