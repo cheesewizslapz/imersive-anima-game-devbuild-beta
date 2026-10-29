@@ -103,3 +103,4 @@ Skill-data note: the report says the skill-to-motion map should be generated fro
 68. **Day spot 2 is over the GPU budget after mannequin v5** (12.36 ms vs 12; was under before; drift is about ±2 ms). Recommendation: re-run perf_sweep_day twice before any fix; if it holds, check the mannequin's shadow cost first.
 69. **mq02_flow "3 s canopy" check is wall-clock and flaky** (window 2.95-3.2 s missed at 2.95 under load). Recommendation: drive it from the game clock or widen to 2.9.
 70. **diag_play gate walk is focus-sensitive**: player.gd reads keys with Input.is_physical_key_pressed (real keyboard), so a test-injected W can be lost if the test window has no focus. Recommendation: read movement through InputMap actions (as P0 did) so injected events always count.
+71. **Double jump is back with the 1 PM restore** (Tyler's pick "for now"), but canon ch13 line 19 bans it at launch. Tyler decides: keep for testing, or remove.

@@ -15,20 +15,11 @@ extends CharacterBody3D
 ## numbers are the early versions' (v4.3 Warrior Orange record): W 4.2, Shift 6.8, Shift held forward 1 s 9.0, jump 4.6.
 ## Walk toggle (Numpad / or /): 1.6. Animation speed always follows the real speed (see STRIDE), so feet never slide.
 const RUN_W := 4.2
-const RUN := 6.5             ## P0 (Oct 8-9): Shift 6.5, no sprint
-const SPRINT := 6.5
+const RUN := 6.8
+const SPRINT := 9.0
 const WALK := 1.6
 const TURN_SPEED := 2.6
-## Jump (Tyler 2026-10-29: "jumping feels off"): chosen by height and time to the top, not by a launch speed
-## (gamedev rule from Kyle Pittman's GDC 2016 "Building a Better Jump": gravity = 2 h / t^2, launch = 2 h / t), and it
-## falls faster than it rises (too-low gravity "can definitively give you this feeling of limp controls", Game Developer,
-## "Platformer controls: how to avoid limpness and rigidity"). The early versions rose 1.08 m in 0.47 s and fell as slowly
-## (0.94 s in the air). Now: 1.0 m in 0.33 s, falling at 1.6x gravity: about 0.6 s in the air.
-const JUMP_HEIGHT := 1.0
-const JUMP_APEX_S := 0.33
-const FALL_GRAVITY_X := 1.6
-const JUMP := 2.0 * JUMP_HEIGHT / JUMP_APEX_S
-const RISE_GRAVITY := 2.0 * JUMP_HEIGHT / (JUMP_APEX_S * JUMP_APEX_S)
+const JUMP := 4.6
 ## Ground speed each in-place clip shows at playback 1.0, MEASURED on the v5 mannequin (tests/measure_stride.gd,
 ## run 20261029-125641): Walk 1.04, Jog_Fwd 5.49, Sprint 8.04 m/s. Playback = speed / stride, clamped 0.55-1.6 (v4.3).
 const STRIDE := {"ual1/Walk": 1.04, "ual1/Jog_Fwd": 5.49, "ual1/Sprint": 8.04}
@@ -56,8 +47,7 @@ var yaw: float:
 	set(v):
 		facing = v
 		cam_off = 0.0
-var pitch := 0.0   ## P0 starts level (v4.3 later used -0.12)
-var p0_body = null   ## scripts/p0_body_modifier.gd: the Oct 8-9 code walk (Tyler: "switch it back to the october 8th movement")
+var pitch := -.12
 var zoom := 1.0
 var arm_len := 2.8
 var walk_mode := false
@@ -86,9 +76,7 @@ var camera_obstruction_resolutions=0
 var minimum_camera_focus_distance=1000.0
 var pilot_move := OS.get_cmdline_user_args().has("--pilot-move")
 var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity", 9.8))
-var air_jumps := 0   ## canon ch13 line 19: "No double jump ... as universal launch verbs" (the Oct 15 double jump predates canon)
-var air_pose = null
-var has_mocap_jump := false   ## scripts/air_pose_modifier.gd (subtle WoW-like jump pose)
+var air_jumps := 1
 var _air_jumps_left := 0
 var _jump_queued := false
 var sprinting := false
@@ -130,10 +118,6 @@ func _ready() -> void:
 		if animator.has_animation("ual1/Idle"):animator.play("ual1/Idle")
 		clip_run=_first_clip(["ual1/Jog_Fwd","ual1/Jog_Fwd_Loop","ual1/Sprint","ual1/Sprint_Loop","ual1/Run"])
 		clip_air=_first_clip(["ual1/Jump_Loop","ual1/Jump","ual1/Fall_Loop"])
-	if rig and story_cam:
-		air_pose=load("res://scripts/air_pose_modifier.gd").new();air_pose.name="AirPose";rig.add_child(air_pose)
-		p0_body=load("res://scripts/p0_body_modifier.gd").new();p0_body.name="P0Body";rig.add_child(p0_body)
-		air_pose.active=false
 	gathering_visual=load("res://scripts/gathering_visual.gd").new();visual.add_child(gathering_visual);gathering_visual.setup(self)
 	camera=Camera3D.new();camera.fov=68;camera.near=.12;camera.far=210;add_child(camera);camera.current=true
 	if story_cam:camera.fov=CAM_FOV;camera.near=.05
@@ -259,10 +243,10 @@ func _physics_process(delta: float) -> void:
 			_air_jumps_left=air_jumps
 			if velocity.y<0.0:velocity.y=-.6
 		else:
-			velocity.y-=gravity*delta   # P0: plain 9.8 gravity
+			velocity.y-=gravity*delta
 		if _jump_queued:
-			if is_on_floor():velocity.y=4.2;anim_state="rise"   # P0 jump 4.2
-			elif _air_jumps_left>0:_air_jumps_left-=1;velocity.y=JUMP*1.08;anim_state="rise"
+			if is_on_floor():velocity.y=JUMP;anim_state="jump_start";_anim_left=.35;_play_once("ual1/Jump_Start",.35,1.6,.08)
+			elif _air_jumps_left>0:_air_jumps_left-=1;velocity.y=JUMP*1.08
 		var accel=12.0 if is_on_floor() else 3.0
 		velocity.x=lerpf(velocity.x,direction.x*speed,clampf(accel*delta,0,1))
 		velocity.z=lerpf(velocity.z,direction.z*speed,clampf(accel*delta,0,1))
@@ -276,14 +260,7 @@ func _physics_process(delta: float) -> void:
 		visual.rotation.y=facing+PI   # the body turns with its heading, no lag (v4.3: the avatar is a child of the body)
 	elif moving:visual.rotation.y=lerp_angle(visual.rotation.y,atan2(direction.x,direction.z),minf(delta*12,1))
 	if animator and gathering_visual.working:animator.speed_scale=1.0   # work clips set their own speed
-	if p0_body:p0_body.active=not gathering_visual.working
-	if animator and not gathering_visual.working and player_driven and story_cam and p0_body:
-		# P0: no clips. The Idle clip frozen at its first frame is the arms-down base; p0_body adds the walk.
-		if animator.current_animation!="ual1/Idle":animator.play("ual1/Idle",.15)
-		animator.seek(0.0,true);animator.speed_scale=0.0
-		var lv:=Vector3(velocity.x,0,velocity.z).rotated(Vector3.UP,-facing)
-		p0_body.set_motion(Vector2(lv.x,-lv.z),is_on_floor())
-	elif animator and not gathering_visual.working and player_driven and story_cam:
+	if animator and not gathering_visual.working and player_driven and story_cam:
 		_animate(delta,flat_speed)
 	elif animator and not gathering_visual.working:
 		var clip="ual1/Idle"
@@ -333,66 +310,21 @@ func _shoulder_camera() -> void:
 	minimum_camera_focus_distance=minf(minimum_camera_focus_distance,at.distance_to(head))
 
 ## Animation that follows the real speed (v4.3 avatar.gd set_motion, with the measured strides): idle, walk, jog or
-## sprint by speed, playback = speed / stride (0.55-1.6), blend 0.22.
-## Jump: real motion capture (Tyler 2026-10-29: "not natural enough, maybe just download an animation"; he picked CMU).
-## CMU subject 13 trial 39 "jump", retargeted to the humanoid profile (source/asfamc_to_bvh.py, source/bvh_to_glb.py,
-## assets/character/mocap/cmu_bone_map.tres). Clip times (evidence/mocap_13_39.png): crouch ~0.9-1.25 s, push-off ~1.3,
-## flight ~1.35-1.85, landing knee bend ~1.85-2.2. Physics does the rising, so the clip's own lift is removed
-## (_load_mocap_jump). Space: play from the push-off at MOCAP_RATE so the flight lasts the real ~0.6 s air time; hold the
-## pre-landing pose if still airborne; land: the clip's knee bend at 1.4x, or straight back into the run.
-## Fallback when the mocap file is missing: the subtle air pose (air_pose_modifier.gd).
-const MOCAP_PUSH := 1.28
-const MOCAP_PRE_LAND := 1.84
-const MOCAP_LAND := 1.86
-const MOCAP_RATE := 0.9
-
-func _load_mocap_jump() -> bool:
-	var path:="res://assets/character/mocap/cmu_13_39.glb"
-	if not ResourceLoader.exists(path) or animator==null:return false
-	var scene:Node=load(path).instantiate()
-	var aps:=scene.find_children("*","AnimationPlayer",true,false)
-	if aps.is_empty():scene.free();return false
-	var src_ap:AnimationPlayer=aps[0]
-	var a:=(src_ap.get_animation(src_ap.get_animation_list()[0]).duplicate(true)) as Animation
-	scene.free()
-	var skel:=String(visual.get_path_to(rig))
-	for i in a.get_track_count():
-		var tp:=a.track_get_path(i)
-		if tp.get_subname_count()>0:a.track_set_path(i,NodePath(skel+":"+String(tp.get_subname(0))))
-		# the hips: keep the crouch and landing dips, drop the lift and the drift (the physics moves the body)
-		if a.track_get_type(i)==Animation.TYPE_POSITION_3D and String(tp.get_subname(0))=="Hips" and a.track_get_key_count(i)>0:
-			var stand:Vector3=a.track_get_key_value(i,0)
-			for k in a.track_get_key_count(i):
-				var v:Vector3=a.track_get_key_value(i,k)
-				a.track_set_key_value(i,k,Vector3(stand.x,minf(v.y,stand.y),stand.z))
-	a.loop_mode=Animation.LOOP_NONE
-	var lib:=AnimationLibrary.new();lib.add_animation("jump",a)
-	animator.add_animation_library("mocap",lib)
-	return true
-
+## sprint by speed, playback = speed / stride (0.55-1.6), blend 0.22; jump = takeoff (0.35 s at 1.6x), air loop, fall
+## after 0.25 s, landing (from 0.15 s at 1.4x, held 0.28 s unless already moving fast).
 func _animate(delta: float, flat_speed: float) -> void:
-	if air_pose:air_pose.air=not is_on_floor() and not has_mocap_jump
 	if not is_on_floor():
 		_air_time+=delta
-		if anim_state=="rise" and has_mocap_jump and animator.current_animation!="mocap/jump":
-			animator.play("mocap/jump",.08);animator.seek(MOCAP_PUSH,true);animator.speed_scale=MOCAP_RATE
-		if anim_state!="rise" and anim_state!="fall" and (_air_time>.12 or velocity.y>1.0):
-			anim_state="fall"
-			if has_mocap_jump:animator.play("mocap/jump",.15);animator.seek(MOCAP_PRE_LAND-.1,true);animator.speed_scale=MOCAP_RATE
-		if has_mocap_jump:
-			if animator.current_animation_position>=MOCAP_PRE_LAND:animator.speed_scale=0.0
-		elif anim_state in ["rise","fall"]:
-			_play_loop("ual1/Idle",.15,1.0)
+		if anim_state=="jump_start":
+			_anim_left-=delta
+			if _anim_left<=0.0:anim_state="jump";_play_loop("ual1/Jump",.2,1.0)
+		elif anim_state!="jump" and anim_state!="fall" and _air_time>.25:
+			anim_state="fall";_play_loop("ual1/Jump",.25,.8)
 		return
-	if anim_state in ["rise","fall"]:
-		var hard:=_air_time>.35
-		_air_time=0.0
-		if has_mocap_jump and flat_speed<=2.0:
-			anim_state="land";_anim_left=.25
-			animator.play("mocap/jump",.05);animator.seek(MOCAP_LAND,true);animator.speed_scale=1.4
-			return
-		anim_state="move" if flat_speed>2.0 else "idle"
-		if air_pose and not has_mocap_jump:air_pose.land(1.0 if hard else .6)
+	if anim_state in ["jump_start","jump","fall"]:
+		_air_time=0.0;anim_state="land";_anim_left=.28
+		_play_once("ual1/Jump_Land",.15,1.4,.06)
+		return
 	_air_time=0.0
 	if anim_state=="land":
 		_anim_left-=delta
@@ -403,12 +335,7 @@ func _animate(delta: float, flat_speed: float) -> void:
 		clip="ual1/Walk" if flat_speed<2.5 else ("ual1/Jog_Fwd" if flat_speed<7.6 else "ual1/Sprint")
 		rate=clampf(flat_speed/float(STRIDE.get(clip,2.0)),.55,1.6)
 	anim_state="move" if clip!="ual1/Idle" else "idle"
-	_play_loop(clip,.22 if rate>0.0 else .12,rate)
-
-func _hold_pose(clip: String, at: float, blend: float) -> void:
-	if not animator.has_animation(clip):return
-	animator.get_animation(clip).loop_mode=Animation.LOOP_NONE
-	animator.play(clip,blend);animator.seek(at,true);animator.speed_scale=0.0
+	_play_loop(clip,.22,rate)
 
 func _play_loop(clip: String, blend: float, rate: float) -> void:
 	if not animator.has_animation(clip):return
