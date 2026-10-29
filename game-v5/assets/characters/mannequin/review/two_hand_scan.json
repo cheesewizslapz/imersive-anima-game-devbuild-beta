@@ -1,0 +1,604 @@
+[
+ {
+  "clip": "Idle_FoldArms_Loop",
+  "frames": 61,
+  "share_close": 1.0,
+  "min_gap": 0.059,
+  "median_gap": 0.062
+ },
+ {
+  "clip": "Pistol_Aim_Down",
+  "frames": 5,
+  "share_close": 1.0,
+  "min_gap": 0.133,
+  "median_gap": 0.133
+ },
+ {
+  "clip": "Pistol_Aim_Neutral",
+  "frames": 5,
+  "share_close": 1.0,
+  "min_gap": 0.141,
+  "median_gap": 0.141
+ },
+ {
+  "clip": "Pistol_Aim_Up",
+  "frames": 5,
+  "share_close": 1.0,
+  "min_gap": 0.14,
+  "median_gap": 0.14
+ },
+ {
+  "clip": "Pistol_Idle_Loop",
+  "frames": 41,
+  "share_close": 1.0,
+  "min_gap": 0.14,
+  "median_gap": 0.141
+ },
+ {
+  "clip": "Pistol_Shoot",
+  "frames": 16,
+  "share_close": 1.0,
+  "min_gap": 0.141,
+  "median_gap": 0.143
+ },
+ {
+  "clip": "Pistol_Reload",
+  "frames": 41,
+  "share_close": 0.54,
+  "min_gap": 0.141,
+  "median_gap": 0.185
+ },
+ {
+  "clip": "A_TPose",
+  "frames": 61,
+  "share_close": 0.0,
+  "min_gap": 1.398,
+  "median_gap": 1.398
+ },
+ {
+  "clip": "A_TPose.001",
+  "frames": 61,
+  "share_close": 0.0,
+  "min_gap": 1.398,
+  "median_gap": 1.398
+ },
+ {
+  "clip": "Chest_Open",
+  "frames": 33,
+  "share_close": 0.0,
+  "min_gap": 0.628,
+  "median_gap": 0.676
+ },
+ {
+  "clip": "ClimbUp_1m",
+  "frames": 17,
+  "share_close": 0.0,
+  "min_gap": 0.765,
+  "median_gap": 0.903
+ },
+ {
+  "clip": "Consume",
+  "frames": 33,
+  "share_close": 0.0,
+  "min_gap": 0.674,
+  "median_gap": 1.048
+ },
+ {
+  "clip": "Crouch_Fwd_Loop",
+  "frames": 49,
+  "share_close": 0.0,
+  "min_gap": 0.769,
+  "median_gap": 0.796
+ },
+ {
+  "clip": "Crouch_Idle_Loop",
+  "frames": 71,
+  "share_close": 0.0,
+  "min_gap": 0.773,
+  "median_gap": 0.798
+ },
+ {
+  "clip": "Dance_Loop",
+  "frames": 25,
+  "share_close": 0.0,
+  "min_gap": 0.648,
+  "median_gap": 0.664
+ },
+ {
+  "clip": "Death01",
+  "frames": 58,
+  "share_close": 0.0,
+  "min_gap": 0.557,
+  "median_gap": 0.912
+ },
+ {
+  "clip": "Driving_Loop",
+  "frames": 41,
+  "share_close": 0.0,
+  "min_gap": 0.401,
+  "median_gap": 0.401
+ },
+ {
+  "clip": "Farm_Harvest",
+  "frames": 61,
+  "share_close": 0.0,
+  "min_gap": 0.628,
+  "median_gap": 0.675
+ },
+ {
+  "clip": "Farm_PlantSeed",
+  "frames": 67,
+  "share_close": 0.0,
+  "min_gap": 0.548,
+  "median_gap": 0.662
+ },
+ {
+  "clip": "Farm_Watering",
+  "frames": 92,
+  "share_close": 0.0,
+  "min_gap": 0.656,
+  "median_gap": 0.696
+ },
+ {
+  "clip": "Fixing_Kneeling",
+  "frames": 125,
+  "share_close": 0.0,
+  "min_gap": 0.312,
+  "median_gap": 0.573
+ },
+ {
+  "clip": "Hit_Chest",
+  "frames": 9,
+  "share_close": 0.0,
+  "min_gap": 0.675,
+  "median_gap": 0.675
+ },
+ {
+  "clip": "Hit_Head",
+  "frames": 11,
+  "share_close": 0.0,
+  "min_gap": 0.674,
+  "median_gap": 0.675
+ },
+ {
+  "clip": "Hit_Knockback",
+  "frames": 21,
+  "share_close": 0.0,
+  "min_gap": 0.668,
+  "median_gap": 0.797
+ },
+ {
+  "clip": "Idle_Lantern_Loop",
+  "frames": 61,
+  "share_close": 0.0,
+  "min_gap": 0.811,
+  "median_gap": 0.815
+ },
+ {
+  "clip": "Idle_Loop",
+  "frames": 61,
+  "share_close": 0.0,
+  "min_gap": 0.642,
+  "median_gap": 0.659
+ },
+ {
+  "clip": "Idle_No_Loop",
+  "frames": 61,
+  "share_close": 0.0,
+  "min_gap": 0.642,
+  "median_gap": 0.659
+ },
+ {
+  "clip": "Idle_Rail_Call",
+  "frames": 61,
+  "share_close": 0.0,
+  "min_gap": 0.335,
+  "median_gap": 0.468
+ },
+ {
+  "clip": "Idle_Rail_Loop",
+  "frames": 61,
+  "share_close": 0.0,
+  "min_gap": 0.335,
+  "median_gap": 0.335
+ },
+ {
+  "clip": "Idle_Shield_Break",
+  "frames": 26,
+  "share_close": 0.0,
+  "min_gap": 0.679,
+  "median_gap": 0.899
+ },
+ {
+  "clip": "Idle_Shield_Loop",
+  "frames": 61,
+  "share_close": 0.0,
+  "min_gap": 0.651,
+  "median_gap": 0.667
+ },
+ {
+  "clip": "Idle_TalkingPhone_Loop",
+  "frames": 71,
+  "share_close": 0.0,
+  "min_gap": 0.484,
+  "median_gap": 0.534
+ },
+ {
+  "clip": "Idle_Talking_Loop",
+  "frames": 71,
+  "share_close": 0.0,
+  "min_gap": 0.383,
+  "median_gap": 0.4
+ },
+ {
+  "clip": "Idle_Torch_Loop",
+  "frames": 31,
+  "share_close": 0.0,
+  "min_gap": 0.879,
+  "median_gap": 0.886
+ },
+ {
+  "clip": "Interact",
+  "frames": 49,
+  "share_close": 0.0,
+  "min_gap": 0.63,
+  "median_gap": 0.692
+ },
+ {
+  "clip": "Jog_Fwd_Loop",
+  "frames": 23,
+  "share_close": 0.0,
+  "min_gap": 0.806,
+  "median_gap": 0.839
+ },
+ {
+  "clip": "Jump_Land",
+  "frames": 31,
+  "share_close": 0.0,
+  "min_gap": 0.681,
+  "median_gap": 0.709
+ },
+ {
+  "clip": "Jump_Loop",
+  "frames": 61,
+  "share_close": 0.0,
+  "min_gap": 1.299,
+  "median_gap": 1.312
+ },
+ {
+  "clip": "Jump_Start",
+  "frames": 33,
+  "share_close": 0.0,
+  "min_gap": 0.712,
+  "median_gap": 1.311
+ },
+ {
+  "clip": "LayToIdle",
+  "frames": 37,
+  "share_close": 0.0,
+  "min_gap": 0.582,
+  "median_gap": 0.692
+ },
+ {
+  "clip": "Melee_Hook",
+  "frames": 12,
+  "share_close": 0.0,
+  "min_gap": 0.439,
+  "median_gap": 1.023
+ },
+ {
+  "clip": "Melee_Hook_Rec",
+  "frames": 15,
+  "share_close": 0.0,
+  "min_gap": 0.44,
+  "median_gap": 0.662
+ },
+ {
+  "clip": "NinjaJump_Idle_Loop",
+  "frames": 49,
+  "share_close": 0.0,
+  "min_gap": 1.19,
+  "median_gap": 1.193
+ },
+ {
+  "clip": "NinjaJump_Land",
+  "frames": 31,
+  "share_close": 0.0,
+  "min_gap": 0.681,
+  "median_gap": 0.734
+ },
+ {
+  "clip": "NinjaJump_Start",
+  "frames": 24,
+  "share_close": 0.0,
+  "min_gap": 0.727,
+  "median_gap": 1.202
+ },
+ {
+  "clip": "OverhandThrow",
+  "frames": 33,
+  "share_close": 0.0,
+  "min_gap": 0.675,
+  "median_gap": 1.054
+ },
+ {
+  "clip": "PickUp_Table",
+  "frames": 21,
+  "share_close": 0.0,
+  "min_gap": 0.552,
+  "median_gap": 0.675
+ },
+ {
+  "clip": "Punch_Cross",
+  "frames": 25,
+  "share_close": 0.0,
+  "min_gap": 0.437,
+  "median_gap": 0.48
+ },
+ {
+  "clip": "Punch_Jab",
+  "frames": 21,
+  "share_close": 0.0,
+  "min_gap": 0.436,
+  "median_gap": 0.569
+ },
+ {
+  "clip": "Push_Loop",
+  "frames": 65,
+  "share_close": 0.0,
+  "min_gap": 0.454,
+  "median_gap": 0.454
+ },
+ {
+  "clip": "Roll",
+  "frames": 36,
+  "share_close": 0.0,
+  "min_gap": 0.56,
+  "median_gap": 0.722
+ },
+ {
+  "clip": "Shield_Dash",
+  "frames": 27,
+  "share_close": 0.0,
+  "min_gap": 0.672,
+  "median_gap": 0.962
+ },
+ {
+  "clip": "Shield_OneShot",
+  "frames": 21,
+  "share_close": 0.0,
+  "min_gap": 0.672,
+  "median_gap": 0.723
+ },
+ {
+  "clip": "Sitting_Enter",
+  "frames": 32,
+  "share_close": 0.0,
+  "min_gap": 0.438,
+  "median_gap": 0.455
+ },
+ {
+  "clip": "Sitting_Exit",
+  "frames": 25,
+  "share_close": 0.0,
+  "min_gap": 0.438,
+  "median_gap": 0.462
+ },
+ {
+  "clip": "Sitting_Idle_Loop",
+  "frames": 41,
+  "share_close": 0.0,
+  "min_gap": 0.438,
+  "median_gap": 0.438
+ },
+ {
+  "clip": "Sitting_Talking_Loop",
+  "frames": 71,
+  "share_close": 0.0,
+  "min_gap": 0.373,
+  "median_gap": 0.396
+ },
+ {
+  "clip": "Slide_Exit",
+  "frames": 13,
+  "share_close": 0.0,
+  "min_gap": 0.884,
+  "median_gap": 0.927
+ },
+ {
+  "clip": "Slide_Loop",
+  "frames": 49,
+  "share_close": 0.0,
+  "min_gap": 0.897,
+  "median_gap": 0.93
+ },
+ {
+  "clip": "Slide_Start",
+  "frames": 21,
+  "share_close": 0.0,
+  "min_gap": 0.884,
+  "median_gap": 0.952
+ },
+ {
+  "clip": "Spell_Simple_Enter",
+  "frames": 13,
+  "share_close": 0.0,
+  "min_gap": 0.679,
+  "median_gap": 0.979
+ },
+ {
+  "clip": "Spell_Simple_Exit",
+  "frames": 11,
+  "share_close": 0.0,
+  "min_gap": 0.685,
+  "median_gap": 1.039
+ },
+ {
+  "clip": "Spell_Simple_Idle_Loop",
+  "frames": 51,
+  "share_close": 0.0,
+  "min_gap": 1.151,
+  "median_gap": 1.176
+ },
+ {
+  "clip": "Spell_Simple_Shoot",
+  "frames": 13,
+  "share_close": 0.0,
+  "min_gap": 1.146,
+  "median_gap": 1.17
+ },
+ {
+  "clip": "Sprint_Loop",
+  "frames": 17,
+  "share_close": 0.0,
+  "min_gap": 0.68,
+  "median_gap": 0.808
+ },
+ {
+  "clip": "Swim_Fwd_Loop",
+  "frames": 33,
+  "share_close": 0.0,
+  "min_gap": 0.324,
+  "median_gap": 0.58
+ },
+ {
+  "clip": "Swim_Idle_Loop",
+  "frames": 81,
+  "share_close": 0.0,
+  "min_gap": 1.139,
+  "median_gap": 1.217
+ },
+ {
+  "clip": "Sword_Attack",
+  "frames": 37,
+  "share_close": 0.0,
+  "min_gap": 0.974,
+  "median_gap": 1.207
+ },
+ {
+  "clip": "Sword_Block",
+  "frames": 30,
+  "share_close": 0.0,
+  "min_gap": 0.645,
+  "median_gap": 0.968
+ },
+ {
+  "clip": "Sword_Dash",
+  "frames": 38,
+  "share_close": 0.0,
+  "min_gap": 0.251,
+  "median_gap": 1.229
+ },
+ {
+  "clip": "Sword_Heavy_Combo",
+  "frames": 105,
+  "share_close": 0.0,
+  "min_gap": 0.291,
+  "median_gap": 0.876
+ },
+ {
+  "clip": "Sword_Idle",
+  "frames": 41,
+  "share_close": 0.0,
+  "min_gap": 0.995,
+  "median_gap": 1.007
+ },
+ {
+  "clip": "Sword_Regular_A",
+  "frames": 11,
+  "share_close": 0.0,
+  "min_gap": 0.43,
+  "median_gap": 0.696
+ },
+ {
+  "clip": "Sword_Regular_A_Rec",
+  "frames": 24,
+  "share_close": 0.0,
+  "min_gap": 0.411,
+  "median_gap": 0.68
+ },
+ {
+  "clip": "Sword_Regular_B",
+  "frames": 13,
+  "share_close": 0.0,
+  "min_gap": 0.206,
+  "median_gap": 0.835
+ },
+ {
+  "clip": "Sword_Regular_B_Rec",
+  "frames": 25,
+  "share_close": 0.0,
+  "min_gap": 0.675,
+  "median_gap": 1.174
+ },
+ {
+  "clip": "Sword_Regular_C",
+  "frames": 49,
+  "share_close": 0.0,
+  "min_gap": 0.675,
+  "median_gap": 0.878
+ },
+ {
+  "clip": "Sword_Regular_Combo",
+  "frames": 73,
+  "share_close": 0.0,
+  "min_gap": 0.208,
+  "median_gap": 0.856
+ },
+ {
+  "clip": "TreeChopping_Loop",
+  "frames": 24,
+  "share_close": 0.0,
+  "min_gap": 0.876,
+  "median_gap": 1.081
+ },
+ {
+  "clip": "Walk_Carry_Loop",
+  "frames": 49,
+  "share_close": 0.0,
+  "min_gap": 0.47,
+  "median_gap": 0.479
+ },
+ {
+  "clip": "Walk_Formal_Loop",
+  "frames": 33,
+  "share_close": 0.0,
+  "min_gap": 0.628,
+  "median_gap": 0.636
+ },
+ {
+  "clip": "Walk_Loop",
+  "frames": 33,
+  "share_close": 0.0,
+  "min_gap": 0.612,
+  "median_gap": 0.645
+ },
+ {
+  "clip": "Yes",
+  "frames": 61,
+  "share_close": 0.0,
+  "min_gap": 0.647,
+  "median_gap": 0.888
+ },
+ {
+  "clip": "Zombie_Idle_Loop",
+  "frames": 33,
+  "share_close": 0.0,
+  "min_gap": 0.682,
+  "median_gap": 0.703
+ },
+ {
+  "clip": "Zombie_Scratch",
+  "frames": 44,
+  "share_close": 0.0,
+  "min_gap": 0.729,
+  "median_gap": 0.838
+ },
+ {
+  "clip": "Zombie_Walk_Fwd_Loop",
+  "frames": 33,
+  "share_close": 0.0,
+  "min_gap": 0.745,
+  "median_gap": 0.776
+ }
+]
