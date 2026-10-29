@@ -17,7 +17,7 @@ var player_fn: Callable = Callable()   ## () -> Node3D (where "damage taken" num
 func _init() -> void:
 	name = "CombatText"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)   # whole screen (the plain preset left it 0x0, 2026-10-29)
 
 
 func bind(melee: Node, graves: Node, p_player_fn: Callable) -> void:

@@ -85,6 +85,7 @@ func setup(pilot: Node) -> void:
 		set_physics_process(false)
 		return
 	active = true
+	_hide_pilot_hud.call_deferred(pilot)   # story mode only (review 2026-10-29: was before the wanted() check)
 	layer = CanvasLayer.new()
 	layer.name = "OpeningHUD"
 	add_child(layer)
@@ -201,7 +202,7 @@ func _hud() -> void:
 	fade_rect = ColorRect.new()
 	fade_rect.color = Color(0, 0, 0, 0)
 	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(fade_rect)
 
 
@@ -611,10 +612,63 @@ func _physics_process(delta: float) -> void:
 		_clash_step(delta)
 
 
+## Objective markers (2026-10-29, "you can't do anything"): a gold arrow over every target of the active beat that is
+## not done yet, seen through walls, so the first thing on screen says where to go. Targets are the beat's objective
+## ids (opening_beat_objectives.json): an Interactable with that id, else a site marker of that id. MQ02 beats work too.
+var markers: Array[Label3D] = []
+var marker_tick: float = 0.0
+
+
+func _update_markers() -> void:
+	var b := beat()
+	var want: Array[Vector3] = []
+	var done: Array = quest.call("done_targets", b)
+	var by_id: Dictionary = {}
+	for n: Node in get_tree().get_nodes_in_group(InteractionScript.GROUP):
+		by_id[str(n.get("id"))] = n
+	for t: Variant in (quest.call("objective", b) as Dictionary).get("targets", []):
+		var id := str(t)
+		if done.has(id):
+			continue
+		var it: Node3D = by_id.get(id) as Node3D
+		if it != null:
+			if it.is_visible_in_tree() and bool(it.call("is_available")):
+				want.append(it.global_position + Vector3(0, 2.6 if bool(it.get("chest")) else 1.7, 0))
+		else:
+			var at: Vector3 = sites.call("pos", id)
+			if at != Vector3.ZERO:
+				want.append(at + Vector3(0, 2.2, 0))
+	while markers.size() < want.size():
+		var m := Label3D.new()
+		m.name = "ObjectiveMarker"
+		m.text = "▼"
+		m.font_size = 96
+		m.pixel_size = 0.004
+		m.outline_size = 14
+		m.modulate = Color(1.0, 0.8, 0.25)
+		m.outline_modulate = Color(0, 0, 0, 0.85)
+		m.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		m.no_depth_test = true
+		m.fixed_size = false
+		host.world.add_child(m)
+		markers.append(m)
+	for i: int in markers.size():
+		markers[i].visible = i < want.size()
+		if i < want.size():
+			markers[i].global_position = want[i] + Vector3(0, 0.12 * sin(Time.get_ticks_msec() * 0.004), 0)
+			# Far targets (the wagon is ~180 m off) grow with distance so the arrow stays readable.
+			var d := markers[i].global_position.distance_to(player().global_position) if player() != null else 0.0
+			markers[i].scale = Vector3.ONE * maxf(1.0, d / 12.0)
+
+
 func _process(delta: float) -> void:
 	if not active:
 		return
 	_refresh_hud()
+	marker_tick -= delta
+	if marker_tick <= 0.0:
+		marker_tick = 0.0
+		_update_markers()
 	if toast_left > 0.0:
 		toast_left -= delta
 		if toast_left <= 0.0:
@@ -688,3 +742,18 @@ class ClashDirector extends RefCounted:
 			else:
 				hold = 0.0
 		return out
+
+
+## Tyler's first play (2026-10-29): the old pilot help panel and tool-belt text sat under the new HUD. In story mode
+## they are hidden (the "Tools / profession gear" button stays). Capture and verify runs never reach here.
+func _hide_pilot_hud(pilot: Node) -> void:
+	var hl = pilot.get("hud_label")
+	if hl is Control:
+		var box: Control = hl.get_parent() if hl.get_parent() is PanelContainer else hl
+		box.visible = false
+	var sr = pilot.get("starter_resources")
+	if sr != null:
+		var tl = sr.get("label")
+		if tl is Control:
+			var tbox: Control = tl.get_parent() if tl.get_parent() is PanelContainer else tl
+			tbox.visible = false

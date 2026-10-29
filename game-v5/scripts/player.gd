@@ -48,8 +48,10 @@ func _ready() -> void:
 		if animator.has_animation("ual1/Idle"):animator.play("ual1/Idle")
 	gathering_visual=load("res://scripts/gathering_visual.gd").new();visual.add_child(gathering_visual);gathering_visual.setup(self)
 	camera=Camera3D.new();camera.fov=68;camera.near=.12;camera.far=210;add_child(camera);camera.current=true
-	if not automatic:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	# Click controls (Tyler 2026-10-29, canon ch39 WoW-style): the cursor stays free; hold right mouse to look.
+	if not automatic:Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 
+var look_cursor:=Vector2.ZERO
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:
 		yaw-=event.relative.x*.0025;pitch=clampf(pitch-event.relative.y*.0025,-.8,.45)
@@ -57,7 +59,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.keycode==KEY_ESCAPE:Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 		if event.keycode==KEY_F6:_save_checkpoint()
 		if event.keycode==KEY_F9:_load_checkpoint()
-	if event is InputEventMouseButton and event.pressed and not automatic:Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+	# Right mouse held = camera look; on release the cursor comes back where it was (interaction.gd tells a click
+	# from a drag, so letting go after turning never uses anything).
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT and not automatic:
+		if event.pressed:look_cursor=get_viewport().get_mouse_position();Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+		elif Input.mouse_mode==Input.MOUSE_MODE_CAPTURED:Input.mouse_mode=Input.MOUSE_MODE_VISIBLE;Input.warp_mouse(look_cursor)
 
 func _physics_process(delta: float) -> void:
 	physics_frames+=1

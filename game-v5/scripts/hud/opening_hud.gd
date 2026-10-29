@@ -50,7 +50,7 @@ func setup(pilot: Node) -> void:
 	root = Control.new()
 	root.name = "STANDIN_HUD"
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
 	layer.move_child(root, 0)   # under the dialogue panel, toasts and the fade
 	_hide_old_standins()

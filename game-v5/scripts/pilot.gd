@@ -217,7 +217,9 @@ func _apply_time() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_N:
-		night_mode=not night_mode;_apply_time()
+		# Story mode owns N (learn prompt) and day/night (review 2026-10-29): the pilot toggle is off there.
+		var op=get_node_or_null(^"OpeningMQ01")
+		if op==null or not bool(op.get("active")):night_mode=not night_mode;_apply_time()
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_M:
 		audio_muted=not audio_muted;audio_mute_toggles+=1
 
