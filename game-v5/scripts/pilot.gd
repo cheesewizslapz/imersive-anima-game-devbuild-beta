@@ -122,6 +122,10 @@ func _ready() -> void:
 	world=Node3D.new();world.name="PilotWorld";add_child(world)
 	_materials();_lighting();_terrain();_homestead();_household_detail();_interior_finish();_house_cladding();_forest();_background_forest();_native_layers();_violet_flora();_native_tree_study();_trail_ecology();_dressing();forest_accents=load("res://scripts/forest_accents.gd").new().build(self);_player();_ui();_ambience();_apply_time()
 	starter_resources=load("res://scripts/starter_resources.gd").new();add_child(starter_resources);starter_resources.setup(self)
+	var fp_campaign=load("res://scripts/core/campaign_state.gd").new();add_child(fp_campaign);fp_campaign.setup(self)  # first-playable S1
+	var fp_opening=load("res://scripts/world/opening_mq01.gd").new();add_child(fp_opening);fp_opening.setup(self)  # first-playable S2
+	var fp_mq02=load("res://scripts/world/opening_mq02.gd").new();add_child(fp_mq02);fp_mq02.setup(self)  # first-playable S3
+	var fp_hud=load("res://scripts/hud/opening_hud.gd").new();add_child(fp_hud);fp_hud.setup(self)  # first-playable S4
 	_apply_perf_flags()
 	if native_motion and native_isolated:
 		for child in world.get_children():

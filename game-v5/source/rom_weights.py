@@ -31,7 +31,8 @@ for a in args[2:]:
             f_, n_ = fr.split("/")
             STRENGTH[r_] = (float(f_), int(n_))
 R = os.path.join(D, "review")
-bpy.ops.wm.open_mainfile(filepath=os.path.join(R, "mannequin_grey.blend"))
+BLEND = next((a[6:] for a in args[2:] if a.startswith("blend=")), os.path.join(R, "mannequin_grey.blend"))
+bpy.ops.wm.open_mainfile(filepath=BLEND)
 scene = bpy.context.scene
 rig = bpy.data.objects["Mannequin_Rig"]
 body = bpy.data.objects["Mannequin"]
@@ -47,6 +48,13 @@ def W(v, name):
     if name.startswith("upperarm_") and f"deltoid_helper_{name[-1]}" in GI:
         hi = GI[f"deltoid_helper_{name[-1]}"]
         w += next((g.weight for g in v.groups if g.group == hi), 0.0)
+    # round 2 (2026-10-28): knee and glute helpers took weight half from each neighbour, so give half back here
+    for prefix, helper in (("thigh_", "knee_helper_"), ("calf_", "knee_helper_"), ("thigh_", "glute_helper_"), ("pelvis", "glute_helper_")):
+        if name.startswith(prefix):
+            for s in (("l", "r") if prefix == "pelvis" else (name[-1],)):
+                if f"{helper}{s}" in GI:
+                    hi = GI[f"{helper}{s}"]
+                    w += 0.5 * next((g.weight for g in v.groups if g.group == hi), 0.0)
     return w
 
 

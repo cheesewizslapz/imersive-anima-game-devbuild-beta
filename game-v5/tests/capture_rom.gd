@@ -5,7 +5,7 @@ extends SceneTree
 ## Pose timing: keys are CONSTANT (verified at bake time), one pose every 10 frames; we sample at (frame + 4) / fps.
 ## Every captured pose is CHECKED against Blender: bone-to-child directions exported with the bake must match within 5 deg,
 ## otherwise the job FAILS (council 2026-10-28: an unchecked capture showed the wrong poses). Prints CAPTURE RESULT PASS|FAIL.
-const POSES := ["arm_behind_head_l", "arm_overhead_l", "arm_across_l", "shrug_l", "deep_squat", "twist"]
+const POSES := ["arm_behind_head_l", "arm_overhead_l", "arm_across_l", "shrug_l", "deep_squat", "twist", "thigh_lift_l"]
 func _initialize() -> void:_run.call_deferred()
 func _find(n: Node, cls: String) -> Array:
 	var out := []
@@ -67,6 +67,7 @@ func _run() -> void:
 			if deg > 5.0:bad.append("%s %s off by %.1f deg" % [p, key, deg])
 		var bn := "upperarm_l"
 		if p == "deep_squat":bn = "thigh_l"
+		elif p == "thigh_lift_l":bn = "calf_l"
 		elif p == "twist":bn = "spine_02"
 		var bi := skel.find_bone(bn)
 		var target: Vector3 = (skel.global_transform * skel.get_bone_global_pose(bi)).origin

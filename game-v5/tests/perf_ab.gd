@@ -17,8 +17,6 @@ var shot_cases := false
 var timeline_s := 0
 var night := false
 var sweep := false
-var night := false
-var sweep := false
 const WARM := 60
 const FRAMES := 200
 
@@ -295,17 +293,10 @@ func _run() -> void:
 		elif a.begins_with("--timeline="):timeline_s=int(a.substr(11))
 		elif a=="--night":night=true
 		elif a=="--sweep":sweep=true
-		elif a=="--night":night=true
-		elif a=="--sweep":sweep=true
 	fixed_cam=Camera3D.new();fixed_cam.fov=actor.camera.fov if actor.camera else 70.0;root.add_child(fixed_cam)
 	vp=root.get_viewport_rid();RenderingServer.viewport_set_measure_render_time(vp,true)
 	var report={"tag":tag,"adapter":RenderingServer.get_video_adapter_name(),"window":[root.size.x,root.size.y],
 		"args":OS.get_cmdline_user_args(),"mesh_lod_threshold":root.mesh_lod_threshold,"msaa_3d":root.msaa_3d,"sun_shadow_distance":scene.scene_sun.directional_shadow_max_distance,"placement_hash":scene._placement_hash(),"frames_per_sample":FRAMES,"spots":{}}
-	if night:
-		scene.night_mode=true;scene._apply_time()
-	if sweep:
-		spots=range(resources.nodes.size()).map(func(i):return i)+["house"]
-	report["night"]=night
 	if night:
 		scene.night_mode=true;scene._apply_time()
 	if sweep:

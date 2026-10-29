@@ -1,0 +1,389 @@
+[
+ {
+  "id": "OPEN_LINE_001",
+  "beat": "OPEN01",
+  "speaker": "ROLE_BROTHER",
+  "condition": "first",
+  "line": "How far are you actually going?",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_002",
+  "beat": "OPEN01",
+  "speaker": "PLAYER",
+  "condition": "first",
+  "line": "Far enough to meet people we have only heard about.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_003",
+  "beat": "OPEN01",
+  "speaker": "ROLE_SISTER",
+  "condition": "first",
+  "line": "Then remember their names. You always forget the best part.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_004",
+  "beat": "OPEN01",
+  "speaker": "ROLE_PARENT_A",
+  "condition": "first",
+  "line": "Eat before you decide how enormous your adventure is.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_005",
+  "beat": "OPEN01",
+  "speaker": "ROLE_PARENT_B",
+  "condition": "first",
+  "line": "Find out for yourself. Come home and tell us.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_006",
+  "beat": "OPEN02",
+  "speaker": "ROLE_PARENT_A",
+  "condition": "first",
+  "line": "You can buy another shirt. Take the food.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_007",
+  "beat": "OPEN02",
+  "speaker": "ROLE_BROTHER",
+  "condition": "repeat",
+  "line": "The pack is ready. You have checked it three times.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_008",
+  "beat": "OPEN03",
+  "speaker": "ROLE_SISTER",
+  "condition": "keepsake:letter",
+  "line": "That one folds small. Read it when the road feels too quiet.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_009",
+  "beat": "OPEN03",
+  "speaker": "ROLE_SISTER",
+  "condition": "keepsake:tool",
+  "line": "Try to bring it back with a better story than a broken handle.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_010",
+  "beat": "OPEN03",
+  "speaker": "ROLE_SISTER",
+  "condition": "keepsake:token",
+  "line": "Keep it somewhere you will actually find it.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_011",
+  "beat": "OPEN03",
+  "speaker": "ROLE_SISTER",
+  "condition": "keepsake:none",
+  "line": "Then leave room for something you find yourself.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_012",
+  "beat": "OPEN04",
+  "speaker": "ROLE_PARENT_B",
+  "condition": "first",
+  "line": "Write when you reach town.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_013",
+  "beat": "OPEN04",
+  "speaker": "PLAYER",
+  "condition": "first",
+  "line": "I will. And I will come back with stories.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_014",
+  "beat": "OPEN04",
+  "speaker": "ROLE_PARENT_A",
+  "condition": "return",
+  "line": "Back for something, or back to tell us? Either way, come in.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_015",
+  "beat": "OPEN07",
+  "speaker": "PLAYER",
+  "condition": "optional",
+  "line": "I wonder how far the road goes.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_016",
+  "beat": "OPEN09",
+  "speaker": "JOURNAL",
+  "condition": "first",
+  "line": "Two enormous creatures collided above the camp. I reached shelter. I do not know what they were.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_017",
+  "beat": "OPEN10",
+  "speaker": "NPC001",
+  "condition": "first",
+  "line": "Easy now. We are both still here. You there—mind the bend. Something is after the spilled food.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_018",
+  "beat": "OPEN10",
+  "speaker": "PLAYER",
+  "condition": "first",
+  "line": "Is the animal hurt?",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_019",
+  "beat": "OPEN10",
+  "speaker": "NPC001",
+  "condition": "first",
+  "line": "Frightened. I have it. Clear that approach and I can see to the wagon.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_020",
+  "beat": "OPEN11",
+  "speaker": "NPC001",
+  "condition": "approach_safe",
+  "line": "That gives us room. Thank you. The marked loads are close; leave the loose scraps.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_021",
+  "beat": "OPEN12",
+  "speaker": "NPC001",
+  "condition": "cargo:one",
+  "line": "That is one. The mark on the side tells me who is waiting for it.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_022",
+  "beat": "OPEN12",
+  "speaker": "NPC001",
+  "condition": "cargo:three",
+  "line": "All three. Nothing important left under the wheels, then.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_023",
+  "beat": "OPEN13",
+  "speaker": "NPC001",
+  "condition": "load:lamps",
+  "line": "Lamps first. Sensible. Someone is expecting to finish work after sunset.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_024",
+  "beat": "OPEN13",
+  "speaker": "NPC001",
+  "condition": "load:food",
+  "line": "Food first. You will get along with the people waiting for that parcel.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_025",
+  "beat": "OPEN13",
+  "speaker": "NPC001",
+  "condition": "load:fittings",
+  "line": "Fittings first. Ketta would approve, then tell us we stacked them badly.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_026",
+  "beat": "OPEN14",
+  "speaker": "NPC001",
+  "condition": "leg_a",
+  "line": "We will stop at the broad patch ahead. No use rushing a wheel I do not trust.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_027",
+  "beat": "OPEN14",
+  "speaker": "NPC001",
+  "condition": "leg_b",
+  "line": "Listen. Hammers. We are close enough for someone else to complain about this wheel.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_028",
+  "beat": "OPEN15",
+  "speaker": "NPC003",
+  "condition": "first",
+  "line": "Bartle! Is that wheel leaning, or have you improved the road again?",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_029",
+  "beat": "OPEN15",
+  "speaker": "NPC001",
+  "condition": "first",
+  "line": "Neither. This is the one who got us moving again.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_030",
+  "beat": "OPEN16",
+  "speaker": "NPC003",
+  "condition": "first",
+  "line": "Good work getting the load off it. Leave it here while I look underneath.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_031",
+  "beat": "OPEN16",
+  "speaker": "NPC004",
+  "condition": "first",
+  "line": "Tell me where it happened when you have had a breath. We can warn the next cart.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_032",
+  "beat": "OPEN16",
+  "speaker": "PLAYER",
+  "condition": "clash:describe",
+  "line": "There were two creatures above my camp. Bigger than anything I have seen. They struck each other.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_033",
+  "beat": "OPEN16",
+  "speaker": "NPC004",
+  "condition": "clash:describe",
+  "line": "I will write down what you saw. I will not pretend I know what it means.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_034",
+  "beat": "OPEN16",
+  "speaker": "PLAYER",
+  "condition": "clash:brief",
+  "line": "The road was dangerous. I would rather talk after I have eaten.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_035",
+  "beat": "OPEN16",
+  "speaker": "NPC004",
+  "condition": "clash:brief",
+  "line": "Then eat. The warning can start with the bend and the wagon.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_036",
+  "beat": "OPEN16",
+  "speaker": "NPC003",
+  "condition": "bench:inspect",
+  "line": "Those benches are for shared work. Make something useful if you like. We do not charge you for a battered sword.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_037",
+  "beat": "OPEN17",
+  "speaker": "NPC323",
+  "condition": "first",
+  "line": "Wanted to see the world? You picked a decent place to start. Sit down.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_038",
+  "beat": "OPEN17",
+  "speaker": "NPC001",
+  "condition": "toast",
+  "line": "To someone who stopped when they could have kept walking.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_039",
+  "beat": "OPEN17",
+  "speaker": "PLAYER",
+  "condition": "toast:accept",
+  "line": "To finding the road less lonely than I expected.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_040",
+  "beat": "OPEN17",
+  "speaker": "NPC323",
+  "condition": "bed",
+  "line": "There is a bed upstairs. No account to settle tonight; Bartle has explained enough.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_041",
+  "beat": "OPEN17",
+  "speaker": "JOURNAL",
+  "condition": "rest",
+  "line": "I reached Old Crown Ford. They made room for me. I still cannot explain what happened above the camp.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_042",
+  "beat": "OPEN17",
+  "speaker": "NPC323",
+  "condition": "morning",
+  "line": "Morning. There is food left, and Bartle has already started arguing with a basket.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ },
+ {
+  "id": "OPEN_LINE_043",
+  "beat": "OPEN17",
+  "speaker": "NPC323",
+  "condition": "repeat",
+  "line": "Welcome back. Your usual corner is free.",
+  "interrupt": "Keep the selected branch and delivered line cursor; resume a safe exchange without replaying rewards. Brief acknowledgement remains available.",
+  "voice": "Text and subtitles required for first test; voice asset assignment follows the normal production pass."
+ }
+]

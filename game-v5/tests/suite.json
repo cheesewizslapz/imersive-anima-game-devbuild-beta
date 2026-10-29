@@ -477,6 +477,214 @@
    "timeout": 1800,
    "status": "active",
    "note": "not headless: speed fix 5 confirmation (house lights)"
+  },
+  {
+   "name": "mannequin_r2",
+   "prefix": "MANNEQUIN",
+   "pass": "MANNEQUIN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_mannequin.gd",
+    "--",
+    "--glb=res://assets/characters/mannequin/mannequin_r2_candidate.glb",
+    "--bones=67"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "retired",
+   "note": "candidate approved 2026-10-29 and now mannequin_grey.glb"
+  },
+  {
+   "name": "rom_capture_rom_today",
+   "prefix": "CAPTURE",
+   "pass": "CAPTURE RESULT PASS",
+   "args": [
+    "--resolution",
+    "640x640",
+    "--script",
+    "res://tests/capture_rom.gd",
+    "--",
+    "res://assets/characters/mannequin/rom/rom_today.glb",
+    "res://assets/characters/mannequin/rom/rom_today.glb.frames.json",
+    "res://assets/characters/mannequin/review",
+    "rom_today"
+   ],
+   "tier": "all",
+   "timeout": 300,
+   "status": "active",
+   "note": "not headless: round-2 range-of-motion frames rendered in Godot (pose directions checked against Blender)"
+  },
+  {
+   "name": "rom_capture_rom_r2",
+   "prefix": "CAPTURE",
+   "pass": "CAPTURE RESULT PASS",
+   "args": [
+    "--resolution",
+    "640x640",
+    "--script",
+    "res://tests/capture_rom.gd",
+    "--",
+    "res://assets/characters/mannequin/rom/rom_r2.glb",
+    "res://assets/characters/mannequin/rom/rom_r2.glb.frames.json",
+    "res://assets/characters/mannequin/review",
+    "rom_r2"
+   ],
+   "tier": "all",
+   "timeout": 300,
+   "status": "active",
+   "note": "not headless: round-2 range-of-motion frames rendered in Godot (pose directions checked against Blender)"
+  },
+  {
+   "name": "progress",
+   "prefix": "PROGRESS",
+   "pass": "PROGRESS RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_progress.gd"
+   ],
+   "tier": "core",
+   "timeout": 300,
+   "status": "active",
+   "note": "first-playable S1 (2026-10-29)"
+  },
+  {
+   "name": "campaign_save",
+   "prefix": "CAMPAIGN",
+   "pass": "CAMPAIGN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_campaign_save.gd"
+   ],
+   "tier": "core",
+   "timeout": 300,
+   "status": "active",
+   "note": "first-playable S1 (2026-10-29)"
+  },
+  {
+   "name": "reward_sum",
+   "prefix": "REWARD",
+   "pass": "REWARD RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_reward_sum.gd"
+   ],
+   "tier": "core",
+   "timeout": 300,
+   "status": "active",
+   "note": "first-playable S1 (2026-10-29)"
+  },
+  {
+   "name": "mq01_flow",
+   "prefix": "MQ01FLOW",
+   "pass": "MQ01FLOW RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_mq01_flow.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active",
+   "note": "first-playable S2 (2026-10-29)"
+  },
+  {
+   "name": "mq01_resume",
+   "prefix": "MQ01RESUME",
+   "pass": "MQ01RESUME RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_mq01_resume.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active",
+   "note": "first-playable S2 (2026-10-29)"
+  },
+  {
+   "name": "scavenger_fight",
+   "prefix": "SCAVENGER",
+   "pass": "SCAVENGER RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_scavenger_fight.gd"
+   ],
+   "tier": "core",
+   "timeout": 300,
+   "status": "active",
+   "note": "first-playable S3 (2026-10-29)"
+  },
+  {
+   "name": "death_respawn",
+   "prefix": "DEATH",
+   "pass": "DEATH RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_death_respawn.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active",
+   "note": "first-playable S3 (2026-10-29)"
+  },
+  {
+   "name": "mq02_flow",
+   "prefix": "MQ02FLOW",
+   "pass": "MQ02FLOW RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_mq02_flow.gd"
+   ],
+   "tier": "core",
+   "timeout": 900,
+   "status": "active",
+   "note": "first-playable S3 (2026-10-29)"
+  },
+  {
+   "name": "hud_smoke",
+   "prefix": "HUDSMOKE",
+   "pass": "HUDSMOKE RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_hud_smoke.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 600,
+   "status": "active",
+   "note": "first-playable S4 (2026-10-29)"
+  },
+  {
+   "name": "playthrough",
+   "prefix": "PLAYTHROUGH",
+   "pass": "PLAYTHROUGH RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_playthrough.gd"
+   ],
+   "tier": "all",
+   "timeout": 1500,
+   "status": "active",
+   "note": "first-playable S4 (2026-10-29)"
   }
  ]
 }

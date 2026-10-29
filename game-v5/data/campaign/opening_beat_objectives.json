@@ -1,0 +1,22 @@
+{
+ "note": "First-playable S2 (2026-10-29). PROVISIONAL objective mapping: each beat's canon action text (opening_build_beats.csv) turned into one objective type, its target ids (55:108-139 markers and 44 roles) and how many targets are needed. Text is player-facing tracker text. Types: talk, interact, choose, goto, rest, survive, kill, collect, escort.",
+ "beats": {
+  "OPEN01": {"type": "talk", "targets": ["ROLE_PARENT_A", "ROLE_PARENT_B", "ROLE_BROTHER", "ROLE_SISTER", "OPEN_PACK"], "count": 1, "text": "Have breakfast with your family, or say you are ready to pack."},
+  "OPEN02": {"type": "interact", "targets": ["OPEN_PACK"], "count": 1, "text": "Check the half-ready pack by the door."},
+  "OPEN03": {"type": "choose", "targets": ["OPEN_KEEPSAKE_SHELF"], "count": 1, "text": "Choose a keepsake from the shelf, or leave them here."},
+  "OPEN04": {"type": "goto", "targets": ["OPEN_HOME_GATE"], "count": 1, "text": "Say goodbye if you like, then go out through the garden gate."},
+  "OPEN05": {"type": "interact", "targets": ["OPEN_CAMP_WATER", "OPEN_CAMP_SHELTER"], "count": 2, "text": "Follow the path. Check the water and the dry shelter."},
+  "OPEN06": {"type": "choose", "targets": ["OPEN_CAMP_SUPPLIES"], "count": 1, "text": "Sort out food at the camp supplies."},
+  "OPEN07": {"type": "rest", "targets": ["OPEN_CAMP_FIRE"], "count": 1, "text": "Rest by the fire until evening when you are ready."},
+  "OPEN08": {"type": "survive", "targets": ["OPEN_CLASH_SAFE"], "count": 1, "text": "Get to the solid shelter. Stay out of the marked debris."},
+  "OPEN09": {"type": "collect", "targets": ["OPEN_CAMP_SUPPLIES"], "count": 1, "text": "Check the camp, recover your pack and take the road toward help."},
+  "OPEN10": {"type": "talk", "targets": ["NPC001"], "count": 1, "text": "Speak to the man holding the frightened animal by the wagon."},
+  "OPEN11": {"type": "kill", "targets": ["OPEN_SCAVENGER_A", "OPEN_SCAVENGER_B", "OPEN_SCAVENGER_C"], "count": 3, "text": "Drive off the scavengers at the bend."},
+  "OPEN12": {"type": "collect", "targets": ["OPEN_CARGO_A", "OPEN_CARGO_B", "OPEN_CARGO_C"], "count": 3, "text": "Recover the three marked cargo pieces."},
+  "OPEN13": {"type": "choose", "targets": ["OPEN_BARTLE"], "count": 1, "text": "Tell Bartle which load goes first."},
+  "OPEN14": {"type": "escort", "targets": ["OPEN_WAGON_BAY_A", "OPEN_WAGON_BAY_B"], "count": 2, "text": "Bring the wagon through both stretches of road."},
+  "OPEN15": {"type": "goto", "targets": ["SITE_OPEN_TOWN"], "count": 1, "text": "Enter the trading yard."},
+  "OPEN16": {"type": "talk", "targets": ["OPEN_KETTA", "OPEN_ELDA"], "count": 2, "text": "Meet Ketta and Elda at the wagon."},
+  "OPEN17": {"type": "rest", "targets": ["OPEN_INN_BED"], "count": 1, "text": "Have supper at the inn, then use the bed upstairs."}
+ }
+}

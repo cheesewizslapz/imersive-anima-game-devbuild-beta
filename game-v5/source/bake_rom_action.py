@@ -76,6 +76,12 @@ assert n_keys > 0 and n_const == n_keys, f"interpolation not constant: {n_const}
 print("ROMBAKE constant keys", n_const, "of", n_keys)
 bpy.context.scene.frame_start, bpy.context.scene.frame_end = 1, max(frames.values())
 rig.animation_data.action = act
+# round 2: bake any shape-key mix (the bulk) into the mesh for this test export only (the .blend is never saved)
+for o in [c for c in rig.children if c.type == "MESH" and c.data.shape_keys]:
+    bpy.ops.object.select_all(action="DESELECT")
+    bpy.context.view_layer.objects.active = o
+    o.select_set(True)
+    bpy.ops.object.shape_key_remove(all=True, apply_mix=True)
 bpy.ops.object.select_all(action="DESELECT")
 for o in [rig] + [c for c in rig.children if c.type == "MESH"]:
     o.select_set(True)

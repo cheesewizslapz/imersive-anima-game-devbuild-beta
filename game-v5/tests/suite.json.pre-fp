@@ -1,0 +1,540 @@
+{
+ "note": "Immersive Anima v5 test jobs. Run only through: python -I tests/run_suite.py [--tier smoke|core|all] [--job NAME]. Each job gets a fresh throwaway save folder; player saves are never touched.",
+ "jobs": [
+  {
+   "name": "compile",
+   "prefix": "COMPILE",
+   "pass": "COMPILE RESULT PASS",
+   "args": [
+    "--headless",
+    "--script",
+    "res://tests/compile_all.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 300,
+   "status": "active"
+  },
+  {
+   "name": "boot",
+   "prefix": "BOOT",
+   "pass": "BOOT RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_boot.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "mannequin",
+   "prefix": "MANNEQUIN",
+   "pass": "MANNEQUIN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_mannequin.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "rom_capture_nohelper",
+   "prefix": "CAPTURE",
+   "pass": "CAPTURE RESULT PASS",
+   "args": [
+    "--resolution",
+    "640x640",
+    "--script",
+    "res://tests/capture_rom.gd",
+    "--",
+    "res://assets/characters/mannequin/rom/rom_nohelper.glb",
+    "res://assets/characters/mannequin/rom/rom_nohelper.glb.frames.json",
+    "res://assets/characters/mannequin/review",
+    "nohelper"
+   ],
+   "tier": "all",
+   "timeout": 300,
+   "status": "active",
+   "note": "not headless: renders ROM frames in Godot for review"
+  },
+  {
+   "name": "rom_capture_helper",
+   "prefix": "CAPTURE",
+   "pass": "CAPTURE RESULT PASS",
+   "args": [
+    "--resolution",
+    "640x640",
+    "--script",
+    "res://tests/capture_rom.gd",
+    "--",
+    "res://assets/characters/mannequin/rom/rom_helper.glb",
+    "res://assets/characters/mannequin/rom/rom_helper.glb.frames.json",
+    "res://assets/characters/mannequin/review",
+    "helper"
+   ],
+   "tier": "all",
+   "timeout": 300,
+   "status": "retired",
+   "note": "helpers removed 2026-10-28 (no gain, verified captures)"
+  },
+  {
+   "name": "gpu_breakdown",
+   "prefix": "GPU",
+   "pass": "GPU RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://scripts/measure_gpu_breakdown.gd",
+    "--",
+    "--out=res://evidence/gpu-breakdown.json"
+   ],
+   "tier": "all",
+   "timeout": 900,
+   "status": "active",
+   "note": "not headless: real GPU timer at the axe tree, follow camera, vsync off, 1600x900; measurement only, changes nothing"
+  },
+  {
+   "name": "perf_ab_base",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=base"
+   ],
+   "tier": "all",
+   "timeout": 1500,
+   "status": "active",
+   "note": "not headless: GPU A/B/A/B at gathering nodes 0 and 9, vsync off, 1600x900; measurement only"
+  },
+  {
+   "name": "perf_ab_lowpoly",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=lowpoly",
+    "--lowpoly-plants",
+    "--cases=none"
+   ],
+   "tier": "all",
+   "timeout": 1500,
+   "status": "active",
+   "note": "not headless: GPU A/B/A/B at gathering nodes 0 and 9, vsync off, 1600x900; measurement only"
+  },
+  {
+   "name": "perf_ab_fix1",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=fix1",
+    "--shots=res://evidence/perf-ab/shots"
+   ],
+   "tier": "all",
+   "timeout": 2400,
+   "status": "active",
+   "note": "not headless: speed fix 1 A/B at nodes 0, 9 and the porch, with before/after screenshots from the same camera"
+  },
+  {
+   "name": "perf_ab_fix2",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=fix2",
+    "--shots=res://evidence/perf-ab/shots"
+   ],
+   "tier": "all",
+   "timeout": 2400,
+   "status": "active",
+   "note": "not headless: speed fixes 1+2 A/B at nodes 0, 9 and the porch, revert shots from the same camera"
+  },
+  {
+   "name": "perf_ab_camcheck",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=camcheck",
+    "--cases=none",
+    "--shots=res://evidence/perf-ab/shots"
+   ],
+   "tier": "all",
+   "timeout": 600,
+   "status": "active",
+   "note": "not headless: fixed-camera framing check, baseline only"
+  },
+  {
+   "name": "perf_ab_fix3_probe",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=fix3probe",
+    "--only=sun_shadow_off,split_2,split_orthogonal,double_sided_to_on,plants_range_40,plants_range_25,lod_threshold_4,lod_threshold_16"
+   ],
+   "tier": "all",
+   "timeout": 2400,
+   "status": "active",
+   "note": "not headless: fixed camera; fix-3 candidates from the sun-shadow research, A/B/A/B at nodes 0, 9 and the porch"
+  },
+  {
+   "name": "perf_ab_lod",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=lod",
+    "--shots=res://evidence/perf-ab/shots",
+    "--shot-cases",
+    "--only=lod_threshold_2,lod_threshold_4,lod_threshold_8,lod_threshold_16"
+   ],
+   "tier": "all",
+   "timeout": 2400,
+   "status": "active",
+   "note": "not headless: fixed camera; mesh LOD threshold 2/4/8/16 A/B with a screenshot per case"
+  },
+  {
+   "name": "perf_ab_fix3",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=fix3",
+    "--only=lod_threshold_1,lod_threshold_4,sun_shadow_off"
+   ],
+   "tier": "all",
+   "timeout": 1800,
+   "status": "active",
+   "note": "not headless: fixed camera; confirms fix 3 (project LOD threshold 2) against LOD 1 and 4"
+  },
+  {
+   "name": "perf_timeline",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=timeline",
+    "--timeline=90"
+   ],
+   "tier": "all",
+   "timeout": 600,
+   "status": "active",
+   "note": "not headless: 90 s idle GPU timeline at node 0 from the fixed camera (bimodal-base diagnosis)"
+  },
+  {
+   "name": "perf_ab_trees",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=trees",
+    "--only=trees_hide_canopy,trees_noshadow_canopy,trees_hide_background,trees_noshadow_background,sun_shadow_off"
+   ],
+   "tier": "all",
+   "timeout": 1800,
+   "status": "active",
+   "note": "not headless: fixed camera; cost share of canopy and background trees (colour vs shadow)"
+  },
+  {
+   "name": "perf_ab_trees2",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=trees2",
+    "--only=trees_retoggle_canopy,trees_share_mat_canopy,trees_share_mat_background,trees_noshadow_canopy"
+   ],
+   "tier": "all",
+   "timeout": 1800,
+   "status": "active",
+   "note": "not headless: fixed camera; canopy retoggle effect, shared tree materials, canopy shadow share"
+  },
+  {
+   "name": "perf_ab_proxy",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=proxy",
+    "--shots=res://evidence/perf-ab/shots",
+    "--shot-cases",
+    "--only=canopy_shadow_proxy_0p25,canopy_shadow_proxy_0p1,trees_noshadow_canopy"
+   ],
+   "tier": "all",
+   "timeout": 1800,
+   "status": "active",
+   "note": "not headless: fixed camera; canopy shadow stand-in at lod_bias 0.25/0.1 vs no canopy shadow, with shots"
+  },
+  {
+   "name": "perf_ab_standin",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=standin",
+    "--shots=res://evidence/perf-ab/shots",
+    "--shot-cases",
+    "--only=shadow_standin_mesh,big_trees_noshadow"
+   ],
+   "tier": "all",
+   "timeout": 1800,
+   "status": "active",
+   "note": "not headless: fixed camera; canopy shadow stand-in mesh vs no big-tree shadows, with shots"
+  },
+  {
+   "name": "perf_ab_fix4",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=fix4",
+    "--shots=res://evidence/perf-ab/shots",
+    "--only=revert_fix4"
+   ],
+   "tier": "all",
+   "timeout": 1800,
+   "status": "active",
+   "note": "not headless: speed fix 4 (shadow stand-ins) confirmation"
+  },
+  {
+   "name": "perf_hash_nostandin",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=hash_nostandin",
+    "--cases=none",
+    "--no-shadow-standin"
+   ],
+   "tier": "all",
+   "timeout": 1800,
+   "status": "active",
+   "note": "not headless: speed fix 4 (shadow stand-ins) confirmation"
+  },
+  {
+   "name": "perf_sweep_day",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=sweep_day",
+    "--cases=none",
+    "--sweep",
+    "--shots=res://evidence/perf-ab/shots"
+   ],
+   "tier": "all",
+   "timeout": 1800,
+   "status": "active",
+   "note": "not headless: fixed-camera baseline at every gathering node and the porch (route sweep)"
+  },
+  {
+   "name": "perf_sweep_night",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=sweep_night",
+    "--cases=none",
+    "--sweep",
+    "--night",
+    "--shots=res://evidence/perf-ab/shots"
+   ],
+   "tier": "all",
+   "timeout": 1800,
+   "status": "active",
+   "note": "not headless: fixed-camera baseline at every gathering node and the porch (route sweep)"
+  },
+  {
+   "name": "perf_ab_house",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=house",
+    "--shots=res://evidence/perf-ab/shots",
+    "--shot-cases",
+    "--only=omni_dual_paraboloid,omni_mask_no_foliage,porch_shadows_off,omni_shadows_off"
+   ],
+   "tier": "all",
+   "timeout": 1800,
+   "status": "active",
+   "note": "not headless: fixed camera; house-light shadow options with shots"
+  },
+  {
+   "name": "perf_ab_house2",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=house2",
+    "--shots=res://evidence/perf-ab/shots",
+    "--shot-cases",
+    "--only=kitchen_dp_porch_off,porch_shadows_off"
+   ],
+   "tier": "all",
+   "timeout": 1800,
+   "status": "active",
+   "note": "not headless: fixed camera; kitchen dual-paraboloid + porch shadows off, with shots"
+  },
+  {
+   "name": "perf_ab_fix5",
+   "prefix": "PERF",
+   "pass": "PERF RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/perf_ab.gd",
+    "--",
+    "--tag=fix5",
+    "--shots=res://evidence/perf-ab/shots",
+    "--only=revert_fix5"
+   ],
+   "tier": "all",
+   "timeout": 1800,
+   "status": "active",
+   "note": "not headless: speed fix 5 confirmation (house lights)"
+  },
+  {
+   "name": "mannequin_r2",
+   "prefix": "MANNEQUIN",
+   "pass": "MANNEQUIN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_mannequin.gd",
+    "--",
+    "--glb=res://assets/characters/mannequin/mannequin_r2_candidate.glb",
+    "--bones=67"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "retired",
+   "note": "candidate approved 2026-10-29 and now mannequin_grey.glb"
+  },
+  {
+   "name": "rom_capture_rom_today",
+   "prefix": "CAPTURE",
+   "pass": "CAPTURE RESULT PASS",
+   "args": [
+    "--resolution",
+    "640x640",
+    "--script",
+    "res://tests/capture_rom.gd",
+    "--",
+    "res://assets/characters/mannequin/rom/rom_today.glb",
+    "res://assets/characters/mannequin/rom/rom_today.glb.frames.json",
+    "res://assets/characters/mannequin/review",
+    "rom_today"
+   ],
+   "tier": "all",
+   "timeout": 300,
+   "status": "active",
+   "note": "not headless: round-2 range-of-motion frames rendered in Godot (pose directions checked against Blender)"
+  },
+  {
+   "name": "rom_capture_rom_r2",
+   "prefix": "CAPTURE",
+   "pass": "CAPTURE RESULT PASS",
+   "args": [
+    "--resolution",
+    "640x640",
+    "--script",
+    "res://tests/capture_rom.gd",
+    "--",
+    "res://assets/characters/mannequin/rom/rom_r2.glb",
+    "res://assets/characters/mannequin/rom/rom_r2.glb.frames.json",
+    "res://assets/characters/mannequin/review",
+    "rom_r2"
+   ],
+   "tier": "all",
+   "timeout": 300,
+   "status": "active",
+   "note": "not headless: round-2 range-of-motion frames rendered in Godot (pose directions checked against Blender)"
+  }
+ ]
+}

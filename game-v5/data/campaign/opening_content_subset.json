@@ -1,0 +1,108 @@
+[
+  {
+    "id": "OPEN_CONTENT",
+    "item_ids": [
+      "BUILD_01_WORKBENCH",
+      "EQ_01_BOOTS",
+      "EQ_01_BOW",
+      "EQ_01_CHANNEL_STAFF",
+      "EQ_01_COAT",
+      "EQ_01_DEVICE_BRACER",
+      "EQ_01_LIVING_FOCUS",
+      "EQ_01_LONGSWORD",
+      "EQ_01_SHIELD",
+      "EQ_01_TWIN_BLADES",
+      "EQ_01_WARHAMMER",
+      "M_COOKING_01",
+      "M_CRAFTING_01",
+      "M_FARMING_01",
+      "M_FISHING_01",
+      "M_SMITHING_01",
+      "M_WOODCUTTING_01",
+      "TOOL_01_AXE",
+      "TOOL_01_COOKING_KIT"
+    ],
+    "recipe_ids": [
+      "REC_ASSEMBLY_01",
+      "REC_MEAL_01",
+      "REC_BUILD_01_WORKBENCH"
+    ],
+    "executable_recipe_ids": [
+      "REC_ASSEMBLY_01",
+      "REC_MEAL_01"
+    ],
+    "preview_recipe_ids": [
+      "REC_BUILD_01_WORKBENCH"
+    ],
+    "ability_ids": [
+      "CL01_A01",
+      "CL01_A02",
+      "CL01_A03",
+      "CL01_A08",
+      "CL01_A09",
+      "CL01_A10",
+      "CL02_A01",
+      "CL02_A02",
+      "CL02_A03",
+      "CL02_A08",
+      "CL02_A09",
+      "CL02_A10",
+      "CL03_A01",
+      "CL03_A02",
+      "CL03_A03",
+      "CL03_A08",
+      "CL03_A09",
+      "CL03_A10",
+      "CL04_A01",
+      "CL04_A02",
+      "CL04_A03",
+      "CL04_A08",
+      "CL04_A09",
+      "CL04_A10",
+      "CL05_A01",
+      "CL05_A02",
+      "CL05_A03",
+      "CL05_A08",
+      "CL05_A09",
+      "CL05_A10",
+      "CL06_A01",
+      "CL06_A02",
+      "CL06_A03",
+      "CL06_A08",
+      "CL06_A09",
+      "CL06_A10",
+      "CL07_A01",
+      "CL07_A02",
+      "CL07_A03",
+      "CL07_A08",
+      "CL07_A09",
+      "CL07_A10"
+    ],
+    "ability_rule": "Import definitions for the opening level range; grant only actually learned level signatures and invested tree nodes. A definition is not ownership or runtime implementation.",
+    "creature_ids": [
+      "CR001"
+    ],
+    "quest_ids": [
+      "MQ01",
+      "MQ02"
+    ],
+    "stage_ids": [
+      "MQ01_01",
+      "MQ01_02",
+      "MQ01_03",
+      "MQ01_04",
+      "MQ01_05",
+      "MQ01_06",
+      "MQ02_01",
+      "MQ02_02",
+      "MQ02_03",
+      "MQ02_04",
+      "MQ02_05",
+      "MQ02_06"
+    ],
+    "currency_unit": "integer copper",
+    "currency_rule": "A new named campaign test profile begins at zero copper. Use a versioned campaign adapter over the existing Economy service; preserve original placeholder shard records and original saves. Do not assume one old shard equals one new gold.",
+    "universal_skills": "All seventeen visible and trainable from level one in the design; first test connects the selected optional actions without granting every recipe.",
+    "runtime_mapping": "Bind these stable IDs to actual Inventory/Gear definitions and action runners. The HUD projection folder alone is insufficient."
+  }
+]

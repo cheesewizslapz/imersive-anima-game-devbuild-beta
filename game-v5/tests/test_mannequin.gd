@@ -16,9 +16,14 @@ func _find(n: Node, cls: String) -> Array:
 	return out
 func _run() -> void:
 	var fails := PackedStringArray()
-	var packed: PackedScene = load(PATH)
+	# optional user args (round 2 candidate check): --glb=res://... --bones=N
+	var path := PATH;var want_bones := 67  # round 2 approved 2026-10-29: 65 + 2 knee helpers
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--glb="):path=a.substr(6)
+		elif a.begins_with("--bones="):want_bones=int(a.substr(8))
+	var packed: PackedScene = load(path)
 	if packed == null:
-		print("MANNEQUIN RESULT FAIL (did not load ", PATH, ")");quit(1);return
+		print("MANNEQUIN RESULT FAIL (did not load ", path, ")");quit(1);return
 	var inst := packed.instantiate()
 	root.add_child(inst)
 	var skels := _find(inst, "Skeleton3D")
@@ -26,7 +31,7 @@ func _run() -> void:
 	var players := _find(inst, "AnimationPlayer")
 	var skel: Skeleton3D = skels[0] if skels.size() > 0 else null
 	var bones := skel.get_bone_count() if skel else 0
-	if bones != 65:fails.append("bones=%d (want 65; shoulder helpers were removed 2026-10-28: no gain in Godot renders)" % bones)
+	if bones != want_bones:fails.append("bones=%d (want %d)" % [bones, want_bones])
 	# BoneMap to SkeletonProfileHumanoid (mannequin_bone_map.tres via the .import file): unique GeneralSkeleton,
 	# mapped bones renamed to the humanoid profile names
 	var retargeted := skel != null and skel.name == "GeneralSkeleton"
