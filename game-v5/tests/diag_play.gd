@@ -171,6 +171,8 @@ func _run() -> void:
 	_expect("OPEN05", "gate")
 	# Movement port (v4.3 controller): Space jumps (and once more in the air); a left drag turns the camera only.
 	await _wait(0.5)
+	p.set("cam_off", 1.45)   # side view of the jump for the pictures
+	await _wait(0.3)
 	var y0 := p.global_position.y
 	await _key(KEY_SPACE)
 	var top := y0
@@ -179,9 +181,15 @@ func _run() -> void:
 	for i: int in 120:
 		await physics_frame
 		top = maxf(top, p.global_position.y)
+		if i == 12:
+			await _shot("jump_air")
 		if i > 3 and p.is_on_floor() and air_ms == 0:
 			air_ms = Time.get_ticks_msec() - t0
+			await physics_frame
+			await physics_frame
+			await _shot("jump_land")
 	print("PLAY jump rise=%.2f m air=%.2f s" % [top - y0, air_ms / 1000.0])
+	p.set("cam_off", 0.0)
 	if top - y0 < 0.5:
 		fails.append("Space did not jump (rise %.2f m)" % (top - y0))
 	await _wait(1.0)

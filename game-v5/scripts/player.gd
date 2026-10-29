@@ -85,7 +85,8 @@ var camera_obstruction_resolutions=0
 var minimum_camera_focus_distance=1000.0
 var pilot_move := OS.get_cmdline_user_args().has("--pilot-move")
 var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity", 9.8))
-var air_jumps := 1
+var air_jumps := 0   ## canon ch13 line 19: "No double jump ... as universal launch verbs" (the Oct 15 double jump predates canon)
+var air_pose = null   ## scripts/air_pose_modifier.gd (subtle WoW-like jump pose)
 var _air_jumps_left := 0
 var _jump_queued := false
 var sprinting := false
@@ -127,6 +128,8 @@ func _ready() -> void:
 		if animator.has_animation("ual1/Idle"):animator.play("ual1/Idle")
 		clip_run=_first_clip(["ual1/Jog_Fwd","ual1/Jog_Fwd_Loop","ual1/Sprint","ual1/Sprint_Loop","ual1/Run"])
 		clip_air=_first_clip(["ual1/Jump_Loop","ual1/Jump","ual1/Fall_Loop"])
+	if rig and story_cam:
+		air_pose=load("res://scripts/air_pose_modifier.gd").new();air_pose.name="AirPose";rig.add_child(air_pose)
 	gathering_visual=load("res://scripts/gathering_visual.gd").new();visual.add_child(gathering_visual);gathering_visual.setup(self)
 	camera=Camera3D.new();camera.fov=68;camera.near=.12;camera.far=210;add_child(camera);camera.current=true
 	if story_cam:camera.fov=CAM_FOV;camera.near=.05
@@ -254,8 +257,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.y-=RISE_GRAVITY*(1.0 if velocity.y>0.0 else FALL_GRAVITY_X)*delta
 		if _jump_queued:
-			if is_on_floor():velocity.y=JUMP;anim_state="rise";_play_once("ual1/Jump_Start",.1,1.0,.06)
-			elif _air_jumps_left>0:_air_jumps_left-=1;velocity.y=JUMP*1.08;anim_state="rise";_play_once("ual1/Jump_Start",.1,1.0,.06)
+			if is_on_floor():velocity.y=JUMP;anim_state="rise"
+			elif _air_jumps_left>0:_air_jumps_left-=1;velocity.y=JUMP*1.08;anim_state="rise"
 		var accel=12.0 if is_on_floor() else 3.0
 		velocity.x=lerpf(velocity.x,direction.x*speed,clampf(accel*delta,0,1))
 		velocity.z=lerpf(velocity.z,direction.z*speed,clampf(accel*delta,0,1))
@@ -320,28 +323,21 @@ func _shoulder_camera() -> void:
 
 ## Animation that follows the real speed (v4.3 avatar.gd set_motion, with the measured strides): idle, walk, jog or
 ## sprint by speed, playback = speed / stride (0.55-1.6), blend 0.22.
-## Jump, from the frame-by-frame look at the clips (evidence/jump_poses.png, 2026-10-29): Jump_Start straightens the
-## legs by ~0.25 s and then tucks both knees (the "Spider-Man" Tyler saw); Jump_Land is legs reaching down at 0.0, a
-## deep crouch with a hand down at 0.1-0.35, a medium bend at 0.5, standing by 0.7. So: rise = Jump_Start 0.10-0.27 then
-## held; fall = Jump_Land held at 0.0 (legs reaching down); land = Jump_Land from 0.5 at 1.6x for 0.15 s, skipped when
-## already moving fast (straight back into the run).
+## Jump (Tyler 2026-10-29, "Subtle, WoW-like"): the UAL jump clips are acrobatic (knee tuck, hand-down landing crouch,
+## evidence/jump_poses.png), so none is used. In the air the body holds the upright Idle and air_pose_modifier.gd bends
+## the knees a little; on landing it does a short knee-dip, and a running landing goes straight back into the run.
 func _animate(delta: float, flat_speed: float) -> void:
+	if air_pose:air_pose.air=not is_on_floor()
 	if not is_on_floor():
 		_air_time+=delta
-		if anim_state=="rise":
-			if animator.current_animation_position>=.27:animator.speed_scale=0.0
-			if velocity.y<0.0:anim_state="fall";_hold_pose("ual1/Jump_Land",0.0,.18)
-		elif anim_state!="fall" and (velocity.y<0.0 and _air_time>.12):
-			anim_state="fall";_hold_pose("ual1/Jump_Land",0.0,.18)
+		if anim_state!="rise" and anim_state!="fall" and (anim_state=="rise" or _air_time>.12 or velocity.y>1.0):
+			anim_state="fall"
+		if anim_state in ["rise","fall"]:_play_loop("ual1/Idle",.15,1.0)
 		return
 	if anim_state in ["rise","fall"]:
-		_air_time=0.0
-		if flat_speed>2.0:
-			anim_state="move"
-		else:
-			anim_state="land";_anim_left=.15
-			_play_once("ual1/Jump_Land",.5,1.6,.06)
-			return
+		var hard:=_air_time>.35
+		_air_time=0.0;anim_state="move" if flat_speed>2.0 else "idle"
+		if air_pose:air_pose.land(1.0 if hard else .6)
 	_air_time=0.0
 	if anim_state=="land":
 		_anim_left-=delta
