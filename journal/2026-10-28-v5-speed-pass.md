@@ -139,6 +139,13 @@ Savings per change (node 0 / node 9):
 - **All three views are under the 12 ms budget** on the laptop 4060 at 1600x900, with fixes 1-4.
 - Not yet checked: night, other areas of the map, the walk route, and the desktop 4060.
 
+**Route sweep, day and night** (`perf_sweep_day` / `perf_sweep_night`): fixed camera at all 11 gathering nodes plus the porch, one sample each, fixes 1-4 on.
+- Day: nodes 11.4-12.8 ms; porch 13.8.
+- Night: nodes 10.0-12.6 ms; porch 13.8.
+- Nodes 0 and 9 read about 2 ms higher than in the fix 4 run (12.0 vs 10.0), so run-to-run drift on the laptop is still about ±2 ms.
+- **Honest summary:** along the route the game sits AT the 12 ms line, and about 14 ms by the house. "All under 12 ms" (fix 4 entry) was one favourable run.
+- Next lever by the house: house-light shadows still cost about 4.6 ms when close. Still to check: the desktop 4060, which is the real target.
+
 ## Sync push (done)
 - The 333 MB push timed out (HTTP 408).
 - Cause: git's default sparse packing re-sent files GitHub already has under `pilot/` (game-v5 is a copy), so 333 MB instead of 86 MB.
