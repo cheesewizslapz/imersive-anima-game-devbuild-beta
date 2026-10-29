@@ -75,6 +75,44 @@ Savings per change (node 0 / node 9):
 - Next: a fixed measurement camera and a steady power mode (plugged in, MSI performance profile, no other GPU load) before fix 3 (sun cascades and casters).
 - Still over budget: with sun shadows off, everywhere is 9.5-12.8 ms, so the sun shadow is the remaining main cost.
 
+**Speed fix 3 (applied):** project setting `rendering/mesh_lod/lod_change/threshold_pixels=2.0` (default 1).
+- Research first, saved as `docs/research/2026-10-28-godot-sun-shadow-cost.md` (Godot docs plus engine PRs).
+- The harness now:
+  - uses a fixed measurement camera;
+  - logs the GPU clock and CPU time with every sample;
+  - has `--only` and `--shot-cases`.
+- Candidates, A/B from the fixed camera with steady clocks (2430-2520 MHz):
+
+| Candidate | Saved (ms) |
+|---|---|
+| LOD threshold 4 | 7.6-8 at the gathering spots, 3.3 at the porch |
+| LOD threshold 16 | about 10 |
+| Sun shadows off | 7-8 |
+| Orthogonal split | 1.2-1.8 |
+| 2 splits | 0.9-1.3 |
+| Visibility range on plants (25 or 40 m) | 0 |
+| Double-sided casters | none present (0) |
+
+- Look check (full-size crops):
+  - LOD 4, 8 and 16 strip leaf cards from the distant background trees, which turn into bare branches. That is a visible loss, so they were rejected.
+  - LOD 2 looks the same as 1; at most the far canopy is a hair thinner when zoomed.
+- Confirmation A/B from the new setting (fixed camera, `perf_ab_fix3`):
+
+| Spot | LOD 1 | LOD 2 (base) | LOD 4 | Sun off |
+|---|---|---|---|---|
+| Node 0 | 18.35 | 15.6 (one sample 12.4) | 10.2 | 8.8 |
+| Node 9 | 17.66 | 14.9 (samples 11.6-11.8) | 9.7 | 7.3 |
+| Porch | 20.36 | 19.04 | 17.1 | 15.3 |
+
+- Core tests 5/5 pass; placement hash unchanged.
+- **Open:** the base is still bimodal (about 12 vs 15.6 ms) at the SAME GPU clock, so it is not the power state. Something in the scene switches. Nothing timed was found in `pilot.gd` `_process`. Not yet explained.
+- **Better route later:** keep the leaf cards at full detail and simplify only the trunks (per-mesh LOD in Blender once the tree art is approved). LOD 4 shows about 8 ms is there.
+
+**Where it stands:**
+- Gathering spots: about 15 ms (sometimes about 12).
+- Porch: about 19 ms.
+- Target: 12 ms. Sun shadows remain the main cost.
+
 ## Sync push (done)
 - The 333 MB push timed out (HTTP 408).
 - Cause: git's default sparse packing re-sent files GitHub already has under `pilot/` (game-v5 is a copy), so 333 MB instead of 86 MB.

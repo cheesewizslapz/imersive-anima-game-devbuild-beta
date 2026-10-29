@@ -68,6 +68,7 @@ Look references for every asset type, one style (manly heroic, `docs/specs/rebui
 | Blender and Godot procedural tools | `docs/research/2026-10-11-blender-godot-procedural-tools.md` | 2026-10-11 | Partly overtaken |
 | Fast 3D build research | `docs/anima-hub/research/2026-10-10-fast-3d-build-research.md` | 2026-10-10 | History |
 | 3D production inspection logs | `docs/research/2026-10-16-3d-production/` | 2026-10-16 | Evidence, not prose |
+| Godot sun (directional) shadow cost: split modes, double-sided casters, visibility range, caster mask, LOD, what not to try | `docs/research/2026-10-28-godot-sun-shadow-cost.md` | 2026-10-28 | Researched (Godot docs + engine PRs); being measured in v5 |
 | Pilot performance (GPU) plan | `docs/specs/2026-10-19-pilot-gpu-budget-plan.md` | 2026-10-19 | From code reading, not measured |
 
 ## Audio
