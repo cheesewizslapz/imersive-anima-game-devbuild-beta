@@ -174,10 +174,14 @@ func _run() -> void:
 	var y0 := p.global_position.y
 	await _key(KEY_SPACE)
 	var top := y0
-	for i: int in 30:
+	var t0 := Time.get_ticks_msec()
+	var air_ms := 0
+	for i: int in 120:
 		await physics_frame
 		top = maxf(top, p.global_position.y)
-	print("PLAY jump rise=%.2f m" % (top - y0))
+		if i > 3 and p.is_on_floor() and air_ms == 0:
+			air_ms = Time.get_ticks_msec() - t0
+	print("PLAY jump rise=%.2f m air=%.2f s" % [top - y0, air_ms / 1000.0])
 	if top - y0 < 0.5:
 		fails.append("Space did not jump (rise %.2f m)" % (top - y0))
 	await _wait(1.0)

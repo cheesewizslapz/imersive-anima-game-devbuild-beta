@@ -745,6 +745,20 @@
    "tier": "all",
    "timeout": 120,
    "status": "active"
+  },
+  {
+   "name": "capture_jump_poses",
+   "prefix": "JUMPCAP",
+   "pass": "JUMPCAP RESULT PASS",
+   "args": [
+    "--resolution",
+    "600x900",
+    "--script",
+    "res://tests/capture_jump_poses.gd"
+   ],
+   "tier": "all",
+   "timeout": 120,
+   "status": "active"
   }
  ]
 }

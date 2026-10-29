@@ -19,7 +19,16 @@ const RUN := 6.8
 const SPRINT := 9.0
 const WALK := 1.6
 const TURN_SPEED := 2.6
-const JUMP := 4.6
+## Jump (Tyler 2026-10-29: "jumping feels off"): chosen by height and time to the top, not by a launch speed
+## (gamedev rule from Kyle Pittman's GDC 2016 "Building a Better Jump": gravity = 2 h / t^2, launch = 2 h / t), and it
+## falls faster than it rises (too-low gravity "can definitively give you this feeling of limp controls", Game Developer,
+## "Platformer controls: how to avoid limpness and rigidity"). The early versions rose 1.08 m in 0.47 s and fell as slowly
+## (0.94 s in the air). Now: 1.0 m in 0.33 s, falling at 1.6x gravity: about 0.6 s in the air.
+const JUMP_HEIGHT := 1.0
+const JUMP_APEX_S := 0.33
+const FALL_GRAVITY_X := 1.6
+const JUMP := 2.0 * JUMP_HEIGHT / JUMP_APEX_S
+const RISE_GRAVITY := 2.0 * JUMP_HEIGHT / (JUMP_APEX_S * JUMP_APEX_S)
 ## Ground speed each in-place clip shows at playback 1.0, MEASURED on the v5 mannequin (tests/measure_stride.gd,
 ## run 20261029-125641): Walk 1.04, Jog_Fwd 5.49, Sprint 8.04 m/s. Playback = speed / stride, clamped 0.55-1.6 (v4.3).
 const STRIDE := {"ual1/Walk": 1.04, "ual1/Jog_Fwd": 5.49, "ual1/Sprint": 8.04}
@@ -243,10 +252,10 @@ func _physics_process(delta: float) -> void:
 			_air_jumps_left=air_jumps
 			if velocity.y<0.0:velocity.y=-.6
 		else:
-			velocity.y-=gravity*delta
+			velocity.y-=RISE_GRAVITY*(1.0 if velocity.y>0.0 else FALL_GRAVITY_X)*delta
 		if _jump_queued:
-			if is_on_floor():velocity.y=JUMP;anim_state="jump_start";_anim_left=.35;_play_once("ual1/Jump_Start",.35,1.6,.08)
-			elif _air_jumps_left>0:_air_jumps_left-=1;velocity.y=JUMP*1.08
+			if is_on_floor():velocity.y=JUMP;anim_state="rise";_play_once("ual1/Jump_Start",.1,1.0,.06)
+			elif _air_jumps_left>0:_air_jumps_left-=1;velocity.y=JUMP*1.08;anim_state="rise";_play_once("ual1/Jump_Start",.1,1.0,.06)
 		var accel=12.0 if is_on_floor() else 3.0
 		velocity.x=lerpf(velocity.x,direction.x*speed,clampf(accel*delta,0,1))
 		velocity.z=lerpf(velocity.z,direction.z*speed,clampf(accel*delta,0,1))
@@ -310,21 +319,29 @@ func _shoulder_camera() -> void:
 	minimum_camera_focus_distance=minf(minimum_camera_focus_distance,at.distance_to(head))
 
 ## Animation that follows the real speed (v4.3 avatar.gd set_motion, with the measured strides): idle, walk, jog or
-## sprint by speed, playback = speed / stride (0.55-1.6), blend 0.22; jump = takeoff (0.35 s at 1.6x), air loop, fall
-## after 0.25 s, landing (from 0.15 s at 1.4x, held 0.28 s unless already moving fast).
+## sprint by speed, playback = speed / stride (0.55-1.6), blend 0.22.
+## Jump, from the frame-by-frame look at the clips (evidence/jump_poses.png, 2026-10-29): Jump_Start straightens the
+## legs by ~0.25 s and then tucks both knees (the "Spider-Man" Tyler saw); Jump_Land is legs reaching down at 0.0, a
+## deep crouch with a hand down at 0.1-0.35, a medium bend at 0.5, standing by 0.7. So: rise = Jump_Start 0.10-0.27 then
+## held; fall = Jump_Land held at 0.0 (legs reaching down); land = Jump_Land from 0.5 at 1.6x for 0.15 s, skipped when
+## already moving fast (straight back into the run).
 func _animate(delta: float, flat_speed: float) -> void:
 	if not is_on_floor():
 		_air_time+=delta
-		if anim_state=="jump_start":
-			_anim_left-=delta
-			if _anim_left<=0.0:anim_state="jump";_play_loop("ual1/Jump",.2,1.0)
-		elif anim_state!="jump" and anim_state!="fall" and _air_time>.25:
-			anim_state="fall";_play_loop("ual1/Jump",.25,.8)
+		if anim_state=="rise":
+			if animator.current_animation_position>=.27:animator.speed_scale=0.0
+			if velocity.y<0.0:anim_state="fall";_hold_pose("ual1/Jump_Land",0.0,.18)
+		elif anim_state!="fall" and (velocity.y<0.0 and _air_time>.12):
+			anim_state="fall";_hold_pose("ual1/Jump_Land",0.0,.18)
 		return
-	if anim_state in ["jump_start","jump","fall"]:
-		_air_time=0.0;anim_state="land";_anim_left=.28
-		_play_once("ual1/Jump_Land",.15,1.4,.06)
-		return
+	if anim_state in ["rise","fall"]:
+		_air_time=0.0
+		if flat_speed>2.0:
+			anim_state="move"
+		else:
+			anim_state="land";_anim_left=.15
+			_play_once("ual1/Jump_Land",.5,1.6,.06)
+			return
 	_air_time=0.0
 	if anim_state=="land":
 		_anim_left-=delta
@@ -335,7 +352,12 @@ func _animate(delta: float, flat_speed: float) -> void:
 		clip="ual1/Walk" if flat_speed<2.5 else ("ual1/Jog_Fwd" if flat_speed<7.6 else "ual1/Sprint")
 		rate=clampf(flat_speed/float(STRIDE.get(clip,2.0)),.55,1.6)
 	anim_state="move" if clip!="ual1/Idle" else "idle"
-	_play_loop(clip,.22,rate)
+	_play_loop(clip,.22 if rate>0.0 else .12,rate)
+
+func _hold_pose(clip: String, at: float, blend: float) -> void:
+	if not animator.has_animation(clip):return
+	animator.get_animation(clip).loop_mode=Animation.LOOP_NONE
+	animator.play(clip,blend);animator.seek(at,true);animator.speed_scale=0.0
 
 func _play_loop(clip: String, blend: float, rate: float) -> void:
 	if not animator.has_animation(clip):return
