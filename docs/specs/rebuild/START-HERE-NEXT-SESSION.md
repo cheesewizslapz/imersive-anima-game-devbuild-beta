@@ -1,6 +1,6 @@
-# Start here: rebuilding Immersive Anima with Tyler (updated 2026-10-28, after the studio review)
+# Start here: rebuilding Immersive Anima with Tyler (updated 2026-10-29 morning, session handoff)
 
-The previous start page is kept as `START-HERE-2026-10-27.md`. Read this page first, then only the files it names. Don't redo work that is already done.
+The previous start page is kept as `START-HERE-2026-10-28.md`. Read this page first, then only the files it names.
 
 ## Rules (Tyler's, all still in force)
 1. **Follow canon** (`docs/review/full-game-design/`; the newest dated Tyler decision wins). Canon gaps: ask Tyler with tap options, log the answer as PROVISIONAL in `OPEN-QUESTIONS.md`.
@@ -12,34 +12,58 @@ The previous start page is kept as `START-HERE-2026-10-27.md`. Read this page fi
 7. Records every task: `journal/`, one line in `STATUS.md`, decisions in `studio/DECISION-LOG.md`.
 Keep Tyler's side to quick taps.
 
-## Where things stand (2026-10-28)
-- **Base:** the real game will be a **fresh copy of the visual pilot** (`C:\LocalStudio\GameEngine\anima-visual-pilot`) in a new master folder: `C:\LocalStudio\GameEngine\immersive-anima-v5` (made 2026-10-28). v4.3 is a parts bin: port its systems one at a time (HUD, saves, quests, tests). Its campaign layer (stand-in NPCs, markers) is rejected.
-- **Step 0 is done:** `TARGET.md`. Look: 75% bold shapes and real light, 25% anime, alien woodland. Forest v02 is the in-game woodland detail bar. Readable play wins. 60 fps at 1080p.
-- **Step 1 is done:** the pilot review is in `STEP1-REVIEW.md`. Everything is "fix"; sound is "redo"; the homestead becomes an alien farm.
-- **Research (all untested in our engine):** in `docs/research/2026-10-27-*`: pro workflow, animation and rigging, every Blender area, world depth (a 20-rule checklist), alien sound, gathering interaction, and the add-on inventory. The asset standard is in PLAYBOOK section 17.
-- **Add-ons:** 9 Blender add-ons are installed and load cleanly (Rigify enabled). 7 Godot plugins wait in `C:\LocalStudio\Tools\addons-inbox\godot\` for the new master.
-- **Decisions are in DECISION-LOG (2026-10-27/28):**
-  - gathering option A: click, card, Chop, press E once, 3 swings;
-  - Field Notes, and a family-member guide;
-  - farm animals: tame Ruvashi, Tharuun, and the new **Velluun** (moss-fleece, six legs; blockout only);
-  - world facts: deep shade, long dusk, wet air, big pollinators;
-  - a two-handed axe; hollow-wood chimes;
-  - the first golden asset is the grey mannequin, and the first clip is the two-handed chop (CMU mocap reference);
-  - the starting area is **150 x 150 m, built in zones**; the whole map gets reshaped over time (keep the Tree and the islands);
-  - the old hub becomes normal world; the garage is gone from this game;
-  - level and story are separate tracks (boosting allowed; story unlocks the world; story quests scale; catch-up after the first finish).
-- **HUD:** new skin, same Layout A, theme "Teral". Tyler saw round 3 on 2026-10-28 (answers in DECISION-LOG: 45 Woodcutting XP per tree, stopping loses progress per ch60, F1 hints, family-token keepsake). He found the look "boring, doesn't pop": panels are now **near-black with a warm edge** and grades use **classic full-strength colours (D warm off-white)**. Round 4 (`hud/round-4/`) redid the **item tooltip** only: Diablo banner on top, WoW lines below, subtle crafted touches, Thaelun fan-leaf motif; small council 2/3 pass. Still a mockup; swords are stand-ins. The rest of the HUD needs a pass in the new near-black style.
-- **Canon audit:** `canon-audit/` holds 484 verified findings, `00-SUMMARY.md` (131 questions in topics A-L) and `ANSWERS.md`. Topics A and B are answered; topic C is answered through Q37. **Continue with Q38-41, then D onward, 4 taps at a time.** OPEN-QUESTIONS 52-54 (item tier per instance, drop-name epithets, one picture per weapon shape) also need Tyler.
-- **Look plan (2026-10-28):** house style "Heartwood Heroic" in `HOUSE-STYLE.md` (proposal, sections 1-14) and the reference library `docs/research/references/` (README first). A 17-seat studio review checked both; its conclusions, Tyler's decision list and the critical path are in `STUDIO-REVIEW-2026-10-28.md`. **Performance comes first:** v5 inherits the pilot's 26.5 ms GPU against a 12 ms budget. Names Dragonite and Asgardian are kept (Tyler).
+8. **Look references are manly heroic ONLY**: DBZ, Solo Leveling, Naruto/Boruto adults, JJK, Reincarnated as a Slime, WoW, Diablo, Avatar, LOTR/Hobbit. Never cute/feminine anime. Never open `C:\LocalStudio\Assetseferenceody-targets\_not_used\` (dropped Star Resonance). Tyler was angry about this twice.
+9. Keep Tyler's side short. He plays and judges; do not ask him to approve things he said you may do. When he is asleep or busy, work and leave a clear morning summary.
+10. His GPU is sometimes training an AI: ask before GPU-heavy runs (perf_* jobs, long captures).
 
-## First things to do next session
-0. **Tyler answered the studio review's 18 decisions (2026-10-28, all in DECISION-LOG).** Next build step: **the v5 performance pass** (GPU 26.5 ms against 12 ms; shadows are the main cost; plan in `docs/specs/2026-10-19-pilot-gpu-budget-plan.md`, measure first, ask before running Godot). Then mannequin round 2 under the timebox (two measured passes per joint) with Claude's bulk numbers as a side-by-side. Remaining older items: `journal/2026-10-28-new-master-and-grey-mannequin.md` "Needs Tyler".
-1. **Done 2026-10-28:** the item-art baseline (Neralith Longsword icon, `item-art/neralith-longsword/`) is approved. Its recipe is in DECISION-LOG. Not yet imported into Godot.
-2. Continue the canon-audit questions at topic C Q38. Write each answer into `canon-audit/ANSWERS.md` and DECISION-LOG.
-3. **Done 2026-10-28:** the new master `C:\LocalStudio\GameEngine\immersive-anima-v5` (lean pilot copy, synced to `game-v5/`), the ported test runner (`python -I tests/run_suite.py --tier core`: import, compile, boot, mannequin), and the grey mannequin built from the researched base body (Quaternius Superhero_Male, CC0, 1.80 m, 65 bones, 86 UAL clips; `source/build_mannequin_base.py`). Check its council verdict and Tyler's approval in DECISION-LOG.
-   Next: the two-handed chop clip (check whether UAL TreeChopping is two-handed; research first), the BoneMap (reuse `assets/character/ual_bone_map.tres`). The orange warrior needs a lot of work; ask Tyler for his better references before touching it (do not use Claude's renders).
-4. A HUD pass in the near-black style for the other widgets (player frame, gather card, bars), using round 4's tooltip as the reference.
+## FIRST JOB (Tyler is blocked): "you can't do anything" in the opening
+Tyler launched the first playable (desktop icon "Immersive Anima" now opens v5) and could not do anything.
+Found so far (diagnostic play `tests/diag_play.gd`, job `diag_play`, screenshots `v5/evidence/diag_play_*.png`):
+- The game loads into the house (beat OPEN01 "Family morning: have breakfast with your family, or say you are ready to pack").
+- Standing at the travel pack or the keepsake shelf and pressing E does nothing, and the interaction hint is EMPTY. They are probably not available at OPEN01.
+- The family NPCs (`Npc_NPC001`, `Npc_NPC003`, `Npc_NPC004`...) were not tested. They are probably what starts the quest, but nothing on screen tells the player to go to them, or where they are.
+- The interaction hint label (`scripts/quest/interaction.gd`, bottom of screen, offset -150..-120) may sit behind the action bar's top row.
+- Prompts need the mouse: the player must press Esc to free it (mouse_mode was 0 = visible in the test, so check this in a real launch).
+To do:
+1. Extend `diag_play.gd` to walk to the family NPCs and press E; confirm what opens.
+2. Make the start obvious:
+   - an on-screen "Talk to your family (E)" line with a marker on the family;
+   - the E hint drawn above the action bar;
+   - a one-line controls strip (WASD, E, Esc, mouse).
+3. Make every prompt free the mouse automatically.
+4. Run diag_play end to end until the opening can be played with the keyboard alone, then tell Tyler exactly what to press.
+The automated `playthrough` test passes, but it teleports and calls the quest directly, so it did NOT prove a human can play.
+
+## Where things stand (2026-10-29)
+- **v5 master** `C:\LocalStudio\GameEngine\immersive-anima-v5`:
+  - Launch with `Start-Game.cmd` or the desktop icon.
+  - Tests: `python -I tests/run_suite.py --tier core` (12/12 pass). The `all` tier has GPU-heavy perf jobs.
+- **Speed pass done:** the route runs at about 10-11 ms on the laptop 4060 (budget 12). Fixes 1-5 are in the journal `journal/2026-10-28-v5-speed-pass.md`.
+- **Mannequin v5 approved** (Tyler, 2026-10-29). It is `assets/characters/mannequin/mannequin_grey.glb`: 67 bones (2 knee helpers).
+  - Open for later: waist/obliques (a ledge artifact when tried), arm "sausage" lumps, knee bend 0.754 (< 0.80).
+  - Journal: `journal/2026-10-28-mannequin-round-2.md`.
+- **First playable built overnight** (`journal/2026-10-29-first-playable-overnight.md`, plan `docs/specs/rebuild/first-playable-plan-2026-10-29.md`):
+  - XP to level 10, save and inventory;
+  - MQ01 and MQ02, the road, combat, graves and the inn;
+  - a stand-in HUD.
+  - All art is `STANDIN_`. Provisional defaults are in OPEN-QUESTIONS 63.
+- **Fixed this morning:** the old pilot help and tool-belt text is hidden in story mode (`opening_mq01.gd` `_hide_pilot_hud`).
+- **Design records:**
+  - House style "Heartwood Heroic": `docs/specs/rebuild/HOUSE-STYLE.md`.
+  - Studio review and Tyler's 18 decisions: `docs/specs/rebuild/STUDIO-REVIEW-2026-10-28.md`.
+  - Reference library: `docs/research/references/`.
+
+## Plan after the first job (agreed order)
+1. Make the opening playable by a human (above), then Tyler plays MQ01 and MQ02 and gives notes.
+2. The chop clip and the two-handed axe. CMU mocap downloads are approved "as long as it's safe": own folder, text formats only, licence logged first.
+3. The style frame: the mannequin hero in the forest at day and dusk. The house style locks when Tyler approves it.
+4. The character look: the face test (research 2-3 CC0 heads and show Tyler before any download), the T1 Veyrite Coat, the Veyrite longsword in the world.
+5. The first effect (Measured Blow from `game/assets/characters/fx/ground_slam.gd`, recoloured), and Ruvashi beside Khorvask.
+6. The Teral snap kit and the homestead; the female, civilian and dwarf bases.
 
 ## Housekeeping
-- Branch `claude/mannequin-weights-review` (no PR yet; PR #26 and #27 are merged). Tyler merges, then runs `C:\LocalStudio\Tools\Sync-To-GitHub.cmd`. GitHub CLI is installed and signed in.
-- Mother Sentinel lists 48 possible "secret" findings on the PC. Not urgent; ask Tyler when he is up to it.
+- **GitHub:** main = f510ad7. PRs #29-#32 are merged.
+  - The sync script v2 (`C:\LocalStudio\Tools\Sync-To-GitHub.cmd`) now merges instead of stopping, uploads leftover commits, and keeps uploads small.
+  - The v5 changes from this morning (HUD hide fix, diag tests) reach GitHub on the next sync.
+- Agents may not push to main (the safety check blocks it). Tyler syncs, or pushes run in a terminal tab at his request.
+- Backups: `C:\LocalStudio\Backups\` (v5-before-first-playable-2026-10-29, mannequin-pre-r2-2026-10-29, v5-speed-2026-10-28, the old v4.3 desktop launcher).
