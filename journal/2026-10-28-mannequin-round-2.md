@@ -50,3 +50,6 @@ Agent: Claude Code (Opus 5.5). Branch: claude/mannequin-round-2. Master: v5 (PC)
   - the knee helpers inside real clips have not been looked at frame by frame.
 
 **Rating:** 6/10. The legs and hands are clearly stronger and the pipeline is solid and tested. The shape needed a council to get right, and the knee still fails our own line.
+
+## Approved (2026-10-29)
+Tyler: "Approve v5". The candidate is now `mannequin_grey.glb` and `review/mannequin_grey.blend`. The old body is backed up in `C:\LocalStudio\Backups\mannequin-pre-r2-2026-10-29`. The test default is now 67 bones. Core tests 4/4.
