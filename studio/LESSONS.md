@@ -65,3 +65,6 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - 2026-10-27: Code can't fix bad weights or a missing animation clip. The pilot spent 32 checkpoints solving gathering arms in code. Make a real clip on a well-weighted rig; use IK only to correct near contact.
 - 2026-10-27: Research means opening and reading the real page. Search summaries alone led to shallow research that Tyler noticed.
 - 2026-10-28: Very long sessions get slow and sloppy. Hand off at a natural break with a tight start page instead of pushing on.
+- Big sync pushes over a slow link time out (HTTP 408). Git's sparse packing re-sends files GitHub already has at other paths (a copied project folder): check the size with `git -c pack.useSparse=false` and push in small commits on top of the remote branch. Temporary unrelated branches do not reduce the main push. (2026-10-28, v5 sync)
+- Laptop GPU timings can be bimodal (power or clock states): read every base sample, not only the median, and measure plugged in on a fixed power profile with no other GPU load. (2026-10-28, v5 speed pass)
+- Measure from a fixed camera, not the follow camera: the follow camera lands differently each run, so only within-run A/B comparisons are valid. (2026-10-28, v5 speed pass)
