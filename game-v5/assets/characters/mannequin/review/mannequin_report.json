@@ -1,0 +1,310 @@
+{
+ "source": "C:/LocalStudio/Assets/THIRDPARTY/quaternius/universalbasecharacters/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+ "licence": "CC0 1.0 (Quaternius, logged in Assets/ASSET_LICENSES.csv)",
+ "height_m": 1.8,
+ "scale_applied": 0.9892,
+ "head_scale_k": 0.9708,
+ "floor_lift_m": 0.0094,
+ "weights_before": {
+  "Eyebrows": [
+   65,
+   646.0,
+   1
+  ],
+  "Eyes": [
+   65,
+   556.0,
+   1
+  ],
+  "Mannequin": [
+   65,
+   7281.0,
+   4
+  ]
+ },
+ "weights_after": {
+  "Eyebrows": [
+   65,
+   646.0,
+   1
+  ],
+  "Eyes": [
+   65,
+   556.0,
+   1
+  ],
+  "Mannequin": [
+   65,
+   7281.0,
+   4
+  ]
+ },
+ "head_height_m": 0.225,
+ "heads_tall": 7.99,
+ "bones": 65,
+ "tris": 14318,
+ "max_weights_per_vertex": 4,
+ "clips": 86,
+ "clip_names": [
+  "A_TPose",
+  "Chest_Open",
+  "ClimbUp_1m",
+  "Consume",
+  "Crouch_Fwd_Loop",
+  "Crouch_Idle_Loop",
+  "Dance_Loop",
+  "Death01",
+  "Driving_Loop",
+  "Farm_Harvest",
+  "Farm_PlantSeed",
+  "Farm_Watering",
+  "Fixing_Kneeling",
+  "Hit_Chest",
+  "Hit_Head",
+  "Hit_Knockback",
+  "Idle_FoldArms_Loop",
+  "Idle_Lantern_Loop",
+  "Idle_Loop",
+  "Idle_No_Loop",
+  "Idle_Rail_Call",
+  "Idle_Rail_Loop",
+  "Idle_Shield_Break",
+  "Idle_Shield_Loop",
+  "Idle_TalkingPhone_Loop",
+  "Idle_Talking_Loop",
+  "Idle_Torch_Loop",
+  "Interact",
+  "Jog_Fwd_Loop",
+  "Jump_Land",
+  "Jump_Loop",
+  "Jump_Start",
+  "LayToIdle",
+  "Melee_Hook",
+  "Melee_Hook_Rec",
+  "NinjaJump_Idle_Loop",
+  "NinjaJump_Land",
+  "NinjaJump_Start",
+  "OverhandThrow",
+  "PickUp_Table",
+  "Pistol_Aim_Down",
+  "Pistol_Aim_Neutral",
+  "Pistol_Aim_Up",
+  "Pistol_Idle_Loop",
+  "Pistol_Reload",
+  "Pistol_Shoot",
+  "Punch_Cross",
+  "Punch_Jab",
+  "Push_Loop",
+  "Roll",
+  "Shield_Dash",
+  "Shield_OneShot",
+  "Sitting_Enter",
+  "Sitting_Exit",
+  "Sitting_Idle_Loop",
+  "Sitting_Talking_Loop",
+  "Slide_Exit",
+  "Slide_Loop",
+  "Slide_Start",
+  "Spell_Simple_Enter",
+  "Spell_Simple_Exit",
+  "Spell_Simple_Idle_Loop",
+  "Spell_Simple_Shoot",
+  "Sprint_Loop",
+  "Swim_Fwd_Loop",
+  "Swim_Idle_Loop",
+  "Sword_Attack",
+  "Sword_Block",
+  "Sword_Dash",
+  "Sword_Heavy_Combo",
+  "Sword_Idle",
+  "Sword_Regular_A",
+  "Sword_Regular_A_Rec",
+  "Sword_Regular_B",
+  "Sword_Regular_B_Rec",
+  "Sword_Regular_C",
+  "Sword_Regular_Combo",
+  "TreeChopping_Loop",
+  "Walk_Carry_Loop",
+  "Walk_Formal_Loop",
+  "Walk_Loop",
+  "Yes",
+  "Zombie_Idle_Loop",
+  "Zombie_Scratch",
+  "Zombie_Walk_Fwd_Loop"
+ ],
+ "bend_test": [
+  {
+   "clip": "TreeChopping_Loop",
+   "frame": 6,
+   "label": "chop wind-up",
+   "view": "front",
+   "file": "bendtest_TreeChopping_Loop_25_front.png"
+  },
+  {
+   "clip": "TreeChopping_Loop",
+   "frame": 6,
+   "label": "chop wind-up",
+   "view": "threequarter",
+   "file": "bendtest_TreeChopping_Loop_25_threequarter.png"
+  },
+  {
+   "clip": "TreeChopping_Loop",
+   "frame": 13,
+   "label": "chop contact",
+   "view": "front",
+   "file": "bendtest_TreeChopping_Loop_55_front.png"
+  },
+  {
+   "clip": "TreeChopping_Loop",
+   "frame": 13,
+   "label": "chop contact",
+   "view": "threequarter",
+   "file": "bendtest_TreeChopping_Loop_55_threequarter.png"
+  },
+  {
+   "clip": "Crouch_Idle_Loop",
+   "frame": 0,
+   "label": "crouch",
+   "view": "front",
+   "file": "bendtest_Crouch_Idle_Loop_00_front.png"
+  },
+  {
+   "clip": "Crouch_Idle_Loop",
+   "frame": 0,
+   "label": "crouch",
+   "view": "threequarter",
+   "file": "bendtest_Crouch_Idle_Loop_00_threequarter.png"
+  },
+  {
+   "clip": "Sitting_Idle_Loop",
+   "frame": 0,
+   "label": "sit",
+   "view": "front",
+   "file": "bendtest_Sitting_Idle_Loop_00_front.png"
+  },
+  {
+   "clip": "Sitting_Idle_Loop",
+   "frame": 0,
+   "label": "sit",
+   "view": "threequarter",
+   "file": "bendtest_Sitting_Idle_Loop_00_threequarter.png"
+  },
+  {
+   "clip": "Fixing_Kneeling",
+   "frame": 62,
+   "label": "kneel",
+   "view": "front",
+   "file": "bendtest_Fixing_Kneeling_50_front.png"
+  },
+  {
+   "clip": "Fixing_Kneeling",
+   "frame": 62,
+   "label": "kneel",
+   "view": "threequarter",
+   "file": "bendtest_Fixing_Kneeling_50_threequarter.png"
+  },
+  {
+   "clip": "Roll",
+   "frame": 16,
+   "label": "roll",
+   "view": "front",
+   "file": "bendtest_Roll_45_front.png"
+  },
+  {
+   "clip": "Roll",
+   "frame": 16,
+   "label": "roll",
+   "view": "threequarter",
+   "file": "bendtest_Roll_45_threequarter.png"
+  },
+  {
+   "clip": "Sword_Heavy_Combo",
+   "frame": 31,
+   "label": "sword heavy A",
+   "view": "front",
+   "file": "bendtest_Sword_Heavy_Combo_30_front.png"
+  },
+  {
+   "clip": "Sword_Heavy_Combo",
+   "frame": 31,
+   "label": "sword heavy A",
+   "view": "threequarter",
+   "file": "bendtest_Sword_Heavy_Combo_30_threequarter.png"
+  },
+  {
+   "clip": "Sword_Heavy_Combo",
+   "frame": 68,
+   "label": "sword heavy B",
+   "view": "front",
+   "file": "bendtest_Sword_Heavy_Combo_65_front.png"
+  },
+  {
+   "clip": "Sword_Heavy_Combo",
+   "frame": 68,
+   "label": "sword heavy B",
+   "view": "threequarter",
+   "file": "bendtest_Sword_Heavy_Combo_65_threequarter.png"
+  },
+  {
+   "clip": "Farm_Harvest",
+   "frame": 30,
+   "label": "harvest",
+   "view": "front",
+   "file": "bendtest_Farm_Harvest_50_front.png"
+  },
+  {
+   "clip": "Farm_Harvest",
+   "frame": 30,
+   "label": "harvest",
+   "view": "threequarter",
+   "file": "bendtest_Farm_Harvest_50_threequarter.png"
+  },
+  {
+   "clip": "Punch_Cross",
+   "frame": 12,
+   "label": "punch",
+   "view": "front",
+   "file": "bendtest_Punch_Cross_50_front.png"
+  },
+  {
+   "clip": "Punch_Cross",
+   "frame": 12,
+   "label": "punch",
+   "view": "threequarter",
+   "file": "bendtest_Punch_Cross_50_threequarter.png"
+  },
+  {
+   "clip": "Sword_Block",
+   "frame": 15,
+   "label": "block",
+   "view": "front",
+   "file": "bendtest_Sword_Block_50_front.png"
+  },
+  {
+   "clip": "Sword_Block",
+   "frame": 15,
+   "label": "block",
+   "view": "threequarter",
+   "file": "bendtest_Sword_Block_50_threequarter.png"
+  },
+  {
+   "clip": "Jump_Start",
+   "frame": 29,
+   "label": "jump start",
+   "view": "front",
+   "file": "bendtest_Jump_Start_90_front.png"
+  },
+  {
+   "clip": "Jump_Start",
+   "frame": 29,
+   "label": "jump start",
+   "view": "threequarter",
+   "file": "bendtest_Jump_Start_90_threequarter.png"
+  }
+ ],
+ "blender": "5.2.2 LTS",
+ "weight_fixes": [
+  "elbow smoothing (stretch 1.48 -> 1.05)"
+ ],
+ "not_applied": "shoulder/hip/knee smoothing (measured worse); shoulder helpers v1+v2 and armpit gradient (no gain in Blender or Godot renders)"
+}

@@ -1,0 +1,289 @@
+{
+ "rest": [
+  "rest_front.png",
+  "rest_side.png",
+  "rest_threequarter.png"
+ ],
+ "clip": [
+  {
+   "clip": "TreeChopping",
+   "frame": 6,
+   "label": "library chop, wind-up (unarmed, one-handed)",
+   "view": "front",
+   "file": "clip_TreeChopping_25_front.png"
+  },
+  {
+   "clip": "TreeChopping",
+   "frame": 6,
+   "label": "library chop, wind-up (unarmed, one-handed)",
+   "view": "threequarter",
+   "file": "clip_TreeChopping_25_threequarter.png"
+  },
+  {
+   "clip": "TreeChopping",
+   "frame": 13,
+   "label": "library chop, swing (unarmed, one-handed)",
+   "view": "front",
+   "file": "clip_TreeChopping_55_front.png"
+  },
+  {
+   "clip": "TreeChopping",
+   "frame": 13,
+   "label": "library chop, swing (unarmed, one-handed)",
+   "view": "threequarter",
+   "file": "clip_TreeChopping_55_threequarter.png"
+  },
+  {
+   "clip": "Crouch_Idle",
+   "frame": 0,
+   "label": "crouch",
+   "view": "front",
+   "file": "clip_Crouch_Idle_00_front.png"
+  },
+  {
+   "clip": "Crouch_Idle",
+   "frame": 0,
+   "label": "crouch",
+   "view": "threequarter",
+   "file": "clip_Crouch_Idle_00_threequarter.png"
+  },
+  {
+   "clip": "Sitting_Idle",
+   "frame": 0,
+   "label": "sit",
+   "view": "front",
+   "file": "clip_Sitting_Idle_00_front.png"
+  },
+  {
+   "clip": "Sitting_Idle",
+   "frame": 0,
+   "label": "sit",
+   "view": "threequarter",
+   "file": "clip_Sitting_Idle_00_threequarter.png"
+  },
+  {
+   "clip": "Fixing_Kneeling",
+   "frame": 62,
+   "label": "kneel",
+   "view": "front",
+   "file": "clip_Fixing_Kneeling_50_front.png"
+  },
+  {
+   "clip": "Fixing_Kneeling",
+   "frame": 62,
+   "label": "kneel",
+   "view": "threequarter",
+   "file": "clip_Fixing_Kneeling_50_threequarter.png"
+  },
+  {
+   "clip": "Roll",
+   "frame": 16,
+   "label": "roll",
+   "view": "front",
+   "file": "clip_Roll_45_front.png"
+  },
+  {
+   "clip": "Roll",
+   "frame": 16,
+   "label": "roll",
+   "view": "threequarter",
+   "file": "clip_Roll_45_threequarter.png"
+  },
+  {
+   "clip": "Sword_Heavy_Combo",
+   "frame": 31,
+   "label": "sword heavy A",
+   "view": "front",
+   "file": "clip_Sword_Heavy_Combo_30_front.png"
+  },
+  {
+   "clip": "Sword_Heavy_Combo",
+   "frame": 31,
+   "label": "sword heavy A",
+   "view": "threequarter",
+   "file": "clip_Sword_Heavy_Combo_30_threequarter.png"
+  },
+  {
+   "clip": "Sword_Heavy_Combo",
+   "frame": 68,
+   "label": "sword heavy B",
+   "view": "front",
+   "file": "clip_Sword_Heavy_Combo_65_front.png"
+  },
+  {
+   "clip": "Sword_Heavy_Combo",
+   "frame": 68,
+   "label": "sword heavy B",
+   "view": "threequarter",
+   "file": "clip_Sword_Heavy_Combo_65_threequarter.png"
+  },
+  {
+   "clip": "Farm_Harvest",
+   "frame": 30,
+   "label": "harvest",
+   "view": "front",
+   "file": "clip_Farm_Harvest_50_front.png"
+  },
+  {
+   "clip": "Farm_Harvest",
+   "frame": 30,
+   "label": "harvest",
+   "view": "threequarter",
+   "file": "clip_Farm_Harvest_50_threequarter.png"
+  },
+  {
+   "clip": "Punch_Cross",
+   "frame": 12,
+   "label": "punch",
+   "view": "front",
+   "file": "clip_Punch_Cross_50_front.png"
+  },
+  {
+   "clip": "Punch_Cross",
+   "frame": 12,
+   "label": "punch",
+   "view": "threequarter",
+   "file": "clip_Punch_Cross_50_threequarter.png"
+  },
+  {
+   "clip": "Sword_Block",
+   "frame": 15,
+   "label": "block",
+   "view": "front",
+   "file": "clip_Sword_Block_50_front.png"
+  },
+  {
+   "clip": "Sword_Block",
+   "frame": 15,
+   "label": "block",
+   "view": "threequarter",
+   "file": "clip_Sword_Block_50_threequarter.png"
+  },
+  {
+   "clip": "Jump_Start",
+   "frame": 29,
+   "label": "jump start",
+   "view": "front",
+   "file": "clip_Jump_Start_90_front.png"
+  },
+  {
+   "clip": "Jump_Start",
+   "frame": 29,
+   "label": "jump start",
+   "view": "threequarter",
+   "file": "clip_Jump_Start_90_threequarter.png"
+  }
+ ],
+ "rom": [
+  {
+   "pose": "overhead",
+   "label": "both arms overhead",
+   "view": "front",
+   "file": "rom_overhead_front.png"
+  },
+  {
+   "pose": "overhead",
+   "label": "both arms overhead",
+   "view": "threequarter",
+   "file": "rom_overhead_threequarter.png"
+  },
+  {
+   "pose": "twohand",
+   "label": "two hands on one handle (belly)",
+   "view": "front",
+   "file": "rom_twohand_front.png"
+  },
+  {
+   "pose": "twohand",
+   "label": "two hands on one handle (belly)",
+   "view": "threequarter",
+   "file": "rom_twohand_threequarter.png"
+  },
+  {
+   "pose": "twohand_windup",
+   "label": "two hands together, over right shoulder",
+   "view": "front",
+   "file": "rom_twohand_windup_front.png"
+  },
+  {
+   "pose": "twohand_windup",
+   "label": "two hands together, over right shoulder",
+   "view": "threequarter",
+   "file": "rom_twohand_windup_threequarter.png"
+  },
+  {
+   "pose": "twist_l",
+   "label": "torso twist 45 deg left",
+   "view": "front",
+   "file": "rom_twist_l_front.png"
+  },
+  {
+   "pose": "twist_l",
+   "label": "torso twist 45 deg left",
+   "view": "threequarter",
+   "file": "rom_twist_l_threequarter.png"
+  },
+  {
+   "pose": "twist_r",
+   "label": "torso twist 45 deg right",
+   "view": "front",
+   "file": "rom_twist_r_front.png"
+  },
+  {
+   "pose": "twist_r",
+   "label": "torso twist 45 deg right",
+   "view": "threequarter",
+   "file": "rom_twist_r_threequarter.png"
+  },
+  {
+   "pose": "head_l",
+   "label": "head turn 70 deg left",
+   "view": "front",
+   "file": "rom_head_l_front.png"
+  },
+  {
+   "pose": "head_r",
+   "label": "head turn 70 deg right",
+   "view": "front",
+   "file": "rom_head_r_front.png"
+  },
+  {
+   "pose": "wrist",
+   "label": "wrist twist 80 deg + forearm 30 deg",
+   "view": "front",
+   "file": "rom_wrist_front.png"
+  }
+ ],
+ "hand": [
+  {
+   "hand": "open",
+   "view": "front",
+   "file": "hand_open_front.png"
+  },
+  {
+   "hand": "open",
+   "view": "threequarter",
+   "file": "hand_open_threequarter.png"
+  },
+  {
+   "hand": "fist",
+   "view": "front",
+   "file": "hand_fist_front.png"
+  },
+  {
+   "hand": "fist",
+   "view": "threequarter",
+   "file": "hand_fist_threequarter.png"
+  },
+  {
+   "hand": "grip",
+   "view": "front",
+   "file": "hand_grip_front.png"
+  },
+  {
+   "hand": "grip",
+   "view": "threequarter",
+   "file": "hand_grip_threequarter.png"
+  }
+ ]
+}

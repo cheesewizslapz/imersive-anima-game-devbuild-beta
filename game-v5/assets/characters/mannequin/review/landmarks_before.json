@@ -1,0 +1,55 @@
+{
+ "height_m": 1.8,
+ "head_height_m": 0.231,
+ "heads_tall": 7.792,
+ "chin": {
+  "z": 1.5596,
+  "heads_down": 1.0,
+  "target": 1.0
+ },
+ "nipples_approx": {
+  "z": 1.3602,
+  "heads_down": 1.86,
+  "target": 2.0
+ },
+ "navel_approx": {
+  "z": 0.9702,
+  "heads_down": 3.55,
+  "target": 3.0
+ },
+ "crotch": {
+  "z": 0.8866,
+  "heads_down": 3.91,
+  "target": 4.0
+ },
+ "knee_joint": {
+  "z": 0.5366,
+  "heads_down": 5.43,
+  "target": 6.0
+ },
+ "deltoid_width_approx": {
+  "m": 0.612,
+  "heads": 2.65,
+  "target": "2.25-2.33"
+ },
+ "hip_width": {
+  "m": 0.3444,
+  "heads": 1.49,
+  "target": 1.5
+ },
+ "legs_share": 0.498,
+ "segments_vs_8head_ideal": {
+  "head_top_to_chin": [
+   1.03,
+   1.0
+  ],
+  "chin_to_crotch_torso": [
+   2.99,
+   3.0
+  ],
+  "crotch_to_floor_legs": [
+   3.98,
+   4.0
+  ]
+ }
+}
