@@ -1,0 +1,332 @@
+{
+  "summary": "Small build council (3 seats + chair) re-reviews the grey mannequin after overnight fix round 1",
+  "agentCount": 4,
+  "logs": [
+    "Mannequin council fix 1: 1/3 pass; Canon keeper and process (round 2)=pass 7.6, Seat: Tyler's eye and art director (round 2)=fix-first 7, Tech and Animation seat (round 2)=fix-first 7.5"
+  ],
+  "result": {
+    "passes": 1,
+    "total": 3,
+    "verdict": {
+      "show_tyler": false,
+      "summary": "Round 2 verdict: FIX FIRST. One seat passed (Canon 7.6) and two said fix-first (Art 7.0, Tech 7.5), average 7.4. All three seats found at least one major problem. Tyler still sees this in the morning, so the fixes below should be done before he wakes, or else shown to him as known problems. What really improved: all three seats checked the files themselves. The BoneMap to SkeletonProfileHumanoid is applied and tested (GeneralSkeleton, retargeted=true, RightHand moves 0.881 m mid-clip, core 4/4 PASS). The licence row and the research-index row are in. The library chop is now honestly labelled unarmed and one-handed, and an 86-clip scan backs that up. The no-guessing rule was kept: nothing was downloaded and the CMU download waits for Tyler. Tyler's decisions are queued and were not made for him. The sheets are cleaner, with a ruler and orange weak-spot bars. What is wrong: (1) All three seats flagged the same overclaim. The ROM tiles 'two hands on one handle' and the two-handed wind-up show open, crossed hands with no handle and no curled fingers. The scripts only place the wrists. Even so, the chop research doc and the journal say the body 'can already hold a two-handed grip and wind-up without collapse'. This is the same kind of misleading label that round 1 fixed for the chop. (2) The wind-up pose shows a new, unmarked deformation fault: the left shoulder collapses into a flat, hard-edged stump when the arm crosses behind the head. That is the key pose for the axe chop. (3) The builder's note says every quick fix was done, but round 1's 'fail on import warnings' fix was not built. I checked: run_suite.py line 22 only catches script and parse errors, so a plain ERROR: or WARNING: line still passes, and the '0 warnings' claim cites a run (051715) with no reimport in it. The clean reimport evidence is run 051622. (4) Nothing yet shows the skinned mesh deforming correctly in Godot after the rest rewrite (retarget_method=1). Every picture is a Blender render of the original rig, and only the ROM sheet says so. Smaller problems: the journal is half-stale (0.86 vs 0.881 m, BoneMap and chop still listed as open, the old '60 frames' win). The LATER items are mostly not written down anywhere. Labels are still cut off: I checked that mannequin_sheet.py line 24 uses label[:40]. Two hand tiles show nothing useful. The sword heavy A glute bulge is unmarked. The 'accepted for now' wording reads as Tyler's decision when he never made it. test_mannequin.gd samples the hand bone (lines 56 and 60) before its hand<0 check (line 62), which I confirmed. No seat questioned the licence or the canon side. The body reads as a strong warrior base, and the fist and head turns hold up.",
+      "ranked_fixes": [
+        "QUICK (all 3 seats, major): Correct the two-handed overclaim. Relabel the ROM tiles 'wrists placed together, open hands, no handle' and 'hands crossed overhead, not a chop wind-up'. In docs/research/2026-10-28-two-handed-chop-routes.md and the journal, replace 'can already hold a two-handed grip and wind-up without collapse' with 'hands can reach each other in front and overhead; a real closed grip on a haft and an axe wind-up are untested until the chop key poses are blocked'. Do not re-pose tonight; the real wind-up waits for Tyler's chop route.",
+        "QUICK (Art + Tech + Canon, major): Mark the left-shoulder collapse in the wind-up (flat stump when the arm crosses behind the head) with an orange 'known weak spot' bar on sheet_rom.jpg, and add it to the journal and the Needs-Tyler list. Re-check it with the real chop pose before any shoulder corrective. Do not repaint weights blind.",
+        "QUICK (Tech, major): Make the _import job in tests/run_suite.py fail on any ERROR:/WARNING: line that names a .glb or .import file, or on bone/track 'not found' warnings. Force a reimport of the mannequin in that job, then re-run the core tier. Until that is done, change the journal so it cites run 051622 for the clean reimport and says the warning gate is not built yet. Correct the builder note that says 'every quick fix done'.",
+        "QUICK (all 3 seats): Bring the journal up to date before Tyler reads it. Rewrite Wins and Untested/open to match run 051715 (BoneMap and the chop question are settled). Change 0.86 to 0.881 m. Drop the old '60 frames' win. Add the round-2 council result (fix-first, 7.4 average) and write review/council-mannequin-2.json. Add a 'Later (council, not done)' block: Godot-side renders under the project light, +Z facing, feet 9 mm below the origin, unweighted root/ball_leaf bones, unused UV/colour layers, ch13 race skeletons. Add a short PLAYBOOK 17 checklist covering what is met, what is deferred (texel density, template .blend with a 1.8 m person) and which rule wording to revisit (deform-only vs the BoneMap root). Add one dated STATUS.md line for the overnight work.",
+        "QUICK (Art + Canon + Tech): Sheet text, with no new renders. Add 'Blender EEVEE renders; Godot look untested' to the clip and hand sheet headers. Fix the cut-off labels in mannequin_sheet.py (label[:40]) by shortening them at the source or wrapping them, and make sure each wind-up tile names its view. Add ('Sword_Heavy_Combo', 30) hip/glute bulge to WEAK. Reword the orange-bar legend to 'proposed: accept for now (armour covers them)'. Re-run mannequin_sheet.py.",
+        "QUICK (Tech): In test_mannequin.gd, check hand >= 0 before calling get_bone_global_pose. Note in the test header that the exact 65-bone and 86-clip counts are a tripwire. Move the round-1 bendtest_* files to review/_round1/ and relabel the stale 'chop wind-up/contact' entries in mannequin_report.json. Update the build_mannequin_base.py docstring.",
+        "QUICK (Tech + Canon): Add three lines to the chop routes doc and base-body doc. (1) The axe socket offset must be authored on GeneralSkeleton/RightHand in Godot, because the rest rewrite changes the axes. (2) New clips are keyed on the original bone names and imported through this same BoneMap and the same options. (3) This is the human-male base skeleton; other peoples get compatible race skeletons per ch13.",
+        "LATER (Art + Tech): Re-shoot the hand sheet. Show the open hand from above and below instead of edge-on, take the grip from an unblocked angle, and relabel the grip 'Sword_Idle hand, no sword, closed'. Optionally add a 3 cm haft with both hands curled on it.",
+        "LATER (Tech, major, first task after Tyler's picks): Get Godot-side proof that the skinning is right after retargeting. Compare Head, RightHand and LeftFoot world positions in Godot with Blender at one TreeChopping frame and one Crouch_Idle frame, within 2 cm. Then render crouch, kneel, sword heavy B and the wind-up in Godot under the project light, before any chop keying.",
+        "LATER: Rerun build_mannequin_base.py once and diff the bone and clip counts, because the script changed after the GLB was exported. Choose 24 fps for the gathering clips before marking contact frames (Tyler's question)."
+      ],
+      "questions_for_tyler": [
+        "Approve the grey mannequin as the baseline? (The posed pictures are Blender only and have not been seen in Godot yet.)",
+        "Keep the sculpted face, or hide the eyes and brows on the grey body?",
+        "Keep about 7.8 heads like your warrior, or push it to 8?",
+        "Two-handed chop: OK to download the free CMU 'chopping wood' mocap as the timing base, or hand-key from reference only?"
+      ]
+    },
+    "reviews": [
+      {
+        "member": "Canon keeper and process (round 2)",
+        "verdict": "pass",
+        "rating_10": 7.6,
+        "good": [
+          "Round 1's major process items from my seat are fixed. studio/ASSET-LICENCES.md line 30 now has a dated CC0 row for Universal Base Characters Superhero_Male and UAL 1+2. It names the source, the local copy and v5 mannequin_grey.glb, and says 'grey material only, no Quaternius textures shipped'. RESEARCH-INDEX row 18 adds the chop-routes doc, marked 'Researched, untested in our engine'. All of it is committed in 03c77d5 on the claude/ branch, not on main.",
+          "The BoneMap is real and tested, not just claimed. mannequin_bone_map.tres maps to SkeletonProfileHumanoid with Jaw = &\"\", LeftToes/RightToes = ball_l/ball_r and Root = root. mannequin_grey.glb.import applies it through _subresources with a unique GeneralSkeleton. Run 20261028-051715 mannequin.log shows 'skeleton=.../GeneralSkeleton retargeted=true', 'hand_r_moved=0.881' and RESULT PASS. The core tier passed 4/4, and _import.log has 0 warnings (grep count 0).",
+          "The test now checks things that matter. It checks required clip names, loop_mode on the five _Loop clips, the humanoid bone names Hips/Spine/Head/LeftUpperArm/RightHand/LeftUpperLeg/RightFoot, that RightHand moves more than 5 cm at mid-clip, and that playback continues. The 85-unique/86-total count is stated in the test header and on the rest sheet, as round 1 asked.",
+          "The chop is honestly relabelled. Both clip sheets say 'The library chop is unarmed and one-handed: it is NOT the two-handed axe chop', and the tiles read 'library chop ... (unarmed, one-hand...)'. The chop research measures 0.88-1.16 m between the hands and scans all 86 clips (two_hand_scan.json: only Idle_FoldArms and pistol aims bring the hands together).",
+          "The no-guessing rule was followed for the chop question. The research doc quotes the CMU pages it opened (subject 79, 60 fps, ASF/AMC/C3D, no BVH, the redistribution FAQ). It marks 'is 79-1 two-handed' as NOT verified, lists four routes with costs and risks, and recommends one. Nothing was downloaded: I searched v5 and C:\\LocalStudio\\Assets for new .amc/.asf/.bvh/.c3d/.avi/.zip files and found none. The CMU download is queued for Tyler's OK.",
+          "Tyler's decisions are queued, not settled silently. The journal's 'Needs Tyler (morning)' list covers approval, the face (keep it or hide the eyes and brows), 7.8 vs 8 heads, the chop route (with the CMU OK), the warrior references and the sync. START-HERE-NEXT-SESSION line 35 points to it. DECISION-LOG has no new mannequin decision written in Tyler's name overnight.",
+          "The orange-warrior instruction (DECISION-LOG line 67) is honoured. No source script (build_mannequin_base, review_mannequin, mannequin_sheet, scan_two_hand_clips) references the warrior or the refs/ renders.",
+          "The sheets meet the round-1 sheet fixes. The rest sheet has a 1.80 m post with head-unit ticks and an untruncated header that says 'about 7.79 heads (from Head-bone weights)'. There is a front clip sheet. The known weak spots are marked in orange as 'accepted for now ... not fixed'. The ROM sheet header says 'Untested in Godot (Blender renders)'. Softer shadows (soft size 1.5, 96 samples) removed the grainy patches I could see in round 1."
+        ],
+        "problems": [
+          {
+            "severity": "major",
+            "issue": "The two-handed range-of-motion evidence is overstated in the records, and the sheet that will feed Tyler's approval uses the same labels. The 'two hands on one handle' tile shows two open, flat, overlapping palms with crossed wrists at groin height. No fingers close on anything, so it is not a grip test. The 'two hands together, over right shoulder' wind-up shows the hands crossed in an X with open palms about 30 cm above the head, and the left arm passes behind the head. The character's left shoulder shows a hard, flat-topped cut in the silhouette that looks like a deformation weak spot, and it is not marked. Even so, the chop research says 'The mannequin can already hold a two-handed grip and an over-the-shoulder two-handed wind-up without collapse', and the journal says 'Checked by eye: poses come out as intended'.",
+            "evidence": "rom_twohand_front.png (zoomed): open palms stacked, wrists crossed, hands at about crotch level. rom_twohand_windup_front.png (zoomed): the left deltoid edge ends in a vertical cut at the image-right shoulder, with the forearm behind the head. review_mannequin.py lines 218-223: the wind-up target is the right shoulder plus (0.05, 0.12, 0.30) m, so 12 cm behind and 30 cm above the shoulder. That number was chosen by the builder, not taken from the 2026-10-27 axe key-pose research, even though the docstring says 'No joint angle is eyeballed'. docs/research/2026-10-28-two-handed-chop-routes.md line 14 makes the 'without collapse' claim.",
+            "fix": "Before Tyler sees it, relabel the two tiles 'hands meet in front (open hands, no handle)' and 'hands crossed overhead (not a chop wind-up)'. Mark the left-shoulder cut in orange as a known weak spot at extreme shoulder rotation. In the research doc and the journal, replace 'can already hold ... without collapse' with 'hands can reach each other in front and overhead. A real closed two-hand grip and an axe wind-up are untested until the chop key poses (from the CMU video or Tyler's reference) are blocked.' Do not re-pose tonight. A better wind-up needs the sourced key poses, so it waits for Tyler's route choice."
+          },
+          {
+            "severity": "minor",
+            "issue": "The journal is only half updated. The new 'Needs Tyler' and 'Overnight log' sections sit on top of older sections that now contradict them. AGENTS rule 8 says the entry must be honest and finished before stopping.",
+            "evidence": "journal/2026-10-28-new-master-and-grey-mannequin.md: 'Wins' still says 'council verdict pending at time of writing' and cites run 050346 with 'TreeChopping plays 60 frames'. 'Untested / open' still lists 'Whether TreeChopping is two-handed' and 'BoneMap to SkeletonProfileHumanoid' as open, although both are settled overnight. The overnight log says the hand moves '0.86 m', but mannequin.log for run 051715 says hand_r_moved=0.881. Needs Tyler item 1 points to review/council-mannequin-2.json, which did not exist at review time (expected; it is this round).",
+            "fix": "Rewrite Wins and Untested/open to match run 051715. Correct 0.86 to 0.88 m. Add the round-2 council result and its rating. Then add one dated STATUS.md line for the overnight work. STATUS.md was last written at 05:05, before the fixes."
+          },
+          {
+            "severity": "minor",
+            "issue": "The builder's note says the LATER items are 'listed, not done', but I found most of them in no record. Only the 24 vs 30 fps fact is written down, in the chop research doc. The ch13 race-skeleton note was my own round-1 LATER item and is in no file.",
+            "evidence": "A grep of the journal, both 2026-10-28 research docs, START-HERE-NEXT-SESSION, STATUS, OPEN-QUESTIONS, FORK.md and mannequin_report.json found nothing for: +Z facing / use_model_front, feet 9 mm below the origin, the unweighted root/ball_leaf bones, the unused TEXCOORD_1-3/COLOR_1-2 layers, Godot-side posed renders under the project light, or ch13. The base-body research doc line 14 still cites 'One humanoid skeleton for ALL humanoids' with no ch13 qualifier.",
+            "fix": "Add a 'Later (council, not done)' block to the journal's open section listing those six items. Add one line to the base-body research doc: 'This is the human-male base skeleton. Other peoples get compatible race-specific skeletons per ch13 (line 9), and canon wins over the playbook line.' Canon wins automatically, so no OPEN-QUESTIONS entry is needed unless Tyler wants the playbook wording changed."
+          },
+          {
+            "severity": "minor",
+            "issue": "Some PLAYBOOK 17 items are neither met nor listed as deferred. Section 17 says to 'fix a rule ... the moment the mannequin shows it is wrong', and the mannequin is the first golden asset.",
+            "evidence": "Texel density: 'The number gets set on the mannequin baseline'. It is not set or mentioned anywhere (the grey mannequin has no textures, so it may not apply, but that is not written down). 'Deform bones only': root and ball_leaf_l/r carry no weights, and root is needed as the BoneMap Root, so the rule as written does not fit. 'Origins at the feet': the feet sit 9 mm below the origin. 'A 1.8 m reference person in every file': the ruler exists only in the review render script, not in the saved .blend or a template .blend.",
+            "fix": "Add a short 'PLAYBOOK 17 checklist' to the journal: met (4 weights, ROM test in Blender, BoneMap, height check, licence row), deferred with a reason (texel density, because there are no textures; template .blend with the reference person), and rule wording to revisit (deform-only vs the root bone the BoneMap needs). Put 'texel density number for characters' on the Needs-Tyler or next-step list."
+          },
+          {
+            "severity": "minor",
+            "issue": "The clip sheets are Blender EEVEE renders but do not say so. Only the ROM sheet does. The rest-sheet header says 'imports and plays in Godot', which is true, but a reader could take the clip sheets as Godot evidence.",
+            "evidence": "The sheet_clips_34.jpg and sheet_clips_front.jpg headers carry no 'Blender' or 'untested in Godot' text. The round-1 LATER item said to label the EEVEE sheet 'Blender-side only'. The tile labels are still cut off ('library chop, wind-up (unarmed, one-hand', 'library chop, swing (unarmed, one-handed').",
+            "fix": "Add 'Blender renders; posed frames not yet shown in Godot' to both clip-sheet headers, and shorten the two chop labels to 'library chop (unarmed, 1-hand) wind-up/swing'."
+          },
+          {
+            "severity": "minor",
+            "issue": "The orange 'accepted for now (armour covers them)' bars read as a settled decision, but nobody asked Tyler to accept the hip/glute and neck weak spots.",
+            "evidence": "The sheet text says 'Orange bars = known weak spots, accepted for now (armour covers them); not fixed.' The Needs Tyler list has no item on the weak spots. The Art seat's round-1 question about the hip bulge was not carried over. Sword heavy A (3/4 back view), which the Art seat cited for the glute bulge, has no marker.",
+            "fix": "Reword the sheet to 'known weak spots, proposed: accept for now (armour covers them)'. Fold one tap-question into Needs Tyler item 1: 'Accept the hip and neck weak spots for now?' Optionally mark sword heavy A."
+          }
+        ],
+        "questions_for_tyler": [
+          "Do you approve the grey mannequin as the character baseline, knowing the posed frames are Blender renders only and have not been shown in Godot under the game light yet?",
+          "Do you accept the marked weak spots for now (the hip/glute bulge in deep leg lifts, and the neck sinking into the shoulders when hunched), since armour should cover them?",
+          "The base body has a sculpted face. Keep it, or hide the eyes and brows on the grey mannequin only?",
+          "It measures about 7.8 heads, not 8. Keep it so it matches your warrior's body, or push it to 8?",
+          "For the two-handed axe chop: OK to download CMU 79-1 'chopping wood' (free, a few MB, ASF/AMC plus video) as the timing reference, then hand-key the five key poses? Or hand-key from your own broom-handle filming?",
+          "Texel density for characters: the playbook says to set it on this mannequin, but the grey body has no textures. Set it at the first textured character instead?"
+        ]
+      },
+      {
+        "member": "Seat: Tyler's eye and art director (round 2)",
+        "verdict": "fix-first",
+        "rating_10": 7,
+        "good": [
+          "Most round 1 quick fixes really were done. I checked each one in the files, not in the notes. The rest sheet header is now complete: 7.79 heads (from Head-bone weights), 14318 tris, 65 bones, max 4 weights, '86 clips (85 unique)'. The stale 'untested in Godot' text is gone. An orange 1.80 m post with head-unit ticks stands beside the front and 3/4 views, so Tyler can see 7.79 vs 8 for himself.",
+          "The library chop is now labelled honestly in both clip sheets: 'library chop, wind-up / swing (unarmed, one-hand...)'. Each sheet header also says 'The library chop is unarmed and one-handed: it is NOT the two-handed axe chop.' The chop routes doc backs this with a measurement (hands 0.88-1.16 m apart) and a scan of all 86 clips (two_hand_scan.json). The only clips with the hands together are Idle_FoldArms and the pistol clips, so this clip can no longer be passed off as chop progress.",
+          "The clip renders are clean now. The grainy shadow patches from round 1 (pec, belly, crotch) are gone from the crouch, kneel, sit and punch tiles, so shading noise no longer looks like broken mesh. A front-view sheet was added as asked.",
+          "Known weak spots are flagged with orange bars on the sheet: hip/glute bulge on crouch and roll, hip/glute pinch on sword heavy B, and neck sinking into the shoulders on kneel and harvest. That is the honest 'known, accepted under armour, not fixed' treatment I asked for.",
+          "The body still reads as a strong, broad warrior base. At rest it has a clear V-taper, heavy traps and lats and a bold silhouette, which fits the 75% 'bold shapes' part of TARGET. Both overhead views hold up: the traps compress and the arms keep their volume. The head turns at 70 degrees look natural, with no neck tearing. The fist close-up is solid: five fingers curl into a believable punch fist with no finger collapse.",
+          "Tech items are verified from the real output. mannequin.log for run 20261028-051715 shows skeleton GeneralSkeleton, retargeted=true, 65 bones, 3 skinned meshes, 86 clips, height 1.8, hand_r_moved 0.881, RESULT PASS. mannequin_bone_map.tres has Jaw cleared and Toes mapped to ball_l/r. The .import file has the BoneMap. A row for Superhero_Male + UAL 1-2 is in studio/ASSET-LICENCES.md line 30. The journal has a Needs-Tyler list carrying the face, 7.8 heads, chop route and warrior references questions, not settling them."
+        ],
+        "problems": [
+          {
+            "severity": "major",
+            "issue": "The new range-of-motion sheet claims a two-handed grip and a two-handed wind-up that the renders do not show. The hands are open and crossed at the wrists, with no handle and no grip. The journal and research doc then state that the body can already hold a two-handed grip and wind-up without collapse. That overclaims, and it is exactly the misleading-label problem round 1 fixed for the chop.",
+            "evidence": "rom_twohand_front.png and _threequarter.png (labelled 'two hands on one handle (belly)'): the wrists cross in an X in front of the groin, palms flat, fingers straight and splayed, and no handle is drawn. rom_twohand_windup_front.png and _threequarter.png ('two hands together, over right shoulder'): both forearms cross in an X above the head, palms open and facing different ways. That is not hands stacked on a haft. review_mannequin.py two_hand_grip() and grip_overhead() only place the wrist bones with two_bone(), and never rotate hand_l/hand_r or curl the fingers. Docs/research/2026-10-28-two-handed-chop-routes.md says 'The mannequin can already hold a two-handed grip and an over-the-shoulder two-handed wind-up without collapse'. The journal says 'Checked by eye: poses come out as intended'.",
+            "fix": "Relabel the 4 tiles 'wrists placed together (no handle, fingers not posed)'. Correct the research doc and journal lines to 'wrist placement only; a real grip on a haft is untested until the chop step'. Better, but optional: add a 3 cm cylinder as the haft, aim both hand bones along it and use the Sword_Idle finger curl, then re-shoot."
+          },
+          {
+            "severity": "major",
+            "issue": "There is a new, unflagged deformation fault in the wind-up pose. When the left arm crosses behind the head, the left shoulder collapses into a flat, hard-edged stump, and the 3/4 view shows a crumpled lump at the shoulder and armpit. This is the most important pose for an overhead axe chop, and the sheet gives it no orange 'known' bar, while every other weak spot has one.",
+            "evidence": "rom_twohand_windup_front.png, cropped and enlarged: the left shoulder is a sharp right-angle corner, as if the arm were cut off, with the upper arm hidden behind the head. rom_twohand_windup_threequarter.png: folded, lumpy mesh at the left deltoid and armpit, and the left forearm passes right behind the head and neck, so the arm may pass through it (I could not confirm). The torso twist 45 left front view also shows the lat flaring out as a sharp wing and a crease at the waist, which is milder.",
+            "fix": "Add an orange bar 'known: shoulder collapses when the arm crosses behind the head', and mention it in the journal and the Needs-Tyler list. It matters for the chop: the real wind-up keeps the elbows lower and the hands stacked on the haft, so check it again with the real chop pose before deciding on a shoulder corrective. Do not repaint weights blind."
+          },
+          {
+            "severity": "minor",
+            "issue": "The hand close-up sheet fails as evidence in two of its six tiles.",
+            "evidence": "hand_grip_threequarter.png shows only a forearm and upper arm. The hand is hidden behind the arm, because the ortho camera is aimed at the hand points and does not check whether anything blocks the view. hand_open_front.png and _threequarter.png show the T-pose hand edge-on: the fingers stack into one slab, so Tyler cannot see five separate fingers or the spread. The grip front tile (Sword_Idle with no sword) is a fully closed fist with no gap for a handle, so it is really a second fist test.",
+            "fix": "Re-shoot the open hand from above (palm down) and below. Re-shoot the grip 3/4 from an angle where the hand is not hidden (for example the opposite 3/4 or the side). Relabel the grip as 'Sword_Idle hand (no sword; closed, no handle gap)'."
+          },
+          {
+            "severity": "minor",
+            "issue": "One known weak spot is still unmarked: the hip/glute balloon that round 1 named first, on sword heavy A.",
+            "evidence": "clip_Sword_Heavy_Combo_30_threequarter.png (sword heavy A, back view): a big round ball where the raised thigh meets the glute, the same frame round 1 cited. In mannequin_sheet.py the WEAK dict flags (Sword_Heavy_Combo, 65) but not (Sword_Heavy_Combo, 30), so the tile has no orange bar. The crouch front also shows the neck sinking but only has the hip flag.",
+            "fix": "Add ('Sword_Heavy_Combo', 30): 'known: hip/glute bulge' to WEAK and re-run mannequin_sheet.py. This needs no new renders."
+          },
+          {
+            "severity": "minor",
+            "issue": "Tile labels are still cut off, which round 1 asked to fix. Two of the cut labels lose the view name, so pairs of tiles read the same.",
+            "evidence": "mannequin_sheet.py tile() uses label[:40]. On the sheets: 'library chop, wind-up (unarmed, one-hand' (no closing paren), 'two hands together, over right shoulder' appears twice with no (front)/(3/4), and 'wrist twist 80 deg + forearm 30 deg (fro'.",
+            "fix": "Shorten the labels at the source (for example 'lib chop wind-up (1-hand, unarmed)', '2-hand wind-up (3/4)') or wrap them onto two lines."
+          },
+          {
+            "severity": "minor",
+            "issue": "The sheets are Blender-only, but only one of them says so. The Godot import now applies a rest fixer, so what Godot plays is not proven to match these pictures.",
+            "evidence": "sheet_rom.jpg says 'Untested in Godot (Blender renders)'. sheet_clips_34/front.jpg and sheet_hands.jpg do not. The .import sets retarget/rest_fixer/retarget_method=1 with reset_all_bone_poses and apply_node_transforms, which rewrites the bone rests on import. No Godot-side screenshot of any posed frame exists, which is the honestly listed LATER item.",
+            "fix": "Add 'Blender EEVEE renders; Godot look untested' to every sheet subtitle. Keep the Godot-under-project-light renders of crouch, kneel, sword heavy B and the wind-up as the first task after Tyler's picks."
+          },
+          {
+            "severity": "minor",
+            "issue": "The journal has small stale or mismatched lines that Tyler will read first thing.",
+            "evidence": "'Untested / open' still lists 'BoneMap to SkeletonProfileHumanoid' and 'whether TreeChopping is two-handed', both settled overnight. The overnight log says the hand moved 0.86 m; the log for run 20261028-051715 says hand_r_moved=0.881. 'Wins' still says 'TreeChopping plays 60 frames' (the old weak test). Needs-Tyler item 1 points to council-mannequin-2.json, which does not exist yet; this round should create it.",
+            "fix": "Update the Untested/open block, use 0.881 m, and make sure council-mannequin-2.json is written before Tyler wakes."
+          },
+          {
+            "severity": "minor",
+            "issue": "There is still no anime appeal, and the legs are slim under a very heavy upper body. This is correctly deferred, but Tyler should be asked about it, and the Needs-Tyler list leaves it out.",
+            "evidence": "rest_front.png and rest_side.png: a realistic Western-hero face, and calves and thighs much lighter than the chest and arms. Round 1 put the leg-mass question to Tyler, but the journal's Needs-Tyler list does not carry it.",
+            "fix": "Add one tap question: 'Heavier legs on the base, or keep and fix in the character pass?' Keep the anime 25% for the character pass."
+          }
+        ],
+        "questions_for_tyler": [
+          "The grey body is the same one your orange warrior uses. Does its build (big chest and arms, slimmer legs) look like the strong warrior you want, or should the base get heavier legs?",
+          "When an arm crosses behind the head (the axe wind-up), the shoulder flattens out. Is that OK for now, since pauldrons will cover it, and we check it again with the real chop pose? Or do you want it fixed on the bare body first?",
+          "Face: keep the sculpted face on the grey mannequin, or hide its eyes and brows?",
+          "Height: keep about 7.8 heads (the same as your warrior), or push it to 8?",
+          "Two-handed chop: OK to download the free CMU 'chopping wood' mocap as the timing base and hand-key on top, or hand-key only from reference?"
+        ]
+      },
+      {
+        "member": "Tech and Animation seat (round 2)",
+        "verdict": "fix-first",
+        "rating_10": 7.5,
+        "good": [
+          "The BoneMap is correct and I checked it myself rather than trusting the notes. I parsed the GLB's skin joints and compared them with mannequin_bone_map.tres. All 53 non-empty entries name real bones, and none are missing. LeftEye, RightEye and Jaw are cleared, and this rig has none of them. The only 12 unmapped bones are the *_04_leaf and ball_leaf tip bones. The mappings follow Godot's UE-style convention: pelvis to Hips, spine_01/02/03 to Spine/Chest/UpperChest, thumb_01 to ThumbMetacarpal, ball_l/r to Toes. Root maps to root.",
+          "The import settings match the Godot retargeting doc. The skeleton gets a unique GeneralSkeleton node with renamed bones. Apply Node Transforms is on, which the doc calls for when 'the imported Skeleton may have a Transform as a Node'; here the root bone carries a -90 degree X rest. Normalize Position Tracks is on. Unimportant Positions keeps only the Root and Hips position tracks. Unmapped bones are kept, which is harmless because they are unweighted tips. Fix Silhouette is off, which is fine because the rest pose is a true T-pose (sheet_rest.jpg).",
+          "The reimport really happened and was clean. Run 20261028-051622 shows mannequin_grey.glb reimported (Import Scene, 104 steps). Its only WARNING line is the unrelated res://_fork-backup notice. Later runs load the skeleton as /root/mannequin_grey/Mannequin_Rig/GeneralSkeleton with retargeted=true.",
+          "test_mannequin.gd is much stronger than round 1's is_playing() check. It requires an exact set of 10 clip names (as Godot names them, with _Loop stripped). It asserts that the 5 looping clips are not LOOP_NONE. It requires humanoid bone names, checks height to 1.80 +/- 0.03 m, and seeks to mid-clip to check that the right hand moves at least 5 cm. It measured 0.881 m in runs 051650 and 051715. The A_TPose duplicate (86 vs 85 unique) is now documented in the test header and on the sheet.",
+          "The 'clip names lose _Loop and loop' fact came from Godot's own output in run 050346, not from an assumption. That is the no-guessing rule followed.",
+          "scan_two_hand_clips.py is a cheap, objective tool, and it settles the chop question with data. TreeChopping_Loop never brings the hands closer than 0.876 m (median 1.081 m). Only the pistol clips and Idle_FoldArms keep the hands within 0.20 m. So there is no two-handed swing to patch, and route C (IK patch) is correctly ranked last.",
+          "The chop routes doc labels each claim SOURCED, LOCAL or INFERRED. It says plainly that CMU 79-1 being two-handed is unverified, and that ASF/AMC import into Blender 5.2 is untested. It also leaves the CMU download for Tyler's OK.",
+          "The clip sheets now state that the library chop is unarmed and one-handed and NOT the axe chop. Weak spots are marked in orange (hip/glute bulge and pinch, neck sinking into the shoulders). The ROM sheet header says 'Untested in Godot (Blender renders)'.",
+          "The ROM poses are built with real geometry: an exact two-bone solve with pole vectors, twists about the world Z axis through the bone head, and the wrist twisted about its own bone axis. The fist and grip come from real clip frames. Nothing is eyeballed."
+        ],
+        "problems": [
+          {
+            "severity": "major",
+            "issue": "Round 1's quick fix 'fail on unresolved track warnings' was not built, yet the builder says every quick fix was done. The runner's _import job cannot fail on import problems.",
+            "evidence": "run_suite.py line 22: BAD = re.compile(r'SCRIPT ERROR|Parse Error|Failed to load script|Compile Error'), and _import uses pass pattern r'.'. So plain 'ERROR:' and 'WARNING:' lines never fail it. Proof: run 20261028-050225 logged 'ERROR: Blender path is invalid...' and its summary still says 'PASS _import'. test_mannequin.gd reads no import log either. The journal line '0 import warnings (run 20261028-051715)' cites a run whose _import.log shows no reimport at all, so that run cannot show anything about warnings. The clean reimport evidence is run 051622, which I read by hand.",
+            "fix": "Add a check that fails the import job on any 'ERROR:' or 'WARNING:' line naming a .glb or .import file, or on track/bone warnings such as 'not found' or 'Couldn't find'. Force a reimport of the mannequin (touch the .import, or delete its .godot/imported entry) in that job. Change the journal to cite run 051622 for the clean reimport and say the warning gate is still to come."
+          },
+          {
+            "severity": "major",
+            "issue": "Nothing checks in Godot that the skinned mesh still deforms correctly after the BoneMap import with retarget_method=1, which rewrites the bone rests ('Overwrite Axis' in the doc). The test proves bone-level motion only. Godot renders were deferred to LATER, which is honest, but this is the main untested risk before the chop step.",
+            "evidence": "The Godot doc warns that Overwrite Axis 'can produce horrible results if the original Bone Rest set externally is important'. The test measures get_bone_global_pose (0.881 m) and the rest-pose mesh AABB, neither of which evaluates skinning. Every image in review/ is a Blender EEVEE render of the original, un-retargeted rig. No Godot frame exists.",
+            "fix": "Cheapest proof first: at one frame of TreeChopping and one of Crouch_Idle, compare the world positions of Head, RightHand and LeftFoot in Godot (after retargeting) with Blender's values for hand_r, Head and foot_l at the same time, within 2 cm. Then do the deferred 3-4 Godot renders under the project light before any chop keying."
+          },
+          {
+            "severity": "major",
+            "issue": "The chop routes doc overstates the two-handed ROM evidence. The renders show arms reaching, not hands holding a handle.",
+            "evidence": "The doc says 'The mannequin can already hold a two-handed grip and an over-the-shoulder two-handed wind-up without collapse'. In rom_twohand_threequarter.png both hands are open and flat, and one hand lies across the other at groin height. In rom_twohand_windup_front.png and _threequarter.png the hands are open, pointing straight up and crossed above the head. The left forearm crosses in front of the face, and the uncorrected clavicle leaves a squared-off corner on the shoulder. The fingers never close and no handle orientation is set.",
+            "fix": "Reword to 'can reach two-handed hand positions (arm reach only; open hands, no grip)'. Before keying the chop, pose a real two-handed grip: both hands curled from the Sword_Idle grip around a 3 cm handle line, wrists aimed along it, clavicles raised in the wind-up. Mark the shoulder corner on the ROM sheet as a known weak spot."
+          },
+          {
+            "severity": "minor",
+            "issue": "The hand close-up sheet has a useless tile, and the label fix is only partly done.",
+            "evidence": "In sheet_hands.jpg, the 'hand grip (3/4)' tile shows only the forearm and body surface because the hand is hidden behind the body. 'hand open (front)' is edge-on and shows almost nothing. Labels are still cut off: 'library chop, wind-up (unarmed, one-hand' and 'one-handed' in both clip sheets, and 'wrist twist 80 deg + forearm 30 deg (fro' on sheet_rom.jpg.",
+            "fix": "In review_mannequin.py, frame the hand shots from the palm side or a back-of-hand angle with the body hidden for that shot. Shorten the labels, for example 'lib chop wind-up (1-hand, unarmed)', or wrap them."
+          },
+          {
+            "severity": "minor",
+            "issue": "Stale or mismatched records next to the new evidence.",
+            "evidence": "review/ still holds 24 bendtest_*.png files from round 1, and mannequin_report.json's bend_test entries still use the old 'chop wind-up / chop contact' labels. The build_mannequin_base.py docstring still says 'Untested in Godot until the import job passes'. The script was saved at 05:03:11, after the GLB was exported at 05:01:21, so the exact GLB has not been rebuilt by the current script. The edit appears to only add the .gdignore line. The journal's 'Untested / open' still lists 'Whether TreeChopping is two-handed' and the BoneMap as open, though both are now settled, and line 14 says 0.86 m while the current run measures 0.881 m.",
+            "fix": "Move the bendtest_* files to review/_round1/. Relabel the report entries or regenerate the report. Update the docstring. Rerun build_mannequin_base.py once, then diff the GLB's bone and clip counts. Refresh the journal's open list and the measured number."
+          },
+          {
+            "severity": "minor",
+            "issue": "Small robustness bug in the test, plus brittle exact counts.",
+            "evidence": "test_mannequin.gd calls skel.get_bone_global_pose(hand) before checking 'if hand < 0'. A missing bone would raise an engine error rather than a clean FAIL line, and the runner's BAD regex might not catch that. bones != 65 and clips != 86 are exact equalities: they are fine as a tripwire but will need editing whenever clips are trimmed or the duplicate A_TPose is removed.",
+            "fix": "Check hand >= 0 before sampling. Keep the exact counts, but say in the test header that they are a tripwire."
+          },
+          {
+            "severity": "minor",
+            "issue": "Chop-step technical prerequisites are recorded only in part.",
+            "evidence": "The doc and journal record the 24 vs 30 fps resampling (animation/fps=30; TreeChopping is 23 frames / 0.958 s) and the +Z facing. They do not record two things. First, after the rest rewrite (Overwrite Axis), RightHand's axes in Godot are not hand_r's Blender axes, so an axe socket's offset must be authored on GeneralSkeleton/RightHand in Godot, not copied from Blender. Second, any new clip (hand-keyed or CMU) must be keyed on the original bone names and imported through this same BoneMap and the same retarget options. The doc's +Z note is right: the Godot doc says the humanoid reference 'is facing +Z', so a 180 degree turn for a -Z controller is expected, not a fault.",
+            "fix": "Add these two lines to the chop routes doc's 'Godot facts'. Choose 24 fps for the gathering clips (set animation/fps=24 or bake at 24) before marking contact frames."
+          }
+        ],
+        "questions_for_tyler": [
+          "For the two-handed chop timing base, may we download CMU subject 79 trial 1 'chopping wood' (ASF/AMC plus the reference video, a few MB, free; the CMU FAQ allows copying and modifying)? If not, we hand-key from reference only.",
+          "Is 24 fps (the rate the library clips were authored at) fine as the provisional rate for gathering and combat clips, so contact frames do not shift when Godot resamples them to 30?"
+        ]
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Council"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verdict"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "council:canon-process",
+      "phaseIndex": 1,
+      "phaseTitle": "Council",
+      "agentId": "a2932eba6e6035fea",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793186484884,
+      "queuedAt": 1793186484853,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Canon keeper and process (round 2)",
+      "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). This is the second and last round. Review independently; open the files and images; do not trust the builder's notes. Judge whether round 1's problems were fixed or honestly deferred, and whether anything new broke. Say plainly what is untested. Do not edit any file.\nReferences: canon C:\\LocalStudio\\imersive-anima-game-devbuild…",
+      "promptFramed": true,
+      "lastProgressAt": 1793186805579,
+      "tokens": 140231,
+      "toolCalls": 30,
+      "durationMs": 320694,
+      "resultPreview": "{\"member\":\"Canon keeper and process (round 2)\",\"verdict\":\"pass\",\"rating_10\":7.6,\"good\":[\"Round 1's major process items from my seat are fixed. studio/ASSET-LICENCES.md line 30 now has a dated CC0 row for Universal Base Characters Superhero_Male and UAL 1+2. It names the source, the local copy and v5 mannequin_grey.glb, and says 'grey material only, no Quaternius textures shipped'. RESEARCH-INDEX r…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "council:tyler-art",
+      "phaseIndex": 1,
+      "phaseTitle": "Council",
+      "agentId": "a540eea92bb0c6042",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793186484885,
+      "queuedAt": 1793186484853,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Seat: Tyler's eye and art director (round 2)",
+      "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). This is the second and last round. Review independently; open the files and images; do not trust the builder's notes. Judge whether round 1's problems were fixed or honestly deferred, and whether anything new broke. Say plainly what is untested. Do not edit any file.\nReferences: canon C:\\LocalStudio\\imersive-anima-game-devbuild…",
+      "promptFramed": true,
+      "lastProgressAt": 1793186719742,
+      "tokens": 138968,
+      "toolCalls": 32,
+      "durationMs": 230313,
+      "resultPreview": "{\"member\":\"Seat: Tyler's eye and art director (round 2)\",\"verdict\":\"fix-first\",\"rating_10\":7,\"good\":[\"Most round 1 quick fixes really were done. I checked each one in the files, not in the notes. The rest sheet header is now complete: 7.79 heads (from Head-bone weights), 14318 tris, 65 bones, max 4 weights, '86 clips (85 unique)'. The stale 'untested in Godot' text is gone. An orange 1.80 m post w…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "council:tech-anim",
+      "phaseIndex": 1,
+      "phaseTitle": "Council",
+      "agentId": "a046edec2a2636bf3",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793186484885,
+      "queuedAt": 1793186484853,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Tech and Animation seat (round 2)",
+      "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). This is the second and last round. Review independently; open the files and images; do not trust the builder's notes. Judge whether round 1's problems were fixed or honestly deferred, and whether anything new broke. Say plainly what is untested. Do not edit any file.\nReferences: canon C:\\LocalStudio\\imersive-anima-game-devbuild…",
+      "promptFramed": true,
+      "lastProgressAt": 1793186788071,
+      "tokens": 142965,
+      "toolCalls": 28,
+      "durationMs": 298641,
+      "resultPreview": "{\"member\":\"Tech and Animation seat (round 2)\",\"verdict\":\"fix-first\",\"rating_10\":7.5,\"good\":[\"The BoneMap is correct and I checked it myself rather than trusting the notes. I parsed the GLB's skin joints and compared them with mannequin_bone_map.tres. All 53 non-empty entries name real bones, and none are missing. LeftEye, RightEye and Jaw are cleared, and this rig has none of them. The only 12 unm…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "council:chair",
+      "phaseIndex": 2,
+      "phaseTitle": "Verdict",
+      "agentId": "aace1ad9961eed062",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793186808214,
+      "queuedAt": 1793186808187,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Round 2 verdict: FIX FIRST. One seat passed (Canon 7.6) and…",
+      "promptPreview": "You chair a small Immersive Anima build council. Last round: Tyler sees it in the morning either way. Merge these 3 reviews into an honest verdict. show_tyler is true only if a majority passed AND no member found a blocker. Rank fixes, merge duplicates, mark quick or later. At most 4 short questions for Tyler, plain words for quick taps.\n\nBUILD STEP UNDER REVIEW: the grey mannequin baseline in C:\\…",
+      "promptFramed": true,
+      "lastProgressAt": 1793186861001,
+      "tokens": 79918,
+      "toolCalls": 3,
+      "durationMs": 52786,
+      "resultPreview": "{\"show_tyler\":false,\"summary\":\"Round 2 verdict: FIX FIRST. One seat passed (Canon 7.6) and two said fix-first (Art 7.0, Tech 7.5), average 7.4. All three seats found at least one major problem. Tyler still sees this in the morning, so the fixes below should be done before he wakes, or else shown to him as known problems. What really improved: all three seats checked the files themselves. The BoneM…"
+    }
+  ],
+  "totalTokens": 502082,
+  "totalToolCalls": 93
+}

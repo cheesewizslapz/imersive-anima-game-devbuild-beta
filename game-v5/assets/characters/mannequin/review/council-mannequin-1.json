@@ -1,0 +1,350 @@
+{
+  "summary": "Small build council (3 seats + chair) reviews the grey mannequin baseline (researched base body, rig, bend test, Godot import)",
+  "agentCount": 4,
+  "logs": [
+    "Mannequin council: 0/3 pass; Canon keeper and process=fix-first 7, Seat: Tyler's eye and art director=fix-first 7, Tech and Animation seat=fix-first 6.5"
+  ],
+  "result": {
+    "passes": 0,
+    "total": 3,
+    "verdict": {
+      "show_tyler": false,
+      "summary": "Verdict: fix first, do not show Tyler yet. All 3 seats voted fix-first (ratings 7, 7 and 6.5, average about 6.8). No seat passed it and no seat found a true blocker. The body itself is a big step up from the Skin-modifier blobs. It is a real CC0 Superhero_Male with broad shoulders and a V-taper, its own 65-bone rig, 1.80 m, 14.3k tris and at most 4 weights per vertex. The no-guessing rule was followed: the research came first and Tyler picked the body. Godot core tier passed 4/4, and the Tech seat checked the GLB itself. Nothing in the build or the sheets uses Claude's renders of the orange warrior, which honours Tyler's instruction. What fails is the evidence for approval. I opened sheet_bendtest.jpg and confirmed the 'chop wind-up/contact' tiles show a one-handed, unarmed punch-like swing, not the two-handed axe Tyler chose. The tile labels are cut off. The bend test has no two-hands-together, overhead, twist, head-turn or hand close-up poses. It was only rendered in Blender EEVEE, and the shadow noise there can look like mesh faults. The BoneMap, which the playbook requires on import, is not done; the existing ual_bone_map.tres maps a Jaw bone this rig does not have. The Godot test only checks is_playing(). Two of Tyler's earlier picks (no face, 8 heads) are not met and have no recorded decision. The studio licence log, the journal and the STATUS line are missing. Known weak spots to show Tyler honestly: the hip/glute balloons and pinches in deep thigh lift, and the shoulders swallow the neck in hunched poses. Armour will probably cover both. Fix the quick items, re-render, then show Tyler with the questions below.",
+      "ranked_fixes": [
+        "QUICK, all 3 seats: relabel the two chop tiles as 'TreeChopping_Loop (UAL, unarmed, one-handed), not the axe chop'. Say on the sheet and in the journal that the two-handed chop is a separate next step with routes for Tyler to pick. Do not let 'plays TreeChopping' read as chop progress.",
+        "QUICK, all 3 seats: add the missing range-of-motion poses as a second sheet. Both hands together on a two-handed grip, both arms overhead, a 45-degree torso twist, a head turn left and right, a wrist twist, and a 2x hand close-up (open, fist, grip). These are standard ROM poses keyed on the existing bones. Keep the UAL frames as their own sheet.",
+        "QUICK, Art and Tech seats: fix the sheets. Shorten the tile labels, which are cut off now, and the rest-sheet header ('65 bo...'). Remove the stale 'untested in Godot' text. Add a front-view sheet. Add a 1.80 m ruler with head-unit ticks beside the front view. Render with soft shadows or more samples so shading noise is not taken for broken mesh.",
+        "QUICK, Art and Tech seats: mark the known weak spots on the sheet as known and not fixed: the hip/glute balloon and pinch (Sword_Heavy_Combo, crouch, roll) and the neck swallowed by the shoulders (harvest, kneel). Accept them for now under armour. A hip corrective or helper bone is a later fix. No blind weight repaint.",
+        "QUICK, Canon and Tech seats: apply a BoneMap to SkeletonProfileHumanoid on import. Reuse ual_bone_map.tres but clear Jaw (this rig has none) and check that Toes maps to ball_l/r. Until that is done, call it 'imported, not retargeted'.",
+        "QUICK, Tech seat: strengthen test_mannequin.gd. Assert loop_mode on the _Loop clips. Seek to mid-clip and require hand_r to move more than 5 cm from rest. Fail on unresolved track warnings. Check for a list of required clip names instead of 'at least 86'. Drop the duplicate A_TPose (85 unique clips) and say so in the report. Write '7.79 heads (approximate, from Head-bone weights)'.",
+        "QUICK, Canon seat: add a studio/ASSET-LICENCES.md row for Universal Base Characters Superhero_Male and UAL 1+2 (CC0, used in v5 mannequin_grey.glb). Start journal/2026-10-28-grey-mannequin-baseline.md, naming the research rows, the council results and every untested item. Add the STATUS line when the step closes.",
+        "LATER, Tech seat: show 3-4 of the same poses (crouch, kneel, sword heavy B, the chop pose) in Godot under the project light rig for Tyler's final approval. Label the EEVEE sheet 'Blender-side only'.",
+        "LATER, Tech seat: before the controller step, write down the import facts. The model faces +Z in Godot (rotate it 180 degrees or use use_model_front). The feet sit 9 mm below the origin. The clips are 24 fps but the import resamples at 30, so fix that before marking chop contact frames. Remove unused UV and colour layers and the unweighted ball_leaf bones, or record them as accepted.",
+        "LATER, Canon seat: note in the journal and the research doc that this is the human-male base skeleton, and that other peoples get compatible race-specific skeletons per ch13. If the playbook rule 'one skeleton for all humanoids' conflicts with ch13, add it to OPEN-QUESTIONS rather than settling it.",
+        "LATER, Art seat: anime appeal (the 25% in TARGET) and leg mass belong to the character pass, not this grey baseline. Do not judge the warrior look until Tyler shares his own better references. Claude's warrior renders stay unused."
+      ],
+      "questions_for_tyler": [
+        "The new body has a sculpted face. Keep it, since your warrior shares this body, or hide the eyes and brows on the grey mannequin only?",
+        "It measures about 7.79 heads tall, not 8. Keep it so it matches your warrior's body, or push it to 8?",
+        "The library chop is one-handed. For your two-handed axe: hand-key a new chop, download the CMU wood-chop mocap (needs your OK), or patch the library clip with IK?",
+        "When you're ready, can you share your better orange-warrior references so we can check this body's build against them?"
+      ]
+    },
+    "reviews": [
+      {
+        "member": "Canon keeper and process",
+        "verdict": "fix-first",
+        "rating_10": 7,
+        "good": [
+          "The no-guessing rule was followed this time. The research doc (docs/research/2026-10-28-base-body-mannequin-sources.md) quotes pages it opened (Quaternius itch.io, Blender Studio, MakeHuman FAQ, Wikipedia), marks claims it took from search summaries as not page-verified, gives options A/B/C with costs, and Tyler picked option A (DECISION-LOG 2026-10-28, line 66). The improvised Skin-modifier body is recorded as discarded.",
+          "The licence is real and checked. Universal Base Characters and UAL 1/2 are CC0 rows in C:\\LocalStudio\\Assets\\ASSET_LICENSES.csv (lines 226-228, downloaded by Tyler, Defender scan clean). The build script loads straight from that THIRDPARTY path, so the source can be traced.",
+          "Canon scale is met. The report gives height 1.80 m (scale 0.9892 from about 1.82 m), and the Godot job checks it again from the mesh AABB, within +/- 0.03.",
+          "PLAYBOOK 17 character items that are met: deform skeleton of 65 bones, max 4 weights per vertex (measured), GLB import into Godot 4.7.2 passes in core tier 4/4 (results/20261028-050346: import, compile, boot, mannequin). I read mannequin.log: 65 bones, 3 skinned meshes, 86 clips, height 1.8, RESULT PASS.",
+          "Full five-finger hands are present, so Tyler's finger pick is honoured. The crouch frame shows spread fingers, and the punch and chop frames show closed fists.",
+          "The bend-test frames I opened look clean for a base body: crouch 3/4, chop wind-up front, sword heavy B front. Knees and hips fold without collapse and I saw no candy-wrapper wrists. The 12 poses come from real clip frames, not invented rotations, which fits the no-guessing rule.",
+          "Tyler's orange-warrior instruction is already recorded: DECISION-LOG line 67 and START-HERE line 38 say not to use Claude's quick renders of WARRIOR_ORANGE_CURRENT.blend and to ask Tyler for his better references first. I found no warrior render used as a reference in build_mannequin_base.py, mannequin_sheet.py or the review sheets. The only link to the warrior is the factual note that he is built on SuperHero_Male, which is fine.",
+          "The builder listed its own open points honestly: one-handed chop risk, BoneMap not done, 7.79 vs 8 heads, the face, and Quaternius's weights not repainted."
+        ],
+        "problems": [
+          {
+            "severity": "major",
+            "issue": "The bend-test sheet labels two frames 'chop wind-up' and 'chop contact', but they show an unarmed, one-arm motion. They are not evidence for the two-handed axe chop Tyler chose (DECISION-LOG 2026-10-27: 'The gathering axe is two-handed').",
+            "evidence": "bendtest_TreeChopping_Loop_25_front.png: right arm forward with a closed fist, left arm hanging low at the side. In the 3/4 'chop contact' frame one arm is extended and the other hangs. The hands never come together. The Godot test 'plays the TreeChopping clip 60 frames' and only checks ap.is_playing().",
+            "fix": "Relabel the frames as 'TreeChopping_Loop (UAL, unarmed, one-handed)' and state on the sheet and in the journal: 'UAL chop is one-handed; two-handed chop is the next step (CMU 79-1/80-71 reference per 2026-10-27).' Do not let 'plays TreeChopping' read as chop progress."
+          },
+          {
+            "severity": "major",
+            "issue": "The done definition and PLAYBOOK 17 call for a range-of-motion bend test. The set from clip frames misses the poses this game needs most: both hands together on a two-handed grip, both arms fully overhead, a spine twist, a neck turn to both sides, wrist extremes, and a close-up of a full finger curl and spread.",
+            "evidence": "The 12 poses are chop x2 (one-handed), crouch, sit, kneel, roll, sword heavy x2, harvest, punch, block, jump. None has both hands meeting in front of the body. The shoulder-top bulge in sword heavy B (overhead arm) is the only overhead check.",
+            "fix": "Add 4-6 poses: hands joined on a two-handed grip (axe wind-up and contact), both arms overhead, a 45-degree torso twist, a head turn left and right, a fist and spread-hand close-up at 2x. These can be keyed on the existing bones; they are standard ROM poses, not guesses. Keep the UAL frames as a second sheet."
+          },
+          {
+            "severity": "major",
+            "issue": "The outside asset is not in the studio's own licence log. AGENTS rule 6 and PLAYBOOK 17 say every outside asset goes in studio/ASSET-LICENCES.md.",
+            "evidence": "grep for 'Universal' in studio/ASSET-LICENCES.md finds nothing. Only older Quaternius packs (Ultimate Animated Character and others, 2026-10-19) are listed. The CC0 rows exist only in C:\\LocalStudio\\Assets\\ASSET_LICENSES.csv.",
+            "fix": "Add one dated row covering Universal Base Characters Superhero_Male and UAL 1+2: source, CC0 1.0, used in v5 assets/characters/mannequin/mannequin_grey.glb, grey mannequin baseline."
+          },
+          {
+            "severity": "major",
+            "issue": "Two Tyler picks from 2026-10-28 (DECISION-LOG line 64) are not met by the new body, and line 66 does not say they changed: 'smooth head with no face', and 8 heads. The face and the 7.79 heads are flagged in the builder notes but have no decision.",
+            "evidence": "The rest sheet shows a full sculpted face. The script keeps the Eyes and Eyebrows meshes ('Eyes kept, darker grey'), and Godot reports skinned_meshes=3. The report gives heads_tall 7.79 against Tyler's 8.",
+            "fix": "Ask Tyler with tap-to-answer options before the bend test is called approved. Face: keep it (the warrior shares this body), or hide the Eyes and Eyebrows meshes on the grey mannequin only (cheap, base mesh untouched). Heads: accept 7.79 (within about 3%; editing the CC0 base would split it from the warrior) or adjust. Record his answer as a new dated decision line."
+          },
+          {
+            "severity": "major",
+            "issue": "The PLAYBOOK 17 requirement 'a BoneMap on import' is not met, so the 'Godot import' part of the done definition is only half done.",
+            "evidence": "mannequin_grey.glb.import has no bone_map or retarget subresource. test_mannequin.gd does not check a SkeletonProfileHumanoid mapping.",
+            "fix": "List it as open on the review sheet and in STATUS, or do it now: reuse the pilot's assets/character/ual_bone_map.tres and extend the test to assert that the profile maps (for example, Hips, LeftHand and RightHand resolve). Until then, say 'imported, not retargeted'."
+          },
+          {
+            "severity": "minor",
+            "issue": "There is no journal entry or STATUS line for this step yet (AGENTS rule 8). The research doc and the AGENTS, LESSONS, DECISION-LOG and RESEARCH-INDEX edits are uncommitted.",
+            "evidence": "journal/ ends at 2026-10-28-item-art-neralith-longsword.md. STATUS.md's last line is about the sword icon. git status shows those files modified and the research doc untracked.",
+            "fix": "Start journal/2026-10-28-grey-mannequin-baseline.md now. Name the research rows used, the council results and every untested item, then add the STATUS line when the step closes."
+          },
+          {
+            "severity": "minor",
+            "issue": "The scale check has no visible reference. PLAYBOOK 17 asks for a 1.8 m reference person in every file and a check against that reference, but the rest sheet only gives a number.",
+            "evidence": "build_mannequin_base.py adds no reference object or ruler. The sheet_rest.jpg header text is also cut off ('65 bo...').",
+            "fix": "Add a 1.80 m ruler or column, plus head-unit tick marks, beside the front view (this also makes 7.79 vs 8 visible to Tyler), and fix the cut-off header."
+          },
+          {
+            "severity": "minor",
+            "issue": "The head-unit number comes from a rough rule, and the 86-clip count includes a duplicate clip.",
+            "evidence": "The chin is taken as the lowest vertex with Head weight above 0.5, which can put it above or below the real chin. The Godot clip list contains both 'A_TPose' and 'A_TPose_001' (both UAL libraries ship one), so there are 85 unique clips.",
+            "fix": "Write '7.79 heads (approximate, measured by Head-bone weights)' in the report, and drop or rename the duplicate T-pose."
+          },
+          {
+            "severity": "minor",
+            "issue": "Canon ch13 says not to force one universal skeleton onto every anatomy, but the research and the line-64 note ('real characters come later on the same skeleton') lean toward one skeleton for all humanoids.",
+            "evidence": "ch13 line 9: each people uses a race-specific compatible equipment skeleton and fit variants, and one universal skeleton must not be forced onto every anatomy. The research doc cites the playbook rule 'One humanoid skeleton for ALL humanoids'.",
+            "fix": "Say in the journal and the research doc that this skeleton is the human-male base. Other peoples (Dragonite, orcs, fishfolk) get compatible race-specific skeletons per ch13. If the playbook rule conflicts with ch13, add it to OPEN-QUESTIONS rather than settling it silently."
+          }
+        ],
+        "questions_for_tyler": [
+          "The new base body has a sculpted face and eyes, but for the grey mannequin you had picked 'no face'. Keep the face (the warrior shares this body), or hide the eyes and brows on the grey mannequin only?",
+          "The body measures about 7.79 heads tall against your 8. Accept it as close enough, since it keeps the body identical to the warrior's base, or adjust it?",
+          "The library's TreeChopping clip is one-handed and unarmed. OK to treat the two-handed axe chop as the next step, made from the CMU wood-chopping reference, and not count this clip as the chop?",
+          "You said there are much better references for the orange warrior than Claude's renders. When you are ready, can you share them (files or links) so the warrior rework and the 'strong warrior' look check are judged against them?",
+          "Is the base body's build (shoulders, chest, arms) the 'strong warrior' you want for the grey baseline, or should it be compared against your warrior references before the bend test is approved?"
+        ]
+      },
+      {
+        "member": "Seat: Tyler's eye and art director",
+        "verdict": "fix-first",
+        "rating_10": 7,
+        "good": [
+          "The no-guessing rule was followed. docs/research/2026-10-28-base-body-mannequin-sources.md opens and quotes the pages it cites (Quaternius itch.io, Blender Studio base meshes, Wikipedia body proportions), checks the files on the PC, and marks what is unverified (the deformation-topology rules come from search summaries only). Tyler made the choice himself (DECISION-LOG 2026-10-28). Nothing on the body was improvised.",
+          "It reads as a strong body, unlike the Skin-modifier blobs. At rest it has broad shoulders, heavy traps and lats, a defined chest and a clear V-taper (rest_front.png, rest_threequarter.png). The silhouette is bold and readable, which fits the 75% 'bold shapes' part of TARGET.md.",
+          "It is the same body and rig Tyler's orange warrior is built on, so armour pieces and later characters share one skeleton. That matches the 'one skeleton for all humanoids' rule in our playbook.",
+          "The bend test uses real UAL clip frames, not hand-posed guesses, and covers chop, crouch, sit, kneel, roll, sword heavy, harvest, punch, block and jump. Knees and elbows hold their volume in every frame. I found no candy-wrapper twist in the forearms (punch, block and chop contact all look clean). Fists close cleanly in harvest, punch and chop. Feet and ankles survive the kneel and crouch.",
+          "The numbers are measured, not guessed: 1.80 m after a 0.9892 scale, 14,318 triangles, at most 4 weights per vertex, 65 bones. I checked the Godot run: mannequin.log shows bones=65, skinned_meshes=3, clips=86, height=1.8, RESULT PASS.",
+          "The face and head are an acceptable neutral base. 7.79 heads is within about 3% of Tyler's 8-head target."
+        ],
+        "problems": [
+          {
+            "severity": "major",
+            "issue": "The TreeChopping_Loop frames used for 'chop wind-up' and 'chop contact' are a one-handed, punch-like swing, not a two-handed axe chop.",
+            "evidence": "bendtest_TreeChopping_Loop_25_front.png: the left fist leads at chest height while the right arm hangs low. bendtest_TreeChopping_Loop_55_front.png: one fist is raised and the other is at the hip. Neither frame shows two hands together on a haft or an overhead raise. Tyler chose a two-handed axe.",
+            "fix": "Before the chop step, tell Tyler plainly that this clip is a one-handed swing. Offer the options with their costs (re-key the arms of this clip onto a two-handed grip, adapt Sword_Heavy_Combo's overhead phase, or hand-key a new clip) and let him pick. Do not call the chop 'next step, done by the library'."
+          },
+          {
+            "severity": "major",
+            "issue": "Where the raised thigh meets the glute and pelvis, the mesh balloons and pinches in deep hip flexion.",
+            "evidence": "bendtest_Sword_Heavy_Combo_30_threequarter.png (back view): the raised thigh folds into the glute with a hard round bulge and a sharp crease. bendtest_Sword_Heavy_Combo_65_front.png: the back of the raised thigh swells outward like a balloon. bendtest_Crouch_Idle_Loop_00_front.png, zoomed: the crotch and lower belly show a flat, hard-edged plane where the thigh pushes into the pelvis. The roll frame shows a similar pinch at the crotch.",
+            "fix": "Show Tyler these three frames as known weak spots rather than hiding them. Cheapest route: accept them for now, because armour skirts and tassets cover this zone on the warrior. Later route: a hip corrective shape key or a glute or thigh helper bone, tested again with the same frames. Do not repaint the Quaternius weights blind."
+          },
+          {
+            "severity": "minor",
+            "issue": "In hunched, arms-down poses the trapezius and shoulders ride up and swallow the neck.",
+            "evidence": "bendtest_Farm_Harvest_50_front.png: the head sinks between the shoulders with almost no neck visible. bendtest_Fixing_Kneeling_50_front.png and the crouch frame look the same. This is partly the Superhero proportions and partly clavicle and upper-arm weighting.",
+            "fix": "Note it for Tyler. Check it again with a gorget or collar armour piece before spending time on it. If he wants it fixed, adjust the clavicle weight falloff into the neck, or add a shoulder corrective."
+          },
+          {
+            "severity": "minor",
+            "issue": "The deltoid silhouette shows low-poly facets and goes boxy in some poses.",
+            "evidence": "bendtest_Sitting_Idle_Loop_00_front.png, zoomed: the top corners of both shoulders show angular facets.",
+            "fix": "Accept it at 14k triangles for a grey base. Revisit it only if Tyler flags it, since pauldrons cover it on the warrior."
+          },
+          {
+            "severity": "minor",
+            "issue": "The review sheets hide information Tyler needs and could mislead him.",
+            "evidence": "The sheet_rest.jpg header cuts off at '65 bo...', so the weights, clip count and the stale 'untested in Godot' text (mannequin_sheet.py line 40) never show. Godot has since passed, so that text is out of date anyway. The bend-test labels cut off frame numbers ('Sword_Heavy_Combo f3', 'f6'). The sheet shows only the three-quarter views; the front views exist but are not on it. Several renders have grainy, hard-edged cast-shadow patches that look like deformation artifacts: the left pec in Punch_Cross front, the chest and belly in the kneel, the crotch in the sit.",
+            "fix": "Wrap or shorten the header and update the Godot status. Shorten the tile labels. Add a front-view sheet. Render the bend test with more samples or soft shadows, or add a matcap pass, so that shading noise is not mistaken for broken mesh. A small change to mannequin_sheet.py and the render settings."
+          },
+          {
+            "severity": "minor",
+            "issue": "The bend test leaves out key warrior moves and close-ups.",
+            "evidence": "Only Sword_Heavy_Combo f68 raises an arm overhead. There is no two-handed overhead raise, no 90-degree wrist twist test, no head-turn or neck look test, and no close-up of open and closed fingers. Fingers are only visible at sheet scale.",
+            "fix": "Add an overhead-raise frame (from any clip, or a quick posed pair), a wrist twist, a head turn, and one hand close-up sheet (open, fist, grip). This matters most for an axe and sword warrior."
+          },
+          {
+            "severity": "minor",
+            "issue": "The '86 clips' count includes one duplicate.",
+            "evidence": "mannequin_report.json lists 85 distinct names but says clips=86. Godot shows both 'A_TPose' and 'A_TPose_001', because UAL1 and UAL2 each ship a T-pose. The test only checks that there are at least 86 clips.",
+            "fix": "Say '85 unique clips (+1 duplicate T-pose)' in the report, or drop the duplicate on export and set the test to 85."
+          },
+          {
+            "severity": "minor",
+            "issue": "Anime appeal (the 25% in TARGET.md) is not present yet.",
+            "evidence": "The face is realistic and Western-heroic. The body has no stylised anime cue such as a slightly larger head or eyes, cleaner simplified planes or a tapered jaw. The legs and calves are slender next to the very heavy upper body, which reads 'gym superhero' more than 'grounded warrior'.",
+            "fix": "That is fine for a grey rig and bend-test base. Record it as the job of the character pass (head and face swap, thicker lower legs), not of this step. Ask Tyler whether the leg mass is what he wants."
+          }
+        ],
+        "questions_for_tyler": [
+          "You said not to use Claude's quick renders of the orange warrior because you have much better references. I did not open or judge against them; Claude's renders still sit in the session scratchpad under refs/warrior_*.png. Can you share your warrior references so the council can judge whether this body matches the warrior look before the rework?",
+          "The library chop clip is a one-handed swing. For your two-handed axe, which route do you want: re-key the arms of this clip, adapt the sword overhead swing, or hand-key a new two-handed chop?",
+          "The hip bulges and pinches when the thigh lifts high (sword heavy, deep crouch). Is that OK for now, since armour skirts will cover it, or do you want it fixed on the bare base?",
+          "Are you happy with the slim legs and calves under the big upper body, or should the base warrior have heavier legs?",
+          "Do you accept 7.79 heads, or do you want it pushed to a true 8?",
+          "This body has a realistic face, but you had picked 'no face' for the improvised mannequin. Should the grey mannequin keep it, or should it be smoothed to a blank head?"
+        ]
+      },
+      {
+        "member": "Tech and Animation seat",
+        "verdict": "fix-first",
+        "rating_10": 6.5,
+        "good": [
+          "The no-guessing rule was followed for the body. The research note (docs/research/2026-10-28-base-body-mannequin-sources.md) comes before the build, and DECISION-LOG 2026-10-28 records Tyler's pick. The build uses that researched CC0 Superhero_Male and its own rig instead of improvising a mesh. Nothing in the mannequin build or sheets uses Claude's renders of the orange warrior, which matches Tyler's message and DECISION-LOG line 67.",
+          "I parsed the GLB myself and it matches the report. It has 1 skin with 65 joints, 86 animations and 3 meshes, all JOINTS_0/WEIGHTS_0 only (so at most 4 influences). The Mannequin rest mesh spans y -0.009 to 1.791, so it is 1.80 m tall. The Mannequin_Rig node carries no transform, so the scale was really applied.",
+          "The clips work on this body. In TreeChopping_Loop, the exported translation keys for spine_01, lowerarm_l, calf_l, Head and hand_r equal the rest offsets of the scaled Superhero skeleton, so limbs do not stretch. Root is keyed at zero in every clip I checked (Walk, Jog, Roll, Sword_Dash, TreeChopping), which means the clips are in place, as the 2026-10-27 research asked. No clip animates scale.",
+          "The bend test is better than invented joint rotations. It uses 12 real UAL clip frames, each from two views. In the images I opened (sword heavy B, chop contact, crouch, kneel and the full sheet), the shoulders, elbows, knees and spine show no broken joints, candy-wrapper twists or spikes.",
+          "The Godot test did run. Log 20261028-050346/mannequin.log shows 65 bones, 3 skinned meshes, 86 clips and height 1.8 with RESULT PASS, and the runner reported 0 script errors. Review files sit behind a .gdignore so Godot does not import the .blend or PNGs. The build script runs headless and repeatably from a single command.",
+          "Performance is not a concern. One character with 14.3k tris and 65 bones is trivial for an RTX 4060, and even 10 on screen is about 143k tris. The import uses LODs and shadow meshes, and remove_immutable_tracks strips the 195 constant-per-clip channels."
+        ],
+        "problems": [
+          {
+            "severity": "major",
+            "issue": "PLAYBOOK 17 requires a BoneMap on import, and it is not done. The ready-made bone map would also flag an error on this skeleton.",
+            "evidence": "In mannequin_grey.glb.import, _subresources={} holds no retarget or BoneMap. The ual_bone_map.tres that already exists in v5 (assets/character/) maps bone_map/Jaw = &\"jaw\", but this 65-joint skin has no jaw bone (I listed every joint), so the BoneMap editor would show a red mapping. Until the map is in place, the clips only work on this exact skeleton and cannot be retargeted to the warrior or anything else.",
+            "fix": "Apply a BoneMap (SkeletonProfileHumanoid) in the GLB import settings and clear Jaw (leave it empty). Check Toes maps to ball_l/ball_r. Then extend the test so it asserts that bones like Hips, LeftUpperArm and Head exist after import and that a clip still plays."
+          },
+          {
+            "severity": "major",
+            "issue": "The Godot test is too weak to prove animation works. It shows the file loads and the AnimationPlayer starts. It does not show that the skin deforms, that the pose changes, or that the clip loops.",
+            "evidence": "test_mannequin.gd only checks ap.is_playing() after 60 process_frames. TreeChopping_Loop lasts 0.958 s, and the whole job took 0.9 s including load, so headless frames almost certainly never reached the loop point. A non-looping clip would also return is_playing() = true. The test never checks loop_mode, never compares a bone pose with rest, and never checks that track paths resolve. The height check uses the rest-mesh AABB in local space, not the posed or world size.",
+            "fix": "Assert anim.loop_mode == LOOP_LINEAR for every clip whose name was stripped of _Loop. Call seek(length*0.5, true) and require hand_r's global pose to differ from rest by more than 5 cm, then seek past the length and confirm playback continues. Fail on any 'couldn't resolve track' warning. Record the feet minimum y, which is about 9 mm below the origin."
+          },
+          {
+            "severity": "major",
+            "issue": "The bend test is not proven in Godot. All 24 frames were rendered in Blender EEVEE, so Godot's skinning, vertex compression and real lighting have not been checked. Canon TARGET is real light, and the asset ends up in Godot.",
+            "evidence": "build_mannequin_base.py shoot() uses scene.render.engine = BLENDER_EEVEE. No Godot screenshot of a posed frame exists. The kneel and crouch renders also show grainy rectangular patches on the abdomen and groin. These are probably EEVEE soft-shadow noise, but Tyler could read them as mesh faults.",
+            "fix": "Take 3-4 of the same poses (crouch, kneel, sword heavy B, chop) in Godot under the project's light rig, and use them for Tyler's approval. Label the EEVEE sheet as Blender-side only."
+          },
+          {
+            "severity": "major",
+            "issue": "The library chop clip is one-handed or unarmed, and Tyler chose a two-handed axe. The chop step cannot simply reuse TreeChopping_Loop.",
+            "evidence": "In bendtest_TreeChopping_Loop_55_front.png and both chop tiles, one fist is raised forward while the other hand hangs at the hip. The hands are about 60 cm apart and never meet on a grip. The research note (line 33) already lists the grip as unchecked.",
+            "fix": "Before the chop step, let Tyler choose one of three routes: (a) a keyed two-handed chop on this rig, using the 2026-10-27 research's broom-handle filming; (b) CMU mocap 79-1/80-71 retargeted through the BoneMap, which needs Tyler's OK to download; or (c) the library clip with a TwoBoneIK3D left-hand-to-haft correction. Add a hand_r BoneAttachment3D grip point whichever route is chosen."
+          },
+          {
+            "severity": "minor",
+            "issue": "A duplicate T-pose clip is counted as content, and the test locks it in.",
+            "evidence": "Both libraries ship A_TPose, so the GLB contains A_TPose and A_TPose.001 (A_TPose_001 in Godot). Only 85 of the 86 clips are unique, and the test's `clips < 86` check would fail if the duplicate were removed.",
+            "fix": "Drop the second A_TPose in the build script and set the test to 85, or better, check for a list of named required clips (Idle, Walk, Jog, Sprint, Roll, Sword_*, Farm_*, TreeChopping)."
+          },
+          {
+            "severity": "minor",
+            "issue": "The 'deform bones only' rule is not met exactly, and the export carries extra mesh data.",
+            "evidence": "The export uses export_def_bones=False. Three joints have no weights: root (needed as the BoneMap Root), ball_leaf_l and ball_leaf_r. The 8 finger leaf bones do carry weights (54-68 verts each). The meshes also export TEXCOORD_1-3 and COLOR_1-2 sets that a grey mannequin never uses, and the mesh data keeps the names Face, Face.001 and Sphere.005_Retopology.004.",
+            "fix": "Either drop the unweighted ball_leaf bones and remove the unused UV and colour layers before export, or record in the journal that they are accepted. Rename the mesh data to match the object names."
+          },
+          {
+            "severity": "minor",
+            "issue": "The import facts that matter for the controller step are untested: forward axis, ground contact and frame rate.",
+            "evidence": "The body faces -Y in Blender (the front camera sits at -Y), which becomes +Z in Godot, the opposite of Godot's -Z forward. The feet sit 9 mm below the origin. The UAL clips are 24 fps (TreeChopping is 23 frames over 0.958 s), but the import resamples at animation/fps=30, and the bend-test frame numbers are 24 fps Blender frames.",
+            "fix": "Write down the facing convention: rotate the model 180 degrees under the CharacterBody3D, or turn on use_model_front. Lift the model 9 mm or accept the sink. Set the import fps to 24, or confirm the resample is harmless, before marking contact frames for chop hit-stop."
+          }
+        ],
+        "questions_for_tyler": [
+          "You said not to use those references for the orange warrior because you have much better ones. This mannequin does not use Claude's warrior renders. It is only built on the same Superhero_Male body, which I found in WARRIOR_ORANGE_CURRENT.blend. Do your better references still fit this body and the 7.79-head proportions, or should we look at them before you approve the mannequin's proportions?",
+          "For the two-handed axe chop, which route do you want: a keyed clip made from your own broom-handle reference, CMU mocap 'chopping wood' (needs your OK to download), or the library one-handed clip with an IK fix to put the left hand on the haft?",
+          "Will you judge the bend test from Blender renders, or do you want the same poses shown in Godot under the real game light before you approve?",
+          "This body has a face and you had chosen 'no face' for the improvised body. Should we keep this one's face, or smooth it off for the grey mannequin?"
+        ]
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Council"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verdict"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "council:canon-process",
+      "phaseIndex": 1,
+      "phaseTitle": "Council",
+      "agentId": "a3f704f5ef3fe6b2b",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793185470350,
+      "queuedAt": 1793185470328,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Canon keeper and process",
+      "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). Review independently; open the images and files; do not trust the builder's notes. Strict but proportionate. Check the new no-guessing rule was followed (research and references before building). Say plainly what is untested. Do not edit any file.\nReferences: canon C:\\LocalStudio\\imersive-anima-game-devbuild-beta\\.claude\\worktr…",
+      "promptFramed": true,
+      "lastProgressAt": 1793185594446,
+      "tokens": 100526,
+      "toolCalls": 13,
+      "durationMs": 124096,
+      "resultPreview": "{\"member\":\"Canon keeper and process\",\"verdict\":\"fix-first\",\"rating_10\":7,\"good\":[\"The no-guessing rule was followed this time. The research doc (docs/research/2026-10-28-base-body-mannequin-sources.md) quotes pages it opened (Quaternius itch.io, Blender Studio, MakeHuman FAQ, Wikipedia), marks claims it took from search summaries as not page-verified, gives options A/B/C with costs, and Tyler pick…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "council:tyler-art",
+      "phaseIndex": 1,
+      "phaseTitle": "Council",
+      "agentId": "a9c12a48db8c51b0e",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793185470350,
+      "queuedAt": 1793185470328,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Seat: Tyler's eye and art director",
+      "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). Review independently; open the images and files; do not trust the builder's notes. Strict but proportionate. Check the new no-guessing rule was followed (research and references before building). Say plainly what is untested. Do not edit any file.\nReferences: canon C:\\LocalStudio\\imersive-anima-game-devbuild-beta\\.claude\\worktr…",
+      "promptFramed": true,
+      "lastProgressAt": 1793185632978,
+      "tokens": 96994,
+      "toolCalls": 27,
+      "durationMs": 157627,
+      "resultPreview": "{\"member\":\"Seat: Tyler's eye and art director\",\"verdict\":\"fix-first\",\"rating_10\":7,\"good\":[\"The no-guessing rule was followed. docs/research/2026-10-28-base-body-mannequin-sources.md opens and quotes the pages it cites (Quaternius itch.io, Blender Studio base meshes, Wikipedia body proportions), checks the files on the PC, and marks what is unverified (the deformation-topology rules come from sear…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "council:tech-anim",
+      "phaseIndex": 1,
+      "phaseTitle": "Council",
+      "agentId": "a90819560da56535d",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793185470350,
+      "queuedAt": 1793185470328,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Tech and Animation seat",
+      "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). Review independently; open the images and files; do not trust the builder's notes. Strict but proportionate. Check the new no-guessing rule was followed (research and references before building). Say plainly what is untested. Do not edit any file.\nReferences: canon C:\\LocalStudio\\imersive-anima-game-devbuild-beta\\.claude\\worktr…",
+      "promptFramed": true,
+      "lastProgressAt": 1793185668581,
+      "tokens": 106026,
+      "toolCalls": 18,
+      "durationMs": 193203,
+      "resultPreview": "{\"member\":\"Tech and Animation seat\",\"verdict\":\"fix-first\",\"rating_10\":6.5,\"good\":[\"The no-guessing rule was followed for the body. The research note (docs/research/2026-10-28-base-body-mannequin-sources.md) comes before the build, and DECISION-LOG 2026-10-28 records Tyler's pick. The build uses that researched CC0 Superhero_Male and its own rig instead of improvising a mesh. Nothing in the mannequ…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "council:chair",
+      "phaseIndex": 2,
+      "phaseTitle": "Verdict",
+      "agentId": "a6f42b52b4126f177",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793185671671,
+      "queuedAt": 1793185671657,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Verdict: fix first, do not show Tyler yet. All 3 seats vote…",
+      "promptPreview": "You chair a small Immersive Anima build council. Merge these 3 reviews into an honest verdict. show_tyler is true only if a majority passed AND no member found a blocker. Rank fixes, merge duplicates, mark quick or later. At most 4 short questions for Tyler, plain words for quick taps.\n\nBUILD STEP UNDER REVIEW: the grey mannequin baseline (the first golden asset) in the new master project C:\\Local…",
+      "promptFramed": true,
+      "lastProgressAt": 1793185701351,
+      "tokens": 78055,
+      "toolCalls": 2,
+      "durationMs": 29679,
+      "resultPreview": "{\"show_tyler\":false,\"summary\":\"Verdict: fix first, do not show Tyler yet. All 3 seats voted fix-first (ratings 7, 7 and 6.5, average about 6.8). No seat passed it and no seat found a true blocker. The body itself is a big step up from the Skin-modifier blobs. It is a real CC0 Superhero_Male with broad shoulders and a V-taper, its own 65-bone rig, 1.80 m, 14.3k tris and at most 4 weights per vertex…"
+    }
+  ],
+  "totalTokens": 381601,
+  "totalToolCalls": 60
+}

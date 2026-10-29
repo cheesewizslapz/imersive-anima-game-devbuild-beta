@@ -1,0 +1,352 @@
+{
+  "summary": "Small build council (3 seats + chair) final check of the grey mannequin (8 heads + elbow fix, helpers removed) before Tyler approves",
+  "agentCount": 4,
+  "logs": [
+    "Final mannequin council: 1/3 pass; Seat 3: process and records=fix-first 6.3, Rigging and Weights TD=fix-first 6.5, Art Director=pass 7"
+  ],
+  "result": {
+    "passes": 1,
+    "total": 3,
+    "verdict": {
+      "show_tyler": false,
+      "summary": "Verdict: FIX FIRST. Do not ask Tyler to approve yet. Vote: 1 pass (Art Director 7.0), 2 fix-first with blockers (Process 6.3, Rigging TD 6.5). Average about 6.6.\n\nWhat holds up: the body is correct. The final GLB has 65 joints, no helper nodes, max 4 influences, all weights sum to 1, and its weights are byte-identical to rom_nohelper.glb. Core Godot tests pass 4/4. The body is 7.99 heads. The elbow fix (1.48 to 1.05) is measured on the same vertex set and did no collateral damage. Removing the helpers restored the elbow-fix state exactly. Backups and the _unused moves follow rule 5, and the DECISION-LOG correction and journal are honest. The Art Director rates the rest silhouette as a strong heroic male and agrees the simpler 65-bone rig is the right call.\n\nWhy it is not ready (two blockers, both checked by the chair):\n(1) The Godot ROM captures are invalid. bake_rom_action.py line 56 loops `for fc in getattr(act, \"fcurves\", [])`. Blender 5.2 has no Action.fcurves, so the loop does nothing and the keys stay interpolated. Godot then samples halfway between poses: behind-head reads as overhead, twist shows a T-pose, arm-across shows the arm hanging. So 'no gain in Godot renders' is not evidence. The Godot capture job passes on file count alone.\n(2) The review sheets show the wrong body. All sheet_*.jpg files are dated 12:47-12:48 and say 67 bones, while mannequin_grey.glb was saved at 13:25 with 65 bones. The bend_test PNGs in the report predate the elbow fix.\n\nThe records also need fixing. Shoulder helper v2 was never measured in Blender. The open lower-body flag is the knee (0.66 collapse in deep squat and thigh lift, present since baseline), not the hip. Shoulder width is 2.72 heads, not 'about 2.5'. The known weak spots (neck sink, glute pinch, overhead deltoid lump, wrist twist kink) are missing from today's open items. None of this needs a body change. Everything is re-rendering, re-baking and correcting records, roughly 30-60 minutes. Untested until rerun.",
+      "ranked_fixes": [
+        "1. [quick, blocker] Fix the ROM bake in C:\\LocalStudio\\GameEngine\\immersive-anima-v5\\source\\bake_rom_action.py. Set CONSTANT interpolation through the channelbag (bpy_extras.anim_utils.action_get_channelbag_for_slot(...).fcurves) or set keyframe_new_interpolation_type='CONSTANT' before keying, and assert that more than 0 F-curves changed. Then re-bake the final 65-bone body and re-capture. In capture_rom.gd, seek to exactly f/fps and FAIL if a probe bone's pose differs from the Blender value (direction, not just distance moved). Correct the false CONSTANT claim in its docstring. (Merged from the Rigging TD blocker and the Process and Art Director majors.)",
+        "2. [quick, blocker] Rerun review_mannequin.py and mannequin_sheet.py (build step 4) on the final mannequin_grey.blend. Check that the header says 65 bones. Point mannequin_report.json bend_test at the fresh images. Move the stale 12:47 sheets into a labelled old folder. (All three seats.)",
+        "3. [quick] Correct the helper-removal records in DECISION-LOG, journal and STATUS. Base the removal on the Blender numbers (v1 0.845, v1+armpit 0.857, vs 0.859 without helpers). Say v2 was not validly compared and was removed as the simpler default. Either measure v2 with rom_weights.py from its backup, or say plainly that it is unmeasured.",
+        "4. [quick] Fix the joint and number errors in the records. The open lower-body flag is the knee (0.66 collapse in deep squat and thigh lift, present since the original weights), not the hip. Shoulder width is 2.72 heads (target 2.25-2.33). Mark navel_approx (3.63) as unreliable so nobody reshapes the torso because of it. Reword 'weights identical (checksums)' to 'group count, weight total and max influences unchanged'.",
+        "5. [quick] Add the known visual weak spots to the journal's open items with clip and frame: neck sink (kneel, harvest), glute bulge/pinch (crouch, roll, sword heavy B), overhead deltoid lump and neck loss, and the forearm twist kink (rom_wrist_front). Show them on the regenerated sheets.",
+        "6. [quick] Clean up the Godot project. Move rom_helper.glb and rom_nohelper.glb out of assets/ (back up first, add .gdignore or a test-fixture folder). Mark the rom_capture_helper job in suite.json as retired. Have rom_weights.py write the weight_fixes and not_applied keys, or label the report as hand-edited.",
+        "7. [later, before chop] Make the ROM set cover the chop: give arm_across a chest-clearance target (it currently passes through the torso), add a forearm/wrist pronation pose and region, re-pose the two-hand wind-up as a real grip on a ~3.5 cm handle, and re-frame the hand grip close-ups. Then do one same-frame Blender vs Godot side by side through the retargeted import.",
+        "8. [later, before chop] Key the chop on a separate Blender control rig (IK, hand-to-hand grip), bake it to the 65 deform bones, and export with export_def_bones=True so the game skeleton stays fixed. Attach the axe in Godot with a BoneAttachment3D on hand_r.",
+        "9. [later] Records housekeeping: fix the 2026-10-29 dates on the research doc and backup folder, set the research doc to 'partly tested', promote the journal's two lessons to studio/LESSONS.md, file the council verdict as council-mannequin-3.json, and add 'heavier thighs, glutes, calves, hands' to the real-warrior sculpt brief."
+      ],
+      "questions_for_tyler": [
+        "The only measured flag left is the knee in full flex (it loses about a third of its skin area, and this was already in the original Quaternius weights). Accept it for the grey baseline and leave knee work for the real warrior?",
+        "The grey body is top-heavy: shoulders are 2.72 heads wide against a 2.25-2.33 target, and the legs and hands are slimmer. Keep it as the baseline, and have the real warrior get heavier legs and hands?"
+      ]
+    },
+    "reviews": [
+      {
+        "member": "Seat 3: process and records",
+        "verdict": "fix-first",
+        "rating_10": 6.3,
+        "good": [
+          "The headline numbers check out against the files. rom_final.json shows max 4 influences and 0 vertices that are bad or fail to sum to 1. Godot core run 20261028-132518 passes 4/4 (mannequin.log: bones=65, clips=86, height=1.8, BoneMap retargeted=true). landmarks_after.json gives 7.992 heads with segments 1.00/3.00/4.00. head_scale_k is 0.9708.",
+          "The elbow fix claim is backed by the same vertex set inside one run. rom_elbowfix.json worst_before_fix elbow_l max is 1.484 at elbow_flex_l and worst is 1.052. The baseline-to-final comparison agrees.",
+          "Rejected attempts are kept and measured, not hidden. rom_pass1 made the shoulder 0.771 (collapse) and the knee 0.525, and rom_pass2 made the shoulder 0.82. Both are on file, and smoothing was correctly not applied. rom_final matches rom_elbowfix value for value (and the PNG sizes are identical), which fits the claim that the helpers were fully reverted.",
+          "Rule 5 was kept. C:/LocalStudio/Backups/mannequin-2026-10-29 holds before-weights, elbowfix, helpers50 and helpers-armpit .blend backups. The helper and armpit scripts were moved to source/_unused/, not deleted.",
+          "The DECISION-LOG correction entry is candid and specific. It covers the wrong dates, the baked rather than Godot-driven helpers, clips that were not untouched, the wrong-axis Godot driver, Blender-only passes, the skipped edge-loop step, and the INFERRED metric and thresholds. The journal admits two overclaims and gives itself 6.5/10. That honesty is what the no-guessing rule asks for.",
+          "The area-ratio measure and its 0.80/1.25 thresholds are labelled INFERRED in the rom_weights.py docstring, the journal and the correction. The research doc uses SOURCED/LOCAL/INFERRED labels and lists its untested items.",
+          "The build order docstring in build_mannequin_base.py matches what was kept: shrink, elbowfix, final, then review and sheets plus tests. It names what was tried and dropped. test_mannequin.gd now pins 65 bones and gives the reason.",
+          "sheet_rom.jpg is honestly labelled 'Untested in Godot (Blender renders)'. sheet_clips_34.jpg marks the known weak spots and says the library chop is one-handed, not the two-handed axe chop."
+        ],
+        "problems": [
+          {
+            "severity": "blocker",
+            "issue": "The review sheets Tyler would approve from do not show the body being approved. They were rendered while shoulder helpers v1 and the armpit gradient were still in the rig. The images listed in the report are older still and predate the elbow fix.",
+            "evidence": "sheet_rest.jpg header reads '67 bones', but the final rig has 65 (mannequin.log 13:25). All sheet_*.jpg, clip_*, hand_* and the review rom_* PNGs are timestamped 12:47-12:48. The helpers50 pass was 12:42, the armpit pass 12:45, and test run 20261028-124714 reported 'bones=67 ... helper_follow_ratio=0.57'. The final blend and GLB were saved at 13:24-13:25. Step 4 of the build docstring (review_mannequin.py + mannequin_sheet.py) was never rerun. mannequin_report.json bend_test lists bendtest_*.png from 11:58, before the 12:31 elbow fix. The done-criterion in the 2026-10-28 baseline decision is 'a range-of-motion bend test Tyler approves'.",
+            "fix": "Rerun review_mannequin.py and mannequin_sheet.py on the final .blend. Check that the sheet header says 65 bones. Either point the report's bend_test at the fresh clip_* files or regenerate bendtest_*. Delete-by-move or label the stale 12:47 sheets. This takes a few minutes and must happen before Tyler is asked to approve."
+          },
+          {
+            "severity": "major",
+            "issue": "Shoulder helper v2 is said to show 'no gain in Blender area numbers', but no Blender measurement of v2 exists.",
+            "evidence": "mannequin_report.json not_applied says 'shoulder helpers v1+v2 and armpit gradient (no gain in Blender or Godot renders)'. The task brief makes the same claim. The only helper ROM files are rom_helpers50.json (12:42, v1, shoulder 0.845, worse than 0.859) and rom_armpit.json (12:45, v1 + armpit, 0.857). add_shoulder_helpers.py v2 was modified at 13:21, and no rom_*.json was written between 12:45 and rom_final at 13:24. The v2 judgement therefore rests only on the Godot renders, which are themselves suspect (next item).",
+            "fix": "Either run rom_weights.py on the backed-up v2 state (tag helpers_v2) and file the json, or reword every record to say 'v2: judged on Godot renders only, no Blender area number'."
+          },
+          {
+            "severity": "major",
+            "issue": "The Godot ROM renders used to justify removing the helpers do not show the intended poses. The builder calls this a framing or timing doubt, but at least one is a clearly different pose, not a framing issue. It also leaves Blender-to-Godot pose fidelity unproven right before a Blender-authored chop clip.",
+            "evidence": "In godot_nohelper_arm_across_l.png the left arm hangs at the side, while rom_final_elbow_l_max.png (Blender, arm_across_l) shows the arm across the chest. godot_*_arm_behind_head_l reads as a straight overhead arm. The DECISION-LOG removal line and STATUS still say 'no gain in Godot renders' as if the renders were valid. The ROM GLBs (rom/rom_*.glb.import) are imported without the BoneMap, retarget and rest-fixer settings that mannequin_grey.glb uses, so they do not exercise the game's import path either. test_mannequin.gd checks only that hand_r moved more than 5 cm, the same 'how much, not which way' gap the journal's own lesson names.",
+            "fix": "Record plainly that the Godot ROM renders are invalid until the pose match is shown. Base the helper removal on the Blender numbers (v1 0.845 and v1+armpit 0.857 vs 0.859) plus the not-yet-measured v2. Before the chop clip, do one same-frame Blender vs Godot side by side (for example TreeChopping frame 13 and ROM_Test across/behind-head) through the retargeted import. Add a test that checks a bone's world position or direction at a known frame against the Blender value."
+          },
+          {
+            "severity": "major",
+            "issue": "The one joint still flagged by the builder's own measure, the knee in deep squat, is missing from the records, and the records name the hip instead.",
+            "evidence": "rom_final.json flags knee_l and knee_r at min 0.661 at deep_squat, flag 'collapse'. rom_baseline.json has the same flag, so it is not caused by smoothing. hip_l is 0.828 and is not flagged. Yet the journal's 'Still open' says 'hip in a deep squat (accepted)', the brief says 'Hip in deep squat accepted', and DECISION-LOG line 71 says 'knees left as they were (smoothing hinge joints made them collapse)', which implies the knee is fine unsmoothed. No record says the knee collapse flag is accepted.",
+            "fix": "Add one line to the journal and the DECISION-LOG: 'knee deep-squat collapse flag (0.66) present since baseline, unfixed', and put the accept/defer question to Tyler."
+          },
+          {
+            "severity": "major",
+            "issue": "Known visual weak spots from the overnight sheet were never re-checked, and today's records drop them. The ROM area measure cannot see them.",
+            "evidence": "sheet_clips_34.jpg flags 'neck sinks into shoulders' (kneel, harvest) and 'hip/glute bulge/pinch' (crouch, roll, sword heavy B) as 'accepted for now (armour covers them)'. Research plan step 9 asks for 'all four known weak spots tied to frame numbers' and step 10 for 'the same frames re-rendered after each pass'. The neck region measures 0.964-1.033 (never flagged), so the metric does not capture neck sink. Today's journal 'Still open' omits neck sink and glute pinch.",
+            "fix": "List the four known weak spots in the journal's open items with their clip and frame, show them in the regenerated sheet, and ask Tyler whether 'armour covers them' still stands for the baseline."
+          },
+          {
+            "severity": "minor",
+            "issue": "'Weights identical through the reshape (checksums)' overstates what was checked.",
+            "evidence": "build_mannequin_base.py weight_stats compares only group count, total weight sum (to within 0.01) and max influences. With normalized weights the total sum is about the vertex count (7281.0), so any redistribution that keeps normalization would pass. The research plan asked for a weight checksum and a WEIGHT_REF copy.",
+            "fix": "Reword to 'group count, weight total and max influences unchanged'. Optionally hash the per-vertex (group, weight) list before and after."
+          },
+          {
+            "severity": "minor",
+            "issue": "Shoulder width in the records contradicts the measurement.",
+            "evidence": "The DECISION-LOG after-council line says 'shoulders stay about 2.5 heads'. landmarks_after.json gives deltoid_width_approx 2.72 heads (2.65 before the head shrink) against a 2.25-2.33 target. navel_approx is 3.63 heads against 3.0 and is not mentioned anywhere.",
+            "fix": "Correct to 'about 2.7 heads (measured)' and note the approximate navel reading, or explain why the approximation is unreliable."
+          },
+          {
+            "severity": "minor",
+            "issue": "mannequin_report.json was patched by hand and cannot be rebuilt from the documented build order.",
+            "evidence": "No script in v5 writes the keys 'weight_fixes' or 'not_applied' (grep). The report was written at 13:25:18, after rom_final. The second rescale factor (s2) is not recorded.",
+            "fix": "Have rom_weights.py (save) or a small finalize step write those keys, or label the report as hand-edited."
+          },
+          {
+            "severity": "minor",
+            "issue": "Leftovers from the removed helpers stay in the Godot-imported asset tree and in the active test suite.",
+            "evidence": "assets/characters/mannequin/rom/rom_helper.glb (6.3 MB, with helpers) and rom_nohelper.glb have .import files. suite.json still has 'rom_capture_helper' with status active.",
+            "fix": "Move rom_*.glb under review/ (gdignored) or _unused, and mark the helper capture job retired."
+          },
+          {
+            "severity": "minor",
+            "issue": "Records are dated wrong and some are stale or unfiled.",
+            "evidence": "The research doc, the backup folder and four DECISION-LOG lines are dated 2026-10-29, though the work was done on 10-28 (the correction admits the log lines only). The research doc and the RESEARCH-INDEX row still say 'untested in our engine' and 'None of this has run', but the shrink, elbow fix and cleanup have since run. The journal's two 'promote' lessons are not in studio/LESSONS.md. The round-3 council verdict is not filed, although rounds 1-2 were (council-mannequin-1/2.json). Export uses export_def_bones=False against research step 12 'Deformation Bones Only', and the deviation is not recorded.",
+            "fix": "Add a dating note to the index row, set the research status to 'partly tested (see journal)', promote the two lessons, file the council verdicts as council-mannequin-3.json, and note the export flag choice."
+          }
+        ],
+        "questions_for_tyler": [
+          "The only measured flag left is the knee in a deep squat (skin area 0.66, 'collapse', there since the original Quaternius weights). The records said 'hip' instead. Do you accept it for the baseline the way you accepted the hip?",
+          "Should a same-frame Blender vs Godot side by side be proven before you approve, or as the first step of the chop clip? The current Godot ROM renders show different poses from Blender (arm-across shows the arm hanging down).",
+          "The shoulders measure about 2.7 heads wide, not the 'about 2.5' in the log. Is that fine for the grey baseline while the sculpt waits for the warrior?",
+          "Do the overnight known weak spots (neck sinking in harvest and kneel, glute bulge or pinch in crouch, roll and sword heavy B) still count as 'armour covers them' for this baseline?",
+          "Do you want to judge from freshly rendered 65-bone sheets? The current sheets show the removed 67-bone helper version."
+        ]
+      },
+      {
+        "member": "Rigging and Weights TD",
+        "verdict": "fix-first",
+        "rating_10": 6.5,
+        "good": [
+          "I parsed the shipped GLB myself rather than taking the builder's word for it. mannequin_grey.glb has one skin with 65 joints and no helper nodes. All three meshes have 0 vertices whose weights do not sum to 1, at most 4 non-zero influences, and no WEIGHTS_1. That matches the Blender check in rom_final.json (max 4, 0 bad).",
+          "The final GLB's WEIGHTS_0, JOINTS_0 and POSITION buffers are byte-identical (md5) to rom_nohelper.glb, and the joint order is the same, so the Godot ROM asset is the real final body. The rom_final_*.png files are byte-identical in size to the rom_elbowfix_*.png files, so removing the helpers and the armpit gradient restored the elbow-fix state exactly.",
+          "The elbow fix is measured honestly. In the elbowfix run both measurements use the region taken from the pre-fix weights (worst_before_fix elbow_l max 1.484 at elbow_flex, after 1.052). The final run's elbow_flex_l is 0.984. Shoulder, hip and knee numbers are unchanged from the baseline, so the fix did no collateral damage.",
+          "Core tests pass: results 20261028-132518 show MANNEQUIN bones=65, skinned_meshes=3, clips=86, height=1.8, hand_r_moved=0.884, BoneMap retargeted=true.",
+          "The head shrink is done properly: a pose-bake through Apply Armature with a modifier copy, then Apply Pose as Rest, with an assert that weight totals and the 4-influence cap are unchanged. landmarks_after shows 7.99 heads with 1/3/4 segments.",
+          "The ROM poses come from geometric two-bone solves shared by the Blender measure and the Godot bake (rom_poses.py). The build order is written in the build_mannequin_base.py docstring, and the parked scripts are in source/_unused.",
+          "The journal and the DECISION-LOG correction are candid: the area metric is marked INFERRED, the earlier overclaims are admitted, and the Godot ROM mismatch is flagged as unchecked instead of hidden."
+        ],
+        "problems": [
+          {
+            "severity": "blocker",
+            "issue": "I found the cause of the open item: the Godot ROM captures do not show the ROM poses. The bake never makes the keys CONSTANT, so Godot samples mid-transition between poses. It is not a camera or exporter-offset problem.",
+            "evidence": "bake_rom_action.py sets interpolation with `for fc in getattr(act, \"fcurves\", [])`. A headless run of Blender 5.2.2 prints `hasattr(Action,'fcurves') = False` (the legacy Action.fcurves API is gone; F-curves now live in channelbags), so the loop silently does nothing and the keys stay Bezier. ROM_Test in rom_nohelper.glb has 270 per-frame LINEAR keys. upperarm_l quaternion at frame 40 (behind_head) is (0.368,0.415,0.560,0.616), at frame 44 (the frame capture_rom.gd samples, (f+4)/fps) it is (0.140,0.644,0.215,0.721), and at frame 50 (arm_down) it is (-0.347,0.621,-0.559,0.425). The sampled pose is roughly halfway to the next pose, which is why behind-head reads as overhead. Timing alignment is otherwise correct: glTF time = frame/24 (frame 1 = 0.0417 s), so the +4 margin would have worked with held keys. Only deep_squat (the last key, clamped) is the real pose. capture_rom.gd's docstring claim that the keys are CONSTANT is false, and the job PASSes as soon as 6 PNGs are saved, whatever the pose.",
+            "fix": "In bake_rom_action.py, set CONSTANT through the channelbag: bpy_extras.anim_utils.action_get_channelbag_for_slot(act, rig.animation_data.action_slot).fcurves. Alternatively, set preferences.edit.keyframe_new_interpolation_type='CONSTANT' before keying. Assert that more than 0 F-curves were changed. In capture_rom.gd, seek to exactly f/fps and FAIL if a probe bone's pose at f differs from its pose at f+4. Re-bake, re-capture the final 65-bone body, and add arm_overhead, the two-hand wind-up and the chop extremes."
+          },
+          {
+            "severity": "major",
+            "issue": "The record of why the helpers were removed cites Godot evidence that is not valid, and the v2 (source-geometry) helpers were never measured in Blender either.",
+            "evidence": "The DECISION-LOG says the helpers 'showed no visible gain in Godot renders of the same range-of-motion frames (review/godot_helper_compare.jpg)'. Those frames are interpolated, not the ROM extremes (see the blocker). The journal's 'Blender area 0.859 -> 0.857' is the armpit run (rom_armpit.json), and rom_helpers50.json (v1) is 0.845, which is worse. No rom_*.json exists for the v2 helpers. STATUS.md repeats 'no gain in Godot renders'.",
+            "fix": "Reword the DECISION-LOG, journal and STATUS: v2 helpers 'not validly compared; removed as the simpler default'. After the capture fix, either re-run the helper/no-helper Godot compare on the true extremes or state plainly that it is untested. Tyler decides whether that compare matters."
+          },
+          {
+            "severity": "major",
+            "issue": "The review sheets are stale: they were built before the helpers were removed and do not show the final body.",
+            "evidence": "sheet_rest.jpg says '67 bones' and 'about 7.99 heads (from Head-bone weights)', while the final body has 65 bones and the chin-profile measure. sheet_rest/sheet_rom/sheet_hands/sheet_clips and clip_*/hand_*/rom_* (review_poses) all date from 12:47-12:48, after the helpers v1 and armpit runs (12:42/12:45) and before the removal and final save (13:24).",
+            "fix": "Re-run review_mannequin.py and mannequin_sheet.py on the final .blend (build-order step 4) and check that the header reads 65 bones."
+          },
+          {
+            "severity": "major",
+            "issue": "The ROM metric cannot see the failure modes that matter most for a two-handed chop: self-intersection and forearm twist. One measured pose appears to drive the arm through the chest.",
+            "evidence": "In rom_final_elbow_l_max.png (arm_across_l, the 'worst elbow' 1.052) the left hand emerges from behind the right pectoral, and no forearm is visible in front of the chest. The target is only 0.18 m in front of the opposite shoulder joint, so the arm appears to pass through the torso, and an area ratio cannot detect that. aim() uses rotation_difference (swing only), so no ROM pose twists any arm bone. There is no wrist/forearm region, and the rig has no twist bones. rom_wrist_front.png (80 deg wrist + 30 deg forearm) shows a mid-forearm twist kink that was never measured. The chop's grip pronation and left-arm-across follow-through fall exactly in these gaps.",
+            "fix": "Give arm_across a clearance target (hand in front of the chest surface, not the joint). Add a forearm/wrist region and a pronation/supination pose to the ROM set. Judge the chop's key poses in Godot once the capture is fixed. Accept the wrist candy-wrapper for the grey body only if Tyler agrees, and record it."
+          },
+          {
+            "severity": "minor",
+            "issue": "The records name the wrong joint for the open lower-body defect.",
+            "evidence": "In every run, final included, the only lower-body flag is KNEE collapse: 0.661 in deep_squat and 0.664 in thigh_lift_l. Hip is 0.828 and not flagged. The council brief and journal say 'hip in deep squat (accepted)', and the DECISION-LOG correction itself says the hip 'was never flagged'.",
+            "fix": "Record 'knee area 0.66 in full flex accepted (natural compression; INFERRED threshold)' and keep the hip note separate."
+          },
+          {
+            "severity": "minor",
+            "issue": "The figures in mannequin_report.json are partly from before the elbow fix and partly hand-edited.",
+            "evidence": "weights_after and max_weights_per_vertex are written by build step 1, before rom_weights.py smooths the elbows. The 'weight_fixes' and 'not_applied' keys are not written by any script in source/.",
+            "fix": "Have the rom_weights.py save step write its check_weights() result and the fix list into the report, or label those fields 'pre-fix'."
+          },
+          {
+            "severity": "minor",
+            "issue": "The ROM test GLBs are inside the Godot project and are imported as game assets.",
+            "evidence": "assets/characters/mannequin/rom/ holds rom_helper.glb (6.3 MB, 67 joints with obsolete helpers) and rom_nohelper.glb (6.1 MB). Each has 87 clips and a .import file, and the folder has no .gdignore.",
+            "fix": "Make the ROM GLB a test fixture: exclude it from export, or regenerate it into a test-only folder. Delete rom_helper.glb from the project, after first moving it to a backup."
+          },
+          {
+            "severity": "minor",
+            "issue": "The rig is ready to receive a chop clip as a deform skeleton, but it has no control layer, and the export setting would leak control bones.",
+            "evidence": "There are 65 deform bones, FK only, with no IK, no hand-to-hand constraint and no weapon/prop bone. All exports use export_def_bones=False, so any IK or control bones added in Blender for the CMU 79-1 retarget and the two-hand grip would be exported, and test_mannequin.gd (bones==65) would fail.",
+            "fix": "Retarget and key the chop on a separate control rig (or non-deform bones), bake it to the 65 deform bones, and export with export_def_bones=True. Attach the axe in Godot with a BoneAttachment3D on hand_r and a left-hand IK or a baked grip."
+          }
+        ],
+        "questions_for_tyler": [
+          "Do you approve the 65-bone body without shoulder helpers as the simpler default, even though the helper-versus-no-helper Godot comparison turned out to be invalid (mid-transition frames)? Or should it be re-run on the true poses after the capture fix?",
+          "In full flex (deep squat, knee lift) the knee loses about a third of its surface area: the back of the knee compresses and the cap stays boxy. Is that acceptable for the grey baseline, with knee work deferred to the real warrior?",
+          "For the two-handed chop, is it OK to build the retarget and key poses on a separate Blender control rig (IK, hand-to-hand grip) and bake down to the 65 deform bones, so the game skeleton never changes?",
+          "With no forearm twist bones, the wrist and forearm will pinch under strong grip rotation. Is that acceptable for the grey mannequin, or should twist bones be considered before the real warrior?"
+        ]
+      },
+      {
+        "member": "Art Director",
+        "verdict": "pass",
+        "rating_10": 7,
+        "good": [
+          "At rest it reads as a strong heroic male. rest_front.png and sheet_rest.jpg show a clear V-taper, heavy deltoids and traps, a thick neck and a small head. It no longer looks like the improvised body Tyler rejected.",
+          "The 8-head claim checks out against the image. On sheet_rest.jpg the head-unit ticks line up with the chin (1), the crotch (4) and the floor (8). landmarks_after.json gives 7.992 heads, a 0.2252 m head and legs_share 0.499.",
+          "The head shrink was a good, cheap choice. The silhouette was already right below the chin, so only the head changed. mannequin_report.json shows weights_before equal to weights_after (65 groups, 7281.0 sum, max 4) for Mannequin, Eyes and Eyebrows.",
+          "Mid-range poses stay clean: sit, punch, block, sword heavy A and jump start in sheet_clips_34.jpg, plus torso twist, head turn 70 and wrist twist in sheet_rom.jpg. Elbows hold their volume after the fix (1.48 -> 1.05).",
+          "The sheets mark weak spots honestly. Orange bars label the hip/glute bulge and pinch and the neck sinking. The sheet also says the library chop is one-handed and unarmed, not the axe chop.",
+          "Removing the helpers was the right art call. godot_helper_compare.jpg shows the two rows look the same, and the Blender area number barely moved (0.859 -> 0.857), so the simpler 65-bone rig is better.",
+          "Core Godot tests pass on the final GLB. Run 20261028-132518 started after mannequin_grey.glb was written (13:25:05). mannequin.log shows bones=65, clips=86, height=1.8 and hand_r_moved=0.884."
+        ],
+        "problems": [
+          {
+            "severity": "major",
+            "issue": "The review sheets Tyler will judge show the old body, not the one up for approval.",
+            "evidence": "sheet_rest.jpg (12:48) has the header '67 bones'. mannequin_report.json and the Godot test both say 65 bones. All sheets were rendered at 12:47-12:48, while helpers v1 (2 extra bones, baked into the clips at influence 0.5) were still on. The helpers were removed at 13:23-13:24. The deformation difference is probably negligible (area 0.859 vs 0.857), but the label is wrong and the pictures are not of the final asset.",
+            "fix": "Re-render sheet_rest, sheet_clips_34, sheet_rom and sheet_hands from the final mannequin_grey.blend before Tyler signs off. The scripts already exist, no body change is needed, and it takes about 10 minutes."
+          },
+          {
+            "severity": "major",
+            "issue": "The Godot range-of-motion renders do not show the poses they are named for, yet the records use them as proof.",
+            "evidence": "godot_nohelper_twist.png is a plain T-pose with no torso twist. godot_nohelper_deep_squat.png shows knock-kneed legs in a jump-like pose, not a squat. Behind-head and overhead look the same. CAPTURE RESULT PASS only means 6 images were saved. DECISION-LOG line 74 still says the helpers showed 'no visible gain in Godot renders', which treats these frames as proof.",
+            "fix": "Change line 74 so it rests on the Blender area numbers and lists the Godot comparison as inconclusive (poses not reproduced). Before Godot renders are used as evidence again, add a pose check to capture_rom.gd: compare a bone's world rotation with the Blender value for each frame."
+          },
+          {
+            "severity": "major",
+            "issue": "The next clip lands right on the weakest spot: the overhead shoulder.",
+            "evidence": "rom_overhead_threequarter.png: the raised deltoid balloons into a large lump, the neck disappears between the arms and traps, and in the twist frames a ledge forms under the armpit. The two-handed chop wind-up and overhead are the key frames of the next clip. rom_twohand_windup_threequarter.png has open hands passing through the head, so it is not a usable wind-up reference.",
+            "fix": "Accept this for the grey body, but say in the records that the chop's overhead key pose will show the shoulder lump. Judge the chop for timing and arcs, not shoulder shape. Before keying, re-pose the wind-up test as a real grip around a ~3.5 cm handle above and behind the right shoulder, using the CMU 79-1 frame, and re-render it."
+          },
+          {
+            "severity": "minor",
+            "issue": "The two-handed grip, the main contact for the chop, is not actually shown.",
+            "evidence": "sheet_hands.jpg: 'hand grip (3/4)' frames only the forearm, with no hand in shot. 'Hand grip (front)' shows loosely curled, tangled fingers from Sword_Idle. 'Hand open' is seen edge-on, so finger separation cannot be judged.",
+            "fix": "Re-frame the grip close-ups on the hand bone with a handle-sized cylinder in the hand, from two views, both hands."
+          },
+          {
+            "severity": "minor",
+            "issue": "The shoulder-width number is different in each record.",
+            "evidence": "landmarks_after.json gives deltoid width 2.72 heads (target 2.25-2.33). DECISION-LOG line 70 says 2.65 and line 73 says 'about 2.5 heads'. The head shrink raised the head-unit figure, and the records were not updated.",
+            "fix": "Use the measured 2.72 everywhere and note that the measure is taken in T-pose across the deltoids. Tyler should know the body is wider than the researched target, not about the same."
+          },
+          {
+            "severity": "minor",
+            "issue": "One landmark in the JSON is clearly mis-measured but reads like a proportion fault.",
+            "evidence": "landmarks_after.json puts the navel at 0.983 m, only about 8 cm above the crotch (0.899), giving 3.63 against a target of 3.0. That is not real anatomy; the rest_front abs end much higher. Nipples come out at 1.89 against 2.0.",
+            "fix": "Mark navel_approx as unreliable or drop it, so no later agent reshapes the torso because of it."
+          },
+          {
+            "severity": "minor",
+            "issue": "The build reads as a top-heavy superhero, not a heavy-labour warrior.",
+            "evidence": "In rest_front.png and sheet_rest.jpg the legs, calves, ankles and hands are slim next to the very heavy chest, shoulders and arms. The hands are narrow for someone who swings an axe all day.",
+            "fix": "No change to the grey body, since the anatomy sculpt is deferred to the real warrior. Add 'heavier thighs, glutes, calves and hands' to the brief for the real warrior sculpt."
+          }
+        ],
+        "questions_for_tyler": [
+          "At rest the body is a top-heavy superhero shape: huge chest and shoulders, slimmer legs and hands. Is that your warrior, or should the real warrior sculpt carry heavier legs, glutes and hands?",
+          "The arms-overhead pose shows a shoulder lump and the neck disappearing, and the chop's wind-up is overhead. Are you fine judging the first chop on timing and arcs only, accepting that lump on the grey body?",
+          "Shoulders measure 2.72 heads wide, against the researched 2.25-2.33 and the 'about 2.5' in the records. Keep that width for the baseline?",
+          "Do you want the review sheets re-rendered from the final 65-bone body before you sign off? The current ones were made while the helper bones were still on."
+        ]
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Council"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Verdict"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "council:process",
+      "phaseIndex": 1,
+      "phaseTitle": "Council",
+      "agentId": "ac17c6dab12bfd5b3",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793215584913,
+      "queuedAt": 1793215584889,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Seat 3: process and records",
+      "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). Final round before Tyler decides. Review independently; open files and images; do not trust the builder's notes. Strict but proportionate. Is the mannequin a sound, honestly documented baseline body for rig and animation work (the next step is a two-handed chop clip made in Blender from CMU mocap reference)? Say plainly what is…",
+      "promptFramed": true,
+      "lastProgressAt": 1793215978871,
+      "tokens": 158956,
+      "toolCalls": 31,
+      "durationMs": 393957,
+      "resultPreview": "{\"member\":\"Seat 3: process and records\",\"verdict\":\"fix-first\",\"rating_10\":6.3,\"good\":[\"The headline numbers check out against the files. rom_final.json shows max 4 influences and 0 vertices that are bad or fail to sum to 1. Godot core run 20261028-132518 passes 4/4 (mannequin.log: bones=65, clips=86, height=1.8, BoneMap retargeted=true). landmarks_after.json gives 7.992 heads with segments 1.00/3.…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "council:rig-weights",
+      "phaseIndex": 1,
+      "phaseTitle": "Council",
+      "agentId": "a3463397f9f4e95b0",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793215584914,
+      "queuedAt": 1793215584890,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Rigging and Weights TD",
+      "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). Final round before Tyler decides. Review independently; open files and images; do not trust the builder's notes. Strict but proportionate. Is the mannequin a sound, honestly documented baseline body for rig and animation work (the next step is a two-handed chop clip made in Blender from CMU mocap reference)? Say plainly what is…",
+      "promptFramed": true,
+      "lastProgressAt": 1793216029753,
+      "tokens": 156397,
+      "toolCalls": 32,
+      "durationMs": 439839,
+      "resultPreview": "{\"member\":\"Rigging and Weights TD\",\"verdict\":\"fix-first\",\"rating_10\":6.5,\"good\":[\"I parsed the shipped GLB myself rather than taking the builder's word for it. mannequin_grey.glb has one skin with 65 joints and no helper nodes. All three meshes have 0 vertices whose weights do not sum to 1, at most 4 non-zero influences, and no WEIGHTS_1. That matches the Blender check in rom_final.json (max 4, 0 …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "council:art",
+      "phaseIndex": 1,
+      "phaseTitle": "Council",
+      "agentId": "a9a06627812978c12",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793215584914,
+      "queuedAt": 1793215584890,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Art Director",
+      "promptPreview": "You are one member of a SMALL Immersive Anima build council (3 seats). Final round before Tyler decides. Review independently; open files and images; do not trust the builder's notes. Strict but proportionate. Is the mannequin a sound, honestly documented baseline body for rig and animation work (the next step is a two-handed chop clip made in Blender from CMU mocap reference)? Say plainly what is…",
+      "promptFramed": true,
+      "lastProgressAt": 1793215737790,
+      "tokens": 101474,
+      "toolCalls": 20,
+      "durationMs": 147846,
+      "resultPreview": "{\"member\":\"Art Director\",\"verdict\":\"pass\",\"rating_10\":7,\"good\":[\"At rest it reads as a strong heroic male. rest_front.png and sheet_rest.jpg show a clear V-taper, heavy deltoids and traps, a thick neck and a small head. It no longer looks like the improvised body Tyler rejected.\",\"The 8-head claim checks out against the image. On sheet_rest.jpg the head-unit ticks line up with the chin (1), the cr…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "council:chair",
+      "phaseIndex": 2,
+      "phaseTitle": "Verdict",
+      "agentId": "a6ecc6fbf5fa70ab8",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1793216033842,
+      "queuedAt": 1793216033825,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Verdict: FIX FIRST. Do not ask Tyler to approve yet. Vote: …",
+      "promptPreview": "You chair a small Immersive Anima build council. Merge these 3 reviews into an honest, short verdict. show_tyler is true only if a majority passed AND no member found a blocker. Rank fixes, merge duplicates, mark quick or later. At most 2 short questions for Tyler.\n\nFINAL CHECK of the grey mannequin before Tyler decides whether to approve it as the baseline body.\nState now: Quaternius Superhero_Ma…",
+      "promptFramed": true,
+      "lastProgressAt": 1793216078105,
+      "tokens": 77376,
+      "toolCalls": 3,
+      "durationMs": 44263,
+      "resultPreview": "{\"show_tyler\":false,\"summary\":\"Verdict: FIX FIRST. Do not ask Tyler to approve yet. Vote: 1 pass (Art Director 7.0), 2 fix-first with blockers (Process 6.3, Rigging TD 6.5). Average about 6.6.\\n\\nWhat holds up: the body is correct. The final GLB has 65 joints, no helper nodes, max 4 influences, all weights sum to 1, and its weights are byte-identical to rom_nohelper.glb. Core Godot tests pass 4/4.…"
+    }
+  ],
+  "totalTokens": 494203,
+  "totalToolCalls": 86
+}
