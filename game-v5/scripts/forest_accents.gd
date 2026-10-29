@@ -78,18 +78,19 @@ func _make_frond(arching=false) -> ArrayMesh:
 			var growth_t=t+(.025 if sign_value>0 else -.012) if arching else t
 			var base=Vector3(.48*growth_t*growth_t,1.7*growth_t-.33*pow(growth_t,3),.16*sin(growth_t*PI)) if arching else Vector3(.12*sin(t*PI),t*1.65,.08*sin(t*PI))
 			var length=(.86*pow(sin(t*PI),.72) if arching else .75-.36*t)*(.91 if sign_value<0 else 1.0)
-			var begin=pair*2*63+(0 if sign_value<0 else 63)
-			for i in 9:
-				var q=float(i)/8
-				for j in 7:
-					var u=float(j)/6;var side=u*2-1
+			var fq=5 if host.perf_lowpoly else 9;var fu=4 if host.perf_lowpoly else 7;var per=fq*fu ## PERF-PATCH-1
+			var begin=pair*2*per+(0 if sign_value<0 else per)
+			for i in fq:
+				var q=float(i)/(fq-1)
+				for j in fu:
+					var u=float(j)/(fu-1);var side=u*2-1
 					var width=pow(maxf(.0001,sin(q*PI)),.72)*(.12+.06*(1-t))
 					st.set_uv(Vector2(u,q))
 					st.add_vertex(base+Vector3(sign_value*length*q,.2*sin(q*PI)-.13*q*q+.035*absf(side)*sin(q*PI),side*width+.16*q*q))
-			for i in 8:
-				for j in 6:
-					var a=begin+i*7+j
-					for vertex in [a,a+1,a+7,a+1,a+8,a+7]:st.add_index(vertex)
+			for i in fq-1:
+				for j in fu-1:
+					var a=begin+i*fu+j
+					for vertex in [a,a+1,a+fu,a+1,a+fu+1,a+fu]:st.add_index(vertex)
 	st.generate_normals();st.generate_tangents();return st.commit()
 
 func _make_flowers() -> ArrayMesh:
@@ -141,16 +142,17 @@ func _spire(p: Vector2,size: float) -> void:
 
 func _carpet() -> void:
 	var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in 9:
-		var t=float(i)/8
-		for j in 7:
-			var u=float(j)/6;var side=u*2-1
+	var pr=5 if host.perf_lowpoly else 9;var pc=7
+	for i in pr:
+		var t=float(i)/(pr-1)
+		for j in pc:
+			var u=float(j)/(pc-1);var side=u*2-1
 			var width=pow(maxf(.0001,sin(t*PI)),.72)*.32
 			st.set_uv(Vector2(u,t));st.add_vertex(Vector3(side*width,.32*sin(t*PI)+.12*t+.025*cos(side*PI*3)*sin(t*PI),t))
-	for i in 8:
-		for j in 6:
-			var a=i*7+j
-			for vertex in [a,a+1,a+7,a+1,a+8,a+7]:st.add_index(vertex)
+	for i in pr-1:
+		for j in pc-1:
+			var a=i*pc+j
+			for vertex in [a,a+1,a+pc,a+1,a+pc+1,a+pc]:st.add_index(vertex)
 	st.generate_normals();st.generate_tangents();var mesh=st.commit()
 	var rng=RandomNumberGenerator.new();rng.seed=1806318
 	var batches={};var clusters=0;var leaves=0
@@ -185,7 +187,7 @@ func _carpet() -> void:
 		var data=batches[key];var mm=MultiMesh.new();mm.transform_format=MultiMesh.TRANSFORM_3D;mm.use_colors=true;mm.use_custom_data=true;mm.mesh=mesh;mm.instance_count=data.size()
 		for i in data.size():mm.set_instance_transform(i,data[i][0]);mm.set_instance_color(i,data[i][1]);mm.set_instance_custom_data(i,data[i][2])
 		var node=MultiMeshInstance3D.new();node.name="OverlappingUnderstory_%d_%d"%[key.x,key.y];node.multimesh=mm;node.material_override=material;node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;node.visibility_range_end=90;host.world.add_child(node)
-	stats["understory_carpet"]={"clusters":clusters,"leaves":leaves,"batches":batches.size(),"triangles_per_leaf":96,"placement":"Irregular patch fields and radial clumps; centers retain route/house/future-site exclusions. Decorative only."}
+	stats["understory_carpet"]={"clusters":clusters,"leaves":leaves,"batches":batches.size(),"triangles_per_leaf":(pr-1)*(pc-1)*2,"placement":"Irregular patch fields and radial clumps; centers retain route/house/future-site exclusions. Decorative only."}
 
 
 func build(scene) -> Dictionary:

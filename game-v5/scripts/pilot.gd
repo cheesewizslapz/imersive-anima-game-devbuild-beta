@@ -77,10 +77,21 @@ var resource_capture=false
 var resource_dressing_nodes=[]
 var resource_rosettes_lowered=0
 var finishing=false
+## PERF-PATCH-1 (test-only switches; defaults change nothing)
+var perf_lowpoly=false
+var perf_label=""
+var perf_hide=[]
+var perf_no_msaa=false
+var perf_no_omni_shadows=false
+var perf_shadow_distance=0.0
+var perf_at=[]
+var perf_gpu: Array[float]=[]
+var perf_cpu: Array[float]=[]
 
 func _ready() -> void:
 	get_tree().auto_accept_quit=false
 	rng.seed=412803
+	_parse_perf_flags()
 	for arg in OS.get_cmdline_user_args():
 		if arg=="--capture":capture_mode=true
 		if arg=="--verify":verify_mode=true
@@ -111,6 +122,7 @@ func _ready() -> void:
 	world=Node3D.new();world.name="PilotWorld";add_child(world)
 	_materials();_lighting();_terrain();_homestead();_household_detail();_interior_finish();_house_cladding();_forest();_background_forest();_native_layers();_violet_flora();_native_tree_study();_trail_ecology();_dressing();forest_accents=load("res://scripts/forest_accents.gd").new().build(self);_player();_ui();_ambience();_apply_time()
 	starter_resources=load("res://scripts/starter_resources.gd").new();add_child(starter_resources);starter_resources.setup(self)
+	_apply_perf_flags()
 	if native_motion and native_isolated:
 		for child in world.get_children():
 			if child is Node3D and child.name!="OriginalNativeTreeStudy":child.visible=false
@@ -174,7 +186,7 @@ func _lighting() -> void:
 	var sun=DirectionalLight3D.new();sun.name="FilteredMorningSun";sun.rotation_degrees=Vector3(-44,-32,0)
 	scene_sun=sun
 	sun.light_color=Color(1,.94,.84);sun.light_energy=2.5;sun.shadow_enabled=true
-	sun.directional_shadow_max_distance=145;sun.shadow_bias=.04;sun.light_angular_distance=0;add_child(sun)
+	sun.directional_shadow_max_distance=60;sun.shadow_bias=.04;sun.light_angular_distance=0;add_child(sun)
 	if native_diagnostic==2:
 		sun.shadow_enabled=false;env.ssao_enabled=false;env.volumetric_fog_enabled=false
 	if native_diagnostic==4:sun.shadow_enabled=false
@@ -385,7 +397,7 @@ func _homestead() -> void:
 	for x in [2.6,4.7]:_box(Vector3(x,f+.45,-2.5),Vector3(.14,.9,.14),bronze,"WorkbenchLeg")
 	_box(Vector3(-4.5,f+1.5,-3.8),Vector3(2.2,.13,.6),wood,"KeepsakeShelf")
 	for x in [-4.8,-4.2]:_box(Vector3(x,f+1.76,-3.75),Vector3(.28,.4,.3),bronze,"FamilyKeepsake")
-	var warmth=OmniLight3D.new();warmth.name="KitchenWarmth";warmth.position=Vector3(-1,f+2.8,1);warmth.light_color=Color(1,.62,.28);warmth.light_energy=2.1;warmth.omni_range=10;warmth.shadow_enabled=true;world.add_child(warmth)
+	var warmth=OmniLight3D.new();warmth.name="KitchenWarmth";warmth.position=Vector3(-1,f+2.8,1);warmth.light_color=Color(1,.62,.28);warmth.light_energy=2.1;warmth.omni_range=10;warmth.shadow_enabled=true;warmth.omni_shadow_mode=OmniLight3D.SHADOW_DUAL_PARABOLOID;warmth.distance_fade_enabled=true;warmth.distance_fade_begin=60;warmth.distance_fade_length=10;warmth.distance_fade_shadow=10;world.add_child(warmth)
 	# Restrained diffuse-only local fill approximates warm floor bounce; no GI claim.
 	interior_fill=OmniLight3D.new();interior_fill.name="HouseholdDiffuseBounceStudy";interior_fill.position=Vector3(-1,f+.55,.4)
 	interior_fill.light_color=Color(.78,.65,.46);interior_fill.light_energy=.10;interior_fill.light_specular=0;interior_fill.omni_range=8;interior_fill.shadow_enabled=false;world.add_child(interior_fill)
@@ -472,7 +484,7 @@ func _household_detail() -> void:
 		_native_rosette(Vector3(x,y+.55,z),.3,int(side)+2)
 		var lantern=_material("Warm seed-glass",Color(.35,.21,.08),.34);lantern.emission_enabled=true;lantern.emission=Color(.9,.45,.12);lantern.emission_energy_multiplier=.7
 		_lathe([Vector2(.02,0),Vector2(.16,.10),Vector2(.21,.35),Vector2(.13,.56),Vector2(.03,.64)],Vector3(side*1.7,f+2.4,4.96),lantern,"NativeSeedLantern")
-		var lamp=OmniLight3D.new();lamp.name="PorchSeedLight";lamp.position=Vector3(side*1.7,f+2.75,5.18);lamp.light_color=Color(1,.60,.27);lamp.light_energy=.7;lamp.omni_range=4.5;lamp.shadow_enabled=true;world.add_child(lamp)
+		var lamp=OmniLight3D.new();lamp.name="PorchSeedLight";lamp.position=Vector3(side*1.7,f+2.75,5.18);lamp.light_color=Color(1,.60,.27);lamp.light_energy=.7;lamp.omni_range=4.5;lamp.shadow_enabled=false;lamp.distance_fade_enabled=true;lamp.distance_fade_begin=60;lamp.distance_fade_length=10;lamp.distance_fade_shadow=8.5;world.add_child(lamp)
 		for j in 5:
 			var a=TAU*j/5;var xx=side*1.7+cos(a)*.19;var zz=4.96+sin(a)*.19
 			_tube([Vector3(xx,f+2.47,zz),Vector3(xx,f+2.92,zz)],[.012,.012],bronze,"LanternRib",6)
@@ -601,13 +613,14 @@ func _native_layers() -> void:
 	var local_rng=RandomNumberGenerator.new();local_rng.seed=781236
 	# Original pleated, upright fans add a second native silhouette.
 	var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in 25:
-		var t=float(i)/24
+	var fr=9 if perf_lowpoly else 25
+	for i in fr:
+		var t=float(i)/(fr-1)
 		for j in 33:
 			var u=float(j)/32;var angle=(u-.5)*2.1
 			var radius=t*(1.0+.07*cos(u*TAU*7))
 			st.set_uv(Vector2(u,t));st.add_vertex(Vector3(sin(angle)*radius,cos(angle)*radius,.19*sin(t*PI)+.035*sin(u*TAU*9)*t))
-	for i in 24:
+	for i in fr-1:
 		for j in 32:
 			var a=i*33+j
 			for q in [a,a+1,a+33,a+1,a+34,a+33]:st.add_index(q)
@@ -734,13 +747,14 @@ func _native_tree_study() -> void:
 func _violet_flora() -> void:
 	# Decorative cup-flower study, not a gathering node or a canonical resource assignment.
 	var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in 25:
-		var t=float(i)/24;var radius=.065+.51*pow(t,1.65)
+	var cr=9 if perf_lowpoly else 25
+	for i in cr:
+		var t=float(i)/(cr-1);var radius=.065+.51*pow(t,1.65)
 		for j in 33:
 			var u=float(j)/32;var a=TAU*u;var r=radius*(1+.035*sin(a*9)*t)
 			var y=t*1.15+sin(a*4)*.12*pow(t,5)
 			st.set_uv(Vector2(u,t));st.add_vertex(Vector3(cos(a)*r+.27*t*t,y,sin(a)*r))
-	for i in 24:
+	for i in cr-1:
 		for j in 32:
 			var a=i*33+j
 			for q in [a,a+1,a+33,a+1,a+34,a+33]:st.add_index(q)
@@ -782,6 +796,7 @@ func _background_forest() -> void:
 		var chosen="res://assets/adapted/thaelun_high_crown.glb" if placed.size()%7==0 and p.length()<100 else path
 		var node=_model(chosen,Vector3(p.x,height_at(p.x,p.y)-.1,p.y),Vector3(s,s*rng.randf_range(1.05,1.35),s),rng.randf()*TAU,"DistantNativeCanopy")
 		_adapt_plant(node,Color(.64,.85,.66))
+		_shadow_standin(node)
 		if p.length()>120:
 			for mi in node.find_children("*","MeshInstance3D",true,false):mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# Foreground layers frame the route without covering its walking clearance.
@@ -792,6 +807,25 @@ func _background_forest() -> void:
 	for entry in [Vector3(13,0,24),Vector3(28,0,38),Vector3(42,0,16),Vector3(54,0,57)]:
 		if _path_distance(Vector2(entry.x,entry.z))>5:
 			_native_rosette(Vector3(entry.x,height_at(entry.x,entry.z),entry.z),2.0,int(entry.x))
+
+## Speed fix 5 (2026-10-28): kitchen light uses dual-paraboloid shadows; porch lamps cast none (keeps their wall glow).
+## Speed fix 4 (2026-10-28): big canopy-type trees cast their shadow from a stand-in mesh with 1 in 4 leaf cards
+## (source/build_canopy_shadow_proxy.py; research docs/research/2026-10-28-foliage-lod-trees.md). The visible tree casts
+## no shadow; the stand-in is shadow-only and reuses the tree's adapted materials. Off with --no-shadow-standin.
+var shadow_standin_meshes={}
+func _shadow_standin(node: Node3D) -> void:
+	if node==null or "--no-shadow-standin" in OS.get_cmdline_user_args():return
+	for mi in node.find_children("*","MeshInstance3D",true,false):
+		if mi.mesh==null:continue
+		var key="high_crown" if "thaelun_high_crown" in mi.mesh.resource_path else ("canopy" if "thaelun_canopy" in mi.mesh.resource_path else "")
+		var path="res://assets/adapted/thaelun_%s_shadow.glb"%key
+		if key=="" or not ResourceLoader.exists(path):continue
+		if not shadow_standin_meshes.has(key):
+			var inst=load(path).instantiate();shadow_standin_meshes[key]=inst.find_children("*","MeshInstance3D",true,false)[0].mesh;inst.free()
+		var s=MeshInstance3D.new();s.name="ShadowStandIn";s.mesh=shadow_standin_meshes[key]
+		for i in mini(mi.mesh.get_surface_count(),s.mesh.get_surface_count()):s.set_surface_override_material(i,mi.get_active_material(i))
+		s.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY;mi.add_child(s)
+		mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func _adapt_plant(node: Node3D,tint: Color,wind=.06) -> void:
 	if node==null:return
@@ -816,6 +850,7 @@ func _tree(x: float,z: float,scale_value: float,index: int) -> void:
 	if index%4==1 and ResourceLoader.exists("res://assets/adapted/thaelun_high_crown.glb"):path="res://assets/adapted/thaelun_high_crown.glb"
 	var tree=_model(path,Vector3(x,y-.12,z),Vector3(scale_value,scale_value*1.3,scale_value),rng.randf()*TAU,"ThaelunCanopy_"+str(index))
 	_adapt_plant(tree,Color(.70,.91,.76))
+	_shadow_standin(tree)
 	# Added original buttress roots change the silhouette and seat the adapted trunk.
 	for j in 5:
 		var a=TAU*j/5+rng.randf_range(-.2,.2);var length=scale_value*rng.randf_range(1.4,2.1)
@@ -842,16 +877,17 @@ func _native_rosette(pos: Vector3,s: float,seed_index: int) -> void:
 	if footing>.15:resource_rosettes_lowered+=1
 	if leaf_mesh==null:
 		var st=SurfaceTool.new();st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		for i in 33:
-			var t=float(i)/32;var width=pow(maxf(sin(PI*t),.001),.72)*.42
-			for j in 17:
-				var u=float(j)/16;var x=(u*2-1)*width
+		var rr=13 if perf_lowpoly else 33;var rc=7 if perf_lowpoly else 17
+		for i in rr:
+			var t=float(i)/(rr-1);var width=pow(maxf(sin(PI*t),.001),.72)*.42
+			for j in rc:
+				var u=float(j)/(rc-1);var x=(u*2-1)*width
 				var y=.46*sin(t*PI)-.18*t*t+.08*pow(absf(u*2-1),1.4)*sin(t*PI)+.025*sin(t*TAU*1.5)*(u*2-1)
 				st.set_uv(Vector2(u,t));st.add_vertex(Vector3(x,y,t))
-		for i in 32:
-			for j in 16:
-				var a=i*17+j
-				for k in [a,a+1,a+17,a+1,a+18,a+17]:st.add_index(k)
+		for i in rr-1:
+			for j in rc-1:
+				var a=i*rc+j
+				for k in [a,a+1,a+rc,a+1,a+rc+1,a+rc]:st.add_index(k)
 		st.generate_normals();st.generate_tangents();leaf_mesh=st.commit()
 	var mat=ShaderMaterial.new();mat.shader=load("res://shaders/native_leaf.gdshader")
 	mat.set_shader_parameter("leaf_colour",Color(.045,.18,.15) if seed_index%4 else Color(.13,.07,.19))
@@ -956,6 +992,7 @@ func _camera_review_pose(index: int) -> void:
 
 func _process(delta: float) -> void:
 	elapsed+=delta;frame+=1
+	_perf_tick()
 	if audio_proof and (frame==150 or frame==215):
 		var key=InputEventKey.new();key.physical_keycode=KEY_M;key.keycode=KEY_M;key.pressed=true;Input.parse_input_event(key)
 		var release=InputEventKey.new();release.physical_keycode=KEY_M;release.keycode=KEY_M;release.pressed=false;Input.parse_input_event(release)
@@ -1061,3 +1098,67 @@ func _report(kind: String,passed: bool) -> void:
 	data["audio"]={"playing":ambience.playing if ambience else false,"sampled_channels":audio_samples,"output_peak":audio_peak,"output_rms":sqrt(audio_energy/maxi(1,audio_samples)),"loop_wrapped":audio_loop_wrapped,"started_near_loop_end_for_test":audio_proof,"mute_key_toggles":audio_mute_toggles,"volume_range_db":[audio_min_db,audio_max_db],"acceptance":"Signal, key path and loop evidence only; listening review required."}
 	var file=FileAccess.open("res://evidence/"+kind+".json",FileAccess.WRITE);file.store_string(JSON.stringify(data,"  "));file.close()
 	print(JSON.stringify(data))
+
+
+## PERF-PATCH-1 helpers. Groups are matched by node-name fragments (Godot may prefix duplicates).
+const PERF_GROUPS={"rosettes":["NativeCurvedBlade","NativeLeafStalk"],"fronds":["GreenMidstoryFrond","CyanRibbedCompoundFrond","ArchedMidstoryRachis","CompoundFrondLivingStem"],"carpet":["OverlappingUnderstory"],"ferns":["NativeUnderstory"],"background":["DistantNativeCanopy"]}
+
+func _parse_perf_flags() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg=="--lowpoly-plants":perf_lowpoly=true
+		elif arg=="--no-msaa":perf_no_msaa=true
+		elif arg=="--no-omni-shadows":perf_no_omni_shadows=true
+		elif arg.begins_with("--shadow-distance="):perf_shadow_distance=float(arg.split("=")[1])
+		elif arg.begins_with("--hide="):perf_hide=Array(arg.split("=")[1].split(","))
+		elif arg.begins_with("--perf-report="):perf_label=arg.split("=")[1]
+		elif arg.begins_with("--perf-at="):perf_at=Array(arg.split("=")[1].split(","))
+
+func _apply_perf_flags() -> void:
+	for group in perf_hide:
+		if not PERF_GROUPS.has(group):push_error("Unknown --hide group: "+str(group));continue
+		for child in world.get_children():
+			for fragment in PERF_GROUPS[group]:
+				if child is Node3D and String(child.name).contains(fragment):child.visible=false;break
+	if perf_no_msaa:get_viewport().msaa_3d=Viewport.MSAA_DISABLED
+	if perf_no_omni_shadows:
+		for light in world.find_children("*","OmniLight3D",true,false):light.shadow_enabled=false
+	if perf_shadow_distance>0:scene_sun.directional_shadow_max_distance=perf_shadow_distance
+	if perf_at.size()>=2:
+		var x=float(perf_at[0]);var z=float(perf_at[1])
+		player.position=Vector3(x,height_at(x,z)+.1,z);player.velocity=Vector3.ZERO
+		if perf_at.size()>=3:player.yaw=float(perf_at[2])
+
+func _perf_median(values: Array) -> float:
+	if values.is_empty():return -1.0
+	var sorted=values.duplicate();sorted.sort();return sorted[sorted.size()/2]
+
+func _placement_hash() -> String:
+	# Positions of every built node, to the millimetre. Must match between runs whose
+	# flags only hide or simplify meshes; a change means the forest layout moved.
+	var text=""
+	for node in world.find_children("*","Node3D",true,false):
+		var p=node.global_position;text+="%.3f,%.3f,%.3f;"%[p.x,p.y,p.z]
+	return text.md5_text()
+
+func _perf_tick() -> void:
+	if perf_label=="" or finishing:return
+	var vp=get_viewport().get_viewport_rid()
+	if frame==1:
+		RenderingServer.viewport_set_measure_render_time(vp,true)
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED);Engine.max_fps=0
+	if frame>120 and frame<=600:
+		perf_gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
+		perf_cpu.append(RenderingServer.viewport_get_measured_render_time_cpu(vp))
+	if frame==600:
+		var data={"label":perf_label,"flags":OS.get_cmdline_user_args(),"adapter":RenderingServer.get_video_adapter_name(),
+			"resolution":[get_viewport().size.x,get_viewport().size.y],"vsync":"disabled","frames_measured":perf_gpu.size(),
+			"gpu_ms_median":_perf_median(perf_gpu),"cpu_render_ms_median":_perf_median(perf_cpu),
+			"draw_calls":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+			"objects":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME),
+			"primitives":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),
+			"video_mem_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED),
+			"placement_hash":_placement_hash(),"camera_xyz":[get_viewport().get_camera_3d().global_position.x,get_viewport().get_camera_3d().global_position.y,get_viewport().get_camera_3d().global_position.z],
+			"boundary":"GPU timer, frames 121-600 after load, one camera; local observation, not acceptance."}
+		var file=FileAccess.open("res://evidence/perf-"+perf_label+".json",FileAccess.WRITE);file.store_string(JSON.stringify(data,"  "));file.close()
+		print("PERF_REPORT_DONE ",perf_label)
+		_finish()

@@ -85,7 +85,16 @@ func _run() -> void:
 		"environments":envs.size(),"geometry_instances":meshes.size(),"alpha_override_materials":alpha,"rows":rows,
 		"boundary":"Single view, single machine, features removed one at a time; savings are not additive. Measurement only."}
 	for r in rows:r["gpu_saved_ms"]=base.gpu_ms_median-r.gpu_ms_median
-	FileAccess.open("res://evidence/gpu-breakdown.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t"))
+	var out_path="res://evidence/gpu-breakdown.json"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--out="):out_path=a.substr(6)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out_path.get_base_dir()))
+	var fh=FileAccess.open(out_path,FileAccess.WRITE)
+	if fh==null:
+		print("GPU RESULT FAIL (cannot write ",out_path,")");scene._finish(1);return
+	fh.store_string(JSON.stringify(report,"\t"));fh.close()
+	print("GPU BASELINE gpu_ms=",base.gpu_ms_median," draw_calls=",base.draw_calls," primitives=",base.primitives," adapter=",report.adapter)
 	DirAccess.remove_absolute(resources.save_path)
 	print("GPU_BREAKDOWN_DONE")
+	print("GPU RESULT PASS (measurement only; the budget is judged by Claude, not by this job)")
 	scene._finish(0)
