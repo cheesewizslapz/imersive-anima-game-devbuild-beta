@@ -66,6 +66,7 @@ var quiet_left: float = -1.0
 var fade_left: float = 0.0
 var toast_left: float = 0.0
 var last_z: float = NAN
+var gate_hint_shown: bool = false
 var log_lines: Array[String] = []   ## what happened (tests read it)
 var graves: Node = null             ## S3 graves.gd (set by OpeningMQ02), or null
 
@@ -248,8 +249,14 @@ func _on_origin_closed() -> void:
 	get_tree().create_timer(1.5).timeout.connect(_reask_origin)
 
 
+## Codex review 2026-10-29 (#34 finding 1): if another window is open when the retry fires, try again later instead
+## of giving up for the session (the family is only built after the origin is chosen).
 func _reask_origin() -> void:
-	if origin() == "" and not bool(dialogue.call("busy")):
+	if origin() != "":
+		return
+	if bool(dialogue.call("busy")):
+		get_tree().create_timer(1.5).timeout.connect(_reask_origin)
+	else:
 		_ask_origin()
 
 
@@ -378,7 +385,13 @@ func _talk_family(role: String) -> void:
 			dialogue.call("bark", str(r.speaker), str(r.line))
 			return
 	if b == "OPEN01":
-		dialogue.call("talk", "OPEN01", _report.bind("talk", role))
+		# Codex #34 finding 2: the breakfast talk saves "done" just before the quest report; if the game stopped in
+		# between, a later talk only repeats. A finished talk now reports again (the report is idempotent per target).
+		if bool((dialogue.call("cursor", "OPEN01") as Dictionary).get("done", false)):
+			dialogue.call("talk", "OPEN01")
+			_report("talk", role)
+		else:
+			dialogue.call("talk", "OPEN01", _report.bind("talk", role))
 	elif b in ["OPEN02", "OPEN03", "OPEN04"]:
 		dialogue.call("talk", b)
 
@@ -637,6 +650,13 @@ func _physics_process(delta: float) -> void:
 			var r := _report("goto", "OPEN_HOME_GATE")
 			if bool(r.get("completed", false)):
 				note("You leave the garden. The path runs north-east to the trail.")
+	# Codex #34 finding 3: dialogue does not stop walking, so a player can already be past the gate when OPEN04 starts.
+	# The beat needs an outward crossing (canon), so say so instead of leaving them walking on with nothing happening.
+	if beat() == "OPEN04" and z >= GATE_Z + 1.5 and not gate_hint_shown:
+		gate_hint_shown = true
+		note("Step back inside the garden gate, then walk out through it to set off.")
+	elif z < GATE_Z:
+		gate_hint_shown = false
 	last_z = z
 	if quiet_left >= 0.0 and beat() == "OPEN08" and clash == null and not bool(dialogue.call("busy")):
 		quiet_left -= delta

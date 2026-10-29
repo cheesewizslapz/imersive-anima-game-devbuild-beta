@@ -84,3 +84,5 @@ Speed re-measured with the GPU free (Tyler gave the PC over lunch), laptop RTX 4
 Playthrough PASS (11 cases pass, 0 fail, 30 not run: it still only proves the logic, it teleports).
 
 Rating (part 2): movement port 7/10 (passes its checks; Tyler hasn't felt it yet; first person, auto-run and per-character speeds still missing).
+
+Codex review (issue #34, read-only, code-derived): 3 findings, each checked in the code and fixed. (1) Closing the origin window, then opening another, made the retry give up for the session: the retry now waits and tries again. (2) A crash between "breakfast talk done" and the quest report left talking unable to advance: a finished talk now reports again. (3) A player who walked past the gate during the keepsake choice got no sign that OPEN04 needs an outward crossing: a one-time note now says to step back in and walk out. Untested beyond diag_play PASS and core 12/12 (run 20261029-121059); no new regression case was written for the three edge cases yet.
