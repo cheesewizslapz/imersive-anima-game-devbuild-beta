@@ -11,16 +11,32 @@ extends CharacterBody3D
 ## controller (fixed camera follow, move_toward 20/s, 4.6/7.0 m/s) for the look and speed evidence runs.
 ## Not ported yet: first person (C), auto-run, per-character speeds (avatar_controller), combat moves (forced_velocity).
 
-const WALK := 4.2
-const RUN := 6.5
+## Speeds (Tyler 2026-10-29: WoW-style, "we used to have it so perfect"; tweak later). W runs like WoW's default; the
+## numbers are the early versions' (v4.3 Warrior Orange record): W 4.2, Shift 6.8, Shift held forward 1 s 9.0, jump 4.6.
+## Walk toggle (Numpad / or /): 1.6. Animation speed always follows the real speed (see STRIDE), so feet never slide.
+const RUN_W := 4.2
+const RUN := 6.8
+const SPRINT := 9.0
+const WALK := 1.6
 const TURN_SPEED := 2.6
-const JUMP := 4.2
+const JUMP := 4.6
+## Ground speed each in-place clip shows at playback 1.0, MEASURED on the v5 mannequin (tests/measure_stride.gd,
+## run 20261029-125641): Walk 1.04, Jog_Fwd 5.49, Sprint 8.04 m/s. Playback = speed / stride, clamped 0.55-1.6 (v4.3).
+const STRIDE := {"ual1/Walk": 1.04, "ual1/Jog_Fwd": 5.49, "ual1/Sprint": 8.04}
+## Camera (identical in Garage P0, the hub game and v4.3): over the right shoulder, parallel to the head, no look-at.
+const EYE := 1.7
+const ARM_OFFSET := Vector3(0.4, 0.1, 0.0)
+const ARM_MARGIN := 0.15
+const CAM_FOV := 75.0
+const PITCH_LIMIT := 1.396        ## 80 degrees
 const STEP_HEIGHT := 0.42
 const BACKPEDAL := 0.55
 const DRAG_START_PX := 4.0
 const MOUSE_SENS := 0.0025
-const ZOOM_MIN := 0.35
+const ZOOM_MIN := 0.6     ## pilot camera only
 const ZOOM_MAX := 1.6
+const ARM_MIN := 1.5      ## early versions went to 1.2 then first person; v5 fades the body inside ~1.45 m (Tyler: "see through")
+const ARM_MAX := 6.0
 
 ## Camera heading = facing + cam_off. Setting `yaw` from outside (spawns, tests, captures) turns the body too.
 var facing := 0.0
@@ -33,6 +49,13 @@ var yaw: float:
 		cam_off = 0.0
 var pitch := -.12
 var zoom := 1.0
+var arm_len := 2.8
+var walk_mode := false
+## The early camera and anim matching run in play and story tests; capture/perf runs (other user args) keep the pilot's.
+var story_cam: bool = (OS.get_cmdline_user_args().is_empty() or OS.get_cmdline_user_args().has("--opening")) and not OS.get_cmdline_user_args().has("--pilot-move")
+var anim_state := "idle"
+var _air_time := 0.0
+var _anim_left := 0.0
 var camera: Camera3D
 var visual: Node3D
 var rig: Skeleton3D
@@ -97,6 +120,7 @@ func _ready() -> void:
 		clip_air=_first_clip(["ual1/Jump_Loop","ual1/Jump","ual1/Fall_Loop"])
 	gathering_visual=load("res://scripts/gathering_visual.gd").new();visual.add_child(gathering_visual);gathering_visual.setup(self)
 	camera=Camera3D.new();camera.fov=68;camera.near=.12;camera.far=210;add_child(camera);camera.current=true
+	if story_cam:camera.fov=CAM_FOV;camera.near=.05
 	# Click controls (Tyler 2026-10-29, canon ch39 WoW-style): the cursor stays free.
 	if not automatic:Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 
@@ -126,6 +150,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.keycode==KEY_ESCAPE:release_mouse_buttons()
 		if event.keycode==KEY_F6:_save_checkpoint()
 		if event.keycode==KEY_F9:_load_checkpoint()
+		if (event.keycode==KEY_KP_DIVIDE or event.keycode==KEY_SLASH) and not event.echo:walk_mode=not walk_mode
 	if automatic:return
 	if event is InputEventMouseButton:
 		var mb:=event as InputEventMouseButton
@@ -137,9 +162,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			MOUSE_BUTTON_RIGHT:
 				if mb.pressed:_rmb=true;facing+=cam_off;cam_off=0.0   # right mouse takes the camera's heading
 			MOUSE_BUTTON_WHEEL_UP:
-				if mb.pressed:zoom=clampf(zoom-.08,ZOOM_MIN,ZOOM_MAX)
+				if mb.pressed:zoom=clampf(zoom-.08,ZOOM_MIN,ZOOM_MAX);arm_len=clampf(arm_len-.3,ARM_MIN,ARM_MAX)
 			MOUSE_BUTTON_WHEEL_DOWN:
-				if mb.pressed:zoom=clampf(zoom+.08,ZOOM_MIN,ZOOM_MAX)
+				if mb.pressed:zoom=clampf(zoom+.08,ZOOM_MIN,ZOOM_MAX);arm_len=clampf(arm_len+.3,ARM_MIN,ARM_MAX)
 	elif event is InputEventMouseMotion and (_lmb or _rmb):
 		var m:=event as InputEventMouseMotion
 		if not _dragging:
@@ -147,7 +172,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_dragging=true;Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 		if _rmb:facing-=m.relative.x*MOUSE_SENS
 		else:cam_off-=m.relative.x*MOUSE_SENS
-		pitch=clampf(pitch-m.relative.y*MOUSE_SENS,-.8,.45)
+		pitch=clampf(pitch-m.relative.y*MOUSE_SENS,-PITCH_LIMIT,PITCH_LIMIT) if story_cam else clampf(pitch-m.relative.y*MOUSE_SENS,-.8,.45)
 
 ## Let go of held mouse buttons (Esc, a menu, focus lost).
 func release_mouse_buttons() -> void:
@@ -162,7 +187,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():feet_on_ground_frames+=1
 	var direction=Vector3.ZERO
 	var assist_speed=0.0
-	var speed=WALK
+	var speed=RUN_W
 	var player_driven=false
 	if assist_target!=null and automatic and auto_index<auto_targets.size():assist_cancel()
 	if assist_target!=null and not automatic:
@@ -203,7 +228,7 @@ func _physics_process(delta: float) -> void:
 		var run_key=Input.is_physical_key_pressed(KEY_SHIFT)
 		_run_held=_run_held+delta if run_key and fwd>.5 else 0.0
 		sprinting=_run_held>1.0
-		speed=RUN if run_key else WALK
+		speed=(SPRINT if sprinting else RUN) if run_key else (WALK if walk_mode else RUN_W)
 		if fwd<0.0:speed*=BACKPEDAL
 	if not player_driven:
 		speed=7.0 if pilot_move and Input.is_physical_key_pressed(KEY_SHIFT) and not automatic else 4.6
@@ -220,7 +245,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.y-=gravity*delta
 		if _jump_queued:
-			if is_on_floor():velocity.y=JUMP
+			if is_on_floor():velocity.y=JUMP;anim_state="jump_start";_anim_left=.35;_play_once("ual1/Jump_Start",.35,1.6,.08)
 			elif _air_jumps_left>0:_air_jumps_left-=1;velocity.y=JUMP*1.08
 		var accel=12.0 if is_on_floor() else 3.0
 		velocity.x=lerpf(velocity.x,direction.x*speed,clampf(accel*delta,0,1))
@@ -232,9 +257,12 @@ func _physics_process(delta: float) -> void:
 	var flat_speed=Vector2(velocity.x,velocity.z).length()
 	moving=direction.length()>.1;phase+=delta*(8.0 if moving else 1.4)
 	if player_driven and not pilot_move:
-		visual.rotation.y=lerp_angle(visual.rotation.y,facing+PI,minf(delta*12,1))   # the body faces its heading; A/D strafe keeps it
+		visual.rotation.y=facing+PI   # the body turns with its heading, no lag (v4.3: the avatar is a child of the body)
 	elif moving:visual.rotation.y=lerp_angle(visual.rotation.y,atan2(direction.x,direction.z),minf(delta*12,1))
-	if animator and not gathering_visual.working:
+	if animator and gathering_visual.working:animator.speed_scale=1.0   # work clips set their own speed
+	if animator and not gathering_visual.working and player_driven and story_cam:
+		_animate(delta,flat_speed)
+	elif animator and not gathering_visual.working:
 		var clip="ual1/Idle"
 		if not is_on_floor() and clip_air!="" and player_driven:clip=clip_air
 		elif moving or flat_speed>.6:clip=clip_run if (clip_run!="" and flat_speed>5.0) else clip_walk
@@ -248,6 +276,9 @@ func _physics_process(delta: float) -> void:
 			elif "lowerleg" in bone or "shin" in bone:angle=maxf(0,-sin(phase)*left)*.46 if moving else 0
 			elif "upperarm" in bone:angle=-sin(phase)*.24*left if moving else .03*sin(phase)
 			rig.set_bone_pose_rotation(i,bone_rest[i]*Quaternion(Vector3.RIGHT,angle))
+	if story_cam:
+		_shoulder_camera()
+		return
 	var back=(Vector3(0,1.9,4.4)*(1.0 if pilot_move else zoom)).rotated(Vector3.RIGHT,pitch).rotated(Vector3.UP,yaw)
 	var focus=global_position+Vector3(0,1.35,0)
 	var desired=global_position+back
@@ -259,6 +290,63 @@ func _physics_process(delta: float) -> void:
 	for mesh in visual_meshes:mesh.transparency=reference_body_transparency
 	camera.global_position=desired;camera.look_at(focus)
 	minimum_camera_focus_distance=minf(minimum_camera_focus_distance,desired.distance_to(focus))
+
+## The early camera: a head at eye height turned by yaw and pitch; an arm at ARM_OFFSET (right shoulder) reaching
+## arm_len straight back; the camera looks the way the head looks (no look-at). Something solid behind pulls it in
+## (SpringArm3D behaviour, margin 0.15). The body fades only when the camera gets within 1.45 m of the head.
+func _shoulder_camera() -> void:
+	var b:=Basis(Vector3.UP,yaw)*Basis(Vector3.RIGHT,pitch)
+	var head:=global_position+Vector3(0,EYE,0)
+	var pivot:=head+b*ARM_OFFSET
+	var want:=pivot+b*Vector3(0,0,arm_len)
+	var q:=PhysicsRayQueryParameters3D.create(pivot,want);q.exclude=[get_rid()];q.collision_mask=1
+	var hit:=get_world_3d().direct_space_state.intersect_ray(q)
+	var at:=want
+	if not hit.is_empty():
+		at=hit.position+(pivot-hit.position).normalized()*ARM_MARGIN;camera_obstruction_resolutions+=1
+	camera.global_transform=Transform3D(b,at)
+	reference_body_transparency=1.0-smoothstep(.72,1.45,at.distance_to(head))
+	for mesh in visual_meshes:mesh.transparency=reference_body_transparency
+	minimum_camera_focus_distance=minf(minimum_camera_focus_distance,at.distance_to(head))
+
+## Animation that follows the real speed (v4.3 avatar.gd set_motion, with the measured strides): idle, walk, jog or
+## sprint by speed, playback = speed / stride (0.55-1.6), blend 0.22; jump = takeoff (0.35 s at 1.6x), air loop, fall
+## after 0.25 s, landing (from 0.15 s at 1.4x, held 0.28 s unless already moving fast).
+func _animate(delta: float, flat_speed: float) -> void:
+	if not is_on_floor():
+		_air_time+=delta
+		if anim_state=="jump_start":
+			_anim_left-=delta
+			if _anim_left<=0.0:anim_state="jump";_play_loop("ual1/Jump",.2,1.0)
+		elif anim_state!="jump" and anim_state!="fall" and _air_time>.25:
+			anim_state="fall";_play_loop("ual1/Jump",.25,.8)
+		return
+	if anim_state in ["jump_start","jump","fall"]:
+		_air_time=0.0;anim_state="land";_anim_left=.28
+		_play_once("ual1/Jump_Land",.15,1.4,.06)
+		return
+	_air_time=0.0
+	if anim_state=="land":
+		_anim_left-=delta
+		if _anim_left>0.0 and flat_speed<2.0:return
+	var clip:="ual1/Idle"
+	var rate:=1.0
+	if flat_speed>.5:
+		clip="ual1/Walk" if flat_speed<2.5 else ("ual1/Jog_Fwd" if flat_speed<7.6 else "ual1/Sprint")
+		rate=clampf(flat_speed/float(STRIDE.get(clip,2.0)),.55,1.6)
+	anim_state="move" if clip!="ual1/Idle" else "idle"
+	_play_loop(clip,.22,rate)
+
+func _play_loop(clip: String, blend: float, rate: float) -> void:
+	if not animator.has_animation(clip):return
+	if animator.current_animation!=clip:
+		animator.get_animation(clip).loop_mode=Animation.LOOP_LINEAR;animator.play(clip,blend)
+	animator.speed_scale=rate
+
+func _play_once(clip: String, from: float, rate: float, blend: float) -> void:
+	if not animator or not animator.has_animation(clip):return
+	animator.get_animation(clip).loop_mode=Animation.LOOP_NONE
+	animator.play(clip,blend);animator.seek(from,true);animator.speed_scale=rate
 
 ## v4.3: climb a ledge up to STEP_HEIGHT: lift, move on, settle back down onto walkable ground.
 func _try_step_up(dir: Vector3, delta: float, speed: float) -> void:

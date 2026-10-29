@@ -101,3 +101,4 @@ Skill-data note: the report says the skill-to-motion map should be generated fro
 66. **Click a far NPC: walk there or "too far"?** Canon forbids auto-walk for attacks (ch39:152) but is silent on friendly use. PROVISIONAL default: "Too far away" message, no auto-walk.
 67. **Overnight first-playable review findings still open** (journal/2026-10-29-opening-click-controls.md): lost "claim later" reward, no dawn heal before the scavenger fight, reload gaps at OPEN08/OPEN15, no new-game/reset, playthrough PASS with 30/42 cases not run.
 68. **Day spot 2 is over the GPU budget after mannequin v5** (12.36 ms vs 12; was under before; drift is about ±2 ms). Recommendation: re-run perf_sweep_day twice before any fix; if it holds, check the mannequin's shadow cost first.
+69. **mq02_flow "3 s canopy" check is wall-clock and flaky** (window 2.95-3.2 s missed at 2.95 under load). Recommendation: drive it from the game clock or widen to 2.9.

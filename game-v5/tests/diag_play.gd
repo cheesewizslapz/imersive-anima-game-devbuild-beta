@@ -181,6 +181,21 @@ func _run() -> void:
 	if top - y0 < 0.5:
 		fails.append("Space did not jump (rise %.2f m)" % (top - y0))
 	await _wait(1.0)
+	# Feet must not slide: while running, the clip and its playback speed follow the real speed.
+	var e := InputEventKey.new(); e.physical_keycode = KEY_W; e.keycode = KEY_W; e.pressed = true
+	Input.parse_input_event(e)
+	await _wait(1.2)
+	var an: AnimationPlayer = p.get("animator")
+	var v := Vector2(p.velocity.x, p.velocity.z).length()
+	var clip := str(an.current_animation)
+	var shown: float = an.speed_scale * float((p.get("STRIDE") as Dictionary).get(clip, 0.0))
+	print("PLAY run speed=%.2f clip=%s rate=%.2f clip_ground_speed=%.2f slide=%.2fx" % [v, clip, an.speed_scale, shown, v / maxf(shown, 0.01)])
+	await _shot("running")
+	var r2 := e.duplicate() as InputEventKey; r2.pressed = false
+	Input.parse_input_event(r2)
+	if shown <= 0.0 or absf(v / shown - 1.0) > 0.15:
+		fails.append("feet slide while running (%.2fx)" % (v / maxf(shown, 0.01)))
+	await _wait(0.8)
 	var off0: float = p.get("cam_off")
 	var c := Vector2(800, 300)
 	var down := InputEventMouseButton.new()
