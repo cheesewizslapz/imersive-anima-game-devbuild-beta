@@ -16,8 +16,8 @@ extends Node
 const GROUP := &"campaign_interactable"
 const RANGE_M := 3.0
 const PICK_LAYER := 1 << 19          ## physics layer 20: click picking only
-const CLICK_SLOP_PX := 6.0           ## more movement than this between press and release is a drag, not a click
-const CONTROLS_TEXT := "Click people and things to use them  ·  Hold right mouse: look  ·  WASD: move  ·  Shift: run  ·  E / Space: next line  ·  Esc: close  ·  F1: hide this"
+const CLICK_SLOP_PX := 4.0           ## more mouse travel than this while a button is held is a camera drag (player.gd starts dragging at 4)
+const CONTROLS_TEXT := "Click: use  ·  Drag mouse: look (right drag turns you)  ·  W/S: move  ·  A/D: turn  ·  Shift: run  ·  Space: jump / next line  ·  Wheel: zoom  ·  F1: hide"
 
 var host: Node = null            ## the pilot (player, starter_resources)
 var dialogue: Node = null        ## DialogueRunner (busy() while a conversation or prompt is open)
@@ -30,7 +30,7 @@ var hover_ring: MeshInstance3D = null
 var flash_text: String = ""          ## "Too far away" and similar, shown in the hint line for a moment
 var flash_left: float = 0.0
 var press_pos: Dictionary = {}       ## mouse button -> press position
-var rmb_drag: float = 0.0            ## mouse travel while the right button is held (camera look)
+var rmb_drag: float = 0.0            ## mouse travel while any button is held (camera drag)
 var enabled: bool = true
 var hints_on: bool = true
 
@@ -216,7 +216,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		hints_on = not hints_on
 		get_viewport().set_input_as_handled()
 		return
-	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+	if event is InputEventMouseMotion and not press_pos.is_empty():
 		rmb_drag += (event as InputEventMouseMotion).relative.length()
 	if busy():
 		return
@@ -225,18 +225,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		if mb.button_index != MOUSE_BUTTON_LEFT and mb.button_index != MOUSE_BUTTON_RIGHT:
 			return
 		if mb.pressed:
-			press_pos[mb.button_index] = mb.position
-			if mb.button_index == MOUSE_BUTTON_RIGHT:
+			if press_pos.is_empty():
 				rmb_drag = 0.0
+			press_pos[mb.button_index] = mb.position
 			return
 		if not press_pos.has(mb.button_index):
 			return
 		var start: Vector2 = press_pos[mb.button_index]
 		press_pos.erase(mb.button_index)
-		# Right mouse captures the cursor for look, so its release position is not the press position: use the
-		# mouse travel while it was held instead. A camera turn never counts as a click on release (ch39:21).
-		var moved := rmb_drag if mb.button_index == MOUSE_BUTTON_RIGHT else start.distance_to(mb.position)
-		if moved <= CLICK_SLOP_PX and click_at(start):
+		# Either button drags the camera (player.gd, v4.3 style) and captures the cursor, so the release position is
+		# not the press position: use the mouse travel while a button was held. A drag never counts as a click (ch39:21).
+		if rmb_drag <= CLICK_SLOP_PX and click_at(start):
 			get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("use") and not event.is_echo():

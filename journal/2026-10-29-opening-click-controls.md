@@ -60,3 +60,27 @@ Issue #34 asks `@codex` for a read-only playability review of `game-v5/`. Codex 
 
 ## Honest rating
 Opening: from unplayable to playable by clicks through OPEN05 in tests: 7/10. Not yet played by a person; the gathering card (DECISION-LOG 32) is not built (trees still use hold E); the hover ring is a plain torus stand-in.
+
+## Part 2 (Tyler's first click play, then lunch: "make some fixes and have another test ready")
+Tyler's notes from playing: reached the river camp and the inn; stuck at the inn ("I can't jump"); likes the slower feel, the bigger, emptier world and building it up bit by bit; the v5 body weight and small animations feel right; the walking, running and camera are worse than "the first days of the game" (v3/v4).
+
+Which controller he meant (checked, not guessed): the old journal (`docs/handoffs/2026-10-11-codex-for-claude/Project_Journal.md` lines 120-131) puts playable characters, combat and the Sparring Grounds in v3 (2026-10-11). The v3 folders are no longer on the PC; each version was copied forward, and v4.3's `scripts/player.gd` still carries v3's notes ("avatar (Oct 11)", "combat test bed"). Its movement code is unchanged from the 2026-10-16 checkpoint (`_checkpoints_v43/before-tree-gameplay-20261016`). Not yet confirmed by Tyler playing v4.3.
+
+Built (v5; backups in `C:\LocalStudio\Backups\v5-before-click-controls-2026-10-29\`):
+- `scripts/player.gd`: v4.3's movement and camera ported onto the v5 body. Left-drag orbits the camera, right-drag turns you, A/D turn (sidestep with right mouse held), both buttons run forward, W/S with a slower backpedal, Shift run 6.5 (walk 4.2), held 1 s = sprint flag, Space jump 4.2 and one air jump, wheel zoom, smooth speed-up/slow-down (12/s ground, 3/s air), step-up 0.42 m, gravity 9.8 (v4.3) in place of the pilot's 18. The body, weight and UAL clips stay (Tyler). `-- --pilot-move` keeps the old controller for the evidence runs. A Space that continues a line never jumps (read before the dialogue sees it). Not ported: first person, auto-run, per-character speeds, combat moves.
+- Bug found by the test: a click that interaction.gd used never reached the player's button tracking, so the button stayed "held" and the next mouse move dragged the camera and grabbed the mouse. Releases are now read in `_input`.
+- `scripts/quest/interaction.gd`: a click is any press-release with under 4 px of mouse travel, for both buttons (matches the camera's 4 px drag start). Controls strip updated.
+- `scripts/world/opening_ford.gd`: the inn stair ramp stopped 0.27 m under the upstairs floor; it now meets it and is flush at the bottom.
+- `scripts/world/opening_mq01.gd` / `opening_mq02.gd`: an unclaimed equipment choice is no longer lost. On load a reminder only (a pop-up could land mid-fight; the death test caught exactly that), and the choice opens from the travel pack or after sleeping at the inn. Edge arrow with distance when the objective is off screen; arrows show distance.
+- `New-Game.cmd`: starts from a fresh save; old saves are MOVED to `_old_saves\` (never deleted).
+- Starting peoples: Human, Elf, Dwarf, Fish-folk only in the picker (DECISION-LOG).
+
+Tests (run_suite.py): diag_play PASS (opening by clicks and keys, jump rise 0.94 m, left drag orbits and frees the cursor, inn stair climbed 3.0 m); core 12/12 (run 20261029-112337, after one honest FAIL in death_respawn that found the mid-fight pop-up).
+
+Speed re-measured with the GPU free (Tyler gave the PC over lunch), laptop RTX 4060, 1600x900, run 20261029-112644, now with mannequin v5:
+- day: 9.54-11.26 ms at 11 of 12 spots, but spot 2 = 12.36 ms (over the 12 ms budget; before mannequin v5 the same spot was under). Within the ±2 ms run-to-run drift, so one more run is needed before blaming the mannequin.
+- night: 9.49-10.90 ms, all under budget.
+- These sweeps run the pilot without the story layer (user args switch the opening off), so the stand-in people, arrows and HUD are not in the number. Walking camera and desktop still not measured.
+Playthrough PASS (11 cases pass, 0 fail, 30 not run: it still only proves the logic, it teleports).
+
+Rating (part 2): movement port 7/10 (passes its checks; Tyler hasn't felt it yet; first person, auto-run and per-character speeds still missing).

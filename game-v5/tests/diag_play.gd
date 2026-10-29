@@ -169,6 +169,49 @@ func _run() -> void:
 	_state("after gate walk z=%.1f" % p.global_position.z)
 	await _shot("after_gate")
 	_expect("OPEN05", "gate")
+	# Movement port (v4.3 controller): Space jumps (and once more in the air); a left drag turns the camera only.
+	await _wait(0.5)
+	var y0 := p.global_position.y
+	await _key(KEY_SPACE)
+	var top := y0
+	for i: int in 30:
+		await physics_frame
+		top = maxf(top, p.global_position.y)
+	print("PLAY jump rise=%.2f m" % (top - y0))
+	if top - y0 < 0.5:
+		fails.append("Space did not jump (rise %.2f m)" % (top - y0))
+	await _wait(1.0)
+	var off0: float = p.get("cam_off")
+	var c := Vector2(800, 300)
+	var down := InputEventMouseButton.new()
+	down.button_index = MOUSE_BUTTON_LEFT; down.position = c; down.pressed = true
+	Input.parse_input_event(down); await process_frame
+	for i: int in 10:
+		var mm := InputEventMouseMotion.new(); mm.position = c + Vector2(10 * (i + 1), 0); mm.relative = Vector2(10, 0)
+		mm.button_mask = MOUSE_BUTTON_MASK_LEFT
+		Input.parse_input_event(mm); await process_frame
+	var up := down.duplicate() as InputEventMouseButton; up.pressed = false; up.position = c + Vector2(100, 0)
+	Input.parse_input_event(up); await process_frame
+	await _wait(0.2)
+	print("PLAY left drag cam_off %.2f -> %.2f mouse_mode=%d" % [off0, float(p.get("cam_off")), Input.mouse_mode])
+	if absf(float(p.get("cam_off")) - off0) < 0.1:
+		fails.append("left drag did not orbit the camera")
+	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		fails.append("cursor not freed after the drag")
+	# Tyler's play: stuck at the inn (no jump, ramp lip). Walk up the stair from its foot holding W.
+	var inn: Vector3 = opening.get("sites").call("pos", "SITE_OPEN_INN")
+	var floor_y: float = float(opening.get("sites").get("inn_floor_y"))
+	p.global_position = Vector3(inn.x + 6.3, floor_y + 0.15, inn.z - 4.6)
+	p.velocity = Vector3.ZERO
+	p.set("yaw", PI * 0.5)   # facing -x, up the ramp
+	await _wait(0.6)
+	await _key(KEY_W, 3.2)
+	await _wait(0.4)
+	var rise := p.global_position.y - floor_y
+	print("PLAY inn stair: rise=%.2f m at local x=%.1f" % [rise, p.global_position.x - inn.x])
+	await _shot("inn_stair")
+	if rise < 2.8:
+		fails.append("inn stair not climbable (rise %.2f m)" % rise)
 	print("PLAY fails: ", fails)
 	print("PLAY RESULT PASS" if fails.is_empty() else "PLAY RESULT FAIL")
 	quit(0 if fails.is_empty() else 1)

@@ -100,6 +100,8 @@ func setup(pilot: Node) -> void:
 	interaction = InteractionScript.new()
 	add_child(interaction)
 	interaction.call("setup", pilot, dialogue, layer)
+	if pilot.get("player") != null:   # a Space that continues a line never jumps (player.gd)
+		pilot.player.set("ui_busy", func() -> bool: return bool(dialogue.call("busy")))
 	sites = OpeningSites.new().build(pilot, pilot.world)
 	_hud()
 	max_hp = int(campaign.class_progress.max_health())
@@ -114,6 +116,7 @@ func setup(pilot: Node) -> void:
 	else:
 		_build_family()
 	_on_beat(beat())
+	get_tree().create_timer(3.0).timeout.connect(_offer_pending_on_load)
 	if beat() == "OPEN08":
 		_start_clash()   # a resumed clash replays only its own attempt
 
@@ -393,7 +396,12 @@ func _use_pack() -> void:
 					names.append("%s x%d" % [str(it.id), int(it.count)])
 				dialogue.call("bark", "JOURNAL", "Packed: %s.  Ability ready: %s." % [", ".join(names), ", ".join(cp.signatures(1))])
 		_:
-			dialogue.call("bark", "JOURNAL", "The pack is already packed and on your back.")
+			# Review 2026-10-29: a closed reward choice said "claim it later" but nothing offered it again. The pack does.
+			var st := _pending_reward_stage()
+			if st != "":
+				_offer_reward(st)
+			else:
+				dialogue.call("bark", "JOURNAL", "The pack is already packed and on your back.")
 
 
 ## The class starter kit (opening_build_loadouts.json): gear at its rarity plus the common items, one receipt.
@@ -478,6 +486,28 @@ func _on_road(o: String) -> void:
 		_offer_reward("MQ01_06")
 
 
+## On load: a reminder only (a pop-up here could land mid-fight). The choice opens from the travel pack or after
+## sleeping in the inn bed (review 2026-10-29: "claim later" had no way back).
+func _offer_pending_on_load() -> void:
+	if _pending_reward_stage() != "":
+		note("You have an unclaimed equipment reward: click your travel pack, or sleep at the inn, to choose it.")
+
+
+## Offers the first unclaimed equipment choice, if any (the inn bed calls this after sleeping).
+func offer_pending_reward() -> void:
+	var st := _pending_reward_stage()
+	if st != "":
+		_offer_reward(st)
+
+
+## The first stage whose equipment choice is still unclaimed, or "".
+func _pending_reward_stage() -> String:
+	for st: String in ["MQ01_06", "MQ02_06"]:
+		if not (campaign.pending_choice(str(campaign.receipt_key(st))) as Dictionary).is_empty():
+			return st
+	return ""
+
+
 ## The C equipment choice of a stage: claim now, or close and keep it pending (claim later is allowed).
 func _offer_reward(stage: String) -> void:
 	var key := str(campaign.receipt_key(stage))
@@ -486,7 +516,7 @@ func _offer_reward(stage: String) -> void:
 	var opts: Array = []
 	for id: Variant in campaign.choice_pool(stage):
 		opts.append({"id": str(id), "text": "%s (C, tier 1)" % str(id)})
-	dialogue.call("prompt", "Choose one piece of equipment.", opts, _on_reward.bind(stage, key), note.bind("Reward kept. You can claim it later."))
+	dialogue.call("prompt", "Choose one piece of equipment.", opts, _on_reward.bind(stage, key), note.bind("Reward kept. Click your travel pack or sleep at the inn to choose it later."))
 
 
 func _on_reward(o: String, stage: String, key: String) -> void:
@@ -663,6 +693,58 @@ func _update_markers() -> void:
 			# Far targets (the wagon is ~180 m off) grow with distance so the arrow stays readable.
 			var d := markers[i].global_position.distance_to(player().global_position) if player() != null else 0.0
 			markers[i].scale = Vector3.ONE * maxf(1.0, d / 12.0)
+			markers[i].text = "▼" if d < 15.0 else "▼\n%d m" % int(d)
+	_edge_pointer(want)
+
+
+## Tyler's play 2026-10-29 ("where's camp supplies?"): the arrow was behind the camera. When no objective target is
+## on screen, an arrow sits at the screen edge pointing toward the nearest one, with its distance.
+var edge_label: Label = null
+
+
+func _edge_pointer(want: Array[Vector3]) -> void:
+	if edge_label == null:
+		edge_label = Label.new()
+		edge_label.name = "ObjectiveEdgeArrow"
+		edge_label.add_theme_font_size_override("font_size", 22)
+		edge_label.add_theme_constant_override("outline_size", 6)
+		edge_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+		edge_label.add_theme_color_override("font_color", Color(1.0, 0.8, 0.25))
+		edge_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		edge_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		layer.add_child(edge_label)
+	var p := player()
+	var cam: Camera3D = p.get("camera") as Camera3D if p != null else null
+	edge_label.visible = false
+	if cam == null or want.is_empty() or bool(dialogue.call("busy")):
+		return
+	var rect := get_viewport().get_visible_rect()
+	var best := Vector3.ZERO
+	var best_d := INF
+	for w: Vector3 in want:
+		var on := not cam.is_position_behind(w) and rect.grow(-40).has_point(cam.unproject_position(w))
+		if on:
+			return   # a target is already on screen: its own arrow is enough
+		var d := w.distance_to(p.global_position)
+		if d < best_d:
+			best_d = d
+			best = w
+	# Direction to the target in screen terms: from the camera's view, flattened (x right, y down).
+	var local := cam.global_transform.basis.inverse() * (best - cam.global_position)
+	var dir := Vector2(local.x, -local.y if local.z < 0.0 else local.y)
+	if local.z >= 0.0:
+		dir.y = absf(dir.y) + absf(local.z)   # behind: point down/back
+	if dir.length() < 0.001:
+		dir = Vector2(0, 1)
+	dir = dir.normalized()
+	var centre := rect.size * 0.5
+	var reach := minf(rect.size.x * 0.5 - 90.0, rect.size.y * 0.5 - 70.0)
+	var arrows := ["→", "↘", "↓", "↙", "←", "↖", "↑", "↗"]
+	var idx := int(round(fposmod(dir.angle(), TAU) / (TAU / 8.0))) % 8
+	edge_label.text = "%s\n%d m" % [arrows[idx], int(best_d)]
+	edge_label.size = Vector2(120, 60)
+	edge_label.position = centre + dir * reach - edge_label.size * 0.5
+	edge_label.visible = true
 
 
 func _process(delta: float) -> void:
