@@ -1,0 +1,28 @@
+[gd_resource type="BoneMap" format=3]
+
+[sub_resource type="SkeletonProfileHumanoid" id="SkeletonProfileHumanoid_cmu"]
+
+[resource]
+profile = SubResource("SkeletonProfileHumanoid_cmu")
+bone_map/Hips = &"root"
+bone_map/Spine = &"lowerback"
+bone_map/Chest = &"upperback"
+bone_map/UpperChest = &"thorax"
+bone_map/Neck = &"lowerneck"
+bone_map/Head = &"head"
+bone_map/LeftShoulder = &"lclavicle"
+bone_map/LeftUpperArm = &"lhumerus"
+bone_map/LeftLowerArm = &"lradius"
+bone_map/LeftHand = &"lwrist"
+bone_map/RightShoulder = &"rclavicle"
+bone_map/RightUpperArm = &"rhumerus"
+bone_map/RightLowerArm = &"rradius"
+bone_map/RightHand = &"rwrist"
+bone_map/LeftUpperLeg = &"lfemur"
+bone_map/LeftLowerLeg = &"ltibia"
+bone_map/LeftFoot = &"lfoot"
+bone_map/LeftToes = &"ltoes"
+bone_map/RightUpperLeg = &"rfemur"
+bone_map/RightLowerLeg = &"rtibia"
+bone_map/RightFoot = &"rfoot"
+bone_map/RightToes = &"rtoes"

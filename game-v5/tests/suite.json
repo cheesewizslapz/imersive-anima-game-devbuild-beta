@@ -759,6 +759,23 @@
    "tier": "all",
    "timeout": 120,
    "status": "active"
+  },
+  {
+   "name": "capture_mocap_jump",
+   "prefix": "MOCAP",
+   "pass": "MOCAP RESULT PASS",
+   "args": [
+    "--resolution",
+    "400x700",
+    "--script",
+    "res://tests/capture_mocap_jump.gd",
+    "--",
+    "13_39",
+    "0.9,1.25,1.4,1.6,1.8,1.95,2.1"
+   ],
+   "tier": "all",
+   "timeout": 180,
+   "status": "active"
   }
  ]
 }
