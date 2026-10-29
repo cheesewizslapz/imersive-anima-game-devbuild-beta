@@ -108,6 +108,11 @@ Savings per change (node 0 / node 9):
 - **Open:** the base is still bimodal (about 12 vs 15.6 ms) at the SAME GPU clock, so it is not the power state. Something in the scene switches. Nothing timed was found in `pilot.gd` `_process`. Not yet explained.
 - **Better route later:** keep the leaf cards at full detail and simplify only the trunks (per-mesh LOD in Blender once the tree art is approved). LOD 4 shows about 8 ms is there.
 
+**Bimodal base explained (`perf_timeline`):**
+- 90 s idle at node 0 from the fixed camera: a steady 15.3-15.6 ms, with triangles, draws and objects identical throughout.
+- Brief dips to about 12.0 ms for one 30-frame window every 6-17 s, with the scene unchanged. That is a GPU or OS effect, not our content.
+- So the true node-0 figure is **15.4 ms**. The "sometimes 12" readings above are those dips, not a real state.
+
 **Where it stands:**
 - Gathering spots: about 15 ms (sometimes about 12).
 - Porch: about 19 ms.
