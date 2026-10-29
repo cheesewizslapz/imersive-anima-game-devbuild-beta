@@ -54,7 +54,7 @@ Issue #34 asks `@codex` for a read-only playability review of `game-v5/`. Codex 
 
 ## Needs Tyler
 - Play the opening: launch v5, click your family, Space through breakfast, click the pack, click the shelf, walk out of the gate. Hold right mouse to look.
-- Origins: lock Dragonite, Orc and Asgardian until their areas are reached? (asked; see DECISION-LOG when answered)
+- Origins: DECIDED (DECISION-LOG 2026-10-29): four at start, the other three unlock account-wide on reaching their area.
 - Give Codex repo access (GitHub > Settings > Applications > Installed GitHub Apps).
 - OK to run the GPU perf sweep when the GPU is free.
 

@@ -36,6 +36,8 @@ const LOADOUTS := "res://data/campaign/opening_build_loadouts.json"
 const CLASH := "res://data/campaign/opening_clash_timeline.json"
 const FAMILY_ROLES: Array[String] = ["ROLE_PARENT_A", "ROLE_PARENT_B", "ROLE_BROTHER", "ROLE_SISTER"]
 const FAMILY_SPOTS := {"ROLE_PARENT_A": Vector2(-1.1, -3.0), "ROLE_PARENT_B": Vector2(1.1, -3.0), "ROLE_BROTHER": Vector2(-1.3, -1.0), "ROLE_SISTER": Vector2(1.3, -1.0)}
+## Tyler 2026-10-29: four peoples open at the start; the account-wide unlock of the other three is not built yet.
+const STARTING_ORIGINS: Array[String] = ["ORIGIN_HUMAN", "ORIGIN_ELF", "ORIGIN_DWARF", "ORIGIN_FISH_FOLK"]
 const GATE_Z := 8.0
 const GATE_HALF_WIDTH := 6.0
 const QUIET_S := 4.0
@@ -224,6 +226,8 @@ func _ask_origin() -> void:
 	var seen: Dictionary = {}
 	var opts: Array = []
 	for r: Variant in dialogue.get("cast"):
+		if not STARTING_ORIGINS.has(str(r.origin)):
+			continue   # Dragonite, Orc, Asgardian unlock account-wide once any character reaches their area (Asgard ~L74)
 		if not seen.has(str(r.origin)):
 			seen[str(r.origin)] = true
 			opts.append({"id": str(r.origin), "text": str(r.people)})
