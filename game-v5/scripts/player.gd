@@ -15,8 +15,8 @@ extends CharacterBody3D
 ## numbers are the early versions' (v4.3 Warrior Orange record): W 4.2, Shift 6.8, Shift held forward 1 s 9.0, jump 4.6.
 ## Walk toggle (Numpad / or /): 1.6. Animation speed always follows the real speed (see STRIDE), so feet never slide.
 const RUN_W := 4.2
-const RUN := 6.8
-const SPRINT := 9.0
+const RUN := 6.5             ## P0 (Oct 8-9): Shift 6.5, no sprint
+const SPRINT := 6.5
 const WALK := 1.6
 const TURN_SPEED := 2.6
 ## Jump (Tyler 2026-10-29: "jumping feels off"): chosen by height and time to the top, not by a launch speed
@@ -56,7 +56,8 @@ var yaw: float:
 	set(v):
 		facing = v
 		cam_off = 0.0
-var pitch := -.12
+var pitch := 0.0   ## P0 starts level (v4.3 later used -0.12)
+var p0_body = null   ## scripts/p0_body_modifier.gd: the Oct 8-9 code walk (Tyler: "switch it back to the october 8th movement")
 var zoom := 1.0
 var arm_len := 2.8
 var walk_mode := false
@@ -131,7 +132,8 @@ func _ready() -> void:
 		clip_air=_first_clip(["ual1/Jump_Loop","ual1/Jump","ual1/Fall_Loop"])
 	if rig and story_cam:
 		air_pose=load("res://scripts/air_pose_modifier.gd").new();air_pose.name="AirPose";rig.add_child(air_pose)
-		has_mocap_jump=_load_mocap_jump()
+		p0_body=load("res://scripts/p0_body_modifier.gd").new();p0_body.name="P0Body";rig.add_child(p0_body)
+		air_pose.active=false
 	gathering_visual=load("res://scripts/gathering_visual.gd").new();visual.add_child(gathering_visual);gathering_visual.setup(self)
 	camera=Camera3D.new();camera.fov=68;camera.near=.12;camera.far=210;add_child(camera);camera.current=true
 	if story_cam:camera.fov=CAM_FOV;camera.near=.05
@@ -257,9 +259,9 @@ func _physics_process(delta: float) -> void:
 			_air_jumps_left=air_jumps
 			if velocity.y<0.0:velocity.y=-.6
 		else:
-			velocity.y-=RISE_GRAVITY*(1.0 if velocity.y>0.0 else FALL_GRAVITY_X)*delta
+			velocity.y-=gravity*delta   # P0: plain 9.8 gravity
 		if _jump_queued:
-			if is_on_floor():velocity.y=JUMP;anim_state="rise"
+			if is_on_floor():velocity.y=4.2;anim_state="rise"   # P0 jump 4.2
 			elif _air_jumps_left>0:_air_jumps_left-=1;velocity.y=JUMP*1.08;anim_state="rise"
 		var accel=12.0 if is_on_floor() else 3.0
 		velocity.x=lerpf(velocity.x,direction.x*speed,clampf(accel*delta,0,1))
@@ -274,7 +276,14 @@ func _physics_process(delta: float) -> void:
 		visual.rotation.y=facing+PI   # the body turns with its heading, no lag (v4.3: the avatar is a child of the body)
 	elif moving:visual.rotation.y=lerp_angle(visual.rotation.y,atan2(direction.x,direction.z),minf(delta*12,1))
 	if animator and gathering_visual.working:animator.speed_scale=1.0   # work clips set their own speed
-	if animator and not gathering_visual.working and player_driven and story_cam:
+	if p0_body:p0_body.active=not gathering_visual.working
+	if animator and not gathering_visual.working and player_driven and story_cam and p0_body:
+		# P0: no clips. The Idle clip frozen at its first frame is the arms-down base; p0_body adds the walk.
+		if animator.current_animation!="ual1/Idle":animator.play("ual1/Idle",.15)
+		animator.seek(0.0,true);animator.speed_scale=0.0
+		var lv:=Vector3(velocity.x,0,velocity.z).rotated(Vector3.UP,-facing)
+		p0_body.set_motion(Vector2(lv.x,-lv.z),is_on_floor())
+	elif animator and not gathering_visual.working and player_driven and story_cam:
 		_animate(delta,flat_speed)
 	elif animator and not gathering_visual.working:
 		var clip="ual1/Idle"

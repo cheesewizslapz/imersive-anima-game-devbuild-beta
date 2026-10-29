@@ -776,6 +776,31 @@
    "tier": "all",
    "timeout": 180,
    "status": "active"
+  },
+  {
+   "name": "capture_p0_body",
+   "prefix": "P0BODY",
+   "pass": "P0BODY RESULT PASS",
+   "args": [
+    "--script",
+    "res://tests/capture_p0_body.gd"
+   ],
+   "tier": "all",
+   "timeout": 120,
+   "status": "active"
+  },
+  {
+   "name": "measure_bone_axes",
+   "prefix": "AXES",
+   "pass": "AXES RESULT PASS",
+   "args": [
+    "--headless",
+    "--script",
+    "res://tests/measure_bone_axes.gd"
+   ],
+   "tier": "all",
+   "timeout": 60,
+   "status": "active"
   }
  ]
 }

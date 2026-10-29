@@ -205,7 +205,13 @@ func _run() -> void:
 	await _shot("running")
 	var r2 := e.duplicate() as InputEventKey; r2.pressed = false
 	Input.parse_input_event(r2)
-	if shown <= 0.0 or absf(v / shown - 1.0) > 0.15:
+	if p.get("p0_body") != null:
+		# P0 code walk (Oct 8-9): the legs are driven from the real speed every frame, no clip; check it is running
+		var pb: Node = p.get("p0_body")
+		print("PLAY p0 body amount=%.2f (speed %.2f)" % [float(pb.get("_amount")), v])
+		if float(pb.get("_amount")) < 0.8:
+			fails.append("P0 walk not following the speed (amount %.2f)" % float(pb.get("_amount")))
+	elif shown <= 0.0 or absf(v / shown - 1.0) > 0.15:
 		fails.append("feet slide while running (%.2fx)" % (v / maxf(shown, 0.01)))
 	await _wait(0.8)
 	var off0: float = p.get("cam_off")
