@@ -94,3 +94,9 @@ Skill-data note: the report says the skill-to-motion map should be generated fro
 
 ## Added 2026-10-29 by the first-playable overnight build (PROVISIONAL defaults used; Tyler decides)
 63. **First-playable provisional defaults.** The overnight build used provisional defaults for canon gaps (origin chosen by a stand-in prompt until character creation exists; the road travel fade; stance and companion slots with no names). Full list in journal/2026-10-29-first-playable-overnight.md under each stage's PROVISIONAL section.
+
+## Added 2026-10-29 by the opening click-controls fix
+64. **F1 clash inside canon.** ch39:15 and ch60:13 bind F1 to "Select self"; Tyler's 2026-10-28 decision makes F1 the hints switch. Tyler's newer decision wins; self-select needs a new default key. Recommendation: F12 or Shift+F1 (PROVISIONAL until Tyler picks).
+65. **ch60 "hold Use, E default" is superseded** by DECISION-LOG 32 and 2026-10-29 (click). The canon text still says hold E; gathering in v5 is still hold E. Recommendation: build the click + card gather next, then mark ch60 amended.
+66. **Click a far NPC: walk there or "too far"?** Canon forbids auto-walk for attacks (ch39:152) but is silent on friendly use. PROVISIONAL default: "Too far away" message, no auto-walk.
+67. **Overnight first-playable review findings still open** (journal/2026-10-29-opening-click-controls.md): lost "claim later" reward, no dawn heal before the scavenger fight, reload gaps at OPEN08/OPEN15, no new-game/reset, playthrough PASS with 30/42 cases not run.

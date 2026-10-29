@@ -20,7 +20,7 @@ var history: Dictionary = {"system": [], "toast": [], "xp": []}   ## every messa
 func _init() -> void:
 	name = "Notify"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)   # whole screen (the plain preset left it 0x0, 2026-10-29)
 
 
 func _ready() -> void:

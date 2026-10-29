@@ -26,7 +26,7 @@ var choice_count: int = 0
 func _ready() -> void:
 	name = "DialoguePanel"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)   # whole screen (the plain preset left it 0x0, 2026-10-29)
 	box = PanelContainer.new()
 	box.name = "Box"
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -48,6 +48,10 @@ func _ready() -> void:
 	sb.set_content_margin_all(14)
 	box.add_theme_stylebox_override("panel", sb)
 	add_child(box)
+	# Click controls (2026-10-29): a left click anywhere on a plain line continues, like the Continue button.
+	box.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and choice_count == 0:
+			continue_pressed.emit())
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
 	box.add_child(col)
@@ -114,7 +118,7 @@ func show_line(who: String, kind: String, text: String, options: Array = []) -> 
 		b.pressed.connect(func() -> void: choice_pressed.emit(idx))
 		choices.add_child(b)
 	cont.visible = options.is_empty()
-	keys.text = ("1-%d or click: choose  ·  Esc: close (nothing is chosen)" % options.size()) if not options.is_empty() else "E / Enter: continue  ·  Esc: pause"
+	keys.text = ("1-%d or click: choose  ·  Esc: close (nothing is chosen)" % options.size()) if not options.is_empty() else "Click, E or Space: continue  ·  Esc: pause"
 
 
 func close_panel() -> void:
