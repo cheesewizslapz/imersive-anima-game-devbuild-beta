@@ -91,3 +91,6 @@ Skill-data note: the report says the skill-to-motion map should be generated fro
 61. **Bartle's pack animal species (canon gap).** ch55 line 168 and `data/opening_build_assets.csv` give Bartle a native pack animal but never name the species. Recommendation: use the Varushi or Tharuun work animal already in canon.
 62. **No compass in canon (gap).** ch38 covers the minimap (including its rule not to spoil the World Tree reveal), but no compass. Recommendation: no compass for levels 1-40, and use the minimap only.
 
+
+## Added 2026-10-29 by the first-playable overnight build (PROVISIONAL defaults used; Tyler decides)
+63. **First-playable provisional defaults.** The overnight build used provisional defaults for canon gaps (origin chosen by a stand-in prompt until character creation exists; the road travel fade; stance and companion slots with no names). Full list in journal/2026-10-29-first-playable-overnight.md under each stage's PROVISIONAL section.
