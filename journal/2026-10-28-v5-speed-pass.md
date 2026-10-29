@@ -146,6 +146,27 @@ Savings per change (node 0 / node 9):
 - **Honest summary:** along the route the game sits AT the 12 ms line, and about 14 ms by the house. "All under 12 ms" (fix 4 entry) was one favourable run.
 - Next lever by the house: house-light shadows still cost about 4.6 ms when close. Still to check: the desktop 4060, which is the real target.
 
+**Speed fix 5 (applied): house lights.**
+- Godot docs (opened 2026-10-28):
+  - `SHADOW_DUAL_PARABOLOID` "Faster than SHADOW_CUBE, but lower-quality".
+  - `shadow_caster_mask` "The light will only cast shadows using objects in the selected layers".
+- Porch cases (`perf_ab_house`):
+
+| Case | Saved at the porch |
+|---|---|
+| All three lights dual-paraboloid | 3.3 ms, but the warm lamp glow on the wall around both porch lamps vanished: a look loss, rejected |
+| Caster mask excluding foliage | 0 (the cost is not the plants) |
+| House shadows off | 4.0 ms |
+| Kitchen dual-paraboloid + porch lamps no shadow (`perf_ab_house2`) | 3.0 ms (13.66 -> 10.63), lamp glow kept, nearly identical |
+
+- Applied (backup `pilot.gd.pre-speed-fix-5`).
+- Tests: compile, boot, mannequin, fix5, sweeps — 7/7 pass.
+- Route sweep after fix 5:
+  - Day: nodes 9.5-10.9 ms, porch 10.1.
+  - Night: nodes 9.5-11.4, porch 10.0.
+- **Every spot is under 12 ms by day and by night in this run.** Laptop drift is about ±2 ms, so the margin is about 1-2.5 ms.
+- Desktop 4060 not measured.
+
 ## Sync push (done)
 - The 333 MB push timed out (HTTP 408).
 - Cause: git's default sparse packing re-sent files GitHub already has under `pilot/` (game-v5 is a copy), so 333 MB instead of 86 MB.
