@@ -118,6 +118,27 @@ Savings per change (node 0 / node 9):
 - Porch: about 19 ms.
 - Target: 12 ms. Sun shadows remain the main cost.
 
+**Speed fix 4 (applied): shadow stand-ins for the big canopy trees.**
+- The trunk-detail premise was wrong: GLB report (`glb_report.py`) shows the canopy and high-crown trees are 236k triangles, of which **200k are leaf cards**; trunk plus branches are about 35k. Background trees are 38k (32k leaves) times about 190.
+- Research: `docs/research/2026-10-28-foliage-lod-trees.md`, 16 sources, ranked plan.
+- Measured from the fixed camera:
+
+| Test | Result |
+|---|---|
+| Hide canopy trees | saves 3.3-3.9 ms at the spots, 8.4 ms at the porch |
+| Canopy shadows alone | 2-7 ms |
+| Background trees | about 0 |
+| Shared materials (research rank 1) | draws 3,738 -> 3,558, GPU unchanged; rejected |
+| Runtime LOD-bias shadow copy | 0.1-0.8 ms; Godot's automatic LOD barely thins near leaves; rejected |
+
+- Built `source/build_canopy_shadow_proxy.py` (Blender, seeded). It keeps 1 in 4 leaf islands (7,501 of 29,781), scales each 1.8x about its centre, and keeps trunk and branches: 236k -> 86k triangles. Output: `thaelun_canopy_shadow.glb` and `thaelun_high_crown_shadow.glb` (3.9 MB each, no textures).
+- `pilot.gd` `_shadow_standin()` adds a shadow-only stand-in to the 31 canopy-type trees; the real tree no longer casts. Switch it off with `--no-shadow-standin`. Backup `pilot.gd.pre-speed-fix-4`.
+- **Result** (`perf_ab_fix4`, same-camera revert): node 0 **9.97 ms** (old 11.2-12.8), node 9 **9.98 ms** (old 11.7-13.2), porch **11.27 ms** (old 15.41).
+- Core tests 6/6. With the stand-in off, the layout hash is unchanged (7b6c9cb5ea).
+- Look: dappled shade kept at all three spots. By the house the dapples are slightly bigger and lighter.
+- **All three views are under the 12 ms budget** on the laptop 4060 at 1600x900, with fixes 1-4.
+- Not yet checked: night, other areas of the map, the walk route, and the desktop 4060.
+
 ## Sync push (done)
 - The 333 MB push timed out (HTTP 408).
 - Cause: git's default sparse packing re-sent files GitHub already has under `pilot/` (game-v5 is a copy), so 333 MB instead of 86 MB.
