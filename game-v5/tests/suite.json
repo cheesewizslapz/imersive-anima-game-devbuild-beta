@@ -685,6 +685,53 @@
    "timeout": 1500,
    "status": "active",
    "note": "first-playable S4 (2026-10-29)"
+  },
+  {
+   "name": "diag_opening",
+   "prefix": "DIAG",
+   "pass": "DIAG RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/diag_opening.gd",
+    "--",
+    "--opening"
+   ],
+   "tier": "all",
+   "timeout": 120,
+   "status": "active",
+   "note": "not headless: diagnostic for the opening start screen (2026-10-29)"
+  },
+  {
+   "name": "diag_play",
+   "prefix": "PLAY",
+   "pass": "PLAY RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/diag_play.gd",
+    "--",
+    "--opening"
+   ],
+   "tier": "all",
+   "timeout": 240,
+   "status": "active",
+   "note": "not headless: diagnostic play of the opening (walk up, press E, screenshots)"
+  },
+  {
+   "name": "diag_save_load",
+   "prefix": "SAVELOAD",
+   "pass": "SAVELOAD RESULT PASS",
+   "args": [
+    "--headless",
+    "--script",
+    "res://tests/diag_save_load.gd"
+   ],
+   "tier": "all",
+   "timeout": 60,
+   "status": "active"
   }
  ]
 }

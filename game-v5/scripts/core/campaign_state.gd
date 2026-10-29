@@ -210,9 +210,18 @@ func _normalise(d: Dictionary) -> Dictionary:
 	for k: String in DICT_FIELDS:
 		if not (out.get(k) is Dictionary):
 			out[k] = {}
+	# Cooldowns are saved per class ({"CL01": {"CL01_A08": ms}}, player_melee.gd:490). Tyler's save of 2026-10-29
+	# crashed here because this flattened them with int(); nested values are now kept, numbers made whole.
 	var cd: Dictionary = out["cooldown_ready_utc_ms"]
 	for k: Variant in cd.keys():
-		cd[k] = int(cd[k])
+		if cd[k] is Dictionary:
+			var inner: Dictionary = cd[k]
+			for a: Variant in inner.keys():
+				inner[a] = int(inner[a]) if (inner[a] is float or inner[a] is int) else 0
+		elif cd[k] is float or cd[k] is int:
+			cd[k] = int(cd[k])
+		else:
+			cd.erase(k)
 	return out
 
 
