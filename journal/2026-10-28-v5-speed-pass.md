@@ -188,3 +188,20 @@ Savings per change (node 0 / node 9):
   2. MSAA off;
   3. sun shadow distance about 60-90 m.
 - Before/after screenshots from the same cameras before accepting any of them (plan's done-rule).
+
+## Closed (2026-10-28, night)
+- Tyler approved fix 5. All five fixes are in v5 with backups and switches:
+  1. house-light distance fade and MSAA off;
+  2. sun shadows to 60 m and kitchen light cut-off 10 m;
+  3. LOD threshold 2;
+  4. canopy shadow stand-ins;
+  5. kitchen dual-paraboloid and porch lamps with no shadow.
+- Route under 12 ms by day and night on the laptop 4060 at 1600x900 (margin about 1-2.5 ms with drift).
+- Open for later:
+  - desktop 4060 measurement;
+  - walking (moving camera) frame times;
+  - the brief GPU dips;
+  - the v5 sync of the new shadow GLBs (Tyler's next sync).
+
+**Rating (honest):** 7/10. A big real gain (about 25 -> 10 ms) with every change checked from the same camera. Points off for two over-claims I had to correct, and for an hour lost to the upload problem.
+
