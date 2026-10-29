@@ -1,0 +1,29 @@
+{
+  "authorship": "Original geometry. Uses our native-tree helpers, not scanned giants. Three distinct branch/crown layouts.",
+  "records": [
+    {
+      "variant": 1,
+      "height_m": 4.2,
+      "fans": 10,
+      "triangles": 7440,
+      "source": "C:\\LocalStudio\\GameEngine\\anima-visual-pilot\\source\\thaelun_young_01.blend",
+      "export": "C:\\LocalStudio\\GameEngine\\anima-visual-pilot\\assets\\adapted\\thaelun_young_01.glb"
+    },
+    {
+      "variant": 2,
+      "height_m": 5.5,
+      "fans": 14,
+      "triangles": 10256,
+      "source": "C:\\LocalStudio\\GameEngine\\anima-visual-pilot\\source\\thaelun_young_02.blend",
+      "export": "C:\\LocalStudio\\GameEngine\\anima-visual-pilot\\assets\\adapted\\thaelun_young_02.glb"
+    },
+    {
+      "variant": 3,
+      "height_m": 6.7,
+      "fans": 16,
+      "triangles": 11976,
+      "source": "C:\\LocalStudio\\GameEngine\\anima-visual-pilot\\source\\thaelun_young_03.blend",
+      "export": "C:\\LocalStudio\\GameEngine\\anima-visual-pilot\\assets\\adapted\\thaelun_young_03.glb"
+    }
+  ]
+}

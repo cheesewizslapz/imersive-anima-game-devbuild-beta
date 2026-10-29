@@ -1,0 +1,14 @@
+{
+  "revision": 25,
+  "changed_rosettes": 6,
+  "method": "Smooth, irregular influence lowers and shortens low rosettes near resource working areas. Every original random draw, plant XZ anchor, resource anchor, canopy and terrain input is retained. Not a cleared circular plot.",
+  "protected_input_hashes_equal_checkpoint_24": {
+    "data/terrain.f32": true,
+    "data/pilot.json": true,
+    "data/starter_resources.json": true,
+    "assets/adapted/catalogue_axe_working.glb": true,
+    "assets/adapted/catalogue_pick_working.glb": true
+  },
+  "observed": "Current resource and gathering views inspected. The work faces are clearer, while some surrounding ferns and lower-leg occlusion remain. Not manual final acceptance.",
+  "reference": "Approved forest-v02: keep dense overhead green coverage, hanging foliage and layered understory while allowing readable player actions."
+}

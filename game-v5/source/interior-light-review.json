@@ -1,0 +1,35 @@
+{
+  "checkpoint": 16,
+  "light": "HouseholdDiffuseBounceStudy",
+  "settings": {
+    "day_energy": 0.1,
+    "night_energy": 0.45,
+    "range_m": 8,
+    "specular": 0,
+    "casts_shadow": false,
+    "position_local_xz": [
+      -1,
+      0.4
+    ],
+    "height_above_floor_m": 0.55
+  },
+  "method": "Small diffuse-only local fill approximates warm floor bounce; not baked or real-time GI.",
+  "comparison": {
+    "same_camera": "table_contact_night.png vs interior-light-study-15/table_contact_night.png",
+    "shadow_crop_xyxy": [
+      650,
+      600,
+      1000,
+      740
+    ],
+    "mean_display_luma_before": 0.03700883854341737,
+    "mean_display_luma_after": 0.055627769699879946,
+    "boundary": "Display-space crop observation only, not physical radiance or artistic acceptance."
+  },
+  "visual_review": [
+    "Shadowed floor boards have a modest increase in visibility.",
+    "The room retains strong warm/cool contrast and dark corners; local shadows remain hard.",
+    "Unshadowed fill is an art approximation and can spill through nearby walls; evaluate during final lighting work."
+  ],
+  "next": "Improve broader canopy diversity/backdrop gaps and material/furnishing polish against the approved forest reference before expansion."
+}

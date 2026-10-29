@@ -1,0 +1,104 @@
+{
+  "scope": "Locally authored pilot assets; preserves canonical design and other makers. Prototype/runtime-reviewed does not mean accepted.",
+  "assets": [
+    {
+      "id": "PILOT_NATIVE_TREE",
+      "source": "source/build_native_thaelun.py",
+      "editable": "source/thaelun_native_specimen.blend",
+      "runtime": "assets/adapted/thaelun_native_specimen.glb",
+      "status": "single specimen, not art accepted",
+      "lod": "Godot import-generated, measured in evidence/native-import-inspection.json",
+      "materials": [
+        "shaders/native_bark.gdshader",
+        "shaders/native_leaf.gdshader"
+      ],
+      "collision": "simple trunk cylinder, independent of render mesh",
+      "provenance": "Original growth geometry plus already-intaken CC0 bark detail maps"
+    },
+    {
+      "id": "PILOT_TRAIL_ECOLOGY",
+      "source": "scripts/pilot.gd::_trail_ecology",
+      "runtime": "procedural ArrayMesh/MultiMesh batches",
+      "status": "decorative study, no harvest/material IDs",
+      "triangles_per_blade": 64,
+      "collision": "none; retains route and future-site exclusions",
+      "materials": [
+        "shaders/trail_flora.gdshader"
+      ],
+      "provenance": "Original generated geometry/shader, no scanned geometry"
+    },
+    {
+      "id": "PILOT_FAMILY_HOUSE",
+      "source": "scripts/pilot.gd::_homestead/_interior_finish/_house_cladding",
+      "runtime": "procedural source and single board mesh",
+      "status": "art blockout/refinement; story unchanged",
+      "collision": "separate panels, doorway ramp and door-side infill; 17-point route evidence",
+      "materials": [
+        "shaders/house_cladding.gdshader"
+      ],
+      "provenance": "Original house geometry, existing licensed CC0 wood maps; catalogue table separately attributed in asset-intake.json"
+    },
+    {
+      "id": "PILOT_FOREST_ACCENTS",
+      "source": "scripts/forest_accents.gd",
+      "editable_rocks": "source/moss_boulders.blend",
+      "rock_generator": "source/build_moss_boulders.py",
+      "materials": [
+        "shaders/moss_boulder.gdshader",
+        "shaders/flower_spire.gdshader",
+        "shaders/native_leaf.gdshader"
+      ],
+      "provenance": "Original procedural flora; rock geometry/UV/maps adapted from already-owned Poly Haven CC0 source. See source/moss-boulder-intake.json and asset-intake.json.",
+      "collision": "Separate simplified convex rock hulls; decorative plants have none. Route/future-site clearances preserved.",
+      "status": "Runtime-reviewed prototype, not art accepted",
+      "latest_revision": 19,
+      "variants": "Original cyan compound frond, distinct arched green variant, violet hood-flower mesh and folded low foliage; seven adapted CC0 moss-rock meshes.",
+      "review": "source/forest-reference-comparison.json"
+    },
+    {
+      "id": "PILOT_STARTER_THAELUN",
+      "source": "source/build_starter_thaelun.py",
+      "editable": [
+        "source/thaelun_young_01.blend",
+        "source/thaelun_young_02.blend",
+        "source/thaelun_young_03.blend"
+      ],
+      "runtime": [
+        "assets/adapted/thaelun_young_01.glb",
+        "assets/adapted/thaelun_young_02.glb",
+        "assets/adapted/thaelun_young_03.glb"
+      ],
+      "status": "Three original young growth forms, eight permitted harvest nodes and five protected maturing trees. Not new species or final art acceptance.",
+      "collision": "Independent trunk cylinder lowers to stump height after depletion.",
+      "provenance": "Original geometry using our native growth helpers; existing CC0 bark detail maps. Canonical Thaelun NAME_M_WOODCUTTING_01.",
+      "materials": [
+        "shaders/native_bark.gdshader",
+        "shaders/native_leaf.gdshader"
+      ]
+    },
+    {
+      "id": "PILOT_VEYRITE_SEAMS",
+      "source": "scripts/starter_resources.gd::_ore",
+      "runtime": "Three surface-fitted irregular forked fracture meshes plus small angular mineral inclusions on copied CC0 rock hosts; authored shader has dark rough edges and restrained specularity.",
+      "status": "Tier-one canonical Veyrite IDs; muted seam appearance is an authored study. Not an approved new canon colour.",
+      "provenance": "Original seam geometry/shader; existing CC0 rock hosts attributed in asset-intake.json.",
+      "collision": "Independent convex rock hulls retained after ore depletion.",
+      "materials": [
+        "shaders/veyrite_seam.gdshader"
+      ]
+    },
+    {
+      "id": "PILOT_GATHERING_TOOLS_MOTION",
+      "source": "scripts/gathering_visual.gd",
+      "export_generator": "scripts/export_gathering_tools.gd",
+      "runtime": [
+        "assets/adapted/veyrite_axe_study.tscn",
+        "assets/adapted/veyrite_pick_study.tscn"
+      ],
+      "status": "Original geometry and procedural pose study, not final animation acceptance.",
+      "provenance": "Original tool meshes/materials. Existing CC0 reference rig and animation library remain unchanged.",
+      "collision": "None; visual tools do not create world colliders or reward events.",
+      "motion_evidence": "evidence/render-gathering-motion.json"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+ "note": "Immersive Anima v5 test jobs. Run only through: python -I tests/run_suite.py [--tier smoke|core|all] [--job NAME]. Each job gets a fresh throwaway save folder; player saves are never touched.",
+ "jobs": [
+  {
+   "name": "compile",
+   "prefix": "COMPILE",
+   "pass": "COMPILE RESULT PASS",
+   "args": [
+    "--headless",
+    "--script",
+    "res://tests/compile_all.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 300,
+   "status": "active"
+  },
+  {
+   "name": "boot",
+   "prefix": "BOOT",
+   "pass": "BOOT RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_boot.gd"
+   ],
+   "tier": "smoke",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "mannequin",
+   "prefix": "MANNEQUIN",
+   "pass": "MANNEQUIN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_mannequin.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active"
+  },
+  {
+   "name": "rom_capture_nohelper",
+   "prefix": "CAPTURE",
+   "pass": "CAPTURE RESULT PASS",
+   "args": [
+    "--resolution",
+    "640x640",
+    "--script",
+    "res://tests/capture_rom.gd",
+    "--",
+    "res://assets/characters/mannequin/rom/rom_nohelper.glb",
+    "res://assets/characters/mannequin/rom/rom_nohelper.glb.frames.json",
+    "res://assets/characters/mannequin/review",
+    "nohelper"
+   ],
+   "tier": "all",
+   "timeout": 300,
+   "status": "active",
+   "note": "not headless: renders ROM frames in Godot for review"
+  },
+  {
+   "name": "rom_capture_helper",
+   "prefix": "CAPTURE",
+   "pass": "CAPTURE RESULT PASS",
+   "args": [
+    "--resolution",
+    "640x640",
+    "--script",
+    "res://tests/capture_rom.gd",
+    "--",
+    "res://assets/characters/mannequin/rom/rom_helper.glb",
+    "res://assets/characters/mannequin/rom/rom_helper.glb.frames.json",
+    "res://assets/characters/mannequin/review",
+    "helper"
+   ],
+   "tier": "all",
+   "timeout": 300,
+   "status": "retired",
+   "note": "helpers removed 2026-10-28 (no gain, verified captures)"
+  }
+ ]
+}

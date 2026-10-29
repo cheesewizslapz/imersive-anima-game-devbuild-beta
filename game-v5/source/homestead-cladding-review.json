@@ -1,0 +1,99 @@
+{
+  "checkpoint": 13,
+  "boards": 385,
+  "render_walk": {
+    "adapter": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "audio": {
+      "acceptance": "Signal, key path and loop evidence only; listening review required.",
+      "loop_wrapped": true,
+      "mute_key_toggles": 0,
+      "output_peak": 0.0176892429590225,
+      "output_rms": 0.00201575267123983,
+      "playing": true,
+      "sampled_channels": 609280,
+      "started_near_loop_end_for_test": false,
+      "volume_range_db": [
+        -35.9978294372559,
+        -28.0
+      ]
+    },
+    "camera_obstruction_resolutions": 0,
+    "character_clip": "ual1/Idle",
+    "directional_shadow_filter_quality": 4,
+    "elapsed_seconds": 49.5387578888886,
+    "evidence_boundary": "Isolated art scene; not campaign beta or visual acceptance",
+    "foliage_cutout_surfaces": 212,
+    "frame_time_median_ms": 17.198,
+    "frames": 2850,
+    "grounded_physics_frames": 2966,
+    "homestead_cladding_boards": 385,
+    "kind": "rendered-house-trail-walk",
+    "minimum_camera_focus_distance": 4.27518272399902,
+    "passed": true,
+    "pilot_position_save_restore": true,
+    "player_world_offset": [
+      0.739541411399841,
+      0.00627099396660924,
+      9.44534301757813
+    ],
+    "rendered_frames_measured": 2790,
+    "rendering_method": "forward_plus",
+    "review_boundary": "Continuous automatic GPU-rendered route with actual follow-camera, animation and collisions. No manual control, art or performance acceptance implied.",
+    "route_targets_reached": 17,
+    "route_targets_total": 17,
+    "scene": "pilot.tscn",
+    "sun_angular_distance": 0.0,
+    "trail_ecology": {
+      "batches": 34,
+      "blades": 873,
+      "clusters": 262,
+      "nearest_center_to_path_m": 1.90469133853912,
+      "rejected_clearance_or_range": 2007,
+      "scope": "Decorative original foliage/litter; no resources or harvesting; center exclusions retain route and future sites.",
+      "triangles_per_blade": 64
+    },
+    "waypoint_captures": [
+      {
+        "file": "walk_waypoint_0.png",
+        "frame": 1,
+        "waypoint": 0
+      },
+      {
+        "file": "walk_waypoint_3.png",
+        "frame": 587,
+        "waypoint": 3
+      },
+      {
+        "file": "walk_waypoint_5.png",
+        "frame": 894,
+        "waypoint": 5
+      },
+      {
+        "file": "walk_waypoint_6.png",
+        "frame": 1016,
+        "waypoint": 6
+      },
+      {
+        "file": "walk_waypoint_9.png",
+        "frame": 1418,
+        "waypoint": 9
+      },
+      {
+        "file": "walk_waypoint_12.png",
+        "frame": 2195,
+        "waypoint": 12
+      },
+      {
+        "file": "walk_waypoint_16.png",
+        "frame": 2743,
+        "waypoint": 16
+      }
+    ]
+  },
+  "findings": [
+    "Exterior board bevels and varied joints read better than the former flat panels.",
+    "Entry and rear window remain visibly open; inside image retains the existing simple furnishing blockout.",
+    "Automatic heading-follow route produced zero camera obstruction resolutions; the separate rotating-camera headless circuit produced 125. This GPU run does not prove obstruction handling at every angle."
+  ],
+  "next": "Refine interior floor/wall surfaces and inspect rendered obstruction cases, then continue composition/material polish."
+}

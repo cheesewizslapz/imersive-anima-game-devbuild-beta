@@ -1,0 +1,202 @@
+{
+ "revision": 27,
+ "state": "Working animation study, not visual acceptance",
+ "user_direction": "Single-handed animation; smaller axe/pick/fishing rod from catalogue, reskin temporarily.",
+ "summary": "Checkpoint 27: fitted right-hand grip (four-finger curl solved to the measured handle, separate opposing thumb) and per-tool code-driven axe/pick arcs (wind-up height, wrist cock, late wrist snap, rebound) replace the sword-clip arm arc. Checkpoint-26 grip and arc remain switchable (grip_mode/arc_mode, --grip-legacy). Not visual acceptance.",
+ "assets": {
+  "authorship": "Adapted Quaternius CC0 catalogue copies; originals unchanged. Runtime reskin retains UV textures and normal/roughness maps. Rod staged only, not a fishing-system implementation.",
+  "tools": [
+   {
+    "family": "axe",
+    "source": "assets/catalogue/quaternius/fantasypropsmegakit/glTF/Axe_Bronze.gltf",
+    "source_dimensions_xyz": [
+     0.2944630980491638,
+     0.04601511359214783,
+     0.8269259929656982
+    ],
+    "handle_axis_source": 2,
+    "length_m": 0.65,
+    "grip_from_base_m": 0.12,
+    "triangles": 826
+   },
+   {
+    "family": "pick",
+    "source": "assets/catalogue/quaternius/fantasypropsmegakit/glTF/Pickaxe_Bronze.gltf",
+    "source_dimensions_xyz": [
+     0.8128515481948853,
+     0.13565810024738312,
+     1.197621464729309
+    ],
+    "handle_axis_source": 2,
+    "length_m": 0.75,
+    "grip_from_base_m": 0.12,
+    "triangles": 776
+   },
+   {
+    "family": "rod",
+    "source": "assets/catalogue/quaternius/cutefish/FishingRod_Lvl1.fbx",
+    "source_dimensions_xyz": [
+     0.20837348699569702,
+     0.5768750905990601,
+     6.304801940917969
+    ],
+    "handle_axis_source": 2,
+    "length_m": 1.7,
+    "grip_from_base_m": 0.16,
+    "triangles": 308
+   }
+  ]
+ },
+ "animation": "Shared local OneHandWork clip (UAL Sword_Attack duplicate, legs/hips/left arm from Idle, torso 28%) still drives torso/legs. In tool_arcs mode the right arm and wrist follow a per-tool arc for the whole 1.45s cycle via gathering_contact_modifier.gd; fingers come from gathering_grip_modifier.gd. Imported animation source untouched.",
+ "rejected": [
+  "Checkpoint 22 long procedural tools and two-handed work pose",
+  "Unmodified Sword_Attack combat lunge"
+ ],
+ "evidence": "Refreshed 41 resource/equipment/save cases, 84 fit samples per resource, actual input/payout review and both gathering encounters with six phase captures. Confirmed strike contact under 3cm in tested encounters; rendered hand attachment origin error 0m at captured phases, 14 debris bursts, 7 wood sound plays and nonzero captured work audio with M-mute verification. Full 17-target GPU walk/save, day/ambience signal and night were refreshed for the lowered foliage; subsequent wood-audio lifecycle passed the focused input/motion runs. Tree/native, deliberate camera and headless route reports retain earlier coverage. No player visual or listening acceptance.",
+ "open": [
+  "Grip firmness/thumb opposition and the axe finger stubs need another pass, ideally on the final representative character (open question 5).",
+  "Wind-up shoulder deformation and cramped elbow on the reference body.",
+  "Torso/hip weight shift for chop and strike; still sword-derived.",
+  "Live-motion review by Tyler; ore impact audio; fishing rod.",
+  "Contact targets are collision surfaces, not perfect bark/ore render-triangle contact; only two actual gathering encounters were captured.",
+  "Surrounding ferns/lower-leg occlusion remain; no broad foliage clearing or canopy changes were made.",
+  "The gray character remains the licensed motion reference, not final player art.",
+  "Wood sound needs listening review; a suitable ore impact sound remains to be selected."
+ ],
+ "reference_sources": [
+  {
+   "url": "https://www.youtube.com/watch?v=CjusZwgaOKA",
+   "use": "Official RuneScape Woodcutters Grove footage. Verified loaded frame at 151.114s used for compact tool scale only; successful action-loop viewing was not established. Earlier unbuffered seek frames are invalid timestamps."
+  },
+  {
+   "url": "https://worldofwarcraft.blizzard.com/en-us/news/20946579/patch-7-3-new-combat-animations-it-s-magic",
+   "use": "Primary animation weight/responsiveness principles; not an exact gathering clip."
+  },
+  {
+   "url": "https://docs.godotengine.org/en/stable/classes/class_skeletonmodifier3d.html",
+   "use": "Official post-AnimationMixer modifier lifecycle; verified against the installed Godot 4.7 runtime."
+  }
+ ],
+ "protection": "Main game, existing saves and original catalogue sources unchanged.",
+ "contact_method": "2.8m selection retained. Work begins only within .95m of the chest-to-target surface. Wood uses the collision-cylinder working face at 1.15m height; ore uses a physics ray to the host rock. A SkeletonModifier3D solves only the right arm after animation and sets blade/tine orientation near impact. Imported animations and off-hand remain unchanged.",
+ "loop_method": "Return section closes to exact first rotation/position/scale keys. Raw quaternion endpoint components match; interpolated angle tolerance accounts for float precision. Matching endpoint pose does not establish velocity continuity or player approval.",
+ "feedback": "24 pooled cosmetic shards; six per successful contact cycle. Quiet Kenney RPG Audio chop.ogg CC0 sound on wood only; positional playback, mild pitch variation, M mutes current and future hits. No ore audio selected. No loot/XP callbacks. Mixed signal measured; listening suitability remains unaccepted.",
+ "development_findings": [
+  "First contact correction kept the combat wrist orientation and failed with 0.71m wood / 0.51m mining target error; rejected.",
+  "A temporary PI-facing experiment made the body face away; visual inspection caught it and it was removed.",
+  "First seam tolerance used quaternion angle alone and failed at 0.00169 radians (~0.1 degree). Raw endpoint keys were then explicitly checked for equality, with a small interpolated-angle precision allowance.",
+  "The official 2016 RuneScape mining reference at 40–41s is a presentation slide, not a mining motion reference; do not treat those captures as inspected action footage."
+ ],
+ "attachment_measurement": "Cache the final hand transform inside SkeletonModifier3D, then compare BoneAttachment3D origin after RenderingServer.frame_post_draw at the six captured phases. This avoids sampling pre-animation poses. Origin equality is not exact finger contact or all-frame mesh acceptance.",
+ "latest_independent_check": {
+  "revision": 26,
+  "report": "evidence/gathering-approach-sweep.json",
+  "summary": "Independent impact-pose sweep checks 130 clear, fitted approaches across all 11 starter resources. No gameplay or scenery change since checkpoint 25; per-node worst positions are recorded for further polish.",
+  "coverage": "The headless sweep passed an 8cm target tolerance, with worst measured error 0.0683m. This is one impact phase, not rendered motion or every-angle player approval. Checkpoint-25 evidence remains: 41 resource/equipment cases, two rendered gathering encounters under 3cm, rendered attachment checks, real input/payouts, work sound signal/mute checks, 17-target GPU walk/save and refreshed day/night."
+ },
+ "checkpoint_27": {
+  "tyler_direction": "Cheap route (code only, no new Blender clips, source animation library untouched) plus per-tool arc reshaping; grip may need redoing on the final character (open question 5 stays open).",
+  "grip_method": "Handle cross-section measured from the imported tool mesh (axe radius 1.71cm, pick 2.57cm). Natural power-grip joint proportions 1:1.1:0.65; the handle centre across the shaft is solved so phalanx samples lie on the handle surface (assumed 6.5mm finger radius) and the handle stays clear of the palm; each finger then tunes its own curl. Thumb solved separately (3-parameter search toward a resting point over the curled index/middle fingers). Tool placement moved so the handle lies across the palm base instead of through the knuckles.",
+  "arc_method": "Keys per tool from the right shoulder: ready -> wind-up top (phase .21; axe hand +.12m, pick +.28m above shoulder) -> wrist keeps cocking to .25 -> accelerating downswing with late wrist snap -> unchanged checkpoint-26 impact orientation held .31-.40 -> rebound .47 -> recovery. Two-bone arm solve with explicit elbow hint. Seam closes exactly.",
+  "measured": {
+   "motion_cases": [
+    {
+     "node": "PILOT_THAELUN_01",
+     "contact_error_m": 4.9712741656549e-07,
+     "reach_clamped_samples": 0,
+     "arc_reach_clamped_samples": 0,
+     "max_rendered_attachment_error_m": 0.0,
+     "finger_min_gap_m": -0.00123273009061813,
+     "finger_max_tip_gap_m": 0.00525851374864578,
+     "thumb_min_gap_m": 0.00883673517405987,
+     "grip_frames": 489
+    },
+    {
+     "node": "PILOT_VEYRITE_02",
+     "contact_error_m": 3.95372495631818e-07,
+     "reach_clamped_samples": 0,
+     "arc_reach_clamped_samples": 0,
+     "max_rendered_attachment_error_m": 0.0,
+     "finger_min_gap_m": -0.000350240483880043,
+     "finger_max_tip_gap_m": 0.00290158776938915,
+     "thumb_min_gap_m": 0.00779384388029575,
+     "grip_frames": 471
+    }
+   ],
+   "approach_sweep_worst_m": 0.0649681091308594,
+   "approach_sweep_samples": 130
+  },
+  "lookdev_verdict": {
+   "progress": "Yes, partial. Wind-up now reads as a tool chop/strike rather than the sword arm-fling: hand rises beside/above the head with the tool over the shoulder, pick higher than axe. Single wind-up peak per cycle instead of the sword clip's second unused swing. Handle now sits across the palm instead of passing through the knuckles (clearly visible at checkpoint 26 impact close-ups). Follow-through rebounds the tool up instead of a locked straight arm.",
+   "still_wrong": [
+    "Fingers wrap loosely: from the outside the grip reads as a cupped hook rather than a firm power grip, especially at the wind-up where the hand can look open.",
+    "Two finger/thumb stubs poke above the axe handle in impact/follow back-of-hand views (THAELUN_04).",
+    "Thumb opposition is not convincing in every view; on the pick wind-up the thumb sits apart from the fingers.",
+    "Wind-up top crushes the reference body shoulder/deltoid mesh and pins the elbow high; the arm looks cramped.",
+    "Torso, neck and hips still carry the sword clip at 28 percent; whole-body weight shift for a chop is absent.",
+    "Impact pose is intentionally unchanged (proven contact), so the moment of impact looks much like checkpoint 26.",
+    "Finger contact is measured on bone axes against a cylinder with an assumed finger radius, not skin mesh; handfront captures show near-plane cuts of the handle (camera artefact).",
+    "Only static phases were reviewed; live motion timing/snap feel has not been watched by Tyler."
+   ],
+   "rating": "Grip: small improvement, not acceptable. Arcs: clear improvement in read, not final."
+  },
+  "evidence": [
+   "evidence/grip-review-before.json",
+   "evidence/grip-review-after.json",
+   "evidence/grip-review-legacy.json",
+   "evidence/grip-review-legacy-equivalence.json",
+   "evidence/grip-review/compare/",
+   "evidence/render-gathering-motion.json",
+   "evidence/gathering-approach-sweep.json"
+  ]
+ },
+ "checkpoint_28": {
+  "tyler_direction": "Approved now because hip/torso weight carries over to any final character (unlike grip fine-tuning). Code only, no new Blender clips, source animation library untouched; checkpoint-27 behaviour switchable.",
+  "body_method": "gathering_body_modifier.gd (SkeletonModifier3D, before the arm arc): looping Catmull-Rom channels keyed to the arc phases (wind-up .21, cock .25, impact .31, hold .40, rebound .47): hips fwd/down (axe -3.5cm back/-1.8cm down at wind-up, +2.5cm/-4.5cm at impact; pick slightly larger), hips yaw (opens ~9-10 deg, closes past neutral at impact), spine twist on top (+13-17 deg, lags the hips through .25-.29), pitch (-8/-10 deg extension at wind-up, +11/+14 deg flexion at impact), side bend (+6/+8 deg), working clavicle lift (+10/+14 deg). Spine share 30/35/35 (yaw). Head keeps 65% of its pre-body orientation. Two-bone leg IK pins feet to the pose locked at action start. Work clip Spine/Chest/UpperChest/Neck/Head/RightShoulder take the idle pose in weight mode.",
+  "arc_change": "Weight mode wind-up hand offsets ride the torso rotation and sit lower: axe windup (.17,.10,-.03), pick (.15,.16,-.06) with pick wind-up shaft 125 deg (was 145) to keep tool-head height; impact pose unchanged and still solved exactly.",
+  "iterations": [
+   "First framing rejected (figures small, trunk/leaf occlusion, cropped pick wind-up); BEFORE re-rendered from pristine checkpoint-27 scripts before any after capture.",
+   "First tuning pass lowered the wind-up tool head 9-15cm; raised again (axe +8cm offset, pick +3cm and shaft 145->125 deg)."
+  ],
+  "measured_files": [
+   "evidence/render-gathering-motion.json",
+   "evidence/render-gathering-motion-body-legacy.json",
+   "evidence/gathering-approach-sweep.json",
+   "evidence/gathering-approach-sweep-body-legacy.json",
+   "evidence/body-review-{before,after,legacy}.json",
+   "evidence/body-review-legacy-equivalence.json",
+   "evidence/body-rig-inspect-{baseline,armonly,weight}.json",
+   "evidence/frametime-{weight,legacy}-{a,b}.json"
+  ],
+  "honest_verdict": "Real but modest progress. Wind-up shoulder crush and high elbow clearly reduced; impact reads as committing weight in profile (knees, hips down, chest into the work); follow-through settle subtle; the hips-before-shoulders lead is measured but not readable in stills and has not been watched live. Shoulder/upper-arm mesh still bunches somewhat at the axe wind-up top; reference grey body; not visual acceptance.",
+  "bark_work_face": {
+   "tyler_direction": "Playtest: the axe was not hitting the tree; asked for an auto approach to the selected tree.",
+   "result": "Blade now bites the bark edge and the marker ring hugs the trunk (before: blade in the air beside the trunk, ring floating). Worst tool-to-bark gap 0.205m -> 0.000005m.",
+   "slope_fix": "Downhill approaches strike the trunk at the player's waist height (0.6-1.6m), flat ground unchanged.",
+   "still_untested": "Assisted approach not watched live; facing up to 2.7 deg off the strike point; not visual acceptance."
+  }
+ },
+ "checkpoint_29": {
+  "tyler_direction": "'The axe is backwards, also you need to watch for stuff like this.'",
+  "cause": "Strike constant and arc solve treat tool +X as the blade; the mesh edge is on -X. Present since the tool was first fitted; earlier reviews checked contact, not which part of the head made contact.",
+  "fix": "Axe mesh turned 180 deg about the shaft at load; solver unchanged.",
+  "gate": "check_tool_facing.gd (edge from mesh geometry, not the solver constant).",
+  "verdict": "Measured fixed (0/103 backwards). From the review camera the curved bit now goes into the trunk instead of pointing away; a close edge-side shot would confirm visually. Not watched live by Tyler.",
+  "lesson": "Contact is not correctness: check which part of the tool meets the target, and which way it faces."
+ },
+ "checkpoint_30": {
+  "tyler_direction": "Make it a nice chop; the arms are still messed up.",
+  "before": "Hand jammed beside the ear with the elbow pinned down at the wind-up; straight-line downswing; poke from the chest at impact.",
+  "after": "Overhead wind-up with elbow raised, curved downswing, side-angled impact with the hand out in front.",
+  "still_wrong": "Elbow still bent at impact (punch-like); caused by the short standing distance. Next: stand a step further back for the axe.",
+  "visual_acceptance": false
+ },
+ "checkpoint_31": {
+  "tyler_direction": "Stand a step back so the arm extends; holding Use should step me into reach.",
+  "before": "Assisted approach only existed as flags (records 28-30 overclaimed it); player stood ~0.85m from the face with a bent punch elbow at impact.",
+  "after": "Holding Use steps the player to the chopping stance (0.82m axe, 0.72m default), faces the work face, WASD cancels, 1.2s give-up. Arm reaches out at impact in the side strip.",
+  "input_test_root_cause": "review_gathering_input.gd pins the player with physics off; the assist step and its 1.2s give-up lived only in player._physics_process, so on PILOT_VEYRITE_02 (start outside the 0.72m band) work waited in settling forever (progress 0). Fixed in the game (starter_resources bounds settling with its own 1.2s clock) and in the test (assist disabled for the pinned-player routing test; check_assist.gd covers the step with physics on). Earlier physical_E_held=false run not reproduced; window_focused is now recorded.",
+  "still_wrong": "Wrist: handle in line with the forearm, head blade-down at impact (overhead log-split orientation on a standing trunk) - punch look. Front-quarter strip camera is blocked by the trunk at impact.",
+  "visual_acceptance": false
+ }
+}

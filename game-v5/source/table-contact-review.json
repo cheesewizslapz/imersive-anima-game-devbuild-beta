@@ -1,0 +1,57 @@
+{
+  "checkpoint": 15,
+  "method": "TriangleMesh.intersect_segment in imported mesh coordinates, transformed back into the scene; choose highest surface at each object center, then offset mesh base by 2mm.",
+  "before_measurement": "evidence/table-contact-before.json",
+  "contacts": [
+    {
+      "new_base_y": 1.16796815395355,
+      "object": "FamilyDrinkingVessel_0",
+      "old_gap_m": 0.0830317735671997,
+      "seating_gap_m": 0.002,
+      "surface_y": 1.16596817970276,
+      "xz": [
+        -3.09999990463257,
+        -1.20000004768372
+      ]
+    },
+    {
+      "new_base_y": 1.1679607629776,
+      "object": "FamilyDrinkingVessel_1",
+      "old_gap_m": 0.0830391645431519,
+      "seating_gap_m": 0.002,
+      "surface_y": 1.16596078872681,
+      "xz": [
+        -2.73000001907349,
+        -1.20000004768372
+      ]
+    },
+    {
+      "new_base_y": 1.16794562339783,
+      "object": "FamilyDrinkingVessel_2",
+      "old_gap_m": 0.0830543041229248,
+      "seating_gap_m": 0.002,
+      "surface_y": 1.16594564914703,
+      "xz": [
+        -2.35999989509583,
+        -1.20000004768372
+      ]
+    },
+    {
+      "new_base_y": 1.16834807395935,
+      "object": "SharedTableBowl",
+      "old_gap_m": 0.0826518535614014,
+      "seating_gap_m": 0.002,
+      "surface_y": 1.16634809970856,
+      "xz": [
+        -2.5,
+        -0.800000011920929
+      ]
+    }
+  ],
+  "visual_review": [
+    "Bowl and drinking vessels now visibly rest on the tablecloth in day and night close views.",
+    "Tableware still uses a basic original lathed geometry/material study; source is editable.",
+    "Night interior still has hard/dark local-light shadows; not final lighting acceptance."
+  ],
+  "scope": "Decorative object placement only; no inventory, quest, item recipes or collision changes."
+}

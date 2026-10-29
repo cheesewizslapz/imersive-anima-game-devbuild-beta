@@ -1,0 +1,89 @@
+{
+  "assets": [
+    {
+      "path": "assets/adapted/moss_boulder_01.glb",
+      "source": "rock_moss_set_01",
+      "source_height_m": 1.4726980924606323,
+      "unit_dimensions": [
+        1.5194100447899515,
+        2.287505058124621,
+        1.0
+      ],
+      "triangles": 11000,
+      "provenance": "Adapted from existing Poly Haven CC0 source; UV/materials retained; no source files modified."
+    },
+    {
+      "path": "assets/adapted/moss_boulder_02.glb",
+      "source": "rock_moss_set_01",
+      "source_height_m": 1.261991173028946,
+      "unit_dimensions": [
+        2.1041199826276276,
+        2.586167370210273,
+        1.0
+      ],
+      "triangles": 10996,
+      "provenance": "Adapted from existing Poly Haven CC0 source; UV/materials retained; no source files modified."
+    },
+    {
+      "path": "assets/adapted/moss_boulder_03.glb",
+      "source": "rock_moss_set_01",
+      "source_height_m": 1.0996944606304169,
+      "unit_dimensions": [
+        1.9174257688215406,
+        1.8910575861439018,
+        1.0
+      ],
+      "triangles": 5000,
+      "provenance": "Adapted from existing Poly Haven CC0 source; UV/materials retained; no source files modified."
+    },
+    {
+      "path": "assets/adapted/moss_boulder_04.glb",
+      "source": "rock_moss_set_01",
+      "source_height_m": 1.768319845199585,
+      "unit_dimensions": [
+        1.2031925592342108,
+        1.1110780408611665,
+        1.0
+      ],
+      "triangles": 10589,
+      "provenance": "Adapted from existing Poly Haven CC0 source; UV/materials retained; no source files modified."
+    },
+    {
+      "path": "assets/adapted/moss_boulder_05.glb",
+      "source": "rock_moss_set_01",
+      "source_height_m": 1.205450713634491,
+      "unit_dimensions": [
+        1.5075877515877463,
+        2.4875873134967095,
+        1.0
+      ],
+      "triangles": 16548,
+      "provenance": "Adapted from existing Poly Haven CC0 source; UV/materials retained; no source files modified."
+    },
+    {
+      "path": "assets/adapted/moss_boulder_06.glb",
+      "source": "rock_moss_set_01",
+      "source_height_m": 1.2618526816368103,
+      "unit_dimensions": [
+        1.684810117912413,
+        2.1851228426515825,
+        1.0
+      ],
+      "triangles": 8994,
+      "provenance": "Adapted from existing Poly Haven CC0 source; UV/materials retained; no source files modified."
+    },
+    {
+      "path": "assets/adapted/moss_boulder_07.glb",
+      "source": "boulder_01",
+      "source_height_m": 1.0038301944732666,
+      "unit_dimensions": [
+        1.2672816800617712,
+        1.823350459306536,
+        1.0
+      ],
+      "triangles": 66122,
+      "provenance": "Adapted from existing Poly Haven CC0 source; UV/materials retained; no source files modified."
+    }
+  ],
+  "acceptance": "Runtime study, not visual/collision acceptance"
+}

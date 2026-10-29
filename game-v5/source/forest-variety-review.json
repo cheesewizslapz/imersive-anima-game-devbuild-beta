@@ -1,0 +1,503 @@
+{
+  "checkpoint": 17,
+  "reference": "C:/LocalStudio/Docs/review/full-game-design/references/forest-visual-target-v02.png",
+  "reference_findings": [
+    "Reference has mossy boulder banks and overlapping plants at several heights, not even low scatter.",
+    "Blue compound leaf forms and slender violet flower spikes provide accents within green foliage.",
+    "Keep varied clumps and sunlight openings instead of a grid or full solid wall."
+  ],
+  "implementation": {
+    "blue_fronds": 46,
+    "boulders": [
+      {
+        "asset": "res://assets/adapted/moss_boulder_04.glb",
+        "footprint_radius_m": 2.41282500743866,
+        "height_scale_m": 2.8,
+        "route_center_clearance_m": 6.33237743377686,
+        "terrain_relief_m": 0.276214111003355,
+        "xz": [
+          22.0,
+          26.0
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_01.glb",
+        "footprint_radius_m": 0.777242622723118,
+        "height_scale_m": 0.478666424751282,
+        "route_center_clearance_m": 9.31652927398682,
+        "terrain_relief_m": 0.0384581612491613,
+        "xz": [
+          20.4661865234375,
+          28.6007671356201
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_03.glb",
+        "footprint_radius_m": 1.23287383507594,
+        "height_scale_m": 0.826472580432892,
+        "route_center_clearance_m": 6.1186089515686,
+        "terrain_relief_m": 0.103723259656982,
+        "xz": [
+          20.5043506622314,
+          24.5000839233398
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_05.glb",
+        "footprint_radius_m": 0.913739249761572,
+        "height_scale_m": 0.545756995677948,
+        "route_center_clearance_m": 4.43769836425781,
+        "terrain_relief_m": 0.111640963198511,
+        "xz": [
+          22.0638656616211,
+          23.604211807251
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_04.glb",
+        "footprint_radius_m": 0.867635453296432,
+        "height_scale_m": 0.913013100624084,
+        "route_center_clearance_m": 9.3663501739502,
+        "terrain_relief_m": 0.0531447539864333,
+        "xz": [
+          20.9030113220215,
+          29.0225429534912
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_07.glb",
+        "footprint_radius_m": 2.89562201023102,
+        "height_scale_m": 2.5,
+        "route_center_clearance_m": 6.68417692184448,
+        "terrain_relief_m": 0.406876803994237,
+        "xz": [
+          34.0,
+          19.0
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_01.glb",
+        "footprint_radius_m": 0.952515888178705,
+        "height_scale_m": 0.606317043304443,
+        "route_center_clearance_m": 4.55698394775391,
+        "terrain_relief_m": 0.119643943047265,
+        "xz": [
+          33.8475952148438,
+          21.6237678527832
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_01.glb",
+        "footprint_radius_m": 1.31152195167024,
+        "height_scale_m": 0.867779314517975,
+        "route_center_clearance_m": 4.2719612121582,
+        "terrain_relief_m": 0.162572238613749,
+        "xz": [
+          33.8396682739258,
+          21.9855480194092
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_05.glb",
+        "footprint_radius_m": 0.719231032274872,
+        "height_scale_m": 0.412017583847046,
+        "route_center_clearance_m": 3.9287736415863,
+        "terrain_relief_m": 0.0783890196652146,
+        "xz": [
+          30.8183784484863,
+          19.9570045471191
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_01.glb",
+        "footprint_radius_m": 2.17960536003113,
+        "height_scale_m": 1.5,
+        "route_center_clearance_m": 6.32284545898438,
+        "terrain_relief_m": 0.586753855681309,
+        "xz": [
+          30.0,
+          34.0
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_04.glb",
+        "footprint_radius_m": 0.704410120526968,
+        "height_scale_m": 0.713682174682617,
+        "route_center_clearance_m": 4.65536451339722,
+        "terrain_relief_m": 0.192517261634523,
+        "xz": [
+          30.9463424682617,
+          32.466194152832
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_01.glb",
+        "footprint_radius_m": 1.08658677370567,
+        "height_scale_m": 0.703960180282593,
+        "route_center_clearance_m": 5.46965932846069,
+        "terrain_relief_m": 0.297134237483534,
+        "xz": [
+          32.0412254333496,
+          35.3561096191406
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_05.glb",
+        "footprint_radius_m": 1.07294068565596,
+        "height_scale_m": 0.65522027015686,
+        "route_center_clearance_m": 8.62222766876221,
+        "terrain_relief_m": 0.289589819914619,
+        "xz": [
+          29.3438186645508,
+          37.0071258544922
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_04.glb",
+        "footprint_radius_m": 2.00339197039604,
+        "height_scale_m": 2.3,
+        "route_center_clearance_m": 7.57271242141724,
+        "terrain_relief_m": 0.130354674416594,
+        "xz": [
+          45.0,
+          31.0
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_03.glb",
+        "footprint_radius_m": 0.694179570456579,
+        "height_scale_m": 0.42641282081604,
+        "route_center_clearance_m": 7.68471765518188,
+        "terrain_relief_m": 0.0303849240547294,
+        "xz": [
+          44.1072578430176,
+          29.5820446014404
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_03.glb",
+        "footprint_radius_m": 1.17204315490184,
+        "height_scale_m": 0.781296849250793,
+        "route_center_clearance_m": 7.03499364852905,
+        "terrain_relief_m": 0.0795239676799189,
+        "xz": [
+          46.2287750244141,
+          32.3490219116211
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_03.glb",
+        "footprint_radius_m": 1.09320516541544,
+        "height_scale_m": 0.722748041152954,
+        "route_center_clearance_m": 4.8475489616394,
+        "terrain_relief_m": 0.101556043478197,
+        "xz": [
+          43.8178825378418,
+          33.5423164367676
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_04.glb",
+        "footprint_radius_m": 0.466683137582595,
+        "height_scale_m": 0.423369765281677,
+        "route_center_clearance_m": 6.02738428115845,
+        "terrain_relief_m": 0.0346448044605108,
+        "xz": [
+          45.6461448669434,
+          33.1802406311035
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_03.glb",
+        "footprint_radius_m": 2.27445518493652,
+        "height_scale_m": 1.6,
+        "route_center_clearance_m": 7.88235282897949,
+        "terrain_relief_m": 0.106170815968653,
+        "xz": [
+          42.0,
+          47.0
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_01.glb",
+        "footprint_radius_m": 1.05191664407874,
+        "height_scale_m": 0.678710103034973,
+        "route_center_clearance_m": 4.60442972183228,
+        "terrain_relief_m": 0.0862832802219073,
+        "xz": [
+          42.8135604858398,
+          43.718921661377
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_03.glb",
+        "footprint_radius_m": 0.917636889294751,
+        "height_scale_m": 0.592362761497498,
+        "route_center_clearance_m": 9.12495803833008,
+        "terrain_relief_m": 0.0458447778654083,
+        "xz": [
+          39.849739074707,
+          47.2614784240723
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_05.glb",
+        "footprint_radius_m": 0.792138054766215,
+        "height_scale_m": 0.462146788835526,
+        "route_center_clearance_m": 9.89845275878906,
+        "terrain_relief_m": 0.0376181102380144,
+        "xz": [
+          39.9858474731445,
+          48.2106971740723
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_02.glb",
+        "footprint_radius_m": 2.95390333652496,
+        "height_scale_m": 1.7,
+        "route_center_clearance_m": 7.11764669418335,
+        "terrain_relief_m": 0.112873868609313,
+        "xz": [
+          57.0,
+          38.0
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_04.glb",
+        "footprint_radius_m": 0.746443419194619,
+        "height_scale_m": 0.76501327753067,
+        "route_center_clearance_m": 8.24526882171631,
+        "terrain_relief_m": 0.0234354079537709,
+        "xz": [
+          59.9823608398438,
+          38.4303321838379
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_05.glb",
+        "footprint_radius_m": 1.19228847116977,
+        "height_scale_m": 0.737281084060669,
+        "route_center_clearance_m": 11.1184053421021,
+        "terrain_relief_m": 0.0417458480505277,
+        "xz": [
+          59.3077239990234,
+          34.6965942382813
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_05.glb",
+        "footprint_radius_m": 2.01069683551788,
+        "height_scale_m": 1.3,
+        "route_center_clearance_m": 13.7164297103882,
+        "terrain_relief_m": 0.00801903626052081,
+        "xz": [
+          12.0,
+          29.0
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_02.glb",
+        "footprint_radius_m": 1.34352334690356,
+        "height_scale_m": 0.73396635055542,
+        "route_center_clearance_m": 10.6350727081299,
+        "terrain_relief_m": 6.36150734645985e-05,
+        "xz": [
+          12.4803266525269,
+          25.9485034942627
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_04.glb",
+        "footprint_radius_m": 0.669116261079131,
+        "height_scale_m": 0.67058128118515,
+        "route_center_clearance_m": 15.765157699585,
+        "terrain_relief_m": 0.0136985639216898,
+        "xz": [
+          12.0820302963257,
+          31.1215019226074
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_02.glb",
+        "footprint_radius_m": 1.6706537386056,
+        "height_scale_m": 0.930205106735229,
+        "route_center_clearance_m": 11.552077293396,
+        "terrain_relief_m": 0.0,
+        "xz": [
+          11.7961673736572,
+          26.731725692749
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_05.glb",
+        "footprint_radius_m": 1.4924763010427,
+        "height_scale_m": 0.943683385848999,
+        "route_center_clearance_m": 13.9196071624756,
+        "terrain_relief_m": 0.0176678620335368,
+        "xz": [
+          14.5418739318848,
+          29.7951030731201
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_06.glb",
+        "footprint_radius_m": 2.6033060503006,
+        "height_scale_m": 1.8,
+        "route_center_clearance_m": 12.0415945053101,
+        "terrain_relief_m": 0.0631326613220153,
+        "xz": [
+          -18.0,
+          18.0
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_01.glb",
+        "footprint_radius_m": 1.22489065825669,
+        "height_scale_m": 0.804686188697815,
+        "route_center_clearance_m": 9.78848838806152,
+        "terrain_relief_m": 8.53903276995527e-05,
+        "xz": [
+          -17.5178489685059,
+          15.2686882019043
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_01.glb",
+        "footprint_radius_m": 1.23948935706789,
+        "height_scale_m": 0.81531834602356,
+        "route_center_clearance_m": 14.3803110122681,
+        "terrain_relief_m": 0.0866872544309252,
+        "xz": [
+          -18.5523452758789,
+          20.5607414245605
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_04.glb",
+        "footprint_radius_m": 0.542739134378261,
+        "height_scale_m": 0.516249418258667,
+        "route_center_clearance_m": 11.726131439209,
+        "terrain_relief_m": 0.00951341279763655,
+        "xz": [
+          -16.1215915679932,
+          19.0014133453369
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_03.glb",
+        "footprint_radius_m": 2.54376208305359,
+        "height_scale_m": 1.8,
+        "route_center_clearance_m": 15.6204996109009,
+        "terrain_relief_m": 0.0125758262511226,
+        "xz": [
+          20.0,
+          -20.0
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_05.glb",
+        "footprint_radius_m": 0.715775261158785,
+        "height_scale_m": 0.409641474485397,
+        "route_center_clearance_m": 16.9037761688232,
+        "terrain_relief_m": 0.01455826021579,
+        "xz": [
+          18.6393909454346,
+          -22.5292320251465
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_01.glb",
+        "footprint_radius_m": 1.27562182818513,
+        "height_scale_m": 0.841633439064026,
+        "route_center_clearance_m": 15.3792324066162,
+        "terrain_relief_m": 0.011344631074737,
+        "xz": [
+          17.5735893249512,
+          -21.385124206543
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_06.glb",
+        "footprint_radius_m": 1.3345715507706,
+        "height_scale_m": 0.880370259284973,
+        "route_center_clearance_m": 13.3303050994873,
+        "terrain_relief_m": 0.00122119230383772,
+        "xz": [
+          17.8973407745361,
+          -18.7391357421875
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_05.glb",
+        "footprint_radius_m": 1.3044876229539,
+        "height_scale_m": 0.81442666053772,
+        "route_center_clearance_m": 12.5428009033203,
+        "terrain_relief_m": 0.000577381333119575,
+        "xz": [
+          16.78564453125,
+          -18.5487861633301
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_04.glb",
+        "footprint_radius_m": 1.92150536298752,
+        "height_scale_m": 2.2,
+        "route_center_clearance_m": 11.6619033813477,
+        "terrain_relief_m": 0.00147141727757116,
+        "xz": [
+          -20.0,
+          -14.0
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_02.glb",
+        "footprint_radius_m": 1.1629574737166,
+        "height_scale_m": 0.625648617744446,
+        "route_center_clearance_m": 9.6696720123291,
+        "terrain_relief_m": 0.0,
+        "xz": [
+          -18.936990737915,
+          -11.6922550201416
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_03.glb",
+        "footprint_radius_m": 1.3957253614474,
+        "height_scale_m": 0.947413802146912,
+        "route_center_clearance_m": 12.2272043228149,
+        "terrain_relief_m": 0.00468132009887873,
+        "xz": [
+          -18.9540538787842,
+          -16.3264293670654
+        ]
+      },
+      {
+        "asset": "res://assets/adapted/moss_boulder_02.glb",
+        "footprint_radius_m": 0.964405957007652,
+        "height_scale_m": 0.506541669368744,
+        "route_center_clearance_m": 10.2487173080444,
+        "terrain_relief_m": 0.0,
+        "xz": [
+          -19.1617774963379,
+          -12.5932598114014
+        ]
+      }
+    ],
+    "flower_spires": 38,
+    "moss_material_resources": 7,
+    "rejected_rocks": 1,
+    "scope": "Reference-led decorative flora; no harvest IDs/lore changes. Adapted CC0 rocks have independent simplified convex collision."
+  },
+  "visual_review": [
+    "New rock and flora silhouettes are visible in the trail and close views.",
+    "The first moss-outcrop camera is obscured by an existing large rosette; it is not a clean rock material acceptance view. Other ecology views show the rock/flora combination.",
+    "Bare ground between clumps remains too extensive; add overlapping low foliage next.",
+    "Reference canopy diversity, depth and material finesse still exceed this prototype."
+  ],
+  "route": {
+    "passed": true,
+    "targets": 17,
+    "median_frame_ms": 19.047619047619
+  },
+  "boundary": "Decorative art and rock collision; no new harvest IDs, quests, geography or other makers changed."
+}

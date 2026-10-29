@@ -1,0 +1,57 @@
+{
+  "checkpoint": 19,
+  "counts": {
+    "rocks": 43,
+    "rock_shapes": 7,
+    "cyan_compound_fronds": 46,
+    "green_midstory_variant": 154,
+    "violet_spires": 38,
+    "understory": {
+      "batches": 22,
+      "clusters": 2694,
+      "leaves": 13481,
+      "placement": "Irregular patch fields and radial clumps; centers retain route/house/future-site exclusions. Decorative only.",
+      "triangles_per_leaf": 96
+    }
+  },
+  "errors": {
+    "capture-errors.log": 0,
+    "ecology-errors.log": 0,
+    "rendered-walk-errors.log": 0,
+    "night-errors.log": 0,
+    "detail-errors.log": 0
+  },
+  "route": {
+    "passed": true,
+    "targets": 17,
+    "save_restore": true,
+    "median_ms": 22.2222222222222
+  },
+  "reference_findings": [
+    {
+      "aspect": "Ground structure",
+      "reference": "Overlapping low plants and mossy boulder banks",
+      "current": "43 rocks and dense folded understory now frame the corridor",
+      "remaining": "Leaf variation and near-ground contact/material polish still need work"
+    },
+    {
+      "aspect": "Colour and silhouettes",
+      "reference": "Green base with blue-violet broad foliage and tall violet blooms",
+      "current": "Original cyan compound fronds and violet hooded flower stalks add distinct middle-height forms",
+      "remaining": "Avoid relying on just one shape per accent colour"
+    },
+    {
+      "aspect": "Depth and canopy",
+      "reference": "Layered vegetation fills background gaps and upper canopy",
+      "current": "Dense ground cover, source-attributed moss outcrops, blue/violet accents and 154 irregular bowed green midstory fronds create multiple height layers.",
+      "remaining": "Repeated scanned upper canopy and some distant gaps remain; stronger reference lighting/depth and final material polish still need work."
+    },
+    {
+      "aspect": "Lighting",
+      "reference": "Warm shafts and crisp foreground forms",
+      "current": "Filtered sun and stable shadows; still diffuse/green at distance",
+      "remaining": "Keep art/lighting approval pending"
+    }
+  ],
+  "scope": "Decorative pilot plants and colliding rocks. Descriptive development labels, no canonical species/material IDs or harvest mechanics."
+}
