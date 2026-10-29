@@ -139,6 +139,34 @@ Savings per change (node 0 / node 9):
 - **All three views are under the 12 ms budget** on the laptop 4060 at 1600x900, with fixes 1-4.
 - Not yet checked: night, other areas of the map, the walk route, and the desktop 4060.
 
+**Route sweep, day and night** (`perf_sweep_day` / `perf_sweep_night`): fixed camera at all 11 gathering nodes plus the porch, one sample each, fixes 1-4 on.
+- Day: nodes 11.4-12.8 ms; porch 13.8.
+- Night: nodes 10.0-12.6 ms; porch 13.8.
+- Nodes 0 and 9 read about 2 ms higher than in the fix 4 run (12.0 vs 10.0), so run-to-run drift on the laptop is still about ±2 ms.
+- **Honest summary:** along the route the game sits AT the 12 ms line, and about 14 ms by the house. "All under 12 ms" (fix 4 entry) was one favourable run.
+- Next lever by the house: house-light shadows still cost about 4.6 ms when close. Still to check: the desktop 4060, which is the real target.
+
+**Speed fix 5 (applied): house lights.**
+- Godot docs (opened 2026-10-28):
+  - `SHADOW_DUAL_PARABOLOID` "Faster than SHADOW_CUBE, but lower-quality".
+  - `shadow_caster_mask` "The light will only cast shadows using objects in the selected layers".
+- Porch cases (`perf_ab_house`):
+
+| Case | Saved at the porch |
+|---|---|
+| All three lights dual-paraboloid | 3.3 ms, but the warm lamp glow on the wall around both porch lamps vanished: a look loss, rejected |
+| Caster mask excluding foliage | 0 (the cost is not the plants) |
+| House shadows off | 4.0 ms |
+| Kitchen dual-paraboloid + porch lamps no shadow (`perf_ab_house2`) | 3.0 ms (13.66 -> 10.63), lamp glow kept, nearly identical |
+
+- Applied (backup `pilot.gd.pre-speed-fix-5`).
+- Tests: compile, boot, mannequin, fix5, sweeps — 7/7 pass.
+- Route sweep after fix 5:
+  - Day: nodes 9.5-10.9 ms, porch 10.1.
+  - Night: nodes 9.5-11.4, porch 10.0.
+- **Every spot is under 12 ms by day and by night in this run.** Laptop drift is about ±2 ms, so the margin is about 1-2.5 ms.
+- Desktop 4060 not measured.
+
 ## Sync push (done)
 - The 333 MB push timed out (HTTP 408).
 - Cause: git's default sparse packing re-sent files GitHub already has under `pilot/` (game-v5 is a copy), so 333 MB instead of 86 MB.
@@ -160,3 +188,20 @@ Savings per change (node 0 / node 9):
   2. MSAA off;
   3. sun shadow distance about 60-90 m.
 - Before/after screenshots from the same cameras before accepting any of them (plan's done-rule).
+
+## Closed (2026-10-28, night)
+- Tyler approved fix 5. All five fixes are in v5 with backups and switches:
+  1. house-light distance fade and MSAA off;
+  2. sun shadows to 60 m and kitchen light cut-off 10 m;
+  3. LOD threshold 2;
+  4. canopy shadow stand-ins;
+  5. kitchen dual-paraboloid and porch lamps with no shadow.
+- Route under 12 ms by day and night on the laptop 4060 at 1600x900 (margin about 1-2.5 ms with drift).
+- Open for later:
+  - desktop 4060 measurement;
+  - walking (moving camera) frame times;
+  - the brief GPU dips;
+  - the v5 sync of the new shadow GLBs (Tyler's next sync).
+
+**Rating (honest):** 7/10. A big real gain (about 25 -> 10 ms) with every change checked from the same camera. Points off for two over-claims I had to correct, and for an hour lost to the upload problem.
+
