@@ -24,11 +24,25 @@ func _run():
 	for ability in ["CL01_A01","CL01_A08","CL01_A09","CL01_A02","CL01_A10","CL01_A03"]:
 		m.pending={};m.charge={};m.cooldowns={};m.gcd_ready=0.0;cp.resource=100
 		target.global_position=p.global_position+Vector3(0,0,2)
+		if ability in ["CL01_A01","CL01_A03"]:
+			p.combat_ready_until=Time.get_ticks_msec()/1000.0+6.0
+			p.animator.play("combat/Sword_Idle",0.0)
+			await L.frames(4)
+			L.check(p.animator.current_animation=="combat/Sword_Idle","drawn idle before "+ability)
 		var result=m.try_use(ability)
 		L.check(bool(result.ok),"commit "+ability+" "+str(result))
 		L.check(p.combat_action==ability and p.animator.current_animation=="combat/"+str(p.COMBAT_CLIPS[ability]),"clip "+ability)
 		var wait=3.2 if ability=="CL01_A02" else (0.7 if ability=="CL01_A08" else (1.1 if ability=="CL01_A09" else 0.85))
-		await L.frames(int(wait*60))
+		var transition_hits=[]
+		var blade_points=_blade_mesh_points(p.combat_sword) if ability in ["CL01_A01","CL01_A03"] else []
+		for frame in int(wait*60):
+			await L.frames(1)
+			if not blade_points.is_empty():
+				var sides=_thigh_mesh_hits(p,blade_points)
+				if not sides.is_empty():transition_hits.append("frame %d t=%.3f %s"%[frame,frame/60.0,",".join(sides)])
+		if not blade_points.is_empty():
+			print("LIVE BLADE THIGH ",ability," ","; ".join(transition_hits))
+			L.check(transition_hits.is_empty(),"live blade mesh edge clears thighs "+ability)
 		L.check(p.combat_action=="" and (not p.animator.current_animation.begins_with("combat/") or p.animator.current_animation=="combat/Sword_Idle"),"locomotion after "+ability+" "+p.animator.current_animation)
 	m.pending={};m.gcd_ready=0;cp.resource=100;m.auto_attack=true
 	await L.frames(3)
@@ -58,6 +72,38 @@ func _segments_distance(p1: Vector3, q1: Vector3, p2: Vector3, q2: Vector3) -> f
 	if t<0.0:t=0.0;s=clampf(-c/a,0.0,1.0)
 	elif t>1.0:t=1.0;s=clampf((b-c)/a,0.0,1.0)
 	return (p1+d1*s).distance_to(p2+d2*t)
+func _blade_mesh_points(root: Node3D) -> Array:
+	# Sample the real imported blade triangle edges in sword-local space, including their width.
+	# The guard and handle are excluded; these samples do not prove full surface clearance.
+	var points=[]
+	for mesh in root.find_children("*", "MeshInstance3D", true, false):
+		var transform=Transform3D.IDENTITY
+		var node: Node=mesh
+		while node and node!=root:
+			if node is Node3D:transform=node.transform*transform
+			node=node.get_parent()
+		for surface in mesh.mesh.get_surface_count():
+			var arrays=mesh.mesh.surface_get_arrays(surface)
+			var vertices=arrays[Mesh.ARRAY_VERTEX]
+			var indices=arrays[Mesh.ARRAY_INDEX]
+			for i in range(0, indices.size(), 3):
+				for edge in 3:
+					var a: Vector3=transform*vertices[indices[i+edge]]
+					var b: Vector3=transform*vertices[indices[i+(edge+1)%3]]
+					if a.y<.25 or b.y<.25:continue
+					for step in 5:points.append(a.lerp(b,step/4.0))
+	return points
+func _thigh_mesh_hits(p, points: Array) -> Array:
+	var hand=p.rig.global_transform*p.rig.get_bone_global_pose(p.rig.find_bone("RightHand"))
+	var sword=hand*p.combat_sword.transform
+	var hits=[]
+	for side in ["Left","Right"]:
+		var a: Vector3=_bone_point(p,side+"UpperLeg")
+		var b: Vector3=_bone_point(p,side+"LowerLeg")
+		for point in points:
+			if _segment_distance(sword*point,a,b)<.115:
+				hits.append(side);break
+	return hits
 func _blade_clearance(L,p):
 	# Anatomical proxies in metres, following the animated bones. Point sampling is not a mesh collision test.
 	var capsules=[["LeftUpperLeg","LeftLowerLeg",.115],["RightUpperLeg","RightLowerLeg",.115],
@@ -66,6 +112,9 @@ func _blade_clearance(L,p):
 	var clips=["combat/Sword_Regular_A","combat/Sword_Block","combat/Sword_Block","combat/Sword_Regular_B","combat/Idle_Rail_Call","combat/Sword_Dash","combat/Sword_Idle","ual1/Walk",p.clip_run]
 	var names=["Measured Blow","Iron Guard","Shield Turn","Sweeping Reach","Rallying Call","Driving Charge","Idle","Walk","Run"]
 	var total=0;var hits=0;var failures=[];var segment_hits=0;var segment_failures=[]
+	var blade_points=_blade_mesh_points(p.combat_sword)
+	var edge_hits=0;var edge_failures=[]
+	L.check(not blade_points.is_empty(),"real blade mesh samples exist")
 	p.set_physics_process(false)
 	for c in clips.size():
 		var clip=clips[c];var length=p.animator.get_animation(clip).length
@@ -81,6 +130,12 @@ func _blade_clearance(L,p):
 				# 2026-10-30: drawn-weapon idle is the sword-authored Sword_Idle (a ready stance); clearance is checked below, direction is only reported.
 			var frame_hits=[]
 			var segment_frame_hits=[]
+			var edge_frame_hits=[]
+			for capsule in capsules.slice(0,2):
+				var a: Vector3=_bone_point(p,capsule[0]);var b: Vector3=_bone_point(p,capsule[1])
+				for point in blade_points:
+					if _segment_distance(sword*point,a,b)<capsule[2]:
+						edge_frame_hits.append(str(capsule[0]));break
 			for capsule in capsules:
 				if _segments_distance(sword*Vector3(0,.25,0),sword*Vector3(0,1.40,0),_bone_point(p,capsule[0]),_bone_point(p,capsule[1])) < capsule[2]:
 					segment_frame_hits.append(str(capsule[0])+"/"+str(capsule[1]))
@@ -91,12 +146,16 @@ func _blade_clearance(L,p):
 						var label=str(capsule[0])+"/"+str(capsule[1])
 						if not frame_hits.has(label):frame_hits.append(label)
 			total+=1
+			if not edge_frame_hits.is_empty():
+				edge_hits+=1;edge_failures.append("%s frame %d t=%.3f %s"%[names[c],frame,t,",".join(edge_frame_hits)])
 			if not frame_hits.is_empty():
 				hits+=1;failures.append("%s %.3f %s"%[names[c],t,",".join(frame_hits)])
 			if not segment_frame_hits.is_empty():
 				segment_hits+=1;segment_failures.append("%s %.3f %s"%[names[c],t,",".join(segment_frame_hits)])
 	print("BLADE CLEARANCE %d/%d frames (%.2f%%): %s"%[hits,total,100.0*hits/total,"; ".join(failures)])
 	print("BLADE SEGMENT %d/%d frames (%.2f%%): %s"%[segment_hits,total,100.0*segment_hits/total,"; ".join(segment_failures)])
+	print("BLADE MESH EDGE VS THIGH %d/%d frames, %d points: %s"%[edge_hits,total,blade_points.size(),"; ".join(edge_failures)])
+	L.check(edge_hits==0,"blade mesh edge samples clear thigh proxies")
 	L.check(float(hits)/total<.02,"blade clearance below 2 percent")
 	p.set_physics_process(true)
 func _finish(L):

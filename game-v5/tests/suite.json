@@ -1327,6 +1327,22 @@
       "tier": "all",
       "timeout": 120,
       "status": "active"
+    },
+    {
+      "name": "capture_warrior_grip_baseline",
+      "prefix": "GRIPBASE",
+      "pass": "GRIPBASE RESULT PASS",
+      "args": [
+        "--resolution",
+        "1000x1000",
+        "--script",
+        "res://tests/capture_warrior_grip_baseline.gd",
+        "--",
+        "--opening"
+      ],
+      "tier": "all",
+      "timeout": 300,
+      "status": "active"
     }
   ]
 }

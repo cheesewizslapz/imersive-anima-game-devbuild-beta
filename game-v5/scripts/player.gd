@@ -162,6 +162,13 @@ func _setup_combat_equipment() -> void:
 	combat_shield=load("res://assets/combat/kaykit_adventurers/shield_round.gltf").instantiate();combat_shield.name="STANDIN_KayKitShield";shield_socket.add_child(combat_shield)
 	combat_shield.scale=Vector3.ONE*.8
 	combat_shield.rotation.y=PI
+	_fit_combat_grip.call_deferred()
+
+var combat_grip
+func _fit_combat_grip() -> void:
+	if not rig or not animator or not animator.has_animation("combat/Sword_Idle"):return
+	combat_grip=load("res://scripts/combat_grip_modifier.gd").new();combat_grip.name="CombatGrip";combat_grip.player=self
+	rig.add_child(combat_grip);combat_grip.fit_combat(combat_sword)
 
 func connect_combat(melee: Node) -> void:
 	combat_melee=melee
