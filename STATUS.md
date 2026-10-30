@@ -63,3 +63,5 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 - 2026-10-29 (night): gathering visuals: trunk band removed, stump cut from the real tree (pass), unblockable capture helper, chop arm measured (cause: our code pose), pose v2 candidate default but reviewers failed it (stiff torso, one-handed, deltoid lump). Handoff: docs/specs/rebuild/START-HERE-NEXT-SESSION.md. Branch claude/gather-card, PR open.
 - 2026-10-29 (late): step 1 done. Tyler saw the chop side-by-side and stumps: likes the stump, wants it darker and easier to spot; chop = just make it look good like survival games (step 2). Wants Codex working alongside. Records only, no build.
 - 2026-10-29: CMU 79-1 two-file download and numerical check: two overhead-oriented strokes; 60 fps listing conflicts with 120 fps BVH header; timing reference only pending visual and rate verification. See `docs/research/2026-10-29-cmu-79-1-check.md`.
+
+- 2026-10-29: PC master player body changed to approved mannequin v5; body compatibility, smoke and gather card pass; static capture made, continuous motion review pending (journal/2026-10-29-codex-body-swap.md).
