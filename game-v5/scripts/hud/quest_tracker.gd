@@ -11,6 +11,8 @@ var quest: Node = null        ## quest_runner.gd
 var _title: Label
 var _body: Label
 var _offer: Label
+var _side: Label
+var _tick: float = 0.0
 var lines: Dictionary = {}    ## {title, body, offered: Array} (tests read it)
 
 
@@ -34,6 +36,10 @@ func _ready() -> void:
 	_offer = Style.label(14, Color(0.7, 0.85, 1.0))
 	_offer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(_offer)
+	# 2026-10-30 side quests (scripts/quest/side_quest.gd): title and current stage of each active side quest.
+	_side = Style.label(14, Color(0.86, 0.9, 0.82))
+	_side.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(_side)
 	refresh()
 
 
@@ -68,5 +74,26 @@ func refresh() -> void:
 	var offers: Array[String] = []
 	for q: Variant in lines.offered:
 		offers.append("Offered: %s (not accepted)" % str(q))
+	var sides: Array[String] = []
+	var side_rows: Array = []
+	if is_inside_tree():
+		for n: Node in get_tree().get_nodes_in_group(&"side_quest"):
+			var e: Dictionary = n.call("tracker_entry")
+			if e.has("title"):
+				sides.append("%s\n   %s" % [str(e.title), str(e.text)])
+				side_rows.append(e)
+			elif e.has("offered"):
+				offers.append("Offered: %s (not accepted)" % str(e.offered))
+	lines["sides"] = side_rows
 	_offer.text = "\n".join(offers)
 	_offer.visible = not offers.is_empty()
+	_side.text = "\n".join(sides)
+	_side.visible = not sides.is_empty()
+
+
+## Side-quest counts are recounts of the bag, which change without a campaign revision.
+func _process(delta: float) -> void:
+	_tick -= delta
+	if _tick <= 0.0:
+		_tick = 0.5
+		refresh()

@@ -707,6 +707,10 @@ func _update_markers() -> void:
 			var at: Vector3 = sites.call("pos", id)
 			if at != Vector3.ZERO:
 				want.append(at + Vector3(0, 2.2, 0))
+	# 2026-10-30: active side quests add their next point (scripts/quest/side_quest.gd marker_points).
+	for n: Node in get_tree().get_nodes_in_group(&"side_quest"):
+		for p: Vector3 in n.call("marker_points"):
+			want.append(p)
 	while markers.size() < want.size():
 		var m := Label3D.new()
 		m.name = "ObjectiveMarker"

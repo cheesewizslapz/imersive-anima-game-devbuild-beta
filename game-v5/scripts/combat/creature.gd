@@ -63,6 +63,9 @@ func configure(p_cfg: Dictionary, at: Vector3, p_name: String) -> void:
 	body = Node3D.new()
 	body.name = "STANDIN_" + id
 	add_child(body)
+	if cfg.has("model") and ResourceLoader.exists(str(cfg.model)):
+		_model_body()
+		return
 	var dark := Color(0.22, 0.2, 0.17)
 	for part: Array in [[Vector3(0.7, 0.55, 1.5), Vector3(0, 0.72, 0)], [Vector3(0.45, 0.42, 0.5), Vector3(0, 0.95, 0.85)],
 			[Vector3(0.16, 0.5, 0.16), Vector3(-0.25, 0.25, 0.5)], [Vector3(0.16, 0.5, 0.16), Vector3(0.25, 0.25, 0.5)],
@@ -71,7 +74,42 @@ func configure(p_cfg: Dictionary, at: Vector3, p_name: String) -> void:
 		var m := BoxMesh.new()
 		m.size = part[0]
 		StandIn._part(body, m, part[1], dark, "Part")
-	StandIn.label(body, "%s (Ruvashi scavenger, level %d)" % [p_name, level], 1.6)
+	StandIn.label(body, str(cfg.get("label", "%s (Ruvashi scavenger, level %d)" % [p_name, level])), 1.6)
+
+
+## 2026-10-30: an animated model instead of the box body (for the new creature models as they are made). cfg: model (scene path),
+## model_scale, tint, label, anims {state: clip}. Clips loop; the squash tell is milder so the pose still reads.
+var anim: AnimationPlayer = null
+
+func _model_body() -> void:
+	var m := (load(str(cfg.model)) as PackedScene).instantiate() as Node3D
+	m.scale = Vector3.ONE * float(cfg.get("model_scale", 1.0))
+	body.add_child(m)
+	var tint: Color = cfg.get("tint", Color.WHITE)
+	for mi: Node in m.find_children("*", "MeshInstance3D", true, false):
+		var mesh := (mi as MeshInstance3D).mesh
+		for i: int in mesh.get_surface_count():
+			var old := (mi as MeshInstance3D).get_active_material(i)
+			if old is StandardMaterial3D:
+				var mat := (old as StandardMaterial3D).duplicate() as StandardMaterial3D
+				mat.albedo_color *= tint
+				mat.roughness = 0.85
+				(mi as MeshInstance3D).set_surface_override_material(i, mat)
+	var found := m.find_children("*", "AnimationPlayer", true, false)
+	if not found.is_empty():
+		anim = found[0] as AnimationPlayer
+		for clip: String in anim.get_animation_list():
+			anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR if clip != "Attack" else Animation.LOOP_NONE
+		_play("idle")
+	StandIn.label(body, str(cfg.get("label", display_name)), 1.4)
+
+
+func _play(s: String) -> void:
+	if anim == null:
+		return
+	var clip := str((cfg.get("anims", {}) as Dictionary).get(s, ""))
+	if clip != "" and anim.has_animation(clip):
+		anim.play(clip, 0.15)
 
 
 func _ready() -> void:
@@ -97,7 +135,8 @@ func _set_state(s: String) -> void:
 	state_t = 0.0
 	events.append("%s@%.3f" % [s, clock])
 	if body != null:
-		body.scale = Vector3(1, 0.75, 1) if s == "tell" else Vector3.ONE
+		body.scale = Vector3(1, 0.88 if anim != null else 0.75, 1) if s == "tell" else Vector3.ONE
+	_play(s)
 	state_changed.emit(self, s)
 
 

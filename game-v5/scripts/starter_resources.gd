@@ -46,26 +46,45 @@ func setup(scene) -> void:
 	if not InputMap.has_action("use"):
 		InputMap.add_action("use");var event=InputEventKey.new();event.physical_keycode=KEY_E;InputMap.action_add_event("use",event)
 	_load_state()
-	for entry in catalog.nodes:
-		var contract=catalog.contracts[entry.item]
-		var holder=Node3D.new();holder.name=entry.id;host.world.add_child(holder)
-		var p=Vector2(entry.xz[0],entry.xz[1]);holder.position=Vector3(p.x,host.height_at(p.x,p.y),p.y)
-		var node={"id":entry.id,"item":entry.item,"contract":contract,"root":holder,"xz":p,"point":holder.position+Vector3.UP,"entry":entry}
-		if entry.item=="M_WOODCUTTING_01":_tree(node)
-		else:_ore(node)
-		nodes.append(node);_set_depleted(node,depleted.has(node.id))
+	for entry in catalog.nodes:_make_node(entry)
 	var layer=CanvasLayer.new();layer.name="PilotGatheringStudy";add_child(layer);layer.visible=not host.capture_mode
 	label=Label.new();label.position=Vector2(22,134);label.add_theme_font_size_override("font_size",16);label.add_theme_color_override("font_shadow_color",Color.BLACK);label.add_theme_constant_override("shadow_outline_size",5);layer.add_child(label)
 	progress_bar=ProgressBar.new();progress_bar.position=Vector2(22,226);progress_bar.size=Vector2(420,12);progress_bar.show_percentage=false;progress_bar.max_value=1;progress_bar.visible=false;layer.add_child(progress_bar)
 	_tool_ui(layer)
 	card=load("res://scripts/hud/gather_card.gd").new(self);layer.add_child(card)
-	_gather_interactables()
+	for node in nodes:_node_interactable(node)
 	# Additional nonharvest growth forms belong to the same native species.
 	for entry in [[-15,18,2,1.35],[24,36,3,1.6],[51,29,2,1.75],[65,59,3,1.4],[-18,-13,3,1.6]]:
 		var tree=load("res://assets/adapted/thaelun_young_%02d.glb"%entry[2]).instantiate()
 		host.world.add_child(tree);tree.name="ProtectedMaturingThaelun";tree.position=Vector3(entry[0],host.height_at(entry[0],entry[1])-.05,entry[1]);tree.scale=Vector3.ONE*entry[3];tree.rotation.y=float(entry[0])*.23
 		_tree_materials(tree)
 		var body=StaticBody3D.new();tree.add_child(body);var col=CollisionShape3D.new();var cylinder=CylinderShape3D.new();cylinder.height=3; cylinder.radius=.24;col.shape=cylinder;col.position.y=1.5;body.add_child(col)
+
+
+## 2026-10-30 (side quests "Firewood for the inn" / "Ore for the smith"): nodes can also stand on the STANDIN road strip
+## near the Ford. OpeningMQ02 sets `strip` and calls add_nodes() once the strip exists; _h() reads it there.
+var strip=null
+func _h(x: float,z: float) -> float:
+	if strip!=null and strip.owns(x,z):return strip.height_at(x,z)
+	return host.height_at(x,z)
+
+func _make_node(entry) -> Dictionary:
+	var contract=catalog.contracts[entry.item]
+	var holder=Node3D.new();holder.name=entry.id;host.world.add_child(holder)
+	var p=Vector2(entry.xz[0],entry.xz[1]);holder.position=Vector3(p.x,_h(p.x,p.y),p.y)
+	var node={"id":entry.id,"item":entry.item,"contract":contract,"root":holder,"xz":p,"point":holder.position+Vector3.UP,"entry":entry}
+	if entry.item=="M_WOODCUTTING_01":_tree(node)
+	else:_ore(node)
+	nodes.append(node);_set_depleted(node,depleted.has(node.id))
+	return node
+
+func add_nodes(entries: Array, p_strip) -> void:
+	strip=p_strip
+	for entry in entries:
+		var known=false
+		for n in nodes:
+			if n.id==entry.id:known=true
+		if not known:_node_interactable(_make_node(entry))
 
 func _tree_materials(tree) -> void:
 	for mi in tree.find_children("*","MeshInstance3D",true,false):
@@ -129,7 +148,7 @@ func _add_stump_chips(node,base,tree) -> void:
 		var angle=TAU*(float(i)+rng.randf_range(-.3,.3))/float(count)
 		var radius=base.radius+rng.randf_range(.10,.45)
 		var x=base.center.x+cos(angle)*radius;var z=base.center.z+sin(angle)*radius
-		var y=host.height_at(node.root.position.x+x,node.root.position.z+z)-node.root.position.y+.005
+		var y=_h(node.root.position.x+x,node.root.position.z+z)-node.root.position.y+.005
 		chip.transform=Transform3D(Basis(Vector3.UP,rng.randf_range(0,TAU))*Basis(Vector3.RIGHT,rng.randf_range(-.25,.25)),Vector3(x,y,z))
 		chip.scale=tree.scale*1.8;chips.add_child(chip)  # real axe chips are ~10-16 cm; the raw trunk slivers read too small
 	source.free()
@@ -353,15 +372,14 @@ func _load_state() -> void:
 			owned_tools=equipment.loaned_instances.duplicate(true);equipped_tools=equipment.default_equipped.duplicate(true);migration_pending=true
 
 ## Click targets for the gather card (story mode's interaction.gd picks them; inert elsewhere).
-func _gather_interactables() -> void:
+func _node_interactable(node) -> void:
 	var I=load("res://scripts/quest/interaction.gd")
-	for node in nodes:
-		var tree=str(node.item)=="M_WOODCUTTING_01"
-		var it=I.Interactable.new("GATHER_"+str(node.id),"chop" if tree else "mine",str(catalog.names[node.item].name))
-		it.chest=true;it.range_m=20.0
-		var n=node
-		it.on_use=func(_p): card.open(n)
-		node.root.add_child(it)
+	var tree=str(node.item)=="M_WOODCUTTING_01"
+	var it=I.Interactable.new("GATHER_"+str(node.id),"chop" if tree else "mine",str(catalog.names[node.item].name))
+	it.chest=true;it.range_m=20.0
+	var n=node
+	it.on_use=func(_p): card.open(n)
+	node.root.add_child(it)
 
 func start_chop(node: Dictionary) -> void:
 	if depleted.has(node.id):return

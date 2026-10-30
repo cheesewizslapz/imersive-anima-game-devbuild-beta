@@ -67,6 +67,8 @@ var creatures: Dictionary = {}       ## id -> creature
 var cargo_props: Dictionary = {}
 var market: AudioStreamPlayer = null
 var hud: Label = null
+var side_s25: Node = null
+var sides: Array = []                ## side quests (scripts/quest/side_quest.gd), in offer priority order
 var last_beat: String = ""
 var wave_armed_t: float = -1.0       ## clock when wave 2 was armed (A resolved)
 var clock: float = 0.0
@@ -115,6 +117,7 @@ func setup(pilot: Node) -> void:
 	_build_cargo()
 	_build_creatures()
 	_build_town_people()
+	_build_side_quests()
 	_build_travel_sign()
 	_build_hud()
 	market = AudioStreamPlayer.new()
@@ -358,7 +361,41 @@ func _enter_beat(b: String) -> void:
 		_place_caravan()
 
 
+## 2026-10-30 side quests (docs/research/2026-10-30-side-quest-flow.md): S25 Bartle, S26 Dena, S76 Elda, and the
+## provisional skill quests (Dena firewood, Ketta ore). Ford-side gathering nodes stand by the pasture road.
+const FORD_NODES := [
+	{"id": "FORD_THAELUN_01", "item": "M_WOODCUTTING_01", "xz": [397, 203], "variant": 1, "yaw": 0.4, "scale": 0.92},
+	{"id": "FORD_THAELUN_02", "item": "M_WOODCUTTING_01", "xz": [392, 213], "variant": 2, "yaw": 1.9, "scale": 0.86},
+	{"id": "FORD_THAELUN_03", "item": "M_WOODCUTTING_01", "xz": [427, 210], "variant": 3, "yaw": 3.1, "scale": 0.95},
+	{"id": "FORD_VEYRITE_01", "item": "M_MINING_01", "xz": [388, 177], "variant": 2, "yaw": 0.0, "scale": 1.3},
+	{"id": "FORD_VEYRITE_02", "item": "M_MINING_01", "xz": [393, 169], "variant": 4, "yaw": 1.2, "scale": 1.2},
+]
+
+func _build_side_quests() -> void:
+	var sr: Node = host.get("starter_resources")
+	if sr != null and sr.has_method("add_nodes"):
+		sr.call("add_nodes", FORD_NODES, strip)
+	var gather: GDScript = load("res://scripts/world/side_gather.gd")
+	side_s25 = load("res://scripts/world/side_s25.gd").new()
+	for q: Node in [side_s25, load("res://scripts/world/side_s26.gd").new(), load("res://scripts/world/side_s76.gd").new(),
+			gather.call("firewood"), gather.call("ore")]:
+		add_child(q)
+		q.call("setup", self)
+		sides.append(q)
+
+
+## The giver's side quests get the conversation first, except during that giver's own main beats.
+func _side_talk(key: String) -> bool:
+	for q: Node in sides:
+		if str(q.get("giver")) == key and bool(q.call("talk")):
+			return true
+	return false
+
+
 func _talk_bartle() -> void:
+	# Help, load choice and escort keep priority; the detour is offered and closed at safe pauses.
+	if beat() in ["OPEN12", "OPEN15", "OPEN16", "OPEN17", "OPEN_DONE"] and _side_talk("NPC001"):
+		return
 	match beat():
 		"OPEN10":
 			if bool((dialogue.call("cursor", "OPEN10") as Dictionary).get("done", false)):
@@ -577,6 +614,8 @@ func _arrival_step(delta: float) -> void:
 
 
 func _talk_ketta() -> void:
+	if beat() != "OPEN16" and _side_talk("OPEN_KETTA"):
+		return
 	if beat() == "OPEN16":
 		_say(_lines("OPEN16", "first", "NPC003"), _ketta_done)
 	else:
@@ -584,6 +623,8 @@ func _talk_ketta() -> void:
 
 
 func _talk_elda() -> void:
+	if beat() != "OPEN16" and _side_talk("OPEN_ELDA"):
+		return
 	if beat() != "OPEN16":
 		_say(_lines("OPEN16", "first", "NPC004"))
 		return
@@ -612,6 +653,8 @@ func _after_town_talk() -> void:
 
 
 func _talk_dena() -> void:
+	if beat() != "OPEN17" and _side_talk("OPEN_DENA"):
+		return
 	if beat() == "OPEN17":
 		_say(_lines("OPEN17", "first"), _toast.bind(Callable()))
 	elif beat() == "OPEN_DONE":

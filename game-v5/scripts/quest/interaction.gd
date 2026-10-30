@@ -243,6 +243,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Tyler 2026-10-29: "I don't like E as the interact for things" (E is for dialogue). The council had kept E as a
 	# quiet shortcut; Codex #36 finding 5 flagged it against his words, so E no longer uses world things. press_use()
 	# stays for tests and future key-rebinding. Gathering still holds E until the click card (DECISION-LOG 32) is built.
+	# 2026-10-30 (DECISION-LOG 98: "E is ONLY for dialogue"): E talks to the person in focus and does nothing else.
+	if event is InputEventKey and event.pressed and not event.is_echo() and (event as InputEventKey).physical_keycode == KEY_E:
+		if press_talk():
+			get_viewport().set_input_as_handled()
 
 
 ## A click at a screen point (also what tests call). True when it hit a usable thing.
@@ -271,6 +275,31 @@ func press_use() -> bool:
 	if host != null and host.get("starter_resources") != null:
 		host.starter_resources.cancel_for_combat_or_ui()
 	f.call("act", player())
+	return true
+
+
+## E: start a conversation with the focused person only (kind "talk"); world things stay click-only.
+func press_talk() -> bool:
+	if busy():
+		return false
+	var p := player()
+	if p == null or not p.is_inside_tree():
+		return false
+	var at := p.global_position + Vector3(0, 1.0, 0)
+	var best: Node3D = null
+	var best_d := INF
+	for n: Node in get_tree().get_nodes_in_group(GROUP):
+		var it := n as Node3D
+		if it == null or str(it.get("kind")) != "talk" or not it.is_visible_in_tree() or not bool(it.call("is_available")):
+			continue
+		var d: float = (it.call("interact_position") as Vector3).distance_to(at)
+		if d <= float(it.get("range_m")) and d < best_d:
+			best = it; best_d = d
+	if best == null:
+		return false
+	if host != null and host.get("starter_resources") != null:
+		host.starter_resources.cancel_for_combat_or_ui()
+	best.call("act", p)
 	return true
 
 
@@ -319,7 +348,7 @@ class Interactable extends Node3D:
 
 	## "Talk to Mother", "Use the travel pack" (the click hint).
 	func verb_text() -> String:
-		var verb := str({"talk": "Talk to", "rest": "Rest at", "choose": "Choose at", "collect": "Pick up", "chop": "Chop", "mine": "Mine"}.get(kind, "Use"))
+		var verb := str({"talk": "Talk to", "rest": "Rest at", "choose": "Choose at", "collect": "Pick up", "chop": "Chop", "mine": "Mine", "inspect": "Inspect", "coax": "Coax", "release": "Let go at"}.get(kind, "Use"))
 		return "%s %s" % [verb, display_name if display_name != "" else id]
 
 	func hint_text() -> String:
@@ -328,5 +357,5 @@ class Interactable extends Node3D:
 		if not ev.is_empty() and ev[0] is InputEventKey:
 			var k := ev[0] as InputEventKey
 			key = OS.get_keycode_string(k.physical_keycode if k.physical_keycode != 0 else k.keycode)
-		var verb := str({"talk": "Talk to", "rest": "Rest at", "choose": "Choose at", "collect": "Pick up", "chop": "Chop", "mine": "Mine"}.get(kind, "Use"))
+		var verb := str({"talk": "Talk to", "rest": "Rest at", "choose": "Choose at", "collect": "Pick up", "chop": "Chop", "mine": "Mine", "inspect": "Inspect", "coax": "Coax", "release": "Let go at"}.get(kind, "Use"))
 		return "%s: %s %s" % [key, verb, display_name if display_name != "" else id]

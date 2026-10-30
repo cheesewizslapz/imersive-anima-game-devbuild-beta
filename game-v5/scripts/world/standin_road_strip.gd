@@ -94,7 +94,7 @@ func build(parent: Node3D) -> Node3D:
 	mi.name = "STANDIN_RoadStripGround"
 	mi.mesh = st.commit()
 	var mat := ShaderMaterial.new()
-	mat.shader = load("res://shaders/ford_ground.gdshader")
+	mat.shader = load("res://shaders/s25_road_ground.gdshader")
 	mat.set_shader_parameter("forest_colour", load("res://assets/materials/forest_floor/forest_floor_diff_2k.jpg"))
 	mat.set_shader_parameter("forest_normal", load("res://assets/materials/forest_floor/forest_floor_nor_gl_2k.jpg"))
 	mat.set_shader_parameter("path_colour", load("res://assets/materials/brown_mud_leaves_01/brown_mud_leaves_01_diff_2k.jpg"))
