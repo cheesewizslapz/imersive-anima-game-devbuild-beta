@@ -19,3 +19,7 @@ Agent: Claude Code (Opus 5.5). Branch: claude/docs-decisions-review-bd9286.
 ## Open
 - No Codex CLI found on this PC's PATH, npm global folder or Tools; asked Tyler how Codex should join.
 - Next: step 2 (two-handed survival-game chop, research first) and the stump tone + visibility pass.
+
+## Later: Codex set up, step 2 research
+- Codex CLI (gpt-6.1-terra, full access per Tyler) ran gather_card PASS (36 s) and wrote docs/research/2026-10-29-two-handed-chop-step2.md on its own branch; folded into this branch. Claude spot-checked two quotes (Godot TwoBoneIK3D 'requires a pole target'; Gransfors 'let it slide down the handle'): both real.
+- Recommended route: CMU 79-1 timing (not downloaded yet) + 4-6 hand-keyed poses, both hands baked, small off-hand IK only if needed; 0.65-0.75 m axe. Nothing built. Waiting on Tyler: player body, CMU download.
