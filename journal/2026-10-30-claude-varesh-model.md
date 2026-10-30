@@ -28,3 +28,18 @@
 **Honest rating:** 2/10 toward the finished model. Two scripted tries failed review; a route switch is needed.
 
 **Route switch (Tyler):** a professional real-anatomy base. A Sketchfab API search (hyena, thylacine; downloadable; CC-BY or CC0 only, so NonCommercial and NoDerivs are out) gave four candidates. Their thumbnails were reviewed: two were stylised or low quality; the realistic thylacine has a soft, cat-like face. Tyler picked Pigcraft's 'Realistic Spotted Hyena - Sloping Back' (CC-BY, about 1.9M faces), which has the front-heavy build the Varesh needs. Tyler is downloading it into C:\LocalStudio\Assets\incoming\varesh-base\. The head spec (brief section 12) drives the reshape. Sketchfab is blocked in the browser pane, so the review went through API pages and fetched thumbnails.
+
+**Base imported (2026-10-30 evening)**
+- Tyler made the free Sketchfab account and put the token into Blender himself.
+- AVG's HTTPS scanning blocked Blender's Python (AVG re-signs secure traffic with its own root certificate, which Blender's certifi bundle does not trust). Tyler switched off "Enable HTTPS scanning" in AVG; the import then worked.
+- Licence file confirmed CC-BY-4.0; logged in studio/ASSET-LICENCES.md with the credit line. The model is Tripo AI generated.
+- Prep (`source/prep_varesh_base.py`, headless) welded the 21 pieces: 422,957 duplicate vertices merged, 2 non-manifold edges left, closed. Oriented and scaled to 1.10 m nose to rump. Measured shoulder 0.73 m against the 0.60 m target. Made a 250k copy. Renders are in `evidence/varesh/base/`.
+- The Codex launch was blocked by the session safety check (approvals and sandbox bypass), so Claude did the prep.
+
+**Reshape step 1 (remove ears, mane, AI drips; stiff tail): FAILED, four passes**
+1. Deleting the ears, then a voxel remesh: the open hole made the remesh shred the whole mesh into holes.
+2. Weighted smoothing only: the mesh stayed closed, but thin fins barely shrink; the tail swing made a paddle.
+3. Researched AI-cleanup order (Neural4D/Tripo guides: merge, delete loose, normals, then voxel remesh the closed mesh): the cleanup WORKED (closed, most drips gone). The ears and mane did not shrink, because the high skull crown fell inside the ear zone.
+4. Clamp to the skull line plus a new tail: the ears folded into floppy dog ears with lace holes, the mane clamp left a hard step, and an old tail stub remained. It reads as a dog.
+- Lesson: scripted region edits on an AI scan-like mesh are blind sculpting. Only the researched cleanup (step 3) is a keeper.
+- Stopped per the two-tries rule; the next route needs Tyler.
