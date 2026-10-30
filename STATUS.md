@@ -66,3 +66,5 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 
 - 2026-10-29: PC master player body changed to approved mannequin v5; body compatibility, smoke and gather card pass; static capture made, continuous motion review pending (journal/2026-10-29-codex-body-swap.md).
 - 2026-10-29: Codex two-hand chop blocking failed contact after one reach correction; no clip exported. Wrist markers meet, but edge is 5.31 cm from cylinder and 24.91 cm above target height. See journal/2026-10-29-codex-chop-clip-v1.md.
+
+- 2026-10-29: Codex CMU 79-1 60 fps conversion and intermediate GLB made; converter checks pass. Retarget, axe hold, measurements and review sheets remain incomplete; no Godot run or live integration. Journal: journal/2026-10-29-codex-chop-mocap-v1.md.

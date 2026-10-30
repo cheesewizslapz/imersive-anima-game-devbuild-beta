@@ -1,0 +1,10 @@
+# CMU 79-1 chop mocap v1 ? 2026-10-29
+
+## Goal
+Retarget the approved CMU 79-1 first stroke to mannequin v5, assess the two-hand axe and make comparison captures before any live integration.
+
+## References and plan
+Read `docs/research/2026-10-29-cmu-79-1-check.md` and `docs/research/2026-10-29-two-handed-chop-step2.md`, indexed in `studio/RESEARCH-INDEX.md`; use the existing jump BoneMap path and the source 60 fps timing. The candidate seam is poor; blend the final six frames and measure. This is a single researched attempt, pending engine validation.
+
+## Progress
+Started; measurements and visual assessment pending.
