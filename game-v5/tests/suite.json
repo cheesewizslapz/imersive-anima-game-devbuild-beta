@@ -816,6 +816,23 @@
    "timeout": 600,
    "status": "active",
    "note": "Codex #36 finding 8 (2026-10-29): two unclaimed rewards chain without looping"
+  },
+  {
+   "name": "gather_card",
+   "prefix": "GATHER",
+   "pass": "GATHER RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/test_gather_card.gd",
+    "--",
+    "--opening"
+   ],
+   "tier": "core",
+   "timeout": 240,
+   "status": "active",
+   "note": "Gather card 2026-10-29: click only, 3 swings, no E"
   }
  ]
 }

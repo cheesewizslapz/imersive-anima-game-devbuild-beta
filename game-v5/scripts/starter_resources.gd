@@ -24,6 +24,13 @@ var progress_bar: ProgressBar
 var message=""
 var selected={}
 var in_combat=false
+## Gather card (2026-10-29, Tyler: click only, NO E): click a node -> scripts/hud/gather_card.gd -> Chop sets chop_id.
+## One Chop = one gather of the node's remaining swings; each swing pays 1 item and a third of the XP
+## (canon 3 yield / 10 s / 15 XP unchanged, split per the 2026-10-27 research). swings_paid persists per node, so
+## stopping and restarting cannot pay a swing twice; the node depletes when all its swings are paid.
+var chop_id:=""
+var swings_paid:={}
+var card=null
 ## Checkpoint 28 assisted approach ("auto check that tree"): holding Use beside a selected node walks the
 ## player the last short distance into tool reach and faces the real work face. It never starts or grants
 ## work by itself; the normal finite hold still owns the reward (chapter 60: no automatic gathering).
@@ -51,6 +58,8 @@ func setup(scene) -> void:
 	label=Label.new();label.position=Vector2(22,134);label.add_theme_font_size_override("font_size",16);label.add_theme_color_override("font_shadow_color",Color.BLACK);label.add_theme_constant_override("shadow_outline_size",5);layer.add_child(label)
 	progress_bar=ProgressBar.new();progress_bar.position=Vector2(22,226);progress_bar.size=Vector2(420,12);progress_bar.show_percentage=false;progress_bar.max_value=1;progress_bar.visible=false;layer.add_child(progress_bar)
 	_tool_ui(layer)
+	card=load("res://scripts/hud/gather_card.gd").new(self);layer.add_child(card)
+	_gather_interactables()
 	# Additional nonharvest growth forms belong to the same native species.
 	for entry in [[-15,18,2,1.35],[24,36,3,1.6],[51,29,2,1.75],[65,59,3,1.4],[-18,-13,3,1.6]]:
 		var tree=load("res://assets/adapted/thaelun_young_%02d.glb"%entry[2]).instantiate()
@@ -278,7 +287,7 @@ func _save_state() -> void:
 	var temporary=save_path+".tmp"
 	var file=FileAccess.open(temporary,FileAccess.WRITE)
 	if not file:message="Cannot save gathering state.";return
-	file.store_string(JSON.stringify({"schema":2,"inventory":inventory,"xp":xp,"depleted":depleted,"owned_tools":owned_tools,"equipped_tools":equipped_tools},"\t"));file.close()
+	file.store_string(JSON.stringify({"schema":2,"inventory":inventory,"xp":xp,"depleted":depleted,"swings_paid":swings_paid,"owned_tools":owned_tools,"equipped_tools":equipped_tools},"\t"));file.close()
 	if DirAccess.rename_absolute(ProjectSettings.globalize_path(temporary),destination)==OK:migration_pending=false
 	else:message="Cannot commit gathering save; prior snapshot retained."
 
@@ -287,18 +296,41 @@ func _load_state() -> void:
 	if not FileAccess.file_exists(save_path):return
 	var data=JSON.parse_string(FileAccess.get_file_as_string(save_path))
 	if data is Dictionary and int(data.get("schema",0)) in [1,2]:
-		inventory=data.get("inventory",{});xp=data.get("xp",{"SK03":0,"SK08":0});depleted=data.get("depleted",{})
+		inventory=data.get("inventory",{});xp=data.get("xp",{"SK03":0,"SK08":0});depleted=data.get("depleted",{});swings_paid=data.get("swings_paid",{})
 		if int(data.schema)==2:
 			owned_tools=data.get("owned_tools",{});equipped_tools=data.get("equipped_tools",{})
 		else:
 			owned_tools=equipment.loaned_instances.duplicate(true);equipped_tools=equipment.default_equipped.duplicate(true);migration_pending=true
+
+## Click targets for the gather card (story mode's interaction.gd picks them; inert elsewhere).
+func _gather_interactables() -> void:
+	var I=load("res://scripts/quest/interaction.gd")
+	for node in nodes:
+		var tree=str(node.item)=="M_WOODCUTTING_01"
+		var it=I.Interactable.new("GATHER_"+str(node.id),"chop" if tree else "mine",str(catalog.names[node.item].name))
+		it.chest=true;it.range_m=20.0
+		var n=node
+		it.on_use=func(_p): card.open(n)
+		node.root.add_child(it)
+
+func start_chop(node: Dictionary) -> void:
+	if depleted.has(node.id):return
+	chop_id=str(node.id);require_release=false;message=""
+
+func stop_chop() -> void:
+	chop_id="";_reset_action()
+
+func gather_duration(node: Dictionary) -> float:
+	var implement=_tool_for(node)
+	if implement.is_empty():return 0.0
+	return float(node.contract.seconds)*(1.0-minf(.30,maxi(0,int(implement.band)-1)*.02))
 
 func _reset_action() -> void:
 	active="";progress=0;active_tool_instance=""
 	if host and host.player and host.player.gathering_visual:host.player.gathering_visual.stop()
 
 func cancel_for_combat_or_ui() -> void:
-	_reset_action();require_release=true
+	_reset_action();require_release=true;chop_id=""
 
 func _working_surface(node: Dictionary,position: Vector3) -> Dictionary:
 	# Selection remains 2.8m; finite work requires a surface within real tool reach.
@@ -363,12 +395,26 @@ func _step(node: Dictionary,held: bool,delta: float,now: float,position: Vector3
 	progress+=delta
 	if host and host.player and host.player.gathering_visual:host.player.gathering_visual.update_work(delta,node,implement,surface)
 	var duration=float(c.seconds)*(1.0-minf(.30,maxi(0,int(implement.band)-1)*.02))
-	if progress<duration:return false
-	inventory[node.item]=int(inventory.get(node.item,0))+int(c.yield_count)
-	xp[c.gathering_skill]=int(xp.get(c.gathering_skill,0))+int(c.xp)
-	depleted[node.id]=now;_set_depleted(node,true);cancel_for_combat_or_ui();_save_state()
-	message="Collected %d %s · +%d %s XP"%[c.yield_count,catalog.names[node.item].name,c.xp,"Woodcutting" if c.gathering_skill=="SK08" else "Mining"]
-	return true
+	var total=int(c.yield_count)
+	var per=duration/float(total)
+	if progress<per:return false
+	# one swing done: +1 item and a third of the XP, then the next swing starts from 0
+	progress-=per
+	var paid=int(swings_paid.get(node.id,0))+1
+	swings_paid[node.id]=paid
+	var gain_xp=int(c.xp)/total+(int(c.xp)%total if paid==total else 0)
+	inventory[node.item]=int(inventory.get(node.item,0))+1
+	xp[c.gathering_skill]=int(xp.get(c.gathering_skill,0))+gain_xp
+	var item_name=str(catalog.names[node.item].name)+(" Wood" if str(node.item)=="M_WOODCUTTING_01" else "")
+	var skill_name="Woodcutting" if c.gathering_skill=="SK08" else "Mining"
+	message="+1 %s · +%d %s XP"%[item_name,gain_xp,skill_name]
+	if card:card.show_gain("+1 %s   +%d %s XP"%[item_name,gain_xp,skill_name])
+	if paid>=total:
+		swings_paid.erase(node.id)
+		depleted[node.id]=now;_set_depleted(node,true);cancel_for_combat_or_ui()
+		message="Collected %d %s · +%d %s XP"%[total,item_name,int(c.xp),skill_name]
+	_save_state()
+	return paid>=total
 
 ## Chopping stance distances (feet to the work face, horizontal). The axe stands a step back so the arm can
 ## extend into the chop; the 0.95m reach rule still applies. Only nudges when outside the comfortable band.
@@ -423,7 +469,11 @@ func _process(delta: float) -> void:
 	for node in nodes:
 		var distance=position.distance_to(node.root.position)
 		if distance<closest and _line_clear(node):selected=node;closest=distance
-	var held=Input.is_action_pressed("use",true)
+	# Tyler 2026-10-29: no E. The work runs while Chop is on for the node in reach; walking away stops it.
+	if chop_id!="" and (selected.is_empty() or str(selected.id)!=chop_id):
+		var target=nodes.filter(func(n): return str(n.id)==chop_id)
+		if target.is_empty() or position.distance_to(target[0].root.position)>3.2:stop_chop()
+	var held=chop_id!="" and not selected.is_empty() and str(selected.id)==chop_id
 	_assist(selected,held,position)
 	if tool_panel.visible or get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit:cancel_for_combat_or_ui()
 	else:_step(selected,held,delta,now,position)
@@ -437,8 +487,7 @@ func _process(delta: float) -> void:
 			elif int(levels[c.gathering_skill])<int(c.minimum_skill_level):prompt+=" · requires skill level %d (current %d)"%[c.minimum_skill_level,levels[c.gathering_skill]]
 			elif int(implement.band)<int(c.tool_rule.minimum_band):prompt+=" · requires tool band %d"%c.tool_rule.minimum_band
 			elif not _within_work_reach(_working_surface(selected,position),position):prompt+=" · step closer to the exposed surface"
-			else:prompt+=" · Auto: %s · hold %s: %.1f / %.1fs"%[implement.definition.name,_use_label(),progress,float(c.seconds)*(1.0-minf(.30,maxi(0,int(implement.band)-1)*.02))]
-	if require_release and held:prompt+=" · release Use before starting again"
+			else:prompt+=" · Auto: %s · click it, then Chop"%implement.definition.name
 	progress_bar.visible=not active.is_empty()
 	if not active.is_empty() and not selected.is_empty():
 		var implement=_tool_for(selected)
