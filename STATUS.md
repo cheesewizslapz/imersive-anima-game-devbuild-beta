@@ -68,3 +68,5 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 - 2026-10-29: Codex two-hand chop blocking failed contact after one reach correction; no clip exported. Wrist markers meet, but edge is 5.31 cm from cylinder and 24.91 cm above target height. See journal/2026-10-29-codex-chop-clip-v1.md.
 
 - 2026-10-29: Codex CMU 79-1 60 fps conversion and intermediate GLB made; converter checks pass. Retarget, axe hold, measurements and review sheets remain incomplete; no Godot run or live integration. Journal: journal/2026-10-29-codex-chop-mocap-v1.md.
+
+- 2026-10-29: CMU 79-1 chop candidate retargeted and sampled; corrected 1.10 m axe model offset, but crossed legs and distant captures fail visual review. Contact and collision remain unverified; no live integration. See journal/2026-10-29-codex-chop-mocap-v1.md.
