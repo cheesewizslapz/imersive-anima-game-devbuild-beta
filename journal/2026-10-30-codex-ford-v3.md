@@ -22,3 +22,10 @@ Not accepted: 0% of the four ordered items finished in the live game. The test p
 1. Map and photograph each actual doorway; finish and verify blended paths from the street to each.
 2. Use a different layered backdrop solution for horizon gaps without a wall of duplicated trunks; review arrival, inn and stall-side angles and measure performance.
 3. Only after those pass, complete goods, lighting, townsfolk and the sign/stall restyle, then rerun the requested checks and review in motion.
+
+## Checks after rollback
+`python -I tests/run_suite.py --tier core` passed 18/18 including import, smoke jobs, mq02_flow and the tour (20261030-044306). The restored tour image was inspected and still shows the existing horizon gap; a passing regression score does not mean the art passed. `python -I tests/run_suite.py --job playthrough` passed 2/2 including import (20261030-044902); it is staged and does not establish continuous human play. The restored ground and tree scripts matched their pre-attempt backup hashes. No golden was approved. A Ford review capture script and suite entry remain in the live game for repeatable inspection.
+
+## Claude review (after Codex rolled back)
+- Claude judged the prototype better than the live Ford (path blends into the forest floor; the dense tree screen closes the skyline and matches the homestead forest Tyler likes) and re-applied it from Codex's backup (camp_ford_art.gd, standin_road_strip.gd, shaders/ford_ground.gdshader; live copies backed up to C:\LocalStudio\Backups\ford-live-before-prototype-2026-10-30). smoke + mq02_flow PASS; tour flagged only 09_ford_inn_exterior (expected: new trees behind the stand-in inn); golden approved after review.
+- Still open in this item: path branches to each door unverified; street life and restyle (items 3-4) next; tour 10/12 show sword+shield drawn indoors because the staged tour runs an ability just before (6 s drawn window).
