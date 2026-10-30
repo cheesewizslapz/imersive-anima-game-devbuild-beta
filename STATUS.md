@@ -1,5 +1,8 @@
 # Status (2026-10-19)
 
+## Varesh model (2026-10-30)
+- Designed and researched with Tyler. Two scripted block-outs failed review (Tyler: the whole thing needs work); a base-model route switch is pending. See `journal/2026-10-30-claude-varesh-model.md`.
+
 ## Opening side quests (2026-10-30)
 - Built with stand-in art: S25, S26, S76 and two skill quests (firewood, ore); flow test and core 20/20 PASS (scripted, untested by a human). New pack hunter and lizard models next. See `journal/2026-10-30-codex-side-quests.md`.
 

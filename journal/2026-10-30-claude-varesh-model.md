@@ -1,0 +1,30 @@
+# Varesh (Lantern Wolf) model — Claude, 2026-10-30 (in progress)
+
+**Goal:** a new, detailed Varesh model for the S76 pack, replacing the labelled box. Tyler: "dont use any old assets ... lets make new ones as we go".
+
+**Decisions (Tyler, tap answers, in studio/DECISION-LOG.md):**
+- S76 pack = canon Varesh (CR002); a small R01 pack of young strays.
+- Look = direction A "Brand-Jaw".
+- 1.1 m = nose to rump; the tail is extra.
+- Strays are level 6-8, about 90% scale, and use only the light attack.
+- Big moves: signature = flank split, then the leader's pounce (interruptible); committed = double pounce.
+
+**Research:** a 6-angle workflow (anatomy and light organ, look method, Blender build, fur, rig and clips, local rules), a writer and a critic produced `docs/research/2026-10-30-varesh-model.md`. Claude checked the canon claims against creatures.csv and creature_attacks.csv; they are correct.
+
+**Block-out**
+- Built by `source/build_varesh_blockout.py` (v5 game, headless Blender 5.2, nothing on screen, prints DONE). Renders are in `evidence/varesh/`.
+- **Try 1 FAILED:** joined spheres read as a balloon animal, round and cute (the same "blobby" lesson as the mannequin). Moved to `evidence/varesh/try1`.
+- **Try 2:** lofted cross-sections (the standard creature block-out). Measured 1.12 m nose to rump, 0.60 m shoulder, chest keel at 0.27 m. One fix pass: the leg tops are now buried in the body, paws added, brow narrowed, lens moved under the brow.
+- **Try 2 verdict (zoomed review):**
+  - The body and leg silhouette pass for a block-out: lean, low, front-heavy stalker, not an Earth wolf.
+  - The head FAILS. It reads as a dolphin or opossum: pointed snout, smiling mouth line, thin flat brow strip, round mouse-like ears. It has no menace.
+- Tyler, after seeing try 2: "the whole thing needs work", not just the head. Both tries failed review, so under the two-tries rule there is no third blind scripted try.
+- What has worked for us (records): every approved visual started from a professional-quality base that we adapted: mannequin v5, the ready-made chop clip, scanned Ford props, stumps cut from the real trunk. Every model built from scratch out of script shapes failed: the Skin mannequin three times, and Varesh tries 1 and 2.
+- A head-and-skull research pass (skull ratios, menace vs cute, local references) is running; it feeds any route.
+- Next: switch route (Tyler picks), e.g. a high-detail generated or licensed base model adapted to the canon design. Not the old asset library.
+
+**Not done:** sculpt, retopo, UVs, textures, fur, rig, clips, Godot hook-up. Nothing has been tested in the game.
+
+**Honest rating:** 2/10 toward the finished model. Two scripted tries failed review; a route switch is needed.
+
+**Route switch (Tyler):** a professional real-anatomy base. A Sketchfab API search (hyena, thylacine; downloadable; CC-BY or CC0 only, so NonCommercial and NoDerivs are out) gave four candidates. Their thumbnails were reviewed: two were stylised or low quality; the realistic thylacine has a soft, cat-like face. Tyler picked Pigcraft's 'Realistic Spotted Hyena - Sloping Back' (CC-BY, about 1.9M faces), which has the front-heavy build the Varesh needs. Tyler is downloading it into C:\LocalStudio\Assets\incoming\varesh-base\. The head spec (brief section 12) drives the reshape. Sketchfab is blocked in the browser pane, so the review went through API pages and fetched thumbnails.
