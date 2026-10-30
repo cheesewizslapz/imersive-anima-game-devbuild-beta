@@ -25,6 +25,11 @@ var arc_mode="tool_arcs"
 var body_mode="weight"
 var body_modifier
 const WORK_CLIP="profession/OneHandWork"
+## 2026-10-29 (Tyler: "just get a working animation"): the axe plays the plain UAL TreeChopping clip that ships
+## inside mannequin_grey.glb, with the code arc/body/grip modifiers switched off while it plays.
+## "-- --chop-legacy" restores the code-posed chop on OneHandWork.
+const CHOP_CLIP="chop/TreeChopping"
+var plain_chop=false
 
 func setup(player) -> void:
 	actor=player
@@ -32,7 +37,9 @@ func setup(player) -> void:
 	if OS.get_cmdline_user_args().has("--grip-legacy"):grip_mode="legacy";arc_mode="sword_clip";body_mode="arm_only"
 	# Review switch: run with "-- --body-legacy" to restore the checkpoint-27 body (sword-clip torso at 28%, no weight shift).
 	if OS.get_cmdline_user_args().has("--body-legacy"):body_mode="arm_only"
-	if actor and actor.animator:_build_work_clip()
+	if actor and actor.animator:
+		_build_work_clip()
+		if not OS.get_cmdline_user_args().has("--chop-legacy"):_add_plain_chop()
 	var parent: Node3D=self
 	if actor and actor.rig:
 		socket=BoneAttachment3D.new();socket.name="ProfessionRightHand";socket.bone_name="RightHand";actor.rig.add_child(socket);parent=socket
@@ -106,6 +113,19 @@ func _build_work_clip() -> void:
 	var library=AnimationLibrary.new();library.add_animation("OneHandWork",clip)
 	actor.animator.add_animation_library("profession",library)
 
+func _add_plain_chop() -> void:
+	# The body glb carries its own AnimationPlayer with the same root (the visual), so its track paths fit ours.
+	for player in actor.visual.find_children("*","AnimationPlayer",true,false):
+		if player==actor.animator or not player.has_animation("TreeChopping"):continue
+		var clip=player.get_animation("TreeChopping").duplicate(true);clip.loop_mode=Animation.LOOP_LINEAR
+		var library=AnimationLibrary.new();library.add_animation("TreeChopping",clip)
+		actor.animator.add_animation_library("chop",library)
+		return
+
+func _set_code_pose(on: bool) -> void:
+	for modifier in [contact_modifier,body_modifier,grip_modifier]:
+		if modifier:modifier.active=on
+
 func _align_grip(root: Node3D) -> void:
 	var rig=actor.rig
 	var index=rig.get_bone_rest(rig.find_bone("RightIndexProximal")).origin
@@ -119,6 +139,7 @@ func _align_grip(root: Node3D) -> void:
 func stop() -> void:
 	if not working:return
 	working=false;active_clip="";contact_surface={}
+	if plain_chop:plain_chop=false;_set_code_pose(true)
 	for node in tools.values():node.visible=false
 	if actor.animator:actor.animator.play("ual1/Idle",.15)
 
@@ -128,9 +149,10 @@ func update_work(delta: float,node: Dictionary,implement: Dictionary,surface: Di
 	if not tools.has(kind) or not actor.animator.has_animation(WORK_CLIP):return
 	if not working:
 		working=true;clock=0;last_cycle=-1;action_serial+=1
-		actor.animator.get_animation(WORK_CLIP).loop_mode=Animation.LOOP_LINEAR
-		actor.animator.play(WORK_CLIP,.12,actor.animator.get_animation(WORK_CLIP).length/1.45)
-		active_clip=WORK_CLIP
+		active_clip=CHOP_CLIP if kind=="AXE" and actor.animator.has_animation(CHOP_CLIP) else WORK_CLIP
+		plain_chop=active_clip==CHOP_CLIP;_set_code_pose(not plain_chop)
+		actor.animator.get_animation(active_clip).loop_mode=Animation.LOOP_LINEAR
+		actor.animator.play(active_clip,.12,actor.animator.get_animation(active_clip).length/1.45)
 	family=kind;tool=tools[kind];contact_surface=surface
 	for key in tools:tools[key].visible=key==kind
 	clock+=delta

@@ -105,7 +105,7 @@ func _ready() -> void:
 	var shape=CapsuleShape3D.new();shape.radius=.34;shape.height=1.8
 	var col=CollisionShape3D.new();col.shape=shape;col.position.y=.9;add_child(col)
 	floor_max_angle=deg_to_rad(43);floor_snap_length=.5
-	visual=load("res://assets/character/standin_body.glb").instantiate();add_child(visual)
+	visual=load("res://assets/characters/mannequin/mannequin_grey.glb").instantiate();add_child(visual)
 	visual.name="ScaleAndMotionReference"
 	for mesh in visual.find_children("*","MeshInstance3D",true,false):visual_meshes.append(mesh)
 	for node in visual.find_children("*","Skeleton3D",true,false):rig=node;break

@@ -1,6 +1,6 @@
 """ASF/AMC (CMU Graphics Lab mocap) -> BVH, for retargeting a CMU clip onto the v5 mannequin (2026-10-29, jump).
 
-Usage:  python -I source/asfamc_to_bvh.py <subject.asf> <trial.amc> <out.bvh> [first_frame last_frame]
+Usage:  python -I source/asfamc_to_bvh.py <subject.asf> <trial.amc> <out.bvh> [first_frame last_frame] [--fps FPS]
 
 Conventions (CMU / Acclaim ASF/AMC):
 - ASF lengths are in "length" units: metres = value / units.length * 0.0254 (CMU: length 0.45 -> inches).
@@ -8,9 +8,10 @@ Conventions (CMU / Acclaim ASF/AMC):
 - AMC gives each bone's dof angles in degrees; M = Rz(rz) * Ry(ry) * Rx(rx) (missing dofs are 0).
 - Rest frames in BVH are world-aligned, so the BVH joint rotation for bone b is L = C * M * C^-1, and the joint for
   bone b sits at the END of its parent bone (offset = parent.direction * parent.length).
-- CMU AMC runs at 120 fps; frames can be cut with first/last.
+- Default rate is 120 fps; use --fps for trials with another documented rate. Frames can be cut with first/last.
 Reads text only; writes one BVH file. No network, no execution of the input files.
 """
+import argparse
 import math
 import sys
 
@@ -112,9 +113,17 @@ def parse_amc(path):
 
 
 def main():
-    asf, amc, out = sys.argv[1], sys.argv[2], sys.argv[3]
-    first = int(sys.argv[4]) if len(sys.argv) > 4 else 0
-    last = int(sys.argv[5]) if len(sys.argv) > 5 else -1
+    parser = argparse.ArgumentParser()
+    parser.add_argument('asf')
+    parser.add_argument('amc')
+    parser.add_argument('out')
+    parser.add_argument('first', nargs='?', type=int, default=0)
+    parser.add_argument('last', nargs='?', type=int, default=-1)
+    parser.add_argument('--fps', type=float, default=120.0)
+    args = parser.parse_args()
+    if not math.isfinite(args.fps) or args.fps <= 0:
+        parser.error('--fps must be finite and positive')
+    asf, amc, out, first, last = args.asf, args.amc, args.out, args.first, args.last
     bones, children, scale = parse_asf(asf)
     frames = parse_amc(amc)
     frames = frames[first:(last if last > 0 else len(frames))]
@@ -148,7 +157,7 @@ def main():
     lines.append('}')
     lines.append('MOTION')
     lines.append('Frames: %d' % len(frames))
-    lines.append('Frame Time: %.6f' % (1.0 / 120.0))
+    lines.append('Frame Time: %.6f' % (1.0 / args.fps))
     for f in frames:
         vals = []
         r = f.get('root', [0, 0, 0, 0, 0, 0])
