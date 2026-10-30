@@ -1,8 +1,12 @@
-﻿extends RefCounted
+extends RefCounted
 ## Exterior dressing. Positions remain separate from opening marker and interaction nodes.
 const KIT = "res://assets/adapted/camp_kit/"
 const CAMP = "res://assets/adapted/camp/"
 const FORD = "res://assets/adapted/ford/"
+const FORD_PROPS = "res://assets/adapted/ford_props/"
+## 2026-10-30: props and logs settle 4 cm into the soil so none reads as floating where the sampled ground and the
+## rendered terrain differ by a few centimetres (Tyler: finish the camp before moving on).
+const SINK = 0.04
 var host: Node
 var sites: RefCounted
 func setup(h: Node, s: RefCounted) -> RefCounted:
@@ -27,6 +31,42 @@ func place(parent: Node3D, path: String, x: float, z: float, size: Vector3, angl
     muted.albedo_color = Color(0.26, 0.19, 0.12) if "teal" in tag else Color(0.65, 0.32, 0.09)
     if "lamp" in tag: muted.emission_enabled = true; muted.emission = Color(0.65, 0.22, 0.04); muted.emission_energy_multiplier = 0.5
     part.material_override = muted
+ if path.ends_with("kit_signpost.glb"):
+  for part in model.find_children("*", "MeshInstance3D", true, false):
+   var tag = str(part.name).to_lower()
+   if "plank" in tag or "wood" in tag or "teal" in tag or "rope" in tag or "stone" in tag:
+    var wood = StandardMaterial3D.new(); wood.albedo_color = Color(.30,.22,.15); wood.roughness = 1.0; part.material_override = wood
+ # Ford-only finish: weathered wood, stone and canvas on the existing models.
+ if path.ends_with("kit_lantern_post.glb") or path.ends_with("kit_fence.glb"):
+  for part in model.find_children("*", "MeshInstance3D", true, false):
+   var tag = str(part.name).to_lower()
+   if "lamp" in tag: continue
+   var finish = StandardMaterial3D.new(); finish.roughness = 1.0
+   finish.albedo_color = Color(.35,.34,.31) if "stone" in tag else Color(.25,.19,.13)
+   part.material_override = finish
+ if path.ends_with("prp_wagon_bartle.glb"):
+  for part in model.find_children("*", "MeshInstance3D", true, false):
+   for surface in part.mesh.get_surface_count():
+    var old = part.mesh.surface_get_material(surface)
+    if old == null: continue
+    var tag = str(old.resource_name)
+    var finish = StandardMaterial3D.new(); finish.roughness = 1.0
+    if "Canvas" in tag or "Sack" in tag or "Fiber" in tag: finish.albedo_color = Color(.39,.35,.27)
+    elif "Timber" in tag or "Post" in tag: finish.albedo_color = Color(.27,.20,.14)
+    else: continue
+    part.set_surface_override_material(surface,finish)
+ if "prp_market_stall_" in path:
+  for part in model.find_children("*", "MeshInstance3D", true, false):
+   for surface in part.mesh.get_surface_count():
+    var old = part.mesh.surface_get_material(surface)
+    if old == null: continue
+    var tag = str(old.resource_name)
+    if "Goods" in tag or "TyFiber" in tag:
+     var invisible = StandardMaterial3D.new(); invisible.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; invisible.albedo_color = Color(1,1,1,0); part.set_surface_override_material(surface,invisible)
+    elif "Awning" in tag:
+     var canvas = old.duplicate() as StandardMaterial3D; canvas.albedo_color = Color(.38,.32,.24); canvas.roughness = 1.0; part.set_surface_override_material(surface,canvas)
+    elif "Timber" in tag or "ThaelunPost" in tag:
+     var wood = old.duplicate() as StandardMaterial3D; wood.albedo_color = Color(.30,.22,.15); wood.roughness = 1.0; part.set_surface_override_material(surface,wood)
  var body = StaticBody3D.new(); root.add_child(body)
  var shape = CollisionShape3D.new(); var box = BoxShape3D.new(); box.size = size; shape.shape = box; shape.position.y = size.y / 2; body.add_child(shape)
  if foundation and high - low > 0.12:
@@ -44,7 +84,7 @@ func footprint_low(x: float, z: float, sx: float, sz: float, angle: float = 0.0)
 
 # Place a scanned prop with its visible lowest point on the sampled ground.
 func scanned(parent: Node3D, name_: String, x: float, z: float, size: Vector3, angle: float = 0.0, only: String = "") -> Node3D:
- var root = Node3D.new(); root.name = name_; root.position = Vector3(x, footprint_low(x,z,maxf(size.x,0.4),maxf(size.z,0.4),angle), z); root.rotation.y = angle; parent.add_child(root)
+ var root = Node3D.new(); root.name = name_; root.position = Vector3(x, footprint_low(x,z,maxf(size.x,0.4),maxf(size.z,0.4),angle) - SINK, z); root.rotation.y = angle; parent.add_child(root)
  var model = (load(CAMP+name_+"/"+name_+".gltf") as PackedScene).instantiate(); root.add_child(model)
  if only != "":
   for child in model.get_children():
@@ -71,13 +111,13 @@ func camp_log(parent: Node3D, part_name: String, x: float, z: float, angle: floa
  var half_len = .6 if part_name.begins_with("LOG_SEAT") else .20
  var dx = cos(angle)*half_len; var dz = -sin(angle)*half_len
  var y0: float = sites.call("ground",x-dx,z-dz); var y1: float = sites.call("ground",x+dx,z+dz)
- root.position = Vector3(x,footprint_low(x,z,half_len*2.0,.32,angle)+stacked,z)
+ root.position = Vector3(x,footprint_low(x,z,half_len*2.0,.32,angle)+(stacked if stacked > 0.0 else -SINK),z)
  root.basis = Basis(Vector3.UP,angle) * Basis(Vector3.FORWARD,-atan2(y1-y0,2.0*half_len))
  mesh.scale = Vector3.ONE * 0.95; root.add_child(mesh)
  var bark = ShaderMaterial.new(); bark.shader = load("res://shaders/native_bark.gdshader")
  bark.set_shader_parameter("bark_detail",load("res://assets/materials/bark_brown_02/bark_brown_02_diff_2k.jpg"))
  bark.set_shader_parameter("bark_surface",load("res://assets/materials/bark_brown_02/bark_brown_02_arm_2k.jpg"))
- var wood = StandardMaterial3D.new(); wood.albedo_color = Color(.42,.29,.18); wood.roughness = .85
+ var wood = StandardMaterial3D.new(); wood.albedo_color = Color(.42,.29,.18); wood.roughness = .85; wood.vertex_color_use_as_albedo = true  # growth rings (make_thaelun_logs.py)
  mesh.set_surface_override_material(0,bark)
  if mesh.mesh.get_surface_count() > 1: mesh.set_surface_override_material(1,wood)
  var body = StaticBody3D.new(); root.add_child(body)
@@ -112,8 +152,12 @@ func camp() -> void:
  scanned(root,"wicker_basket_01",c.x-.45,c.z-6.15,Vector3.ZERO)
  scanned(root,"wooden_bucket_01",c.x+2.0,c.z-6.3,Vector3(.35,.35,.35))
  # Two closely stacked tiers of split wood; pieces retain their bark surface.
- for i in 6:
-  camp_log(root,"LOG_SPLIT_"+str(i%3+1),c.x+3.3,c.z-6.85+float(i%3)*.27+(0.13 if i >= 3 else 0.0),0.0,0.0 if i < 3 else .17)
+ # Three tiers (5, 4, 3 pieces) so it reads as a real woodpile, not a few blocks.
+ var tier_count = [5, 4, 3]; var k = 0
+ for tier in 3:
+  for j in tier_count[tier]:
+   camp_log(root,"LOG_SPLIT_"+str(k%3+1),c.x+2.9+float(j)*.23+0.115*tier,c.z-6.7,PI/2.0,0.17*tier)  # ends face the camp, like a real stacked woodpile
+   k += 1
  camp_forest(c)
 
 func fire_particles(parent: Node3D, label: String, texture: String, count: int, life: float, tint: Color, additive: bool, size: float, speed: float) -> void:
@@ -171,6 +215,40 @@ func scanned_shelter(parent: Node3D, file: String, x: float, z: float) -> Node3D
     var bark = ShaderMaterial.new(); bark.shader = load("res://shaders/native_bark.gdshader"); bark.set_shader_parameter("bark_detail",load("res://assets/materials/bark_brown_02/bark_brown_02_diff_2k.jpg")); bark.set_shader_parameter("bark_surface",load("res://assets/materials/bark_brown_02/bark_brown_02_arm_2k.jpg")); part.set_surface_override_material(surface,bark)
  return root
 
+# Fit each scanned item to a measured footprint and rest its lowest visible point on the support.
+func ford_prop(parent: Node3D, asset: String, at: Vector3, width: float, angle: float = 0.0, only: String = "") -> Node3D:
+ var root = Node3D.new(); root.name = "FordProp_" + asset; root.position = at; root.rotation.y = angle; parent.add_child(root)
+ var folder = DirAccess.open(FORD_PROPS + asset)
+ var file = ""
+ for entry in folder.get_files():
+  if entry.ends_with(".gltf"): file = entry; break
+ var model = (load(FORD_PROPS + asset + "/" + file) as PackedScene).instantiate(); root.add_child(model)
+ if asset in ["sack", "painted_wooden_bench"]:
+  for part in model.find_children("*", "MeshInstance3D", true, false):
+   for surface in part.mesh.get_surface_count():
+    var old = part.mesh.surface_get_material(surface)
+    if old is StandardMaterial3D:
+     var finish = old.duplicate() as StandardMaterial3D
+     finish.albedo_color = Color(.49,.43,.34) if asset == "sack" else Color(.55,.45,.34)
+     finish.roughness = 1.0
+     part.set_surface_override_material(surface,finish)
+ if asset == "sweet_potato": model.rotation.z = PI / 2.0
+ if only != "":
+  for child in model.get_children():
+   if child.name != only: child.free()
+ var bounds = AABB(); var found = false
+ for part in model.find_children("*", "MeshInstance3D", true, false):
+  var box = (root.global_transform.affine_inverse() * part.global_transform) * part.get_aabb()
+  bounds = bounds.merge(box) if found else box; found = true
+ if found:
+  var factor = width / maxf(bounds.size.x, bounds.size.z)
+  model.scale = Vector3.ONE * factor
+  model.position = -Vector3(bounds.get_center().x,bounds.position.y,bounds.get_center().z) * factor
+ return root
+
+func ford_ground_prop(parent: Node3D, asset: String, x: float, z: float, width: float, angle: float = 0.0, only: String = "") -> void:
+ ford_prop(parent,asset,Vector3(x,float(sites.call("ground",x,z))-.015,z),width,angle,only)
+
 func ford(parent: Node3D) -> void:
  var c: Vector3 = sites.call("pos", "SITE_OPEN_TOWN")
  # Use the same pivot, sizing and material adaptation as the homestead forest.
@@ -190,6 +268,28 @@ func ford(parent: Node3D) -> void:
    for part in tree.find_children("*", "MeshInstance3D", true, false): part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
    if giant:
     var body = StaticBody3D.new(); tree.add_child(body); var col = CollisionShape3D.new(); var shape = CylinderShape3D.new(); shape.radius = 0.5; shape.height = 3.0; col.shape = shape; col.position.y = 1.5; body.add_child(col)
+ # A staggered inner screen closes the open horizon behind both approaches.
+ for side in [-1, 1]:
+  for i in 14:
+   var x = c.x + ((55.0 if side > 0 else -34.0) + 3.0 * sin(float(i)*1.9))
+   var z = c.z - 35.0 + float(i) * 5.4
+   var tree: Node3D = host.call("_model", "res://assets/adapted/thaelun_background.glb", Vector3(x,float(sites.call("ground",x,z))-0.1,z), Vector3.ONE * 1.1, float(i)*1.7, "FordHorizonTree")
+   if tree != null:
+    host.call("_adapt_plant",tree,Color(.64,.85,.66))
+    for part in tree.find_children("*", "MeshInstance3D", true, false): part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  for i in 18:
+   var x = c.x + (50.0 if side > 0 else -29.0) + 2.0*sin(float(i)*2.1)
+   var z = c.z - 32.0 + float(i)*3.8
+   var fern: Node3D = host.call("_model", "res://assets/catalogue/fern_02/fern_02_1k.gltf", Vector3(x,float(sites.call("ground",x,z)),z), Vector3.ONE * 1.25, float(i)*1.3, "FordHorizonUnderstory")
+   if fern != null: host.call("_adapt_plant",fern,Color(.65,.85,.65))
+ for side in [-1, 1]:
+  for i in 21:
+   var x = c.x + (62.0 if side > 0 else -42.0) + 1.2*sin(float(i)*1.4)
+   var z = c.z - 35.0 + float(i)*3.5
+   var tree: Node3D = host.call("_model", "res://assets/adapted/thaelun_background.glb", Vector3(x,float(sites.call("ground",x,z))-0.1,z), Vector3.ONE * 1.1, float(i)*2.1, "FordOuterScreen")
+   if tree != null:
+    host.call("_adapt_plant",tree,Color(.64,.85,.66))
+    for part in tree.find_children("*", "MeshInstance3D", true, false): part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  # The same fern asset and tint as the homestead understory, outside the street.
  for i in 16:
   var x = c.x - 39.0 + float(i % 8) * 11.0
@@ -203,9 +303,35 @@ func ford(parent: Node3D) -> void:
   ["bld_ocf_river_store.glb",-11,17,Vector3(8.8,4.0,10.2)],
   ["bld_ocf_workshop.glb",4,18,Vector3(9.0,4.0,10.2)] ]
  for row in rows: place(parent,FORD+row[0],c.x+row[1],c.z+row[2],row[3],0.0,true)
- for row in [["prp_market_stall_ochre.glb",-7,-8],["prp_market_stall_rust.glb",-3,-9],["prp_market_stall_teal.glb",1,-9]]:
-  place(parent,FORD+row[0],c.x+row[1],c.z+row[2],Vector3(2.5,1.1,1.6))
- place(parent,FORD+"prp_wagon_bartle.glb",c.x-9,c.z+7,Vector3(4.5,1.2,1.5))
- for p in [Vector2(-15,7),Vector2(11,8)]: place(parent,KIT+"kit_lantern_post.glb",c.x+p.x,c.z+p.y,Vector3(0.25,2.8,0.25))
+ # Item 3: individually supported goods on the existing 0.98 m counters.
+ var stalls = [["prp_market_stall_ochre.glb",-7,-8],["prp_market_stall_rust.glb",-3,-9],["prp_market_stall_teal.glb",1,-9]]
+ for i in stalls.size():
+  var row = stalls[i]
+  var stall = place(parent,FORD+row[0],c.x+row[1],c.z+row[2],Vector3(2.5,1.1,1.6))
+  var fill = OmniLight3D.new(); fill.name = "FordStallFill"; fill.position = Vector3(0,1.8,-.2)
+  fill.light_color = Color(1.0,.83,.63); fill.light_energy = .75; fill.omni_range = 2.8; fill.shadow_enabled = false; stall.add_child(fill)
+  for j in 3:
+   var x = -.78 + j*.78
+   ford_prop(stall,"wicker_basket_01" if j != 1 else "wooden_bowl_01",Vector3(x,.98,-.28),.53,0.0)
+   for k in 4:
+    var dx = [-.12,.12,-.12,.12][k]; var dz = [-.10,-.10,.10,.10][k]
+    ford_prop(stall,"sweet_potato" if (i+j)%2 == 0 else "bananas",Vector3(x+dx,1.13,-.28+dz),.22,float(k)*.8)
+  ford_ground_prop(parent,"wooden_crate_01",c.x+row[1]+1.55,c.z+row[2]+.15,.58,float(i)*.4)
+  ford_ground_prop(parent,"sack",c.x+row[1]+1.55,c.z+row[2]-.55,.45,float(i)*.5)
+ # Cargo rests on the wagon bed and does not change its collision.
+ var wagon = place(parent,FORD+"prp_wagon_bartle.glb",c.x-9,c.z+7,Vector3(4.5,1.2,1.5))
+ ford_prop(wagon,"wooden_crate_01",Vector3(-1.7,1.12,-.38),.65,.08)
+ ford_prop(wagon,"wooden_crate_02",Vector3(-.9,1.12,-.37),.58,-.1)
+ ford_prop(wagon,"wooden_barrels_01",Vector3(-.1,1.12,-.35),.48,0.0,"wooden_barrels_01_barrel01")
+ # Groups are beside the five building fronts, away from the centre of the street.
+ var groups = [[-14,-10],[-2,-13],[12,-11],[-14,11],[2,12]]
+ for i in groups.size():
+  var x = c.x+groups[i][0]; var z = c.z+groups[i][1]
+  ford_ground_prop(parent,"wooden_crate_01" if i%2 == 0 else "wooden_crate_02",x,z,.62,float(i)*.4)
+  ford_ground_prop(parent,"wooden_barrels_01",x+.8,z,.55,float(i)*.3,"wooden_barrels_01_barrel01")
+  ford_ground_prop(parent,"wooden_bucket_01",x+1.35,z,.31,float(i))
+ for p in [Vector2(-15,7),Vector2(11,8)]:
+  var post = place(parent,KIT+"kit_lantern_post.glb",c.x+p.x,c.z+p.y,Vector3(0.25,2.8,0.25))
+  var light = OmniLight3D.new(); light.name = "FordLanternLight"; light.position = Vector3(.8,1.85,0); light.light_color = Color(1.0,.55,.22); light.light_energy = .7; light.omni_range = 5.0; light.shadow_enabled = false; post.add_child(light)
  place(parent,KIT+"kit_signpost.glb",c.x-14,c.z-3,Vector3(0.3,2.0,0.3))
  for x in [-15.0,-12.2,-9.4]: place(parent,KIT+"kit_fence.glb",c.x+x,c.z+10,Vector3(2.5,1.1,0.2))

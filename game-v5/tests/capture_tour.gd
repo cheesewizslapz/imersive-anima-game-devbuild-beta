@@ -37,6 +37,7 @@ func _run():
  cap = Cap.new(); cap.settle_frames = 4
  cap.hide_hud(self)
  for label in root.find_children("*", "Label3D", true, false): label.visible = false
+ L.op.get("interaction").set_process(false)
  for ring in root.find_children("HoverRing", "MeshInstance3D", true, false): ring.visible = false
  cam = Camera3D.new(); cam.name = "TourCamera"; cam.fov = 65; cam.far = 250
  root.add_child(cam); cam.current = true

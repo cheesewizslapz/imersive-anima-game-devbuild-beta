@@ -42,24 +42,31 @@ static func label(parent: Node3D, text: String, height: float) -> Label3D:
 	return l
 
 
-## A person: legs, torso, broad shoulders, head. Returns the root (STANDIN_<id>).
+## A labelled, animated placeholder using the same approved body and idle as the player.
 static func person(id: String, text: String, height: float = 1.85, cloth: Color = Color(0.32, 0.27, 0.22)) -> Node3D:
 	var root := Node3D.new()
 	root.name = "STANDIN_" + id
-	var s := height / 1.85
-	var legs := BoxMesh.new()
-	legs.size = Vector3(0.36, 0.86, 0.24) * s
-	_part(root, legs, Vector3(0, 0.43 * s, 0), cloth.darkened(0.35), "Legs")
-	var torso := BoxMesh.new()
-	torso.size = Vector3(0.44, 0.62, 0.26) * s
-	_part(root, torso, Vector3(0, 1.17 * s, 0), cloth, "Torso")
-	var shoulders := BoxMesh.new()
-	shoulders.size = Vector3(0.56, 0.16, 0.28) * s
-	_part(root, shoulders, Vector3(0, 1.44 * s, 0), cloth.darkened(0.1), "Shoulders")
-	var head := SphereMesh.new()
-	head.radius = 0.12 * s
-	head.height = 0.26 * s
-	_part(root, head, Vector3(0, 1.67 * s, 0), Color(0.55, 0.45, 0.38), "Head")
+	var visual: Node3D = load("res://assets/characters/mannequin/mannequin_grey.glb").instantiate()
+	root.add_child(visual)
+	visual.scale = Vector3.ONE * (height / 1.85)
+	for old in visual.find_children("*", "AnimationPlayer", true, false): old.free()
+	for mesh in visual.find_children("*", "MeshInstance3D", true, false):
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = cloth
+		mat.roughness = 1.0
+		mesh.material_override = mat
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var animator := AnimationPlayer.new()
+	animator.name = "IdleAnimator"
+	visual.add_child(animator)
+	animator.root_node = animator.get_path_to(visual)
+	var source: AnimationLibrary = load("res://assets/character/ual1_lib.res")
+	var library := AnimationLibrary.new()
+	var idle: Animation = source.get_animation("Idle").duplicate(true)
+	idle.loop_mode = Animation.LOOP_LINEAR
+	library.add_animation("Idle", idle)
+	animator.add_animation_library("ual1", library)
+	animator.play("ual1/Idle")
 	label(root, text, height + LABEL_OFFSET)
 	return root
 

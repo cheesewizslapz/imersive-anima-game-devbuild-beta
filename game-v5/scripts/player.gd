@@ -183,7 +183,10 @@ const COMBAT_READY_S := 6.0
 var combat_ready_until := 0.0
 func weapons_drawn() -> bool:
 	if gathering_visual and gathering_visual.working:return false
-	return combat_action!="" or Time.get_ticks_msec()/1000.0<combat_ready_until
+	# The 6 s window only holds while something is still targeted; with no target the weapons go away at once
+	# (the tour showed sword + shield drawn indoors right after a fight).
+	var targeted: bool = combat_melee != null and combat_melee.get("target") != null and is_instance_valid(combat_melee.target) and (combat_melee.target as Node3D).global_position.distance_to(global_position) < 25.0
+	return combat_action!="" or (targeted and Time.get_ticks_msec()/1000.0<combat_ready_until)
 
 func _combat_step(delta: float) -> bool:
 	if combat_action=="":return false

@@ -34,6 +34,12 @@ func _run():
 	await L.frames(3)
 	L.check(p.combat_action=="CL01_A01","auto attack uses same committed event")
 	m.auto_attack=false
+	# 2026-10-30 sheathe rule: weapons show in a fight and go away once nothing nearby is targeted.
+	L.check(p.combat_sword.visible and p.combat_shield.visible,"weapons drawn while fighting")
+	await L.frames(60)
+	target.global_position=p.global_position+Vector3(0,0,40)
+	await L.frames(10)
+	L.check(not p.combat_sword.visible and not p.combat_shield.visible,"weapons sheathed when the target is far away")
 	_finish(L)
 func _bone_point(p, name):
 	return p.rig.global_transform * p.rig.get_bone_global_pose(p.rig.find_bone(name)).origin

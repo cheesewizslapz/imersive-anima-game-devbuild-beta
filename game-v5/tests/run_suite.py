@@ -125,6 +125,7 @@ def run_job(exe, job, run_dir):
     # so they never cover what Tyler is doing. ANIMA_SHOW_WINDOWS=1 shows them again.
     if '--headless' not in job['args'] and os.environ.get('ANIMA_SHOW_WINDOWS') != '1':
         args = [exe, '--path', str(ROOT), '--position', '-6000,-6000'] + job['args']
+        env['ANIMA_OFFSCREEN'] = '1'   # tests/opening_test_lib.gd moves the window off every monitor
     log = run_dir / f"{job['name']}.log"
     t0 = time.time(); timed_out = False
     with log.open('w', encoding='utf-8', errors='replace') as fh:

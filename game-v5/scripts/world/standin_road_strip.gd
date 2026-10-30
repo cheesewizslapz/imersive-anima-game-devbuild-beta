@@ -93,14 +93,12 @@ func build(parent: Node3D) -> Node3D:
 	var mi := MeshInstance3D.new()
 	mi.name = "STANDIN_RoadStripGround"
 	mi.mesh = st.commit()
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(.42,.47,.39)
-	mat.albedo_texture = load("res://assets/materials/forest_floor/forest_floor_diff_2k.jpg")
-	mat.normal_enabled = true
-	mat.normal_texture = load("res://assets/materials/forest_floor/forest_floor_nor_gl_2k.jpg")
-	mat.normal_scale = .55
-	mat.roughness = .85
-	mat.uv1_triplanar = true
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/ford_ground.gdshader")
+	mat.set_shader_parameter("forest_colour", load("res://assets/materials/forest_floor/forest_floor_diff_2k.jpg"))
+	mat.set_shader_parameter("forest_normal", load("res://assets/materials/forest_floor/forest_floor_nor_gl_2k.jpg"))
+	mat.set_shader_parameter("path_colour", load("res://assets/materials/brown_mud_leaves_01/brown_mud_leaves_01_diff_2k.jpg"))
+	mat.set_shader_parameter("path_normal", load("res://assets/materials/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_2k.jpg"))
 	mi.material_override = mat
 	root.add_child(mi)
 	return root

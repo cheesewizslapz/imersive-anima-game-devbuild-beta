@@ -32,3 +32,12 @@ func _ready() -> void:
 
 func walk(points: PackedVector3Array, speed: float) -> void:
 	follower.call("follow", points, speed)
+
+
+func act(p: Node3D) -> void:
+	if p != null:
+		var direction := p.global_position - global_position
+		direction.y = 0.0
+		if direction.length_squared() > 0.0001:
+			body.global_rotation.y = atan2(direction.x, direction.z)
+	super.act(p)

@@ -1235,6 +1235,54 @@
       "tier": "all",
       "timeout": 180,
       "status": "active"
+    },
+    {
+      "name": "ford_v3_review",
+      "prefix": "FORDV3",
+      "pass": "FORDV3 RESULT PASS",
+      "args": [
+        "--resolution",
+        "1600x900",
+        "--script",
+        "res://tests/capture_ford_v3.gd",
+        "--",
+        "--opening"
+      ],
+      "tier": "all",
+      "timeout": 180,
+      "status": "active"
+    },
+    {
+      "name": "ford_v5_review",
+      "prefix": "FORDV5",
+      "pass": "FORDV5 RESULT PASS",
+      "args": [
+        "--resolution",
+        "1600x900",
+        "--script",
+        "res://tests/capture_ford_v5.gd",
+        "--",
+        "--opening"
+      ],
+      "tier": "all",
+      "timeout": 180,
+      "status": "active"
+    },
+    {
+      "name": "ford_v5_people",
+      "prefix": "FORDPEOPLE",
+      "pass": "FORDPEOPLE RESULT PASS",
+      "args": [
+        "--resolution",
+        "1600x900",
+        "--script",
+        "res://tests/test_ford_v5_people.gd",
+        "--",
+        "--opening"
+      ],
+      "tier": "all",
+      "timeout": 180,
+      "status": "active"
     }
   ]
 }

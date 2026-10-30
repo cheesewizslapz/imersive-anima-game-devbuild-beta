@@ -59,9 +59,10 @@ func _town() -> void:
 	host.world.add_child(town)
 	load("res://scripts/world/camp_ford_art.gd").new().setup(host, sites).ford(town)
 	var b: Vector3 = sites.call("pos", "OPEN_PUBLIC_BENCH")
-	var bench := StandIn.box("PublicBench", "public work bench", Vector3(2.2, 0.9, 0.8), Color(0.38, 0.3, 0.2))
-	bench.position = b
-	town.add_child(bench)
+	var art = load("res://scripts/world/camp_ford_art.gd").new().setup(host, sites)
+	var bench: Node3D = art.ford_prop(town, "painted_wooden_bench", b, 2.0)
+	bench.name = "PublicBench"
+
 
 
 func _inn() -> void:

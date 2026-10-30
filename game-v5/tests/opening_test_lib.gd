@@ -13,6 +13,11 @@ var prefix: String = "OPENING"
 func _init(p_tree: SceneTree, p_prefix: String) -> void:
 	tree = p_tree
 	prefix = p_prefix
+	# 2026-10-30 (Tyler kept seeing test windows replaying the chop): Windows clamps --position to the screen, so
+	# move the window far off every monitor after it opens. run_suite.py sets ANIMA_OFFSCREEN for windowed jobs.
+	if OS.get_environment("ANIMA_OFFSCREEN") == "1" and DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_position(Vector2i(-30000, -30000))
+		print(prefix, " window moved off-screen to ", DisplayServer.window_get_position())
 
 
 func check(ok: bool, what: String) -> bool:

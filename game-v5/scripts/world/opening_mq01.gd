@@ -721,8 +721,13 @@ func _update_markers() -> void:
 		m.fixed_size = false
 		host.world.add_child(m)
 		markers.append(m)
+	# 2026-10-30 (Tyler's screenshot: "18 m / 15 m" markers drawn over the gather card): the objective markers draw
+	# on top of everything (no depth test), so they hide while the gather card is open or a gather runs.
+	var sr_card = host.get("starter_resources")
+	var card_open: bool = sr_card != null and sr_card.get("card") is CanvasItem and sr_card.card.visible
+	var gathering: bool = player() != null and player().get("gathering_visual") != null and player().gathering_visual.working
 	for i: int in markers.size():
-		markers[i].visible = i < want.size()
+		markers[i].visible = i < want.size() and not card_open and not gathering
 		if i < want.size():
 			markers[i].global_position = want[i] + Vector3(0, 0.12 * sin(Time.get_ticks_msec() * 0.004), 0)
 			# Far targets (the wagon is ~180 m off) grow with distance so the arrow stays readable.
