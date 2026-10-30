@@ -1,0 +1,8 @@
+# Warrior L10 wiring ? progress; visual acceptance incomplete
+**What was made:** In the game workspace, added sword/shield hand sockets, gathering visibility, and a six-action presenter connected to player_melee; the 18-cell picture is docs/specs/rebuild/combat/warrior_l10_in_game.jpg. Rallying Call uses the provisional Idle_Rail_Call gesture.
+**Wins:** Commit signals, including auto-attacks, play selected clips; gameplay hit timing remains in player_melee. Guard poses hold and charge follows charge state; presenter job passed all six commits and return to locomotion.
+**Flaws:** Idle and mid-swing close-ups do not prove clean finger closure; the handle intersects the hand. The sheet has shield occlusion in several cells, small crouched/Rallying Call figures, and marker text in guard views. Guard counter has no separate visual clip. Live play and visual contact remain untested.
+**Lessons:** Review all sampled cells, not just a passing capture job; seek with zero blend for stills. Hold a block pose within the clip, since its end returns toward idle.
+**Numbers:** Smoke plus core run 20261030-001048 passed 15/15 before the guard hold-point adjustment; warrior_presenter passed after it in 20261030-002053. Final capture job passed 20261030-002455; JPEG 1800x2226, 1,069,346 bytes. No tip-speed measurements.
+**Honest rating:** Progress on gameplay wiring and a review picture, but visual acceptance is incomplete; no defensible percentage or change from the prior entry can be measured.
+**Next:** 1. Fit the fingers and shield in idle and motion. 2. Reframe the 18 views with both weapons visible and remove marker overlays. 3. Review the actual gameplay motion, contact, guard counter and charge before approval.
