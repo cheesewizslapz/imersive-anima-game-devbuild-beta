@@ -69,6 +69,11 @@ func setup(scene) -> void:
 
 func _tree_materials(tree) -> void:
 	for mi in tree.find_children("*","MeshInstance3D",true,false):
+		# 2026-10-29 stump step: the cut face of the real-trunk stump (source/make_thaelun_stumps.py) is light inner
+		# wood; its vertex colours draw the cambium edge, growth rings and pith. It must never get the leaf shader.
+		if "StumpCap" in mi.name:
+			var cap=StandardMaterial3D.new();cap.albedo_color=STUMP_CAP_COLOUR;cap.vertex_color_use_as_albedo=true;cap.roughness=.85
+			mi.material_override=cap;mi.visibility_range_end=150;continue
 		var mat=ShaderMaterial.new()
 		if "Bark" in mi.name:
 			mat.shader=load("res://shaders/native_bark.gdshader")
@@ -90,12 +95,26 @@ func _tree(node) -> void:
 		var band0=MeshInstance3D.new();var torus0=TorusMesh.new();torus0.inner_radius=.18;torus0.outer_radius=.23;torus0.rings=16;torus0.ring_segments=6;band0.mesh=torus0;band0.position.y=.85;band0.material_override=host.bronze;node.root.add_child(band0);node.marker=band0
 		node.erase("trunk");return
 	var base=node.trunk[.14];var mid=node.trunk[.6];var ring=node.trunk[.85]
-	var stump=MeshInstance3D.new();var mesh=CylinderMesh.new();mesh.top_radius=maxf(.08,base.radius*.82);mesh.bottom_radius=maxf(.1,base.radius*1.05);mesh.height=.28;stump.mesh=mesh;stump.position=Vector3(base.center.x,.14,base.center.z);stump.material_override=host.wood;node.root.add_child(stump);node.stump=stump
+	# 2026-10-29 (research 2026-10-29-gathering-visuals section 3): the depleted stump is the tree's own trunk cut
+	# 0.30 m above the node origin (Blender bisect + filled cap), with the tree's scale, yaw and position, so it sits
+	# exactly where the trunk stood and shows the same bark. Missing file -> the old cylinder, with a warning.
+	var stump_path="res://assets/adapted/thaelun_young_%02d_stump.glb"%int(e.variant)
+	if ResourceLoader.exists(stump_path):
+		var stump_scene=load(stump_path).instantiate();stump_scene.name="Stump"
+		node.root.add_child(stump_scene);stump_scene.position=tree.position;stump_scene.scale=tree.scale;stump_scene.rotation.y=tree.rotation.y
+		_tree_materials(stump_scene);node.stump=stump_scene
+	else:
+		push_warning("starter_resources: missing %s, using the cylinder stump"%stump_path)
+		var stump=MeshInstance3D.new();var mesh=CylinderMesh.new();mesh.top_radius=maxf(.08,base.radius*.82);mesh.bottom_radius=maxf(.1,base.radius*1.05);mesh.height=.28;stump.mesh=mesh;stump.position=Vector3(base.center.x,.14,base.center.z);stump.material_override=host.wood;node.root.add_child(stump);node.stump=stump
 	var body=StaticBody3D.new();node.root.add_child(body);var col=CollisionShape3D.new();var shape=CylinderShape3D.new();shape.radius=mid.radius+.01;shape.height=2.3;col.shape=shape;col.position=Vector3(mid.center.x,1.15,mid.center.z);body.add_child(col);node.body=body;node.collision=col
-	# Small physical marker, rather than a glowing resource outline. It now hugs the bark instead of floating around the origin.
-	var band=MeshInstance3D.new();var torus=TorusMesh.new();torus.inner_radius=ring.radius-.004;torus.outer_radius=ring.radius+.03;torus.rings=20;torus.ring_segments=6;band.mesh=torus;band.position=Vector3(ring.center.x,.85,ring.center.z);band.material_override=host.bronze;node.root.add_child(band);node.marker=band
+	# 2026-10-29 (Tyler: "what is the ring on the tree"; research 2026-10-29-gathering-visuals: WoW, FFXIV and New World
+	# mark nodes by hover/tracking, never a prop on the tree): the bronze band is gone; the hover ring and gather card
+	# mark harvestable trees. node.marker stays as an empty node so the depleted toggle keeps working.
+	var band=Node3D.new();band.name="HarvestMarker";band.position=Vector3(ring.center.x,.85,ring.center.z);node.root.add_child(band);node.marker=band
 	if not legacy_work_face:node.point=node.root.position+Vector3(node.trunk[STRIKE_HEIGHT].center.x,1.0,node.trunk[STRIKE_HEIGHT].center.z)
 
+## Light inner-wood tone of the stump's cut face (same value as source/make_thaelun_stumps.py CAP_COLOUR).
+const STUMP_CAP_COLOUR=Color(.80,.67,.48)
 ## Strike height above the node's ground point; the checkpoint-24..27 working face used the same height.
 const STRIKE_HEIGHT=1.15
 ## Run with "-- --work-face-legacy" to restore the checkpoint-27 origin-centred work face for comparison.

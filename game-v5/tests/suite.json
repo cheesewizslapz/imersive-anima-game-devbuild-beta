@@ -833,6 +833,140 @@
    "timeout": 240,
    "status": "active",
    "note": "Gather card 2026-10-29: click only, 3 swings, no E"
+  },
+  {
+   "name": "measure_rest_pose",
+   "prefix": "REST",
+   "pass": "REST RESULT PASS",
+   "args": [
+    "--headless",
+    "--script",
+    "res://tests/measure_rest_pose.gd"
+   ],
+   "tier": "all",
+   "timeout": 60,
+   "status": "active"
+  },
+  {
+   "name": "capture_lib_check",
+   "prefix": "CAPLIB",
+   "pass": "CAPLIB RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/capture_lib_check.gd",
+    "--",
+    "--opening"
+   ],
+   "tier": "all",
+   "timeout": 300,
+   "status": "active",
+   "note": "Gathering visuals step 5 (2026-10-29): capture_lib.gd clears foliage between camera and subject; normal + cleared pictures, measured visibility"
+  },
+  {
+   "name": "capture_stump_compare",
+   "prefix": "STUMPCMP",
+   "pass": "STUMPCMP RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/capture_stump_compare.gd",
+    "--",
+    "--opening"
+   ],
+   "tier": "all",
+   "timeout": 420,
+   "status": "active",
+   "note": "Gathering visuals step 2 (2026-10-29): depleted stump made from the real trunk (source/make_thaelun_stumps.py); standing vs stump from the same camera, normal + cleared"
+  },
+  {
+   "name": "measure_chop_arm",
+   "prefix": "CHOPARM",
+   "pass": "CHOPARM RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/measure_chop_arm.gd",
+    "--",
+    "--opening",
+    "--chop-pose-v2-out"
+   ],
+   "tier": "all",
+   "timeout": 900,
+   "status": "active",
+   "note": "Gathering visuals step 3 (2026-10-29): both arms through a real chop, every frame; worst 3 frames captured; plain TreeChopping clip and v5 body compared; step 4: default pose (v2), outputs suffixed _v2"
+  },
+  {
+   "name": "inspect_chop_reference",
+   "prefix": "CHOPREF",
+   "pass": "CHOPREF RESULT PASS",
+   "args": [
+    "--headless",
+    "--script",
+    "res://tests/inspect_chop_reference.gd"
+   ],
+   "tier": "all",
+   "timeout": 240,
+   "status": "active",
+   "note": "Chop pose step 4 (2026-10-29): plain TreeChopping clip geometry (hands, elbows, two-hand spacing), game-body left/right mirror check, axe shaft extent; measurement only"
+  },
+  {
+   "name": "measure_chop_arm_legacy",
+   "prefix": "CHOPARM",
+   "pass": "CHOPARM RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/measure_chop_arm.gd",
+    "--",
+    "--opening",
+    "--chop-pose-legacy",
+    "--no-pictures"
+   ],
+   "tier": "all",
+   "timeout": 900,
+   "status": "active",
+   "note": "Chop pose step 4 (2026-10-29): same measurement with -- --chop-pose-legacy (pose before v2), outputs suffixed _legacy, no stills"
+  },
+  {
+   "name": "measure_chop_arm_twohand",
+   "prefix": "CHOPARM",
+   "pass": "CHOPARM RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/measure_chop_arm.gd",
+    "--",
+    "--opening",
+    "--chop-two-hand",
+    "--no-pictures"
+   ],
+   "tier": "all",
+   "timeout": 900,
+   "status": "active",
+   "note": "Chop pose step 4 (2026-10-29): the OFF-by-default two-hand trial (-- --chop-two-hand), outputs suffixed _v2twohand, no stills; measured FAIL (left hand out of reach after impact)"
+  },
+  {
+   "name": "capture_chop_pose_side_by_side",
+   "prefix": "CHOPSBS",
+   "pass": "CHOPSBS RESULT PASS",
+   "args": [
+    "--resolution",
+    "1600x900",
+    "--script",
+    "res://tests/capture_chop_pose_side_by_side.gd",
+    "--",
+    "--opening"
+   ],
+   "tier": "all",
+   "timeout": 600,
+   "status": "active",
+   "note": "Chop pose step 4 (2026-10-29): legacy vs v2 recorded chop poses side by side, same frames and cameras, foliage cleared; needs measure_chop_arm_legacy + measure_chop_arm first"
   }
  ]
 }
