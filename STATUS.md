@@ -12,6 +12,7 @@
 Pilot .blend source files, pilot screenshot evidence and pilot audio (licence check pending). Game assets, world data and pilot models are now included.
 
 ## Log
+- 2026-10-29: Two-handed chop step 2 research completed; CMU 79-1 motion and actual-body choice remain unverified; no download, build or visual test. See `docs/research/2026-10-29-two-handed-chop-step2.md` and `journal/2026-10-29-codex-two-handed-chop-research.md`.
 - 2026-10-19: repo created; Phase 1 upload (code, data, design docs, sim).
 - 2026-10-19: Phase 2 upload (game assets, world data, pilot models).
 - 2026-10-19: studio setup on branch studio/agent-v1 (AGENTS.md, game-designer agent, playbook, lessons, shared journal).

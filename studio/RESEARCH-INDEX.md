@@ -34,6 +34,7 @@ Look references for every asset type, one style (manly heroic, `docs/specs/rebui
 ## Animation, combat and weapons
 | Topic | Where | Date | Status |
 |---|---|---|---|
+| Two-handed standing-tree chop: technique, animation, Godot 4.7 grip/contact, CMU vs keying and review gates | `docs/research/2026-10-29-two-handed-chop-step2.md` | 2026-10-29 | Researched; estimates and implementation untested |
 | **Base body / grey mannequin sources (MOST IMPORTANT for any character):** how others do it (base meshes, one skeleton), heroic proportions, what we own: Quaternius Superhero_Male (CC0, rigged, Tyler's warrior uses it) + Universal Animation Library 1-2 (86 clips incl. TreeChopping_Loop) | `docs/research/2026-10-28-base-body-mannequin-sources.md` | 2026-10-28 | Researched, untested in our engine |
 | Two-handed axe chop routes for the mannequin: no owned clip is two-handed (scan of 86 clips), CMU 79-1 "chopping wood" (60 fps, ASF/AMC/C3D/video, free terms), retarget + hand-keyed key poses recommended; Godot BoneMap and loop-name facts | `docs/research/2026-10-28-two-handed-chop-routes.md` | 2026-10-28 | Researched, untested in our engine |
 | **Mannequin weights, reshape to 8 heads, helper bones, heroic anatomy:** ROM test and weight-fix procedure, Blender pose-bake reshape that keeps weights, Godot 4.7 bone modifiers vs corrective shapes, 8-head landmark targets | `docs/research/2026-10-29-mannequin-weights-reshape-anatomy.md` | 2026-10-29 | Researched, untested in our engine |
