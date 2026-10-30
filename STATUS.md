@@ -76,3 +76,6 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 - 2026-10-29 (late): player body = mannequin v5 (tests PASS). Chop = plain UAL TreeChopping clip, code arcs off; smoke + gather_card PASS; picture docs/specs/rebuild/gathering-visuals/chop_plain_vs_legacy.jpg. Not yet played by Tyler; blade-to-bark distance at impact not measured.
 
 - 2026-10-29: Stump tone and height pass: smoke and gather_card PASS in master and review copy; far readability still poor and modified comparison capture FAIL for variant 3. See journal/2026-10-29-codex-stump-tone.md.
+
+- 2026-10-30: v5 staged screenshot tour added to core; baseline is provisional pending Tyler's visual approval; see journal/2026-10-30-codex-screenshot-tour.md.
+- 2026-10-30: Warrior weapons drawn only in fights + Sword_Idle + diagonal grip; presenter + capture PASS; start/end frames still cross the thigh. Stump chips = real-trunk flakes. Screenshot tour (core) added; flags camp/Ford/inn as box stand-ins. Review checklist, progress board, two-tries rule added.
