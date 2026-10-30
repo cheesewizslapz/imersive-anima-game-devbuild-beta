@@ -43,3 +43,22 @@
 4. Clamp to the skull line plus a new tail: the ears folded into floppy dog ears with lace holes, the mane clamp left a hard step, and an old tail stub remained. It reads as a dog.
 - Lesson: scripted region edits on an AI scan-like mesh are blind sculpting. Only the researched cleanup (step 3) is a keeper.
 - Stopped per the two-tries rule; the next route needs Tyler.
+
+**Reshape step 1, live sculpt route (Tyler picked "Live sculpt"): PASSED as a cleanup**
+- Research: Blender's own sculpt performance test (`tests/performance/tests/sculpt.py`, projects.blender.org) shows scripted strokes: `brush.asset_activate` (ESSENTIALS brushes) plus `sculpt.brush_stroke` with stroke points. Strokes work, but each pass moves only about 4 mm, so they are too slow for big removals.
+- What worked is the standard sculptor removal: mask the part, then **Mask Slice** (`sculpt.paint_mask_slice`, fill holes on), which cuts it off and caps the hole so the mesh stays closed. Then a 3 mm voxel remesh, and a **masked Smooth / Surface Smooth mesh filter** (everything else frozen by the mask) to blend the cut. Unlike passes 1-4, nothing was clamped or folded.
+- Done in Tyler's open Blender (`SK_Varesh_Sculpt`, checkpoints CK0-CK4 hidden in the scene):
+  - Ears sliced off, the two ear-base horns sliced, ear-root rings smoothed.
+  - Mane spikes sliced (neck and shoulder ridge), the strip blended.
+  - Old bushy tail sliced off in three cuts (tail, slab, stub).
+  - New stiff tapered tail (about 0.40 m, carried back and a little down) unioned by remesh.
+  - Neck, chest and body drips softened with Surface Smooth.
+- Mesh: about 211k faces, 0 non-manifold edges, closed. The cleaned base export (`varesh_clean.ply`) and the stage export (`varesh_sculpt1.ply`, plus `.blend`) are in the Assets incoming folder. The scripts `clean_varesh_base.py` and `render_varesh_review.py` are in the v5 `source/`. Renders: `evidence/varesh/sculpt1/`.
+- The Blender link runs in safe mode (no numpy, no .blend loading, no undo through it; one undo jumped back past the import). Checkpoints are object copies, not undo.
+- Honest flaws (hawk-eye):
+  - The head reads as a blank dog skull with domed temples. Expected until the Brand-Jaw parts go on (the next step).
+  - The new tail is too thin and rat-like; it needs a blunter, thicker carry, and fur or plates later.
+  - Lumps remain on the flanks and thighs.
+  - One bump is left at the front of the shoulder.
+  - The shoulder is still 0.73 m against the 0.60 m target.
+- Rating: 3/10 toward the finished model. The base is now clean and editable; no Varesh features yet.
