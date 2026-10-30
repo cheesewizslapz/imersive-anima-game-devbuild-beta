@@ -22,3 +22,7 @@ Asset preparation only; 0% of the requested in-game replacement is complete. No 
 1. Adapt the source inn threshold, stair opening and floor heights in a reproducible export without changing the source blend; match visible geometry and collision, and verify the bed route by human-like movement.
 2. Place owned camp and Ford assets around the unchanged quest markers, checking terrain, scale, style, and walkable paths.
 3. Run the required suite and real-camera visual review, then approve only inspected changed tour shots and make the requested picture sheet.
+
+
+## Step A follow-up
+See `2026-10-30-codex-camp-ford-inn-part2.md`: exteriors placed, staged playthrough passed after a route fix, but visual acceptance remains incomplete; no tour golden approved.
