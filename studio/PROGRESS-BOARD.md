@@ -27,3 +27,4 @@ About **20 minutes of fun Warrior play from the homestead to level 10**: wake at
 Review every build with `studio/REVIEW-CHECKLIST.md`. **Two tries, then switch route** (ready-made or different method; never a third blind attempt). Use what exists before building. Codex does heavy work, Claude checks it. Claude merges and syncs.
 
 - 2026-10-30: Staged screenshot tour added to core; visual baseline provisional, see journal/2026-10-30-codex-screenshot-tour.md.
+- 2026-10-30: Level 10 gap remains open: illustrative 3,395 / 4,335 XP; S25 giver timing needs Tyler. Side quests and pictures not built; E-dialogue attempt rolled back after failed test.

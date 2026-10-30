@@ -97,3 +97,4 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 
 - 2026-10-30: Ford v3 attempt stopped at skyline visual failure; prototype rolled back, no golden approved; see journal/2026-10-30-codex-ford-v3.md.
 - 2026-10-30 (morning): inn done (OCF inn, 3 steps, inn_route PASS, bar, fireplace, natural light, glass windows); Ford NPCs = mannequin v5 with idle; world references saved (WORLD-LOOK.md). Core 18/18.
+- 2026-10-30: Side-quest work incomplete: conditional XP model and S25 timing conflict recorded; E-dialogue change failed its input test and was rolled back. See journal/2026-10-30-codex-side-quests.md.
