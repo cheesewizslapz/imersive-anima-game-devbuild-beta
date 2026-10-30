@@ -367,6 +367,8 @@ func _report_cases(L: RefCounted) -> void:
 		print("PLAYTHROUGH CASE %s %s | %s" % [id, r[0], r[1]])
 		L.check(str(r[0]) != "fail", "acceptance case %s did not fail" % id)
 	print("PLAYTHROUGH CASES pass=%d fail=%d not_run=%d not_applicable=%d" % [tally.pass, tally.fail, tally.not_run, tally.not_applicable])
+	not_run_cases = int(tally.not_run)
+	all_cases = ids.size()
 
 
 func _counts(L: RefCounted, counts: Dictionary) -> Dictionary:
@@ -407,9 +409,15 @@ func _t(lines: Array, prefix: String) -> float:
 	return -1.0
 
 
+var not_run_cases := 0
+var all_cases := 0
+
+
 func _finish(L: RefCounted) -> void:
 	Engine.time_scale = 1.0
 	var fails: PackedStringArray = L.get("fails")
 	print("PLAYTHROUGH failed=", fails.size(), " ", fails)
-	print("PLAYTHROUGH RESULT ", "PASS" if fails.is_empty() else "FAIL")
+	# Codex #36 finding 6: a PASS with cases not run says so on the result line (the suite matches the PASS prefix).
+	var partial := " (PARTIAL: %d of %d acceptance cases not run; teleports, not a human route)" % [not_run_cases, all_cases] if not_run_cases > 0 else ""
+	print("PLAYTHROUGH RESULT ", ("PASS" + partial) if fails.is_empty() else "FAIL")
 	quit(0 if fails.is_empty() else 1)

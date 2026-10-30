@@ -169,6 +169,110 @@ func _run() -> void:
 	_state("after gate walk z=%.1f" % p.global_position.z)
 	await _shot("after_gate")
 	_expect("OPEN05", "gate")
+	# Movement port (v4.3 controller): Space jumps (and once more in the air); a left drag turns the camera only.
+	await _wait(0.5)
+	p.set("cam_off", 1.45)   # side view of the jump for the pictures
+	await _wait(0.3)
+	var y0 := p.global_position.y
+	await _key(KEY_SPACE)
+	var top := y0
+	var t0 := Time.get_ticks_msec()
+	var air_ms := 0
+	for i: int in 120:
+		await physics_frame
+		top = maxf(top, p.global_position.y)
+		if i == 12:
+			await _shot("jump_air")
+		if i > 3 and p.is_on_floor() and air_ms == 0:
+			air_ms = Time.get_ticks_msec() - t0
+			await physics_frame
+			await physics_frame
+			await _shot("jump_land")
+	print("PLAY jump rise=%.2f m air=%.2f s" % [top - y0, air_ms / 1000.0])
+	p.set("cam_off", 0.0)
+	if top - y0 < 0.5:
+		fails.append("Space did not jump (rise %.2f m)" % (top - y0))
+	await _wait(1.0)
+	# Feet must not slide: while running, the clip and its playback speed follow the real speed.
+	var e := InputEventKey.new(); e.physical_keycode = KEY_W; e.keycode = KEY_W; e.pressed = true
+	Input.parse_input_event(e)
+	await _wait(0.8)
+	# Codex #36 finding 4: measure the planted foot in the WORLD (not the formula). While running steadily, a foot near
+	# its lowest point should stay put; its horizontal world speed there, against the body speed, is the slide.
+	var rig: Skeleton3D = p.get("rig")
+	var feet := [rig.find_bone("LeftFoot"), rig.find_bone("RightFoot")]
+	var samples: Array = []   # [foot y, foot xz position, time] per foot per physics frame
+	for k: int in 2:
+		samples.append([])
+	var tstart := Time.get_ticks_msec()
+	for f: int in 90:
+		await physics_frame
+		for k: int in 2:
+			var wp: Vector3 = rig.global_transform * rig.get_bone_global_pose(feet[k]).origin
+			samples[k].append([wp.y, Vector2(wp.x, wp.z), Time.get_ticks_msec() - tstart])
+	var planted: Array = []
+	for k: int in 2:
+		var ys: Array = samples[k].map(func(x: Array) -> float: return x[0])
+		var low: float = ys.min()
+		for i: int in range(1, samples[k].size()):
+			var a0: Array = samples[k][i - 1]
+			var a1: Array = samples[k][i]
+			var dt := maxf((a1[2] - a0[2]) / 1000.0, 0.001)
+			if a0[0] - low < 0.03 and a1[0] - low < 0.03:
+				planted.append((a1[1] - a0[1]).length() / dt)
+	planted.sort()
+	var plant_speed: float = planted[planted.size() / 2] if not planted.is_empty() else -1.0
+	var an: AnimationPlayer = p.get("animator")
+	var v := Vector2(p.velocity.x, p.velocity.z).length()
+	var clip := str(an.current_animation)
+	var shown: float = an.speed_scale * float((p.get("STRIDE") as Dictionary).get(clip, 0.0))
+	print("PLAY run speed=%.2f clip=%s rate=%.2f (formula check only, not a slide measurement)" % [v, clip, an.speed_scale])
+	await _shot("running")
+	var r2 := e.duplicate() as InputEventKey; r2.pressed = false
+	Input.parse_input_event(r2)
+	if p.get("p0_body") != null:
+		# P0 code walk (Oct 8-9): the legs are driven from the real speed every frame, no clip; check it is running
+		var pb: Node = p.get("p0_body")
+		print("PLAY p0 body amount=%.2f (speed %.2f)" % [float(pb.get("_amount")), v])
+		if float(pb.get("_amount")) < 0.8:
+			fails.append("P0 walk not following the speed (amount %.2f)" % float(pb.get("_amount")))
+	print("PLAY planted foot world speed=%.2f m/s while the body runs %.2f m/s (slide %.0f%%; 0%% = foot fixed to the ground)" % [plant_speed, v, 100.0 * plant_speed / maxf(v, 0.01)])
+	# REPORT ONLY (2026-10-29): two runs of the same build gave 34 % and 48 % (real-time frames, and the 3 cm "planted"
+	# band catches heel-toe roll), so it cannot pass or fail a build. Both say the feet slide by a third or more.
+	if plant_speed < 0.0:
+		fails.append("planted foot could not be measured")
+	await _wait(0.8)
+	var off0: float = p.get("cam_off")
+	var c := Vector2(800, 300)
+	var down := InputEventMouseButton.new()
+	down.button_index = MOUSE_BUTTON_LEFT; down.position = c; down.pressed = true
+	Input.parse_input_event(down); await process_frame
+	for i: int in 10:
+		var mm := InputEventMouseMotion.new(); mm.position = c + Vector2(10 * (i + 1), 0); mm.relative = Vector2(10, 0)
+		mm.button_mask = MOUSE_BUTTON_MASK_LEFT
+		Input.parse_input_event(mm); await process_frame
+	var up := down.duplicate() as InputEventMouseButton; up.pressed = false; up.position = c + Vector2(100, 0)
+	Input.parse_input_event(up); await process_frame
+	await _wait(0.2)
+	print("PLAY left drag cam_off %.2f -> %.2f mouse_mode=%d" % [off0, float(p.get("cam_off")), Input.mouse_mode])
+	if absf(float(p.get("cam_off")) - off0) < 0.1:
+		fails.append("left drag did not orbit the camera")
+	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		fails.append("cursor not freed after the drag")
+	# Tyler's play: stuck at the inn (no jump, ramp lip). Walk up the stair from its foot holding W.
+	var inn: Vector3 = opening.get("sites").call("pos", "SITE_OPEN_INN")
+	var floor_y: float = float(opening.get("sites").get("inn_floor_y"))
+	p.global_position = Vector3(inn.x + 6.3, floor_y + 0.15, inn.z - 4.6)
+	p.velocity = Vector3.ZERO
+	p.set("yaw", PI * 0.5)   # facing -x, up the ramp
+	await _wait(0.6)
+	await _key(KEY_W, 3.2)
+	await _wait(0.4)
+	var rise := p.global_position.y - floor_y
+	print("PLAY inn stair: rise=%.2f m at local x=%.1f" % [rise, p.global_position.x - inn.x])
+	await _shot("inn_stair")
+	if rise < 2.8:
+		fails.append("inn stair not climbable (rise %.2f m)" % rise)
 	print("PLAY fails: ", fails)
 	print("PLAY RESULT PASS" if fails.is_empty() else "PLAY RESULT FAIL")
 	quit(0 if fails.is_empty() else 1)

@@ -119,8 +119,10 @@ func _inn() -> void:
 	_static_box(inn, "InnLintel", Vector3(WALL_T, WALL_H - 2.6, DOOR_HALF * 2), Vector3(INN_X.x, floor_y + WALL_H, cz), wood)
 	# Gallery (upper floor) over x -7..-1 and the stair ramp up to it along x from +5 down to -1.
 	_static_box(inn, "InnGallery", Vector3(GALLERY_X - INN_X.x, 0.25, d), Vector3((INN_X.x + GALLERY_X) * 0.5, floor_y + STOREY, cz), dark)
-	var ramp := _static_box(inn, "InnStair", Vector3(6.7, 0.25, 1.8), Vector3(0, 0, 0), dark)
-	ramp.position = Vector3(2.0, floor_y + STOREY * 0.5 - 0.25, INN_Z.x + 1.4)
+	# Tyler's play 2026-10-29: the old ramp stopped 0.27 m under the gallery and the player cannot jump, so the bed
+	# was unreachable. The ramp's top surface now meets the gallery top at x -1 and is flush with the floor at x +5.3.
+	var ramp := _static_box(inn, "InnStair", Vector3(7.4, 0.25, 1.8), Vector3(0, 0, 0), dark)
+	ramp.position = Vector3(2.0, floor_y + STOREY * 0.5 + 0.125 - 0.125 / cos(atan2(STOREY, 6.0)), INN_Z.x + 1.4)
 	ramp.rotation.z = -atan2(STOREY, 6.0)   ## high end at the gallery (x -1), low end on the floor (x 5)
 	var roof := _static_box(inn, "InnRoof", Vector3(w + 1.0, 0.4, d + 1.0), Vector3(cx, floor_y + WALL_H + 0.4, cz), Color(0.22, 0.17, 0.13), false)
 	StandIn.label(roof, "Dena's inn", 1.2)

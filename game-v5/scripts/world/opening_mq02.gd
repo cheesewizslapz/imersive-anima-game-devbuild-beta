@@ -660,7 +660,10 @@ func _on_rest(o: String) -> void:
 
 func _morning() -> void:
 	note("MQ02 complete. MQ03 is offered: ask around the yard when you are ready.")
-	op.call("_offer_reward", "MQ02_06")
+	if not (campaign.pending_choice(str(campaign.receipt_key("MQ02_06"))) as Dictionary).is_empty():
+		op.call("offer_reward_fresh", "MQ02_06")
+	else:
+		op.call("offer_pending_reward")   # an MQ01 choice closed earlier comes back here (review 2026-10-29)
 
 
 ## Rest: health to full and Resolve to its resting value; cooldown deadlines are NOT touched.
