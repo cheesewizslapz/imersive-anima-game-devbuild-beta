@@ -85,3 +85,6 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 
 - 2026-10-30: v5 staged screenshot tour added to core; baseline is provisional pending Tyler's visual approval; see journal/2026-10-30-codex-screenshot-tour.md.
 - 2026-10-30: Warrior weapons drawn only in fights + Sword_Idle + diagonal grip; presenter + capture PASS; start/end frames still cross the thigh. Stump chips = real-trunk flakes. Screenshot tour (core) added; flags camp/Ford/inn as box stand-ins. Review checklist, progress board, two-tries rule added.
+
+## Camp v4 (2026-10-30)
+- Second and last try on this route; partial, not accepted. Particle fire, bark supports, dark panels and forest ring added; fire-ring/seat contact, visible horizon gaps and convincing pile remain unresolved. Final smoke/core 16/16 and staged playthrough/captures 2/2; GPU budget and continuous human play unverified. See `journal/2026-10-30-codex-camp-v4.md` and `docs/specs/rebuild/ford/camp_v4.jpg`.
