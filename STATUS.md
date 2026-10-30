@@ -1,5 +1,8 @@
 # Status (2026-10-19)
 
+## Inn v2 polish (2026-10-30)
+- Partial, live: lighting, windows, furniture and collision improved; 17/17 core and rendered route passed, golden is a regression baseline. Entry slab, sparse bar, seams and visual polish remain. See `journal/2026-10-30-codex-inn-v2.md`.
+
 ## Inn v1, attempt 2 (2026-10-30)
 - Source inn placed and automated street-to-bed route passed; tour golden is a regression baseline only. Visual seams, dark stand-ins, prop collision, human play and GPU budget remain open. See `journal/2026-10-30-codex-inn-v1-part2.md`.
 
