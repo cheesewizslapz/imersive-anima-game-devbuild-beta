@@ -1,4 +1,4 @@
-# Decisions digest — read before EVERY step (Tyler, 2026-10-29)
+﻿# Decisions digest â€” read before EVERY step (Tyler, 2026-10-29)
 One page of what Tyler has decided, current as of 2026-10-29 evening. Source of truth is `studio/DECISION-LOG.md` (line numbers in brackets); canon is `docs/review/full-game-design/`. Update this page whenever a decision lands. If something here is unclear for the step you are on, **ask Tyler** (tap questions); never guess.
 
 ## How we work (rules Tyler set)
@@ -18,7 +18,7 @@ One page of what Tyler has decided, current as of 2026-10-29 evening. Source of 
 
 ## Controls and feel (current)
 - **Click to use things. E is ONLY for dialogue.** No E for gathering or world use. Hover ring + name; right-drag never clicks. [94, 98]
-- Movement: the "1 PM" controller Tyler called "a lot better" (over-the-shoulder camera, W runs 4.2, Shift 6.8, sprint 9.0, speed-matched clips). The P0 switch [97] was rolled back (journal part 8). Double jump is in this version against canon ch13:19 — Tyler to decide (OPEN-QUESTIONS 71). Feet still slide ~1/3 (measured).
+- Movement: the "1 PM" controller Tyler called "a lot better" (over-the-shoulder camera, W runs 4.2, Shift 6.8, sprint 9.0, speed-matched clips). The P0 switch [97] was rolled back (journal part 8). Double jump is in this version against canon ch13:19 â€” Tyler to decide (OPEN-QUESTIONS 71). Feet still slide ~1/3 (measured).
 - Next priority after gathering: fast, clean fighting animations. [96]
 - Combat timing: 1.5 s offensive GCD; heavy weapons slower and harder. [83]
 
@@ -26,7 +26,7 @@ One page of what Tyler has decided, current as of 2026-10-29 evening. Source of 
 - Click tree/ore -> card (name, needs, yield) -> click Chop; 3 swings, a reward each; moving/combat/abilities cancel; tool picked automatically. [32, 98]
 - **Woodcutting XP 15 per swing = 45 per tree.** Stopping a chop **loses progress** (ch60). Hints switch is F1. Frame keepsake = family token. [49]
 - Two-handed gathering axe; first golden clip = two-handed chop with CMU 79-1 timing. [33, 35, 68]
-- Chop: "just make it look good like in other survival games", don't over-think it; v2 is the stand-in until then. Stump from the real tree is liked; make the cut face darker and stumps easier to spot from far. [102]
+- Chop (approved 2026-10-29): plain UAL TreeChopping clip, one-handed, code arcs off; player wears mannequin v5. Stump from the real tree is liked; cut face to go darker and easier to spot. Two-handed parked. [102-106]
 
 ## World and story
 - Start area 150 x 150 m in zones; whole map reshaped over time (Tree + islands kept); first camp 1-1.5 km from the farm; World Tree faintly visible from start; islands visible from level 1. [47, 53]
