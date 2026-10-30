@@ -103,3 +103,5 @@ The Living World sim has its own research under `sim/` (see `sim/MAIN-GOAL.md`) 
 | Chop IK reach check: Blender chain tip, pole, and failed measured reach correction | `docs/research/2026-10-29-chop-ik-reach-check.md` | 2026-10-29 | Measured blocking only; failed contact, untested in engine |
 | Two-handed prop on mocap: dominant-hand grip, off-hand IK, CMU hand limits, stance follow-up | `docs/research/2026-10-29-two-hand-prop-on-mocap.md` | 2026-10-29 | Researched; engine result pending |
 | S25 mist and terrain: FogVolume limits, flat sampled sites, options for an elevated route | `docs/research/2026-10-30-s25-mist-terrain.md` | 2026-10-30 | Research only; options untested in-engine |
+| Varesh forest look spec v1.1: Pandora principles without copies, silhouette changes, Brand-Jaw head, hide zones, palette, glow on the tell | `docs/research/2026-10-30-varesh-forest-look-spec.md` | 2026-10-30 | Researched (workflow + critic); untested |
+| Varesh head and body build plan: mask slice, masked filters, plates as separate parts, retopo budget | `docs/research/2026-10-30-varesh-head-build-plan.md` | 2026-10-30 | Researched; partly built (body), head in progress |
