@@ -1,5 +1,8 @@
 # Status (2026-10-19)
 
+## Camp v3 (2026-10-30)
+- Partial, not accepted: trunk seats and homestead lean-to added. Flame, apparent floating seat, woodpile, missing bedding and shelter/safe-marker mismatch remain; final smoke/core 15/15 and staged playthrough passed, with existing warnings. See `journal/2026-10-30-codex-camp-v3.md`.
+
 ## Builds
 - game v4.3 (`game/`): canonical main game; last change 2026-10-17, pass 22, about 70% visual completion, 166 checks passing.
 - pilot (`pilot/`): checkpoint 31 sealed; 32 (wrist) and nonstop-1 (pick wrist, mining sound) built in the PC master, not sealed (see log). Earlier checkpoint 26: Verified: 41 resource/equipment cases, 130 approaches swept (worst 0.0683 m), strike contact under 3 cm in two captured encounters, 17-target walk, 17–19 ms median frame delta on the walk route (wall-clock, not GPU time; corrected 2026-10-19). Measured GPU time at the gathering spots is 26–30 ms (laptop RTX 4060, 1600x900, vsync off), over the 12 ms budget.
@@ -12,6 +15,9 @@
 Pilot .blend source files, pilot screenshot evidence and pilot audio (licence check pending). Game assets, world data and pilot models are now included.
 
 ## Log
+- 2026-10-30: Camp/Ford second visual try failed; v2 remains live and unaccepted. Staged playthrough and final core passed, but camp shelter, seats, flame, rock contact and Ford horizon fail review; see `journal/2026-10-30-codex-camp-ford-inn-part3.md`.
+- 2026-10-30: Codex Step A camp/Ford art is placed but not accepted; visual failures remain and no golden was approved. The inn remains for Step B. See `journal/2026-10-30-codex-camp-ford-inn-part2.md`.
+- 2026-10-30: Codex camp/Ford/inn: visual-only assets exported; live opening unchanged, inn doorway and stairwell need adaptation and validation; see journal/2026-10-30-codex-camp-ford-inn.md.
 - 2026-10-29: Two-handed chop step 2 research completed; CMU 79-1 motion and actual-body choice remain unverified; no download, build or visual test. See `docs/research/2026-10-29-two-handed-chop-step2.md` and `journal/2026-10-29-codex-two-handed-chop-research.md`.
 - 2026-10-19: repo created; Phase 1 upload (code, data, design docs, sim).
 - 2026-10-19: Phase 2 upload (game assets, world data, pilot models).
@@ -79,3 +85,6 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 
 - 2026-10-30: v5 staged screenshot tour added to core; baseline is provisional pending Tyler's visual approval; see journal/2026-10-30-codex-screenshot-tour.md.
 - 2026-10-30: Warrior weapons drawn only in fights + Sword_Idle + diagonal grip; presenter + capture PASS; start/end frames still cross the thigh. Stump chips = real-trunk flakes. Screenshot tour (core) added; flags camp/Ford/inn as box stand-ins. Review checklist, progress board, two-tries rule added.
+
+## Camp v4 (2026-10-30)
+- Second and last try on this route; partial, not accepted. Particle fire, bark supports, dark panels and forest ring added; fire-ring/seat contact, visible horizon gaps and convincing pile remain unresolved. Final smoke/core 16/16 and staged playthrough/captures 2/2; GPU budget and continuous human play unverified. See `journal/2026-10-30-codex-camp-v4.md` and `docs/specs/rebuild/ford/camp_v4.jpg`.
