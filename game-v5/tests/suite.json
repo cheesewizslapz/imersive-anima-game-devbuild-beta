@@ -1078,6 +1078,39 @@
       "status": "active"
     },
     {
+      "name": "measure_chop_reach",
+      "prefix": "CHOPREACH",
+      "pass": "CHOPREACH RESULT PASS",
+      "args": [
+        "--headless",
+        "--script",
+        "res://tests/measure_chop_reach.gd",
+        "--",
+        "--opening"
+      ],
+      "tier": "core",
+      "timeout": 240,
+      "status": "active",
+      "note": "2026-10-30 Tyler: axe goes into the tree. Blade depth into the trunk over one plain TreeChopping swing at the chop stance; fails if deeper than 3 cm."
+    },
+    {
+      "name": "measure_chop_reach_close",
+      "prefix": "CHOPREACH",
+      "pass": "CHOPREACH RESULT PASS",
+      "args": [
+        "--headless",
+        "--script",
+        "res://tests/measure_chop_reach.gd",
+        "--",
+        "--opening",
+        "--close"
+      ],
+      "tier": "core",
+      "timeout": 240,
+      "status": "active",
+      "note": "Same as measure_chop_reach, but the chop starts pressed against the bark (Tyler's case)."
+    },
+    {
       "name": "capture_plain_chop",
       "prefix": "PLAINCHOP",
       "pass": "PLAINCHOP RESULT PASS",
@@ -1186,6 +1219,22 @@
       "timeout": 115,
       "status": "active",
       "note": "Staged opening visual regression tour; explicit job."
+    },
+    {
+      "name": "camp_ford_review",
+      "prefix": "CFREVIEW",
+      "pass": "CFREVIEW RESULT PASS",
+      "args": [
+        "--resolution",
+        "1600x900",
+        "--script",
+        "res://tests/capture_camp_ford.gd",
+        "--",
+        "--opening"
+      ],
+      "tier": "all",
+      "timeout": 180,
+      "status": "active"
     }
   ]
 }

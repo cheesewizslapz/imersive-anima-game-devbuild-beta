@@ -121,6 +121,10 @@ def run_job(exe, job, run_dir):
         tour_dir.mkdir(parents=True, exist_ok=True)
         env['ANIMA_TOUR_DIR'] = str(tour_dir)
     args = [exe, '--path', str(ROOT)] + job['args']
+    # 2026-10-30 (Tyler: test windows "keep popping up on my screen"): windowed capture jobs open far off-screen
+    # so they never cover what Tyler is doing. ANIMA_SHOW_WINDOWS=1 shows them again.
+    if '--headless' not in job['args'] and os.environ.get('ANIMA_SHOW_WINDOWS') != '1':
+        args = [exe, '--path', str(ROOT), '--position', '-6000,-6000'] + job['args']
     log = run_dir / f"{job['name']}.log"
     t0 = time.time(); timed_out = False
     with log.open('w', encoding='utf-8', errors='replace') as fh:

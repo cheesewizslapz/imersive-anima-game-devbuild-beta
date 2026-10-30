@@ -30,6 +30,7 @@ const WORK_CLIP="profession/OneHandWork"
 ## "-- --chop-legacy" restores the code-posed chop on OneHandWork.
 const CHOP_CLIP="chop/TreeChopping"
 var plain_chop=false
+const PLAIN_CHOP_STANCE=.56
 
 func setup(player) -> void:
 	actor=player
@@ -158,6 +159,13 @@ func update_work(delta: float,node: Dictionary,implement: Dictionary,surface: Di
 	clock+=delta
 	var direction=node.root.global_position-actor.global_position;direction.y=0
 	actor.visual.rotation.y=atan2(direction.x,direction.z)
+	# 2026-10-30 (Tyler: "axe goes into the tree"): the plain clip's blade reaches ~0.55 m past the feet
+	# (tests/measure_chop_reach.gd: at 0.56 m from the bark it stops 3 cm short). Starting the chop from closer put
+	# the axe inside the trunk, so ease the player back to the chop stance (same 0.56 m as ASSIST_STANCE).
+	if plain_chop and surface.has("position"):
+		var away=actor.global_position-surface.position;away.y=0
+		var deficit=PLAIN_CHOP_STANCE-away.length()
+		if deficit>.01 and away.length()>.001:actor.global_position+=away.normalized()*minf(deficit,delta*1.5)
 	var right=actor.rig.find_bone("RightHand")
 	var expected=actor.rig.global_transform*actor.rig.get_bone_global_pose(right)
 	if socket:max_attachment_error=maxf(max_attachment_error,socket.global_position.distance_to(expected.origin));attachment_samples+=1

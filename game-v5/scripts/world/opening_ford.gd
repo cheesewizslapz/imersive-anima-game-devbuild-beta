@@ -54,40 +54,10 @@ func _static_box(parent: Node3D, nm: String, size: Vector3, at: Vector3, colour:
 
 
 func _town() -> void:
-	var c: Vector3 = sites.call("pos", "SITE_OPEN_TOWN")
 	town = Node3D.new()
 	town.name = "STANDIN_TOWN"
 	host.world.add_child(town)
-	var yard := StandIn.ring(22.0, Color(0.36, 0.3, 0.22, 0.85))
-	yard.name = "STANDIN_TradingYard"
-	yard.position = c + Vector3(0, 0.06, 0)
-	town.add_child(yard)
-	StandIn.label(yard, "Old Crown Ford trading yard", 3.0)
-	for s: Vector2 in TREE_SPOTS:
-		var x := c.x + s.x
-		var z := c.z + s.y
-		var tree := Node3D.new()
-		tree.name = "STANDIN_GiantTree"
-		tree.position = Vector3(x, float(sites.call("ground", x, z)) - 0.5, z)
-		town.add_child(tree)
-		var trunk := CylinderMesh.new()
-		trunk.top_radius = 1.6
-		trunk.bottom_radius = 2.6
-		trunk.height = 42.0
-		StandIn._part(tree, trunk, Vector3(0, 21, 0), Color(0.3, 0.24, 0.18), "Trunk")
-		var crown := SphereMesh.new()
-		crown.radius = 13.0
-		crown.height = 12.0
-		StandIn._part(tree, crown, Vector3(0, 44, 0), Color(0.18, 0.26, 0.16), "Crown")
-		StandIn.label(tree, "giant local tree", 6.0)
-	var k: Vector3 = sites.call("pos", "OPEN_KETTA")
-	var wheel := StandIn.box("WheelYard", "wheel yard", Vector3(1.4, 0.3, 1.4), Color(0.33, 0.27, 0.2))
-	wheel.position = k + Vector3(-1.5, 0, -1.5)
-	town.add_child(wheel)
-	var e: Vector3 = sites.call("pos", "OPEN_ELDA")
-	var post := StandIn.box("RoadReportPost", "road-report post", Vector3(0.25, 2.0, 0.25), Color(0.3, 0.25, 0.18))
-	post.position = e + Vector3(1.2, 0, -0.6)
-	town.add_child(post)
+	load("res://scripts/world/camp_ford_art.gd").new().setup(host, sites).ford(town)
 	var b: Vector3 = sites.call("pos", "OPEN_PUBLIC_BENCH")
 	var bench := StandIn.box("PublicBench", "public work bench", Vector3(2.2, 0.9, 0.8), Color(0.38, 0.3, 0.2))
 	bench.position = b

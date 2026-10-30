@@ -311,12 +311,11 @@ func _build_camp() -> void:
 	var camp := Node3D.new()
 	camp.name = "STANDIN_CAMP"
 	host.world.add_child(camp)
+	load("res://scripts/world/camp_ford_art.gd").new().setup(host, sites).camp()
 	var fire: Vector3 = sites.call("pos", "OPEN_CAMP_FIRE")
-	_prop("OPEN_CAMP_FIRE", "hearth", Vector3(0.9, 0.3, 0.9), fire, Color(0.3, 0.22, 0.16))
 	_interactable("OPEN_CAMP_FIRE", "rest", "the fire", fire, func(_p: Node3D) -> void: _use_fire(),
 		func() -> bool: return beat() == "OPEN07" or (beat() == "OPEN08" and clash == null and quiet_left < 0.0))
 	var sup: Vector3 = sites.call("pos", "OPEN_CAMP_SUPPLIES")
-	_prop("OPEN_CAMP_SUPPLIES", "camp supplies and your pack", Vector3(0.7, 0.5, 0.5), sup, Color(0.38, 0.3, 0.2))
 	_interactable("OPEN_CAMP_SUPPLIES", "interact", "the camp supplies", sup, func(_p: Node3D) -> void: _use_supplies(), _beat_is(["OPEN06", "OPEN09"]))
 	# The roofed shelter: four posts and a roof over the 4x3x4 m safe box (visual only, no collision).
 	var safe: Vector3 = sites.call("pos", "OPEN_CLASH_SAFE")
@@ -324,14 +323,6 @@ func _build_camp() -> void:
 	shelter.name = "STANDIN_SHELTER"
 	shelter.position = safe
 	host.world.add_child(shelter)
-	for c: Vector2 in [Vector2(-2, -2), Vector2(2, -2), Vector2(-2, 2), Vector2(2, 2)]:
-		var post := StandIn.box("ShelterPost", "", Vector3(0.22, 3.0, 0.22), Color(0.28, 0.22, 0.16))
-		post.get_node("STANDIN_Label").queue_free()
-		post.position = Vector3(c.x, 0, c.y)
-		shelter.add_child(post)
-	var roof := StandIn.box("ShelterRoof", "solid shelter", Vector3(4.8, 0.25, 4.8), Color(0.25, 0.2, 0.15))
-	roof.position = Vector3(0, 3.0, 0)
-	shelter.add_child(roof)
 	var safe_ring := StandIn.ring(4.0, Color(0.4, 0.75, 1.0, 0.25))
 	safe_ring.name = "STANDIN_SafeZone"
 	safe_ring.visible = false
@@ -761,6 +752,12 @@ func _edge_pointer(want: Array[Vector3]) -> void:
 	var cam: Camera3D = p.get("camera") as Camera3D if p != null else null
 	edge_label.visible = false
 	if cam == null or want.is_empty() or bool(dialogue.call("busy")):
+		return
+	# 2026-10-30 (Tyler's screenshot: "15 m" drawn over the gather card): no edge arrow while the gather card is
+	# open or a gather is running; it returns as soon as the card closes.
+	var sr = host.get("starter_resources")
+	var card = sr.get("card") if sr != null else null
+	if (card is CanvasItem and card.visible) or (p.get("gathering_visual") != null and p.gathering_visual.working):
 		return
 	var rect := get_viewport().get_visible_rect()
 	var best := Vector3.ZERO
