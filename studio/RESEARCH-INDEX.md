@@ -90,6 +90,7 @@ Look references for every asset type, one style (manly heroic, `docs/specs/rebui
 |---|---|---|---|
 | Canon design chapters 00-60 | `docs/review/full-game-design/00-START-HERE.md` | 2026-10-16+ | Canon |
 | Open contradictions and decisions | `OPEN-QUESTIONS.md`, `docs/decisions/` | 2026-10-19 | Current |
+| Side quest flow: canon rules (offer/return lines, recovery, rewards, no timers) plus outside practice (quest states, pay-once, giver marks) and the review checklist | `docs/research/2026-10-30-side-quest-flow.md` | 2026-10-30 | Canon summary + researched; untested in our engine |
 | MMORPG systems, crafting bones, base building, movement and gear rarity, menus | `docs/anima-hub/research/2026-10-11-*.md` | 2026-10-11 | History: check against canon |
 | Older research rounds | `docs/anima-hub/research/research-index.md` (index of the Oct 3-12 files) | 2026-10-03+ | History |
 
@@ -101,3 +102,4 @@ The Living World sim has its own research under `sim/` (see `sim/MAIN-GOAL.md`) 
 
 | Chop IK reach check: Blender chain tip, pole, and failed measured reach correction | `docs/research/2026-10-29-chop-ik-reach-check.md` | 2026-10-29 | Measured blocking only; failed contact, untested in engine |
 | Two-handed prop on mocap: dominant-hand grip, off-hand IK, CMU hand limits, stance follow-up | `docs/research/2026-10-29-two-hand-prop-on-mocap.md` | 2026-10-29 | Researched; engine result pending |
+| S25 mist and terrain: FogVolume limits, flat sampled sites, options for an elevated route | `docs/research/2026-10-30-s25-mist-terrain.md` | 2026-10-30 | Research only; options untested in-engine |

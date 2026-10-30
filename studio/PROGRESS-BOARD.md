@@ -1,4 +1,4 @@
-# Progress board ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â one page (update after EVERY task)
+# Progress board - one page (update after EVERY task)
 Last update: 2026-10-30. Game: v5 (`C:\LocalStudio\GameEngine\immersive-anima-v5`, desktop icon).
 
 ## Target: "Fun first" (Tyler, 2026-10-30)
@@ -13,7 +13,7 @@ About **20 minutes of fun Warrior play from the homestead to level 10**: wake at
 ## Next 3
 1. Warrior grip fix + Tyler plays the 6 abilities (Rallying Call clip is a stand-in).
 2. Camp DONE (2026-10-30; log-end rings not visible, named). Ford "good start" (Tyler) but needs: worn street path, skyline gaps closed, street life (people, carts, goods, lanterns lit), toy-looking signpost/stall caps restyled, the inn (DONE 2026-10-30: OCF inn on stone footing, steps, walkable to the bed, bar, fireplace).
-3. Close the level 8 -> 10 gap so the target run reaches level 10 (provisional kill XP + side quests, Tyler confirms).
+3. Opening side quests BUILT (2026-10-30, stand-in art): S25, S26, S76, firewood (Dena), ore (Ketta). Next: NEW detailed Blender models for the S76 pack hunter and the S26 tree lizard (no old assets), then Tyler plays them.
 
 ## Parked (not now)
 - Two-handed chop (keyed and mocap attempts failed; evidence in journals 2026-10-29).
@@ -21,9 +21,11 @@ About **20 minutes of fun Warrior play from the homestead to level 10**: wake at
 - Other 6 classes, levels 11-40, style frame, face test, first effect, Teral snap kit.
 
 ## Open for Tyler
-- Double jump vs canon (OPEN-QUESTIONS 71). Level 8 -> 10 XP gap defaults.
+- Double jump vs canon (OPEN-QUESTIONS 71).
 
 ## Working rules (short)
 Review every build with `studio/REVIEW-CHECKLIST.md`. **Two tries, then switch route** (ready-made or different method; never a third blind attempt). Use what exists before building. Codex does heavy work, Claude checks it. Claude merges and syncs.
 
 - 2026-10-30: Staged screenshot tour added to core; visual baseline provisional, see journal/2026-10-30-codex-screenshot-tour.md.
+- 2026-10-30: Tyler accepted the level 10 gap and chose Bartle after OPEN10 for S25. S25 prototype is live but incomplete: the alternate terrain-blended uphill route walks in automation but still fails visual review (sparse forest, cutout tree bases, no clear mist or overlook). S26, S76, two skill quests and requested five-quest picture remain unbuilt. Scripted S25 rewards/save fixture and main-story playthrough passed; actual clicks, walking and fun remain unverified. See journal/2026-10-30-codex-side-quests.md. E-talk was repaired by Claude and has a core test.
+- 2026-10-30: Claude built all five opening side quests (S25, S26, S76, firewood, ore) on one shared quest base: canon offer/return lines, giver ! and ? marks, tracker, objective arrows, saved stages, once-only canon rewards. side_quests_flow and core 20/20 PASS (run 20261030-134327); scripted, not human play. Pack hunters, lizard, cupboard and herder are labelled stand-ins until new models; road-strip ground is flat, so S25's rise reads weakly. See journal/2026-10-30-codex-side-quests.md.

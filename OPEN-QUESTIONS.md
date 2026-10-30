@@ -104,3 +104,18 @@ Skill-data note: the report says the skill-to-motion map should be generated fro
 69. **mq02_flow "3 s canopy" check is wall-clock and flaky** (window 2.95-3.2 s missed at 2.95 under load). Recommendation: drive it from the game clock or widen to 2.9.
 70. **diag_play gate walk is focus-sensitive**: player.gd reads keys with Input.is_physical_key_pressed (real keyboard), so a test-injected W can be lost if the test window has no focus. Recommendation: read movement through InputMap actions (as P0 did) so injected events always count.
 71. **Double jump is back with the 1 PM restore** (Tyler's pick "for now"), but canon ch13 line 19 bans it at launch. Tyler decides: keep for testing, or remove.
+
+### Level 10 opening XP shortfall — 2026-10-30 (unresolved)
+
+The canon side-quest formula replaces the first-playable plan's estimate of about 500 XP each; no change to the formula is proposed as already decided. Illustrative route, not a measured playthrough: S25 at level 1 = 39 XP; S26 after the first inn night at level 8 = 129 XP; S76 at level 8 = 129 XP. MQ01 = 774, MQ02 = 2,044; two level-3 MQ02 defeats = 70, and an illustrative three level-10 S76 defeats = 210 (20 + 5L each). Total **3,395 / 4,335 XP**, level 8, **940 XP short**. Three S76 enemies are an illustrative assumption, not a confirmed encounter count. The thresholds imply S25 remains level 1 after the 120-XP gate; with these grants S26 and S76 remain level 8. Gathering skill XP is a separate track and is not counted as class XP. Time and fun are unmeasured.
+
+Options for Tyler (costs are arithmetic, not approved changes):
+1. Add at least 16 additional level-8 kills at 60 XP each: 960 XP, 20 over the gap. Lowest implementation cost if creatures and XP receipts exist, but requires extra encounters and may harm the 20-minute fun target; enemy availability and time are unverified.
+2. Add three new opening activities or quests totaling at least 940 class XP (for example 314 + 313 + 313). Medium-to-high content, writing and testing cost; requires canon/owner approval for their rewards and time budget.
+3. Add a provisional, separately receipted opening milestone grant of 940 class XP. Low implementation cost but invents an extra class-XP reward and changes pacing; requires Tyler's approval and review against canon.
+
+Recommendation for discussion: option 2, if three short, varied activities fit the target in human play; otherwise assess option 3 explicitly. Do not apply any option until Tyler decides. The computed shortfall is conditional on the stated route and must be recomputed for the actual encounter count and completion levels.
+
+### S25 giver timing versus first roadside meeting — 2026-10-30 (unresolved)
+
+`data/side_quests.csv` assigns S25 to Bartle (NPC001); chapter 32 puts the camp detour before the first clash and introduces the player to Bartle beside the stranded wagon afterward (also OPEN10, chapter 44). A pre-clash in-person offer would change that sequence; a post-clash offer cannot be taken beforehand. Options: (1) Bartle appears on the trail before the clash: small implementation cost, but changes his first-meeting sequence and needs dialogue continuity; (2) allow the player to discover and retain camp evidence before the clash, then obtain Bartle's offer and finish later: moderate logic and UX cost, and changes when the quest is formally offered; (3) choose another arrangement or giver: requires an explicit canon decision. Recommendation for discussion: option 1 only if Tyler accepts the earlier meeting; otherwise option 2. No choice applied.
