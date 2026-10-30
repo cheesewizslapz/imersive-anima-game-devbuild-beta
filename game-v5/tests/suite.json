@@ -1283,6 +1283,50 @@
       "tier": "all",
       "timeout": 180,
       "status": "active"
+    },
+    {
+      "name": "inn_route",
+      "prefix": "INN_ROUTE",
+      "pass": "INN_ROUTE RESULT PASS",
+      "args": [
+        "--headless",
+        "--script",
+        "res://tests/test_inn_route.gd"
+      ],
+      "tier": "all",
+      "timeout": 100,
+      "status": "active"
+    },
+    {
+      "name": "inn_review",
+      "prefix": "INN_REVIEW",
+      "pass": "INN_REVIEW RESULT PASS",
+      "args": [
+        "--resolution",
+        "1280x720",
+        "--script",
+        "res://tests/capture_inn_review.gd"
+      ],
+      "tier": "all",
+      "timeout": 180,
+      "status": "active"
+    },
+    {
+      "name": "inn_route_visual",
+      "prefix": "INN_ROUTE",
+      "pass": "INN_ROUTE RESULT PASS",
+      "args": [
+        "--resolution",
+        "1280x720",
+        "--script",
+        "res://tests/test_inn_route.gd",
+        "--",
+        "--opening",
+        "--route-capture"
+      ],
+      "tier": "all",
+      "timeout": 120,
+      "status": "active"
     }
   ]
 }

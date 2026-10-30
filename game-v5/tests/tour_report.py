@@ -46,7 +46,7 @@ def process(run, log):
             if src.is_file(): shutil.copy2(src, golden)
         (golden / 'source.txt').write_text('Initial automatic baseline from ' + run.name + '; requires visual review.\n', encoding='utf-8')
     tiles = []
-    lines = ['Opening screenshot tour: ' + run.name, 'Initial automatic golden created; visual approval pending.' if first else 'Compared against golden: ' + str(golden), 'Score: mean RGB difference after 160x90 resize and 8/255 noise allowance; threshold %.3f.' % THRESHOLD, 'Staged teleports and animation pose; not a human playthrough. Ford and inn are game stand-ins.', '']
+    lines = ['Opening screenshot tour: ' + run.name, 'Initial automatic golden created; visual approval pending.' if first else 'Compared against golden: ' + str(golden), 'Score: mean RGB difference after 160x90 resize and 8/255 noise allowance; threshold %.3f.' % THRESHOLD, 'Staged teleports and animation pose; not a human playthrough. Ford has stand-ins; the source inn is a work in progress.', '']
     for row in rows:
         name = row['name']; flags = []; path = run / (name + '.png'); ref = golden / path.name
         if not path.is_file():

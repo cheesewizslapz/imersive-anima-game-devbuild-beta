@@ -65,46 +65,102 @@ func _town() -> void:
 
 
 
+func _entry_ground(site: Vector3) -> void:
+	# A graded earth patch joins the street to the first tread without a stone slab.
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for ix in range(13):
+		var x := -8.0 + ix * 0.225
+		for iz in range(13):
+			var z := -1.65 + iz * 0.25
+			var ground: float = sites.call("ground", site.x + x, site.z + z)
+			var along := smoothstep(-8.0, -5.3, x)
+			var across := 1.0 - smoothstep(0.65, 1.5, absf(z + 0.15))
+			var y := lerpf(ground + 0.015, maxf(ground + 0.015, site.y + 0.02), along * across)
+			st.set_uv(Vector2(x, z) / 2.0)
+			st.add_vertex(Vector3(site.x + x, y, site.z + z))
+	for ix in range(12):
+		for iz in range(12):
+			var a := ix * 13 + iz
+			for index in [a, a + 1, a + 13, a + 1, a + 14, a + 13]: st.add_index(index)
+	st.generate_normals()
+	var patch := MeshInstance3D.new()
+	patch.name = "GradedEarthApproach"
+	patch.mesh = st.commit()
+	# Match the road strip's world-space ground shader so the graded earth
+	# blends with its surroundings instead of reading as a pale slab.
+	var material := ShaderMaterial.new()
+	material.shader = load("res://shaders/ford_ground.gdshader")
+	material.set_shader_parameter("forest_colour", load("res://assets/materials/forest_floor/forest_floor_diff_2k.jpg"))
+	material.set_shader_parameter("forest_normal", load("res://assets/materials/forest_floor/forest_floor_nor_gl_2k.jpg"))
+	material.set_shader_parameter("path_colour", load("res://assets/materials/brown_mud_leaves_01/brown_mud_leaves_01_diff_2k.jpg"))
+	material.set_shader_parameter("path_normal", load("res://assets/materials/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_2k.jpg"))
+	patch.material_override = material
+	host.world.add_child(patch)
+	# Smooth walkable collision follows the grade; the visible surface is earth.
+	var body := StaticBody3D.new()
+	body.name = "EntryGroundCollision"
+	var col := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(2.50, 0.12, 1.35)
+	col.shape = shape
+	col.position = site + Vector3(-6.54, -0.36, -0.155)
+	col.rotation.z = atan2(0.64, 2.40)
+	body.add_child(col)
+	host.world.add_child(body)
+
 func _inn() -> void:
 	var r: Vector3 = sites.call("pos", "SITE_OPEN_INN")
 	floor_y = r.y
 	inn = Node3D.new()
-	inn.name = "STANDIN_INN"
-	inn.position = Vector3(r.x, 0, r.z)
+	inn.name = "DenaInn"
+	# Face the source door toward the yard. The horizontal adjustment leaves room
+	# for the fixed bed marker inside the front wall.
+	inn.position = Vector3(r.x - 1.2, r.y - 0.72, r.z)
+	inn.rotation.y = -PI / 2.0
 	host.world.add_child(inn)
-	var w := INN_X.y - INN_X.x
-	var d := INN_Z.y - INN_Z.x
-	var cx := (INN_X.x + INN_X.y) * 0.5
-	var cz := (INN_Z.x + INN_Z.y) * 0.5
-	var wood := Color(0.36, 0.28, 0.2)
-	var dark := Color(0.27, 0.21, 0.15)
-	# Floor slab down into the ground so no terrain pokes through.
-	_static_box(inn, "InnFloor", Vector3(w, 3.0, d), Vector3(cx, floor_y, cz), dark)
-	# Walls: back (-z), west, east, and the yard side (-x faces the town) with a door gap.
-	_static_box(inn, "InnWallBack", Vector3(w, WALL_H, WALL_T), Vector3(cx, floor_y + WALL_H, INN_Z.x), wood)
-	_static_box(inn, "InnWallFront", Vector3(w, WALL_H, WALL_T), Vector3(cx, floor_y + WALL_H, INN_Z.y), wood)
-	_static_box(inn, "InnWallEast", Vector3(WALL_T, WALL_H, d), Vector3(INN_X.y, floor_y + WALL_H, cz), wood)
-	var seg := (d * 0.5 - DOOR_HALF)
-	_static_box(inn, "InnWallWestA", Vector3(WALL_T, WALL_H, seg), Vector3(INN_X.x, floor_y + WALL_H, INN_Z.x + seg * 0.5), wood)
-	_static_box(inn, "InnWallWestB", Vector3(WALL_T, WALL_H, seg), Vector3(INN_X.x, floor_y + WALL_H, INN_Z.y - seg * 0.5), wood)
-	_static_box(inn, "InnLintel", Vector3(WALL_T, WALL_H - 2.6, DOOR_HALF * 2), Vector3(INN_X.x, floor_y + WALL_H, cz), wood)
-	# Gallery (upper floor) over x -7..-1 and the stair ramp up to it along x from +5 down to -1.
-	_static_box(inn, "InnGallery", Vector3(GALLERY_X - INN_X.x, 0.25, d), Vector3((INN_X.x + GALLERY_X) * 0.5, floor_y + STOREY, cz), dark)
-	# Tyler's play 2026-10-29: the old ramp stopped 0.27 m under the gallery and the player cannot jump, so the bed
-	# was unreachable. The ramp's top surface now meets the gallery top at x -1 and is flush with the floor at x +5.3.
-	var ramp := _static_box(inn, "InnStair", Vector3(7.4, 0.25, 1.8), Vector3(0, 0, 0), dark)
-	ramp.position = Vector3(2.0, floor_y + STOREY * 0.5 + 0.125 - 0.125 / cos(atan2(STOREY, 6.0)), INN_Z.x + 1.4)
-	ramp.rotation.z = -atan2(STOREY, 6.0)   ## high end at the gallery (x -1), low end on the floor (x 5)
-	var roof := _static_box(inn, "InnRoof", Vector3(w + 1.0, 0.4, d + 1.0), Vector3(cx, floor_y + WALL_H + 0.4, cz), Color(0.22, 0.17, 0.13), false)
-	StandIn.label(roof, "Dena's inn", 1.2)
-	var t: Vector3 = sites.call("pos", "OPEN_INN_TABLE")
-	var table := StandIn.box("InnTable", "supper table", Vector3(2.0, 0.8, 1.0), wood)
-	table.position = t
-	host.world.add_child(table)
+	var visual := (load("res://assets/adapted/ford/bld_ocf_inn_dena.glb") as PackedScene).instantiate()
+	visual.name = "InnVisual"
+	inn.add_child(visual)
+	var collisions = load("res://scripts/world/inn_collision.gd").new()
+	collisions.build(inn)
+	collisions.camera_obstacles(visual)
+	_entry_ground(r)
+	var stone := StandardMaterial3D.new()
+	stone.albedo_texture = load("res://assets/adapted/ford/bld_ocf_inn_dena_T_Stone_D.png")
+	stone.albedo_color = Color(0.48, 0.43, 0.36)
+	stone.roughness = 0.95
+	# Reuse the exact source footing material, including its normal map and tint.
+	for part in visual.find_children("*", "MeshInstance3D", true, false):
+		for surface in part.mesh.get_surface_count():
+			var original = part.mesh.surface_get_material(surface)
+			if original is StandardMaterial3D and "PatchedStone" in str(original.resource_name):
+				stone = original
+	for i in range(3):
+		var top := 0.90 + 0.18 * i
+		var step := MeshInstance3D.new()
+		step.name = "EntryStep%d" % (i + 1)
+		var shape := BoxMesh.new()
+		shape.size = Vector3(1.39, top - 0.72, 0.30)
+		step.mesh = shape
+		step.material_override = stone
+		step.position = Vector3(-0.155, (top + 0.72) * 0.5, 4.02 - 0.30 * i)
+		inn.add_child(step)
+		var body := StaticBody3D.new()
+		var collider := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = shape.size
+		collider.shape = box
+		body.add_child(collider)
+		step.add_child(body)
 	var bed: Vector3 = sites.call("pos", "OPEN_INN_BED")
-	var bedbox := StandIn.box("InnBed", "bed", Vector3(1.0, 0.5, 2.0), Color(0.42, 0.36, 0.3))
-	bedbox.position = bed
-	host.world.add_child(bedbox)
+	var bed_visual := (load("res://assets/adapted/ford/build_01_bed.glb") as PackedScene).instantiate() as Node3D
+	bed_visual.name = "InnBed"
+	bed_visual.position = bed
+	host.world.add_child(bed_visual)
+	var dressing = load("res://scripts/world/inn_dressing.gd").new()
+	dressing._furniture_collision(bed_visual)
+	dressing.build(inn, visual, host, sites)
 
 
 ## True when p stands inside the inn footprint (any storey).

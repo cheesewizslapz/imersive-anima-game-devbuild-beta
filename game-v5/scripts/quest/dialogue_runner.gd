@@ -71,6 +71,17 @@ func setup(p_campaign: Node, layer: CanvasLayer) -> void:
 func busy() -> bool:
 	return not session.is_empty()
 
+func current_speaker() -> String:
+	if session.is_empty():
+		return ""
+	if str(session.get("kind", "")) == "talk":
+		if bool(session.get("ack", false)):
+			return str(state_line(str(session.get("beat", "")), "resume").get("speaker", ""))
+		var rows: Array = session.get("rows", [])
+		var index := int(session.get("i", 0))
+		return str(rows[index].get("speaker", "")) if index >= 0 and index < rows.size() else ""
+	return str(session.get("speaker", ""))
+
 
 # --- names --------------------------------------------------------------------------------------------------------
 

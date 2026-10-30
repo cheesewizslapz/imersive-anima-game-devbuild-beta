@@ -277,7 +277,7 @@ func _build_creatures() -> void:
 func _build_town_people() -> void:
 	_npc("OPEN_KETTA", "NPC003", pos("OPEN_KETTA"), Color(0.3, 0.26, 0.22), _talk_ketta)
 	_npc("OPEN_ELDA", "NPC004", pos("OPEN_ELDA"), Color(0.26, 0.27, 0.3), _talk_elda)
-	_npc("OPEN_DENA", "NPC323", pos("OPEN_DENA"), Color(0.32, 0.25, 0.22), _talk_dena)
+	_npc("OPEN_DENA", "NPC323", pos("OPEN_DENA") + Vector3(0, 0.54, 0), Color(0.32, 0.25, 0.22), _talk_dena)
 	_interactable("OPEN_PUBLIC_BENCH", "interact", "the public bench", pos("OPEN_PUBLIC_BENCH"), func(_p: Node3D) -> void: _say(_lines("OPEN16", "bench:inspect")))
 	_interactable("OPEN_INN_TABLE", "interact", "the supper table", pos("OPEN_INN_TABLE"), func(_p: Node3D) -> void: _toast(Callable()),
 		func() -> bool: return beat() == "OPEN17" and not campaign.flag("toast_seen"))

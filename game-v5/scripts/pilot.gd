@@ -206,14 +206,14 @@ func _apply_time() -> void:
 		scene_environment.ambient_light_energy=.42;scene_environment.tonemap_exposure=1.1
 		scene_environment.volumetric_fog_albedo=Color(.15,.29,.36);scene_environment.volumetric_fog_emission=Color(.003,.008,.014)
 		scene_sun.light_color=Color(.42,.64,1);scene_sun.light_energy=.65
-		if interior_fill:interior_fill.light_energy=.45
+		if interior_fill:interior_fill.light_energy=.70
 	else:
 		sky.sky_top_color=Color(.20,.38,.46);sky.sky_horizon_color=Color(.55,.67,.57)
 		sky.ground_horizon_color=Color(.49,.62,.5);sky.ground_bottom_color=Color(.09,.16,.12)
 		scene_environment.ambient_light_energy=.6;scene_environment.tonemap_exposure=1.15
 		scene_environment.volumetric_fog_albedo=Color(.55,.72,.66);scene_environment.volumetric_fog_emission=Color(.015,.022,.012)
 		scene_sun.light_color=Color(1,.94,.84);scene_sun.light_energy=2.5
-		if interior_fill:interior_fill.light_energy=.10
+		if interior_fill:interior_fill.light_energy=.45
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_N:
@@ -406,7 +406,7 @@ func _homestead() -> void:
 	var warmth=OmniLight3D.new();warmth.name="KitchenWarmth";warmth.position=Vector3(-1,f+2.8,1);warmth.light_color=Color(1,.62,.28);warmth.light_energy=2.1;warmth.omni_range=10;warmth.shadow_enabled=true;warmth.omni_shadow_mode=OmniLight3D.SHADOW_DUAL_PARABOLOID;warmth.distance_fade_enabled=true;warmth.distance_fade_begin=60;warmth.distance_fade_length=10;warmth.distance_fade_shadow=10;world.add_child(warmth)
 	# Restrained diffuse-only local fill approximates warm floor bounce; no GI claim.
 	interior_fill=OmniLight3D.new();interior_fill.name="HouseholdDiffuseBounceStudy";interior_fill.position=Vector3(-1,f+.55,.4)
-	interior_fill.light_color=Color(.78,.65,.46);interior_fill.light_energy=.10;interior_fill.light_specular=0;interior_fill.omni_range=8;interior_fill.shadow_enabled=false;world.add_child(interior_fill)
+	interior_fill.light_color=Color(.78,.65,.46);interior_fill.light_energy=.45;interior_fill.light_specular=0;interior_fill.omni_range=8;interior_fill.shadow_enabled=false;world.add_child(interior_fill)
 	for side in [-1.0,1.0]:
 		for i in 4:
 			var x=side*(6.9+i*.45);var z=5.3+i*.28

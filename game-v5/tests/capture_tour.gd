@@ -79,7 +79,7 @@ func _run():
   p.animator.play(idle_clip); p.animator.seek(0.0, true); p.animator.pause()
  var inn = L.pos("SITE_OPEN_INN")
  await capture("09_ford_inn_exterior", inn + Vector3(-10,0,0), Vector3(-8,3,8), Vector3(10,2,0), true)
- await capture("10_inn_interior", inn + Vector3(0,0,1), Vector3(2,1.7,3), Vector3(0,1,-2), true)
+ await capture("10_inn_interior", inn + Vector3(-2,0.54,-1), Vector3(-1,1.7,2), Vector3(2,1,0), true)
  await capture("11_gather_card", tp + Vector3(2,0,1), Vector3(5,2.4,6), Vector3(-2,1.6,-1), true, "gather", tree)
  await capture("12_dialogue", home, Vector3(0,1.45,3), Vector3(0,1.15,-2), true, "dialogue")
  var f = FileAccess.open(out.path_join("capture.json"), FileAccess.WRITE)

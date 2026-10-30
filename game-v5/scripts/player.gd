@@ -57,6 +57,7 @@ var anim_state := "idle"
 var _air_time := 0.0
 var _anim_left := 0.0
 var camera: Camera3D
+var dialogue_light: OmniLight3D
 var visual: Node3D
 var rig: Skeleton3D
 var phase := 0.0
@@ -137,6 +138,7 @@ func _ready() -> void:
 	gathering_visual=load("res://scripts/gathering_visual.gd").new();visual.add_child(gathering_visual);gathering_visual.setup(self)
 	camera=Camera3D.new();camera.fov=68;camera.near=.12;camera.far=210;add_child(camera);camera.current=true
 	if story_cam:camera.fov=CAM_FOV;camera.near=.05
+	dialogue_light=OmniLight3D.new();dialogue_light.light_color=Color(1.0,.78,.55);dialogue_light.light_energy=.55;dialogue_light.omni_range=4.0;dialogue_light.visible=false;camera.add_child(dialogue_light)
 	# Click controls (Tyler 2026-10-29, canon ch39 WoW-style): the cursor stays free.
 	if not automatic:Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 
@@ -382,11 +384,15 @@ func _physics_process(delta: float) -> void:
 ## arm_len straight back; the camera looks the way the head looks (no look-at). Something solid behind pulls it in
 ## (SpringArm3D behaviour, margin 0.15). The body fades only when the camera gets within 1.45 m of the head.
 func _shoulder_camera() -> void:
+	if _dialogue_camera():
+		return
+	camera.fov = CAM_FOV
+	dialogue_light.visible = false
 	var b:=Basis(Vector3.UP,yaw)*Basis(Vector3.RIGHT,pitch)
 	var head:=global_position+Vector3(0,EYE,0)
 	var pivot:=head+b*ARM_OFFSET
 	var want:=pivot+b*Vector3(0,0,arm_len)
-	var q:=PhysicsRayQueryParameters3D.create(pivot,want);q.exclude=[get_rid()];q.collision_mask=1
+	var q:=PhysicsRayQueryParameters3D.create(pivot,want);q.exclude=[get_rid()];q.collision_mask=3
 	var hit:=get_world_3d().direct_space_state.intersect_ray(q)
 	var at:=want
 	if not hit.is_empty():
@@ -395,6 +401,49 @@ func _shoulder_camera() -> void:
 	reference_body_transparency=1.0-smoothstep(.72,1.45,at.distance_to(head))
 	for mesh in visual_meshes:mesh.transparency=reference_body_transparency
 	minimum_camera_focus_distance=minf(minimum_camera_focus_distance,at.distance_to(head))
+
+## Local conversations face the active speaker; distant barks and non-person
+## prompts retain the normal camera. The ray keeps the shoulder behind walls.
+func _dialogue_camera() -> bool:
+	if not _busy():
+		return false
+	var dialogue := get_tree().root.find_child("DialogueRunner", true, false)
+	if dialogue == null or not dialogue.has_method("current_speaker"):
+		return false
+	var role := str(dialogue.call("current_speaker"))
+	if role == "" or role == "PLAYER" or role == "JOURNAL":
+		return false
+	var speaker: Node3D = null
+	for candidate in get_tree().get_nodes_in_group(&"campaign_interactable"):
+		if candidate.get("role") == role and candidate is Node3D:
+			if global_position.distance_to(candidate.global_position) < 4.0:
+				speaker = candidate
+				break
+	if speaker == null:
+		return false
+	var forward := speaker.global_position - global_position
+	forward.y = 0.0
+	if forward.length_squared() < 0.01:
+		return false
+	forward = forward.normalized()
+	var side := Vector3(-forward.z, 0, forward.x)
+	var head := global_position + Vector3(0, EYE, 0)
+	var desired := head - forward * 1.2 + side * 1.45
+	var q := PhysicsRayQueryParameters3D.create(head, desired)
+	q.exclude = [get_rid()]
+	q.collision_mask = 3
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if not hit.is_empty():
+		desired = hit.position + (head - hit.position).normalized() * ARM_MARGIN
+	camera.global_position = desired
+	camera.look_at(speaker.global_position + Vector3(0, 1.25, 0), Vector3.UP)
+	camera.fov = 52.0
+	dialogue_light.position = Vector3(0, 0, -1.2)
+	dialogue_light.visible = true
+	reference_body_transparency = 1.0 - smoothstep(0.72, 1.45, desired.distance_to(head))
+	for mesh in visual_meshes:
+		mesh.transparency = reference_body_transparency
+	return true
 
 ## Animation that follows the real speed (v4.3 avatar.gd set_motion, with the measured strides): idle, walk, jog or
 ## sprint by speed, playback = speed / stride (0.55-1.6), blend 0.22; jump = takeoff (0.35 s at 1.6x), air loop, fall
