@@ -128,3 +128,16 @@ Tests: core 12/12 (run 20261029-135727); diag_play FAIL once (W held 2.5 s moved
 Tyler: the P0 switch was "even worse than before and it's not the same" as the desktop P0. Restored `scripts/player.gd` exactly from `Backups/.../player.after-camera.gd`: the ~1 PM version he called "a lot better" (early over-the-shoulder camera, W 4.2 jog matched to speed, Shift 6.8, sprint 9.0, the v4.3 UAL jump clips, double jump). The jump rebuilds, the air-pose jump, the mocap jump and the P0 code walk are all out of play (their files stay; backups `player.after-jump1/2.gd`, `player.after-mocap.gd`, `player.p0-switch.gd`). diag_play PASS after the restore (slide 1.00x).
 Note: this version still has the double jump that canon ch13:19 bans; Tyler chose this version "for now", so it stays until he decides (OPEN-QUESTIONS 71).
 Honest lesson: four jump/walk attempts in a row each looked fine on my renders and worse to Tyler. My picture checks were judging "is it broken", not "does it feel like the game Tyler remembers". Next time: put the old build and the new build side by side for Tyler before changing feel, and change one thing at a time.
+
+## Part 9: Codex review #36, checked and acted on
+Codex (issue #36, read-only at 64c80a3) gave 9 findings; each checked against the code or GitHub:
+1. CONFIRMED: PR #35 was merged at 16:26 UTC with only its first commit; 10 later commits were not on main. New PR #37 (`claude/opening-followups`, main merged in). Tyler's game was unaffected (it runs from the PC master).
+2. Save fix: in PR #37 with its test; already verified on a copy of Tyler's save.
+3. Feel process: agreed; recorded in LESSONS (side by side with Tyler, one change at a time). No feel changes made.
+4. CONFIRMED: the "slide 1.00x" check was circular (rate = speed/stride, then speed vs rate*stride). Replaced with a world-space planted-foot measurement: 33 %, 34 %, 48 % on three runs of the same build, so the feet DO slide by a third or more, and the measurement is too noisy to gate on (real-time frames, heel-toe roll in the 3 cm band). Report-only now. STATUS's earlier "slide 1.00x / feet never slide" was an overclaim; corrected in STATUS today.
+5. CONFIRMED: E still used world things against Tyler's words. E no longer does (interaction.gd); hint says "Click it". Gathering still holds E until the click card (DECISION-LOG 32) is built: the next build.
+6. CONFIRMED: playthrough now prints "PASS (PARTIAL: 30 of 42 acceptance cases not run; teleports, not a human route)"; mq02_flow's 3 s/4 s windows allow one frame of game-clock quantisation (2.88 / 3.88).
+7. Double jump vs canon: left for Tyler (OPEN-QUESTIONS 71).
+8. CONFIRMED: with two unclaimed rewards only one was offered. Now closing or choosing one goes on to the next, a closed one is not re-offered until the player asks again (pack, inn, quest end). New core test `reward_chain` PASS.
+9. Experiments: kept, labelled unused; CMU GLBs stay PC-only; credit line logged.
+Tests: core 13/13 (run 20261029-193316, incl. reward_chain), diag_play PASS (run 20261029-193733), playthrough PASS (PARTIAL) and mq02_flow PASS (run 20261029-192820).

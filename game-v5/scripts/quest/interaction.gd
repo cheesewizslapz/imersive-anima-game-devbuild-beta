@@ -147,7 +147,7 @@ func _process(delta: float) -> void:
 		elif hover_node != null:
 			hint_label.text = "Click: %s%s" % [str(hover_node.call("verb_text")), "" if in_range(hover_node) else "  (walk closer)"]
 		elif focus_node != null:
-			hint_label.text = "Click it (or E): %s" % str(focus_node.call("verb_text"))
+			hint_label.text = "Click it: %s" % str(focus_node.call("verb_text"))
 		else:
 			hint_label.text = ""
 	if controls_label != null:
@@ -238,9 +238,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if rmb_drag <= CLICK_SLOP_PX and click_at(start):
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("use") and not event.is_echo():
-		if press_use():
-			get_viewport().set_input_as_handled()
+	# Tyler 2026-10-29: "I don't like E as the interact for things" (E is for dialogue). The council had kept E as a
+	# quiet shortcut; Codex #36 finding 5 flagged it against his words, so E no longer uses world things. press_use()
+	# stays for tests and future key-rebinding. Gathering still holds E until the click card (DECISION-LOG 32) is built.
 
 
 ## A click at a screen point (also what tests call). True when it hit a usable thing.

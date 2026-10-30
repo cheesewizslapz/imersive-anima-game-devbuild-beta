@@ -801,6 +801,21 @@
    "tier": "all",
    "timeout": 60,
    "status": "active"
+  },
+  {
+   "name": "reward_chain",
+   "prefix": "CHAIN",
+   "pass": "CHAIN RESULT PASS",
+   "args": [
+    "--headless",
+    "--debug",
+    "--script",
+    "res://tests/test_reward_chain.gd"
+   ],
+   "tier": "core",
+   "timeout": 600,
+   "status": "active",
+   "note": "Codex #36 finding 8 (2026-10-29): two unclaimed rewards chain without looping"
   }
  ]
 }

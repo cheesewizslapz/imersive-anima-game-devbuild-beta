@@ -149,8 +149,10 @@ func _run() -> void:
 	var a0 := _t(lg3, "arrival:canopy@")
 	var a1 := _t(lg3, "arrival:market_start@")
 	var a2 := _t(lg3, "arrival:market_full@")
-	L.check(a1 - a0 >= 2.95 and a1 - a0 <= 3.2, "3 s canopy before the market layer (%.2f)" % (a1 - a0))
-	L.check(a2 - a1 >= 3.9 and a2 - a1 <= 4.2 and is_equal_approx(float(op2.get("market_level")), 1.0), "market fades in over 4 s (%.2f)" % (a2 - a1))
+	# Both ends are logged on the first frame past each mark of the game clock (opening_mq02.gd clock += delta), so the
+	# gap can be off by up to one frame either way; under load a frame is ~0.1 s (it missed at 2.95 on 2026-10-29).
+	L.check(a1 - a0 >= 2.88 and a1 - a0 <= 3.2, "3 s canopy before the market layer (%.2f)" % (a1 - a0))
+	L.check(a2 - a1 >= 3.88 and a2 - a1 <= 4.2 and is_equal_approx(float(op2.get("market_level")), 1.0), "market fades in over 4 s (%.2f)" % (a2 - a1))
 	# OPEN16: bench (optional), Ketta, Elda.
 	await L.advance_all()
 	await L.use_at("OPEN_PUBLIC_BENCH")

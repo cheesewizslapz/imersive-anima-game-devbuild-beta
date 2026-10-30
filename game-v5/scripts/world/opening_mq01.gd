@@ -412,7 +412,7 @@ func _use_pack() -> void:
 			# Review 2026-10-29: a closed reward choice said "claim it later" but nothing offered it again. The pack does.
 			var st := _pending_reward_stage()
 			if st != "":
-				_offer_reward(st)
+				offer_reward_fresh(st)
 			else:
 				dialogue.call("bark", "JOURNAL", "The pack is already packed and on your back.")
 
@@ -496,7 +496,7 @@ func _on_road(o: String) -> void:
 	var r := _report("collect", "OPEN_CAMP_SUPPLIES", [{"type": "flag", "flag": "pack_recovered", "value": true}])
 	if bool(r.get("completed", false)):
 		note("MQ01 complete. MQ02 offered: someone on the road may need help.")
-		_offer_reward("MQ01_06")
+		offer_reward_fresh("MQ01_06")
 
 
 ## On load: a reminder only (a pop-up here could land mid-fight). The choice opens from the travel pack or after
@@ -510,13 +510,13 @@ func _offer_pending_on_load() -> void:
 func offer_pending_reward() -> void:
 	var st := _pending_reward_stage()
 	if st != "":
-		_offer_reward(st)
+		offer_reward_fresh(st)
 
 
 ## The first stage whose equipment choice is still unclaimed, or "".
-func _pending_reward_stage() -> String:
+func _pending_reward_stage(skip: Array = []) -> String:
 	for st: String in ["MQ01_06", "MQ02_06"]:
-		if not (campaign.pending_choice(str(campaign.receipt_key(st))) as Dictionary).is_empty():
+		if not skip.has(st) and not (campaign.pending_choice(str(campaign.receipt_key(st))) as Dictionary).is_empty():
 			return st
 	return ""
 
@@ -529,11 +529,35 @@ func _offer_reward(stage: String) -> void:
 	var opts: Array = []
 	for id: Variant in campaign.choice_pool(stage):
 		opts.append({"id": str(id), "text": "%s (C, tier 1)" % str(id)})
-	dialogue.call("prompt", "Choose one piece of equipment.", opts, _on_reward.bind(stage, key), note.bind("Reward kept. Click your travel pack or sleep at the inn to choose it later."))
+	dialogue.call("prompt", "Choose one piece of equipment (%s)." % stage.substr(0, 4), opts, _on_reward.bind(stage, key), _on_reward_closed.bind(stage))
 
 
+var _closed_round: Array = []   ## rewards closed since the player last asked (never re-offered by the chain)
+
+
+## Starts a fresh round of reward offers (quest completion, the pack, the inn bed).
+func offer_reward_fresh(stage: String) -> void:
+	_closed_round = []
+	_offer_reward(stage)
+
+
+## Codex #36 finding 8: with two unclaimed rewards, choosing or closing one now goes on to the next (never back to
+## the one just closed, so closing never loops).
 func _on_reward(o: String, stage: String, key: String) -> void:
 	campaign.submit_now("claim:" + stage, {"type": "claim", "receipt": key, "item": o})
+	_offer_next_reward.call_deferred([stage])
+
+
+func _on_reward_closed(stage: String) -> void:
+	note("Reward kept. Click your travel pack or sleep at the inn to choose it later.")
+	_closed_round.append(stage)
+	_offer_next_reward.call_deferred([stage])
+
+
+func _offer_next_reward(skip: Array) -> void:
+	var st := _pending_reward_stage(skip + _closed_round)
+	if st != "" and not bool(dialogue.call("busy")):
+		_offer_reward(st)
 
 
 func _use_fire() -> void:
