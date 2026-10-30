@@ -7,6 +7,7 @@ One page of what Tyler has decided, current as of 2026-10-29 evening. Source of 
 - Feel work (movement, jump, camera, animation): old vs new side by side, one change at a time; Tyler judges by playing. Four same-day attempts failed on 2026-10-29.
 - Build council / small council (3 seats) reviews a build step before Tyler sees it. [42, 56]
 - Records every task: journal, STATUS line, DECISION-LOG. Branch + PR; Tyler merges; sync with `Tools\Sync-To-GitHub.cmd`. A PR that is merged takes no later commits: new work = new branch.
+- **Work together with Codex on everything** (Tyler, 2026-10-29), still under these rules, refs and decisions. [102]
 - Ask before GPU-heavy runs when Tyler may be training. Godot only through `python -I tests/run_suite.py`.
 
 ## Look references (Tyler)
@@ -25,6 +26,7 @@ One page of what Tyler has decided, current as of 2026-10-29 evening. Source of 
 - Click tree/ore -> card (name, needs, yield) -> click Chop; 3 swings, a reward each; moving/combat/abilities cancel; tool picked automatically. [32, 98]
 - **Woodcutting XP 15 per swing = 45 per tree.** Stopping a chop **loses progress** (ch60). Hints switch is F1. Frame keepsake = family token. [49]
 - Two-handed gathering axe; first golden clip = two-handed chop with CMU 79-1 timing. [33, 35, 68]
+- Chop: "just make it look good like in other survival games", don't over-think it; v2 is the stand-in until then. Stump from the real tree is liked; make the cut face darker and stumps easier to spot from far. [102]
 
 ## World and story
 - Start area 150 x 150 m in zones; whole map reshaped over time (Tree + islands kept); first camp 1-1.5 km from the farm; World Tree faintly visible from start; islands visible from level 1. [47, 53]
