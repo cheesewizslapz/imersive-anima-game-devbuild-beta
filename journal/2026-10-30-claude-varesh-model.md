@@ -62,3 +62,29 @@
   - One bump is left at the front of the shoulder.
   - The shoulder is still 0.73 m against the 0.60 m target.
 - Rating: 3/10 toward the finished model. The base is now clean and editable; no Varesh features yet.
+
+**Tyler, evening:**
+- "stop asking me two things at once ... remember what i said this morning": go in order, fix every flaw I name, don't hand him choices. Memory updated.
+- Then: "hyenas arnt woodland creatures so make it scary and part of the forest like creaturees in pandora from avatar ... naill this in the next couple hours". One tap question on the house-style conflict: "Glow on attack". Logged in DECISION-LOG.
+
+**Body fixes (stage 2)**
+- Research workflow 1 (3 researchers, a plan and a critic; 5 agents) produced a corrected head and body build plan. Saved in the scratchpad; to be summarised into the brief.
+- Measured again: the withers are already at 0.615 m. The "0.73 m shoulder" was a wrong reading taken on the raised neck. So no body scale. Instead the neck and head were bent down 11 degrees about the neck base (a smooth weight, front legs untouched). The skull top went from 0.75 to 0.675 m, the back is level and the head is carried low.
+- Tail rebuilt: the old one had shrunk to a needle (3 mm radius near the tip). The new one is 3.5 cm half-thickness at the root and 2 cm near the end, with a rounded blunt end and a slightly oval section, unioned and blended at the root.
+- Flank and thigh lumps: Surface Smooth over the torso, then a stronger Smooth on the mid-flank band.
+- **Mistake:** a masked INFLATE at strength 0.5 blew the flank out about 0.9 m. Restored from the CK6 checkpoint and replayed (the steps are scripted). The flank pit (3 cm deep, flat-bottomed) was filled by a direct measured vertex push of up to 2.5 cm instead.
+- **Mistake 2:** the look-tool viewport capture showed a round "dent" that was not in the mesh (stale capture). The headless render is the truth.
+- Earlier, an undo through the Blender link also removed Tyler's imported Sketchfab hyena from his open scene. The source zip and unpacked files are untouched in the Assets incoming folder.
+- Stage file: `varesh_sculpt2.ply`. Renders: v5 `evidence/varesh/sculpt2/`. Closed mesh, about 206k faces.
+
+## Head route switch and handoff to Codex (2026-10-30, late)
+- Parametric head (`source/build_varesh_head.py`, renders `evidence/varesh/head1/`) FAILED review: reads as a toy robot (bolted cheek slabs, floating brow plate, jagged mouth gap, boxy nose pad, eye bumps). Fifth scripted-primitive failure; route switched, not tuned.
+- Searched Sketchfab for a pro head base. Rejected: MrEragus "Wolf/Dog head" (CC-BY, soft toy-like mask); hyena and alien-hound results (wrong animal / too mechanical); NC-licensed thylacine skull and sculpt.
+- Picked and imported (untested as a fit): "Tasmanian wolf - Thylacine" by rt699448, Sketchfab UID 819b8a1029b64c00abd6e2db29fe8878, CC-BY-4.0, about 331k faces in 3 meshes (Object_5/6/7), head turned toward the camera in a walking pose. It is a real forest predator with a long non-hyena skull. Licence still needs a row in `studio/ASSET-LICENCES.md` if it is kept.
+- Live scene saved as a copy: `C:\LocalStudio\Assets\incoming\varesh-base\varesh_live_handoff.blend` (SK_Varesh_Sculpt = sculpt5 body, checkpoints CK7-CK10, hidden wolf mask, thylacine import).
+- Tyler switched to Codex for the rest (usage limit).
+
+### Next steps for Codex
+1. Cut the thylacine head (the head mesh of Object_5/6/7), turn it straight, scale it to the Varesh neck (skull top about 0.55 m, nose about y 0.70), and join it with the Mask Slice + voxel remesh 0.003 + masked smooth method in `studio/LESSONS.md`.
+2. Reshape toward Brand-Jaw per `docs/research/2026-10-30-varesh-forest-look-spec.md` and `docs/research/2026-10-30-varesh-head-build-plan.md`: flatter skull with a sagittal ridge, squarer muzzle, deeper jaw. Add the brow plate, lens with shut lids, and cheek/shoulder plates as separate sculpted solids (not boxes).
+3. Render headless with `source/render_varesh_review.py`, run the review checklist, then show Tyler one grey baseline.
