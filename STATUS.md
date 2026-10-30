@@ -1,5 +1,8 @@
 # Status (2026-10-19)
 
+## Camp v3 (2026-10-30)
+- Partial, not accepted: trunk seats and homestead lean-to added. Flame, apparent floating seat, woodpile, missing bedding and shelter/safe-marker mismatch remain; final smoke/core 15/15 and staged playthrough passed, with existing warnings. See `journal/2026-10-30-codex-camp-v3.md`.
+
 ## Builds
 - game v4.3 (`game/`): canonical main game; last change 2026-10-17, pass 22, about 70% visual completion, 166 checks passing.
 - pilot (`pilot/`): checkpoint 31 sealed; 32 (wrist) and nonstop-1 (pick wrist, mining sound) built in the PC master, not sealed (see log). Earlier checkpoint 26: Verified: 41 resource/equipment cases, 130 approaches swept (worst 0.0683 m), strike contact under 3 cm in two captured encounters, 17-target walk, 17–19 ms median frame delta on the walk route (wall-clock, not GPU time; corrected 2026-10-19). Measured GPU time at the gathering spots is 26–30 ms (laptop RTX 4060, 1600x900, vsync off), over the 12 ms budget.
