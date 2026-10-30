@@ -24,6 +24,13 @@ var progress_bar: ProgressBar
 var message=""
 var selected={}
 var in_combat=false
+## Gather card (2026-10-29, Tyler: click only, NO E): click a node -> scripts/hud/gather_card.gd -> Chop sets chop_id.
+## One Chop = one gather of the node's remaining swings; each swing pays 1 item and 15 XP (Tyler 2026-10-28,
+## DECISION-LOG 49: 15 XP per timber, 45 per tree; canon 3 yield / 10 s unchanged). Stopping loses the current swing. swings_paid persists per node, so
+## stopping and restarting cannot pay a swing twice; the node depletes when all its swings are paid.
+var chop_id:=""
+var swings_paid:={}
+var card=null
 ## Checkpoint 28 assisted approach ("auto check that tree"): holding Use beside a selected node walks the
 ## player the last short distance into tool reach and faces the real work face. It never starts or grants
 ## work by itself; the normal finite hold still owns the reward (chapter 60: no automatic gathering).
@@ -51,6 +58,8 @@ func setup(scene) -> void:
 	label=Label.new();label.position=Vector2(22,134);label.add_theme_font_size_override("font_size",16);label.add_theme_color_override("font_shadow_color",Color.BLACK);label.add_theme_constant_override("shadow_outline_size",5);layer.add_child(label)
 	progress_bar=ProgressBar.new();progress_bar.position=Vector2(22,226);progress_bar.size=Vector2(420,12);progress_bar.show_percentage=false;progress_bar.max_value=1;progress_bar.visible=false;layer.add_child(progress_bar)
 	_tool_ui(layer)
+	card=load("res://scripts/hud/gather_card.gd").new(self);layer.add_child(card)
+	_gather_interactables()
 	# Additional nonharvest growth forms belong to the same native species.
 	for entry in [[-15,18,2,1.35],[24,36,3,1.6],[51,29,2,1.75],[65,59,3,1.4],[-18,-13,3,1.6]]:
 		var tree=load("res://assets/adapted/thaelun_young_%02d.glb"%entry[2]).instantiate()
@@ -60,6 +69,11 @@ func setup(scene) -> void:
 
 func _tree_materials(tree) -> void:
 	for mi in tree.find_children("*","MeshInstance3D",true,false):
+		# 2026-10-29 stump step: the cut face of the real-trunk stump (source/make_thaelun_stumps.py) is light inner
+		# wood; its vertex colours draw the cambium edge, growth rings and pith. It must never get the leaf shader.
+		if "StumpCap" in mi.name:
+			var cap=StandardMaterial3D.new();cap.albedo_color=STUMP_CAP_COLOUR;cap.vertex_color_use_as_albedo=true;cap.roughness=.85
+			mi.material_override=cap;mi.visibility_range_end=150;continue
 		var mat=ShaderMaterial.new()
 		if "Bark" in mi.name:
 			mat.shader=load("res://shaders/native_bark.gdshader")
@@ -81,12 +95,26 @@ func _tree(node) -> void:
 		var band0=MeshInstance3D.new();var torus0=TorusMesh.new();torus0.inner_radius=.18;torus0.outer_radius=.23;torus0.rings=16;torus0.ring_segments=6;band0.mesh=torus0;band0.position.y=.85;band0.material_override=host.bronze;node.root.add_child(band0);node.marker=band0
 		node.erase("trunk");return
 	var base=node.trunk[.14];var mid=node.trunk[.6];var ring=node.trunk[.85]
-	var stump=MeshInstance3D.new();var mesh=CylinderMesh.new();mesh.top_radius=maxf(.08,base.radius*.82);mesh.bottom_radius=maxf(.1,base.radius*1.05);mesh.height=.28;stump.mesh=mesh;stump.position=Vector3(base.center.x,.14,base.center.z);stump.material_override=host.wood;node.root.add_child(stump);node.stump=stump
+	# 2026-10-29 (research 2026-10-29-gathering-visuals section 3): the depleted stump is the tree's own trunk cut
+	# 0.30 m above the node origin (Blender bisect + filled cap), with the tree's scale, yaw and position, so it sits
+	# exactly where the trunk stood and shows the same bark. Missing file -> the old cylinder, with a warning.
+	var stump_path="res://assets/adapted/thaelun_young_%02d_stump.glb"%int(e.variant)
+	if ResourceLoader.exists(stump_path):
+		var stump_scene=load(stump_path).instantiate();stump_scene.name="Stump"
+		node.root.add_child(stump_scene);stump_scene.position=tree.position;stump_scene.scale=tree.scale;stump_scene.rotation.y=tree.rotation.y
+		_tree_materials(stump_scene);node.stump=stump_scene
+	else:
+		push_warning("starter_resources: missing %s, using the cylinder stump"%stump_path)
+		var stump=MeshInstance3D.new();var mesh=CylinderMesh.new();mesh.top_radius=maxf(.08,base.radius*.82);mesh.bottom_radius=maxf(.1,base.radius*1.05);mesh.height=.28;stump.mesh=mesh;stump.position=Vector3(base.center.x,.14,base.center.z);stump.material_override=host.wood;node.root.add_child(stump);node.stump=stump
 	var body=StaticBody3D.new();node.root.add_child(body);var col=CollisionShape3D.new();var shape=CylinderShape3D.new();shape.radius=mid.radius+.01;shape.height=2.3;col.shape=shape;col.position=Vector3(mid.center.x,1.15,mid.center.z);body.add_child(col);node.body=body;node.collision=col
-	# Small physical marker, rather than a glowing resource outline. It now hugs the bark instead of floating around the origin.
-	var band=MeshInstance3D.new();var torus=TorusMesh.new();torus.inner_radius=ring.radius-.004;torus.outer_radius=ring.radius+.03;torus.rings=20;torus.ring_segments=6;band.mesh=torus;band.position=Vector3(ring.center.x,.85,ring.center.z);band.material_override=host.bronze;node.root.add_child(band);node.marker=band
+	# 2026-10-29 (Tyler: "what is the ring on the tree"; research 2026-10-29-gathering-visuals: WoW, FFXIV and New World
+	# mark nodes by hover/tracking, never a prop on the tree): the bronze band is gone; the hover ring and gather card
+	# mark harvestable trees. node.marker stays as an empty node so the depleted toggle keeps working.
+	var band=Node3D.new();band.name="HarvestMarker";band.position=Vector3(ring.center.x,.85,ring.center.z);node.root.add_child(band);node.marker=band
 	if not legacy_work_face:node.point=node.root.position+Vector3(node.trunk[STRIKE_HEIGHT].center.x,1.0,node.trunk[STRIKE_HEIGHT].center.z)
 
+## Light inner-wood tone of the stump's cut face (same value as source/make_thaelun_stumps.py CAP_COLOUR).
+const STUMP_CAP_COLOUR=Color(.80,.67,.48)
 ## Strike height above the node's ground point; the checkpoint-24..27 working face used the same height.
 const STRIKE_HEIGHT=1.15
 ## Run with "-- --work-face-legacy" to restore the checkpoint-27 origin-centred work face for comparison.
@@ -278,7 +306,7 @@ func _save_state() -> void:
 	var temporary=save_path+".tmp"
 	var file=FileAccess.open(temporary,FileAccess.WRITE)
 	if not file:message="Cannot save gathering state.";return
-	file.store_string(JSON.stringify({"schema":2,"inventory":inventory,"xp":xp,"depleted":depleted,"owned_tools":owned_tools,"equipped_tools":equipped_tools},"\t"));file.close()
+	file.store_string(JSON.stringify({"schema":2,"inventory":inventory,"xp":xp,"depleted":depleted,"swings_paid":swings_paid,"owned_tools":owned_tools,"equipped_tools":equipped_tools},"\t"));file.close()
 	if DirAccess.rename_absolute(ProjectSettings.globalize_path(temporary),destination)==OK:migration_pending=false
 	else:message="Cannot commit gathering save; prior snapshot retained."
 
@@ -287,18 +315,41 @@ func _load_state() -> void:
 	if not FileAccess.file_exists(save_path):return
 	var data=JSON.parse_string(FileAccess.get_file_as_string(save_path))
 	if data is Dictionary and int(data.get("schema",0)) in [1,2]:
-		inventory=data.get("inventory",{});xp=data.get("xp",{"SK03":0,"SK08":0});depleted=data.get("depleted",{})
+		inventory=data.get("inventory",{});xp=data.get("xp",{"SK03":0,"SK08":0});depleted=data.get("depleted",{});swings_paid=data.get("swings_paid",{})
 		if int(data.schema)==2:
 			owned_tools=data.get("owned_tools",{});equipped_tools=data.get("equipped_tools",{})
 		else:
 			owned_tools=equipment.loaned_instances.duplicate(true);equipped_tools=equipment.default_equipped.duplicate(true);migration_pending=true
+
+## Click targets for the gather card (story mode's interaction.gd picks them; inert elsewhere).
+func _gather_interactables() -> void:
+	var I=load("res://scripts/quest/interaction.gd")
+	for node in nodes:
+		var tree=str(node.item)=="M_WOODCUTTING_01"
+		var it=I.Interactable.new("GATHER_"+str(node.id),"chop" if tree else "mine",str(catalog.names[node.item].name))
+		it.chest=true;it.range_m=20.0
+		var n=node
+		it.on_use=func(_p): card.open(n)
+		node.root.add_child(it)
+
+func start_chop(node: Dictionary) -> void:
+	if depleted.has(node.id):return
+	chop_id=str(node.id);require_release=false;message=""
+
+func stop_chop() -> void:
+	chop_id="";_reset_action()
+
+func gather_duration(node: Dictionary) -> float:
+	var implement=_tool_for(node)
+	if implement.is_empty():return 0.0
+	return float(node.contract.seconds)*(1.0-minf(.30,maxi(0,int(implement.band)-1)*.02))
 
 func _reset_action() -> void:
 	active="";progress=0;active_tool_instance=""
 	if host and host.player and host.player.gathering_visual:host.player.gathering_visual.stop()
 
 func cancel_for_combat_or_ui() -> void:
-	_reset_action();require_release=true
+	_reset_action();require_release=true;chop_id=""
 
 func _working_surface(node: Dictionary,position: Vector3) -> Dictionary:
 	# Selection remains 2.8m; finite work requires a surface within real tool reach.
@@ -363,12 +414,27 @@ func _step(node: Dictionary,held: bool,delta: float,now: float,position: Vector3
 	progress+=delta
 	if host and host.player and host.player.gathering_visual:host.player.gathering_visual.update_work(delta,node,implement,surface)
 	var duration=float(c.seconds)*(1.0-minf(.30,maxi(0,int(implement.band)-1)*.02))
-	if progress<duration:return false
-	inventory[node.item]=int(inventory.get(node.item,0))+int(c.yield_count)
-	xp[c.gathering_skill]=int(xp.get(c.gathering_skill,0))+int(c.xp)
-	depleted[node.id]=now;_set_depleted(node,true);cancel_for_combat_or_ui();_save_state()
-	message="Collected %d %s · +%d %s XP"%[c.yield_count,catalog.names[node.item].name,c.xp,"Woodcutting" if c.gathering_skill=="SK08" else "Mining"]
-	return true
+	var total=int(c.yield_count)
+	var per=duration/float(total)
+	if progress<per:return false
+	# one swing done: +1 item and a third of the XP, then the next swing starts from 0
+	progress-=per
+	var paid=int(swings_paid.get(node.id,0))+1
+	swings_paid[node.id]=paid
+	# Tyler 2026-10-28 (DECISION-LOG 49): Woodcutting XP is 15 per timber = 15 per swing, 45 per tree (c.xp is 15).
+	var gain_xp=int(c.xp)
+	inventory[node.item]=int(inventory.get(node.item,0))+1
+	xp[c.gathering_skill]=int(xp.get(c.gathering_skill,0))+gain_xp
+	var item_name=str(catalog.names[node.item].name)+(" Wood" if str(node.item)=="M_WOODCUTTING_01" else "")
+	var skill_name="Woodcutting" if c.gathering_skill=="SK08" else "Mining"
+	message="+1 %s · +%d %s XP"%[item_name,gain_xp,skill_name]
+	if card:card.show_gain("+1 %s   +%d %s XP"%[item_name,gain_xp,skill_name])
+	if paid>=total:
+		swings_paid.erase(node.id)
+		depleted[node.id]=now;_set_depleted(node,true);cancel_for_combat_or_ui()
+		message="Collected %d %s · +%d %s XP"%[total,item_name,int(c.xp)*total,skill_name]
+	_save_state()
+	return paid>=total
 
 ## Chopping stance distances (feet to the work face, horizontal). The axe stands a step back so the arm can
 ## extend into the chop; the 0.95m reach rule still applies. Only nudges when outside the comfortable band.
@@ -423,7 +489,11 @@ func _process(delta: float) -> void:
 	for node in nodes:
 		var distance=position.distance_to(node.root.position)
 		if distance<closest and _line_clear(node):selected=node;closest=distance
-	var held=Input.is_action_pressed("use",true)
+	# Tyler 2026-10-29: no E. The work runs while Chop is on for the node in reach; walking away stops it.
+	if chop_id!="" and (selected.is_empty() or str(selected.id)!=chop_id):
+		var target=nodes.filter(func(n): return str(n.id)==chop_id)
+		if target.is_empty() or position.distance_to(target[0].root.position)>3.2:stop_chop()
+	var held=chop_id!="" and not selected.is_empty() and str(selected.id)==chop_id
 	_assist(selected,held,position)
 	if tool_panel.visible or get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit:cancel_for_combat_or_ui()
 	else:_step(selected,held,delta,now,position)
@@ -437,8 +507,7 @@ func _process(delta: float) -> void:
 			elif int(levels[c.gathering_skill])<int(c.minimum_skill_level):prompt+=" · requires skill level %d (current %d)"%[c.minimum_skill_level,levels[c.gathering_skill]]
 			elif int(implement.band)<int(c.tool_rule.minimum_band):prompt+=" · requires tool band %d"%c.tool_rule.minimum_band
 			elif not _within_work_reach(_working_surface(selected,position),position):prompt+=" · step closer to the exposed surface"
-			else:prompt+=" · Auto: %s · hold %s: %.1f / %.1fs"%[implement.definition.name,_use_label(),progress,float(c.seconds)*(1.0-minf(.30,maxi(0,int(implement.band)-1)*.02))]
-	if require_release and held:prompt+=" · release Use before starting again"
+			else:prompt+=" · Auto: %s · click it, then Chop"%implement.definition.name
 	progress_bar.visible=not active.is_empty()
 	if not active.is_empty() and not selected.is_empty():
 		var implement=_tool_for(selected)

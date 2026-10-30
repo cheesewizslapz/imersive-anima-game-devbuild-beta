@@ -136,7 +136,9 @@ func _process(delta: float) -> void:
 	if not enabled:
 		return
 	focus_node = null if busy() else find_focus()
-	if (focus_node != null or busy()) and host != null and host.get("starter_resources") != null:
+	# Opening a conversation stops a gather (ch60). (Before 2026-10-29 being near any story thing also cancelled it,
+	# because E did both; E no longer gathers.)
+	if busy() and host != null and host.get("starter_resources") != null:
 		host.starter_resources.cancel_for_combat_or_ui()
 	hover_node = null if busy() else pick_at(get_viewport().get_mouse_position())
 	_show_hover()
@@ -317,7 +319,7 @@ class Interactable extends Node3D:
 
 	## "Talk to Mother", "Use the travel pack" (the click hint).
 	func verb_text() -> String:
-		var verb := str({"talk": "Talk to", "rest": "Rest at", "choose": "Choose at", "collect": "Pick up"}.get(kind, "Use"))
+		var verb := str({"talk": "Talk to", "rest": "Rest at", "choose": "Choose at", "collect": "Pick up", "chop": "Chop", "mine": "Mine"}.get(kind, "Use"))
 		return "%s %s" % [verb, display_name if display_name != "" else id]
 
 	func hint_text() -> String:
@@ -326,5 +328,5 @@ class Interactable extends Node3D:
 		if not ev.is_empty() and ev[0] is InputEventKey:
 			var k := ev[0] as InputEventKey
 			key = OS.get_keycode_string(k.physical_keycode if k.physical_keycode != 0 else k.keycode)
-		var verb := str({"talk": "Talk to", "rest": "Rest at", "choose": "Choose at", "collect": "Pick up"}.get(kind, "Use"))
+		var verb := str({"talk": "Talk to", "rest": "Rest at", "choose": "Choose at", "collect": "Pick up", "chop": "Chop", "mine": "Mine"}.get(kind, "Use"))
 		return "%s: %s %s" % [key, verb, display_name if display_name != "" else id]

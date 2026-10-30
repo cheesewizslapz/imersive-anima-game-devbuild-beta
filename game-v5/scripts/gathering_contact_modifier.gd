@@ -41,6 +41,52 @@ var last_plane=LEGACY_PLANE
 var plane_cache_key=""
 var plane_grid={}
 var last_forearm_roll_deg=0.0
+## Chop pose v2 (2026-10-29, gathering visuals step 4; built from tests/measure_chop_arm.gd run 20261029-204011,
+## evidence/chop_arm_angles.json, tests/inspect_chop_reference.gd, and
+## docs/research/2026-10-29-gathering-visuals-arm-stump-marker.md recs 3-4). AXE only, on top of arm "swing" + wrist
+## "natural". Each change answers one measured number:
+##  a. Wind-up hand and wind-up elbow hint taken from the plain UAL TreeChopping clip's wind-up (t=0: hand and elbow
+##     offsets from the right shoulder, tests/inspect_chop_reference.gd): legacy reached 160 deg upper-arm elevation,
+##     plane 138 (behind), elbow 0.24 m above the shoulder (clip: 87-112 deg, plane 0-58, elbow <= 0.10 m above).
+##  b. Right clavicle lift scaled to the upper-arm elevation by the clip's own rhythm (0.29 deg per deg above 88 deg):
+##     legacy lifted only 8 deg above idle at 160 deg.
+##  c. Twist spread: the hand keeps 27% of the forearm+hand twist (the clip's share: hand 36-48 of 124-177 deg)
+##     instead of 0%: legacy forearm 179.6 deg with the hand at ~0, elbow skin collapse dist_p5 0.366, pinch 0.254.
+##  Impact hand and contact are unchanged (solved from the contact surface as before).
+## "-- --chop-pose-legacy" restores the pose before this change exactly.
+## TRIAL, OFF by default: "-- --chop-two-hand" (with v2) also puts the left hand on the handle (DECISION-LOG 33: the
+## gathering axe is two-handed): mirror of the fitted right grip, one hand-width down the shaft, two-bone IK with the
+## clip's left elbow direction as the hint, the same twist spread, mirrored finger curl; ready and wind-up move in
+## front of / over the right shoulder (reach geometry; the clip is one-handed). Measured FAIL (run 20261029-205636,
+## evidence/chop_pose_trial1_twohand/): the left hand is up to 0.30 m short of the handle from impact through recovery
+## (430 of 893 frames over 1 cm) because the impact hand sits out to the working side, the left wrist bends 82-169
+## deg, and at the wind-up the left hand goes into the face. Needs a two-handed reference (CMU 79-1) before more work.
+var chop_pose="legacy" if OS.get_cmdline_user_args().has("--chop-pose-legacy") else "v2"
+var two_hand=OS.get_cmdline_user_args().has("--chop-two-hand")
+var v2_active=false
+const V2_AXE_WINDUP=Vector3(.264,.315,.190)   # clip TreeChopping t=0 right hand offset (working side, up, forward)
+const V2_ELBOW_WINDUP=Vector3(.168,.095,.158) # clip TreeChopping t=0 right elbow offset (working side, up, forward)
+const V2_2H_READY=Vector3(-.06,-.26,.28)      # two-hand trial only (to the working side, up, forward), torso frame
+const V2_2H_WINDUP=Vector3(-.03,.15,.12)      # two-hand trial only
+const V2_LEFT_ELBOW=Vector3(.187,-.165,.012)  # clip TreeChopping left elbow offset (outward, up, forward)
+const V2_CLAV_FROM_DEG=88.0
+const V2_CLAV_PER_DEG=.29
+const V2_HAND_TWIST_SHARE=.27
+var left_grip_hand=Transform3D.IDENTITY       # left hand bone in right-hand bone space (fixed: the axe is rigid)
+var left_grip_ready=false
+var left_finger_pose={}                        # left bone -> local rotation (mirrored right grip)
+var left_grip_offset_m=0.0
+var last_left_locals={}
+var has_left=false
+var left_weight=0.0
+var last_left_error=0.0
+var max_left_error=0.0
+var left_samples=0
+var left_clamped_samples=0
+var last_clavicle_lift_deg=0.0
+var last_twist_moved_deg=0.0
+var last_left_twist_moved_deg=0.0
+var last_hand_gap_m=0.0
 
 func wrist_world_weight(phase: float) -> float:
 	if phase<T_COCK:return 0.0
@@ -204,6 +250,7 @@ func _solve_arm(rig: Skeleton3D,target: Vector3,wrist_basis: Basis,hint: Vector3
 			rig.set_bone_pose_rotation(lower,(rig.get_bone_pose_rotation(lower)*tw).normalized())
 	var parent=rig.get_bone_parent(hand)
 	rig.set_bone_pose_rotation(hand,(rig.get_bone_global_pose(parent).basis.inverse()*wrist_basis).orthonormalized().get_rotation_quaternion())
+	if v2_active:last_twist_moved_deg=_spread_twist(rig,"Right")
 	return clamped
 
 func elbow_hint(phase: float,side: Vector3,forward: Vector3) -> Vector3:
@@ -214,6 +261,7 @@ func elbow_hint(phase: float,side: Vector3,forward: Vector3) -> Vector3:
 	# Elbow lifts up and out as the hand goes up and back, then turns down/out through the downswing; the
 	# impact-phase hint equals the old one, so the proven impact pose is unchanged.
 	var high=side*.55+Vector3.UP*.55-forward*.25
+	if v2_active:high=(side*V2_ELBOW_WINDUP.x+Vector3.UP*V2_ELBOW_WINDUP.y+forward*V2_ELBOW_WINDUP.z).normalized()*low.length()
 	var w=0.0
 	if phase<T_WINDUP:w=smoothstep(0,T_WINDUP,phase)
 	elif phase<T_IMPACT:w=1.0-smoothstep(T_WINDUP+.02,T_IMPACT,phase)
@@ -226,6 +274,8 @@ func arc_key(phase: float,family: String,shoulder: Vector3,side: Vector3,forward
 	var arc=ARCS_WEIGHT[family] if weighted else ARCS[family]
 	var at=func(o: Vector3):return shoulder+torso*(side*o.x+Vector3.UP*o.y+forward*o.z)
 	var ready=at.call(arc.ready);var windup=at.call(AXE_WINDUP_SWING if arm_style=="swing" and family=="AXE" else arc.windup)
+	if v2_active and two_hand:ready=at.call(V2_2H_READY);windup=at.call(V2_2H_WINDUP)
+	elif v2_active:windup=at.call(V2_AXE_WINDUP)
 	var rebound=impact_hand+side*arc.rebound.x+Vector3.UP*arc.rebound.y+forward*arc.rebound.z
 	var hand: Vector3;var phi: float
 	var iphi=impact_phi(family)
@@ -260,11 +310,13 @@ func _tool_arc(delta: float) -> void:
 			drive_weight=move_toward(drive_weight,0,delta/.2)
 			var anim=rig.get_bone_global_pose(hand)
 			_solve_arm(rig,anim.origin.lerp(last_target,drive_weight),Basis(anim.basis.orthonormalized().get_rotation_quaternion().slerp(last_wrist.get_rotation_quaternion(),drive_weight)),Vector3.DOWN)
+			if has_left:_fade_left(rig,drive_weight)
 			rendered_hand_world=rig.global_transform*rig.get_bone_global_pose(hand)
-		else:has_last=false;drive_weight=0
+		else:has_last=false;drive_weight=0;has_left=false;v2_active=false
 		return
 	var phase=fmod(work.clock,1.45)/1.45
 	drive_weight=smoothstep(0,.18,work.clock)
+	v2_active=chop_pose=="v2" and work.family=="AXE" and arm_style=="swing" and wrist_style=="natural"
 	var upper=rig.find_bone("RightUpperArm")
 	var shoulder=rig.get_bone_global_pose(upper).origin
 	var tip=Vector3(.115,.44,0) if work.family=="AXE" else Vector3(.254,.50,0)
@@ -334,7 +386,11 @@ func _tool_arc(delta: float) -> void:
 	# Away from contact the forearm roll aims the shaft along the vertical-plane arc (head up and back over the
 	# shoulder); the tilted plane only shapes the contact blend.
 	var aim=(_tool_basis(key[1],tool_fwd)*work.tool.basis.inverse()).orthonormalized()
-	var clamped=_solve_arm(rig,target,wrist_basis,torso*elbow_hint(phase,side,forward),lerpf(1.0,wrist_world_weight(phase),drive_weight),wrist_cock_deg(phase),aim)
+	var hint_now=torso*elbow_hint(phase,side,forward)
+	if v2_active:last_clavicle_lift_deg=_lift_clavicle(rig,target,hint_now,drive_weight)
+	var clamped=_solve_arm(rig,target,wrist_basis,hint_now,lerpf(1.0,wrist_world_weight(phase),drive_weight),wrist_cock_deg(phase),aim)
+	if v2_active and two_hand:_solve_left(rig,torso,side,forward,drive_weight)
+	elif has_left:_fade_left(rig,0.0)
 	last_target=target;last_wrist=wrist_basis;has_last=true
 	arc_samples+=1
 	if clamped and drive_weight>.98:arc_reach_clamped_samples+=1
@@ -347,6 +403,155 @@ func _tool_arc(delta: float) -> void:
 		var stamp=str(work.action_serial)+":"+str(int(work.clock/1.45))
 		if last_contact_error<.06 and stamp!=last_burst and work.feedback:
 			work.feedback.emit_shards(work.contact_surface,work.family,work.action_serial*7919+int(work.clock/1.45));last_burst=stamp
+
+# ---------------------------------------------------------------- chop pose v2 helpers
+
+static func _twist_deg(q: Quaternion,axis: Vector3) -> float:
+	return wrapf(rad_to_deg(2.0*atan2(Vector3(q.x,q.y,q.z).dot(axis),q.w)),-180.0,180.0)
+
+func _spread_twist(rig: Skeleton3D,side_name: String) -> float:
+	# v2 c: keep V2_HAND_TWIST_SHARE of the forearm+hand twist (about each bone's own axis, from rest) in the hand.
+	# The forearm turns about elbow->wrist, so the wrist position and the hand's world rotation are unchanged.
+	var lower=rig.find_bone(side_name+"LowerArm");var hand=rig.find_bone(side_name+"Hand");var mp=rig.find_bone(side_name+"MiddleProximal")
+	var hand_world=rig.get_bone_global_pose(hand).basis.orthonormalized()
+	var ax_la=rig.get_bone_rest(hand).origin.normalized();var ax_ha=rig.get_bone_rest(mp).origin.normalized()
+	var tf=_twist_deg(rig.get_bone_rest(lower).basis.get_rotation_quaternion().inverse()*rig.get_bone_pose_rotation(lower),ax_la)
+	var th=_twist_deg(rig.get_bone_rest(hand).basis.get_rotation_quaternion().inverse()*rig.get_bone_pose_rotation(hand),ax_ha)
+	var move=V2_HAND_TWIST_SHARE*(tf+th)-th
+	rig.set_bone_pose_rotation(lower,(rig.get_bone_pose_rotation(lower)*Quaternion(ax_la,-deg_to_rad(move))).normalized())
+	rig.set_bone_pose_rotation(hand,(rig.get_bone_global_pose(lower).basis.orthonormalized().inverse()*hand_world).orthonormalized().get_rotation_quaternion())
+	return move
+
+func _torso_rest_frame(rig: Skeleton3D) -> Basis:
+	var uc=rig.find_bone("UpperChest")
+	return rig.get_bone_global_pose(uc).basis.orthonormalized()*rig.get_bone_global_rest(uc).basis.orthonormalized().inverse()
+
+func _clavicle_elevation(rig: Skeleton3D,T: Basis) -> float:
+	var sh=rig.find_bone("RightShoulder");var ua=rig.find_bone("RightUpperArm")
+	var c=T.inverse()*(rig.get_bone_global_pose(ua).origin-rig.get_bone_global_pose(sh).origin)
+	var c0=rig.get_bone_global_rest(ua).origin-rig.get_bone_global_rest(sh).origin
+	return rad_to_deg(asin(clampf(c.y/c.length(),-1,1))-asin(clampf(c0.y/c0.length(),-1,1)))
+
+func _lift_clavicle(rig: Skeleton3D,target: Vector3,hint: Vector3,w: float) -> float:
+	# v2 b: predict the upper-arm elevation this target and hint give, then lift the clavicle to the clip's rhythm
+	# (elevation above 88 deg x 0.29). Two passes, because the lift itself lowers the elevation a little. Never lowers.
+	var upper=rig.find_bone("RightUpperArm");var lower=rig.find_bone("RightLowerArm");var hand=rig.find_bone("RightHand")
+	var clav=rig.find_bone("RightShoulder")
+	var a=rig.get_bone_rest(lower).origin.length();var b=rig.get_bone_rest(hand).origin.length()
+	var T=_torso_rest_frame(rig)
+	var lifted=0.0
+	for i in 2:
+		var shoulder=rig.get_bone_global_pose(upper).origin
+		var offset=target-shoulder
+		var distance=clampf(offset.length(),absf(a-b)+.008,a+b-.008)
+		var direction=offset.normalized()
+		var bend=hint-direction*hint.dot(direction)
+		if bend.length()<.05:return lifted
+		bend=bend.normalized()
+		var along=(a*a-b*b+distance*distance)/(2*distance)
+		var elbow=shoulder+direction*along+bend*sqrt(maxf(0,a*a-along*along))
+		var e=rad_to_deg((T.inverse()*(elbow-shoulder)).normalized().angle_to(Vector3.DOWN))
+		var want=V2_CLAV_PER_DEG*(e-V2_CLAV_FROM_DEG)
+		var add=(want-_clavicle_elevation(rig,T))*w
+		if add<=.05:return lifted
+		var c=rig.get_bone_global_pose(upper).origin-rig.get_bone_global_pose(clav).origin
+		var axis=c.cross(T*Vector3.UP)
+		if axis.length()<.001:return lifted
+		var g=rig.get_bone_global_pose(clav)
+		var parent=rig.get_bone_parent(clav)
+		var pb=rig.get_bone_global_pose(parent).basis.orthonormalized() if parent>=0 else Basis.IDENTITY
+		rig.set_bone_pose_rotation(clav,(pb.inverse()*(Basis(axis.normalized(),deg_to_rad(add))*g.basis.orthonormalized())).orthonormalized().get_rotation_quaternion())
+		lifted+=add
+	return lifted
+
+static func _mirror_q(q: Quaternion) -> Quaternion:
+	# The game body is mirrored across its X plane (tests/inspect_chop_reference.gd: 0.04 deg): Left = S*Right*S.
+	return Quaternion(q.x,-q.y,-q.z,q.w)
+
+func _setup_left_grip(rig: Skeleton3D) -> bool:
+	# v2 d: the left hand is the mirror image of the fitted right hand across the plane through the handle axis whose
+	# normal is the palm normal (palms face opposite sides, both forearms come from the body side, thumbs toward the
+	# head), moved one hand-width toward the end of the handle. Fixed in right-hand space because the axe is rigid.
+	var g=work.grip_modifier if work and "grip_modifier" in work else null
+	if g==null or not g.handles.has("AXE") or not g.poses.has("AXE"):return false
+	var h=g.handles["AXE"]
+	var u=(h.axis as Vector3).normalized()
+	var n=g.palm_normal-u*g.palm_normal.dot(u)
+	if n.length()<.1:return false
+	n=n.normalized()
+	var R=Basis(Vector3(1,0,0)-n*2.0*n.x,Vector3(0,1,0)-n*2.0*n.y,Vector3(0,0,1)-n*2.0*n.z)
+	var S=Basis(Vector3(-1,0,0),Vector3(0,1,0),Vector3(0,0,1))
+	# One hand-width: index-to-little knuckle span along the shaft plus one knuckle spacing.
+	var ip=rig.get_bone_rest(rig.find_bone("RightIndexProximal")).origin;var lp=rig.get_bone_rest(rig.find_bone("RightLittleProximal")).origin
+	var span=absf((ip-lp).dot(u))
+	left_grip_offset_m=span+span/3.0
+	# Toward the end of the handle = away from the head; the head is on the index side of the hand.
+	var to_end=-u if (ip-lp).dot(u)>0 else u
+	var c: Vector3=h.centre
+	left_grip_hand=Transform3D(R*S,c-R*c+to_end*left_grip_offset_m)
+	left_finger_pose={}
+	for bone in g.poses["AXE"]:
+		var lb=rig.find_bone(rig.get_bone_name(bone).replace("Right","Left"))
+		if lb>=0:left_finger_pose[lb]=_mirror_q(g.poses["AXE"][bone])
+	left_grip_ready=true
+	return true
+
+func _left_bones(rig: Skeleton3D) -> Array:
+	var out=[rig.find_bone("LeftUpperArm"),rig.find_bone("LeftLowerArm"),rig.find_bone("LeftHand")]
+	for b in left_finger_pose:out.append(b)
+	return out
+
+func _solve_left(rig: Skeleton3D,torso: Basis,side: Vector3,forward: Vector3,w: float) -> void:
+	if not left_grip_ready and not _setup_left_grip(rig):return
+	var upper=rig.find_bone("LeftUpperArm");var lower=rig.find_bone("LeftLowerArm");var hand=rig.find_bone("LeftHand")
+	var bones=_left_bones(rig)
+	var anim={}
+	for bn in bones:anim[bn]=rig.get_bone_pose_rotation(bn)
+	var goal=rig.get_bone_global_pose(rig.find_bone("RightHand"))*left_grip_hand
+	var shoulder=rig.get_bone_global_pose(upper).origin
+	var a=rig.get_bone_rest(lower).origin.length();var b=rig.get_bone_rest(hand).origin.length()
+	var offset=goal.origin-shoulder
+	var distance=clampf(offset.length(),absf(a-b)+.008,a+b-.008)
+	var direction=offset.normalized()
+	var hint=torso*(-side*V2_LEFT_ELBOW.x+Vector3.UP*V2_LEFT_ELBOW.y+forward*V2_LEFT_ELBOW.z)
+	var bend=hint-direction*hint.dot(direction)
+	if bend.length()<.02:bend=rig.get_bone_global_pose(lower).origin-shoulder;bend=bend-direction*bend.dot(direction)
+	bend=bend.normalized()
+	var along=(a*a-b*b+distance*distance)/(2*distance)
+	var elbow=shoulder+direction*along+bend*sqrt(maxf(0,a*a-along*along))
+	_aim(rig,upper,lower,elbow);_aim(rig,lower,hand,shoulder+direction*distance)
+	rig.set_bone_pose_rotation(hand,(rig.get_bone_global_pose(lower).basis.orthonormalized().inverse()*goal.basis.orthonormalized()).orthonormalized().get_rotation_quaternion())
+	for fb in left_finger_pose:rig.set_bone_pose_rotation(fb,left_finger_pose[fb])
+	last_left_twist_moved_deg=_spread_twist(rig,"Left")
+	var solved={}
+	for bb in bones:solved[bb]=rig.get_bone_pose_rotation(bb)
+	last_left_locals=solved;has_left=true;left_weight=w
+	if w<.999:
+		for bb in bones:rig.set_bone_pose_rotation(bb,(anim[bb] as Quaternion).slerp(solved[bb],w))
+	if w>.98:
+		last_left_error=rig.get_bone_global_pose(hand).origin.distance_to(goal.origin)
+		max_left_error=maxf(max_left_error,last_left_error);left_samples+=1
+		if distance<offset.length()-.005:left_clamped_samples+=1
+		last_hand_gap_m=_hand_gap(rig)
+
+func _fade_left(rig: Skeleton3D,w: float) -> void:
+	left_weight=w
+	if w<=.001:has_left=false;return
+	for b in last_left_locals:rig.set_bone_pose_rotation(b,rig.get_bone_pose_rotation(b).slerp(last_left_locals[b],w))
+
+const _GAP_PARTS={"Index":["Proximal","Intermediate","Distal"],"Middle":["Proximal","Intermediate","Distal"],"Ring":["Proximal","Intermediate","Distal"],"Little":["Proximal","Intermediate","Distal"],"Thumb":["Metacarpal","Proximal","Distal"]}
+func _hand_gap(rig: Skeleton3D) -> float:
+	# Smallest distance between a right-hand finger joint and a left-hand finger joint (overlap check, metres).
+	var right=[];var left=[]
+	for f in _GAP_PARTS:
+		for part in _GAP_PARTS[f]:
+			var r=rig.find_bone("Right"+f+part);var l=rig.find_bone("Left"+f+part)
+			if r>=0:right.append(rig.get_bone_global_pose(r).origin)
+			if l>=0:left.append(rig.get_bone_global_pose(l).origin)
+	var best=9.0
+	for pr in right:
+		for pl in left:best=minf(best,(pr as Vector3).distance_to(pl))
+	return best
 
 func _legacy(_delta: float) -> void:
 	if not work or not work.working or work.contact_surface.is_empty() or not work.tool:return

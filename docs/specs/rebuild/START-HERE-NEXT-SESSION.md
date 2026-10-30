@@ -1,69 +1,33 @@
-# Start here: rebuilding Immersive Anima with Tyler (updated 2026-10-29 morning, session handoff)
+# Start here: next session (written 2026-10-29 night, end of the long opening/controls/gathering session)
 
-The previous start page is kept as `START-HERE-2026-10-28.md`. Read this page first, then only the files it names.
+Previous start pages: `START-HERE-2026-10-27.md` and git history of this file. Read this page fully, then only what each step names.
 
-## Rules (Tyler's, all still in force)
-1. **Follow canon** (`docs/review/full-game-design/`; the newest dated Tyler decision wins). Canon gaps: ask Tyler with tap options, log the answer as PROVISIONAL in `OPEN-QUESTIONS.md`.
-2. **Build with Tyler.** One small step, show it, he approves. Before every build, ask a deep line of tap questions (AskUserQuestion, up to 4 per round, several rounds).
-3. **One baseline per asset type** before making more of it. No bulk build-outs.
-4. **The build council** (`.claude/workflows/council-review.js`, PLAYBOOK section 18) reviews every build step before Tyler sees it: at most 2 fix rounds, then show him honestly with the open problems.
-5. **Research reads the real pages** and quotes them. Free tools first. **No guessing (Tyler, 2026-10-28).** Anything you do not already know how to make or decide, you research first: find how other people and studios do it, collect real references (pages you opened and quote, images, existing assets on the PC), and show the references with the plan before building. Never improvise anatomy, art, systems or numbers by trial and error. If a first attempt fails, stop and research; do not keep tuning blind.
-6. Ask before running Godot. Godot runs only through `python -I tests/run_suite.py`, or with Tyler's OK through his launcher.
-7. Records every task: `journal/`, one line in `STATUS.md`, decisions in `studio/DECISION-LOG.md`.
-Keep Tyler's side to quick taps.
+## 0. Rules — non-negotiable (Tyler, 2026-10-29)
+1. **Before EVERY step, re-read `studio/DECISIONS-DIGEST.md`** (one page of everything Tyler decided, with DECISION-LOG line refs). The 2026-10-29 session forgot a decision (15 XP per swing) and built against it.
+2. **Research broadly before building anything** (RESEARCH-INDEX rows first, then new research with opened, quoted pages). No trial and error. One miss = stop, research, ask. Tyler pays for every wasted attempt.
+3. **Reflect and ask when unsure** (tap questions, AskUserQuestion). Never guess. Don't re-ask settled things.
+4. **E is ONLY for dialogue.** Everything in the world is used by mouse click. Never put "(E)" on anything.
+5. **Look references: manly heroic only** — DBZ, Solo Leveling, Naruto/Boruto adults, JJK, Slime, WoW, Diablo, Avatar, LOTR. Never cute/feminine anime; never Star Resonance.
+6. **Feel work** (movement, camera, jump, animation): show old vs new side by side (`tests/capture_lib.gd` makes unblockable pictures; it clears foliage on the line and labels it), change one thing at a time, Tyler judges by playing.
+7. Godot only via `python -I tests/run_suite.py` in the v5 folder. Back up before overwriting. Records each step: journal, STATUS line, DECISION-LOG. Work on a new branch; a merged PR takes no more commits.
+8. Keep Tyler's side short. Ask before GPU-heavy runs (he may be training AI).
 
-8. **Look references are manly heroic ONLY**: DBZ, Solo Leveling, Naruto/Boruto adults, JJK, Reincarnated as a Slime, WoW, Diablo, Avatar, LOTR/Hobbit. Never cute/feminine anime. Never open `C:\LocalStudio\Assetseferenceody-targets\_not_used\` (dropped Star Resonance). Tyler was angry about this twice.
-9. Keep Tyler's side short. He plays and judges; do not ask him to approve things he said you may do. When he is asleep or busy, work and leave a clear morning summary.
-10. His GPU is sometimes training an AI: ask before GPU-heavy runs (perf_* jobs, long captures).
+## 1. Where things stand (verified 2026-10-29)
+- Game = v5 master `C:\LocalStudio\GameEngine\immersive-anima-v5` (launch: desktop icon / Start-Game.cmd; fresh save: New-Game.cmd). GitHub `main` has everything up to PR #37 + the PC sync. Branch `claude/gather-card` holds the work below (PR opened at the end of the session).
+- **Opening (MQ01-MQ02) playable by clicking**, to level 8 (end of built content). Dialogue box fixed (was drawn off screen), objective arrows and edge arrow, controls strip (F1), inn stair, reward chaining, save-load cooldown fix, origin picker (4 peoples).
+- **Movement:** the "1 PM" controller Tyler kept: over-the-shoulder camera, W runs 4.2, Shift 6.8, sprint 9.0, speed-matched clips. Feet still slide about 1/3 (measured). Double jump present against canon ch13:19 (OPEN-QUESTIONS 71, Tyler decides). Jump/P0/mocap experiments exist in code but are unused.
+- **Gathering card built** (click tree/ore -> card -> Chop; 3 swings, +1 wood and 15 XP each, 45 per tree; Walk closer; regrow timer). Test `gather_card` PASS.
+- **Bronze trunk ring removed.** **Stump now cut from the real tree** (Blender, `source/make_thaelun_stumps.py`, `assets/adapted/thaelun_young_0N_stump.glb`; reviewer 7.5/10 pass; open: the cut face reads pale cream in sun, stump hard to see from far; nobody has judged the tone).
+- **Chop arm:** measured (`tests/measure_chop_arm.gd`, evidence JSON). Cause = our CODE pose, not mainly weights: legacy cranked the upper arm to 160 deg behind the head with a 180 deg forearm twist; the plain UAL TreeChopping clip on the same body looks clean. Candidate **v2** (`scripts/gathering_contact_modifier.gd`, default now; `-- --chop-pose-legacy` restores the old) fixes elevation to 117 deg and twist to 127 deg, but the reviewers FAILED it (5/10, 4/10): torso stays stiff (no hip/shoulder turn), left arm hangs (one-handed; two-hand attempt failed, `-- --chop-two-hand`), deltoid lump at the wind-up top, wrist 50 deg at downswing. Side-by-side: `docs/specs/rebuild/gathering-visuals/chop_pose_side_by_side.jpg`. Mannequin rest pose = T-pose (measured).
+- Research: `docs/research/2026-10-29-gathering-visuals-arm-stump-marker.md` (+ index row).
+- **IMPORTANT, found at the very end:** in play the player body is still `assets/character/standin_body.glb`, NOT the approved mannequin v5 (`assets/characters/mannequin/mannequin_grey.glb`); the chop measurements also rendered v5 separately. Check this first in step 2 (which body should the player wear?) and ask Tyler before swapping.
+- Axe: shown in the real chop (it was hidden on purpose in some measurement rows). The left hand is NOT on the handle in any shipped mode.
 
-## FIRST JOB (Tyler is blocked): "you can't do anything" in the opening
-Tyler launched the first playable (desktop icon "Immersive Anima" now opens v5) and could not do anything.
-Found so far (diagnostic play `tests/diag_play.gd`, job `diag_play`, screenshots `v5/evidence/diag_play_*.png`):
-- The game loads into the house (beat OPEN01 "Family morning: have breakfast with your family, or say you are ready to pack").
-- Standing at the travel pack or the keepsake shelf and pressing E does nothing, and the interaction hint is EMPTY. They are probably not available at OPEN01.
-- The family NPCs (`Npc_NPC001`, `Npc_NPC003`, `Npc_NPC004`...) were not tested. They are probably what starts the quest, but nothing on screen tells the player to go to them, or where they are.
-- The interaction hint label (`scripts/quest/interaction.gd`, bottom of screen, offset -150..-120) may sit behind the action bar's top row.
-- Prompts need the mouse: the player must press Esc to free it (mouse_mode was 0 = visible in the test, so check this in a real launch).
-To do:
-1. Extend `diag_play.gd` to walk to the family NPCs and press E; confirm what opens.
-2. Make the start obvious:
-   - an on-screen "Talk to your family (E)" line with a marker on the family;
-   - the E hint drawn above the action bar;
-   - a one-line controls strip (WASD, E, Esc, mouse).
-3. Make every prompt free the mouse automatically.
-4. Run diag_play end to end until the opening can be played with the keyboard alone, then tell Tyler exactly what to press.
-The automated `playthrough` test passes, but it teleports and calls the quest directly, so it did NOT prove a human can play.
+## 2. Next steps, in order (each: digest -> research -> plan with references -> build -> side by side -> Tyler)
+1. **Show Tyler the chop side-by-side and the stump pictures first**; ask: keep v2 or legacy for now; stump cap tone OK or darker.
+2. **Two-handed heroic chop (the real fix).** Research first: real two-handed axe technique (CMU 79-1 "chopping wood" is approved: text files, licence logged, our ASF/AMC -> BVH -> GLB pipeline in `source/asfamc_to_bvh.py` + `source/bvh_to_glb.py` works), how WoW/Diablo/LOTR woodsman swings drive from hips and torso, and two-hand IK on a handle. Likely route: retarget CMU 79-1 as the chop's base motion (body + both arms) instead of code arcs on Idle, then small code corrections for contact. Needs a longer two-handed axe (DECISION-LOG 33) — the current hatchet has 0.12 m of handle below the right hand.
+3. **Shoulder deltoid lump** only after the pose is right: measure bulge (the skin probe measures pinch/collapse, not bulge), then weights per DECISION-LOG 69 (helper bones only after two measured failures, Tyler approves each).
+4. Then (Tyler's order): fast, clean fighting animations; the style frame; face test; first effect; Teral snap kit.
 
-## Where things stand (2026-10-29)
-- **v5 master** `C:\LocalStudio\GameEngine\immersive-anima-v5`:
-  - Launch with `Start-Game.cmd` or the desktop icon.
-  - Tests: `python -I tests/run_suite.py --tier core` (12/12 pass). The `all` tier has GPU-heavy perf jobs.
-- **Speed pass done:** the route runs at about 10-11 ms on the laptop 4060 (budget 12). Fixes 1-5 are in the journal `journal/2026-10-28-v5-speed-pass.md`.
-- **Mannequin v5 approved** (Tyler, 2026-10-29). It is `assets/characters/mannequin/mannequin_grey.glb`: 67 bones (2 knee helpers).
-  - Open for later: waist/obliques (a ledge artifact when tried), arm "sausage" lumps, knee bend 0.754 (< 0.80).
-  - Journal: `journal/2026-10-28-mannequin-round-2.md`.
-- **First playable built overnight** (`journal/2026-10-29-first-playable-overnight.md`, plan `docs/specs/rebuild/first-playable-plan-2026-10-29.md`):
-  - XP to level 10, save and inventory;
-  - MQ01 and MQ02, the road, combat, graves and the inn;
-  - a stand-in HUD.
-  - All art is `STANDIN_`. Provisional defaults are in OPEN-QUESTIONS 63.
-- **Fixed this morning:** the old pilot help and tool-belt text is hidden in story mode (`opening_mq01.gd` `_hide_pilot_hud`).
-- **Design records:**
-  - House style "Heartwood Heroic": `docs/specs/rebuild/HOUSE-STYLE.md`.
-  - Studio review and Tyler's 18 decisions: `docs/specs/rebuild/STUDIO-REVIEW-2026-10-28.md`.
-  - Reference library: `docs/research/references/`.
-
-## Plan after the first job (agreed order)
-1. Make the opening playable by a human (above), then Tyler plays MQ01 and MQ02 and gives notes.
-2. The chop clip and the two-handed axe. CMU mocap downloads are approved "as long as it's safe": own folder, text formats only, licence logged first.
-3. The style frame: the mannequin hero in the forest at day and dusk. The house style locks when Tyler approves it.
-4. The character look: the face test (research 2-3 CC0 heads and show Tyler before any download), the T1 Veyrite Coat, the Veyrite longsword in the world.
-5. The first effect (Measured Blow from `game/assets/characters/fx/ground_slam.gd`, recoloured), and Ruvashi beside Khorvask.
-6. The Teral snap kit and the homestead; the female, civilian and dwarf bases.
-
-## Housekeeping
-- **GitHub:** main = f510ad7. PRs #29-#32 are merged.
-  - The sync script v2 (`C:\LocalStudio\Tools\Sync-To-GitHub.cmd`) now merges instead of stopping, uploads leftover commits, and keeps uploads small.
-  - The v5 changes from this morning (HUD hide fix, diag tests) reach GitHub on the next sync.
-- Agents may not push to main (the safety check blocks it). Tyler syncs, or pushes run in a terminal tab at his request.
-- Backups: `C:\LocalStudio\Backups\` (v5-before-first-playable-2026-10-29, mannequin-pre-r2-2026-10-29, v5-speed-2026-10-28, the old v4.3 desktop launcher).
+## 3. Paste message to start
+"Read docs/specs/rebuild/START-HERE-NEXT-SESSION.md and studio/DECISIONS-DIGEST.md fully. Follow section 0 rules exactly. Start with step 1 of section 2."
