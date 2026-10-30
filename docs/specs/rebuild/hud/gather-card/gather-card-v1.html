@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Gather card v1</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Marcellus+SC&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Gather card mockup v1 (2026-10-29). DECISION-LOG 32 option A + research 2026-10-27 section 2. HUD round-4 tokens. */
+:root{--ink:#0c0907;--ink2:#17110c;--edge:#8a6738;--edge-hi:#d2a868;--edge-lo:#3b2a19;--txt:#f2ece2;--mute:#a59a8a;--dim:#7d7366;
+  --ok:#1eff00;--bad:#ff2020;--gold:#ffd100;--disp:'Marcellus',serif;--dispsc:'Marcellus SC',serif;--sans:'Atkinson Hyperlegible',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{position:relative;font-family:var(--sans);color:var(--txt);background:url("../round-4/pilot-day.jpg") center/cover no-repeat}
+.lab{position:absolute;left:0;top:0;right:0;height:34px;padding:7px 16px;font:15px/20px var(--sans);background:rgba(0,0,0,.8);color:#ddd}
+.lab b{color:#fff}
+.tag{position:absolute;font:18px/1 var(--dispsc);letter-spacing:.06em;color:#fff;padding:7px 12px;background:rgba(8,6,5,.85);border-left:3px solid var(--edge-hi)}
+.card{position:absolute;width:390px;padding:13px 15px 12px;font:15px/1.38 var(--sans);
+  background:linear-gradient(180deg,rgba(26,19,13,.97),rgba(11,8,6,.97));border:1px solid var(--edge);border-radius:5px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),inset 0 1px 0 1px rgba(210,168,104,.16),0 12px 28px rgba(0,0,0,.65)}
+.card::before{content:"";position:absolute;left:10px;right:10px;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--edge-hi),transparent)}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.nm{font:23px/1.15 var(--disp);color:#fff;text-shadow:0 1px 1px #000}
+.kind{font:13px var(--sans);color:var(--mute);letter-spacing:.03em}
+.sub{color:var(--mute);margin:1px 0 7px}
+.req{display:flex;justify-content:space-between;margin:2px 0}
+.ok{color:var(--ok)} .bad{color:var(--bad)} .gold{color:var(--gold)}
+hr{border:0;border-top:1px solid rgba(210,168,104,.22);margin:8px 0}
+.btns{display:flex;gap:8px;margin-top:9px}
+.b{flex:0 0 auto;padding:6px 13px;font:15px var(--sans);color:var(--txt);border:1px solid var(--edge);border-radius:3px;
+  background:linear-gradient(180deg,#2a1f15,#140e09)}
+.b.main{font-weight:700;border-color:var(--edge-hi);box-shadow:0 0 10px rgba(210,168,104,.35)}
+.b.off{color:var(--dim);border-color:var(--edge-lo);box-shadow:none}
+.b .k{color:var(--gold);font-weight:400}
+.x{margin-left:auto}
+.bar{height:12px;border:1px solid var(--edge-lo);background:#0a0705;border-radius:2px;margin:8px 0 4px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8a6738,#d2a868)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.pop{position:absolute;font:20px var(--disp);color:#fff;text-shadow:0 0 6px #000,0 2px 2px #000}
+.pop small{font:15px var(--sans);color:var(--gold)}
+.plate{position:absolute;padding:4px 10px;font:16px var(--sans);background:rgba(8,6,5,.82);border:1px solid var(--edge);border-radius:3px;color:#fff;white-space:nowrap}
+.plate span{color:var(--mute);font-size:14px}
+.ring{position:absolute;border:3px solid rgba(255,209,0,.9);border-radius:50%;box-shadow:0 0 12px rgba(255,209,0,.6)}
+.note{position:absolute;font:14px/1.4 var(--sans);color:#e8e0d2;background:rgba(0,0,0,.66);padding:6px 10px;border-radius:3px;max-width:400px}
+</style></head><body>
+<div class="lab"><b>Gather card v1 (mockup, not in game yet)</b> · your decision 32: click a tree or ore → card → Chop (or E once) → 3 swings, +1 each · same canon numbers: 3 yield, 10 s, 15 XP, regrows 5 min · HUD round-4 style</div>
+
+<!-- 1. hover -->
+<div class="tag" style="left:40px;top:60px">1 · Hover</div>
+<div class="ring" style="left:330px;top:560px;width:120px;height:40px"></div>
+<div class="plate" style="left:250px;top:470px">Thaelun <span>· Tree · Woodcutting 1</span></div>
+<div class="note" style="left:40px;top:110px">Point at a tree: its name, what it is and the skill. White = you can gather it, red = you can't yet.</div>
+
+<!-- 2. clicked: ready -->
+<div class="tag" style="left:560px;top:60px">2 · Clicked (ready)</div>
+<div class="card" style="left:560px;top:110px">
+  <div class="top"><div class="nm">Thaelun</div><div class="kind">TREE · BAND 1</div></div>
+  <div class="sub">Young growth · gives Thaelun Wood</div>
+  <div class="req"><span>Woodcutting 1</span><span class="ok">✓ your level 3</span></div>
+  <div class="req"><span>Axe</span><span class="ok">✓ Veyrite Axe</span></div>
+  <hr>
+  <div class="req"><span class="gold">Yield 3 · about 10 s · 15 XP</span><span style="color:var(--mute)">3 swings</span></div>
+  <div class="btns"><div class="b main">Chop <span class="k">(E)</span></div><div class="b">Examine</div><div class="b x">✕</div></div>
+</div>
+
+<!-- 3. chopping -->
+<div class="tag" style="left:1000px;top:60px">3 · Chopping (swing 2 of 3)</div>
+<div class="card" style="left:1000px;top:110px">
+  <div class="top"><div class="nm">Thaelun</div><div class="kind">CHOPPING</div></div>
+  <div class="bar"><i style="width:56%"></i></div>
+  <div class="ticks"><span>swing 1 ✓</span><span>swing 2…</span><span>swing 3</span></div>
+  <div class="btns"><div class="b x">Stop (move or Esc)</div></div>
+</div>
+<div class="pop" style="left:1080px;top:330px">+1 Thaelun Wood <small>+5 Woodcutting XP</small></div>
+
+<!-- 4. missing tool -->
+<div class="tag" style="left:1440px;top:60px">4 · Missing tool</div>
+<div class="card" style="left:1440px;top:110px;width:440px">
+  <div class="top"><div class="nm">Veyrite Ore</div><div class="kind">ORE · BAND 1</div></div>
+  <div class="sub">Exposed seam · gives Veyrite Ore</div>
+  <div class="req"><span>Mining 1</span><span class="ok">✓ your level 1</span></div>
+  <div class="req"><span>Pick</span><span class="bad">✗ none equipped</span></div>
+  <div class="btns"><div class="b off">Mine</div><div class="b">Open Tools</div><div class="b">Examine</div><div class="b x">✕</div></div>
+</div>
+
+<!-- 5. depleted -->
+<div class="tag" style="left:1440px;top:380px">5 · Cut (regrowing)</div>
+<div class="card" style="left:1440px;top:430px;width:440px">
+  <div class="top"><div class="nm">Thaelun</div><div class="kind">STUMP</div></div>
+  <div class="sub">Cut back. The young growth returns in <span class="gold">4:12</span>.</div>
+  <div class="btns"><div class="b">Examine</div><div class="b x">✕</div></div>
+</div>
+
+<!-- 6. examine -->
+<div class="tag" style="left:560px;top:520px">6 · Examine</div>
+<div class="card" style="left:560px;top:570px;width:520px">
+  <div class="top"><div class="nm">Thaelun</div><div class="kind">FIELD NOTES ★ new</div></div>
+  <div class="sub" style="color:var(--txt);font-style:italic">Pale segmented trunks carry broad layered fan leaves. Long inner fibers make the permitted young growth flexible; keep enormous civic and canopy trees intact.</div>
+</div>
+<div class="note" style="left:40px;top:930px">The card sits near the target, never over the enemy frame. Clicking a tree sets a separate "work target"; your enemy target never changes. Moving, combat or an ability stops a gather (ch60). One Chop = one gather (no auto-chopping).</div>
+</body></html>
