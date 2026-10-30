@@ -1,5 +1,8 @@
 # Status (2026-10-19)
 
+## Inn v1, attempt 2 (2026-10-30)
+- Source inn placed and automated street-to-bed route passed; tour golden is a regression baseline only. Visual seams, dark stand-ins, prop collision, human play and GPU budget remain open. See `journal/2026-10-30-codex-inn-v1-part2.md`.
+
 ## Camp v3 (2026-10-30)
 - Partial, not accepted: trunk seats and homestead lean-to added. Flame, apparent floating seat, woodpile, missing bedding and shelter/safe-marker mismatch remain; final smoke/core 15/15 and staged playthrough passed, with existing warnings. See `journal/2026-10-30-codex-camp-v3.md`.
 
