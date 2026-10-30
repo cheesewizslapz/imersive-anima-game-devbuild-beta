@@ -3,8 +3,8 @@ extends SceneTree
 ## - every tree and ore has a click target ("chop"/"mine"); clicking it opens the card with the native name;
 ## - E does nothing to a tree (no hold-E gathering any more);
 ## - far away: Chop is disabled ("Walk closer"); in reach: Chop starts ONE gather;
-## - each swing pays +1 item and 5 XP; stopping keeps paid swings, restarting does not pay them again;
-## - after 3 swings the node is depleted (stump) and the card shows the regrow timer; XP total +15, items +3.
+## - each swing pays +1 item and 15 XP (DECISION-LOG 49: 45 per tree); stopping keeps paid swings, restarting does not pay them again;
+## - after 3 swings the node is depleted (stump) and the card shows the regrow timer; XP total +45, items +3.
 ## Prints GATHER RESULT PASS|FAIL. Run only through tests/run_suite.py.
 
 const Lib := preload("res://tests/opening_test_lib.gd")
@@ -75,7 +75,7 @@ func _run() -> void:
 	await _shot("3_chopping")
 	await _wait_s(L, 2.6)
 	var one := int(sr.inventory.get("M_WOODCUTTING_01", 0)) - inv0
-	L.check(one == 1 and int(sr.xp.get("SK08", 0)) - xp0 == 5, "first swing: +1 wood, +5 XP (got %d, +%d XP)" % [one, int(sr.xp.get("SK08", 0)) - xp0])
+	L.check(one == 1 and int(sr.xp.get("SK08", 0)) - xp0 == 15, "first swing: +1 wood, +15 XP (DECISION-LOG 49) (got %d, +%d XP)" % [one, int(sr.xp.get("SK08", 0)) - xp0])
 	# stop (as moving would) and restart: the paid swing is not paid again
 	sr.call("stop_chop")
 	await L.frames(3)
@@ -84,7 +84,7 @@ func _run() -> void:
 	await _wait_s(L, 8.5)
 	var got := int(sr.inventory.get("M_WOODCUTTING_01", 0)) - inv0
 	L.check(got == 3, "three swings in all: +3 wood, not more (%d)" % got)
-	L.check(int(sr.xp.get("SK08", 0)) - xp0 == 15, "+15 Woodcutting XP in all (%d)" % (int(sr.xp.get("SK08", 0)) - xp0))
+	L.check(int(sr.xp.get("SK08", 0)) - xp0 == 45, "+45 Woodcutting XP in all (15 per swing) (%d)" % (int(sr.xp.get("SK08", 0)) - xp0))
 	L.check(sr.depleted.has(tree.id) and str(sr.get("chop_id")) == "", "the tree is cut back and the gather ended (one Chop = one gather)")
 	await L.frames(3)
 	L.check(str(card.get("body").text).contains("returns in"), "the card shows the regrow timer")

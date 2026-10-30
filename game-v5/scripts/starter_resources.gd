@@ -25,8 +25,8 @@ var message=""
 var selected={}
 var in_combat=false
 ## Gather card (2026-10-29, Tyler: click only, NO E): click a node -> scripts/hud/gather_card.gd -> Chop sets chop_id.
-## One Chop = one gather of the node's remaining swings; each swing pays 1 item and a third of the XP
-## (canon 3 yield / 10 s / 15 XP unchanged, split per the 2026-10-27 research). swings_paid persists per node, so
+## One Chop = one gather of the node's remaining swings; each swing pays 1 item and 15 XP (Tyler 2026-10-28,
+## DECISION-LOG 49: 15 XP per timber, 45 per tree; canon 3 yield / 10 s unchanged). Stopping loses the current swing. swings_paid persists per node, so
 ## stopping and restarting cannot pay a swing twice; the node depletes when all its swings are paid.
 var chop_id:=""
 var swings_paid:={}
@@ -402,7 +402,8 @@ func _step(node: Dictionary,held: bool,delta: float,now: float,position: Vector3
 	progress-=per
 	var paid=int(swings_paid.get(node.id,0))+1
 	swings_paid[node.id]=paid
-	var gain_xp=int(c.xp)/total+(int(c.xp)%total if paid==total else 0)
+	# Tyler 2026-10-28 (DECISION-LOG 49): Woodcutting XP is 15 per timber = 15 per swing, 45 per tree (c.xp is 15).
+	var gain_xp=int(c.xp)
 	inventory[node.item]=int(inventory.get(node.item,0))+1
 	xp[c.gathering_skill]=int(xp.get(c.gathering_skill,0))+gain_xp
 	var item_name=str(catalog.names[node.item].name)+(" Wood" if str(node.item)=="M_WOODCUTTING_01" else "")
@@ -412,7 +413,7 @@ func _step(node: Dictionary,held: bool,delta: float,now: float,position: Vector3
 	if paid>=total:
 		swings_paid.erase(node.id)
 		depleted[node.id]=now;_set_depleted(node,true);cancel_for_combat_or_ui()
-		message="Collected %d %s · +%d %s XP"%[total,item_name,int(c.xp),skill_name]
+		message="Collected %d %s · +%d %s XP"%[total,item_name,int(c.xp)*total,skill_name]
 	_save_state()
 	return paid>=total
 

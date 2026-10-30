@@ -183,7 +183,7 @@ func _refresh() -> void:
 	var fam := "Axe" if is_tree else "Pick"
 	var tool_ok := not tool.is_empty() and int(tool.band) >= int(c.tool_rule.minimum_band)
 	t += "%s    [color=%s]%s[/color]\n" % [fam, OK if tool_ok else BAD, ("✓ " + str(tool.definition.name)) if tool_ok else "✗ none equipped"]
-	t += "[color=%s]Yield %d · about %d s · %d XP[/color]   [color=%s]%d swings[/color]" % [GOLD, total, int(c.seconds), int(c.xp), MUTE, total]
+	t += "[color=%s]Yield %d · about %d s · %d XP[/color]   [color=%s]%d swings[/color]" % [GOLD, total, int(c.seconds), int(c.xp) * total, MUTE, total]
 	if paid > 0:
 		t += "\n[color=%s]%d of %d already cut from this one[/color]" % [MUTE, paid, total]
 	tools_btn.visible = not tool_ok
