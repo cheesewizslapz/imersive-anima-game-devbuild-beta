@@ -59,3 +59,25 @@ Wins: source imported on humanoid profile, candidate saved, shaft node offset id
 10. Elbows exceed 60 degrees on the ranges recorded above; wrist metric reports none.
 11. Two JPEGs saved as failure evidence; crossed legs and small framing prevent approval.
 12. Axe-body intersections and true blade contact remain unverified; live gathering unchanged.
+
+
+## Continuation: close review and conservative collision screening
+
+### What was made
+Re-rendered `docs/specs/rebuild/gathering-visuals/chop_mocap_v1_sheet.jpg` (87,291 bytes, 2000 x 900) and `chop_v2_vs_mocap_v1.jpg` (65,290 bytes, 2000 x 600). Previous JPEGs are backed up alongside them with `.bak-before-close-review`. The 5 columns are frames 0, 72, 89, 101, 113 at 60 Hz; rows are gameplay, left side and front 3/4. The comparison uses recorded v2 poses, top, and mocap, bottom; this is a reconstruction, not a live recording. Capture script and full per-frame JSON are in the v5 game at `tests/capture_chop_mocap.gd` and `evidence/chop_mocap_measurements.json`. Existing research and capture references are listed in the preceding continuation.
+
+### Capture and visual findings
+Grey studio with dark ground; capture library is an occlusion/framing utility, not a forest-lighting preset. Camera 2.8-3 m away; 46-degree review FOV to fill roughly two-thirds to three-quarters of panel height, aiming near chest. Gameplay camera follows the right-shoulder direction and 0.4 m lateral offset in `scripts/player.gd`; real camera FOV is 75 degrees, and its parallel look direction is replaced here by look-at, so this is a close review approximation, not a literal gameplay camera. Trunk is hidden in side and front rows to expose the subject. In the comparison some v2 axe parts are occluded by the trunk or body. Both sheets were visually inspected. Crossed legs and open hands are conspicuous; side view is partly self-occluded. These stills do not establish smooth motion or contact.
+
+### Measurements
+Handle angle is the unsigned angle between shaft axis and vertical, 0 = vertical, 90 = horizontal. Frame 72 wind-up 86.13 degrees, frame 89 downswing 88.31 degrees, frame 101 estimated impact 82.09 degrees. At frame 72 the estimated head marker is 0.323 m above the right shoulder, 0.414 m to the character's right, and 0.058 m forward, not behind it. Thus the handle lies nearly flat, not vertical-to-diagonal behind the shoulder. At frame 101 the model's positive-X blade-side axis points toward the positioned trunk (horizontal radial dot 0.777); this suggests the blade side faces the trunk, but the actual sharpened edge and contact point have not been identified, so edge-first bark contact is not proven. The trunk position itself was defined from an approximate blade marker.
+
+Every loop sample 0-126 was screened. For each axe mesh its local AABB was expanded by the body capsule radius and tested against the bone-to-bone segment: neck-to-head radius 0.12 m, spine-to-chest 0.19 m, and each upper-arm-to-lower-arm 0.09 m. The neck-to-head proxy does not cover the full skull. This expanded-box method is a conservative broad-phase approximation, not exact mesh/capsule intersection; `GA_Body` includes empty space around the whole axe, and radii are approximate, so the following are candidate overlaps, not confirmed penetrations. No mesh AABB is on a hand; hands are intentionally omitted because they grip the shaft.
+
+- Any axe mesh versus a proxy: all frames 0-126.
+- Blade AABB versus head, chest or either upper arm: none.
+- Body AABB versus head: 42-90; chest: 0-47, 88, 93-126; left upper arm: 0-30, 45-64, 82-126; right upper arm: 0-56, 84-126.
+- Lashings AABB versus head: 59-83; chest: 0-46, 122-126; left upper arm: 12-31, 42-55, 84-88; right upper arm: 46-54, 86-88.
+
+### Wins, flaws, lessons and verification
+Close sheets show the faulty flat hold and crossed legs; both are well under 2 MB. The tests passed: measurement and capture 2/2 in run 20261029-230644, and final capture 1/1 in run 20261029-230733. These verify the scripts completed, not true blade contact or precise collision. The collision screen is useful for identifying suspect ranges but its broad box cannot prove penetration, and the head proxy is incomplete. Blade cutting edge, grip, live playback, foot motion and normal-speed feel remain unverified. Lesson: size review subjects for the actual decisions and distinguish broad-phase overlap from surface contact. Honest rating: 45% toward a reviewed candidate (previously 35%); visual diagnosis improved, motion remains unsuitable for approval. Next: identify real edge and use tighter axe geometry plus full body proxies; diagnose crossed-leg retarget and grip; inspect normal-speed playback and trunk contact. No gathering wiring changed.
