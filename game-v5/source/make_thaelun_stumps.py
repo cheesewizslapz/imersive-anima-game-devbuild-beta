@@ -20,8 +20,8 @@ from mathutils import Vector
 
 root = Path(__file__).resolve().parents[1]
 SIMPLIFY = 0.0001          # outline points closer than this to the line through their neighbours are dropped
-TARGET_GAME_HEIGHT = 0.30   # research: ~0.28 m (old cylinder); task band 0.28-0.35 m
-CAP_COLOUR = (0.80, 0.67, 0.48)  # light inner wood; the game sets the same tone on a StandardMaterial3D
+TARGET_GAME_HEIGHT = 0.34   # slightly taller than the previous 0.30 m stump; within 0.28-0.35 m
+CAP_COLOUR = (0.55, 0.37, 0.22)  # warm brown inner wood; the game sets the same tone on a StandardMaterial3D
 # (fraction of the way from the centre to the bark edge, vertex colour multiplier): edge -> centre
 RINGS = [(1.00, .70), (.93, 1.0), (.78, 1.0), (.74, .82), (.70, 1.0), (.52, 1.0), (.48, .82), (.44, 1.0),
          (.28, 1.0), (.24, .82), (.20, 1.0), (.06, .90)]

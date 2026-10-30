@@ -1,11 +1,11 @@
 {
   "made_by": "source/make_thaelun_stumps.py",
   "date": "2026-10-29",
-  "target_game_height_m": 0.3,
+  "target_game_height_m": 0.34,
   "cap_colour": [
-    0.8,
-    0.67,
-    0.48
+    0.55,
+    0.37,
+    0.22
   ],
   "records": [
     {
@@ -16,8 +16,8 @@
         0.88
       ],
       "scale_used": 0.88,
-      "cut_model_m": 0.3409,
-      "stump_game_m": 0.3,
+      "cut_model_m": 0.3864,
+      "stump_game_m": 0.34,
       "bark_before": {
         "verts": 1232,
         "tris": 2400
@@ -26,7 +26,7 @@
       "cut_loops": [
         {
           "part": "trunk",
-          "verts": 34,
+          "verts": 32,
           "closed": true,
           "simple": true
         },
@@ -38,67 +38,67 @@
         },
         {
           "part": "root",
-          "verts": 16,
+          "verts": 18,
           "closed": true,
           "simple": true
         },
         {
           "part": "root",
-          "verts": 16,
+          "verts": 18,
           "closed": true,
           "simple": true
         },
         {
           "part": "root",
-          "verts": 16,
+          "verts": 18,
           "closed": true,
           "simple": true
         },
         {
           "part": "root",
-          "verts": 16,
+          "verts": 18,
           "closed": true,
           "simple": true
         }
       ],
       "union_cap": {
-        "outline_verts": 35,
+        "outline_verts": 32,
         "rays_not_contiguous": 0,
-        "max_outline_gap_m": 0.000166,
-        "union_area_m2": 0.1307,
-        "trunk_section_area_m2": 0.1162
+        "max_outline_gap_m": 8.2e-05,
+        "union_area_m2": 0.121,
+        "trunk_section_area_m2": 0.1145
       },
-      "cap_faces_facing_up": 420,
-      "cap_faces": 420,
+      "cap_faces_facing_up": 384,
+      "cap_faces": 384,
       "kept_bark_normal_change_max_deg": 2.706,
-      "kept_bark_corners_compared": 1350,
+      "kept_bark_corners_compared": 1434,
       "export": "assets/adapted/thaelun_young_01_stump.glb",
       "reimported": {
         "Thaelun_Bark_Stump_01": {
-          "verts": 364,
-          "tris": 600,
+          "verts": 397,
+          "tris": 660,
           "materials": [
             "Young Thaelun pale fibrous bark"
           ],
           "colour_attrs": [],
-          "zmax": 0.3409,
+          "zmax": 0.3864,
           "zmin": -0.1037
         },
         "Thaelun_StumpCap_Young_01": {
-          "verts": 428,
-          "tris": 805,
+          "verts": 406,
+          "tris": 736,
           "materials": [
             "StumpCap"
           ],
           "colour_attrs": [
             "Color"
           ],
-          "zmax": 0.3409,
-          "zmin": 0.3409
+          "zmax": 0.3864,
+          "zmin": 0.3864
         }
       },
-      "open_edges_after_merge": 151,
-      "open_edges_near_cut": 151
+      "open_edges_after_merge": 152,
+      "open_edges_near_cut": 152
     },
     {
       "variant": 2,
@@ -108,8 +108,8 @@
         0.98
       ],
       "scale_used": 0.98,
-      "cut_model_m": 0.3061,
-      "stump_game_m": 0.3,
+      "cut_model_m": 0.3469,
+      "stump_game_m": 0.34,
       "bark_before": {
         "verts": 1640,
         "tris": 3200
@@ -118,79 +118,79 @@
       "cut_loops": [
         {
           "part": "trunk",
-          "verts": 34,
+          "verts": 32,
           "closed": true,
           "simple": true
         },
         {
           "part": "root",
-          "verts": 16,
+          "verts": 18,
           "closed": true,
           "simple": true
         },
         {
           "part": "root",
-          "verts": 16,
+          "verts": 18,
           "closed": true,
           "simple": true
         },
         {
           "part": "root",
-          "verts": 16,
+          "verts": 18,
           "closed": true,
           "simple": true
         },
         {
           "part": "root",
-          "verts": 16,
+          "verts": 18,
           "closed": true,
           "simple": true
         },
         {
           "part": "root",
-          "verts": 16,
+          "verts": 18,
           "closed": true,
           "simple": true
         }
       ],
       "union_cap": {
-        "outline_verts": 38,
+        "outline_verts": 42,
         "rays_not_contiguous": 0,
-        "max_outline_gap_m": 5e-05,
-        "union_area_m2": 0.1506,
-        "trunk_section_area_m2": 0.1217
+        "max_outline_gap_m": 6.4e-05,
+        "union_area_m2": 0.1378,
+        "trunk_section_area_m2": 0.12
       },
-      "cap_faces_facing_up": 456,
-      "cap_faces": 456,
+      "cap_faces_facing_up": 504,
+      "cap_faces": 504,
       "kept_bark_normal_change_max_deg": 2.427,
-      "kept_bark_corners_compared": 1296,
+      "kept_bark_corners_compared": 1422,
       "export": "assets/adapted/thaelun_young_02_stump.glb",
       "reimported": {
         "Thaelun_Bark_Stump_02": {
-          "verts": 360,
-          "tris": 594,
+          "verts": 385,
+          "tris": 636,
           "materials": [
             "Young Thaelun pale fibrous bark"
           ],
           "colour_attrs": [],
-          "zmax": 0.3061,
+          "zmax": 0.3469,
           "zmin": -0.1043
         },
         "Thaelun_StumpCap_Young_02": {
-          "verts": 481,
-          "tris": 874,
+          "verts": 545,
+          "tris": 966,
           "materials": [
             "StumpCap"
           ],
           "colour_attrs": [
             "Color"
           ],
-          "zmax": 0.3061,
-          "zmin": 0.3061
+          "zmax": 0.3469,
+          "zmin": 0.3469
         }
       },
-      "open_edges_after_merge": 152,
-      "open_edges_near_cut": 152
+      "open_edges_after_merge": 160,
+      "open_edges_near_cut": 160
     },
     {
       "variant": 3,
@@ -199,8 +199,8 @@
         1.08
       ],
       "scale_used": 1.08,
-      "cut_model_m": 0.2778,
-      "stump_game_m": 0.3,
+      "cut_model_m": 0.3148,
+      "stump_game_m": 0.34,
       "bark_before": {
         "verts": 2000,
         "tris": 3912
@@ -209,79 +209,79 @@
       "cut_loops": [
         {
           "part": "trunk",
-          "verts": 34,
+          "verts": 32,
           "closed": true,
           "simple": true
         },
         {
           "part": "root",
-          "verts": 18,
+          "verts": 16,
           "closed": true,
           "simple": true
         },
         {
           "part": "root",
-          "verts": 18,
+          "verts": 16,
           "closed": true,
           "simple": true
         },
         {
           "part": "root",
-          "verts": 18,
+          "verts": 16,
           "closed": true,
           "simple": true
         },
         {
           "part": "root",
-          "verts": 18,
+          "verts": 16,
           "closed": true,
           "simple": true
         },
         {
           "part": "root",
-          "verts": 18,
+          "verts": 16,
           "closed": true,
           "simple": true
         }
       ],
       "union_cap": {
-        "outline_verts": 52,
+        "outline_verts": 51,
         "rays_not_contiguous": 0,
-        "max_outline_gap_m": 8.8e-05,
-        "union_area_m2": 0.1531,
-        "trunk_section_area_m2": 0.1235
+        "max_outline_gap_m": 4.9e-05,
+        "union_area_m2": 0.1358,
+        "trunk_section_area_m2": 0.1221
       },
-      "cap_faces_facing_up": 624,
-      "cap_faces": 624,
+      "cap_faces_facing_up": 612,
+      "cap_faces": 612,
       "kept_bark_normal_change_max_deg": 2.034,
-      "kept_bark_corners_compared": 1398,
+      "kept_bark_corners_compared": 1458,
       "export": "assets/adapted/thaelun_young_03_stump.glb",
       "reimported": {
         "Thaelun_Bark_Stump_03": {
-          "verts": 378,
-          "tris": 620,
+          "verts": 392,
+          "tris": 660,
           "materials": [
             "Young Thaelun pale fibrous bark"
           ],
           "colour_attrs": [],
-          "zmax": 0.2778,
+          "zmax": 0.3148,
           "zmin": -0.0949
         },
         "Thaelun_StumpCap_Young_03": {
-          "verts": 643,
-          "tris": 1196,
+          "verts": 631,
+          "tris": 1173,
           "materials": [
             "StumpCap"
           ],
           "colour_attrs": [
             "Color"
           ],
-          "zmax": 0.2778,
-          "zmin": 0.2778
+          "zmax": 0.3148,
+          "zmin": 0.3148
         }
       },
-      "open_edges_after_merge": 158,
-      "open_edges_near_cut": 158
+      "open_edges_after_merge": 161,
+      "open_edges_near_cut": 161
     }
   ]
 }

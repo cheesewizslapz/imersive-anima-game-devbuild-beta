@@ -72,6 +72,13 @@ var done := false
 var bone_rest: Dictionary = {}
 var gathering_visual
 var animator: AnimationPlayer
+var combat_sword: Node3D
+var combat_shield: Node3D
+var combat_melee: Node
+var combat_action := ""
+var combat_elapsed := 0.0
+var combat_duration := 0.0
+const COMBAT_CLIPS := {"CL01_A01":"Sword_Regular_A", "CL01_A02":"Sword_Block", "CL01_A08":"Sword_Block", "CL01_A09":"Sword_Regular_B", "CL01_A10":"Idle_Rail_Call", "CL01_A03":"Sword_Dash"}
 var camera_obstruction_resolutions=0
 var minimum_camera_focus_distance=1000.0
 var pilot_move := OS.get_cmdline_user_args().has("--pilot-move")
@@ -118,11 +125,81 @@ func _ready() -> void:
 		if animator.has_animation("ual1/Idle"):animator.play("ual1/Idle")
 		clip_run=_first_clip(["ual1/Jog_Fwd","ual1/Jog_Fwd_Loop","ual1/Sprint","ual1/Sprint_Loop","ual1/Run"])
 		clip_air=_first_clip(["ual1/Jump_Loop","ual1/Jump","ual1/Fall_Loop"])
+		# The mannequin embeds the weapon-action clips; copy them to the active animator.
+		for source in visual.find_children("*","AnimationPlayer",true,false):
+			if source==animator:continue
+			var combat_library := AnimationLibrary.new()
+			for name in ["Sword_Regular_A","Sword_Regular_B","Sword_Block","Idle_Rail_Call","Sword_Dash","Sword_Idle"]:
+				if source.has_animation(name):combat_library.add_animation(name,source.get_animation(name).duplicate(true))
+			animator.add_animation_library("combat",combat_library)
+			break
+	_setup_combat_equipment()
 	gathering_visual=load("res://scripts/gathering_visual.gd").new();visual.add_child(gathering_visual);gathering_visual.setup(self)
 	camera=Camera3D.new();camera.fov=68;camera.near=.12;camera.far=210;add_child(camera);camera.current=true
 	if story_cam:camera.fov=CAM_FOV;camera.near=.05
 	# Click controls (Tyler 2026-10-29, canon ch39 WoW-style): the cursor stays free.
 	if not automatic:Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+
+func _setup_combat_equipment() -> void:
+	if not rig:return
+	var sword_socket := BoneAttachment3D.new();sword_socket.name="CombatRightHand";sword_socket.bone_name="RightHand";rig.add_child(sword_socket)
+	combat_sword=load("res://assets/combat/kaykit_adventurers/sword_1handed.gltf").instantiate();combat_sword.name="STANDIN_KayKitSword";sword_socket.add_child(combat_sword)
+	var index=rig.get_bone_rest(rig.find_bone("RightIndexProximal")).origin
+	var little=rig.get_bone_rest(rig.find_bone("RightLittleProximal")).origin
+	var middle=rig.get_bone_rest(rig.find_bone("RightMiddleProximal")).origin
+	var shaft=(index-little).normalized();var forward=(middle-shaft*middle.dot(shaft)).normalized()
+	# 2026-10-30: a straight-across hilt is a "hammer grip"; sword guides teach the hilt lying diagonally across the
+	# palm ("handshake" grip; hroarr.com/how-do-you-grip-a-sword, swordfight.uk/?p=1382). Tilt the hilt 30 deg
+	# toward the fingers so the blade angles forward-down instead of lying flat across the thigh. 30 deg is
+	# provisional (no source gives a number); judged from the capture.
+	shaft=(shaft*cos(deg_to_rad(30.0))+forward*sin(deg_to_rad(30.0))).normalized();forward=(forward-shaft*forward.dot(shaft)).normalized()
+	combat_sword.basis=Basis(forward,shaft,forward.cross(shaft)).orthonormalized()
+	combat_sword.scale=Vector3.ONE*.6
+	combat_sword.position=middle.normalized()*.055 + shaft*.03
+	var shield_socket := BoneAttachment3D.new();shield_socket.name="CombatLeftHand";shield_socket.bone_name="LeftHand";rig.add_child(shield_socket)
+	combat_shield=load("res://assets/combat/kaykit_adventurers/shield_round.gltf").instantiate();combat_shield.name="STANDIN_KayKitShield";shield_socket.add_child(combat_shield)
+	combat_shield.scale=Vector3.ONE*.8
+	combat_shield.rotation.y=PI
+
+func connect_combat(melee: Node) -> void:
+	combat_melee=melee
+	if not melee.action_committed.is_connected(_combat_committed):melee.action_committed.connect(_combat_committed)
+
+func _combat_committed(ability: String) -> void:
+	if not COMBAT_CLIPS.has(ability) or not animator:return
+	var clip="combat/"+str(COMBAT_CLIPS[ability])
+	if not animator.has_animation(clip):return
+	combat_action=ability;combat_elapsed=0.0;combat_ready_until=Time.get_ticks_msec()/1000.0+COMBAT_READY_S
+	combat_duration=float(combat_melee.TIMING[ability][1])
+	if ability=="CL01_A03":
+		var target: Node3D=combat_melee.target
+		var distance=Vector2(target.global_position.x-global_position.x,target.global_position.z-global_position.z).length() if target else 0.0
+		combat_duration=maxf((distance-combat_melee.CHARGE_STOP_M)/combat_melee.CHARGE_SPEED,.05)
+	animator.get_animation(clip).loop_mode=Animation.LOOP_NONE
+	animator.speed_scale=animator.get_animation(clip).length/maxf(combat_duration,.05)
+	animator.play(clip,.08)
+
+const COMBAT_READY_S := 6.0
+var combat_ready_until := 0.0
+func weapons_drawn() -> bool:
+	if gathering_visual and gathering_visual.working:return false
+	return combat_action!="" or Time.get_ticks_msec()/1000.0<combat_ready_until
+
+func _combat_step(delta: float) -> bool:
+	if combat_action=="":return false
+	if gathering_visual.working:
+		combat_action="";return false
+	combat_elapsed+=delta
+	if combat_action=="CL01_A02" or combat_action=="CL01_A08":
+		var deadline=float(combat_melee.guard_until if combat_action=="CL01_A02" else combat_melee.parry_until)
+		if combat_melee.clock<=deadline:
+			if combat_elapsed>=combat_duration*.5:animator.pause()
+			return true
+	elif combat_action=="CL01_A03":
+		if not combat_melee.charge.is_empty():return true
+	elif combat_elapsed<combat_duration:return true
+	combat_action="";animator.speed_scale=1.0
+	return false
 
 func _first_clip(names: Array) -> String:
 	for n in names:
@@ -259,16 +336,23 @@ func _physics_process(delta: float) -> void:
 	if player_driven and not pilot_move:
 		visual.rotation.y=facing+PI   # the body turns with its heading, no lag (v4.3: the avatar is a child of the body)
 	elif moving:visual.rotation.y=lerp_angle(visual.rotation.y,atan2(direction.x,direction.z),minf(delta*12,1))
+	# 2026-10-30: weapons are drawn only while fighting (an ability running or within COMBAT_READY_S of the last one)
+	# and sheathed (hidden) otherwise, like most action RPGs. The plain unarmed Idle held the sword sideways
+	# through the thigh; while drawn, standing still plays the sword-authored Sword_Idle instead.
+	var drawn=weapons_drawn()
+	if combat_sword:combat_sword.visible=drawn
+	if combat_shield:combat_shield.visible=drawn
+	var combat_playing=_combat_step(delta) if combat_melee else false
 	if animator and gathering_visual.working:animator.speed_scale=1.0   # work clips set their own speed
-	if animator and not gathering_visual.working and player_driven and story_cam:
+	if animator and not gathering_visual.working and not combat_playing and player_driven and story_cam:
 		_animate(delta,flat_speed)
-	elif animator and not gathering_visual.working:
+	elif animator and not gathering_visual.working and not combat_playing:
 		var clip="ual1/Idle"
 		if not is_on_floor() and clip_air!="" and player_driven:clip=clip_air
 		elif moving or flat_speed>.6:clip=clip_run if (clip_run!="" and flat_speed>5.0) else clip_walk
 		if animator.has_animation(clip) and animator.current_animation!=clip:
 			animator.get_animation(clip).loop_mode=Animation.LOOP_LINEAR;animator.play(clip,.18)
-	elif rig and not gathering_visual.working:
+	elif rig and not gathering_visual.working and not combat_playing:
 		for i in rig.get_bone_count():
 			var bone=rig.get_bone_name(i).to_lower();var angle=0.0
 			var left=1.0 if "left" in bone or bone.ends_with("_l") else -1.0
@@ -335,6 +419,7 @@ func _animate(delta: float, flat_speed: float) -> void:
 		clip="ual1/Walk" if flat_speed<2.5 else ("ual1/Jog_Fwd" if flat_speed<7.6 else "ual1/Sprint")
 		rate=clampf(flat_speed/float(STRIDE.get(clip,2.0)),.55,1.6)
 	anim_state="move" if clip!="ual1/Idle" else "idle"
+	if clip=="ual1/Idle" and weapons_drawn() and animator.has_animation("combat/Sword_Idle"):clip="combat/Sword_Idle"
 	_play_loop(clip,.22,rate)
 
 func _play_loop(clip: String, blend: float, rate: float) -> void:

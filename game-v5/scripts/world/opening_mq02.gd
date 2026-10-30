@@ -103,6 +103,7 @@ func setup(pilot: Node) -> void:
 	add_child(melee)
 	add_child(graves)
 	melee.call("setup", pilot, campaign, graves)
+	pilot.player.call("connect_combat", melee)
 	graves.call("setup", pilot, op, melee)
 	op.set("graves", graves)
 	graves.connect("defeated", _on_defeated)

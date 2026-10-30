@@ -1,4 +1,4 @@
-extends Node
+﻿extends Node
 ## Isolated, catalog-backed gathering study. Not the campaign inventory/HUD.
 var host
 var catalog: Dictionary
@@ -96,7 +96,7 @@ func _tree(node) -> void:
 		node.erase("trunk");return
 	var base=node.trunk[.14];var mid=node.trunk[.6];var ring=node.trunk[.85]
 	# 2026-10-29 (research 2026-10-29-gathering-visuals section 3): the depleted stump is the tree's own trunk cut
-	# 0.30 m above the node origin (Blender bisect + filled cap), with the tree's scale, yaw and position, so it sits
+	# 0.34 m above the node origin (Blender bisect + filled cap), with the tree's scale, yaw and position, so it sits
 	# exactly where the trunk stood and shows the same bark. Missing file -> the old cylinder, with a warning.
 	var stump_path="res://assets/adapted/thaelun_young_%02d_stump.glb"%int(e.variant)
 	if ResourceLoader.exists(stump_path):
@@ -106,6 +106,7 @@ func _tree(node) -> void:
 	else:
 		push_warning("starter_resources: missing %s, using the cylinder stump"%stump_path)
 		var stump=MeshInstance3D.new();var mesh=CylinderMesh.new();mesh.top_radius=maxf(.08,base.radius*.82);mesh.bottom_radius=maxf(.1,base.radius*1.05);mesh.height=.28;stump.mesh=mesh;stump.position=Vector3(base.center.x,.14,base.center.z);stump.material_override=host.wood;node.root.add_child(stump);node.stump=stump
+	_add_stump_chips(node,base,tree)
 	var body=StaticBody3D.new();node.root.add_child(body);var col=CollisionShape3D.new();var shape=CylinderShape3D.new();shape.radius=mid.radius+.01;shape.height=2.3;col.shape=shape;col.position=Vector3(mid.center.x,1.15,mid.center.z);body.add_child(col);node.body=body;node.collision=col
 	# 2026-10-29 (Tyler: "what is the ring on the tree"; research 2026-10-29-gathering-visuals: WoW, FFXIV and New World
 	# mark nodes by hover/tracking, never a prop on the tree): the bronze band is gone; the hover ring and gather card
@@ -113,8 +114,37 @@ func _tree(node) -> void:
 	var band=Node3D.new();band.name="HarvestMarker";band.position=Vector3(ring.center.x,.85,ring.center.z);node.root.add_child(band);node.marker=band
 	if not legacy_work_face:node.point=node.root.position+Vector3(node.trunk[STRIKE_HEIGHT].center.x,1.0,node.trunk[STRIKE_HEIGHT].center.z)
 
-## Light inner-wood tone of the stump's cut face (same value as source/make_thaelun_stumps.py CAP_COLOUR).
-const STUMP_CAP_COLOUR=Color(.80,.67,.48)
+# 2026-10-30 (Tyler rejected the box chips: "look nothing like the tree and are square blocks"): the chips are real
+# slivers cut from the same trunk mesh (source/make_thaelun_chips.py), bark on the outside and cut wood inside, with
+# the tree's own materials and scale. Hidden while standing and restored with the stump.
+const CHIPS_PATH="res://assets/adapted/thaelun_chips.glb"
+func _add_stump_chips(node,base,tree) -> void:
+	if not ResourceLoader.exists(CHIPS_PATH):return
+	var source=load(CHIPS_PATH).instantiate();var meshes=source.find_children("*","MeshInstance3D",true,false)
+	var chips=Node3D.new();chips.name="StumpChips";node.root.add_child(chips);node.chips=chips
+	var rng=RandomNumberGenerator.new();rng.seed=hash(str(node.id))
+	var count=9
+	for i in count:
+		var chip=meshes[i%meshes.size()].duplicate();chip.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var angle=TAU*(float(i)+rng.randf_range(-.3,.3))/float(count)
+		var radius=base.radius+rng.randf_range(.10,.45)
+		var x=base.center.x+cos(angle)*radius;var z=base.center.z+sin(angle)*radius
+		var y=host.height_at(node.root.position.x+x,node.root.position.z+z)-node.root.position.y+.005
+		chip.transform=Transform3D(Basis(Vector3.UP,rng.randf_range(0,TAU))*Basis(Vector3.RIGHT,rng.randf_range(-.25,.25)),Vector3(x,y,z))
+		chip.scale=tree.scale*1.8;chips.add_child(chip)  # real axe chips are ~10-16 cm; the raw trunk slivers read too small
+	source.free()
+	# Each chip mesh has two surfaces: 0 = bark (same shader as the tree), 1 = cut wood (the stump cap tone).
+	var bark=ShaderMaterial.new();bark.shader=load("res://shaders/native_bark.gdshader")
+	bark.set_shader_parameter("bark_detail",load("res://assets/materials/bark_brown_02/bark_brown_02_diff_2k.jpg"))
+	bark.set_shader_parameter("bark_surface",load("res://assets/materials/bark_brown_02/bark_brown_02_arm_2k.jpg"))
+	var wood=StandardMaterial3D.new();wood.albedo_color=STUMP_CAP_COLOUR;wood.roughness=.85
+	for chip in chips.get_children():
+		chip.set_surface_override_material(0,bark)
+		if chip.mesh.get_surface_count()>1:chip.set_surface_override_material(1,wood)
+		chip.visibility_range_end=60
+
+## Warm weathered inner-wood tone of the stump's cut face (same value as source/make_thaelun_stumps.py CAP_COLOUR).
+const STUMP_CAP_COLOUR=Color(.55,.37,.22)
 ## Strike height above the node's ground point; the checkpoint-24..27 working face used the same height.
 const STRIKE_HEIGHT=1.15
 ## Run with "-- --work-face-legacy" to restore the checkpoint-27 origin-centred work face for comparison.
@@ -227,6 +257,7 @@ func _set_depleted(node,value: bool) -> void:
 	node.growth.visible=not value
 	if node.has("stump"):
 		node.stump.visible=value;node.marker.visible=not value
+		if node.has("chips"):node.chips.visible=value
 		node.collision.shape.height=.28 if value else 2.3;node.collision.position.y=.14 if value else 1.15
 		if node.has("trunk"):
 			var c=node.trunk[.14 if value else .6];node.collision.position.x=c.center.x;node.collision.position.z=c.center.z
@@ -238,7 +269,7 @@ func _tool_ui(layer: CanvasLayer) -> void:
 	tool_panel=PanelContainer.new();tool_panel.position=Vector2(22,290);tool_panel.custom_minimum_size=Vector2(440,0);tool_panel.visible=false;layer.add_child(tool_panel)
 	var style=StyleBoxFlat.new();style.bg_color=Color(.035,.07,.055,.97);style.content_margin_left=16;style.content_margin_right=16;style.content_margin_top=12;style.content_margin_bottom=12;style.corner_radius_top_left=7;style.corner_radius_top_right=7;style.corner_radius_bottom_left=7;style.corner_radius_bottom_right=7;tool_panel.add_theme_stylebox_override("panel",style)
 	var column=VBoxContainer.new();column.add_theme_constant_override("separation",9);tool_panel.add_child(column)
-	var title=Label.new();title.text="Profession tool belt · pilot loan equipment";column.add_child(title)
+	var title=Label.new();title.text="Profession tool belt Ã‚Â· pilot loan equipment";column.add_child(title)
 	for family in equipment.slots:
 		var row=HBoxContainer.new();column.add_child(row)
 		var name_label=Label.new();name_label.text=equipment.slots[family].label;name_label.custom_minimum_size.x=150;row.add_child(name_label)
@@ -427,12 +458,12 @@ func _step(node: Dictionary,held: bool,delta: float,now: float,position: Vector3
 	xp[c.gathering_skill]=int(xp.get(c.gathering_skill,0))+gain_xp
 	var item_name=str(catalog.names[node.item].name)+(" Wood" if str(node.item)=="M_WOODCUTTING_01" else "")
 	var skill_name="Woodcutting" if c.gathering_skill=="SK08" else "Mining"
-	message="+1 %s · +%d %s XP"%[item_name,gain_xp,skill_name]
+	message="+1 %s Ã‚Â· +%d %s XP"%[item_name,gain_xp,skill_name]
 	if card:card.show_gain("+1 %s   +%d %s XP"%[item_name,gain_xp,skill_name])
 	if paid>=total:
 		swings_paid.erase(node.id)
 		depleted[node.id]=now;_set_depleted(node,true);cancel_for_combat_or_ui()
-		message="Collected %d %s · +%d %s XP"%[total,item_name,int(c.xp)*total,skill_name]
+		message="Collected %d %s Ã‚Â· +%d %s XP"%[total,item_name,int(c.xp)*total,skill_name]
 	_save_state()
 	return paid>=total
 
@@ -500,18 +531,18 @@ func _process(delta: float) -> void:
 	var prompt="Approach a marked young Thaelun or exposed Veyrite seam."
 	if not selected.is_empty():
 		var c=selected.contract;prompt=catalog.names[selected.item].name
-		if depleted.has(selected.id):prompt+=" · depleted (5-minute renewal, away from site)"
+		if depleted.has(selected.id):prompt+=" Ã‚Â· depleted (5-minute renewal, away from site)"
 		else:
 			var implement=_tool_for(selected)
-			if implement.is_empty():prompt+=" · equip an owned %s in Tools"%c.tool_rule.required_family
-			elif int(levels[c.gathering_skill])<int(c.minimum_skill_level):prompt+=" · requires skill level %d (current %d)"%[c.minimum_skill_level,levels[c.gathering_skill]]
-			elif int(implement.band)<int(c.tool_rule.minimum_band):prompt+=" · requires tool band %d"%c.tool_rule.minimum_band
-			elif not _within_work_reach(_working_surface(selected,position),position):prompt+=" · step closer to the exposed surface"
-			else:prompt+=" · Auto: %s · click it, then Chop"%implement.definition.name
+			if implement.is_empty():prompt+=" Ã‚Â· equip an owned %s in Tools"%c.tool_rule.required_family
+			elif int(levels[c.gathering_skill])<int(c.minimum_skill_level):prompt+=" Ã‚Â· requires skill level %d (current %d)"%[c.minimum_skill_level,levels[c.gathering_skill]]
+			elif int(implement.band)<int(c.tool_rule.minimum_band):prompt+=" Ã‚Â· requires tool band %d"%c.tool_rule.minimum_band
+			elif not _within_work_reach(_working_surface(selected,position),position):prompt+=" Ã‚Â· step closer to the exposed surface"
+			else:prompt+=" Ã‚Â· Auto: %s Ã‚Â· click it, then Chop"%implement.definition.name
 	progress_bar.visible=not active.is_empty()
 	if not active.is_empty() and not selected.is_empty():
 		var implement=_tool_for(selected)
 		if not implement.is_empty():progress_bar.value=progress/(float(selected.contract.seconds)*(1.0-minf(.30,maxi(0,int(implement.band)-1)*.02)))
 	var axe=_resolve_slot("AXE");var pick=_resolve_slot("PICK")
-	label.text="TOOL BELT · Woodcutting: %s · Mining: %s\n%s\nThaelun: %d · Veyrite Ore: %d  |  Woodcutting XP: %d · Mining XP: %d\n%s"%[axe.definition.name if not axe.is_empty() else "[Empty]",pick.definition.name if not pick.is_empty() else "[Empty]",prompt,inventory.get("M_WOODCUTTING_01",0),inventory.get("M_MINING_01",0),xp.SK08,xp.SK03,message]
+	label.text="TOOL BELT Ã‚Â· Woodcutting: %s Ã‚Â· Mining: %s\n%s\nThaelun: %d Ã‚Â· Veyrite Ore: %d  |  Woodcutting XP: %d Ã‚Â· Mining XP: %d\n%s"%[axe.definition.name if not axe.is_empty() else "[Empty]",pick.definition.name if not pick.is_empty() else "[Empty]",prompt,inventory.get("M_WOODCUTTING_01",0),inventory.get("M_MINING_01",0),xp.SK08,xp.SK03,message]
 

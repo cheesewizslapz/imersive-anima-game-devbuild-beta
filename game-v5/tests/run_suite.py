@@ -116,6 +116,10 @@ def run_job(exe, job, run_dir):
         env[k] = str(user)
     env['ANIMA_SHARED_USERDATA'] = '1'
     env['ANIMA_TEST_USERDIR'] = str(user)   # lets a test prove its saves landed in the throwaway folder
+    tour_dir = ROOT / 'evidence' / 'tour' / run_dir.name
+    if job['name'] == 'capture_tour':
+        tour_dir.mkdir(parents=True, exist_ok=True)
+        env['ANIMA_TOUR_DIR'] = str(tour_dir)
     args = [exe, '--path', str(ROOT)] + job['args']
     log = run_dir / f"{job['name']}.log"
     t0 = time.time(); timed_out = False
@@ -131,6 +135,16 @@ def run_job(exe, job, run_dir):
     text = log.read_text(encoding='utf-8', errors='replace')
     bad, known = split_errors(text.splitlines())
     found = re.search(job['pass'], text) is not None
+    if job['name'] == 'capture_tour':
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("tour_report", ROOT / "tests" / "tour_report.py")
+            module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+            found = module.process(tour_dir, text) and found
+        except Exception as e:
+            (tour_dir / 'report.txt').write_text('Tour post-processing failed: ' + repr(e), encoding='utf-8')
+            print('TOUR post-processing failed:', repr(e), flush=True)
+            found = False
     ok = found and not bad and not timed_out
     shutil.rmtree(user, ignore_errors=True)
     lines = [l for l in text.splitlines() if job.get('prefix') and l.startswith(job['prefix'])]
@@ -150,10 +164,17 @@ def main():
     ap.add_argument('--tier', default='smoke', choices=['smoke', 'core', 'all'])
     ap.add_argument('--job', action='append', default=[])
     ap.add_argument('--list', action='store_true')
+    ap.add_argument('--approve', action='store_true', help='approve latest complete tour as golden')
     ap.add_argument('--no-import', action='store_true')
     ap.add_argument('--wait', type=int, default=3600)
     ap.add_argument('--owner', default=os.environ.get('SUITE_OWNER', 'unnamed'))
     a = ap.parse_args()
+    if a.approve:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("tour_report", ROOT / "tests" / "tour_report.py")
+        module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+        module.approve()
+        return 0
     suite = json.loads(SUITE.read_text(encoding='utf-8'))
     order = {'smoke': 0, 'core': 1, 'all': 2}
     jobs = [j for j in suite['jobs'] if j.get('status', 'active') == 'active']

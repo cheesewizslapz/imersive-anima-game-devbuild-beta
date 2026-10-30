@@ -1111,6 +1111,81 @@
       "timeout": 300,
       "status": "active",
       "note": "Real starter-tree gathering, five live phases, gameplay and side views."
+    },
+    {
+      "name": "measure_warrior_tip",
+      "prefix": "TIP",
+      "pass": "TIP RESULT PASS",
+      "args": [
+        "--headless",
+        "--script",
+        "res://tests/measure_warrior_tip.gd"
+      ],
+      "tier": "all",
+      "timeout": 120,
+      "status": "active"
+    },
+    {
+      "name": "capture_warrior_fit",
+      "prefix": "WARRIORFIT",
+      "pass": "WARRIORFIT RESULT PASS",
+      "args": [
+        "--resolution",
+        "1000x1000",
+        "--script",
+        "res://tests/capture_warrior_fit.gd"
+      ],
+      "tier": "all",
+      "timeout": 300,
+      "status": "active"
+    },
+    {
+      "name": "warrior_presenter",
+      "prefix": "WARRIOR",
+      "pass": "WARRIOR RESULT PASS",
+      "args": [
+        "--headless",
+        "--script",
+        "res://tests/test_warrior_presenter.gd",
+        "--",
+        "--opening"
+      ],
+      "tier": "all",
+      "timeout": 300,
+      "status": "active"
+    },
+    {
+      "name": "capture_warrior_l10",
+      "prefix": "WARRIORPIC",
+      "pass": "WARRIORPIC RESULT PASS",
+      "args": [
+        "--resolution",
+        "600x800",
+        "--script",
+        "res://tests/capture_warrior_l10.gd",
+        "--",
+        "--opening"
+      ],
+      "tier": "all",
+      "timeout": 300,
+      "status": "active"
+    },
+    {
+      "name": "capture_tour",
+      "prefix": "TOUR",
+      "pass": "TOUR RESULT PASS",
+      "args": [
+        "--resolution",
+        "1600x900",
+        "--script",
+        "res://tests/capture_tour.gd",
+        "--",
+        "--opening"
+      ],
+      "tier": "core",
+      "timeout": 115,
+      "status": "active",
+      "note": "Staged opening visual regression tour; explicit job."
     }
   ]
 }

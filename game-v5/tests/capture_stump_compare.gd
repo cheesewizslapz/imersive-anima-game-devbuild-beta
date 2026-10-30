@@ -45,6 +45,8 @@ func _run() -> void:
 	paused = true
 	var cap := Cap.new()
 	cap.hide_hud(self)
+	for ring: Node in root.find_children("HoverRing", "MeshInstance3D", true, false):
+		(ring as MeshInstance3D).visible = false
 	var cam := Camera3D.new()
 	cam.name = "StumpCompareCamera"
 	cam.far = 220.0
@@ -81,7 +83,7 @@ func _run() -> void:
 		L.check(same, "v%d: stump has the tree's position, scale and yaw" % variant)
 		# --- standing
 		sr.call("_set_depleted", node, false)
-		L.check(growth.visible and not stump.visible, "v%d: standing -> tree shown, stump hidden" % variant)
+		L.check(growth.visible and not stump.visible and not node.chips.visible, "v%d: standing -> tree shown, stump and chips hidden" % variant)
 		var trunk: Dictionary = node.trunk[0.14]
 		var base := root3.global_position + Vector3(trunk.center.x, 0.0, trunk.center.z)
 		var keep: Array = [stump]
@@ -131,7 +133,7 @@ func _run() -> void:
 				row["views"][view + "_" + state] = {"hidden": hid, "label": label, "cut_face_visible": vis, "whole_stump_visible": vis_all, "stump_top_m": top,
 					"camera": [cam.global_position.x, cam.global_position.y, cam.global_position.z]}
 				if state == "stump":
-					L.check(stump.visible and not growth.visible, "v%d %s: depleted -> stump shown, tree hidden" % [variant, view])
+					L.check(stump.visible and node.chips.visible and not growth.visible, "v%d %s: depleted -> stump and chips shown, tree hidden" % [variant, view])
 					var col: CollisionShape3D = node.collision
 					L.check(is_equal_approx((col.shape as CylinderShape3D).height, 0.28), "v%d: depleted collision 0.28 m (existing)" % variant)
 					if view == "close":
@@ -151,8 +153,29 @@ func _run() -> void:
 			Cap.save_png(grid, out)
 			L.check(FileAccess.file_exists(out), "%s saved" % out)
 			row["views"][view + "_picture"] = out
+		# Old vs new is the same depleted stump, with only chips toggled. Use the gameplay FOV.
+		if variant == by_variant.keys()[0]:
+			sr.call("_set_depleted", node, true)
+			cam.fov = player.camera.fov
+			for distance: float in [2.0, 12.0]:
+				var target: Vector3 = base + Vector3.UP * 0.18
+				Cap.frame(cam, target, -dir, distance, 1.4)
+				var floor_y: float = host.call("height_at", cam.global_position.x, cam.global_position.z)
+				if cam.global_position.y < floor_y + 0.5:
+					cam.global_position.y = floor_y + 0.5
+					cam.look_at(target, Vector3.UP)
+				var screen: Vector2 = cam.unproject_position(target)
+				var viewport: Vector2 = cam.get_viewport().get_visible_rect().size
+				L.check(not cam.is_position_behind(target) and screen.x > 0 and screen.x < viewport.x and screen.y > 0 and screen.y < viewport.y, "stump in %dm frame" % int(distance))
+				if distance == 12.0:
+					cap.clear_line(cam, AABB(base + Vector3(-.5, 0, -.5), Vector3(1, .5, 1)), [stump, node.chips])
+				for enabled: bool in [false, true]:
+					node.chips.visible = enabled
+					await cap.shot(self, "res://evidence/stump_chips_v%d_%dm_%s.png" % [variant, int(distance), "new" if enabled else "old"], "")
+				node.chips.visible = true
+				cap.restore()
 		sr.call("_set_depleted", node, was_depleted)
-		L.check(stump.visible == was_depleted and growth.visible != was_depleted, "v%d: saved state put back" % variant)
+		L.check(stump.visible == was_depleted and node.chips.visible == was_depleted and growth.visible != was_depleted, "v%d: saved state put back" % variant)
 		rows.append(row)
 		print("STUMPCMP v%d node=%s top=%.3f cut_face_visible=%.3f whole_stump_visible=%.3f same_xf=%s meshes=%s" % [variant, node.id, float(row.get("stump_top_m", -1.0)),
 			float(row.get("cut_face_visible_fraction", 0.0)), float(row.get("whole_stump_visible_fraction", 0.0)), str(same), str(row.meshes)])
