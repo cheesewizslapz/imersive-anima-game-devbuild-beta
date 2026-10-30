@@ -29,3 +29,6 @@ Await Tyler's S25 timing choice. Implement and verify all quests, test actual cl
 
 ## Honest rating
 1/10 against the requested build: the arithmetic and conflict review are useful, but the playable work and acceptance evidence are missing.
+
+## Claude: E for dialogue
+- interaction.gd: E (real key event) now talks to the nearest person in range (kind talk) and nothing else; clicking still works. New core test e_talk drives the real input event (PASS). Core 19/19.
