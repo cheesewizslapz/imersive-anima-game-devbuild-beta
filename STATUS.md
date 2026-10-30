@@ -96,3 +96,4 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 - Second and last try on this route; partial, not accepted. Particle fire, bark supports, dark panels and forest ring added; fire-ring/seat contact, visible horizon gaps and convincing pile remain unresolved. Final smoke/core 16/16 and staged playthrough/captures 2/2; GPU budget and continuous human play unverified. See `journal/2026-10-30-codex-camp-v4.md` and `docs/specs/rebuild/ford/camp_v4.jpg`.
 
 - 2026-10-30: Ford v3 attempt stopped at skyline visual failure; prototype rolled back, no golden approved; see journal/2026-10-30-codex-ford-v3.md.
+- 2026-10-30 (morning): inn done (OCF inn, 3 steps, inn_route PASS, bar, fireplace, natural light, glass windows); Ford NPCs = mannequin v5 with idle; world references saved (WORLD-LOOK.md). Core 18/18.
