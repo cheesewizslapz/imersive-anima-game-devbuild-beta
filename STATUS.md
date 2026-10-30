@@ -1,5 +1,8 @@
 # Status (2026-10-19)
 
+## Opening side quests (2026-10-30)
+- Built with stand-in art: S25, S26, S76 and two skill quests (firewood, ore); flow test and core 20/20 PASS (scripted, untested by a human). New pack hunter and lizard models next. See `journal/2026-10-30-codex-side-quests.md`.
+
 ## Inn v2 polish (2026-10-30)
 - Partial, live: lighting, windows, furniture and collision improved; 17/17 core and rendered route passed, golden is a regression baseline. Entry slab, sparse bar, seams and visual polish remain. See `journal/2026-10-30-codex-inn-v2.md`.
 
@@ -98,3 +101,4 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 - 2026-10-30: Ford v3 attempt stopped at skyline visual failure; prototype rolled back, no golden approved; see journal/2026-10-30-codex-ford-v3.md.
 - 2026-10-30 (morning): inn done (OCF inn, 3 steps, inn_route PASS, bar, fireplace, natural light, glass windows); Ford NPCs = mannequin v5 with idle; world references saved (WORLD-LOOK.md). Core 18/18.
 - 2026-10-30: Side-quest work incomplete: conditional XP model and S25 timing conflict recorded; E-dialogue change failed its input test and was rolled back. See journal/2026-10-30-codex-side-quests.md.
+- 2026-10-30: S25 live prototype persists and pays in scripted tests; its uphill route walks under automation but fails visual review, and the remaining four quests and requested picture are not built. See journal/2026-10-30-codex-side-quests.md.
