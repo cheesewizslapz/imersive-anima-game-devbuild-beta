@@ -1,0 +1,7 @@
+﻿# 2026-10-30 — Warrior weapons: sheathe rule, sword idle, diagonal grip (Claude)
+
+- Codex's two grip attempts left the blade sideways through the thigh at rest (2 tries used).
+- Claude (route switch, not a third blind tune): weapons are drawn only while fighting (ability running or 6 s after) and hidden otherwise, like most action RPGs (`player.gd` weapons_drawn, COMBAT_READY_S); standing still with weapons drawn plays the sword-authored `Sword_Idle` instead of the unarmed Idle. Grip changed from straight-across ("hammer") to diagonal ("handshake", 30 deg provisional) per sword-grip guides: hroarr.com/how-do-you-grip-a-sword, swordfight.uk/?p=1382 (no source gives a number).
+- Tests: warrior_presenter PASS (accepts Sword_Idle after abilities; blade clearance 0/378 sampled frames on bone proxies), capture_warrior_l10 PASS (now draws weapons as in a fight). Backups in C:\LocalStudio\Backups.
+- Review (checklist): swings, guard, shout stand-in and charge read correctly with sword + shield in hand. STILL WRONG: the first and last frame of Measured Blow and Driving Charge show the blade angled across the front of the right thigh (brief: those frames blend in/out of Sword_Idle in 0.08-0.22 s). Fingers still not closed on the handle. KayKit art is a toy-style STANDIN. Not played by Tyler.
+- Screenshot tour (Codex): 12 shots, golden set provisional. Found: camp is nearly empty, Ford/inn are plain box stand-ins, chopped-tree shot does not show the stump clearly; tour ran before the sheathe rule, so weapons show indoors there.

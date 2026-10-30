@@ -19,6 +19,7 @@ Paths are repo-relative. "Project doc" items live in the claude.ai Project (read
 | Design question, contradiction, big choice | canon `docs/review/full-game-design/00-START-HERE.md`; `OPEN-QUESTIONS.md` | skill `decision-memo`; add to OPEN-QUESTIONS, never resolve silently |
 | New feature | skill order in AGENTS.md (feature-spec first) | research rows for the topic |
 | Living World sim | parked: only if Tyler asks; `sim/MAIN-GOAL.md` | Project docs listed in the index |
+| Opening screenshot tour | In the v5 game workspace: `python -I tests/run_suite.py --job capture_tour` (or `--tier core`); review the report and contact sheet, then `python -I tests/run_suite.py --approve` to copy the latest complete run to golden. | `tests/capture_lib.gd`; `evidence/tour/` |
 | Anything with a research gap | skill `research`, save in `docs/research/`, add an index row | ask Tyler before adopting what you find |
 
 ## Ending every job
