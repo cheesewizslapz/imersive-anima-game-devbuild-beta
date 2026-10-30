@@ -12,6 +12,7 @@
 Pilot .blend source files, pilot screenshot evidence and pilot audio (licence check pending). Game assets, world data and pilot models are now included.
 
 ## Log
+- 2026-10-29: Two-handed chop step 2 research completed; CMU 79-1 motion and actual-body choice remain unverified; no download, build or visual test. See `docs/research/2026-10-29-two-handed-chop-step2.md` and `journal/2026-10-29-codex-two-handed-chop-research.md`.
 - 2026-10-19: repo created; Phase 1 upload (code, data, design docs, sim).
 - 2026-10-19: Phase 2 upload (game assets, world data, pilot models).
 - 2026-10-19: studio setup on branch studio/agent-v1 (AGENTS.md, game-designer agent, playbook, lessons, shared journal).
@@ -60,3 +61,16 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 - 2026-10-29 (afternoon): early-version camera rebuilt (over the right shoulder, 2.8 m, FOV 75, no look-at) and foot sliding fixed: clips measured on the mannequin (walk 1.04, jog 5.49, sprint 8.04 m/s) and played at speed/stride; W 4.2 runs (WoW-style), Shift 6.8, sprint 9.0, walk toggle. diag_play PASS (slide 1.00x), core 12/12 with one flaky re-run (mq02_flow timing). Tyler to feel it. Next: fighting animation feel.
 - 2026-10-29 (evening): Codex review #36 acted on. PR #35 had merged with only its first commit; the 10 later commits go up in PR #37. Correction: the afternoon line's "slide 1.00x / feet never slide" was a circular check; a world-space measurement shows the planted foot still slides about 33-48 % while running (noisy, report-only). E no longer uses world things (clicks only; gathering still hold-E). Two unclaimed rewards now chain (new test). Playthrough reports PARTIAL (30/42 cases not run). Core 13/13. Movement is the 1 PM version Tyler kept.
 - 2026-10-29 (night): gathering visuals: trunk band removed, stump cut from the real tree (pass), unblockable capture helper, chop arm measured (cause: our code pose), pose v2 candidate default but reviewers failed it (stiff torso, one-handed, deltoid lump). Handoff: docs/specs/rebuild/START-HERE-NEXT-SESSION.md. Branch claude/gather-card, PR open.
+- 2026-10-29 (late): step 1 done. Tyler saw the chop side-by-side and stumps: likes the stump, wants it darker and easier to spot; chop = just make it look good like survival games (step 2). Wants Codex working alongside. Records only, no build.
+- 2026-10-29: CMU 79-1 two-file download and numerical check: two overhead-oriented strokes; 60 fps listing conflicts with 120 fps BVH header; timing reference only pending visual and rate verification. See `docs/research/2026-10-29-cmu-79-1-check.md`.
+
+- 2026-10-29: PC master player body changed to approved mannequin v5; body compatibility, smoke and gather card pass; static capture made, continuous motion review pending (journal/2026-10-29-codex-body-swap.md).
+- 2026-10-29: Codex two-hand chop blocking failed contact after one reach correction; no clip exported. Wrist markers meet, but edge is 5.31 cm from cylinder and 24.91 cm above target height. See journal/2026-10-29-codex-chop-clip-v1.md.
+
+- 2026-10-29: Codex CMU 79-1 60 fps conversion and intermediate GLB made; converter checks pass. Retarget, axe hold, measurements and review sheets remain incomplete; no Godot run or live integration. Journal: journal/2026-10-29-codex-chop-mocap-v1.md.
+
+- 2026-10-29: CMU 79-1 chop candidate retargeted and sampled; corrected 1.10 m axe model offset, but crossed legs and distant captures fail visual review. Contact and collision remain unverified; no live integration. See journal/2026-10-29-codex-chop-mocap-v1.md.
+
+- 2026-10-29: CMU chop close review sheets and conservative body-overlap screening added; nearly horizontal shaft, crossed legs and grip remain unapproved. See `journal/2026-10-29-codex-chop-mocap-v1.md`.
+- 2026-10-29: Plain versus legacy real-gather capture: both suite jobs pass; review image saved, but phase labels are samples and impact distance, continuous body clipping, and human-play timing remain unverified. See journal/2026-10-29-codex-plain-chop-review.md.
+- 2026-10-29 (late): player body = mannequin v5 (tests PASS). Chop = plain UAL TreeChopping clip, code arcs off; smoke + gather_card PASS; picture docs/specs/rebuild/gathering-visuals/chop_plain_vs_legacy.jpg. Not yet played by Tyler; blade-to-bark distance at impact not measured.

@@ -34,8 +34,11 @@ Look references for every asset type, one style (manly heroic, `docs/specs/rebui
 ## Animation, combat and weapons
 | Topic | Where | Date | Status |
 |---|---|---|---|
+| CMU 79-1 chopping: source rate, terms, motion and loop measurements | `docs/research/2026-10-29-cmu-79-1-check.md` | 2026-10-29 | Measured numerically; rate and Godot use unverified |
+| Two-handed standing-tree chop: technique, animation, Godot 4.7 grip/contact, CMU vs keying and review gates | `docs/research/2026-10-29-two-handed-chop-step2.md` | 2026-10-29 | Researched; estimates and implementation untested |
 | **Base body / grey mannequin sources (MOST IMPORTANT for any character):** how others do it (base meshes, one skeleton), heroic proportions, what we own: Quaternius Superhero_Male (CC0, rigged, Tyler's warrior uses it) + Universal Animation Library 1-2 (86 clips incl. TreeChopping_Loop) | `docs/research/2026-10-28-base-body-mannequin-sources.md` | 2026-10-28 | Researched, untested in our engine |
 | Two-handed axe chop routes for the mannequin: no owned clip is two-handed (scan of 86 clips), CMU 79-1 "chopping wood" (60 fps, ASF/AMC/C3D/video, free terms), retarget + hand-keyed key poses recommended; Godot BoneMap and loop-name facts | `docs/research/2026-10-28-two-handed-chop-routes.md` | 2026-10-28 | Researched, untested in our engine |
+| **Two-handed chop step 2 (Codex research, spot-checked by Claude):** real axe technique (upper hand slides down, descending diagonal on a standing trunk, hips/shoulders turn), survival-game loop shape, Godot 4.7 TwoBoneIK3D / SkeletonModifier3D / BoneAttachment3D, CMU-plus-keys route, 0.65-0.75 m axe, pose table, converter 120 fps hazard | `docs/research/2026-10-29-two-handed-chop-step2.md` | 2026-10-29 | Researched, untested in our engine |
 | **Mannequin weights, reshape to 8 heads, helper bones, heroic anatomy:** ROM test and weight-fix procedure, Blender pose-bake reshape that keeps weights, Godot 4.7 bone modifiers vs corrective shapes, 8-head landmark targets | `docs/research/2026-10-29-mannequin-weights-reshape-anatomy.md` | 2026-10-29 | Researched, untested in our engine |
 | **Mannequin bends, limb mass, style (round 2):** per-joint fixes (knee/glute helpers, neck weights + clip spread, shoulder corrective shape keys baked in Blender clips), glTF shape-key export and Godot blend shapes, heroic limb ranges (INFERRED), style for our look | `docs/research/2026-10-28-mannequin-bends-mass-style.md` | 2026-10-28 | Researched, untested in our engine |
 | **How to build this game solo with AI agents (build order, feel, world layout, consistency, engagement, AI workflow, scope) + 8-step plan** | `docs/research/2026-10-27-solo-mmorpg-build-method.md` (notes in `docs/research/2026-10-27-solo-mmorpg-notes/`) | 2026-10-27 | Researched, sourced, untested; plan steps need Tyler sign-off |
@@ -95,3 +98,6 @@ The Living World sim has its own research under `sim/` (see `sim/MAIN-GOAL.md`) 
 
 ## Adding a row
 `| Topic | file path | date | Researched / untested / measured / built | |` in the right table, newest first within a table. Keep one line per file. Do not paste research into this index.
+
+| Chop IK reach check: Blender chain tip, pole, and failed measured reach correction | `docs/research/2026-10-29-chop-ik-reach-check.md` | 2026-10-29 | Measured blocking only; failed contact, untested in engine |
+| Two-handed prop on mocap: dominant-hand grip, off-hand IK, CMU hand limits, stance follow-up | `docs/research/2026-10-29-two-hand-prop-on-mocap.md` | 2026-10-29 | Researched; engine result pending |
