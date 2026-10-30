@@ -65,3 +65,4 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 - 2026-10-29: CMU 79-1 two-file download and numerical check: two overhead-oriented strokes; 60 fps listing conflicts with 120 fps BVH header; timing reference only pending visual and rate verification. See `docs/research/2026-10-29-cmu-79-1-check.md`.
 
 - 2026-10-29: PC master player body changed to approved mannequin v5; body compatibility, smoke and gather card pass; static capture made, continuous motion review pending (journal/2026-10-29-codex-body-swap.md).
+- 2026-10-29: Codex two-hand chop blocking failed contact after one reach correction; no clip exported. Wrist markers meet, but edge is 5.31 cm from cylinder and 24.91 cm above target height. See journal/2026-10-29-codex-chop-clip-v1.md.

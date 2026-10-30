@@ -98,3 +98,5 @@ The Living World sim has its own research under `sim/` (see `sim/MAIN-GOAL.md`) 
 
 ## Adding a row
 `| Topic | file path | date | Researched / untested / measured / built | |` in the right table, newest first within a table. Keep one line per file. Do not paste research into this index.
+
+| Chop IK reach check: Blender chain tip, pole, and failed measured reach correction | `docs/research/2026-10-29-chop-ik-reach-check.md` | 2026-10-29 | Measured blocking only; failed contact, untested in engine |

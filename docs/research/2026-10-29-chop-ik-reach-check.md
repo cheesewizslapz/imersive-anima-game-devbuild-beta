@@ -1,0 +1,5 @@
+﻿# Chop IK reach check — 2026-10-29
+
+The [Blender IK constraint manual](https://docs.blender.org/manual/en/latest/animation/constraints/tracking/ik_solver.html) states that chain length counts the owner and its ancestors, Use Tail makes the bone tail the chain tip, and the pole target determines the elbow plane. It also explains that IK runs after other constraints on the affected bones. These are Blender mechanics, not a guarantee of a good pose or an engine result.
+
+The first blocking pass put wrist targets outside the measured two-bone reach. One corrective pass projected the axe's key positions inside both arm-reach spheres, leaving a 15 mm margin. That eliminated measured wrist-to-marker error but moved the frame-25 edge away from the specified contact: surface error 0.0531 m and edge height 1.2491 m. The cylinder center was (0, 0.95), radius 0.2 m; the nominal surface point is (0, 0.75, 1.0). The result fails and is not a validated clip. A future attempt must solve grip, blade orientation, contact point and natural body pose together and review the silhouette; it cannot infer success from wrist distances alone.
