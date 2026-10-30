@@ -1,4 +1,4 @@
-# Progress board Ã¢â‚¬â€ one page (update after EVERY task)
+# Progress board ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â one page (update after EVERY task)
 Last update: 2026-10-30. Game: v5 (`C:\LocalStudio\GameEngine\immersive-anima-v5`, desktop icon).
 
 ## Target: "Fun first" (Tyler, 2026-10-30)
@@ -12,12 +12,12 @@ About **20 minutes of fun Warrior play from the homestead to level 10**: wake at
 
 ## Next 3
 1. Warrior grip fix + Tyler plays the 6 abilities (Rallying Call clip is a stand-in).
-2. Camp (trunk logs + homestead-wood lean-to, in progress), Ford "good start" (Tyler) but needs: worn street path, skyline gaps closed, street life (people, carts, goods, lanterns lit), toy-looking signpost/stall caps restyled, the inn (door + stairs + interior).
+2. Camp DONE (2026-10-30; log-end rings not visible, named). Ford "good start" (Tyler) but needs: worn street path, skyline gaps closed, street life (people, carts, goods, lanterns lit), toy-looking signpost/stall caps restyled, the inn (door + stairs + interior).
 3. Close the level 8 -> 10 gap so the target run reaches level 10 (provisional kill XP + side quests, Tyler confirms).
 
 ## Parked (not now)
 - Two-handed chop (keyed and mocap attempts failed; evidence in journals 2026-10-29).
-- Real Warrior sword + shield art (Blender, woodland style) Ã¢â‚¬â€ after combat feel is right.
+- Real Warrior sword + shield art (Blender, woodland style) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â after combat feel is right.
 - Other 6 classes, levels 11-40, style frame, face test, first effect, Teral snap kit.
 
 ## Open for Tyler

@@ -6,3 +6,5 @@
 - Fix: opening_mq01.gd hides the objective edge arrow while the gather card is open or a gather runs.
 - smoke, gather_card, mq01_flow PASS. Not yet played by Tyler.
 - Test windows: Tyler saw Godot capture windows popping up over his screen. run_suite.py now opens every windowed (non-headless) job at --position -6000,-6000; capture_warrior_l10 still renders (PASS, 392 KB frame). ANIMA_SHOW_WINDOWS=1 shows them.
+- Tyler kept seeing the same chop over and over: those were test windows (chop/gather/tour tests run the chop every time any change is tested), still visible because Windows clamps --position to the screen. tests/opening_test_lib.gd now moves the window to -30000,-30000 after it opens when run_suite sets ANIMA_OFFSCREEN (log confirms the move; capture still renders, PASS). Older perf/diag scripts without the lib are tier 'all' only.
+- His screenshot also showed the yellow '18 m / 15 m' objective markers drawn over the gather card: opening_mq01.gd hides the world markers while the card is open or a gather runs. smoke, mq01_flow, gather_card PASS.

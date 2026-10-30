@@ -1,4 +1,4 @@
-# Decisions digest â€” read before EVERY step (Tyler, 2026-10-29)
+# Decisions digest Ã¢â‚¬â€ read before EVERY step (Tyler, 2026-10-29)
 One page of what Tyler has decided, current as of 2026-10-29 evening. Source of truth is `studio/DECISION-LOG.md` (line numbers in brackets); canon is `docs/review/full-game-design/`. Update this page whenever a decision lands. If something here is unclear for the step you are on, **ask Tyler** (tap questions); never guess.
 
 ## How we work (rules Tyler set)
@@ -12,6 +12,7 @@ One page of what Tyler has decided, current as of 2026-10-29 evening. Source of 
 - Ask before GPU-heavy runs when Tyler may be training. Godot only through `python -I tests/run_suite.py`.
 
 ## Look references (Tyler)
+- **World target (2026-10-30):** docs/specs/rebuild/world-references/ (15 images + WORLD-LOOK.md): giant trees with timber homes, waterfalls, rivers, bridges, floating islands, warm-lit windows, banners, lanterns, lush glowing flora. Use for every world build.
 - **Manly, heroic only:** Dragon Ball Z, Solo Leveling, Naruto/Boruto (adults), Jujutsu Kaisen, Reincarnated as a Slime, World of Warcraft, Diablo, Avatar (Pandora + Last Airbender), LOTR/Hobbit. **Never cute/feminine anime. Star Resonance is dropped; never open its folder.** [78]
 - Target: 75% bold shapes + real light, 25% heroic anime appeal, alien ancient woodland; forest v02 is the detail bar; readable play wins. [TARGET.md, 43]
 - House style "Heartwood Heroic" is a proposal until one in-engine style frame is approved. Solo Leveling leads hero faces. [79, 84]
@@ -19,7 +20,7 @@ One page of what Tyler has decided, current as of 2026-10-29 evening. Source of 
 
 ## Controls and feel (current)
 - **Click to use things. E is ONLY for dialogue.** No E for gathering or world use. Hover ring + name; right-drag never clicks. [94, 98]
-- Movement: the "1 PM" controller Tyler called "a lot better" (over-the-shoulder camera, W runs 4.2, Shift 6.8, sprint 9.0, speed-matched clips). The P0 switch [97] was rolled back (journal part 8). Double jump is in this version against canon ch13:19 â€” Tyler to decide (OPEN-QUESTIONS 71). Feet still slide ~1/3 (measured).
+- Movement: the "1 PM" controller Tyler called "a lot better" (over-the-shoulder camera, W runs 4.2, Shift 6.8, sprint 9.0, speed-matched clips). The P0 switch [97] was rolled back (journal part 8). Double jump is in this version against canon ch13:19 Ã¢â‚¬â€ Tyler to decide (OPEN-QUESTIONS 71). Feet still slide ~1/3 (measured).
 - Next priority after gathering: fast, clean fighting animations. [96]
 - Combat timing: 1.5 s offensive GCD; heavy weapons slower and harder. [83]
 
