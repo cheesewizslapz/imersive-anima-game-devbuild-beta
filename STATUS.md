@@ -72,3 +72,5 @@ Pilot .blend source files, pilot screenshot evidence and pilot audio (licence ch
 - 2026-10-29: CMU 79-1 chop candidate retargeted and sampled; corrected 1.10 m axe model offset, but crossed legs and distant captures fail visual review. Contact and collision remain unverified; no live integration. See journal/2026-10-29-codex-chop-mocap-v1.md.
 
 - 2026-10-29: CMU chop close review sheets and conservative body-overlap screening added; nearly horizontal shaft, crossed legs and grip remain unapproved. See `journal/2026-10-29-codex-chop-mocap-v1.md`.
+- 2026-10-29: Plain versus legacy real-gather capture: both suite jobs pass; review image saved, but phase labels are samples and impact distance, continuous body clipping, and human-play timing remain unverified. See journal/2026-10-29-codex-plain-chop-review.md.
+- 2026-10-29 (late): player body = mannequin v5 (tests PASS). Chop = plain UAL TreeChopping clip, code arcs off; smoke + gather_card PASS; picture docs/specs/rebuild/gathering-visuals/chop_plain_vs_legacy.jpg. Not yet played by Tyler; blade-to-bark distance at impact not measured.
