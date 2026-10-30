@@ -12,6 +12,7 @@
 Pilot .blend source files, pilot screenshot evidence and pilot audio (licence check pending). Game assets, world data and pilot models are now included.
 
 ## Log
+- 2026-10-30: Camp/Ford second visual try failed; v2 remains live and unaccepted. Staged playthrough and final core passed, but camp shelter, seats, flame, rock contact and Ford horizon fail review; see `journal/2026-10-30-codex-camp-ford-inn-part3.md`.
 - 2026-10-30: Codex Step A camp/Ford art is placed but not accepted; visual failures remain and no golden was approved. The inn remains for Step B. See `journal/2026-10-30-codex-camp-ford-inn-part2.md`.
 - 2026-10-30: Codex camp/Ford/inn: visual-only assets exported; live opening unchanged, inn doorway and stairwell need adaptation and validation; see journal/2026-10-30-codex-camp-ford-inn.md.
 - 2026-10-29: Two-handed chop step 2 research completed; CMU 79-1 motion and actual-body choice remain unverified; no download, build or visual test. See `docs/research/2026-10-29-two-handed-chop-step2.md` and `journal/2026-10-29-codex-two-handed-chop-research.md`.
