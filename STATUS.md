@@ -1,5 +1,8 @@
 # Status (2026-10-19)
 
+## Varesh review (2026-10-31)
+- Facial surface recovery produced an unapproved intermediate; two plate/cage assemblies failed and Tyler rejected the result. Route stopped. No model imported, no rig or animation built, no game tests run. Task-owned Blender processes exited; originals and game unchanged. See `journal/2026-10-31-codex-varesh.md`.
+
 ## Studio audit and voice handoff (2026-10-30)
 - Build-continuation proposal prepared for Tyler's discussion, including an asset-quality workflow, first playable milestone and measured scaling approach: `docs/plans/2026-10-30-build-continuation-proposal.md`. No new playtest or game change.
 - Varesh: two head-fit previews failed; a disposable background sculpt probe crashed Blender. Original source and game unchanged; alternate method unproven. See `journal/2026-10-30-codex-varesh-continuation.md`.

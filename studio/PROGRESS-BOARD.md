@@ -1,4 +1,6 @@
 # Progress board - one page (update after EVERY task)
+
+2026-10-31 Varesh: **rejected, not game-ready**. Surface projection recovered limited facial detail, but both plate/cage assemblies failed visual review and Tyler rejected the result. Stop this method; no third attempt or game import. Saved checkpoint is unapproved technical evidence only. See `journal/2026-10-31-codex-varesh.md`.
 Last update: 2026-10-30. Game: v5 (`C:\LocalStudio\GameEngine\immersive-anima-v5`, desktop icon).
 
 2026-10-30 studio audit: Tyler locked the existing map, World Tree, islands and game layout. See `docs/plans/2026-10-30-whole-game-studio-audit.md` for evidence, unresolved checks and the proposed voice agenda. Audit did not run the game.

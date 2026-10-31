@@ -127,3 +127,5 @@ One line per decision: date, decision, who decided, why, where it is recorded. N
 - The hyena base stays as the skeleton and proportions only. The surface becomes a hairless, plated, forest-integrated hide.
 
 - 2026-10-30 — Preserve the existing map, World Tree, floating islands and how the game is laid out across the map 100%; Tyler loves them and wants them to stay. This is the boundary for the whole-game audit and future build planning. — Tyler.
+
+- 2026-10-31 — Tyler rejects the Varesh plate/cage result as nowhere near finished. Treat it as failed evidence, not an approved baseline; stop this approach. No change to the settled forest-predator direction or locked world layout. — Tyler.

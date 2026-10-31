@@ -60,6 +60,7 @@ Look references for every asset type, one style (manly heroic, `docs/specs/rebui
 | Footage to animation | `docs/anima-hub/research/2026-10-11-game-design-4-footage-to-animation.md` | 2026-10-11 | History |
 
 ## Assets, Blender and Godot pipeline
+| Varesh facial surface restoration and rejected plate/cage assembly | `docs/research/2026-10-31-varesh-surface-restoration.md` | 2026-10-31 | Limited face recovery; whole assembly rejected by Tyler; no game import |
 | Varesh head isolation: two failed plane-cut previews, source attribution and route switch | `docs/research/2026-10-30-varesh-head-isolation.md` | 2026-10-30 | Source and Blender manual checked; previews failed, alternate method untested |
 | Varesh guided sculpt: cheek-bulge and blank-head failures, projected Grab and source-face isolation | `docs/research/2026-10-30-varesh-guided-sculpt.md` | 2026-10-30 | Hidden-window brush probe passed; both sculpt and source-face routes failed review |
 | Topic | Where | Date | Status |
