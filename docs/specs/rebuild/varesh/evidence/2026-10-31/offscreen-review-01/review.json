@@ -1,0 +1,54 @@
+{
+  "source_filename": "head-01-eye-checkpoint.blend",
+  "object": "STANDIN_Roussel_Head_Study",
+  "source_sha256_before": "8a1e9edc870844380dd9e17b9a6971e022eaaa0143f826a05ba1234edffebfb9",
+  "source_sha256_after": "8a1e9edc870844380dd9e17b9a6971e022eaaa0143f826a05ba1234edffebfb9",
+  "source_unchanged": true,
+  "blender": "5.2.2 LTS",
+  "vertices": 78,
+  "faces": 72,
+  "saved_file_only": true,
+  "views": [
+    {
+      "file": "along_minus_y.png",
+      "seconds": 2.079,
+      "camera": [
+        0.0,
+        -7.124608993530273,
+        0.0
+      ],
+      "ortho_scale": 3.75
+    },
+    {
+      "file": "along_minus_x.png",
+      "seconds": 0.07,
+      "camera": [
+        -7.124608993530273,
+        0.0,
+        0.0
+      ],
+      "ortho_scale": 1.8750001192092896
+    },
+    {
+      "file": "along_plus_z.png",
+      "seconds": 0.064,
+      "camera": [
+        0.0,
+        0.0,
+        7.124608993530273
+      ],
+      "ortho_scale": 3.75
+    },
+    {
+      "file": "oblique.png",
+      "seconds": 0.058,
+      "camera": [
+        -4.123928546905518,
+        -5.007627487182617,
+        2.9456632137298584
+      ],
+      "ortho_scale": 3.8483035564422607
+    }
+  ],
+  "elapsed_seconds": 2.282
+}

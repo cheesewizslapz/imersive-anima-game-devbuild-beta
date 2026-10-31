@@ -64,6 +64,7 @@ Look references for every asset type, one style (manly heroic, `docs/specs/rebui
 | Topic | Where | Date | Status |
 |---|---|---|---|
 | Free Varesh production workflow: route comparison, current proof and next gates | `docs/research/reports/Free Varesh production workflow.md` | 2026-10-31 | Research synthesis; no accepted creature or proven complete production route |
+| Offscreen Blender observation: direct data operations, rendering, context limitations and current failure | `docs/research/2026-10-31-offscreen-blender-review.md` | 2026-10-31 | Four-view saved-mesh review passed locally; anatomy and game asset remain failed/unproven |
 | Manual creature construction: inspected references, failed form study, illustrated mouth sequence and Blender operation mapping | `docs/research/research_notes/Free Varesh production workflow/manual_sculpt.md` | 2026-10-31 | Control and isolated topology operation passed; anatomical study failed; full lesson reproduction untested |
 | Local 3D generation: hardware, quality, licenses and pinned geometry-only preparation manifest | `docs/research/research_notes/Free Varesh production workflow/free_generation_tools.md` | 2026-10-31 | Source inspected; no download, installation or inference |
 | New free authored bases and independent generated-head review | `docs/research/research_notes/Free Varesh production workflow/free_authored_sources.md` | 2026-10-31 | No verified adoption candidate; old library excluded; second concept not a blueprint |

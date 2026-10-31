@@ -2,6 +2,7 @@
 One page of what Tyler has decided, current as of 2026-10-29 evening. Source of truth is `studio/DECISION-LOG.md` (line numbers in brackets); canon is `docs/review/full-game-design/`. Update this page whenever a decision lands. If something here is unclear for the step you are on, **ask Tyler** (tap questions); never guess.
 
 ## How we work (rules Tyler set)
+- **Offscreen Blender work (2026-10-31):** Tyler rejected the slow click-by-click head exercise. Use direct operations and rendered image review where supported; the desktop exercise does not resume by default. The saved study still fails anatomy, and faster observation is not creature acceptance. See `journal/2026-10-31-codex-offscreen-review.md`.
 - **Fun first:** ~20 min of fun Warrior play, homestead to level 10, is the target; Tyler plays each chunk and gives 3 notes, fixed first. Board: studio/PROGRESS-BOARD.md. **Two tries, then switch route.** Review every build with studio/REVIEW-CHECKLIST.md. [2026-10-30]
 - **Research broadly before every step** (how studios/games do it, real pages quoted, our RESEARCH-INDEX rows first). No trial and error; a failed attempt = stop, research, ask. [65, AGENTS rule 9, 2026-10-29 "research every step"]
 - **Reflect and ask when unsure.** One small step, show Tyler (pictures where the subject is clearly visible), he approves. Keep his side to quick taps; don't re-ask settled things.

@@ -2,6 +2,7 @@
 Curated from `game/journal/` (Oct 15–18) and the shared project journal. One line each, general wording. Add new ones at the bottom of the right section with the date and source.
 
 ## Proof and honesty
+- 2026-10-31: Fast background rendering was already available; slow desktop clicking did not fix anatomical construction. Use images returned by background Blender for observation, and require actual shape improvement before calling workflow work asset progress. See `journal/2026-10-31-codex-offscreen-review.md`.
 - 2026-10-28: never guess at what you do not know. The grey mannequin was improvised with the Skin modifier and went blobby three times; Tyler: "stop guessing ... research stuff and get references, see what other people do". Research and references come before any build, and a failed attempt means stop and research, not tune blind.
 - A failed close-up or failed contact test outranks an optimistic status message.
 - Shape keys, clips and successful imports are parts of the work, not proof of finished quality.

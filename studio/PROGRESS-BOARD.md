@@ -1,5 +1,7 @@
 # Progress board - one page (update after EVERY task)
 
+2026-10-31 latest: Tyler rejected the slow desktop exercise. Stop that workflow. Saved head study fails anatomy; no accepted Varesh. Background review produced four inspected views in about 5.2 seconds without changing source or controlling the desktop. This resolves observation overhead only, not modeling competence. See `journal/2026-10-31-codex-offscreen-review.md`; the earlier lesson sequence below is uncompleted and not a mandate to resume screen clicking.
+
 2026-10-31 free-route investigation: three research tracks, native control pass, anatomical study fail, two unsuitable generated concepts. Follow-up inspected illustrated animal-head construction; a mouth-seam operation passed on an isolated patch. Next is reproducing the illustrated head/mouth stages, then a reviewed Brand-Jaw head. No full-head pass, accepted Varesh or game asset. See `journal/2026-10-31-codex-varesh-free-workflow.md`.
 
 2026-10-31 Varesh: **rejected, not game-ready**. Surface projection recovered limited facial detail, but both plate/cage assemblies failed visual review and Tyler rejected the result. Stop this method; no third attempt or game import. Saved checkpoint is unapproved technical evidence only. See `journal/2026-10-31-codex-varesh.md`.
