@@ -129,3 +129,4 @@ One line per decision: date, decision, who decided, why, where it is recorded. N
 - 2026-10-30 — Preserve the existing map, World Tree, floating islands and how the game is laid out across the map 100%; Tyler loves them and wants them to stay. This is the boundary for the whole-game audit and future build planning. — Tyler.
 
 - 2026-10-31 — Tyler rejects the Varesh plate/cage result as nowhere near finished. Treat it as failed evidence, not an approved baseline; stop this approach. No change to the settled forest-predator direction or locked world layout. — Tyler.
+- 2026-10-31 — Varesh recovery must use a zero-purchase route. Tyler explicitly requests sustained research and permits multiple research agents; a plausible first answer is not enough. This does not approve a new model, add-on, account, download or installation. The forest-predator design and excluded old asset library remain unchanged. — Tyler, voice instructions.

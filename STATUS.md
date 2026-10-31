@@ -1,6 +1,7 @@
 # Status (2026-10-19)
 
 ## Varesh review (2026-10-31)
+- Zero-purchase workflow investigation: three research tracks; native Draw/view/undo/mask controls passed, two generated head studies failed as construction references, and a native skull study failed anatomical review. Illustrated instruction was then inspected and a mouth-seam topology operation passed on a disposable patch. Full head construction remains untested; no accepted creature, installation, game integration or animation proof. Evidence: `journal/2026-10-31-codex-varesh-free-workflow.md`.
 - Facial surface recovery produced an unapproved intermediate; two plate/cage assemblies failed and Tyler rejected the result. Route stopped. No model imported, no rig or animation built, no game tests run. Task-owned Blender processes exited; originals and game unchanged. See `journal/2026-10-31-codex-varesh.md`.
 
 ## Studio audit and voice handoff (2026-10-30)

@@ -8,6 +8,8 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - Keep design requirements separate from implementation claims.
 - Representative samples are not full coverage; say which one you have.
 - Treat researched guides as procedures awaiting proof in our own engine.
+- 2026-10-31: a successful brush/mask control test proves input capability only; neither it nor a polished generated concept proves anatomical judgment, a consistent 3D construction reference or a usable creature. See `journal/2026-10-31-codex-varesh-free-workflow.md`.
+- 2026-10-31: tutorial titles and descriptions are not instruction learned. The native skull study used working tools but placed an oversized socket in the cranial block and never established the cheek arch or jaw. Require inspected construction stages and reference correspondence before a further attempt; subdivision cannot repair missing anatomical structure. Same journal.
 
 ## Testing
 - Test the player's complete route, not only isolated ground hits.

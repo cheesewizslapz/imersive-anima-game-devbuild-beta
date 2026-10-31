@@ -95,6 +95,7 @@ What went right, what went wrong, what to keep doing, what to stop, what to try.
 ## 15. Tools and tricks (add to this)
 - Godot: MultiMesh with spatial chunks for foliage; visibility ranges for LOD; isolated save paths and disabled autosave in tests; time tests by simulation ticks, not wall-clock time.
 - Blender: run generators headless and require a final `DONE` marker; inspect stderr because Blender can exit with success after a Python error; keep separate random streams so changing one look does not move unrelated geometry.
+- Blender mouth-seam technique (2026-10-31): Offset Edge Slide can surround a selected seam with support edges. Explicitly reselect the original seam before recessing and beveling it. Tested only on the disposable patch in `docs/specs/rebuild/varesh/mouth_topology_proof.py`; the same-camera renders and boundary checks prove connectivity, not head anatomy or a complete mouth. The guarded script refuses existing evidence and loaded source files.
 - Reviews: same camera before and after a repair; keep a close-up of each problem and re-check it in the live engine.
 
 ## 16. Asset and animation pipeline rules (from the MMORPG Asset & Animation Playbook, 2026-10-19)

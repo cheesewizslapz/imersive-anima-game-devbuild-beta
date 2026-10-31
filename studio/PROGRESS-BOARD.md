@@ -1,7 +1,9 @@
 # Progress board - one page (update after EVERY task)
 
+2026-10-31 free-route investigation: three research tracks, native control pass, anatomical study fail, two unsuitable generated concepts. Follow-up inspected illustrated animal-head construction; a mouth-seam operation passed on an isolated patch. Next is reproducing the illustrated head/mouth stages, then a reviewed Brand-Jaw head. No full-head pass, accepted Varesh or game asset. See `journal/2026-10-31-codex-varesh-free-workflow.md`.
+
 2026-10-31 Varesh: **rejected, not game-ready**. Surface projection recovered limited facial detail, but both plate/cage assemblies failed visual review and Tyler rejected the result. Stop this method; no third attempt or game import. Saved checkpoint is unapproved technical evidence only. See `journal/2026-10-31-codex-varesh.md`.
-Last update: 2026-10-30. Game: v5 (`C:\LocalStudio\GameEngine\immersive-anima-v5`, desktop icon).
+Last update: 2026-10-31. Game: v5 (PC master, mirrored in `game-v5/`).
 
 2026-10-30 studio audit: Tyler locked the existing map, World Tree, islands and game layout. See `docs/plans/2026-10-30-whole-game-studio-audit.md` for evidence, unresolved checks and the proposed voice agenda. Audit did not run the game.
 
@@ -23,7 +25,7 @@ About **20 minutes of fun Warrior play from the homestead to level 10**: wake at
 ## Next 3
 1. Warrior grip fix + Tyler plays the 6 abilities (Rallying Call clip is a stand-in).
 2. Camp, Ford and inn are present in stages; completion labels differ between logs. Ford was a "good start" (Tyler); the latest cited Codex camp and inn reviews list unresolved visual issues, human play and GPU checks. Reconcile against the live PC build and Tyler's actual acceptance before calling any of them fully accepted. See STATUS.md and the camp/inn journals.
-3. Opening side quests BUILT (2026-10-30, stand-in art): S25, S26, S76, firewood (Dena), ore (Ketta). Next: NEW detailed Blender models for the S76 pack hunter and the S26 tree lizard (no old assets), then Tyler plays them. Varesh (pack hunter): base cleaned in the live sculpt (2026-10-30); next is the Brand-Jaw head (brow plate, lens, jaw, eyes, blade ears), then the grey baseline goes to Tyler.
+3. Opening side quests BUILT (2026-10-30, stand-in art): S25, S26, S76, firewood (Dena), ore (Ketta). Next: NEW detailed models for the S76 pack hunter and then S26 tree lizard (no old assets), followed by Tyler's playtest. Varesh is the selected active asset, but its assembled model is rejected. Prove a researched zero-purchase construction method and a coherent grey form before adding parts or presenting a baseline; see the 2026-10-31 research. No accepted creature yet.
 
 ## Parked (not now)
 - Two-handed chop (keyed and mocap attempts failed; evidence in journals 2026-10-29).
