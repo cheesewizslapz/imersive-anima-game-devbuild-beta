@@ -1,0 +1,74 @@
+{
+  "source_filename": "face-restored-unapproved.blend",
+  "object": "SK_Varesh_ClosedBody",
+  "source_sha256_before": "165aa2ecd7299cd2540745f6f2f468387f3e83a0fb52278ee8da170bf223c2dc",
+  "source_sha256_after": "165aa2ecd7299cd2540745f6f2f468387f3e83a0fb52278ee8da170bf223c2dc",
+  "source_unchanged": true,
+  "blender": "5.2.2 LTS",
+  "vertices": 205912,
+  "faces": 205910,
+  "saved_file_only": true,
+  "views": [
+    {
+      "file": "along_minus_y.png",
+      "seconds": 3.373,
+      "camera": [
+        0.0,
+        -4.870933532714844,
+        0.46000000834465027
+      ],
+      "ortho_scale": 0.6200000047683716
+    },
+    {
+      "file": "along_minus_x.png",
+      "seconds": 0.067,
+      "camera": [
+        -5.400933742523193,
+        0.5299999713897705,
+        0.46000000834465027
+      ],
+      "ortho_scale": 0.6200000047683716
+    },
+    {
+      "file": "along_plus_z.png",
+      "seconds": 0.073,
+      "camera": [
+        0.0,
+        0.5299999713897705,
+        5.860933780670166
+      ],
+      "ortho_scale": 0.6200000047683716
+    },
+    {
+      "file": "oblique.png",
+      "seconds": 0.07,
+      "camera": [
+        -3.126215696334839,
+        4.326119422912598,
+        2.6930112838745117
+      ],
+      "ortho_scale": 0.6200000047683716
+    },
+    {
+      "file": "along_plus_y.png",
+      "seconds": 0.063,
+      "camera": [
+        0.0,
+        5.930933952331543,
+        0.46000000834465027
+      ],
+      "ortho_scale": 0.6200000047683716
+    },
+    {
+      "file": "along_minus_z.png",
+      "seconds": 0.062,
+      "camera": [
+        0.0,
+        0.5299999713897705,
+        -4.940933704376221
+      ],
+      "ortho_scale": 0.6200000047683716
+    }
+  ],
+  "elapsed_seconds": 3.852
+}

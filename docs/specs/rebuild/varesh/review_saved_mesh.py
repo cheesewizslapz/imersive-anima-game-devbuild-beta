@@ -26,6 +26,8 @@ def main():
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--object", required=True)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--center", nargs=3, type=float)
+    parser.add_argument("--ortho-scale", type=float)
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     if not bpy.app.background:
         raise RuntimeError("Only run in a separate background Blender process")
@@ -49,9 +51,13 @@ def main():
     scene.collection.objects.link(obj)
     corners = [obj.matrix_world @ Vector(corner) for corner in evaluated.bound_box]
     center = sum(corners, Vector()) / 8
+    if args.center is not None:
+        center = Vector(args.center)
     radius = max((point - center).length for point in corners)
     if radius <= 0 or not mesh.vertices:
         raise ValueError("Empty or degenerate mesh bounds")
+    if args.ortho_scale is not None and args.ortho_scale <= 0:
+        raise ValueError("Scale must be positive")
     scene.render.engine = "BLENDER_WORKBENCH"
     scene.render.resolution_x = scene.render.resolution_y = 900
     scene.render.resolution_percentage = 100
@@ -74,14 +80,16 @@ def main():
     for name, direction in [("along_minus_y", (0, -1, 0)),
                             ("along_minus_x", (-1, 0, 0)),
                             ("along_plus_z", (0, 0, 1)),
-                            ("oblique", (-1.4, -1.7, 1.0))]:
+                            ("oblique", (-1.4, 1.7, 1.0)),
+                            ("along_plus_y", (0, 1, 0)),
+                            ("along_minus_z", (0, 0, -1))]:
         tick = time.perf_counter()
         camera.location = center + Vector(direction).normalized() * radius * 4
         camera.rotation_euler = (center - camera.location).to_track_quat("-Z", "Y").to_euler()
         rotation = camera.rotation_euler.to_quaternion().inverted()
         projected = [rotation @ (point - center) for point in corners]
         spans = [max(p[i] for p in projected) - min(p[i] for p in projected) for i in (0, 1)]
-        cam_data.ortho_scale = max(spans) * 1.25
+        cam_data.ortho_scale = args.ortho_scale or max(spans) * 1.25
         scene.render.filepath = str(output / (name + ".png"))
         bpy.ops.render.render(write_still=True, scene=scene.name)
         views.append({"file": name + ".png", "seconds": round(time.perf_counter() - tick, 3),

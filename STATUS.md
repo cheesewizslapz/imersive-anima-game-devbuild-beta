@@ -1,6 +1,7 @@
 # Status (2026-10-19)
 
 ## Varesh review (2026-10-31)
+- Latest: Tyler released local work again. Matching views of the actual pre-assembly creature completed in one ~6.45 s Blender run; source unchanged and process exited. Structural head/neck defects rule out a mouth-only patch. Construction plan in `docs/specs/rebuild/varesh/BUILD-PLAN.md`; no new geometry or art improvement this batch.
 - Later instruction: continue actual Varesh offscreen, no more practice blocks; show pictures after real improvement. Tyler needs PC resources for Minecraft, so no heavy Blender runs while he plays. Two helpers assigned to art-direction diagnosis and technique research/review; results pending, no new model improvement claimed.
 - Tyler stopped the slow desktop head exercise; saved study remains a failed block-like head. A background-only review utility produced four inspected views in about 5.2 s with unchanged source hashes; no desktop input, no better model or game change. The open desktop session was left untouched. See `journal/2026-10-31-codex-offscreen-review.md`.
 - Zero-purchase workflow investigation: three research tracks; native Draw/view/undo/mask controls passed, two generated head studies failed as construction references, and a native skull study failed anatomical review. Illustrated instruction was then inspected and a mouth-seam topology operation passed on a disposable patch. Full head construction remains untested; no accepted creature, installation, game integration or animation proof. Evidence: `journal/2026-10-31-codex-varesh-free-workflow.md`.

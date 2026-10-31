@@ -1,5 +1,7 @@
 # Progress board - one page (update after EVERY task)
 
+2026-10-31 newest: local work released again by Tyler. Actual Varesh checkpoint inspected from matching views; head/neck reconstruction plan replaces mouth-only repair. Source unchanged, Blender exited; no new geometry improvement. See `docs/specs/rebuild/varesh/BUILD-PLAN.md` and `journal/2026-10-31-codex-varesh-actual-head-review.md`.
+
 2026-10-31 resource priority: actual Varesh offscreen work authorized; practice blocks rejected. Tyler is playing Minecraft and needs the machine free. Two helpers are reviewing existing creature evidence and applicable techniques without launching local art tools. Heavy model/render execution waits; no new creature improvement yet.
 
 2026-10-31 latest: Tyler rejected the slow desktop exercise. Stop that workflow. Saved head study fails anatomy; no accepted Varesh. Background review produced four inspected views in about 5.2 seconds without changing source or controlling the desktop. This resolves observation overhead only, not modeling competence. See `journal/2026-10-31-codex-offscreen-review.md`; the earlier lesson sequence below is uncompleted and not a mandate to resume screen clicking.

@@ -1,0 +1,24 @@
+# Varesh build plan — 2026-10-31
+
+## Current finding
+The retained actual-creature checkpoint fails before armor or textures: tall vertical facial mass, rounded crown, unclear lower-jaw silhouette, and poor head/neck continuity. Matching side/front/oblique/underside renders establish this on one saved geometry state. A chin/throat surface and lip-like border exist; neither jaw absence nor cavity absence is established. No model improvement is claimed by these inspection renders.
+
+The researcher recommends broader head/neck reconstruction. The coach initially favored inspecting for a local connectivity repair; its final note also treats broader reconstruction as conditional on target geometry and source inspection. Parent recommendation is to plan coherent head/neck shape while performing that inspection first. A mouth-only repair cannot be advertised as resolving the observed whole-head form problems. Neither reviewer has validated replacement geometry.
+
+## Working source and constraints
+Use a versioned copy of `evidence/2026-10-31/face-restored-unapproved.blend`, object `SK_Varesh_ClosedBody`, 205,912 vertices / 205,910 faces. Source hash and camera data are in `evidence/2026-10-31/actual-head-review-01/review.json`. Preserve the source, body, four limbs, scale and retained facial-detail reference. Neither the body nor the facial checkpoint is approved art.
+
+Tyler authorizes offscreen work on actual Varesh, no more practice blocks, free only, pictures after meaningful improvement. His latest instruction releases local work again. One Blender process at a time, exit after each batch; no installs, downloads or background process left running. Next Minecraft handoff takes priority when he asks.
+
+## Build sequence
+1. **Define the actual head target in body context.** Use the locked forest brief: low carriage, squared skull and forward muzzle, readable cheek bridge, substantial lower jaw, short swept ears, rooted shovel brow and shuttered lens. Prepare mutually consistent side/front/oblique construction landmarks. These are an artist interpretation to be reviewed, not new canon. Do not recycle coordinates from the rejected blockout as a blueprint. The source images currently establish failure, not the desired replacement contours.
+2. **Inspect and choose the neck attachment boundary.** Compare source topology and cross-section against the target. Keep original geometry recoverable. A visible surface seam is not automatically a valid boundary. This inspection is still outstanding.
+3. **Author a connected sparse head and adjoining neck surface on the actual creature.** Use deliberately placed edge loops and symmetry, retaining body context. Establish skull/muzzle/cheek/jaw volumes together. Avoid global Shrinkwrap onto the rejected head: projection may be used only for explicitly retained attachment surfaces. The technique is supported by the researcher’s inspected artist diagrams; its application here remains untested.
+4. **First meaningful image checkpoint:** matched grey side/front/oblique views with body context and a wireframe close-up. The coach checks volumes and the researcher checks construction and reference fidelity. Reject vertical slab face, domed crown, thin jaw, cheek pads, collapsed muzzle or a seam at the neck. Detail cannot hide failure. After one failure diagnose before correction; after a second switch method.
+5. **Functional mouth and brow:** after the primary forms pass, construct separate lip rims, continuous corner, internal lining and substantial jaw attachment. Check a modest opening for intersections. Grow the brow from the skull and establish shutter clearance. Teeth, eyes, ears and hide follow coherent structure.
+6. **Production:** body silhouette and joints, deformation topology, UVs/baked materials, rig/weights, walk/run/attack/hit/death, then real Godot gameplay-camera review and performance. Test the attack-only tell and existing behavior before replacing the live stand-in. No import or static render counts as this full acceptance.
+
+## What is ready and what remains unresolved
+Ready: source identity, repeatable fixed-scale observation, observed failure regions, literature-backed topology method and rejection criteria. Outstanding: consistent replacement contours, inspected attachment boundary and demonstrated construction. These are substantial artistic work, not routine settings. No credible delivery estimate or professional-quality guarantee follows from the successful renderer.
+
+Read [research findings](RESEARCH-PLAN.md) and [coach plan](COACH-PLAN.md) alongside this plan. The original lesson exercise is not the next asset. The immediate next deliverable is the actual-head construction target and topology map, followed by one integrated geometry candidate; no new tool survey is needed.
