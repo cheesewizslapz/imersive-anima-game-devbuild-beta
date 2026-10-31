@@ -61,6 +61,7 @@ Look references for every asset type, one style (manly heroic, `docs/specs/rebui
 
 ## Assets, Blender and Godot pipeline
 | Varesh head isolation: two failed plane-cut previews, source attribution and route switch | `docs/research/2026-10-30-varesh-head-isolation.md` | 2026-10-30 | Source and Blender manual checked; previews failed, alternate method untested |
+| Varesh guided sculpt: cheek-bulge and blank-head failures, projected Grab and source-face isolation | `docs/research/2026-10-30-varesh-guided-sculpt.md` | 2026-10-30 | Hidden-window brush probe passed; both sculpt and source-face routes failed review |
 | Topic | Where | Date | Status |
 |---|---|---|---|
 | **World depth: real terrain and paths, how games add depth, alien ecology and farms, Terrain3D technique (20-rule checklist)** | `docs/research/2026-10-27-world-depth-terrain-alien-ecology.md` | 2026-10-27 | Researched (45 opened sources), untested; alien "world facts" need Tyler |

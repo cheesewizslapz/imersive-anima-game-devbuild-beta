@@ -7,6 +7,8 @@ Last update: 2026-10-30. Game: v5 (`C:\LocalStudio\GameEngine\immersive-anima-v5
 
 2026-10-30 Varesh continuation: two isolated head-fit previews failed review; no game model changed. A separate disposable headless sculpt probe crashed Blender. Switch method before more work; details and evidence in `journal/2026-10-30-codex-varesh-continuation.md`.
 
+2026-10-30 guided Varesh sculpt: hidden-window brush test worked, but two blank-head sculpt candidates and two original-face isolation candidates failed visual review. Original source and game unchanged; switch route again. See `journal/2026-10-30-codex-varesh-sculpt-part2.md`.
+
 ## Target: "Fun first" (Tyler, 2026-10-30)
 About **20 minutes of fun Warrior play from the homestead to level 10**: wake at home, gather wood, fight with real Warrior abilities, MQ01-MQ02, reach the inn. Everything we build serves this until Tyler says it is fun. After each chunk Tyler plays ~10 minutes and gives 3 notes; we fix those notes before adding anything new.
 
