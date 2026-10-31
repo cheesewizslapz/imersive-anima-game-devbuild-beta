@@ -27,3 +27,8 @@ Coherent Varesh anatomy, rig, animation, materials and Godot acceptance remain u
 
 ## Honest rating
 8/10 for this small saved-mesh observation utility, 1/10 for the broader creature outcome (subjective self-review). Faster observation is demonstrated; better modeling is not.
+
+## Continuation: actual creature only, Minecraft resource priority
+Tyler approved continued offscreen Varesh work, explicitly rejected more practice blocks, and wants pictures only after real improvement. He then asked to close Blender and keep computer resources available for Minecraft, and requested two helpers. Parent confirmed only the desktop study Blender process was present (about 235 MB working set at that instant); no new Blender worker was launched. The original Varesh saved files remain on disk. The desktop title indicates unsaved changes, so Tyler was advised to save the study if he wants those edits before closing it.
+
+Resumed two existing helpers with distinct bounded assignments: the manual researcher as modeling coach/art director to inspect existing creature evidence and identify a justified intervention, and the authored-source researcher as independent technique researcher/reviewer. Neither may launch Blender, Godot, renderers, inference or desktop control; no downloads or installs. The coach must challenge weak decisions rather than provide empty praise. Their assignments are pending; no new art improvement is claimed. Heavy modeling/render execution waits while Tyler needs the machine for play. The active asset remains Varesh, not the lesson block.
