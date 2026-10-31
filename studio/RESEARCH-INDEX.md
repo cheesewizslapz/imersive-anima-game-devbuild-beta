@@ -60,6 +60,7 @@ Look references for every asset type, one style (manly heroic, `docs/specs/rebui
 | Footage to animation | `docs/anima-hub/research/2026-10-11-game-design-4-footage-to-animation.md` | 2026-10-11 | History |
 
 ## Assets, Blender and Godot pipeline
+| Varesh head isolation: two failed plane-cut previews, source attribution and route switch | `docs/research/2026-10-30-varesh-head-isolation.md` | 2026-10-30 | Source and Blender manual checked; previews failed, alternate method untested |
 | Topic | Where | Date | Status |
 |---|---|---|---|
 | **World depth: real terrain and paths, how games add depth, alien ecology and farms, Terrain3D technique (20-rule checklist)** | `docs/research/2026-10-27-world-depth-terrain-alien-ecology.md` | 2026-10-27 | Researched (45 opened sources), untested; alien "world facts" need Tyler |

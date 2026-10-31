@@ -35,3 +35,6 @@ Current game runtime, PC-to-repo parity, all content inventories, live tool inte
 
 ## Honest rating
 6/10 against a complete whole-game audit: an evidence-based studio overview and cleaned entry points, but the full game has not been individually audited or played. Progress toward the voice discussion.
+
+## Voice follow-up: continuation proposal
+Tyler requested a practical proposal while he relaxes and may play later. Prepared `docs/plans/2026-10-30-build-continuation-proposal.md` from the studio audit, progress board and Varesh handoff. It preserves the world, outlines a single-asset baseline and Blender-to-Godot proof, and proposes measuring actual effort before estimating throughput. No game, playtest, install or new design decision. Remaining limitation: the first asset and exact blockers depend on Tyler's experience and review; this is a proposal, not a validated production pipeline.

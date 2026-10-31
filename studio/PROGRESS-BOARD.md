@@ -3,6 +3,10 @@ Last update: 2026-10-30. Game: v5 (`C:\LocalStudio\GameEngine\immersive-anima-v5
 
 2026-10-30 studio audit: Tyler locked the existing map, World Tree, islands and game layout. See `docs/plans/2026-10-30-whole-game-studio-audit.md` for evidence, unresolved checks and the proposed voice agenda. Audit did not run the game.
 
+2026-10-30: continuation and asset-workflow proposal prepared for discussion in `docs/plans/2026-10-30-build-continuation-proposal.md`. Tyler subsequently requested Varesh; see the continuation status below.
+
+2026-10-30 Varesh continuation: two isolated head-fit previews failed review; no game model changed. A separate disposable headless sculpt probe crashed Blender. Switch method before more work; details and evidence in `journal/2026-10-30-codex-varesh-continuation.md`.
+
 ## Target: "Fun first" (Tyler, 2026-10-30)
 About **20 minutes of fun Warrior play from the homestead to level 10**: wake at home, gather wood, fight with real Warrior abilities, MQ01-MQ02, reach the inn. Everything we build serves this until Tyler says it is fun. After each chunk Tyler plays ~10 minutes and gives 3 notes; we fix those notes before adding anything new.
 

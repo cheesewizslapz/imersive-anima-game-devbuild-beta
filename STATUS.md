@@ -1,6 +1,8 @@
 # Status (2026-10-19)
 
 ## Studio audit and voice handoff (2026-10-30)
+- Build-continuation proposal prepared for Tyler's discussion, including an asset-quality workflow, first playable milestone and measured scaling approach: `docs/plans/2026-10-30-build-continuation-proposal.md`. No new playtest or game change.
+- Varesh: two head-fit previews failed; a disposable background sculpt probe crashed Blender. Original source and game unchanged; alternate method unproven. See `journal/2026-10-30-codex-varesh-continuation.md`.
 - Current recorded PC rebuild is v5; v4.3 and the percentages below are historical. Preserved world/map instruction and an evidence-graded build plan are in `docs/plans/2026-10-30-whole-game-studio-audit.md`. Council review was read-only; the current game was not run in this audit. See `journal/2026-10-30-codex-studio-audit.md`.
 
 ## Varesh model (2026-10-30)
