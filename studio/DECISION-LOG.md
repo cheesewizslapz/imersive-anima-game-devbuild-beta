@@ -125,3 +125,5 @@ One line per decision: date, decision, who decided, why, where it is recorded. N
 - Glow (tap answer, "Glow on attack"): a dark bark-and-moss hide that hides it in the trees. Its glowing markings and brow lens light up only on the leader's pounce tell. This keeps HOUSE-STYLE's "one tell, no glow at rest".
 - This overrides HOUSE-STYLE.md's "avoid any Pandora creature" for this creature, as Pandora's design ideas (looks grown from the forest, alien but believable anatomy, bioluminescence). Never copy a specific Pandora animal: no viperwolf split jaw, no six legs, no breathing slits on the neck. Four legs, the Brand-Jaw brow lens and the two-part jaw stay.
 - The hyena base stays as the skeleton and proportions only. The surface becomes a hairless, plated, forest-integrated hide.
+
+- 2026-10-30 — Preserve the existing map, World Tree, floating islands and how the game is laid out across the map 100%; Tyler loves them and wants them to stay. This is the boundary for the whole-game audit and future build planning. — Tyler.

@@ -1,18 +1,20 @@
 # Progress board - one page (update after EVERY task)
 Last update: 2026-10-30. Game: v5 (`C:\LocalStudio\GameEngine\immersive-anima-v5`, desktop icon).
 
+2026-10-30 studio audit: Tyler locked the existing map, World Tree, islands and game layout. See `docs/plans/2026-10-30-whole-game-studio-audit.md` for evidence, unresolved checks and the proposed voice agenda. Audit did not run the game.
+
 ## Target: "Fun first" (Tyler, 2026-10-30)
 About **20 minutes of fun Warrior play from the homestead to level 10**: wake at home, gather wood, fight with real Warrior abilities, MQ01-MQ02, reach the inn. Everything we build serves this until Tyler says it is fun. After each chunk Tyler plays ~10 minutes and gives 3 notes; we fix those notes before adding anything new.
 
-## Playable now
-- Opening MQ01-MQ02, home to the inn, levels 1-8, all by mouse click (E only for dialogue).
+## Opening implemented; human play still to verify
+- Opening MQ01-MQ02, home to the inn, levels 1-8, with click interactions (E only for dialogue). Scripted tests cover portions; a continuous fresh-save human route is not yet verified.
 - Movement ("1 PM" controller), gather card (click tree -> Chop), chop = ready-made TreeChopping clip (approved).
 - Player body = mannequin v5. Stumps from the real trunk, darker cut face, wood flakes from the real trunk.
 - Warrior abilities 1-10 play ready-made clips with a STANDIN sword + shield, drawn only in fights (sword idle); start/end frames still cross the thigh, fingers open.
 
 ## Next 3
 1. Warrior grip fix + Tyler plays the 6 abilities (Rallying Call clip is a stand-in).
-2. Camp DONE (2026-10-30; log-end rings not visible, named). Ford "good start" (Tyler) but needs: worn street path, skyline gaps closed, street life (people, carts, goods, lanterns lit), toy-looking signpost/stall caps restyled, the inn (DONE 2026-10-30: OCF inn on stone footing, steps, walkable to the bed, bar, fireplace).
+2. Camp, Ford and inn are present in stages; completion labels differ between logs. Ford was a "good start" (Tyler); the latest cited Codex camp and inn reviews list unresolved visual issues, human play and GPU checks. Reconcile against the live PC build and Tyler's actual acceptance before calling any of them fully accepted. See STATUS.md and the camp/inn journals.
 3. Opening side quests BUILT (2026-10-30, stand-in art): S25, S26, S76, firewood (Dena), ore (Ketta). Next: NEW detailed Blender models for the S76 pack hunter and the S26 tree lizard (no old assets), then Tyler plays them. Varesh (pack hunter): base cleaned in the live sculpt (2026-10-30); next is the Brand-Jaw head (brow plate, lens, jaw, eyes, blade ears), then the grey baseline goes to Tyler.
 
 ## Parked (not now)

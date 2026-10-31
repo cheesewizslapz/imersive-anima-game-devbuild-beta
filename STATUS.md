@@ -1,5 +1,8 @@
 # Status (2026-10-19)
 
+## Studio audit and voice handoff (2026-10-30)
+- Current recorded PC rebuild is v5; v4.3 and the percentages below are historical. Preserved world/map instruction and an evidence-graded build plan are in `docs/plans/2026-10-30-whole-game-studio-audit.md`. Council review was read-only; the current game was not run in this audit. See `journal/2026-10-30-codex-studio-audit.md`.
+
 ## Varesh model (2026-10-30)
 - Designed and researched with Tyler. Two scripted block-outs failed review; route switched to Pigcraft's CC-BY hyena base. Scripted reshaping failed four passes. The live-sculpt pass (mask slice + masked smoothing) removed the ears, mane and old tail and added a stiff tail; the mesh is clean and closed. The head is still blank (Brand-Jaw parts next). Grey only, nothing in the game yet. See `journal/2026-10-30-claude-varesh-model.md`.
 
