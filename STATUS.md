@@ -1,6 +1,7 @@
 # Status (2026-10-19)
 
 ## Varesh review (2026-10-31)
+- Overnight authorized: actual source cutaway/connectivity inspection completed; one closed component, usable midline oral cavity not demonstrated. Fixed relative render-path bug and verified rerun (~8.25 s, ~709 MiB peak Blender process RAM). Shared Bench cards and signed Codex journal updated. Hourly continuation through Nov 1, 07:00 Regina; no new art improvement yet. See `journal/2026-10-31-codex-varesh-overnight.md`.
 - Latest: Tyler released local work again. Matching views of the actual pre-assembly creature completed in one ~6.45 s Blender run; source unchanged and process exited. Structural head/neck defects rule out a mouth-only patch. Construction plan in `docs/specs/rebuild/varesh/BUILD-PLAN.md`; no new geometry or art improvement this batch.
 - Later instruction: continue actual Varesh offscreen, no more practice blocks; show pictures after real improvement. Tyler needs PC resources for Minecraft, so no heavy Blender runs while he plays. Two helpers assigned to art-direction diagnosis and technique research/review; results pending, no new model improvement claimed.
 - Tyler stopped the slow desktop head exercise; saved study remains a failed block-like head. A background-only review utility produced four inspected views in about 5.2 s with unchanged source hashes; no desktop input, no better model or game change. The open desktop session was left untouched. See `journal/2026-10-31-codex-offscreen-review.md`.

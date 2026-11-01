@@ -1,0 +1,29 @@
+{
+  "source": "face-restored-unapproved.blend",
+  "object": "SK_Varesh_ClosedBody",
+  "base_vertices": 205912,
+  "evaluated_vertices": 205912,
+  "faces": 205910,
+  "edges": 411820,
+  "connected_component_vertices": [
+    205912
+  ],
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "modifiers": [
+    {
+      "name": "Restore_licensed_facial_anatomy",
+      "type": "SHRINKWRAP",
+      "viewport": true,
+      "render": true
+    }
+  ],
+  "source_sha256_before": "165aa2ecd7299cd2540745f6f2f468387f3e83a0fb52278ee8da170bf223c2dc",
+  "warning": "Manifoldness and connectivity do not establish mouth cavity, self-intersection freedom or art quality.",
+  "diagnostic_midline_boundary_edges": 1298,
+  "source_sha256_after": "165aa2ecd7299cd2540745f6f2f468387f3e83a0fb52278ee8da170bf223c2dc",
+  "elapsed_seconds": 4.343,
+  "peak_working_set_bytes": 732696576,
+  "working_set_bytes": 692695040,
+  "resource_scope": "This Blender process only; not whole PC RAM or GPU VRAM."
+}
