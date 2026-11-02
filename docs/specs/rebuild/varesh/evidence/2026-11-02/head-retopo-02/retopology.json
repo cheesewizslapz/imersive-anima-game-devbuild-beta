@@ -1,0 +1,33 @@
+{
+  "source_filename": "face-restored-unapproved.blend",
+  "source_hash_before": "165aa2ecd7299cd2540745f6f2f468387f3e83a0fb52278ee8da170bf223c2dc",
+  "source_hash_after": "165aa2ecd7299cd2540745f6f2f468387f3e83a0fb52278ee8da170bf223c2dc",
+  "working_filename": "varesh_head_rebuild_working.blend",
+  "working_hash_before": "f2539446e5aed631dbbdb47bbd46a15a9492f571a13bb0a0c39fd85bfd5d2b03",
+  "working_hash_after": "f2539446e5aed631dbbdb47bbd46a15a9492f571a13bb0a0c39fd85bfd5d2b03",
+  "output_filename": "varesh_retopo_head_working.blend",
+  "target_faces_default_fixture": 4000,
+  "temporary_solver_scale": 20.0,
+  "scaled_edges_below_absolute_threshold": 0,
+  "original_head": {
+    "vertices": 22629,
+    "faces": 22471,
+    "seam_vertices": 311
+  },
+  "retopologized_head": {
+    "vertices": 3753,
+    "faces": 3705,
+    "boundary_vertices": 94,
+    "boundary_edges": 94,
+    "boundary_components": 1,
+    "nonmanifold_edges_including_boundary": 94,
+    "boundary_reference_to_retopo_max_m": 0.003504188498482108,
+    "boundary_retopo_to_reference_max_m": 0.0016483640065416694,
+    "boundary_reference_to_retopo_mean_m": 0.0015463416964445304,
+    "boundary_retopo_to_reference_mean_m": 0.0005767300216904643
+  },
+  "protected_body_vertex_hash_unchanged": true,
+  "elapsed_seconds": 4.77,
+  "status": "UNAPPROVED OLD HEAD SHAPE; SEAM IS NOT WELDED; NO ART IMPROVEMENT CLAIMED",
+  "peak_process_working_set_bytes": 879894528
+}

@@ -1,5 +1,15 @@
 # Progress board - one page (update after EVERY task)
 
+2026-11-02 latest: first anchored Laplacian actual-face trial solved but failed its strict seam gate and visual review: a new muzzle-bridge kink and static lower lip remain. Original source/body unchanged; failed copy retained, not imported. Independent art review pending; no approved improvement. See `journal/2026-11-02-codex-varesh-overnight.md`.
+
+2026-11-02 latest: native Elastic Grab route stopped after two attempts. The first moved nothing; the second failed its checked starting ray before any stroke. No new candidate or art improvement. Source and shared recovery unchanged during these runs. See `journal/2026-11-02-codex-varesh-overnight.md`.
+
+2026-11-02 latest: the corrected hidden-window Pose attempt produced no measurable face movement, so there is no candidate; two setup/operation attempts spent and script disabled. The actual head candidate and QuadriFlow route also failed. Original source retained; the first Pose run wrote shared temp `quit.blend` with unknown prior contents. Research the next genuinely different method; no new approved art or game import. See `journal/2026-11-02-codex-varesh-overnight.md`.
+
+2026-11-02 latest: actual-head candidate 01 failed: generic blank wedge, indistinct jaw, pinched neck fan. Preserve evidence and source; no game import or claimed art progress. Diagnose with inspected references before any second try. `journal/2026-11-02-codex-varesh-overnight.md`.
+
+2026-11-02 newest: Tyler resumed the overnight Varesh work. Protected body/neck boundary and correct restored-face source baseline prepared; rejected QuadriFlow results used the wrong scene. The correctly evaluated head/body seams coincide but are not welded. A worker is attempting one real head candidate, subject to visual review; no new approved art. See `journal/2026-11-02-codex-varesh-overnight.md`.
+
 2026-10-31 overnight: Tyler authorizes autonomous actual-Varesh work and shared Bench reflections. Cutaway/connectivity diagnostic complete, source unchanged; oral cavity still unproven. See active journal `journal/2026-10-31-codex-varesh-overnight.md`; next actual geometry target/attachment mapping, not another practice asset. Hourly continuation expires Nov 1 at 07:00 Regina.
 
 2026-10-31 newest: local work released again by Tyler. Actual Varesh checkpoint inspected from matching views; head/neck reconstruction plan replaces mouth-only repair. Source unchanged, Blender exited; no new geometry improvement. See `docs/specs/rebuild/varesh/BUILD-PLAN.md` and `journal/2026-10-31-codex-varesh-actual-head-review.md`.

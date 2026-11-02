@@ -1,0 +1,191 @@
+{
+  "before_sha256": {
+    "baseline": "b40e2a434ab4d0cd93099b785fff7fdb5641fd79ea762b72d12a860b84f7b7df",
+    "candidate": "bf5ef9f8cfc883c22bedbe80be531e983db05572b78b5b4dcdcf0950ed18f999"
+  },
+  "after_sha256": {
+    "baseline": "b40e2a434ab4d0cd93099b785fff7fdb5641fd79ea762b72d12a860b84f7b7df",
+    "candidate": "bf5ef9f8cfc883c22bedbe80be531e983db05572b78b5b4dcdcf0950ed18f999"
+  },
+  "files_unchanged": true,
+  "original_object_comparisons": {
+    "SK_Varesh_ClosedBody": true,
+    "REF_FacialSurface": true,
+    "WORKING_VARESH_BODY_OPEN_NECK": true,
+    "HEAD_CORRECT_EVALUATED_UNWELDED": true
+  },
+  "baseline_snapshots": {
+    "SK_Varesh_ClosedBody": {
+      "type": "MESH",
+      "mesh_name": "varesh_sculpt5",
+      "mesh_vertices": 205912,
+      "mesh_edges": 411820,
+      "mesh_faces": 205910,
+      "coordinate_and_face_hash": "b6e48e54b04b00de7e20b7054955a0703439b2a7e2e0396794036ec4cda34830",
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "modifiers": [
+        {
+          "name": "Restore_licensed_facial_anatomy",
+          "type": "SHRINKWRAP",
+          "viewport": true,
+          "render": true,
+          "target": "REF_FacialSurface"
+        }
+      ],
+      "vertex_groups": [
+        "Face_only_protect_neck_ears"
+      ],
+      "material_slots": [],
+      "scenes": [
+        "Scene"
+      ]
+    },
+    "REF_FacialSurface": {
+      "type": "MESH",
+      "mesh_name": "varesh_clean",
+      "mesh_vertices": 13226,
+      "mesh_edges": 26181,
+      "mesh_faces": 12956,
+      "coordinate_and_face_hash": "fa29b8d0d330a306e976117659b12c2a25849c5421262f4dbce063e0bcb5a146",
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "modifiers": [],
+      "vertex_groups": [],
+      "material_slots": [],
+      "scenes": [
+        "Scene"
+      ]
+    },
+    "WORKING_VARESH_BODY_OPEN_NECK": {
+      "type": "MESH",
+      "mesh_name": "WORKING_BODY_OPEN_NECK_MESH",
+      "mesh_vertices": 183905,
+      "mesh_edges": 367654,
+      "mesh_faces": 183750,
+      "coordinate_and_face_hash": "183fe4f9c93600f9865cb8c8bd27cfc32f40a9e44bd7f3e2bff68c4f3c8b4c69",
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "modifiers": [],
+      "vertex_groups": [],
+      "material_slots": [],
+      "scenes": [
+        "WORKING_VARESH_HEAD_REBUILD"
+      ]
+    },
+    "HEAD_CORRECT_EVALUATED_UNWELDED": {
+      "type": "MESH",
+      "mesh_name": "HEAD_CORRECT_EVALUATED_MESH",
+      "mesh_vertices": 22629,
+      "mesh_edges": 45099,
+      "mesh_faces": 22471,
+      "coordinate_and_face_hash": "e8544fe355a09ee53ff20a50f9eef9f1bfa9bd17c51641717d8d0d613a88b07b",
+      "matrix_world": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "modifiers": [],
+      "vertex_groups": [],
+      "material_slots": [],
+      "scenes": [
+        "WORKING_VARESH_HEAD_REBUILD"
+      ]
+    }
+  },
+  "limitations": "Hashes cover positions and face indices, not every mesh attribute; transforms, scene links, modifier names/types/targets, vertex-group names and material slots are also compared.",
+  "elapsed_seconds": 2.287
+}

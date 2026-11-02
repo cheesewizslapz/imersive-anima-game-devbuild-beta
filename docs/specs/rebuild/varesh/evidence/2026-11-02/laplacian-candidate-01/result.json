@@ -1,0 +1,67 @@
+{
+  "neck_anchor_count": 311,
+  "eye_anchor_count": 203,
+  "muzzle_anchor_count": 1128,
+  "total_anchor_count": 1642,
+  "nostril_marker_width_m": 0.03335152841481026,
+  "eye_marker_width_m": 0.09369146976341342,
+  "muzzle_radius_m": 0.041689410518512826,
+  "eye_radius_m": 0.015615244960568903,
+  "proposed_forward_step_m": 0.01667576420740513,
+  "initial_head_body_seam_max_m": 0.0,
+  "neutral_hook_max_movement_m": 0.0,
+  "deformation_evaluated": true,
+  "head_max_movement_m": 0.01755029016531964,
+  "head_vertices_moved_over_1e_6": 3453,
+  "free_vertices_moved_over_1e_6": 2244,
+  "free_vertices_max_movement_m": 0.008459642026881289,
+  "seam_max_movement_m": 1.068042222842085e-05,
+  "eye_anchor_max_movement_m": 1.950837037650448e-05,
+  "evaluated_head_body_seam_max_m": 1.068042222842085e-05,
+  "nose_marker_delta_m": [
+    9.557697921991348e-08,
+    0.016679883003234863,
+    3.2782554626464844e-07
+  ],
+  "tracked_landmark_deltas_m": {
+    "left_eye_region": [
+      4.0978193283081055e-08,
+      -4.76837158203125e-07,
+      -8.940696716308594e-08
+    ],
+    "right_eye_region": [
+      -3.725290298461914e-08,
+      -4.172325134277344e-07,
+      0.0
+    ],
+    "left_nostril_region": [
+      -8.059665560722351e-06,
+      0.01688021421432495,
+      1.385807991027832e-05
+    ],
+    "right_nostril_region": [
+      2.302229404449463e-06,
+      0.017090678215026855,
+      1.0132789611816406e-05
+    ],
+    "nose_midline": [
+      9.557697921991348e-08,
+      0.016679883003234863,
+      3.2782554626464844e-07
+    ],
+    "lower_lip_midline": [
+      -4.4121406972408295e-08,
+      -0.00010854005813598633,
+      7.748603820800781e-07
+    ]
+  },
+  "body_unchanged": true,
+  "input_unchanged": true,
+  "failed_images_retained": true,
+  "failed_candidate_evidence": "varesh_laplacian_FAILED_EVIDENCE_ONLY.blend",
+  "status": "FAILED - NO CANDIDATE ACCEPTED",
+  "error": "Protected seam moved over 0.001 mm or eye anchors over 0.1 mm",
+  "source_unchanged": true,
+  "elapsed_seconds": 10.295,
+  "peak_process_working_set_bytes": 974303232
+}
