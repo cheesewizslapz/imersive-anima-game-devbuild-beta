@@ -1,4 +1,6 @@
 === parts ===
+**2026-11-02 arithmetic warning for later builders:** Section C below says the hinge is "0.31 m ... behind the nose tip" but also says it comes from `0.16 × 1.095`, which equals **0.1752 m**, not 0.31 m. The forest look spec separately proposes `0.72 × 0.21 m = 0.1512 m` before any scaling, or approximately 0.1656 m if that same provisional 1.095 factor were applied. These different historical estimates do not establish a real hinge on the current mesh, an approved target, or whether 0.31 was intended as some coordinate. Do not use the 0.31 m statement for modelling; establish the mouth/jaw region and target in matched views. This warning does not change canon or pick a new size.
+
 Short answer: build the Varesh's brow plate, lens, shutter, jaw plates and ears as separate meshes that sit on the sculpt. Do not merge them into it with the 3 mm voxel remesh. All numbers below are untested; the build method in section D is my own reasoning on top of what the pages say.
 
 **A. What the pages say (opened today; quotes from the page text)**

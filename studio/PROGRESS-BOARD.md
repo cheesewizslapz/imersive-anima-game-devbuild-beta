@@ -1,5 +1,7 @@
 # Progress board - one page (update after EVERY task)
 
+2026-11-02: flagged an arithmetic error in the historical head research: its stated 0.31 m hinge distance does not match the calculation it cites. This is not a new target or canon change; matched jaw/bridge views remain unresolved. See `journal/2026-11-02-codex-varesh-overnight.md`.
+
 2026-11-02 latest: 311 explicitly mapped head/body boundary pairs welded on a rejected candidate copy; body positions/edges and head non-seam geometry checked, one connected manifold mesh confirmed after reopen. This is a reusable mechanical joining proof, **not** improved or accepted creature art. Mouth target, sculpt, rig and game validation remain open. See `journal/2026-11-02-codex-varesh-overnight.md`.
 
 2026-11-02 latest: four new close views of the retained actual head show a rim-like underside and a side notch, but they do not yet establish a separate movable jaw or mouth cavity. No geometry changed. Laplacian reruns are blocked pending a reviewed mouth target and seam-safe correction. See `journal/2026-11-02-codex-varesh-overnight.md`.

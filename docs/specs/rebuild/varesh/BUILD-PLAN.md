@@ -8,6 +8,7 @@
 
 **Next in order:**
 1. Develop a coherent, reference-supported side/front/oblique target for the bridge, full muzzle, cheek and lower jaw. The existing green point is only an ambiguous surface hit; do not call it a jaw hinge or select a moving mouth from it. Do not repeat the rejected nose-only or already exhausted brush, remesh, primitive, lattice or transplant attempts.
+   The older head research contains an arithmetic error in a proposed hinge distance; see its dated warning in `docs/research/2026-10-30-varesh-head-research-notes.md`. Do not use its 0.31 m claim as a target.
 2. Choose a workable way to build that whole form on the actual creature while retaining body/source backups. A single Laplacian attempt remains under the two-tries rule, but it is held until its mouth region and seam-safe correction are supported; different tools are not evidence of a better result by themselves.
 3. Review a matched grey whole-head/body result against the four-view gates and have an independent reviewer check it. Send Tyler pictures only after a real visual improvement. Then establish a functional mouth, surface topology and materials.
 4. Rig and animate, integrate with the S76 encounter in Godot, and verify player-controlled movement, attack/readability and performance. A closed mesh, static render or import is not completion.
