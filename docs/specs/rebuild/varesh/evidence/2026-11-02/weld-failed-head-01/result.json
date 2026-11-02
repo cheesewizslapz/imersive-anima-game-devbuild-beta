@@ -1,0 +1,23 @@
+{
+  "reference_and_body_match_source": true,
+  "original_seam_pairs": 311,
+  "evaluated_seam_max_m": 1.068042222842085e-05,
+  "welded_pairs": 311,
+  "body_vertices_verified": 183905,
+  "body_edges_verified": 367654,
+  "nonseam_head_vertices_verified": 22318,
+  "mapped_head_edges_verified": 45099,
+  "faces_verified": 206221,
+  "nonmanifold_edges": 0,
+  "nonmanifold_vertices": 0,
+  "inconsistent_manifold_edges": 0,
+  "degenerate_faces": 0,
+  "connected_components": 1,
+  "status": "MECHANICAL WELD ONLY - ART REJECTED, NO GAME ACCEPTANCE",
+  "output": "varesh_FAILED_ART_welded_mechanical_evidence.blend",
+  "input_source_unchanged": true,
+  "input_failed_candidate_unchanged": true,
+  "elapsed_seconds": 3.688,
+  "peak_process_working_set_bytes": 773173248,
+  "limitations": "No UV, material, jaw, rig, animation, engine or human visual acceptance test"
+}

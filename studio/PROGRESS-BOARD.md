@@ -1,6 +1,10 @@
 # Progress board - one page (update after EVERY task)
 
-2026-11-02 latest: first anchored Laplacian actual-face trial solved but failed its strict seam gate and visual review: a new muzzle-bridge kink and static lower lip remain. Original source/body unchanged; failed copy retained, not imported. Independent art review pending; no approved improvement. See `journal/2026-11-02-codex-varesh-overnight.md`.
+2026-11-02 latest: 311 explicitly mapped head/body boundary pairs welded on a rejected candidate copy; body positions/edges and head non-seam geometry checked, one connected manifold mesh confirmed after reopen. This is a reusable mechanical joining proof, **not** improved or accepted creature art. Mouth target, sculpt, rig and game validation remain open. See `journal/2026-11-02-codex-varesh-overnight.md`.
+
+2026-11-02 latest: four new close views of the retained actual head show a rim-like underside and a side notch, but they do not yet establish a separate movable jaw or mouth cavity. No geometry changed. Laplacian reruns are blocked pending a reviewed mouth target and seam-safe correction. See `journal/2026-11-02-codex-varesh-overnight.md`.
+
+2026-11-02 latest: first anchored Laplacian actual-face trial solved but failed its strict seam gate and independent visual review: a new muzzle-bridge kink and unresolved jaw remain. Original source/body unchanged; failed copy retained, not imported. No evidenced second attempt yet; establish multi-view mouth/bridge targets and a seam-safe method before further trials. No approved improvement. See `journal/2026-11-02-codex-varesh-overnight.md`.
 
 2026-11-02 latest: native Elastic Grab route stopped after two attempts. The first moved nothing; the second failed its checked starting ray before any stroke. No new candidate or art improvement. Source and shared recovery unchanged during these runs. See `journal/2026-11-02-codex-varesh-overnight.md`.
 

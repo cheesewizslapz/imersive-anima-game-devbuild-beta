@@ -1,6 +1,8 @@
 # Status (2026-10-19)
 
 ## Varesh review (2026-10-31)
+- 2026-11-02: a mechanical test successfully welded 311 mapped head/body pairs on a rejected copy, preserving verified body positions/edges; the saved file reopened as one connected manifold mesh. The face still fails visual review and has no proven jaw, rig or game integration. See `journal/2026-11-02-codex-varesh-overnight.md`.
+- 2026-11-02: matching close-up views clarify the retained face but do not establish a separately movable jaw or mouth cavity; no geometry changed. Laplacian reruns are blocked until the target and seam correction are evidenced. See `journal/2026-11-02-codex-varesh-overnight.md`.
 - 2026-11-02: first Laplacian face trial moved the muzzle but failed the protected seam tolerance and visual review; bridge kink and unchanged lip/jaw remain. Source/body unchanged, failed copy retained, no game import. See `journal/2026-11-02-codex-varesh-overnight.md`.
 - 2026-11-02: two Elastic Grab attempts produced no candidate: first moved nothing, second failed the starting-ray check before sculpting. Source and shared temp recovery unchanged during those runs; route stopped. See `journal/2026-11-02-codex-varesh-overnight.md`.
 - 2026-11-02: the two Pose setup/operation attempts are stopped; the second moved zero face vertices over 0.000001 m, so no candidate was saved. Original source unchanged. The first hidden run wrote the shared temporary `quit.blend`; any prior contents were not checked. See `journal/2026-11-02-codex-varesh-overnight.md`.

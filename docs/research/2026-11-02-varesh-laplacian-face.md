@@ -1,6 +1,8 @@
 # Varesh: anchored surface-deformation trial
 
-**First trial: failed technical and visual review.** The solver moved 2,244 non-anchor vertices, but the head/body seam separated by up to 0.00001068 m (0.01068 mm), above the predeclared 0.000001 m limit. The nose moved forward approximately 16.68 mm while the tracked lower-lip region stayed almost still; matched renders show a new step/kink at the bridge and no convincing jaw. The original source and body stayed unchanged. A clearly labeled failed working copy and four view pairs are retained locally in `laplacian-candidate-01/`. This does not pass the art or seam gate; do not import it into Godot. Independent visual review is pending before any decision about a second attempt.
+**First trial: failed technical and visual review.** The solver moved 2,244 non-anchor vertices, but the head/body seam separated by up to 0.00001068 m (0.01068 mm), above the predeclared 0.000001 m limit. The nose moved forward approximately 16.68 mm while the tracked lower-lip region stayed almost still; that marker is ambiguous, so it does not prove where the jaw moved. Matched renders show a new step/kink at the bridge and no convincing jaw. The original source and body stayed unchanged. A clearly labeled failed working copy and four view pairs are retained locally in `laplacian-candidate-01/`. This does not pass the art or seam gate; do not import it into Godot.
+
+**Independent visual review:** reviewer agrees the result is not a meaningful improvement. Moving only the nose did not establish a coherent muzzle or lower jaw. A second attempt is not justified until we have a multi-view bridge/jaw target, a verified movable mouth region and a way to satisfy the seam gate. Do not tune anchor size or movement blindly. One attempt remains under the two-tries rule; this application is on hold, not a claim that the modifier itself can never work.
 
 ## Question and references
 

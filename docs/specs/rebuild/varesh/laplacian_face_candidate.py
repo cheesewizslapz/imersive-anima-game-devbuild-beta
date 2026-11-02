@@ -3,6 +3,8 @@
 Run headlessly with an isolated process temp directory. The input file is never
 overwritten. A saved candidate is provisional and requires visual review.
 """
+raise RuntimeError('EVIDENCE ONLY: first trial failed. Do not rerun until a reviewed multi-view mouth target and seam-safe correction exist.')
+
 import argparse
 import ctypes
 import hashlib

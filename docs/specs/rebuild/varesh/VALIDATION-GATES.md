@@ -1,5 +1,7 @@
 # Varesh replacement validation gates
 
+**2026-11-02 update:** a 311-pair head/body seam weld has passed protected-coordinate/edge and reopened manifold/component checks on a *rejected* face candidate; see [weld evidence](evidence/2026-11-02/weld-failed-head-01/result.json) and [reopen check](evidence/2026-11-02/weld-failed-head-reopen-01/verification.json). This does not pass the visual, oral, self-intersection, rig or engine gates below. The saved `.blend` is local-only, and the exact proof applies only to the tested geometry. The current build order is in [the updated plan](BUILD-PLAN.md).
+
 2026-10-31. Checks proposed, not rerun. Read [reviewer](review_saved_mesh.py), [inspector](inspect_actual_structure.py) and [plan](RESEARCH-PLAN.md). Only this file changed; no applications/renders launched.
 
 **Recorded baseline:** [structure.json](evidence/2026-10-31/actual-structure-01/structure.json) reports one 205,912-vertex component, 205,910 faces, zero boundary/nonmanifold edges, one enabled Shrinkwrap and matching source hashes. Its 1,298 diagnostic cut edges are not production holes. Recorded runtime: 4.343 seconds; peak process RAM: 732,696,576 bytes, not GPU/whole-PC usage.

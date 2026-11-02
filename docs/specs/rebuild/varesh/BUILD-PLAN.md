@@ -1,5 +1,19 @@
 # Varesh build plan — 2026-10-31
 
+## Update after the 2026-11-02 overnight work
+
+**Status: no acceptable creature yet.** The first newly constructed head lost its features and pinched at the neck. Correctly evaluating the retained face restored its existing details, but its skull, muzzle, jaw and neck still fail visual review. Pose and Elastic brush trials did not produce usable movement. A different anchored face trial moved the nose but created a bridge kink, failed its seam tolerance and was independently rejected. The mouth close-ups do not reliably identify a movable lower jaw or lip corners. See `journal/2026-11-02-codex-varesh-overnight.md`.
+
+**What is now proved mechanically:** the correct-face working copy has a mapped 311-point head/body boundary. On a separate copy of the rejected anchored-face trial, an explicit 311-pair weld kept the checked body positions/edges and the non-seam head geometry, and the saved result reopened as one connected manifold component. This establishes a joining technique for that geometry, not good anatomy, oral function, UVs, animation or in-game quality. The saved working `.blend` files are local-only; the scripts, measurements and images are in the repository.
+
+**Next in order:**
+1. Develop a coherent, reference-supported side/front/oblique target for the bridge, full muzzle, cheek and lower jaw. The existing green point is only an ambiguous surface hit; do not call it a jaw hinge or select a moving mouth from it. Do not repeat the rejected nose-only or already exhausted brush, remesh, primitive, lattice or transplant attempts.
+2. Choose a workable way to build that whole form on the actual creature while retaining body/source backups. A single Laplacian attempt remains under the two-tries rule, but it is held until its mouth region and seam-safe correction are supported; different tools are not evidence of a better result by themselves.
+3. Review a matched grey whole-head/body result against the four-view gates and have an independent reviewer check it. Send Tyler pictures only after a real visual improvement. Then establish a functional mouth, surface topology and materials.
+4. Rig and animate, integrate with the S76 encounter in Godot, and verify player-controlled movement, attack/readability and performance. A closed mesh, static render or import is not completion.
+
+The 2026-10-31 sequence below is retained as the original plan; this dated update supersedes its statements that the neck boundary is entirely uninspected or that no construction attempt has been made.
+
 ## Current finding
 The retained actual-creature checkpoint fails before armor or textures: tall vertical facial mass, rounded crown, unclear lower-jaw silhouette, and poor head/neck continuity. Matching side/front/oblique/underside renders establish this on one saved geometry state. A chin/throat surface and lip-like border exist; neither jaw absence nor cavity absence is established. No model improvement is claimed by these inspection renders.
 
