@@ -1,0 +1,23 @@
+{
+  "input": "varesh_head_rebuild_working.blend",
+  "hash_before": "f2539446e5aed631dbbdb47bbd46a15a9492f571a13bb0a0c39fd85bfd5d2b03",
+  "hash_after": "f2539446e5aed631dbbdb47bbd46a15a9492f571a13bb0a0c39fd85bfd5d2b03",
+  "scenes": {
+    "Scene": {
+      "object_linked": true,
+      "vertices": 205912,
+      "moved_from_base_over_1e-6_m": 11488,
+      "max_movement_from_base_m": 0.00834114259197887,
+      "reference_linked": true
+    },
+    "WORKING_VARESH_HEAD_REBUILD": {
+      "object_linked": false,
+      "vertices": 205912,
+      "moved_from_base_over_1e-6_m": 0,
+      "max_movement_from_base_m": 0.0,
+      "reference_linked": false
+    }
+  },
+  "scene_evaluation_difference_count_over_1e-6_m": 11488,
+  "scene_evaluation_max_difference_m": 0.00834114259197887
+}

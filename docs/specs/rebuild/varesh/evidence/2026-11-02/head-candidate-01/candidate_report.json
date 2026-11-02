@@ -1,0 +1,107 @@
+{
+  "status": "ONE EARLY ARTISTIC CANDIDATE; UNAPPROVED; NO FUNCTIONAL MOUTH CLAIM",
+  "blender_version": "5.2.2 LTS",
+  "methods": "Individually authored symmetric longitudinal skull, cheek, muzzle, lip and jaw strips; inset orbital patch; actual 311-point seam; dense-to-sparse triangle fan; level-2 preview subdivision with boundary crease.",
+  "references": [
+    "HEAD-TARGET.md",
+    "manual_sculpt.md",
+    "https://digimorph.geo.utexas.edu/specimens/Crocuta_crocuta/female/",
+    "https://docs.daz3d.com/public/software/hexagon/2/userguide/modeling_figures/dinosaur/start#creating_the_head_s_details",
+    "https://nostarch.com/download/samples/Blender_ch5.pdf"
+  ],
+  "design_landmarks_are_provisional": true,
+  "input_sha256_before": {
+    "correct_evaluated_working": "b40e2a434ab4d0cd93099b785fff7fdb5641fd79ea762b72d12a860b84f7b7df",
+    "original_restored": "165aa2ecd7299cd2540745f6f2f468387f3e83a0fb52278ee8da170bf223c2dc",
+    "earlier_open_neck_working": "f2539446e5aed631dbbdb47bbd46a15a9492f571a13bb0a0c39fd85bfd5d2b03"
+  },
+  "input_sha256_after": {
+    "correct_evaluated_working": "b40e2a434ab4d0cd93099b785fff7fdb5641fd79ea762b72d12a860b84f7b7df",
+    "original_restored": "165aa2ecd7299cd2540745f6f2f468387f3e83a0fb52278ee8da170bf223c2dc",
+    "earlier_open_neck_working": "f2539446e5aed631dbbdb47bbd46a15a9492f571a13bb0a0c39fd85bfd5d2b03"
+  },
+  "inputs_unchanged": true,
+  "original_body_mesh_fingerprint": "183fe4f9c93600f9865cb8c8bd27cfc32f40a9e44bd7f3e2bff68c4f3c8b4c69",
+  "original_evaluated_head_mesh_fingerprint": "e8544fe355a09ee53ff20a50f9eef9f1bfa9bd17c51641717d8d0d613a88b07b",
+  "saved_duplicate_body_matches_baseline": true,
+  "saved_original_head_matches_baseline": true,
+  "saved_objects_reopened": {
+    "source_scene": true,
+    "original_working_scene": true,
+    "candidate_scene": true,
+    "original_source_object": true,
+    "original_facial_reference": true,
+    "original_correct_head": true,
+    "candidate_head": true,
+    "candidate_body": true
+  },
+  "candidate_filename": "varesh_primary_head_candidate_01.blend",
+  "candidate_bytes": 23203246,
+  "candidate_sha256": "bf5ef9f8cfc883c22bedbe80be531e983db05572b78b5b4dcdcf0950ed18f999",
+  "base_head_topology": {
+    "vertices": 445,
+    "edges": 897,
+    "faces": 453,
+    "boundary_edges": 311,
+    "loose_edges": 0,
+    "edges_with_more_than_two_faces": 0,
+    "faces_area_at_most_1e-12": 0,
+    "smallest_face_area_m2": 2.5791109692363534e-07
+  },
+  "evaluated_head_topology": {
+    "vertices": 6555,
+    "edges": 12486,
+    "faces": 5932,
+    "boundary_edges": 1244,
+    "loose_edges": 0,
+    "edges_with_more_than_two_faces": 0,
+    "faces_area_at_most_1e-12": 0
+  },
+  "seam": {
+    "body_base_vertices": 311,
+    "candidate_base_vertices": 311,
+    "transition_sparse_vertices": 18,
+    "transition_body_indices": [
+      0,
+      15,
+      42,
+      60,
+      80,
+      89,
+      98,
+      118,
+      143,
+      156,
+      170,
+      195,
+      214,
+      224,
+      232,
+      251,
+      268,
+      295
+    ],
+    "welded": false,
+    "evaluated_head_to_body_segment_max_m": 4.4277766126379815e-05,
+    "body_to_evaluated_head_segment_max_m": 4.7306421112159206e-05
+  },
+  "self_overlap_nonadjacent_pairs": 0,
+  "self_overlap_sample": [],
+  "intersection_limit": "BVH broad diagnostic excludes all face pairs sharing a vertex; coplanar, near and adjacent-fold cases remain unverified.",
+  "body_candidate_intersection_limit": "Body and head occupy opposite sides of the y=0.48 plane, except their intentionally coincident open boundaries; seam is not welded.",
+  "same_camera_matrix_max_abs_error": {
+    "side": 0.0,
+    "front": 1.5099581673894136e-07,
+    "oblique": 5.960464477539063e-08,
+    "underside": 6.357302595461078e-08
+  },
+  "not_tested": [
+    "oral lining and opening",
+    "rigging and animation",
+    "UVs and materials",
+    "Godot and gameplay",
+    "GPU budget",
+    "complete self intersection and vertex-fan validation"
+  ],
+  "elapsed_seconds": 5.407
+}

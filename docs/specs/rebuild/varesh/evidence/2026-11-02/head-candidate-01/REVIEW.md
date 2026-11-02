@@ -1,0 +1,32 @@
+# Varesh primary-head candidate 01 — failed visual review
+
+**Verdict: worse / not artistic progress; 2/10 against the stated primary-form target.** This is one early, unapproved candidate on the actual saved Varesh body. The forward silhouette extends farther, but the result loses recognizable face structure, does not establish a substantial jaw, and has a conspicuous pinched neck transition. Do not use it as the creature or show the pictures as an improvement. No second candidate was attempted.
+
+## What was done
+
+Starting from `correct-head-baseline-01/varesh_correct_head_reference_working.blend`, the script placed symmetric, individually specified polygon strips for the skull roof, brow region, cheek/upper muzzle, closed-mouth band, lower jaw and underside. It added a small inset orbital patch and joined the authored head's rear edge to a copy of the actual 311-point body boundary through an 18-point, dense-to-sparse triangle fan. A level-2 subdivision preview was used. The saved candidate retains the original scenes, original evaluated face and facial reference; the visible candidate uses a duplicate of the working body and a separate, unwelded head.
+
+The landmark coordinates outside the measured seam were provisional artistic choices, not measurements from an approved Varesh head. The sources support relationships and topology principles, not those particular coordinates. In retrospect, this strip grid produced the kind of smooth generic form the assignment warned against: I should have required a more substantiated anatomical construction before building. The recessed mouth band is surface relief, not an oral cavity, and the dimple is not a finished eye.
+
+References checked against the result: `HEAD-TARGET.md`, the saved correct-face baseline and its four grey views, `manual_sculpt.md`, DigiMorph's [hyena skull](https://digimorph.geo.utexas.edu/specimens/Crocuta_crocuta/female/), Roussel's [connected eye and mouth construction](https://docs.daz3d.com/public/software/hexagon/2/userguide/modeling_figures/dinosaur/start#creating_the_head_s_details), and Simonds' [facial topology illustrations](https://nostarch.com/download/samples/Blender_ch5.pdf).
+
+## Visual findings, in priority order
+
+1. **Face and skull:** the face reads as a featureless tapered mass. The saved baseline's nose and facial relief disappear from the visible candidate. The front is a rounded blank shape rather than a broad skull surrounding a narrower, squared muzzle. The recessed eye area reads as a small puncture.
+2. **Cheek and jaw:** there is no convincing cheek bridge, separate mandibular body or rising rear jaw. The shallow side band does not establish the substantial two-part silhouette requested. The underside reads as one continuous pad.
+3. **Neck attachment:** side, oblique and underside views show conspicuous triangular dark pinches and a hard transition. The dense-to-sparse fan and creased subdivision boundary coincide with this problem. Exact boundary coordinates are not proof of smooth continuity.
+4. **What changed:** the evaluated frontmost Y bound moves from 0.70311 m to 0.72978 m, about 26.7 mm forward; the evaluated top bound falls from 0.56483 m to 0.53963 m. These are bounding measurements, not proof of improved anatomy.
+
+The next route needs a defensible multi-view anatomical construction and a transition that does not concentrate dozens of edges into isolated points. It requires substantial form work and independent visual judgment; do not tune these coordinates blindly or add detail to disguise the failure.
+
+## Checks and limits
+
+- The saved 23,203,246-byte candidate reopened successfully. The original source object, facial-reference object, working body and evaluated face were compared with the input for mesh coordinate/face hashes, counts, transforms, scene links, modifier names/types/targets, vertex-group names and material slots; all matched. This comparison did not hash every mesh attribute.
+- Original file SHA-256 before and after: correct evaluated working copy `b40e2a434ab4d0cd93099b785fff7fdb5641fd79ea762b72d12a860b84f7b7df`; original restored source `165aa2ecd7299cd2540745f6f2f468387f3e83a0fb52278ee8da170bf223c2dc`; earlier open-neck working copy `f2539446e5aed631dbbdb47bbd46a15a9492f571a13bb0a0c39fd85bfd5d2b03`. Candidate SHA-256: `bf5ef9f8cfc883c22bedbe80be531e983db05572b78b5b4dcdcf0950ed18f999`.
+- Candidate head cage: 445 vertices, 897 edges, 453 faces, one connected component, 311 boundary edges, zero loose or overused edges, and no disconnected vertex fans in the checks run. The subdivided preview has 6,555 vertices and 5,932 faces. These checks do not establish visual or deformation quality.
+- All 311 base head boundary edges match body boundary coordinates and have opposing face winding, but are **unwelded**. The evaluated preview boundary differs from the body segments by at most about 0.047 mm in the measured directions. The raw neighboring-face normal angle is 36.7 degrees at the 90th percentile; 64 of 311 pairs exceed 30 degrees. This angle is only a base-face diagnostic, not a smooth-surface continuity measurement. The fan reaches valence 31.
+- A BVH check reported no nonadjacent overlap pairs. It excluded adjacent face pairs, so adjacent folds, coplanar and near-contact cases remain unresolved. No oral opening, animation, materials, Godot gameplay or GPU performance was tested.
+- Matching before/after grey views are saved as `before_` and `after_` for `side`, `front`, `oblique` and `underside`; `after_topology_oblique.png` is a separate wire diagnostic with a closer scale. Workbench cavity and shadows were off. Maximum recorded camera-matrix difference was approximately `1.51e-7`; these are matching-frame image comparisons, not gameplay views.
+- Candidate construction/render process: 7.581 s elapsed, sampled peak working set 850,100,224 bytes (about 811 MiB). The read-only baseline inspection, topology diagnosis and preservation verification took 7.051 s, 3.835 s and 4.397 s respectively. These are individual Blender process measurements, not whole-PC memory, GPU memory or total task time. All four processes exited.
+
+Detailed records are in `inspection.json`, `candidate_report.json`, `topology_diagnosis.json`, `preservation_verification.json`, the four `*_performance.json` files and their process logs. The coordinator owns the shared journal and status updates; this assignment's write scope excluded them.

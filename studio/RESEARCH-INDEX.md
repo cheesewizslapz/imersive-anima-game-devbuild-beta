@@ -11,6 +11,8 @@ Version 1 (2026-10-19). Every agent (Claude Code, Codex, Console/API) reads this
 
 Not sure which file fits your job? See `studio/TASK-MAP.md`.
 
+- 2026-11-02: [Agent team configuration and matched Varesh anatomical references](../docs/research/2026-11-02-agent-team-and-varesh-reference.md) — references inspected; role execution and engine use untested.
+
 ## Reference library (2026-10-28)
 Look references for every asset type, one style (manly heroic, `docs/specs/rebuild/TARGET.md`). Start at `docs/research/references/README.md` (index, how to use, merged questions for Tyler). Image references are links only; nothing here is adopted.
 | Topic | Where | Date | Status |
@@ -60,8 +62,23 @@ Look references for every asset type, one style (manly heroic, `docs/specs/rebui
 | Footage to animation | `docs/anima-hub/research/2026-10-11-game-design-4-footage-to-animation.md` | 2026-10-11 | History |
 
 ## Assets, Blender and Godot pipeline
+
 | Topic | Where | Date | Status |
 |---|---|---|---|
+| Free Varesh production workflow: route comparison, current proof and next gates | `docs/research/reports/Free Varesh production workflow.md` | 2026-10-31 | Research synthesis; no accepted creature or proven complete production route |
+| Offscreen Blender observation: direct data operations, rendering, context limitations and current failure | `docs/research/2026-10-31-offscreen-blender-review.md` | 2026-10-31 | Four-view saved-mesh review passed locally; anatomy and game asset remain failed/unproven |
+| Actual Varesh head/neck reconstruction: inspected retopology diagrams, mouth lining and scope after matching source views | `docs/specs/rebuild/varesh/RESEARCH-PLAN.md` | 2026-10-31 | Source checkpoint visually inspected; reconstruction, shape target and attachment boundary unproven |
+| Varesh native QuadriFlow test: source API, boundary limitations and actual-head experiment | `docs/research/2026-11-02-varesh-quadriflow.md` | 2026-11-02 | Operator documented; actual asset result requires execution and visual review |
+| Varesh Pose brush: landmark-guided test on restored face, protected seam and failure criteria | `docs/research/2026-11-02-varesh-pose-brush.md` | 2026-11-02 | Two setup/operation attempts spent; no measurable sculpt movement, no candidate; route stopped |
+| Varesh elastic sculpt: protected correct-face test, source profile and visual gates | `docs/research/2026-11-02-varesh-elastic-sculpt.md` | 2026-11-02 | Two attempts spent: first moved nothing; second rejected by initial-ray guard; no candidate |
+| Varesh anchored Laplacian face trial: detail-preserving solver, hook ordering and reference-driven visual gates | `docs/research/2026-11-02-varesh-laplacian-face.md` | 2026-11-02 | Trial 1 moved existing face but failed seam gate and visual review; failed copy retained |
+| Varesh explicit head/body boundary weld: mapped seam and protected-body checks | `docs/research/2026-11-02-varesh-boundary-weld.md` | 2026-11-02 | Mechanical weld and reopened geometry checks passed on rejected art; no game or visual acceptance |
+| Manual creature construction: inspected references, failed form study, illustrated mouth sequence and Blender operation mapping | `docs/research/research_notes/Free Varesh production workflow/manual_sculpt.md` | 2026-10-31 | Control and isolated topology operation passed; anatomical study failed; full lesson reproduction untested |
+| Local 3D generation: hardware, quality, licenses and pinned geometry-only preparation manifest | `docs/research/research_notes/Free Varesh production workflow/free_generation_tools.md` | 2026-10-31 | Source inspected; no download, installation or inference |
+| New free authored bases and independent generated-head review | `docs/research/research_notes/Free Varesh production workflow/free_authored_sources.md` | 2026-10-31 | No verified adoption candidate; old library excluded; second concept not a blueprint |
+| Varesh facial surface restoration and rejected plate/cage assembly | `docs/research/2026-10-31-varesh-surface-restoration.md` | 2026-10-31 | Limited face recovery; whole assembly rejected by Tyler; no game import |
+| Varesh head isolation: two failed plane-cut previews, source attribution and route switch | `docs/research/2026-10-30-varesh-head-isolation.md` | 2026-10-30 | Source and Blender manual checked; previews failed, alternate method untested |
+| Varesh guided sculpt: cheek-bulge and blank-head failures, projected Grab and source-face isolation | `docs/research/2026-10-30-varesh-guided-sculpt.md` | 2026-10-30 | Hidden-window brush probe passed; both sculpt and source-face routes failed review |
 | **World depth: real terrain and paths, how games add depth, alien ecology and farms, Terrain3D technique (20-rule checklist)** | `docs/research/2026-10-27-world-depth-terrain-alien-ecology.md` | 2026-10-27 | Researched (45 opened sources), untested; alien "world facts" need Tyler |
 | **Add-on and plugin inventory, Blender 5.2 + Godot 4.7 (top 15 free, per-category lists, paid after Friday, skip list)** | `docs/research/2026-10-27-addon-inventory-blender-godot.md` | 2026-10-27 | Researched (pages opened), nothing installed or tested |
 | **Every Blender area for game assets (baking, texel density, vertex colours, Godot name suffixes, Asset Browser, free add-ons, donut tutorial, learning path)** | `docs/research/2026-10-27-blender-every-area-for-games.md` | 2026-10-27 | Researched, untested |
@@ -104,4 +121,4 @@ The Living World sim has its own research under `sim/` (see `sim/MAIN-GOAL.md`) 
 | Two-handed prop on mocap: dominant-hand grip, off-hand IK, CMU hand limits, stance follow-up | `docs/research/2026-10-29-two-hand-prop-on-mocap.md` | 2026-10-29 | Researched; engine result pending |
 | S25 mist and terrain: FogVolume limits, flat sampled sites, options for an elevated route | `docs/research/2026-10-30-s25-mist-terrain.md` | 2026-10-30 | Research only; options untested in-engine |
 | Varesh forest look spec v1.1: Pandora principles without copies, silhouette changes, Brand-Jaw head, hide zones, palette, glow on the tell | `docs/research/2026-10-30-varesh-forest-look-spec.md` | 2026-10-30 | Researched (workflow + critic); untested |
-| Varesh head and body build plan: mask slice, masked filters, plates as separate parts, retopo budget | `docs/research/2026-10-30-varesh-head-build-plan.md` | 2026-10-30 | Researched; partly built (body), head in progress |
+| Varesh head and body build plan: mask slice, masked filters, plates as separate parts, retopo budget | `docs/research/2026-10-30-varesh-head-build-plan.md` | 2026-10-30 | Historical procedure; body cleanup retained, head/plate routes failed; see 2026-10-31 records |

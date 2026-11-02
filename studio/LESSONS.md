@@ -2,12 +2,18 @@
 Curated from `game/journal/` (Oct 15–18) and the shared project journal. One line each, general wording. Add new ones at the bottom of the right section with the date and source.
 
 ## Proof and honesty
+- 2026-11-02: A historical Varesh head note describes a 0.31 m hinge distance but cites a multiplication that yields 0.1752 m; a separate proposed ratio yields a different value. The note now warns against using 0.31 m. Do not turn unverified historical coordinates or arithmetic into a settled anatomy target.
+- 2026-11-02: A Laplacian face solver can move the nose while leaving a lip marker behind and can drift at supposedly fixed anchors; neither a bound solver nor a closed mesh proves good anatomy. On one rejected Varesh copy, an explicitly mapped 311-pair weld preserved checked body geometry and reopened as one manifold component, but the face remains rejected. Resolve a real multi-view mouth/jaw target before another deformation. See `journal/2026-11-02-codex-varesh-overnight.md`.
+- 2026-11-02: Evaluating a Blender object from a scene that does not link it and its modifier target can silently return the bare mesh. Confirm source and modifier dependencies in the active evaluated scene and compare to the known modifier displacement before treating a render as a baseline. See `journal/2026-11-02-codex-varesh-overnight.md`.
+- 2026-10-31: Fast background rendering was already available; slow desktop clicking did not fix anatomical construction. Use images returned by background Blender for observation, and require actual shape improvement before calling workflow work asset progress. See `journal/2026-10-31-codex-offscreen-review.md`.
 - 2026-10-28: never guess at what you do not know. The grey mannequin was improvised with the Skin modifier and went blobby three times; Tyler: "stop guessing ... research stuff and get references, see what other people do". Research and references come before any build, and a failed attempt means stop and research, not tune blind.
 - A failed close-up or failed contact test outranks an optimistic status message.
 - Shape keys, clips and successful imports are parts of the work, not proof of finished quality.
 - Keep design requirements separate from implementation claims.
 - Representative samples are not full coverage; say which one you have.
 - Treat researched guides as procedures awaiting proof in our own engine.
+- 2026-10-31: a successful brush/mask control test proves input capability only; neither it nor a polished generated concept proves anatomical judgment, a consistent 3D construction reference or a usable creature. See `journal/2026-10-31-codex-varesh-free-workflow.md`.
+- 2026-10-31: tutorial titles and descriptions are not instruction learned. The native skull study used working tools but placed an oversized socket in the cranial block and never established the cheek arch or jaw. Require inspected construction stages and reference correspondence before a further attempt; subdivision cannot repair missing anatomical structure. Same journal.
 
 ## Testing
 - Test the player's complete route, not only isolated ground hits.
@@ -82,3 +88,5 @@ Curated from `game/journal/` (Oct 15–18) and the shared project journal. One l
 - 2026-10-30: Scripted region edits (delete, smooth, clamp) cannot sculpt organic detail on an AI-generated mesh: four passes on the Varesh ears, mane and tail failed. Keep scripts to the researched cleanup (merge, delete loose, normals, voxel remesh of the closed mesh). Removing or reshaping anatomy needs real sculpting or a different source.
 - 2026-10-30: Removing anatomy from a sculpt mesh by script: mask the part, use Mask Slice (fill holes), remesh, then a masked Smooth filter. It stays closed and leaves no folds. Deleting, clamping and unmasked smoothing all failed (Varesh passes 1-4).
 - 2026-10-30: The sculpt mesh_filter INFLATE strength is huge on a 1 m creature (0.5 pushed the surface about 0.9 m). For a set amount, push the vertices directly by a measured offset with a smooth falloff. And trust headless renders over the MCP look viewport capture, which can be stale.
+- 2026-10-30: Reconcile later owner decisions and PC-master identity before calling an item open or complete; automated, visual, human-play and performance evidence are separate (`journal/2026-10-30-codex-studio-audit.md`).
+- 2026-10-30: A hidden-window sculpt brush can move a mesh while a background probe fails, but operator success and manifold geometry do not prove the visual shape; protect originals and avoid review renderers that overwrite same-stem source files (`journal/2026-10-30-codex-varesh-sculpt-part2.md`).

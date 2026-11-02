@@ -1,0 +1,102 @@
+{
+  "read_only": true,
+  "sha256_before": {
+    "candidate": "bf5ef9f8cfc883c22bedbe80be531e983db05572b78b5b4dcdcf0950ed18f999",
+    "correct_evaluated_working": "b40e2a434ab4d0cd93099b785fff7fdb5641fd79ea762b72d12a860b84f7b7df",
+    "original_restored": "165aa2ecd7299cd2540745f6f2f468387f3e83a0fb52278ee8da170bf223c2dc",
+    "earlier_open_neck_working": "f2539446e5aed631dbbdb47bbd46a15a9492f571a13bb0a0c39fd85bfd5d2b03"
+  },
+  "candidate_head_components": [
+    445
+  ],
+  "vertices_with_disconnected_face_fans": 0,
+  "vertices_with_invalid_boundary_degree": 0,
+  "body_boundary_edges": 311,
+  "head_boundary_edges": 311,
+  "exact_matching_boundary_edges": 311,
+  "shared_edges_with_same_face_winding": 0,
+  "matched_base_face_normal_angle_degrees": {
+    "minimum": 0.03426402083239251,
+    "median": 10.157065031699242,
+    "p90": 36.70604107139007,
+    "p95": 41.450420242475154,
+    "maximum": 50.43973807706107,
+    "over_30_degrees": 64,
+    "over_60_degrees": 0,
+    "note": "Angles compare immediately adjacent raw base faces; they are diagnostic, not a smooth-surface continuity measurement."
+  },
+  "head_vertex_edge_valence": {
+    "max": 31,
+    "at_least_8": 18,
+    "at_least_16": 14,
+    "highest_12": [
+      31,
+      31,
+      29,
+      29,
+      24,
+      24,
+      23,
+      23,
+      22,
+      21,
+      20,
+      19
+    ]
+  },
+  "baseline_correct_head_bounds_xyz": [
+    [
+      -0.08697143197059631,
+      0.08978919684886932
+    ],
+    [
+      0.47999998927116394,
+      0.7031089067459106
+    ],
+    [
+      0.3261517882347107,
+      0.5648276209831238
+    ]
+  ],
+  "candidate_base_bounds_xyz": [
+    [
+      -0.08299999684095383,
+      0.08299999684095383
+    ],
+    [
+      0.47999998927116394,
+      0.7400000095367432
+    ],
+    [
+      0.3050000071525574,
+      0.5419999957084656
+    ]
+  ],
+  "candidate_evaluated_bounds_xyz": [
+    [
+      -0.08148379623889923,
+      0.08148380368947983
+    ],
+    [
+      0.47999995946884155,
+      0.7297778129577637
+    ],
+    [
+      0.31077784299850464,
+      0.5396319627761841
+    ]
+  ],
+  "limits": [
+    "No complete adjacent-face fold or coplanar-intersection test",
+    "A valid vertex fan does not establish a good or animated surface",
+    "Corresponding boundary edges are separate and not welded"
+  ],
+  "sha256_after": {
+    "candidate": "bf5ef9f8cfc883c22bedbe80be531e983db05572b78b5b4dcdcf0950ed18f999",
+    "correct_evaluated_working": "b40e2a434ab4d0cd93099b785fff7fdb5641fd79ea762b72d12a860b84f7b7df",
+    "original_restored": "165aa2ecd7299cd2540745f6f2f468387f3e83a0fb52278ee8da170bf223c2dc",
+    "earlier_open_neck_working": "f2539446e5aed631dbbdb47bbd46a15a9492f571a13bb0a0c39fd85bfd5d2b03"
+  },
+  "files_unchanged": true,
+  "elapsed_seconds": 1.358
+}

@@ -20,7 +20,7 @@ Source: that report (read its cards before acting). Every row is inside canon or
 8. **C2 Anima Tending.** Canon 02 defines it as pressure, bypass and fitting maintenance, not plant or creature care. Options: pressure-gauge analogue (follows canon) or change canon. Provisional default: follow canon.
 9. **C3 Living Focus shape.** Canon: two-handed, staff numbers, shape unstated. Options: (a) bough-staff, (b) cradled heart/seed, (c) bound creature on a branch. A perched pet is stow/idle flavour only. Recommendation: (a), cheapest (reuses staff clips, one small extra skeleton). Provisional default: (a).
 10. **C4 Bow vs crossbow aim axes differ.** Recommendation: code reads named `Muzzle` / `ArrowRest` markers for aim and spawn, never raw axes. Provisional default: markers.
-11. **C5 Global cooldown and animation lock (corrected 2026-10-28; DECIDED by Tyler 2026-10-28: 1.5 s GCD, per-move lock, heavy weapons slower).** Canon is inside-canon contradictory, not silent: ch01 line 37 says "Global action recovery is 0.8 seconds", while `data/opening_warrior_action_contracts.csv` says "Offensive GCD is 1.5 s starting at commit" (canon-audit Q96). A 0.8 s global lock would also break canon's own 0.9 s Sweeping Reach. Recommendation: 1.5 s offensive GCD for levels 1-40; the lock is each move's own motion length; the weapon recovery multiplier scales auto-attack cadence so heavy weapons hit slower and harder. Tyler decides.
+11. **C5 Global cooldown and animation lock (DECIDED by Tyler 2026-10-28).** Chapter 01's 0.8 s conflicts with `data/opening_warrior_action_contracts.csv`. Tyler decided a 1.5 s offensive GCD for levels 1-40, each move's own animation lock, and slower, harder heavy-weapon auto-attacks (`studio/DECISION-LOG.md`). Do not reopen that decision. The distinct question of how Measured Blow relates to weapon-cadence auto-attacks still needs reconciliation between chapters 39 and 55.
 
 ### Questions Q1-Q25 (numbers are the report's; C1-C5 above cover Q1-Q5)
 | OQ | Report Q | Question | Recommended provisional default | Blocks |
@@ -105,7 +105,9 @@ Skill-data note: the report says the skill-to-motion map should be generated fro
 70. **diag_play gate walk is focus-sensitive**: player.gd reads keys with Input.is_physical_key_pressed (real keyboard), so a test-injected W can be lost if the test window has no focus. Recommendation: read movement through InputMap actions (as P0 did) so injected events always count.
 71. **Double jump is back with the 1 PM restore** (Tyler's pick "for now"), but canon ch13 line 19 bans it at launch. Tyler decides: keep for testing, or remove.
 
-### Level 10 opening XP shortfall — 2026-10-30 (unresolved)
+### Level 10 opening XP shortfall — 2026-10-30 (decision recorded; play validation open)
+
+**Later decision:** Tyler accepted the gap because players will fight other creatures and asked for a couple of opening gathering or other skill quests (`studio/DECISION-LOG.md`, 2026-10-30). Do not re-ask the options below or add a milestone grant on their authority. The actual route, XP and pacing still need human play; the calculation and options below are retained as history.
 
 The canon side-quest formula replaces the first-playable plan's estimate of about 500 XP each; no change to the formula is proposed as already decided. Illustrative route, not a measured playthrough: S25 at level 1 = 39 XP; S26 after the first inn night at level 8 = 129 XP; S76 at level 8 = 129 XP. MQ01 = 774, MQ02 = 2,044; two level-3 MQ02 defeats = 70, and an illustrative three level-10 S76 defeats = 210 (20 + 5L each). Total **3,395 / 4,335 XP**, level 8, **940 XP short**. Three S76 enemies are an illustrative assumption, not a confirmed encounter count. The thresholds imply S25 remains level 1 after the 120-XP gate; with these grants S26 and S76 remain level 8. Gathering skill XP is a separate track and is not counted as class XP. Time and fun are unmeasured.
 
@@ -116,6 +118,8 @@ Options for Tyler (costs are arithmetic, not approved changes):
 
 Recommendation for discussion: option 2, if three short, varied activities fit the target in human play; otherwise assess option 3 explicitly. Do not apply any option until Tyler decides. The computed shortfall is conditional on the stated route and must be recomputed for the actual encounter count and completion levels.
 
-### S25 giver timing versus first roadside meeting — 2026-10-30 (unresolved)
+### S25 giver timing versus first roadside meeting — 2026-10-30 (decided)
+
+**Later decision:** Tyler chose Bartle offering S25 after the first meeting, as a post-clash trail detour (`studio/DECISION-LOG.md`, 2026-10-30). The options below are history, not an outstanding vote. Verify the implementation and quest continuity in play.
 
 `data/side_quests.csv` assigns S25 to Bartle (NPC001); chapter 32 puts the camp detour before the first clash and introduces the player to Bartle beside the stranded wagon afterward (also OPEN10, chapter 44). A pre-clash in-person offer would change that sequence; a post-clash offer cannot be taken beforehand. Options: (1) Bartle appears on the trail before the clash: small implementation cost, but changes his first-meeting sequence and needs dialogue continuity; (2) allow the player to discover and retain camp evidence before the clash, then obtain Bartle's offer and finish later: moderate logic and UX cost, and changes when the quest is formally offered; (3) choose another arrangement or giver: requires an explicit canon decision. Recommendation for discussion: option 1 only if Tyler accepts the earlier meeting; otherwise option 2. No choice applied.

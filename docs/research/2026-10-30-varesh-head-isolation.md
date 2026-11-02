@@ -1,0 +1,19 @@
+# Varesh head isolation: why the first route failed
+
+Question: how to isolate the chosen thylacine head without carrying leg geometry into the Varesh fit? This is a research and failure record, not an accepted build or a tested game asset.
+
+## Evidence
+
+- Blender 5.2.2 opened the saved source. The thylacine import consists of three meshes, and the current body is a separate hidden object. A grey render of the import shows the head is turned and legs overlap the area a single infinite cutting plane selects.
+- First scripted preview used one oblique bisect; review showed extra legs, a visible open neck, and a soft cat-like head. `docs/specs/rebuild/varesh/evidence/fit-01-failed.png`.
+- A second scripted preview added a horizontal bisect; it removed the obvious legs but the neck remained open and the head did not meet the Brand-Jaw/forest-predator silhouette. `docs/specs/rebuild/varesh/evidence/fit-02-failed.png`. Both are failures; neither was placed in the game or approved.
+- Blender's [Bisect manual](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/bisect.html), opened 2026-10-30, says the operation cuts with an infinitely large plane and can fill a cut when using its edit-mode tool. An infinite plane alone cannot identify an anatomical head where another limb overlaps its half-space. Closing a plane is not evidence of a convincing junction.
+- The [Sketchfab model metadata API](https://api.sketchfab.com/v3/models/819b8a1029b64c00abd6e2db29fe8878), opened 2026-10-30, names iRahulRajput (rt699448) as creator, identifies CC Attribution, points to CC BY 4.0 and requires author credit; commercial use is allowed. This confirms listing metadata, not the quality or origin of the mesh. The source is generated with AI according to its listing. The handoff chose this source; no download occurred during this task.
+
+## Route change and next checks
+
+**Do not make a third blind plane-cut fit.** An independent review recommended a different route: keep the existing closed sculpt, mask the body and visually sculpt the head's broad forms with Blender's Grab brush; use the thylacine as anatomical reference rather than transplanting it. Blender's [Grab brush manual](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/brushes/grab.html) describes it as a way to adjust proportions; its [masking manual](https://docs.blender.org/manual/en/latest/sculpt_paint/sculpting/introduction/visibility_masking_face_sets.html) describes isolating sculpt regions. This route is a proposal, not an accepted result. After the whole silhouette passes, Blender's [retopology manual](https://docs.blender.org/manual/en/latest/modeling/meshes/retopology.html) cautions that automatic remeshing generally does not yield suitable deformation topology; jaw and limb loops still need deliberate testing.
+
+**Background-tool gate failed:** a disposable sphere test of scripted Grab returned FINISHED with zero measured displacement. A second test crashed background Blender with an access violation. Neither used the creature scene. The crash reproducer is disabled by default in `docs/specs/rebuild/varesh/probe_grab.py`. The current headless scripted-Grab route is not safe or proven; do not use it on the Varesh source. A reliable, visually guided sculpt connection or different approved source is needed, with protected copies and no new third plane-cut attempt.
+
+Independent encounter inspection found that S76 still uses stand-in boxes and does not have a model configured. Its creature loader, clip looping, hit/death presentation and attack timing need their own integration and checks before a GLB can be called a complete creature. Validate the later S76 light-attack decision; do not add leader signature attacks to young strays automatically. No gameplay code was changed.

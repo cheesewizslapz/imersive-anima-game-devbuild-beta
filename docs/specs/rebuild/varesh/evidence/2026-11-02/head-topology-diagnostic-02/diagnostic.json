@@ -1,0 +1,32 @@
+{
+  "source": "face-restored-unapproved.blend",
+  "source_hash_before": "165aa2ecd7299cd2540745f6f2f468387f3e83a0fb52278ee8da170bf223c2dc",
+  "source_hash_after": "165aa2ecd7299cd2540745f6f2f468387f3e83a0fb52278ee8da170bf223c2dc",
+  "full": {
+    "label": "evaluated_full_body",
+    "vertices": 205912,
+    "faces": 205910,
+    "edges": 411820,
+    "boundary_edges": 0,
+    "noncontiguous_two_face_edges": 0,
+    "loose_or_three_plus_face_edges": 0,
+    "tiny_faces_below_1e-12_m2": 0,
+    "edges_with_all_axis_deltas_at_most_1e-4_m": 0,
+    "smallest_max_axis_delta_m": 0.00017052888870239258,
+    "example_noncontiguous_coordinates": []
+  },
+  "head": {
+    "label": "open_head",
+    "vertices": 22629,
+    "faces": 22471,
+    "edges": 45099,
+    "boundary_edges": 311,
+    "noncontiguous_two_face_edges": 0,
+    "loose_or_three_plus_face_edges": 0,
+    "tiny_faces_below_1e-12_m2": 0,
+    "edges_with_all_axis_deltas_at_most_1e-4_m": 20,
+    "smallest_max_axis_delta_m": 1.0609626770019531e-05,
+    "example_noncontiguous_coordinates": []
+  },
+  "note": "Counts do not establish absence of self-intersections or solver acceptance."
+}

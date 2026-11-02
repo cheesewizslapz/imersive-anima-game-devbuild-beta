@@ -1,0 +1,25 @@
+# Varesh overnight work — started 2026-10-31, Regina
+
+Tyler explicitly authorized autonomous overnight work and requests benchmarking and journaling of techniques learned. Continue actual Varesh offscreen, no practice blocks, free only, preserve originals/canon/world. Existing source and construction plan read. Two bounded helpers resumed: coach owns HEAD-TARGET.md, researcher/reviewer owns VALIDATION-GATES.md. Parent owns inspection and model execution. One Blender process at a time, source hashes, completion marker and process exit required.
+
+Hourly continuation scheduled in this chat until 2026-11-01 07:00 Regina, automation `varesh-overnight-build-and-review`. Stop earlier on user request; this does not guarantee completion or override source/quality gates. Notify only for meaningful visual improvement or a genuine blocker requiring the user. This entry is the active continuation record.
+
+## First hypothesis and benchmark
+Shaded views do not establish mouth connectivity. Inspected connected components, base/evaluated mesh and modifiers, then a disposable midline cutaway with the section boundary highlighted. Preserved the source file and reported process peak working set and elapsed time. Implementation: `docs/specs/rebuild/varesh/inspect_actual_structure.py`.
+
+## Measured results and failures
+- Run 01: exit 0 with completion marker, 7.30 s wall time / 4.343 s in script; peak process working set 732,696,576 bytes (about 699 MiB). One component, 205,912 vertices, 205,910 faces, 411,820 edges, zero boundary/nonmanifold edges. One active Shrinkwrap modifier. Source SHA256 unchanged.
+- Path failure: two PNGs were rendered into a similarly named directory outside the repo while the JSON report was correctly in the repo. Fixed by resolving the output directory to an absolute path before loading the source. A move/remove cleanup was blocked by execution policy; copied the two diagnostic images into project evidence instead. The misplaced copies remain; no source asset was moved or overwritten.
+- Run 02 verified the fix: both PNGs and JSON saved inside `evidence/2026-10-31/actual-structure-02/`; exit 0 and marker, 8.25 s wall / 5.659 s script; peak process working set 743,424,000 bytes (about 709 MiB). Counts and source hash unchanged. These are Blender process measurements, not total PC RAM or GPU VRAM.
+- Parent inspected both run-01 cutaways. Researcher independently reviewed them: no usable midline oral cavity is demonstrated. Neither section establishes an inward roof/floor contour. This does not prove cavity absence, solid volume, off-centre geometry absence or freedom from intersections. Existing chin/lip surfaces must not be described as missing.
+
+## Bench and continuity
+Tyler clarified that Bench means the actual shared desk made with Claude, including the reflective journal; another chat uses it too. Read its README, Built readme, journal standing rules, Always-Remember, locks, tray and relevant board/project structure. Appended a clearly signed Codex/Astra reflection about overvaluing tool proofs, changed judgment after actual views, the coach's correction, and the measured diagnostic/path failure. Updated only the owned Varesh working card, Built item and project card; preserved other entries, backed up all four changed files, parsed JSON and verified the old journal remains an exact prefix. No Bench server or window launched. Overnight continuation now explicitly reads/updates shared Bench and preserves other chats' entries.
+
+## What I learned / current verdict
+One watertight component is not evidence of a useful mouth. Section images are better evidence than exterior grooves, but this single plane is still a limited observation. Resolve paths before handing them to Blender's renderer. Do not let a clean diagnostic become a substitute for a model improvement. No new art candidate exists yet. Next: HEAD-TARGET.md plus VALIDATION-GATES.md, then actual source attachment mapping and one connected head candidate. No further generic practice blocks or broad tool surveys.
+
+Parent also inspected both run-02 images after the path fix; same diagnostic finding. Reviewer delivered VALIDATION-GATES.md and was closed. Coach did not finish HEAD-TARGET.md in the bounded assignment and was stopped; parent wrote the working target explicitly as its own artistic proposal. Both helpers are now closed. Do not credit them with a constructed candidate. Next continuation should execute attachment mapping and advance the actual candidate rather than repeat this diagnostic or ask the same planning questions again.
+
+## Sync handoff
+Local commit `012c3ef` contains this benchmark/Bench-linked batch. Two branch push attempts failed with HTTP 408, including an HTTP/1.1 retry; last verified remote before the retry was `a3294ec`. Work is safe locally and Bench is updated locally, but do not claim GitHub has the new inspection files until verified. PR 48 description mentions the local work. Do not repeat immediate upload retries indefinitely; continue local work and reconcile publication after checking remote state on the next wake.
