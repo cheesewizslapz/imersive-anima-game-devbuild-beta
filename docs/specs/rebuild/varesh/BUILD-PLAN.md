@@ -1,5 +1,9 @@
 # Varesh build plan — 2026-10-31
 
+## Latest owner direction — 2026-11-02
+
+Tyler approved `evidence/2026-11-02/varesh-fullbody-concept-01.png` as the visual direction; use the pictured head, silhouette, ears and plates as the current art target, while retaining canon gameplay and attack-only glow. It is a single generated concept view, not an approved 3D asset or matched blueprint. Aim for practical, game-ready heroic quality a little above WoW rather than cinematic budgets. The 2026-11-02 handoff `CODEX-TO-CLAUDE-2026-11-02.md` contains the newest working instructions and accurate remaining state, including the newer instruction to show actual pictures whenever Tyler asks.
+
 ## Update after the 2026-11-02 overnight work
 
 **Status: no acceptable creature yet.** The first newly constructed head lost its features and pinched at the neck. Correctly evaluating the retained face restored its existing details, but its skull, muzzle, jaw and neck still fail visual review. Pose and Elastic brush trials did not produce usable movement. A different anchored face trial moved the nose but created a bridge kink, failed its seam tolerance and was independently rejected. The mouth close-ups do not reliably identify a movable lower jaw or lip corners. See `journal/2026-11-02-codex-varesh-overnight.md`.

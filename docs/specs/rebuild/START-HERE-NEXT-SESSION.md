@@ -1,5 +1,7 @@
 # Start here: next session (rewritten 2026-10-29 late night)
 
+**2026-11-02 update:** For current Varesh, Tyler's approved concept, latest picture instructions and team setup, read `docs/specs/rebuild/varesh/CODEX-TO-CLAUDE-2026-11-02.md`. Its newer instructions supersede conflicting older picture and schedule guidance below.
+
 Previous version: git history of this file. Read this page and `studio/DECISIONS-DIGEST.md`, then only what each step names.
 
 ## 0. Rules (Tyler)

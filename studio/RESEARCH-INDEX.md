@@ -11,6 +11,8 @@ Version 1 (2026-10-19). Every agent (Claude Code, Codex, Console/API) reads this
 
 Not sure which file fits your job? See `studio/TASK-MAP.md`.
 
+- 2026-11-02: [Agent team configuration and matched Varesh anatomical references](../docs/research/2026-11-02-agent-team-and-varesh-reference.md) — references inspected; role execution and engine use untested.
+
 ## Reference library (2026-10-28)
 Look references for every asset type, one style (manly heroic, `docs/specs/rebuild/TARGET.md`). Start at `docs/research/references/README.md` (index, how to use, merged questions for Tyler). Image references are links only; nothing here is adopted.
 | Topic | Where | Date | Status |

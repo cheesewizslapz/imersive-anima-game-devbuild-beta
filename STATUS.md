@@ -1,6 +1,7 @@
 # Status (2026-10-19)
 
 ## Varesh review (2026-10-31)
+- 2026-11-02 latest: Tyler approved the new full-body concept as Varesh's visual direction and targets game-ready quality a little above WoW; the actual model remains unfinished and unaccepted. Warden/team files configured; live role execution untested. Codex stopped construction for a low-usage handoff to Claude: `docs/specs/rebuild/varesh/CODEX-TO-CLAUDE-2026-11-02.md`.
 - 2026-11-02: warned against a historical 0.31 m proposed hinge distance that does not match its cited arithmetic. No hinge position was selected; the actual jaw target remains unresolved. See `journal/2026-11-02-codex-varesh-overnight.md`.
 - 2026-11-02: a mechanical test successfully welded 311 mapped head/body pairs on a rejected copy, preserving verified body positions/edges; the saved file reopened as one connected manifold mesh. The face still fails visual review and has no proven jaw, rig or game integration. See `journal/2026-11-02-codex-varesh-overnight.md`.
 - 2026-11-02: matching close-up views clarify the retained face but do not establish a separately movable jaw or mouth cavity; no geometry changed. Laplacian reruns are blocked until the target and seam correction are evidenced. See `journal/2026-11-02-codex-varesh-overnight.md`.
